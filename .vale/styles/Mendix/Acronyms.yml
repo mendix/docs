@@ -24,6 +24,7 @@ exceptions+:
   - DNS
   - GCP
   - GIF
+  - GPT
   - HANA
   - IAM
   - IBAN

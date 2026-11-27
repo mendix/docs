@@ -28,7 +28,6 @@ These are the limitations of using the private PDF Document Generation service:
 
 * The setup, the management, and the monitoring of the service are your responsibility.
 * The service is open to all applications that can access it. If additional access restrictions are required, you need to set these up at the network level and configure them.
-* You cannot import custom certificate authorities. Apps that use a self-signed or internal certificate are only supported when you disable certificate validation in the service.
 * The service does not support apps that are published as Progressive Web Apps (PWA) when you use a self-signed certificate and you disable certificate validation in the service.
 * You are responsible for setting up a retry mechanism in the application to handle failures or timeouts of the service.
 

@@ -19,6 +19,7 @@ exceptions+:
   - AWS
   - BPMN
   - BTP
+  - BYO
   - CVV
   - DNS
   - GCP
@@ -31,6 +32,7 @@ exceptions+:
   - JPEG
   - JPG
   - JVM
+  - LLM
   - MCP
   - MDA
   - MIME

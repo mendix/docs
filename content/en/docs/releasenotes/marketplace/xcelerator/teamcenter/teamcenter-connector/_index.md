@@ -19,4 +19,6 @@ Release notes are available for the following versions:
 * [2406](/releasenotes/marketplace/teamcenter-connector/2406/)
 * [3.7](/releasenotes/marketplace/teamcenter-connector/3.7/)
 
+For details on the Teamcenter Connector, refer to the [Teamcenter Connector documentation](/appstore/industry/teamcenter-connector/).
+
 For the Teamcenter, Teamcenter X, and Studio Pro versions that each release supports, refer to [Compatibility Matrix](/appstore/industry/teamcenter-connector/compatibility-matrix/).

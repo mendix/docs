@@ -11,4 +11,4 @@ cascade:
 The Teamcenter release notes cover changes made to the following:
 
 * [Teamcenter Connector](/releasenotes/marketplace/teamcenter-connector/)
-* [Teamcenter Extension](/releasenotes/teamcenter-extension/)
+* [Teamcenter Extension](/releasenotes/marketplace/teamcenter-extension/)

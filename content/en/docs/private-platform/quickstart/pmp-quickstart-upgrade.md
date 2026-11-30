@@ -126,7 +126,7 @@ After upgrading your Private Mendix Platform, you may need to perform some addit
 
 ### Pipeline Changes When Upgrading to Version 2.8.1 and Newer
 
-Private Mendix Platform versions older than 2.8.1 used a single, unnamed pipeline for all apps. Version 2.8.1 adds the option to designate multiple draft pipelines, in addition to the main pipeline. For more information, see [Configuring the Pipeline Type](/private-mendix-platform/reference-guide/admin/system/#configuring-pipeline-type).
+Private Mendix Platform versions older than 2.8.1 used a single, unnamed pipeline for all apps. Version 2.8.1 adds the option to designate multiple draft pipelines, in addition to the main pipeline. For more information, see [Configuring the Pipeline Type](/private-mendix-platform/admin-system/integrations/#configuring-pipeline-type).
 
 When upgrading to Private Mendix Platform 2.8.1 or newer, the following changes are made automatically:
 

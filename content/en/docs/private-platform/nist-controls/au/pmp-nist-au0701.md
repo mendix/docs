@@ -47,5 +47,5 @@ Private Mendix Platform does not currently support automatically processing audi
 
 For more information, see the following documents:
 
-* [Private Mendix Platform Functionalities - Activity Logs](/private-mendix-platform/reference-guide/admin/company/#activity-logs)
-* [Private Mendix Platform Functionalities - Log Settings](/private-mendix-platform/reference-guide/admin/company/#log-settings)
+* [Private Mendix Platform Functionalities - Activity Logs](/private-mendix-platform/admin-company/platform/)
+* [Private Mendix Platform Functionalities - Log Settings](/private-mendix-platform/admin-company/platform/#log-settings)

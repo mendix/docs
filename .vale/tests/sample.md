@@ -334,6 +334,9 @@ You can import, export or delete the data.
 <!-- not flagged -->
 Optionally, import and export the data.
 
+<!-- not flagged: the comma follows "for example" -->
+Use a verb (for example, import or export).
+
 <!-- known false positive -->
 Open the app, import and manage the data.
 

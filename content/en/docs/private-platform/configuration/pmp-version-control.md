@@ -335,6 +335,10 @@ curl.exe -k -sS -o NUL -D - https://YOUR-SERVER/YOUR-COLLECTION/_apis/projects |
 
 To set up a Windows machine (once per Windows user, or by group policy), follow these steps:
 
+{{% alert color="warning" %}}
+These settings are per Windows user. The certificate store (`Cert:\CurrentUser\Root`) and `git config --global` belong to the account that runs the commands. Run every step as the Windows account that starts Studio Pro, in a normal PowerShell window, not with **Run as administrator**. Check the account with `whoami` first.
+{{% /alert %}}
+
 1. Trust the server certificate in Windows. Skip this step if the certificate is from a public CA or your company CA is distributed by group policy. Otherwise, import the CA certificate (or the self-signed server certificate) into **Trusted Root Certification Authorities** of the current user; no administrator rights are needed:
 
     ```text

@@ -133,6 +133,7 @@ filters:
   # General technical terms
   - '^[Aa]utocommit(ted)?$'
   - '^[Aa]utofocus$'
+  - '^[Aa]utomount(s|ed|ing)?$'
   - '^[Aa]utonumbers?$'
   - '^[Aa]utosave$'
   - '^[Aa]utostart$'

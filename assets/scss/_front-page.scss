@@ -21,7 +21,7 @@ div.lp-container {
 }
 
 .lp-hero {
-    background-color: $color-surface-hero;
+    background-color: $color-surface-page;
     min-height: 350px;
     margin-left: -2.5rem;
     margin-right: -2.5rem;
@@ -108,7 +108,7 @@ ul.card-text {
 }
 
 div.lp-panel {
-    background: $color-surface-panel;
+    background: white;
     box-sizing: border-box;
     border-radius: 8px;
     padding: 1.5rem 1.25rem;

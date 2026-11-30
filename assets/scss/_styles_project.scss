@@ -319,6 +319,7 @@ background-color: $color-surface-page;
 
     div.stretch-main{
         height: 100%; // NK - so that all of main (side menus and content get stretched to bottom of page)
+        background-color: $color-surface-page; // NK - ensures the background color spans the full height of the main content
     }
 
 div.footer{
@@ -397,7 +398,7 @@ img {
 // sidebar-toc.scss - Right side toc
 
 .td-sidebar-toc {
-    background-color: $color-surface-panel;
+    background-color: $color-surface-page;
     border-left: 0; // NK - changed to 0, the actual border moved to td-main main, to fully span height of screen
     font-size: 0.9rem; // NK - decreased
     line-height: 1.2; // NK - decreased
@@ -413,8 +414,14 @@ img {
     color: $color-text-secondary !important;
 }
 
+.td-sidebar-toc hr {
+    border-top: 1px solid $color-border-default; // Same color as the main column borders
+    opacity: 1; // Bootstrap lowers hr opacity, which fades the color
+}
+
+
 .td-toc {
-    background-color: $color-surface-panel;
+    background-color: $color-surface-page;
     height: calc(100vh - 180px); // NK - added to allow scrolling
     overflow-x:hidden !important; // NK - added to allow scrolling
 

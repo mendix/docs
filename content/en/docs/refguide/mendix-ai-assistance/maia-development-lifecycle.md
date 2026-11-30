@@ -152,6 +152,7 @@ Maia helps in the following ways:
 
 * [Best Practice Recommender](/refguide/best-practice-recommender/) – Use the Best Practice Recommender to inspect your app model against Mendix best practices. It detects anti-patterns, explains their impact, and in some cases fixes them automatically. 
 * Maia Make – Maia Make explains and solves consistency errors, suggests improvements to existing documents, and helps you refactor. In Studio Pro 11.9 and above, Maia can remove elements as part of a refactoring.
+* UI testing – In Studio Pro 11.16 and above, Maia can test the running app in the browser. For more information, see the [Maia Make General Capabilities](/refguide/maia-make/#general-capabilities) section of *Maia Make Capabilities*.
 
 Use these capabilities on all documents, including the documents that Maia generates.
 
@@ -182,7 +183,7 @@ After you deploy your app, you monitor it, collect feedback, and plan the next i
 
 Maia helps in the following ways:
 
-* [AI Log Summary](/developerportal/maia-operate/ai-log-summary/) – This feature is in Public Beta. For apps that run on Mendix Cloud, it gives an AI-generated overview of the log activity of an environment over the previous 24 hours. It groups errors by pattern and shows lifecycle events and security signals. It is not available in Mendix Cloud Africa (Cape Town). 
+* [Status Summary and Root Cause Analysis](/developerportal/maia-operate/status-summary-root-cause-analysis/) – This feature is in Public Beta. For apps that run on Mendix Cloud, it gives a plain-language summary of the health of an environment. When the environment needs attention, it runs a root cause analysis and recommends a next step.
 * Maia for Feedback – This feature organizes end-user feedback into groups. You can create stories from feedback with Maia. For more information, see [Feedback](/developerportal/app-insights/feedback/).
 * Maia Make – Maia Make changes existing documents for new requirements. Use Maia Explain first to understand the current behavior, then ask Maia to make the change.
 

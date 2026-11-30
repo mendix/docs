@@ -262,7 +262,7 @@ Marketplace component ownership does not follow the group hierarchy. A component
 
 Access to the Marketplace administration area, where content is approved, categorized, and imported, is a platform role permission and not a resource role. Administering Marketplace content does not require any resource roles.
 
-Marketplace content can additionally be shared with groups by its publisher. A component visible to groups can be accessed by members of its parent group. For more information, see [Sharing Content with Groups](/private-mendix-platform/user-guide/#sharing-content-with-groups).
+Marketplace content can additionally be shared with groups by its publisher. A component visible to groups can be accessed by members of its parent group. For more information, see [Sharing Content with Groups](/private-mendix-platform/marketplace/#sharing).
 
 ## Granting Users Access to an App
 

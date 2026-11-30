@@ -168,7 +168,7 @@ If a team reports that they can build an app but not deploy it, verify that the 
 
 #### Marketplace Contents
 
-Components published to the PMP Marketplace are owned by the user who published them rather than by a group, and are shared with groups by their publisher. See [Sharing Content with Groups](/private-mendix-platform/user-guide/#sharing-content-with-groups). Administering Marketplace content is a platform role capability, and is documented in [Marketplace](/private-mendix-platform/reference-guide/admin-company/#marketplace).
+Components published to the PMP Marketplace are owned by the user who published them rather than by a group, and are shared with groups by their publisher. See [Sharing Content with Groups](/private-mendix-platform/marketplace/#sharing). Administering Marketplace content is a platform role capability, and is documented in [Marketplace](/private-mendix-platform/admin-company/marketplace/).
 
 ### Automating Group Assignment {#automating-group-assignment}
 
@@ -198,4 +198,4 @@ The Group Management page reports live figures for the number of groups, the num
 
 ## Auditing Access Changes
 
-Changes to user accounts are recorded in the platform activity log, along with app creation and deletion, package creation, and platform setting changes. Retention and logging level are configurable, and expired entries can be downloaded from the archive for audit purposes. See [Activity Logs](/private-mendix-platform/reference-guide/admin-company/#activity-logs).
+Changes to user accounts are recorded in the platform activity log, along with app creation and deletion, package creation, and platform setting changes. Retention and logging level are configurable, and expired entries can be downloaded from the archive for audit purposes. See [Activity Logs](/private-mendix-platform/admin-company/platform/).

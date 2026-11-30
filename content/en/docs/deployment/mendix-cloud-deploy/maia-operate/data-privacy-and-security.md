@@ -2,33 +2,35 @@
 title: "Maia Operate Data Privacy and Security FAQ"
 linktitle: "Data Privacy and Security FAQ"
 url: /developerportal/maia-operate/data-privacy-and-security/
-description: "Answers common questions about how Maia Operate features, such as AI Log Summary, process, secure, and share application data."
+description: "Answers common questions about how Maia Operate processes, secures, and shares application data."
 weight: 20
 ---
 
 ## Introduction
 
-This page answers common questions about how Maia Operate handles your data when using [AI Log Summary](/developerportal/maia-operate/ai-log-summary/).
+This page answers common questions about how Maia Operate handles your data.
 
 ## When Is AI Used? {#when-ai-used}
 
-AI is used only on demand, when a user clicks **Explain** for an environment in Mendix Portal. For more information, see [Generating a Log Summary](/developerportal/maia-operate/ai-log-summary/#generate-log-summary).
+AI is used only on demand, when a user clicks **Explain** for an environment in Mendix Portal.
 
 * **No background processing** – Nothing is sent to Amazon Bedrock until a user clicks **Explain**, and nothing runs on a schedule.
-* **One request at a time** – Each click sends a new request for one environment and one day. Results are not cached.
-* **No automated actions** – Summaries are read-only and do not trigger any action. You decide what to do with them.
+* **One request at a time** – Each run sends a new request for one environment at a time. Results are not cached.
+* **No automated actions** – Summaries and reports are read-only and do not trigger any action. You decide what to do with the report and recommendations.
 
-## Is AI Log Summary Available in Every Region? {#regions}
+## Is Maia Operate Available in Every Region? {#regions}
 
-AI Log Summary is available in all Mendix Cloud regions except Mendix Cloud Africa (Cape Town). Amazon Bedrock Guardrails, which AI Log Summary requires, are not available in that region.
+Yes, Maia Operate is available in all Mendix Cloud regions.
+
+In Mendix Cloud Africa (Cape Town), [root cause analysis](/developerportal/maia-operate/status-summary-root-cause-analysis/#run-rca) runs without AI log analysis, because Amazon Bedrock Guardrails are not available in that region. Findings that rely on recent log activity, such as startup or runtime errors, may be less detailed there. Findings based on deployment state, reachability, security certificates, or bound services are not affected.
 
 ## Which Model Is Used? {#model}
 
-AI Log Summary uses Claude Sonnet 4.6 on Amazon Bedrock with a temperature of 0 for deterministic output. The model is fixed and is not selected dynamically for each request.
+Maia Operate uses Claude Sonnet 4.6 on Amazon Bedrock with a temperature of 0 for deterministic output. The model is fixed and is not selected dynamically for each request.
 
 ## Is Application Log Data Sent Outside Mendix Cloud? {#data-outside-mendix-cloud}
 
-No, raw logs stay inside the cluster. Data is sent to Amazon Bedrock only when a user clicks **Explain**, and only as a redacted, structured JSON payload for that one environment and day. The payload contains aggregated statistics and error patterns, plus up to three truncated sample lines for each significant error pattern.
+No, raw logs stay inside the cluster. Data is sent to Amazon Bedrock only when a user clicks **Explain**, and only as a redacted, structured JSON payload for that one environment. The payload contains aggregated statistics and error patterns, plus up to three truncated sample lines for each significant error pattern.
 
 Where Amazon Bedrock processes the request depends on your cluster:
 
@@ -43,11 +45,11 @@ Yes. The log search engine counts, groups, and detects patterns and events in th
 * Strips prompt-injection patterns from log strings
 * Runs the Amazon Bedrock guardrail
 
-The model never sees the raw log stream.
+The model never accesses the raw log stream.
 
 ## Is Personal Data Detected and Filtered? {#personal-data}
 
-Yes. Two layers run on every request, before the model sees any data:
+Yes. Two layers run on every request, before the model accesses any data:
 
 * **Pattern-based redaction** – Removes credentials, connection strings, email addresses, and tokens.
 * **Amazon Bedrock Guardrails sensitive information filter** – Anonymizes the following in the model input: names, email addresses, phone numbers, addresses, usernames, passwords, AWS access and secret keys, payment card numbers, US Social Security numbers, and IP addresses.
@@ -61,7 +63,7 @@ The sensitive information filter is based on machine learning, so detection is p
 Data is encrypted in transit and at rest:
 
 * **In transit** – The service uses Transport Layer Security (TLS), and calls to Amazon Bedrock use TLS 1.2 or higher.
-* **At rest** – AI Log Summary does not store your data. Amazon Bedrock encrypts data at rest.
+* **At rest** – Maia Operate does not store your data. Amazon Bedrock encrypts data at rest.
 
 ## Who Has Access to My Data? {#access}
 
@@ -88,5 +90,4 @@ Yes. To disable it, contact Mendix Support.
 
 ## Read More
 
-* [AI Log Summary](/developerportal/maia-operate/ai-log-summary/)
-* [Maia Operate](/developerportal/deploy/maia-operate/)
+* [Status Summary and Root Cause Analysis](/developerportal/maia-operate/status-summary-root-cause-analysis/)

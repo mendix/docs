@@ -46,11 +46,11 @@ The Mendix Cloud GenAI Resource Packs provide access to the following models:
 | ----- | -------- | ---------- | --------- | ----------------------------------------------- | --------------------------- | ----------- |
 | Anthropic Claude Haiku 4.5 | `eu.anthropic.claude-haiku-4-5-20251001-v1:0` | Text | Mendix Cloud EU (Frankfurt, Germany) | YES | Europe (Stockholm),<br> Europe (Paris),<br> Europe (Milan),<br> Europe (Spain),<br> Europe (Ireland),<br> Europe (Frankfurt) | — |
 | Anthropic Claude Haiku 5.5 | `eu.anthropic.claude-haiku-5-5` | Text | Mendix Cloud EU (Frankfurt, Germany) | YES | Europe (Stockholm),<br> Europe (Paris),<br> Europe (Milan),<br> Europe (Spain),<br> Europe (Ireland),<br> Europe (Frankfurt) | — |
+| Anthropic Claude Haiku 5.5 | `ca.anthropic.claude-haiku-5-5` | Text | Mendix Cloud Canada (Montreal) | YES | Canada (Central),<br> Canada West (Calgary) | — |
 | Anthropic Claude Sonnet 4.5 | `eu.anthropic.claude-sonnet-4-5-20250929-v1:0` | Text | Mendix Cloud EU (Frankfurt, Germany) | YES | Europe (Stockholm),<br> Europe (Paris),<br> Europe (Milan),<br> Europe (Spain),<br> Europe (Ireland),<br> Europe (Frankfurt) | — |
 | Anthropic Claude Sonnet 4.6 | `eu.anthropic.claude-sonnet-4-6` | Text | Mendix Cloud EU (Frankfurt, Germany) | YES | Europe (Stockholm),<br> Europe (Paris),<br> Europe (Milan),<br> Europe (Spain),<br> Europe (Ireland),<br> Europe (Frankfurt) | — |
 | Anthropic Claude Sonnet 5 | `eu.anthropic.claude-sonnet-5` | Text | Mendix Cloud EU (Frankfurt, Germany) | YES | Europe (Stockholm),<br> Europe (Paris),<br> Europe (Milan),<br> Europe (Spain),<br> Europe (Ireland),<br> Europe (Frankfurt) | — |
 | Anthropic Claude Sonnet 5.5 | `eu.anthropic.claude-sonnet-5-5` | Text | Mendix Cloud EU (Frankfurt, Germany) | YES | Europe (Stockholm),<br> Europe (Paris),<br> Europe (Milan),<br> Europe (Spain),<br> Europe (Ireland),<br> Europe (Frankfurt) | — |
-| Anthropic Claude Sonnet 3 | `anthropic.claude-3-sonnet-20240229-v1:0` | Text | Mendix Cloud Canada (Montreal) | NO | Canada (Central) | — |
 | Anthropic Claude Opus 4.6 | `eu.anthropic.claude-opus-4-6-v1` | Text | Mendix Cloud EU (Frankfurt, Germany) | YES | Europe (Stockholm),<br> Europe (Paris),<br> Europe (Milan),<br> Europe (Spain),<br> Europe (Ireland),<br> Europe (Frankfurt) | — |
 | Anthropic Claude Opus 4.7 | `eu.anthropic.claude-opus-4-7` | Text | Mendix Cloud EU (Frankfurt, Germany) | YES | Europe (Stockholm),<br> Europe (Paris),<br> Europe (Milan),<br> Europe (Spain),<br> Europe (Ireland),<br> Europe (Frankfurt) | — |
 | Anthropic Claude Opus 4.8 | `eu.anthropic.claude-opus-4-8` | Text | Mendix Cloud EU (Frankfurt, Germany) | YES | Europe (Stockholm),<br> Europe (Paris),<br> Europe (Milan),<br> Europe (Spain),<br> Europe (Ireland),<br> Europe (Frankfurt) | — |
@@ -61,7 +61,7 @@ The Mendix Cloud GenAI Resource Packs provide access to the following models:
 
 The Model ID column lists the identifier that the [Mendix Cloud GenAI Connector](/agents/agents-kit-2/mx-cloud-genai/mxgenai-connector/) uses to address a specific model. End-of-life dates are region-specific. A dash (—) in the End of Life column indicates that no end-of-life date has been announced for the model in the listed regions. After a model reaches its end-of-life date, requests to that model fail. Switch to another supported model before the end-of-life date.
 
-The models are available through the Mendix Cloud, leveraging AWS's highly secure Amazon Bedrock multi-tenant architecture. This architecture employs advanced logical isolation techniques to effectively segregate customer data, requests, and responses, ensuring a level of data protection that aligns with global security compliance requirements. Customer prompts, requests, and responses are neither stored nor used for model training. Your data remains your data.
+The models are available through the Mendix Cloud, leveraging AWS's highly secure Amazon Bedrock multi-tenant architecture. This architecture employs advanced logical isolation techniques to segregate customer data, requests, and responses, ensuring a level of data protection that aligns with global security compliance requirements. Customer prompts, requests, and responses are neither stored nor used for model training. Your data remains your data.
 
 Customers looking to leverage other models in addition to the above can also take advantage of Mendix's [(Azure) OpenAI Connector](/agents/agents-kit-2/reference-guide/external-connectors/openai/), Amazon [Bedrock Connector](/agents/agents-kit-2/reference-guide/external-connectors/bedrock/), and [Mistral Connector](/agents/agents-kit-2/reference-guide/external-connectors/mistral/) to integrate numerous other models into their apps.
 
@@ -78,7 +78,7 @@ For example, if you allocate 50 Cloud Tokens per month, your resource receives 5
 | Model Family | GenAI Units per 1M Input Tokens | GenAI Units per 1M Output Tokens |
 | ------------ | ------------------------------- | -------------------------------- |
 | Claude Haiku 4.5 | 35.81 | 179.07 |
-| Claude Haiku 5.5 | 3.58 | 17.91 |
+| Claude Haiku 5.5 | 17.91 | 89.53 |
 | Claude Sonnet 4.5 | 107.44 | 537.21 |
 | Claude Sonnet 4.6 | 107.44 | 537.21 |
 | Claude Sonnet 5 | 71.63 | 358.14 |
@@ -97,6 +97,23 @@ There are no fixed capacity tiers. You choose any Cloud Token amount that matche
 {{% alert color="info" %}}
 Unused GenAI Units at the end of a bundle month do not carry over. Your balance is refilled at the start of each new bundle month.
 {{% /alert %}}
+
+## Guardrails {#guardrails}
+
+Text generation resources can have an optional guardrail that filters prompts and model responses. A guardrail can detect and block prompt attacks, and block or mask personally identifiable information (PII).
+
+A Company Admin enables guardrails in the Control Center, and resource members configure them in the Mendix Cloud GenAI Portal. For more information, see [Guardrails for Mendix Cloud GenAI Resources](/agents/mx-cloud-genai/guardrails/).
+
+### Guardrail GenAI Unit Rates {#guardrail-genai-unit-rates}
+
+An active guardrail consumes GenAI Units from the resource's balance, in addition to the GenAI Units that the model consumes. Guardrail consumption is measured in text units. A text unit contains up to 1,000 characters. Longer text is split into multiple text units.
+
+The guardrail evaluates both the prompt and the model response. Each filter type that you configure is charged once for the text it evaluates, regardless of how many settings it has. For example, a sensitive information filter with two PII types is charged once at the sensitive information filter rate, not once per PII type. The prompt attacks filter is charged at the content filter rate. The rates are as follows:
+
+| Guardrail Filter Type | GenAI Units per 1K Text Units |
+| --- | --- |
+| Content filters | 4.88 |
+| Sensitive information filters | 3.26 |
 
 ## Accessing GenAI Resources
 
@@ -159,6 +176,7 @@ Compliance with these terms is mandatory to maintain access to the services.
 The [Mendix Cloud GenAI Portal](https://genai.home.mendix.com/) allows easy access to manage your resources.
 
 * Monitor GenAI Unit consumption and input/output token usage for Text and Embeddings Generation Resources.
+* Configure and manage guardrails for Text Generation Resources.
 * Manage content for Knowledge Bases.
 * Manage team access to all resources, including assigning the Technical Contact.
 * Create and manage connection keys to connect your apps with all resources.

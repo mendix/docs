@@ -616,7 +616,7 @@ Because Private Mendix Platform instances are hosted within the enterprise firew
 
 ### Uninstalling Maia
 
-If you want to uninstall Maia, run the following command: `helm unistall maia-appgen  -n=<Private Mendix Platform namespace>`.
+If you want to uninstall Maia, run the following commands: `helm uninstall maia-appgen -n <Private Mendix Platform namespace>` and `helm uninstall maia-llm-gateway -n <Private Mendix Platform namespace>`. Then re-apply Private Mendix Platform. For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/#upgrading).
 
 ## Installing PDF Document Generation for the Private Mendix Platform
 

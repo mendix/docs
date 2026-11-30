@@ -25,7 +25,7 @@ The overview page provides a centralized view of all deployed GenAI resources, i
 * **Name** – The name of the resource.
 * **Model** – The model versions available on the resource, grouped by family, for example, Claude Haiku, Sonnet, or Opus. For a full list of available models, see [Supported Models](/agents/mx-cloud-genai/resource-packs/#supported-models).
 * **Capacity** – The monthly GenAI Unit allocation for the resource.
-* **Guardrail** – Whether guardrails are enabled for the resource, shown as **Enabled** or **Disabled**. Shown on the **Text Generation Resources** tab only.
+* **Guardrail** – Whether guardrails are turned on for the resource, shown as **Enabled** or **Disabled**. Shown on the **Text Generation Resources** tab only.
 * **Status** – The current status of the resource, for example, **Active**.
 
 {{< figure src="/attachments/control-center/genai-resources/overview-genai-resources.png" alt="Text Generation Resources tab of the GenAI Resources page listing three resources, with the Guardrail column showing ENABLED or DISABLED" >}}
@@ -106,12 +106,12 @@ The behavior depends on how much of the current month's allocation has already b
 
 Guardrails filter the prompts and responses of a text generation resource and consume additional GenAI Units. As a Company Admin, you decide whether a resource can use them.
 
-To turn guardrails on, [edit the resource](#editing-genai-resources) or [provision a new one](#provisioning-genai-resources). Then turn on **Enable Guardrails Usage** in the **Guardrails** section and click **Edit**, or **Provision** for a new resource. Resource members can then configure the guardrail in the Mendix Cloud GenAI Portal. For more information, see [Guardrails for Mendix Cloud GenAI Resources](/agents/mx-cloud-genai/guardrails/).
+To turn guardrails on for an existing resource, [edit the resource](#editing-genai-resources), turn on **Enable Guardrails Usage** in the **Guardrails** section, and click **Edit**. To turn them on for a new resource, turn on **Enable Guardrails Usage** when you [provision the resource](#provisioning-genai-resources). Resource members can then configure the guardrail in the Mendix Cloud GenAI Portal. For more information, see [Guardrails for Mendix Cloud GenAI Resources](/agents/mx-cloud-genai/guardrails/).
 
 To turn guardrails off, edit the resource, turn off **Enable Guardrails Usage**, and click **Edit**.
 
 {{% alert color="warning" %}}
-Turning off guardrails permanently deletes the guardrail and its configuration, and prompts and responses are no longer filtered. If you turn guardrails on again, resource members need to set up a new guardrail. Check with them before you turn guardrails off.
+Turning off guardrails permanently deletes the guardrail and its configuration. Prompts and responses are no longer filtered. If you turn guardrails on again, resource members must set up a new guardrail. Check with them before you turn guardrails off.
 {{% /alert %}}
 
 {{< figure src="/attachments/control-center/genai-resources/guardrails-disable-warning.png" alt="Guardrails section with the Enable Guardrails Usage switch turned off and a warning that turning guardrails off removes the guardrail and its configuration when you save" max-width="70%" >}}

@@ -20,14 +20,14 @@ Guardrails consume additional GenAI Units. For more information, see [Guardrail 
 
 Guardrail tasks are split between two roles:
 
-* **Company Admin** – Enables or disables guardrails for a resource in the Control Center, because guardrails consume additional GenAI Units. For more information, see the [Managing Guardrails](/control-center/genai-resources-self-service/#enabling-or-disabling-guardrails) section of *GenAI Resources*.
-* **Resource member** – After guardrails are enabled, any member of the resource team can configure, edit, activate, and deactivate the guardrail on the **Guardrails** tab of the resource in the [Mendix Cloud GenAI Portal](https://genai.home.mendix.com/).
+* **Company Admin** – Turns guardrails on or off for a resource in the Control Center, because guardrails consume additional GenAI Units. For more information, see the [Managing Guardrails](/control-center/genai-resources-self-service/#enabling-or-disabling-guardrails) section of *GenAI Resources*.
+* **Resource member** – After guardrails are turned on, any member of the resource team can configure, edit, activate, and deactivate the guardrail on the **Guardrails** tab of the resource in the [Mendix Cloud GenAI Portal](https://genai.home.mendix.com/).
 
 ## Guardrails Tab
 
 The **Guardrails** tab is available for text generation resources only. It shows one of the following, depending on the state of the guardrail:
 
-* **Not enabled** – A message says that guardrails are not enabled for the resource. Contact your Company Admin to enable them.
+* **Not enabled** – A message says that guardrails are not turned on for the resource. Contact your Company Admin to turn them on.
 * **Not configured** – The tab shows **Guardrails Not Configured**. To configure the guardrail, click **Configure Guardrails**. For more information, see [Configuring a Guardrail](#configuring-a-guardrail).
 * **Configured** – The tab shows the guardrail name, its status, and its configuration. For more information, see [Managing a Guardrail](#managing-a-guardrail).
 
@@ -54,21 +54,21 @@ The guardrail evaluates the full conversation history with each request. The eff
 
 #### Block
 
-* **User message** – If a user message contains a prompt attack or a PII type set to **Block**, the message stays in the conversation history and is evaluated again with every later request, so every later request in the same chat is also blocked. To continue, start a new chat.
-* **Model response** – If a model response contains a PII type set to **Block**, only that response is blocked. The chat is not blocked.
+* **User message** – If a user message contains a prompt attack or a PII type set to **Block**, the message stays in the conversation history. The guardrail evaluates it again with every later request, so it blocks every later request in the same chat. To continue, start a new chat.
+* **Model response** – If a model response contains a PII type set to **Block**, the guardrail blocks only that response. The chat is not blocked.
 
 #### Anonymize
 
-If a user message or model response contains a PII type set to **Anonymize**, the guardrail replaces the detected information with the name of the PII type, and the chat continues:
+If a user message or model response contains a PII type set to **Anonymize**, the guardrail replaces the detected information with the name of the PII type and the chat continues:
 
-* **User message** – The information is masked before the message reaches the model, so the model receives only the placeholder, for example, `{EMAIL}`. Whether the placeholder appears in the model response depends on the model.
-* **Model response** – The information is masked in the response, and the user receives the masked response.
+* **User message** – The guardrail masks the information before the message reaches the model, so the model receives only the placeholder, for example, `{EMAIL}`. Whether the placeholder appears in the model response depends on the model.
+* **Model response** – The guardrail masks the information in the response, and the user receives the masked response.
 
 ## Configuring a Guardrail {#configuring-a-guardrail}
 
 To configure a guardrail, do the following:
 
-1. On the **Guardrails** tab of a resource that has guardrails enabled, click **Configure Guardrails**.
+1. On the **Guardrails** tab of a resource that has guardrails turned on, click **Configure Guardrails**.
 2. In **Filter Details**, enter the following information, then click **Next**:
     * **Guardrail name** – The name of the guardrail, up to 50 characters. This name is shown in the Portal only. This field is required.
     * **Description** – An optional description of the guardrail, up to 200 characters.
@@ -129,7 +129,7 @@ You can manage the guardrail as follows:
 * To change the configuration, click **Configure Guardrail**. Saved changes apply to every request on the resource immediately.
 * To stop applying the guardrail without removing its configuration, click **Deactivate Guardrail**. To apply it again, click **Activate Guardrail**.
 
-To remove the guardrail and its configuration, a Company Admin must disable guardrails for the resource. For more information, see the [Managing Guardrails](/control-center/genai-resources-self-service/#enabling-or-disabling-guardrails) section of *GenAI Resources*.
+To remove the guardrail and its configuration, a Company Admin must turn off guardrails for the resource. For more information, see the [Managing Guardrails](/control-center/genai-resources-self-service/#enabling-or-disabling-guardrails) section of *GenAI Resources*.
 
 ## Monitoring Guardrail Consumption
 

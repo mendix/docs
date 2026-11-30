@@ -2,7 +2,7 @@
 title: "Status Summary and Root Cause Analysis"
 url: /developerportal/maia-operate/status-summary-root-cause-analysis/
 description: "Describes how to use Maia Operate to check the health of a Mendix Cloud environment and run a root cause analysis on the environment."
-weight: 10
+weight: 20
 aliases:
     - /developerportal/maia-operate/ai-log-summary/
 beta: true

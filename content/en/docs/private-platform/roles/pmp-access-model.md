@@ -246,7 +246,7 @@ Different groups can have different deployment purposes assigned to the same nam
 * In Group B, user 2 and namespace X are given the Production purpose.
 * As a result, user A can deploy to namespace X for Development and Test purposes, but not for Production. User B can deploy to namespace X for the Production purpose, but not for Development or Test.
 
-For more information on how deployment purpose relates to environments, see [Deployment Purpose and DTAP Mode](/private-mendix-platform/user-guide/#deployment-purpose-and-dtap-mode).
+For more information on how deployment purpose relates to environments, see [Deployment Purpose and DTAP Mode](/private-mendix-platform/apps/#deployment-purpose-and-dtap-mode).
 
 Unlike group membership, a namespace association is not inherited from higher groups. For a group to deploy to a namespace, the group must be directly associated with the namespace. Because of that, an app project and the namespace to which it deploys should be associated at the same level of the hierarchy. For example, consider the following situation:
 
@@ -274,12 +274,12 @@ The user is a member, directly or by inheritance, of the group that owns the app
 
 ### Invitation to App Team
 
-The app's owner invites an individual onto the team and assigns them a role such as Developer, Contributor, or Operator. This bypasses groups entirely and applies only to the specific app. Before a user can be invited, their account must exist. For more information, see [Editing App Details](/private-mendix-platform/reference-guide/admin-company/#app-details).
+The app's owner invites an individual onto the team and assigns them a role such as Developer, Contributor, or Operator. This bypasses groups entirely and applies only to the specific app. Before a user can be invited, their account must exist. For more information, see [Editing App Details](/private-mendix-platform/admin-company/apps/#app-details).
 
 
 ### App Sharing
 
-An app can be shared with groups that do not own it. Sharing makes the app visible to those groups but grants no access. Members can then request access from the app's owner, who decides whether to grant it and with which role. For more infomration, see [Sharing the App with Selected User Groups](/private-mendix-platform/reference-guide/admin-company/#share).
+An app can be shared with groups that do not own it. Sharing makes the app visible to those groups but grants no access. Members can then request access from the app's owner, who decides whether to grant it and with which role. For more infomration, see [Sharing the App with Selected User Groups](/private-mendix-platform/admin-company/apps/#share).
 
 ## Managing Federated Users {#federated-users}
 
@@ -301,7 +301,7 @@ For users whose identity provider information is mapped onto their platform prof
 
 Users can also be provisioned before their first login, using SCIM, so that their accounts and group placement exist in advance.
 
-For information about configuring the identity provider connection, including OIDC and SAML setup, attribute mapping, and SCIM tokens, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/#identity--access).
+For information about configuring the identity provider connection, including OIDC and SAML setup, attribute mapping, and SCIM tokens, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/integrations/).
 
 ## Best Practices for Designing Your Access Model {#designing-your-access-model}
 

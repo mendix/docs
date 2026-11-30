@@ -20,7 +20,7 @@ Your resource roles determine what you can do to individual apps and namespaces.
 
 If you cannot reach an app you expect to reach, check your group memberships. You have access to an app if you are a member of the group that owns it, or of a group above that one in the hierarchy, or if the app's owner invited you directly.
 
-You can review your own profile, password, personal access tokens, and service credentials from your account page. See [Configuring Your User Profile and Settings](/private-mendix-platform/user-guide/#configuring-your-user-profile-and-settings). The **My Groups** section of the Private Mendix Platform home page shows a list of all the groups to which you belong.
+You can review your own profile, password, personal access tokens, and service credentials from your account page. See [Configuring Your User Profile and Settings](/private-mendix-platform/user-profile/). The **My Groups** section of the Private Mendix Platform home page shows a list of all the groups to which you belong.
 
 ## Managing Your Group Memberships
 
@@ -94,8 +94,8 @@ If you cannot deploy an app despite having a Developer or Operator role, the lik
 
 ## Finding Your Group's Apps and Content
 
-Apps owned by groups you belong to are listed on the **My Group Apps** page. See [My Group Apps](/private-mendix-platform/reference-guide/common/group-apps/).
+Apps owned by groups you belong to are listed on the **My Group Apps** page. See [My Group Apps](/private-mendix-platform/marketplace/).
 
-Marketplace content shared with your groups is listed on the **Group Content** page. See [Group Content](/private-mendix-platform/reference-guide/common/group-content/).
+Marketplace content shared with your groups is listed on the **Group Content** page. See [Group Content](/private-mendix-platform/marketplace/).
 
 Content which you have published yourself is listed on **My Content**, and you can share it with groups from there. See [Sharing Content with Groups](/private-mendix-platform/marketplace/#sharing).

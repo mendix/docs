@@ -318,6 +318,8 @@ The build pods do not read this secret; see [Azure DevOps Server Builds](/privat
 
 Developers open an app with **Edit in Studio Pro**. Private Mendix Platform gives Studio Pro the repository URL and the user's PAT; Studio Pro then does all Git work itself, directly against Azure DevOps Server. Studio Pro uses two Git clients, LibGit2Sharp (inside Studio Pro) and Git for Windows. Both must trust the server certificate, and both follow the setting **Edit** > **Preferences** > **Version control** > **Git** > **Enable Current Windows User Authentication for Git**. The setting is off by default and must match what your server offers.
 
+The standard and recommended setup is Windows authentication on the server (the IIS default) with **Enable Current Windows User Authentication for Git** selected, on machines joined to the domain. Developers then reach Git with their Windows account. Servers that offer Basic authentication only are supported as an exception, and Studio Pro then uses the user's PAT. Do not switch Windows authentication off only to make Studio Pro work.
+
 To find out what your server offers, request the collection URL without credentials and read the `WWW-Authenticate` header:
 
 ```text

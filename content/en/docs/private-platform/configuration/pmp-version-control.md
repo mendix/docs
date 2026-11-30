@@ -368,7 +368,7 @@ If opening the app fails, check the following messages. The Git output of Studio
 | --- | --- | --- |
 | *user canceled certificate check* | Windows does not trust the server certificate | Step 1 |
 | *SSL certificate problem: self-signed certificate* (in the Git log) | Git for Windows uses its own CA list | Step 2 |
-| *Git command line client has exited with code 128*, with *terminal prompts disabled* in the Git log | Git got a 401 and no credential | Windows authentication server: step 3. Basic-only server: clear the checkbox |
+| *Git command line client has exited with code 128*, with *terminal prompts disabled* in the Git log | Git got a 401 and no credential | Standard setup (Windows authentication): step 3. Exception (Basic-only server): clear the checkbox |
 | *too many redirects or authentication replays* | The checkbox is cleared and the server offers NTLM, so the PAT was answered with NTLM | Select the checkbox and set `http.emptyAuth true` |
 | *Git command line client has exited with code 128*, with *couldn't find remote ref refs/notes/mx_metadata* in the Git log | The repository was pushed with plain Git and has no Studio Pro notes yet; not an authentication error | Commit and push once from Studio Pro |
 | 401 or 403 after a successful connection | The Windows account is not the account of the PAT saved in Private Mendix Platform, or the user has no role with Git access on the app | Save a PAT of the Windows account; check the app role |

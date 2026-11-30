@@ -65,7 +65,7 @@ Give each integration its own account and its own narrowly scoped role rather th
 
 ### Sign-in and Lockout Behavior
 
-Session limits, automatic disabling of unused accounts, failed sign-in lockout, and lockout duration are platform-wide settings rather than per-account ones, and are configured by a system administrator. For more information, see [Preferences](/private-mendix-platform/admin-system/#preferences-1).
+Session limits, automatic disabling of unused accounts, failed sign-in lockout, and lockout duration are platform-wide settings rather than per-account ones, and are configured by a system administrator. For more information, see [Preferences](/private-mendix-platform/admin-system#preferences-1).
 
 ## Managing Roles
 
@@ -154,11 +154,11 @@ A group needs resources for its members' roles to act upon.
 
 #### Apps
 
-An app is owned by exactly one group. Assign or move ownership from the App Management page. Apps created through Mendix Studio Pro are owned by the Mendix root group on creation, so transfer ownership after creation if a different group should own them. See [Assigning the App to a New Owner](/private-mendix-platform/reference-guide/admin-company/#ownership).
+An app is owned by exactly one group. Assign or move ownership from the App Management page. Apps created through Mendix Studio Pro are owned by the Mendix root group on creation, so transfer ownership after creation if a different group should own them. See [Assigning the App to a New Owner](/private-mendix-platform/reference-guide/admin-company#ownership).
 
 #### Deployment Namespaces
 
-A namespace can be associated with several groups at once, so operational responsibility can be shared. The namespace's deployment purpose is configured on the namespace itself, in Cluster Manager, rather than on the association. See [Cluster Manager](/private-mendix-platform/reference-guide/admin-company/#cluster-manager).
+A namespace can be associated with several groups at once, so operational responsibility can be shared. The namespace's deployment purpose is configured on the namespace itself, in Cluster Manager, rather than on the association. See [Cluster Manager](/private-mendix-platform/reference-guide/admin-company#cluster-manager).
 
 {{% alert color="warning" %}}
 Unlike membership, namespace associations are not inherited. A group that owns an app and needs to deploy it must be associated with the target namespace itself.
@@ -168,7 +168,7 @@ If a team reports that they can build an app but not deploy it, verify that the 
 
 #### Marketplace Contents
 
-Components published to the PMP Marketplace are owned by the user who published them rather than by a group, and are shared with groups by their publisher. See [Sharing Content with Groups](/private-mendix-platform/user-guide/#sharing-content-with-groups). Administering Marketplace content is a platform role capability, and is documented in [Marketplace](/private-mendix-platform/reference-guide/admin-company/#marketplace).
+Components published to the PMP Marketplace are owned by the user who published them rather than by a group, and are shared with groups by their publisher. See [Sharing Content with Groups](/private-mendix-platform/user-guide/#sharing-content-with-groups). Administering Marketplace content is a platform role capability, and is documented in [Marketplace](/private-mendix-platform/reference-guide/admin-company#marketplace).
 
 ### Automating Group Assignment {#automating-group-assignment}
 
@@ -198,4 +198,4 @@ The Group Management page reports live figures for the number of groups, the num
 
 ## Auditing Access Changes
 
-Changes to user accounts are recorded in the platform activity log, along with app creation and deletion, package creation, and platform setting changes. Retention and logging level are configurable, and expired entries can be downloaded from the archive for audit purposes. See [Activity Logs](/private-mendix-platform/reference-guide/admin-company/#activity-logs).
+Changes to user accounts are recorded in the platform activity log, along with app creation and deletion, package creation, and platform setting changes. Retention and logging level are configurable, and expired entries can be downloaded from the archive for audit purposes. See [Activity Logs](/private-mendix-platform/reference-guide/admin-company#activity-logs).

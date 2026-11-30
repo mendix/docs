@@ -94,7 +94,7 @@ By default, the Build pipeline consists of the following steps:
 
 For Kubernetes CI, you can configure the pipeline to include additional steps after the pipeline is triggered, and before the build is completed. These additional steps can include webhook and REST calls, or manual approval for the build.
 
-The **Pipeline Type** section allows you to designate a pipeline as a main pipeline for all your apps, as well as create draft pipelines which you can use to test or run specific applications. If you designate a pipeline as **Draft**, you can specify the applications which should use the pipeline. For more information about configuring the pipelines, see [Configuring the Pipeline Type](#configuring-pipeline-type).
+The **Pipeline Type** section allows you to designate a pipeline as a main pipeline for all your apps, as well as create draft pipelines which you can use to test or run specific applications. If you designate a pipeline as **Draft**, you can specify the applications which should use the pipeline. For more information about configuring the pipelines, see [Configuring the Pipeline Type](/private-mendix-platform/admin-system/integrations/#configuring-pipeline-type).
 
 ### Configuring the Pipeline Type {#configuring-pipeline-type}
 
@@ -162,7 +162,7 @@ You can configure the pipeline to include additional steps after each default st
 
 You can also configure the pipeline to take into consideration the type of changes. Selecting the **Changes/updates to an app environment** check box allows you to bypass the deployment steps and instead simply restart the app in case of changes to the app environment (such as the app constants or the number of replicas).
 
-The **Pipeline Type** section allows you to designate a pipeline as a main pipeline for all your apps, as well as create draft pipelines which you can use to test or run specific applications. If you designate a pipeline as **Draft**, you can specify the applications which should use the pipeline, as well as the DTAP purpose (that is, whether it is used for Acceptance, Deployment, or Testing). For more information about configuring the pipelines, see [Configuring the Pipeline Type](#configuring-pipeline-type).
+The **Pipeline Type** section allows you to designate a pipeline as a main pipeline for all your apps, as well as create draft pipelines which you can use to test or run specific applications. If you designate a pipeline as **Draft**, you can specify the applications which should use the pipeline, as well as the DTAP purpose (that is, whether it is used for Acceptance, Deployment, or Testing). For more information about configuring the pipelines, see [Configuring the Pipeline Type](/private-mendix-platform/admin-system/integrations/#configuring-pipeline-type).
 
 ### Security
 

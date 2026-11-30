@@ -70,7 +70,7 @@ You can filter the results by the following properties:
 
 ## Webhooks {#webhooks}
 
-Webhooks allow you to send information about your licensed Mendix app deployed to Private Mendix Platform to an external app or workflow. You can use them to trigger a step in an automated [Build](/private-mendix-platform/reference-guide/admin/system/#build-steps) or [Deployment](/private-mendix-platform/reference-guide/admin/system/#deploy-steps) pipeline.
+Webhooks allow you to send information about your licensed Mendix app deployed to Private Mendix Platform to an external app or workflow. You can use them to trigger a step in an automated [Build](/private-mendix-platform/admin-system/integrations/#build-steps) or [Deployment](/private-mendix-platform/admin-system/integrations/#deploy-steps) pipeline.
 
 ### Creating a New Webhook {#setting-up}
 

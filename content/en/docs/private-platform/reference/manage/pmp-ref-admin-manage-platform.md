@@ -169,7 +169,7 @@ To find the Managed identity of the Private Mendix Platform pod, perform the fol
 
 In the **Webhooks** tab, you can view and manage your webhooks.
 
-Webhooks allow you to send information about your licensed Mendix app deployed to Private Mendix Platform to an external app or workflow. You can use them to trigger a step in an automated [Build](/private-mendix-platform/reference-guide/admin/system/#build-steps) or [Deployment](/private-mendix-platform/reference-guide/admin/system/#deploy-steps) pipeline.
+Webhooks allow you to send information about your licensed Mendix app deployed to Private Mendix Platform to an external app or workflow. You can use them to trigger a step in an automated [Build](/private-mendix-platform/admin-system/integrations/#build-steps) or [Deployment](/private-mendix-platform/admin-system/integrations/#deploy-steps) pipeline.
 
 Mendix provides webhooks to send project information about the following events:
 

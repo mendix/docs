@@ -84,5 +84,5 @@ nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
 
 To import content from a Content Delivery Network, follow these steps:
 
-1. Ensure that your system administrator has [configured the Marketplace import bundle URL](/private-mendix-platform/reference-guide/admin/system/#configure-import).
+1. Ensure that your system administrator has [configured the Marketplace import bundle URL](/private-mendix-platform/admin-system/preferences/#configure-import).
 2. In the **Import Content** > **Import from CDN** tab, view and download the available content items.

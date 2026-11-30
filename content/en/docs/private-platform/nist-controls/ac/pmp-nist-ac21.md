@@ -55,7 +55,7 @@ Customers should require app implementers and operators to make the data categor
 
 For more information, see the following documents:
 
-* Private Mendix Platform user identity and access integration (SAML/OIDC): [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/reference-guide/admin/system/#identity--access)
+* Private Mendix Platform user identity and access integration (SAML/OIDC): [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/integrations/#identity)
 * Mendix application security – user roles and module roles: [App Security](/refguide/app-security/)
 * Mendix entity data access rules (row-level and attribute-based security): [Mendix Entity Data Access](/refguide/security-overview/#entity-access)
 

@@ -36,7 +36,7 @@ Company admins can edit app details such as the app branding or ownership, team 
     * **Name** – The name of your app. This value should be meaningful, so that users can easily identify the app.
     * **Description** – An optional description of the application.
     * **App Logo** – A browser logo for your app. This value can only be adjusted by the app owner.
-* **Team Membership** – Invite users to join your app, or remove them from the app. Before you can invite a user, you must first configure their account on the [User Management](#users) page. 
+* **Team Membership** – Invite users to join your app, or remove them from the app. Before you can invite a user, you must first configure their account on the [User Management](/private-mendix-platform/admin-company/users/) page. 
     
     When adding a member, the dialog displays any roles inherited from groups. If the user is not a member of any groups, the dialog shows **NONE**.
 

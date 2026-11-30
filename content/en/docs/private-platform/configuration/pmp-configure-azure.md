@@ -28,7 +28,7 @@ If you have an Azure organization, you can set Azure as your CI System in **Swit
 * [Azure blob settings](#blob)
 * [S3 bucket settings](#bucket)
 
-Finally, you must also [register your Kubernetes cluster](/private-mendix-platform/reference-guide/admin/company/#cluster-manager).
+Finally, you must also [register your Kubernetes cluster](/private-mendix-platform/admin-company/deployment/).
 
 {{< figure src="/attachments/private-platform/pmp-cicd4.png" class="no-border" >}}
 

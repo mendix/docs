@@ -68,7 +68,7 @@ To manually upload a content bundle from your own computer, perform the followin
 
 1. Download the Marketplace Bundle with contents available in a zip file. If you do not have access to the bundle, contact your Mendix point of contact.
 2. Click **Upload Marketplace Bundle** to go to the **Import Content** > **Upload Marketplace Bundle** tab.
-3. Follow the steps described in [Company Administrators](/private-mendix-platform/reference-guide/admin/company/#manual-upload).
+3. Follow the steps described in [Company Administrators](/private-mendix-platform/admin-company/marketplace/#manual-upload).
 
 ##### Upgrading to Private Mendix Platform 2.8.2
 

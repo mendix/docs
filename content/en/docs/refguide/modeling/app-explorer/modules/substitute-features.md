@@ -8,9 +8,9 @@ weight: 35
 
 ## Introduction
 
-Add-on and solution modules will soon be deprecated. Other features and capabilities replace them, as described in this document.
+Add-on and solution modules will soon be deprecated <!-- Do we have a version when they are deprecated? -->. Other features and capabilities replace them, as described in this document.
 
-The following features and capabilities replace the deprecated add-on and solution module concepts:
+The following features and capabilities replace the deprecated add-on and solution module concepts: <!-- Do we want to be more specific than "future release"? -->
 
 1. Access control replacements:
 
@@ -28,7 +28,7 @@ The following features and capabilities replace the deprecated add-on and soluti
 
 ### Consumer
 
-If you consume an add-on module or use a solution template that contains solution modules, you can keep using and updating them throughout Mendix 12.
+If you consume an add-on module or use a solution template that contains solution modules, you can keep using and updating them throughout Mendix 12. <!-- What will happen afterwards? -->
 
 When your publisher provides an open version of the add-on module you are using, you can replace it in Mendix 11.18 and above. To do so, right-click the App Explorer and select **Import module package**.
 
@@ -38,7 +38,7 @@ Replacing an add-on module with an open module before Mendix 11.18 results in da
 
 ### Publisher
 
-If you publish an add-on module or a solution template that contains solution modules, you can continue exporting new versions throughout Mendix 11. From Mendix 12.0, you can no longer export new versions without converting the modules to regular open modules.
+If you publish an add-on module or a solution template that contains solution modules, you can continue exporting new versions throughout Mendix 11. From Mendix 12.0, you can no longer export new versions without converting the modules to regular open modules. <!-- How can they convert it and from what version? -->
 
 For more information, see the [Converting an Add-On or Solution Module to a Regular App Module](#convert-modules) section below.
 
@@ -48,7 +48,7 @@ For more information, see the [Converting an Add-On or Solution Module to a Regu
 
 Previously, an add-on module was distributed as an *.mxmodule* file. You sideloaded this file in Studio Pro, so the module was immutable for consumers.
 
-From Mendix 11.18, modules are automatically **Locked** when you import them. To change a locked module, consumers must explicitly unlock it. They must also confirm that they understand they may lose the publisher's support when they make changes to the module.
+In a future release, modules are automatically **Locked** when you import them. To change a locked module, consumers must explicitly unlock it. They must also confirm that they understand they may lose the publisher's support when they make changes to the module.
 
 To adopt the new feature, no action is required. When consumers import a regular app module, it is automatically imported in the **Locked** state.
 
@@ -58,10 +58,10 @@ Previously, an add-on module hid all documents that were not marked as **Usable*
 
 In a future release, publishers can mark documents as **Private**. Private documents are hidden by default, like hidden files on your operating system. You can unhide and inspect them. The counterpart to private documents is the **Setup** node, where a publisher can indicate the public API of their module. This covers a wider range of document types than the **Usable** concept supported.
 
-To adopt the new feature, change the module type from **Add-on** to **App module**. Studio Pro then automatically marks all documents that were not specifically marked as **Usable** as **Private**. For the other documents, Mendix recommends adding shortcuts in the **Setup** node for the entry points of your module.
+To adopt the new feature, change the module type from **Add-on** to **App module** <!-- How can they convert it and from what version? -->. Studio Pro then automatically marks all documents that were not specifically marked as **Usable** as **Private**. For the other documents, Mendix recommends adding shortcuts in the **Setup** node for the entry points of your module. <!-- How can they do that? They can't action on it now. -->
 
 #### Changing from Hidden Implementation to Visible Implementation
 
 Previously, an add-on module hid the implementation of **Usable** documents, and documents not marked as **Usable** were not shown at all. In future releases, the implementation of all documents is visible. Consumers have limited discoverability of **Private** documents, but they can ultimately see everything.
 
-To adopt the new feature, if hiding certain internals is essential for your use case, Mendix recommends rewriting this logic in Java and including it as a library. Compiled Java can still be decompiled, and AI tools make this easy. A library raises the barrier to inspecting your logic, but it does not protect it.
+If hiding certain internals is essential for your use case, Mendix recommends rewriting this logic in Java and including it as a library. Compiled Java can still be decompiled. A library raises the barrier to inspecting your logic, but it does not protect it.

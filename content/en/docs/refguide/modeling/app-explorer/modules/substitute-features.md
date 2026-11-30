@@ -14,21 +14,21 @@ The following features and capabilities replace the deprecated add-on and soluti
 
 1. Access control replacements:
 
-    1. Private documents and domain model elements (available from Mendix 11.18 and above) – Publishers can mark documents, entities, attributes, and associations as **Private**. Private elements cannot be referenced from outside the module, and a consistency error occurs if they are (will be available in a Mendix 11.18 patch release). Private elements are hidden by default, though consumers can toggle to inspect them. Solution modules receive an exception so core functionality works.
-    2. Module lock (available from Mendix 11.18 and above) – All document implementations are visible instead of completely hidden. To prevent accidental edits, modules are imported as **Locked** by default. Consumers must explicitly unlock them to modify them.
+    1. Private documents and domain model elements *(available in Mendix 11.18 and above)* – Publishers can mark documents, entities, attributes, and associations as **Private**. Private elements cannot be referenced from outside the module, and a consistency error occurs if they are *(will be available in a Mendix 11.18 patch release)*. Private elements are hidden by default, though consumers can toggle to inspect them. Solution modules receive an exception so core functionality works.
+    2. Module lock *(available in Mendix 11.18 and above)* – All document implementations are visible instead of completely hidden. To prevent accidental edits, modules are imported as **Locked** by default. Consumers must explicitly unlock them to modify them.
 
-2. Replacement for the **USE_ME** folder (available from Mendix 11.16 and above) – The **Setup** node is a formal replacement for the **USE_ME** folder. Publishers can use the **Setup** node to add shortcuts to documents that form the public API of their module.
+2. Replacement for the **USE_ME** folder *(available in Mendix 11.16 and above)* – The **Setup** node is a formal replacement for the **USE_ME** folder. Publishers can use the **Setup** node to add shortcuts to documents that form the public API of their module. For more information on the **Setup** node, see [Setup](/refguide/setup/).
 
 3. Module integrity and updates:
 
-    1. Retaining customizations on update (available in Mendix LTS 11.12.3) – When you update a Marketplace module, a merge algorithm with conflict resolution automatically retains consumer customizations instead of overwriting them. Entities that publishers rename no longer cause data loss.
-    2. Module integrity check (future release) – An integrity check validates whether the current state of a module is still the same as the original package, provided that the original package is available for comparison. The check ignores the modifications that Studio Pro makes to the module when converting it to newer versions.
+    1. Retaining customizations on update *(available in Mendix LTS version 11.12 patch versions 3 and above)* – When you update a Marketplace module, a merge algorithm with conflict resolution automatically retains consumer customizations instead of overwriting them. Entities that publishers rename no longer cause data loss.
+    2. Module integrity check *(future release)* – An integrity check validates whether the current state of a module is still the same as the original package, provided that the original package is available for comparison. The check ignores the modifications that Studio Pro makes to the module when converting it to newer versions.
 
 ## Migration Steps and Dependencies
 
 ### Consumer
 
-If you consume an add-on module or use a solution template that contains solution modules, you can keep using and updating them throughout Mendix 12. 
+If you consume an add-on module or use a solution that contains solution modules, you can keep using and updating them throughout Mendix 12. 
 
 When your publisher provides an open version (a regular app module) of the add-on module you are using, you can replace it in Mendix 11.18 and above. To do so, right-click the App Explorer and select **Import module package**.
 
@@ -38,7 +38,7 @@ Replacing an add-on module with an app module before Mendix 11.18 results in dat
 
 ### Publisher
 
-If you publish an add-on module or a solution template that contains solution modules, you can continue exporting new versions throughout Mendix 11. From Mendix 12, you can no longer export new versions without converting the modules to regular open modules. 
+If you publish an add-on module or a solution template that contains solution modules, you can continue exporting new versions throughout Mendix 11. From Mendix 12, you can no longer export new versions without converting them to app modules. 
 
 For more information, see the [Converting an Add-On or Solution Module to a Regular App Module](#convert-modules) section below.
 
@@ -54,7 +54,7 @@ Replacing an add-on module with an app module before Mendix 11.18 results in dat
 
 Previously, an add-on module was distributed as an *.mxmodule* file. You sideloaded this file in Studio Pro, so the module was immutable for consumers.
 
-In a future release, modules are automatically **Locked** when you import them. To change a locked module, consumers must explicitly unlock it. They must also confirm that they understand they may lose the publisher's support when they make changes to the module.
+In Mendix 11.18 and above, modules are automatically **Locked** when you import them. To change a locked module, consumers must explicitly unlock it. They must also confirm that they understand they may lose the publisher's support when they make changes to the module.
 
 To adopt the new feature, no action is required. When consumers import a regular app module, it is automatically imported in the **Locked** state.
 
@@ -62,9 +62,9 @@ To adopt the new feature, no action is required. When consumers import a regular
 
 Previously, an add-on module hid all documents that were not marked as **Usable**. For a small set of document types (like microflows), the publisher could mark them as **Usable**. The consumer then saw only the signature (parameters and return type), while the implementation stayed hidden.
 
-In a future release, publishers can mark documents as **Private**. Private documents are hidden by default, like hidden files on your operating system. You can unhide and inspect them. The counterpart to private documents is the **Setup** node, where a publisher can indicate the public API of their module. This covers a wider range of document types than the **Usable** concept supported.
+In Mendix 11.18 and above, publishers can mark documents as **Private**. Private documents are hidden by default, like hidden files on your operating system. You can unhide and inspect them. The counterpart to private documents is the **Setup** node, where a publisher can indicate the public API of their module. This covers a wider range of document types than the **Usable** concept supported.
 
-To adopt the new feature, change the module type from **Add-on** to **App module**. Studio Pro then automatically marks all documents that were not specifically marked as **Usable** as **Private**. For the other documents, Mendix recommends adding shortcuts in the **Setup** node for the entry points of your module. For more information on the Setup node, see [Setup](/refguide/setup/).
+To adopt the new feature, change the module type from **Add-on** to **App module**. Studio Pro then automatically marks all documents that were not specifically marked as **Usable** as **Private**. For the other documents, Mendix recommends adding shortcuts in the **Setup** node for the entry points of your module. 
 
 #### Changing from Hidden Implementation to Visible Implementation
 

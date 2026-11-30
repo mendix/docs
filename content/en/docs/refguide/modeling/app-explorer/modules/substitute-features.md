@@ -8,7 +8,7 @@ weight: 35
 
 ## Introduction
 
-Add-on and solution modules will be deprecated as of Mendix 11.18 and will be removed as of Mendix 13. Other features and capabilities replace them, as described in this document.
+Add-on and solution modules is deprecated as of Mendix 11.18 and will be removed as of Mendix 13. Other features and capabilities replace them, as described in this document.
 
 The following features and capabilities replace the deprecated add-on and solution module concepts: 
 
@@ -21,7 +21,7 @@ The following features and capabilities replace the deprecated add-on and soluti
 
 3. Module integrity and updates:
 
-    1. Retaining customizations on update (already available) – When you update a Marketplace module, a merge algorithm with conflict resolution automatically retains consumer customizations instead of overwriting them. Entities that publishers rename no longer cause data loss.
+    1. Retaining customizations on update (available in Mendix LTS 11.12.3) – When you update a Marketplace module, a merge algorithm with conflict resolution automatically retains consumer customizations instead of overwriting them. Entities that publishers rename no longer cause data loss.
     2. Module integrity check (future release) – An integrity check validates whether the current state of a module is still the same as the original package, provided that the original package is available for comparison. The check ignores the modifications that Studio Pro makes to the module when converting it to newer versions.
 
 ## Migration Steps and Dependencies

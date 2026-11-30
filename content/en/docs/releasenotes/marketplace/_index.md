@@ -17,4 +17,4 @@ The Marketplace release notes cover changes made to the following:
 * [APD](/releasenotes/marketplace/apd/)
 * [ATS](/releasenotes/marketplace/ats/)
 * [Marketplace Services](/releasenotes/marketplace-services/)
-* [Adapt and Extend Siemens Xcelerator](/releasenotes/xcelerator/)
+* [Adapt and Extend Siemens Xcelerator](/releasenotes/marketplace/xcelerator/)

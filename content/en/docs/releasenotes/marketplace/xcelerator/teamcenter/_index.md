@@ -1,7 +1,7 @@
 ---
 title: "Teamcenter Release Notes"
 linktitle: "Teamcenter"
-url: /releasenotes/teamcenter/
+url: /releasenotes/marketplace/teamcenter/
 weight: 45
 description: "Release notes for Teamcenter Connector and Teamcenter Extension, grouped by major version, with details on new features, improvements, fixes, and breaking changes."
 cascade:
@@ -10,5 +10,5 @@ cascade:
 
 The Teamcenter release notes cover changes made to the following:
 
-* [Teamcenter Connector](/releasenotes/teamcenter-connector/)
+* [Teamcenter Connector](/releasenotes/marketplace/teamcenter-connector/)
 * [Teamcenter Extension](/releasenotes/teamcenter-extension/)

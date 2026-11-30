@@ -25,7 +25,7 @@ Private Mendix Platform includes the following default resource roles:
 
 * **Owner** - Has full control of an app, including transferring ownership, inviting team members, and assigning their roles. 
 
-    This role is automatically granted to the user that created the app. It cannot be granted manually, except by transfering ownership of the app to a new owner. For more information, see [Assigning the App to a New Owner](/private-mendix-platform/reference-guide/admin-company/#ownership).
+    This role is automatically granted to the user that created the app. It cannot be granted manually, except by transfering ownership of the app to a new owner. For more information, see [Assigning the App to a New Owner](/private-mendix-platform/admin-company/apps/#ownership).
 
 * **Developer** - Has the complete development and operations set; can change the app's source and deploy it.
 * **Contributor** - Development only; can change the app's source but cannot deploy it.
@@ -233,7 +233,7 @@ An app is owned by one group and one user within it. Members of the owning group
 {{% alert color="info" %}}
 Apps created through Mendix Studio Pro are owned by the Mendix root group. Ownership is assigned to the root group on creation rather than to the group the creating developer belongs to. An app left in this state is reachable by everyone holding a resource role in the root group, and by nobody further down the hierarchy.
 
-Because of that, you should transfer ownership to the group that should hold it as a routine step after creating an app from Studio Pro. See [Assigning the App to a New Owner](/private-mendix-platform/reference-guide/admin-company/#ownership).
+Because of that, you should transfer ownership to the group that should hold it as a routine step after creating an app from Studio Pro. See [Assigning the App to a New Owner](/private-mendix-platform/admin-company/apps/#ownership).
 {{% /alert %}}
 
 #### Deployment Namespaces

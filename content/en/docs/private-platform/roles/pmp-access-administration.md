@@ -65,7 +65,7 @@ Give each integration its own account and its own narrowly scoped role rather th
 
 ### Sign-in and Lockout Behavior
 
-Session limits, automatic disabling of unused accounts, failed sign-in lockout, and lockout duration are platform-wide settings rather than per-account ones, and are configured by a system administrator. For more information, see [Preferences](/private-mendix-platform/admin-system/#preferences-1).
+Session limits, automatic disabling of unused accounts, failed sign-in lockout, and lockout duration are platform-wide settings rather than per-account ones, and are configured by a system administrator. For more information, see [Preferences](/private-mendix-platform/admin-system/preferences/).
 
 ## Managing Roles
 
@@ -154,11 +154,11 @@ A group needs resources for its members' roles to act upon.
 
 #### Apps
 
-An app is owned by exactly one group. Assign or move ownership from the App Management page. Apps created through Mendix Studio Pro are owned by the Mendix root group on creation, so transfer ownership after creation if a different group should own them. See [Assigning the App to a New Owner](/private-mendix-platform/reference-guide/admin-company/#ownership).
+An app is owned by exactly one group. Assign or move ownership from the App Management page. Apps created through Mendix Studio Pro are owned by the Mendix root group on creation, so transfer ownership after creation if a different group should own them. See [Assigning the App to a New Owner](/private-mendix-platform/admin-company/apps/#ownership).
 
 #### Deployment Namespaces
 
-A namespace can be associated with several groups at once, so operational responsibility can be shared. The namespace's deployment purpose is configured on the namespace itself, in Cluster Manager, rather than on the association. See [Cluster Manager](/private-mendix-platform/reference-guide/admin-company/#cluster-manager).
+A namespace can be associated with several groups at once, so operational responsibility can be shared. The namespace's deployment purpose is configured on the namespace itself, in Cluster Manager, rather than on the association. See [Cluster Manager](/private-mendix-platform/admin-company/deployment/).
 
 {{% alert color="warning" %}}
 Unlike membership, namespace associations are not inherited. A group that owns an app and needs to deploy it must be associated with the target namespace itself.

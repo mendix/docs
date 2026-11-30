@@ -119,7 +119,7 @@ The Helmfile installation does not support installing or upgrading the Mendix Op
 
 ### ServiceAccount Token Automount for Maia Integration
 
-If you plan to use Maia AppGen and LLM gateway integration, you must configure the Operator to automount ServiceAccount tokens for Mendix app pods. Maia AppGen requires automounting in order to communicate with Mendix applications through the Kubernetes API. Without this setting, the application pods will not have the necessary ServiceAccount token to authenticate API calls.
+If you plan to use Maia AppGen and LLM gateway integration, you must configure the Operator to automount ServiceAccount tokens for Mendix app pods. Private Mendix Platform runs as a Mendix app and uses its ServiceAccount token to write the Maia configuration Secrets through the Kubernetes API. Without this setting, saving the Maia settings fails with *Failed to update. Check error logs.*
 
 ```yaml
 operator_config:
@@ -307,6 +307,18 @@ mx-privatecloud:
 
 maia-appgen:
   enable: false
+  image:
+    name: "maia/maia-appgen"
+    tag: "0.39.5"
+  env:
+    - name: MXASSIST_COPILOT_MXID3_URL
+      value: "https://pmp.example.com/oidc/"
+
+maia-llm-gateway:
+  enable: false
+  image:
+    name: "maia/maia-llm-gateway"
+    tag: "0.15.6"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"

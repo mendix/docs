@@ -65,7 +65,7 @@ Give each integration its own account and its own narrowly scoped role rather th
 
 ### Sign-in and Lockout Behavior
 
-Session limits, automatic disabling of unused accounts, failed sign-in lockout, and lockout duration are platform-wide settings rather than per-account ones, and are configured by a system administrator. For more information, see [Preferences](/private-mendix-platform/reference-guide/admin/system/#preferences-1).
+Session limits, automatic disabling of unused accounts, failed sign-in lockout, and lockout duration are platform-wide settings rather than per-account ones, and are configured by a system administrator. For more information, see [Preferences](/private-mendix-platform/admin-system/#preferences-1).
 
 ## Managing Roles
 

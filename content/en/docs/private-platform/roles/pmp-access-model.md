@@ -301,7 +301,7 @@ For users whose identity provider information is mapped onto their platform prof
 
 Users can also be provisioned before their first login, using SCIM, so that their accounts and group placement exist in advance.
 
-For information about configuring the identity provider connection, including OIDC and SAML setup, attribute mapping, and SCIM tokens, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/reference-guide/admin/system/#identity--access).
+For information about configuring the identity provider connection, including OIDC and SAML setup, attribute mapping, and SCIM tokens, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/#identity--access).
 
 ## Best Practices for Designing Your Access Model {#designing-your-access-model}
 

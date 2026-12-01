@@ -45,7 +45,7 @@ On native pages, images are shown with the **Image** widget, which is part of th
 * If the SVG has only one of them, the other is calculated from the aspect ratio of the `viewBox`.
 * If the SVG has neither, the width and height of the `viewBox` are used.
 
-Make sure the root `<svg>` element has a `viewBox`, or both `width` and `height`. Otherwise, the widget cannot determine the size of the SVG and does not show it.
+If the root `<svg>` element has neither a `viewBox` nor `width` and `height`, the widget cannot determine the size of the SVG and does not show it. Always include a `viewBox`.
 
 If the root `<svg>` element has `width` and `height` as well as a `viewBox`, make sure they have the same values as the width and height of the `viewBox`, or remove `width` and `height`. Otherwise, the drawing is shown at the size of the `viewBox` in the top-left corner of the image, instead of filling it.
 
@@ -75,9 +75,9 @@ You can change the size of an SVG in two ways:
 When you size an SVG with a class, follow these guidelines:
 
 * Set both `width` and `height` as numbers. If you set only one of them, the SVG keeps its default size. Percentage values, such as `"50%"`, are not supported.
-* Use the same aspect ratio as the default size of the SVG. For the example SVG above, 200 × 60 and 50 × 15 work as expected. If the aspect ratio is different, the widget does not keep the width you set.
+* Use the same aspect ratio as the default size of the SVG. For the example SVG above, 200 × 60 works as expected. If the aspect ratio is different, the image can take up the full width of its container instead of the width you set.
 
-{{% alert color="info" %}}Apps created in older versions of Studio Pro can still contain the **Static image** widget. Its **Width** and **Height** properties are not supported on native mobile pages. You can convert it to an **Image** widget through the context menu of the widget.{{% /alert %}}
+{{% alert color="info" %}}Apps created in older versions of Studio Pro can still contain the [Static Image](/refguide/image/) widget. Its **Width** and **Height** properties are not supported on native mobile pages. You can convert it to an **Image** widget through the context menu of the widget.{{% /alert %}}
 
 #### Icons {#sizing-icons}
 
@@ -107,7 +107,7 @@ Here is how an SVG with the `fill` property looks:
 
 Colors set in the SVG file always take priority over colors set in a class. SVGs exported from design tools, such as logos, often have a `fill` attribute on every element. In that case, setting `fill` in a class has no visible effect. To make the color of such an SVG configurable, remove the `fill` (and `stroke`) attributes from the elements you want to recolor, including the root `<svg>` element. Elements without a color are drawn in black by default.
 
-Because one `fill` value applies to every element without its own color, a class can give an SVG a single color only. To use a different color per element, keep those colors in the SVG file, or create a separate SVG for each color variant.
+A class applies one `fill` color to every element that has no fill of its own. To give elements different colors, keep those colors in the SVG file, use `currentColor` as described below, or create a separate SVG for each color variant.
 
 You can also set `color` on the `image` element. It is used as the `fill` when `fill` is not set, and as the value of `currentColor` in the SVG. To recolor only some elements, set `fill="currentColor"` on those elements in the SVG file.
 
@@ -145,12 +145,12 @@ This example shows the same logo SVG at two sizes and in two colors, using the *
     * Make sure the root `<svg>` element has a `viewBox`.
     * Remove the `fill` attributes from the elements you want to recolor, and from the root `<svg>` element.
 
-    After these changes, the SVG looks similar to this (path data shortened):
+    After these changes, the SVG looks like this:
 
     ```svg
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">
-        <path d="M10 10h40v40H10z..."/>
-        <path d="M70 15h120v30H70z..."/>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30">
+        <rect x="0" y="0" width="30" height="30"/>
+        <circle cx="85" cy="15" r="15"/>
     </svg>
     ```
 
@@ -214,7 +214,7 @@ export const PluggableWidget = () => (
 );
 ```
 
-If you want to use SVG elements directly in your pluggable widget, see the [react-native-svg](https://github.com/react-native-community/react-native-svg) library.
+If you want to use SVG elements directly in your pluggable widget, see the [react-native-svg](https://github.com/software-mansion/react-native-svg) library.
 
 ## Adding Custom Fonts to Native Apps {#adding-fonts}
 

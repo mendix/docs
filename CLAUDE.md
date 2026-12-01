@@ -121,7 +121,7 @@ Hugo shortcodes start with `{{`. Some common ones:
   {{% /alert %}}
   ```
 
-* `icon` – Inline SVG icons (`name` required, optional `color`). Choose `name` from the file names in `static/mx-icons`, without `.svg`. Show an icon in parentheses after its bold tooltip text, like this:
+* `icon` – Inline SVG icons (`name` required, optional `color`). Choose `name` from the file names in `static/mx-icons`, without `.svg`. For common icons and their standard tooltips, see `content/en/docs/community-tools/contribute-to-mendix-docs/icon-demo.md`. Show an icon in parentheses after its bold tooltip text, like this:
 
   ```md
   Click **Delete** ({{< icon name="trash-can" >}}).

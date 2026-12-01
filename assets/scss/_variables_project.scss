@@ -58,24 +58,68 @@ $info-10: $data-deep-blue-700;
 
 // Semantic tokens are the source of truth for app styling. Use these in component styles.
 // Compatibility aliases remain only for Docsy/Bootstrap and other third-party integrations.
-$color-surface-page: $gray-200;
-$color-surface-subtle: $gray-100;
-$color-surface-hero: $gray-300;
-$color-surface-hero-inverse: $main-brand-teal;
-$color-surface-panel: $white;
-$color-surface-feedback: $main-brand-interactive-coral;
-$color-surface-feedback-hover: $data-turquoise-400;
-$color-surface-inline-code: rgba($info-7, 0.09);
-$color-text-primary: $primary;
-$color-text-secondary: $main-deep-blue-650;
-$color-text-inverse: $white;
-$color-text-muted: $info-10;
-$color-border-default: $gray-border;
-$color-border-subtle: $gray-600;
-$color-accent: $main-brand-light-petrol;
-$color-link: $info-7;
-$color-link-hover: $info-9;
-$color-link-visited: $main-deep-blue-900;
+// Light and dark values for the semantic tokens. Each token is emitted as a CSS custom property
+// (see _styles_project.scss), so the .theme-dark class switches the values at runtime.
+$color-theme-light: (
+  "surface-page": $gray-200,
+  "surface-subtle": $gray-100,
+  "surface-hero": $gray-300,
+  "surface-hero-inverse": $main-brand-teal,
+  "surface-panel": $white,
+  "surface-feedback": $main-brand-interactive-coral,
+  "surface-feedback-hover": $data-turquoise-400,
+  "surface-inline-code": rgba($info-7, 0.09),
+  "text-primary": $primary,
+  "text-secondary": $main-deep-blue-650,
+  "text-inverse": $white,
+  "text-muted": $info-10,
+  "border-default": $gray-border,
+  "border-subtle": $gray-600,
+  "accent": $main-brand-light-petrol,
+  "link": $info-7,
+  "link-hover": $info-9,
+  "link-visited": $main-deep-blue-900,
+);
+
+$color-theme-dark: (
+  "surface-page": $main-deep-blue-900,
+  "surface-subtle": $main-deep-blue-850,
+  "surface-hero": $main-deep-blue-875,
+  "surface-hero-inverse": $main-brand-teal,
+  "surface-panel": $main-deep-blue-800,
+  "surface-feedback": $main-brand-interactive-coral,
+  "surface-feedback-hover": $data-turquoise-400,
+  "surface-inline-code": rgba($main-brand-white, 0.09),
+  "text-primary": $main-brand-white,
+  "text-secondary": $main-deep-blue-300,
+  "text-inverse": $white,
+  "text-muted": $data-deep-blue-400,
+  "border-default": $main-deep-blue-650,
+  "border-subtle": $main-deep-blue-600,
+  "accent": $main-brand-light-petrol,
+  "link": $data-interactive-coral-400,
+  "link-hover": $main-bold-green-400,
+  "link-visited": $main-bold-green-500,
+);
+
+$color-surface-page: var(--color-surface-page);
+$color-surface-subtle: var(--color-surface-subtle);
+$color-surface-hero: var(--color-surface-hero);
+$color-surface-hero-inverse: var(--color-surface-hero-inverse);
+$color-surface-panel: var(--color-surface-panel);
+$color-surface-feedback: var(--color-surface-feedback);
+$color-surface-feedback-hover: var(--color-surface-feedback-hover);
+$color-surface-inline-code: var(--color-surface-inline-code);
+$color-text-primary: var(--color-text-primary);
+$color-text-secondary: var(--color-text-secondary);
+$color-text-inverse: var(--color-text-inverse);
+$color-text-muted: var(--color-text-muted);
+$color-border-default: var(--color-border-default);
+$color-border-subtle: var(--color-border-subtle);
+$color-accent: var(--color-accent);
+$color-link: var(--color-link);
+$color-link-hover: var(--color-link-hover);
+$color-link-visited: var(--color-link-visited);
 
 $success-1: $main-green-100;
 $success-2: $main-green-200;
@@ -154,17 +198,18 @@ $custom-theme-colors: (
 // UI element colors
 
 $border-color: $main-interactive-blue-700;
-$td-sidebar-bg-color: $white;
+$td-sidebar-bg-color: $color-surface-panel;
 
 // Background colors for the sections on home page etc. It is a paint by number system, starting at 0, where the number is taken from the shortcode's ordinal
 // if not provided by the user.
 // These colors are all part of the theme palette, but the mix is fairly random to create variation. This can be overridden by the project if needed.
 // Keep the legacy Docsy box-color loop, but anchor it to semantic-first values rather than app-specific alias usage.
-$td-box-colors: $color-surface-hero-inverse, $color-text-primary, $color-text-secondary, $color-link, $color-accent, $color-border-subtle, $success-7, $warning-6, $color-surface-hero-inverse, $danger-5, $color-text-primary, $color-text-secondary, !default;
+// Docsy and Bootstrap run Sass color functions on these values at build time, so they must stay literal colors.
+$td-box-colors: $main-brand-teal, $primary, $main-deep-blue-650, $info-7, $main-brand-light-petrol, $gray-600, $success-7, $warning-6, $main-brand-teal, $danger-5, $primary, $main-deep-blue-650, !default;
 
 
-$link-color: $color-link;
-$link-hover-color: $color-link-hover;
+$link-color: $info-7;
+$link-hover-color: $info-9;
 
 // Fonts
 

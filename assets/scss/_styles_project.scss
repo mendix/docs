@@ -6,6 +6,21 @@
 @import "badge";
 @import "numbered-headings";
 
+// Light colors are the fallback. The theme script adds .theme-dark, which is dark by default.
+:root {
+    color-scheme: light;
+    @each $name, $value in $color-theme-light {
+        --color-#{$name}: #{$value};
+    }
+}
+
+.theme-dark {
+    color-scheme: dark;
+    @each $name, $value in $color-theme-dark {
+        --color-#{$name}: #{$value};
+    }
+}
+
 body {
     color: $color-text-primary; // Set base text color for body
 }
@@ -214,6 +229,11 @@ body {
     ul ol, ul ul, ol ul {
         padding-left: 2rem; // NK - decrease indent
     }
+}
+
+// Style links (unvisited) with the theme token, excluding buttons and left sidebar links
+a:not(.btn):not(.td-sidebar-link) {
+    color: $color-link;
 }
 
 // Style visited links but exclude buttons, left sidebar, and card text
@@ -650,7 +670,7 @@ img {
          gap: 0.5rem;
          flex-wrap: wrap;
          background-color: $color-surface-subtle;
-         color: rgba($color-text-primary, 0.7);
+         color: color-mix(in srgb, var(--color-text-primary) 70%, transparent);
          font-size: 0.75rem;
          text-align: center;
          border-top: 1px solid $color-border-default;
@@ -662,7 +682,7 @@ img {
    }
     
    .mx-footer__link {
-         color: rgba($color-text-primary, 0.7);
+         color: color-mix(in srgb, var(--color-text-primary) 70%, transparent);
          text-decoration: none;
          white-space: nowrap;
          border-radius: 0.125rem;

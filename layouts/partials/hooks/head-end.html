@@ -1,3 +1,14 @@
+<!-- Olu: Sets theme-dark before first paint. Dark is the default. Light applies only when the OS is set to light. mx-dock and the page CSS both read this class. -->
+<script>
+(function () {
+  var mq = window.matchMedia('(prefers-color-scheme: light)');
+  function syncTheme() {
+    document.documentElement.classList.toggle('theme-dark', !mq.matches);
+  }
+  syncTheme();
+  mq.addEventListener('change', syncTheme);
+})();
+</script>
 <!-- Olu: Added analytics as defined by Marketing/Legal. Read more here: https://github.com/mendix-web/mendix-analytics-package. You need access from the Mendix Web team -->
 {{- if and (eq hugo.Environment "production") (not .Params.disable_usercentrics) -}}
 <script src="https://assets.adobedtm.com/5dfc7d97c6fb/f76097206fad/launch-a8be6e5af390.min.js" async></script> {{- end -}}

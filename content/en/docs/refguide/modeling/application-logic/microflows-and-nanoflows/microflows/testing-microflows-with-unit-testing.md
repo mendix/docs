@@ -59,7 +59,7 @@ This section describes how to create testflows for the sample microflow describe
 
 To create a testflow for the **Promote** microflow, follow these steps:
 
-1. In the App Explorer, expand **MyFirstModule**, right-click the **Testing** node, and then click **Add testflow**.
+1. In the App Explorer, right-click **MyFirstModule**, and then click **Add other** > **Testflow**.
 2. In the **Name** field, enter *PromoteEmployeeToMedior*.
 3. In the **PromoteEmployeeToMedior** testflow, add a new **Create object** activity for the **Employee** entity with the following members:
     * **Name** – *'John'*
@@ -70,7 +70,7 @@ To create a testflow for the **Promote** microflow, follow these steps:
     * **Failure result expression** – *'Expected employee level to be Medior. Actual value: ' + getCaption($NewEmployee/Level)*
 6. Right-click the **Assert** activity, select **Edit caption**, and then enter *Promoted to Medior?* for the new caption.
 7. Connect the activities from the start event to the end event.
-8. In the **Testing** node, duplicate the **PromoteEmployeeToMedior** testflow twice, and then rename the new testflows in the following way:
+8. In the App Explorer, duplicate the **PromoteEmployeeToMedior** testflow twice, and then rename the new testflows in the following way:
     * *PromoteEmployeeToSenior*
     * *EmployeeStillSenior*
 9. In the **PromoteEmployeeToSenior** testflow:

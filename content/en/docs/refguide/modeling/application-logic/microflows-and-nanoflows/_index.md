@@ -61,7 +61,6 @@ Testflows test the logic of your app. You build a testflow in the same way as a 
 
 Testflows differ from microflows in the following ways:
 
-* You create testflows in the **Testing** node of a module.
 * A testflow cannot have parameters and does not return a value.
 * You do not call a testflow from your app. Instead, you run testflows from the **Test Runner** pane in Studio Pro.
 

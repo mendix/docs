@@ -18,10 +18,10 @@ Testflows are available in Studio Pro 11.18 and above.
 
 ## Creating a Testflow {#create}
 
-You can only create testflows in the **Testing** node of a module. To create a testflow, follow these steps:
+To create a testflow, follow these steps:
 
-1. In the [App Explorer](/refguide/app-explorer/), expand the module where you want to add the testflow.
-2. Right-click the **Testing** node and select **Add testflow**.
+1. In the [App Explorer](/refguide/app-explorer/), right-click the module or folder where you want to add the testflow.
+2. Select **Add other** > **Testflow**.
 3. Enter a name for the testflow and click **OK**.
 
 The testflow opens in the editor, and the **Test Runner** pane shows the new testflow.
@@ -53,6 +53,13 @@ You run testflows from the [Test Runner](/refguide/test-runner/) pane. To open t
 You can run all testflows in your app, or only the testflows and modules you select. Studio Pro runs the testflows one at a time. Each testflow runs in a dedicated runtime with its own in-memory database, so testflows do not affect each other or the data of your app. If your app is running locally, Studio Pro asks you to confirm before it stops the app to run the tests.
 
 Testflows run without a user session, as the system user.
+
+## Best Practices {#best-practices}
+
+Follow these best practices when you create testflows:
+
+* Keep logic out of your tests. A test that contains complex logic can contain errors itself, and it is harder to understand.
+* Start with many small tests and only a few tests that cover a full business flow.
 
 ## Pipelines and Deployment {#pipelines-deployment}
 

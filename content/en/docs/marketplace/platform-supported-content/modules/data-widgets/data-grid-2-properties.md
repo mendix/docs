@@ -404,10 +404,10 @@ This is a text template that sets the value exported for this column when data i
 
 This sets the cell type used for the column's values when data is exported to Excel. The following options are available:
 
-* **Default** (default): for attribute columns, the value is exported with the type and formatting of the attribute. Numbers are exported as numeric cells with the same decimals and digit grouping as in the grid, dates use the attribute's custom date pattern (or the date format of the app's language, without the time, when no custom pattern is set), and Boolean values are exported as Boolean cells. For custom content columns, the **Export value** is exported as text.
-* **Number**: the value is exported as a numeric cell, using **Export number format** if set. For custom content columns, the **Export value** is converted to a number; if it is not a valid number, it is exported as text.
-* **Date**: the value is exported as a date cell, using **Export date format** if set. If the format has no time part, the time is removed. For custom content columns, the **Export value** is converted to a date; if it is not a valid date, it is exported as text.
-* **Boolean**: the value is exported as a Boolean cell. For custom content columns, an **Export value** of `true`, `yes`, or `1` is exported as TRUE, and `false`, `no`, or `0` as FALSE; other values are exported as text.
+* **Default** (default) – For attribute columns, the value is exported with the type and formatting of the attribute. Numbers are exported as numeric cells with the same decimals and digit grouping as they have in the grid. Dates use the attribute's custom date pattern (or the date format of the app's language, without the time, when no custom pattern is set). Boolean values are exported as Boolean cells. For custom content columns, the **Export value** is exported as text.
+* **Number** – The value is exported as a numeric cell, using **Export number format** if set. For custom content columns, the **Export value** is converted to a number; if it is not a valid number, it is exported as text.
+* **Date** – The value is exported as a date cell, using **Export date format** if set. If the format has no time part, the time is removed. For custom content columns, the **Export value** is converted to a date; if it is not a valid date, it is exported as text.
+* **Boolean** – The value is exported as a Boolean cell. For custom content columns, an **Export value** of `true`, `yes`, or `1` is exported as `TRUE`, and `false`, `no`, or `0` as `FALSE`; other values are exported as text.
 
 Numbers with more than 15 significant digits are exported as text, so that no digits are lost.
 

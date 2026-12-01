@@ -67,8 +67,6 @@ In Mendix Cloud environments with Mendix Event Broker enabled, the platform mana
 
 ### Running Locally {#local-configuration}
 
-Before Studio Pro 11.16.0, add `Kafka.BootstrapServers` and any authentication settings under **Custom** in the app [configuration](/refguide/configurations-tab/).
-
 As of Mendix 11.16.0, Studio Pro provides a **Kafka** tab for simplified local configuration.
 
 The **Kafka** tab can be found in the App Explorer under **Settings** > [Configurations](/refguide/configurations-tab/) > **Kafka**.
@@ -84,6 +82,8 @@ Studio Pro supplies these three runtime settings from the **Kafka** tab. Do not 
 By default, supplying both `Kafka.Username` and `Kafka.Password` selects `SASL_SSL` with `SCRAM-SHA-512`. For Mendix Event Broker authentication, these credentials are sufficient.
 
 As of Mendix 11.17.0, Studio Pro migrates `Kafka.BootstrapServers`, `Kafka.Username`, and `Kafka.Password` from **Custom** into empty **Kafka** fields.
+
+Before Studio Pro 11.16.0, add `Kafka.BootstrapServers` and any authentication settings under **Custom** in the app [configuration](/refguide/configurations-tab/).
 
 ### Kafka Custom Authentication {#byok-configuration}
 

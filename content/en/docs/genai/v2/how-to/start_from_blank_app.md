@@ -12,7 +12,7 @@ aliases:
 
 ## Introduction
 
-This document explains how to build a chatbot from scratch using the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934) from Mendix Marketplace. The app is a clean slate that has the essential Agents Kit modules preinstalled. Alternatively, you can begin with one of the other [Agents Kit starter apps](/agents/agents-kit-2/#starter-apps). 
+This document explains how to build a chatbot from scratch using the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934) from Mendix Marketplace. The app is a clean slate that has the essential Agents Kit modules preinstalled. Alternatively, you can begin with one of the other [Agents Kit starter apps](/agents/agents-kit-2/#starter-apps).
 
 The following image shows the chatbot you will build:
 
@@ -42,20 +42,20 @@ This guide uses the following modules, which are preinstalled in the Blank GenAI
 * [Conversational UI](/agents/agents-kit-2/reference-guide/conversational-ui/) – Provides the chat page and the microflow that you use to build the chatbot.
 * The connector for your LLM provider, which you configure in [Configuring Your LLM Connector](#config).
 
-## Building Your Smart App
+## Building Your Chatbot
 
 1. Open the Blank GenAI App in Studio Pro.
 1. Set the `Encryption.EncryptionKey` constant to a random 32-character string in **App** > **Settings** > **Configurations** > **Constants**. For more information, see the [EncryptionKey Constant](/appstore/modules/encryption/#encryptionkey-constant) section of *Encryption*.
 1. Choose how to build the chatbot:
 
-    * [Build the chatbot with Maia](#maia) – Maia creates the page, microflow, and navigation item, and you check each result.
+    * [Build the chatbot with Maia](#maia) – Maia creates the page, microflow, and navigation item.
     * [Build the chatbot manually](#manual) – Follow the detailed steps yourself. Use them if you prefer to build the chatbot yourself or if Maia does not complete a step.
 
 When the chatbot interface is complete, continue with [Configuring Your LLM Connector](#config).
 
 ### Building the Chatbot with Maia {#maia}
 
-You can use [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) to build the chatbot instead of following the steps in [Building the Chatbot Manually](#manual). Maia creates the page, microflow, and navigation item, and you check each result.
+You can use [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) to build the chatbot instead of following the steps in [Building the Chatbot Manually](#manual). Maia creates the page, microflow, and navigation item.
 
 {{% alert color="warning" %}}
 Do not paste API keys, passwords, or other secrets into the Maia chat. Maia sends your messages to an AI model provider.
@@ -68,6 +68,7 @@ Do not paste API keys, passwords, or other secrets into the Maia chat. Maia send
     Create a full-screen chat page in my module using the ConversationalUI module.
     Reuse its chat context and the microflow that opens the page.
     ```
+
 1. Ask Maia to set the system prompt for the behavior you want. For example:
 
     ```text
@@ -85,7 +86,7 @@ Your chatbot interface is now set up, with a chat page, a system prompt, and a n
 
 ### Building the Chatbot Manually {#manual}
 
-You can build the chatbot manually using the **Conversational UI** module instead of using Maia. You create the page, microflow, and navigation item, and set the system prompt manually. When you finish, continue with [Configuring Your LLM Connector](#config).
+You can build the chatbot manually using the **Conversational UI** module instead of using Maia. You create the page, microflow, and navigation item, and set the system prompt manually.
 
 #### Creating a Page
 
@@ -190,9 +191,9 @@ If you encounter issues while using the Amazon Bedrock connector, see the [Troub
 
 ## Testing and Troubleshooting {#testing-and-troubleshooting}
 
-To test the chatbot, click **Home** to open the chatbot interface. Start interacting with your chatbot by typing in the chat box.
-
 Before testing your app, complete the Mendix Cloud GenAI, OpenAI, or Amazon Bedrock configuration. Otherwise, you will get the following error: "ChatContext_Create_SetActionMicroflow: DeployedModel is required."
+
+To test the chatbot, click **Home** to open the chatbot interface. Start interacting with your chatbot by typing in the chat box.
 
 If you encounter an error about allowed roles, go to the **Properties** pane and update the **Navigation** > **Visible for** setting to include the appropriate user roles.
 

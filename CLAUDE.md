@@ -33,11 +33,17 @@ Make these changes autonomously without asking:
 
 Ask for confirmation before making these changes:
 * Deleting substantial content (more than a sentence)
-* Changing URLs or anchor IDs that may be referenced elsewhere (always use Grep to check for references first)
+* Changing URLs or anchor IDs that may be referenced elsewhere (always search for references first)
 * Major structural reorganization or moving content between files
 * Changing the meaning or technical accuracy of content
 * Adding new sections, examples, or substantial content not explicitly requested
 * Making changes that could affect functionality or user workflows
+
+## Tool Use
+
+Default to the dedicated file tools (Read, Edit, Write, and Glob or Grep when available) to read, search, and change files. When Glob and Grep aren't available, search with the shell. Ad hoc Bash commands and scripts usually need approval, so use them only when clearly the better choice, such as for bulk changes, counting or aggregation, or an explicit user request.
+
+To resolve a documentation URL (for example, `/community-tools/contribute-to-mendix-docs/`) to its source Markdown file, run `bash .claude/scripts/resolve-doc-url.sh "/url/path/"` instead of spawning an agent.
 
 ## Project Overview
 
@@ -52,7 +58,7 @@ The canonical tree is **`/content/en/docs`**. Top‑level directories correspond
 * **Index files (`_index.md`)** define landing pages or categories. They often use `cascade` to pass metadata to children and may set `type`, `layout`, `no_list`, `description_list`, etc.
 * Other `.md` files represent individual articles, how‑tos, reference topics, release notes, etc. File names must be simple, lowercase, and hyphen‑separated.
 
-Before creating a new file, use Glob to explore the directory structure and understand where the topic belongs.
+Before creating a new file, explore the directory structure and understand where the topic belongs.
 
 ## Style Standards
 
@@ -79,12 +85,6 @@ For detailed guidance beyond the basics above, consult these Mendix style guide 
 When encountering style questions not covered in this file, read the relevant style guide file above before falling back to the Microsoft Writing Style Guide.
 
 Project‑specific preferences are also documented in the templates; consult them for tricky formatting cases.
-
-## URL Resolution and Modification
-
-To resolve a documentation URL (for example, `/community-tools/contribute-to-mendix-docs/`) to its source Markdown file, run `bash .claude/scripts/resolve-doc-url.sh "/url/path/"` instead of spawning an agent.
-
-When modifying URLs or anchor IDs, search for the old value across all documentation files and update every reference in the same change to prevent broken links.
 
 ## Technical Implementation Details
 

@@ -24,18 +24,21 @@ Configure the service by filling out the following:
         * **Bucket** – the bucket where the data is stored
         * **AWS Region for Bucket** – the AWS region where the bucket is located
         * **AWS Role (to Assume)** – the Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role the bridge assumes to write to your S3 bucket
-{{% alert color="info" %}}For details on creating the IAM role and getting its ARN, see the [Create an IAM Role for AWS S3](#create-iam-role) section below.{{% /alert %}}
 
-    {{< figure src="/attachments/appstore/platform-supported-content/services/event-broker/bridges/iceberg/ebb_iceberg_configure.png" alt="" width="400" >}}
+            {{% alert color="info" %}}For details on creating the IAM role and getting its ARN, see the [Create an IAM Role for AWS S3](#create-iam-role) section below.{{% /alert %}}
+
+        {{< figure src="/attachments/appstore/platform-supported-content/services/event-broker/bridges/iceberg/ebb_iceberg_configure.png" alt="" width="400" >}}
 
 ### Create an IAM Role for AWS S3 {#create-iam-role}
 
-If you store your data in AWS S3, create an IAM role in your AWS account that the bridge can assume to write Iceberg tables to your bucket. . Configure the role with a [trust policy](#trust-policy) that allows the Mendix Iceberg bridge role to assume it, and a [permissions policy](#permissions-policy) that grants access to the bucket.
+If you store your data in AWS S3, create an IAM role in your AWS account that the bridge can assume to write Iceberg tables to your bucket. Configure the role with a [trust policy](#trust-policy) that allows the Mendix Iceberg bridge role to assume it, and a [permissions policy](#permissions-policy) that grants access to the bucket.
 
 #### Prerequisites
 
+You will need the following to create the IAM role:
+
 * Access to your AWS account with permissions to create and manage IAM roles and policies
-* The S3 bucket where the Iceberg tables are stored
+* Details of the S3 bucket where the Iceberg tables are stored
 * The ARN of the Mendix Iceberg bridge role, which the [Event Broker Manager](https://broker.mendix.com/) shows when you configure an Iceberg bridge that uses AWS S3
 
 #### Create the Role with a Trust Policy {#trust-policy}

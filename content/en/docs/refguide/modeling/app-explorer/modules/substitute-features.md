@@ -8,14 +8,14 @@ weight: 35
 
 ## Introduction
 
-Add-on and solution modules is deprecated as of Mendix 11.18 and will be removed as of Mendix 13. Other features and capabilities replace them, as described in this document.
+Add-on and solution modules are deprecated as of Mendix 11.18 and will be removed as of Mendix 13. Other features and capabilities replace them, as described in this document.
 
 The following features and capabilities replace the deprecated add-on and solution module concepts: 
 
 1. Access control replacements:
 
     1. Private documents and domain model elements *(available in Mendix 11.18 and above)* – Publishers can mark documents, entities, attributes, and associations as **Private**. Private elements cannot be referenced from outside the module, and a consistency error occurs if they are *(will be available in a Mendix 11.18 patch release)*. Private elements are hidden by default, though consumers can toggle to inspect them. Solution modules receive an exception so core functionality works.
-    2. Module lock *(available in Mendix 11.18 and above)* – All document implementations are visible instead of completely hidden. To prevent accidental edits, modules are imported as **Locked** by default. Consumers must explicitly unlock them to modify them.
+    2. Module lock *(available in Mendix 11.18 and above)* – To prevent accidental edits, modules are imported as **Locked** by default. Consumers must explicitly unlock them to modify them.
 
 2. Replacement for the **USE_ME** folder *(available in Mendix 11.16 and above)* – The **Setup** node is a formal replacement for the **USE_ME** folder. Publishers can use the **Setup** node to add shortcuts to documents that form the public API of their module. For more information on the **Setup** node, see [Setup](/refguide/setup/).
 
@@ -68,6 +68,6 @@ To adopt the new feature, change the module type from **Add-on** to **App module
 
 #### Changing from Hidden Implementation to Visible Implementation
 
-Previously, an add-on module hid the implementation of **Usable** documents, and documents not marked as **Usable** were not shown at all. In future releases, the implementation of all documents is visible. Consumers have limited discoverability of **Private** documents, but they can ultimately see everything.
+Previously, an add-on module hid the implementation of **Usable** documents, and documents not marked as **Usable** were not shown at all. In app modules, the implementation of all documents is visible. Consumers have limited discoverability of **Private** documents, but they can ultimately see everything.
 
 If hiding certain internals is essential for your use case, Mendix recommends rewriting this logic in Java and including it as a library. Compiled Java can still be decompiled. A library raises the barrier to inspecting your logic, but it does not protect it.

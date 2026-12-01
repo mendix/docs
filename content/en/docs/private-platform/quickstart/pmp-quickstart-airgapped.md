@@ -102,6 +102,7 @@ For images downloaded from the Private Mendix Platform Download Portal or with t
     2. Unzip the *maia-appgen-pmp.zip* file.
     3. Copy the *maia-appgen-pmp* directory to the *images* sub-directory of the installer by running the following command: `cp -r maia-appgen-pmp/images/* <your installer>/pmp-binary-linux/images`
     4. Upload the Maia directory to your private registry by using the `installer init migrate` command.
+    5. If your developers use Studio Pro 11.12, repeat these steps for the *maia-llm-gateway.zip* file, and copy the *maia-llm-gateway* directory instead.
 
 8. After the migration is completed, [install Private Mendix Platform in interactive GUI mode](/private-mendix-platform/interactive-installation/).
 

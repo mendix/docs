@@ -597,7 +597,7 @@ Mendix Operator v1.11.0 added support for service mesh sidecar injection, but on
 
 ## LLM Providers for Maia
 
-Starting in Private Mendix Platform 2.6, instead of usign the default Large Language Model, you can connect [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) to several different models of your choice. Currently this includes the following LLMs:
+Starting in Private Mendix Platform 2.6, instead of using the default Large Language Model, you can connect [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) to several different models of your choice. Currently this includes the following LLMs:
 
 * Anthropic
     * Small text model - Claude Haiku 4.5
@@ -605,10 +605,13 @@ Starting in Private Mendix Platform 2.6, instead of usign the default Large Lang
 * [AWS Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html)
     * Small text model - Claude Haiku 4.5
     * Large text model - Claude Sonnet 4.5
-    * Fallback model - Claude Sonnet 4
+    * Fallback model - Claude Sonnet 4.5
+    * LLM Gateway model (Studio Pro 11.12 Maia Make chat) - Claude Sonnet 5.5
 * [Azure](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure)
     * o3-mini
 * OpenAI
     * GPT-5-Mini
 
-  For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/).
+The LLM Gateway, which serves the Maia Make chat in Studio Pro 11.12, supports Amazon Bedrock only. Maia in Private Mendix Platform is available in Studio Pro 11.6 and 11.12 only.
+
+For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/).

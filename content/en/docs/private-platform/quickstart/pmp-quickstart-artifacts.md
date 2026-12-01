@@ -578,7 +578,11 @@ This component provides the Maia AI AppGen service for AI-powered application ge
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `enable` | Boolean | Yes | Enables Maia AppGen deployment |
+| `image.name` | string | Yes | Image name, for example, `maia/maia-appgen` when you use `registry.mendix.com` as `global.imageRegistry.url` |
+| `image.tag` | string | Yes | Image tag of your Private Mendix Platform release, for example, `0.39.5` for 2.8.2 |
+| `image.registry` | string | No | Overrides `global.imageRegistry.url` for this component |
 | `env` | array | Yes | Must include the `MXASSIST_COPILOT_MXID3_URL` |
+| `ingress` | object | No | `enable`, `className`, `hostName`, and `certSecret` for the Maia AppGen host name |
 
 #### Environment Variables
 
@@ -595,8 +599,10 @@ env:
 | Field | Type | Must Stay |
 | --- | --- | --- |
 | `serviceAccount.create` | `true` | Yes - required for RBAC |
-| `serviceAccount.name` | `maia-appgen` | Used for IRSA/Workload Identity |
+| `serviceAccount.name` | `maia-appgen` | No |
 | `serviceAccount.automount` | `true` | Yes - needs K8s API access |
+
+Maia components do not support AWS IRSA or Azure Workload Identity. They read their configuration Secret through Kubernetes RBAC only, and the Helmfile ignores identity settings in `global` or in the component values. The LLM API key is entered in Private Mendix Platform, not in the values file. For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/).
 
 #### Example Configurations
 
@@ -609,22 +615,12 @@ The code samples are intended to show the range of available options. No rights 
 ```text
 maia-appgen:
   enable: true
+  image:
+    name: "maia/maia-appgen"
+    tag: "0.39.5"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
-```
-
-##### With Azure Workload Identity
-
-```text
-maia-appgen:
-  enable: true
-  env:
-    - name: MXASSIST_COPILOT_MXID3_URL
-      value: "https://pmp.example.com/oidc/"
-  azureWorkloadIdentity:
-    enable: true
-    clientID: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 ```
 
 ##### With Ingress
@@ -632,6 +628,9 @@ maia-appgen:
 ```text
 maia-appgen:
   enable: true
+  image:
+    name: "maia/maia-appgen"
+    tag: "0.39.5"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -651,7 +650,11 @@ The Maia LLM Gateway service is used for routing LLM requests to various AI mode
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `enable` | Boolean | Yes | Enables Maia LLM Gateway deployment |
+| `image.name` | string | Yes | Image name, for example, `maia/maia-llm-gateway` when you use `registry.mendix.com` as `global.imageRegistry.url` |
+| `image.tag` | string | Yes | Image tag of your Private Mendix Platform release, for example, `0.15.6` for 2.8.2 |
+| `image.registry` | string | No | Overrides `global.imageRegistry.url` for this component |
 | `env` | array | Yes | Must include `MXASSIST_COPILOT_MXID3_URL`; optional for `MXASSIST_COPILOT_MXID3_SSL_CA_CERT` |
+| `ingress` | object | No | `enable`, `className`, `hostName`, and `certSecret` for the Maia LLM Gateway host name |
 
 #### Environment Variables
 
@@ -684,8 +687,10 @@ env:
 | Field | Type | Must Stay |
 | --- | --- | --- |
 | `serviceAccount.create` | `true` | Yes - required for RBAC |
-| `serviceAccount.name` | `maia-llm-gateway` | Used for IRSA/Workload Identity |
+| `serviceAccount.name` | `maia-llm-gateway` | No |
 | `serviceAccount.automount` | `true` | Yes - needs K8s API access |
+
+Maia components do not support AWS IRSA or Azure Workload Identity. They read their configuration Secret through Kubernetes RBAC only, and the Helmfile ignores identity settings in `global` or in the component values. The LLM API key is entered in Private Mendix Platform, not in the values file. For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/).
 
 #### Example Configurations
 
@@ -698,6 +703,9 @@ The code samples are intended to show the range of available options. No rights 
 ```text
 maia-llm-gateway:
   enable: true
+  image:
+    name: "maia/maia-llm-gateway"
+    tag: "0.15.6"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -708,6 +716,9 @@ maia-llm-gateway:
 ```text
 maia-llm-gateway:
   enable: true
+  image:
+    name: "maia/maia-llm-gateway"
+    tag: "0.15.6"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -723,6 +734,9 @@ maia-llm-gateway:
 ```text
 maia-llm-gateway:
   enable: true
+  image:
+    name: "maia/maia-llm-gateway"
+    tag: "0.15.6"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -735,14 +749,19 @@ maia-llm-gateway:
 
 #### Integration with Mxplatform
 
-When `maia-llm-gateway` is enabled, `mxplatform` automatically configures the following microflow constants. You do not need to configure anything yourself - the integration happens automatically when you enable the component.
+When `maia-appgen` or `maia-llm-gateway` is enabled, `mxplatform` automatically configures the following microflow constants. You do not need to configure anything yourself - the integration happens automatically when you enable the component. Because `mxplatform` finds the Maia Secrets by label when it is applied, the Maia components must be installed first. Helmfile applies them in this order.
 
 | Constant | Value | Description |
 | --- | --- | --- |
-| `Maia.Enable` | `true | Set when `maia-llm-gateway` or `maia-appgen` is enabled |
-| `Maia.Config_Secret_Name_LLM_GW` | Secret name | Auto-discovered through label lookup |
-| `Maia.Config_Secret_Namespace_LLM_GW` | Namespace | Same as thw `mxplatform` namespace |
-| `Maia.LLM_GW_URL` | `https://<hostname>` | Set when Ingress is enabled with host name |
+| `Maia.Enable` | `true` | Set when `maia-llm-gateway` or `maia-appgen` is enabled |
+| `Maia.Config_Secret_Name` | Secret name | Set when `maia-appgen` is enabled. Auto-discovered through label lookup |
+| `Maia.Config_Secret_Namespace` | Namespace | Same as the `mxplatform` namespace |
+| `Maia.Appgen_URL` | `https://<hostname>` | Set when the `maia-appgen` Ingress is enabled with a host name |
+| `Maia.Config_Secret_Name_LLM_GW` | Secret name | Set when `maia-llm-gateway` is enabled. Auto-discovered through label lookup |
+| `Maia.Config_Secret_Namespace_LLM_GW` | Namespace | Same as the `mxplatform` namespace |
+| `Maia.LLM_GW_URL` | `https://<hostname>` | Set when the `maia-llm-gateway` Ingress is enabled with a host name |
+
+After the installation, configure the LLM provider, the models, and the API key on the **Maia** settings page. For more information, see [Configuring a Custom LLM for Maia](/private-mendix-platform/maia/#configuring-a-custom-llm-for-maia).
 
 ### Svix-server
 
@@ -896,6 +915,7 @@ The `secretProviderclass.database.passwordless` and `secretProviderclass.create`
 | --- | --- | --- |
 | `privatecloudEnabled` | Set when `mx-privatecloud.enable` is set to `true` | Connects to Private Cloud services |
 | `maiaEnabled` | Set when `maia-appgen.enable` is set to `true` | Enables the Maia AI assistant |
+| `maiaLlmEnabled` | Set when `maia-llm-gateway.enable` is set to `true` | Enables the Maia LLM Gateway |
 | `svixEnabled` | Set when `svix-server.enable` is set to `true` | Enables webhook delivery |
 | `kubeAgentEnabled` | Set when `mxplatform-kube-agent.enable` is set to `true` | Enables build agent |
 

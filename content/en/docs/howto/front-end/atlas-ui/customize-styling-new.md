@@ -85,7 +85,11 @@ In Atlas Core 4.6.0 and above, the navigation bars do not follow `--brand-primar
 | **Atlas_Default** | Top bar | Sidebar |
 | **Atlas_TopBar** | Top bar | None |
 
-To restyle the bars in every layout, set the `--bar-primary-*` and `--bar-secondary-*` variables. Each set has the variables `bg`, `bg-hover`, `bg-active`, `color`, `color-hover`, `color-active`, `sub-color`, `title-color`, `border-color`, and `edge`, for example `--bar-primary-bg` and `--bar-secondary-title-color`:
+To restyle the bars in every layout, set the `--bar-primary-*` and `--bar-secondary-*` variables. 
+
+Each set has the variables `bg`, `bg-hover`, `bg-active`, `color`, `color-hover`, `color-active`, `sub-color`, `title-color`, `border-color`, and `edge`. 
+
+These can be used in various ways, for example `--bar-primary-bg` and `--bar-secondary-title-color`:
 
 ```scss
 :root {

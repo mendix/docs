@@ -34,12 +34,12 @@ No, raw logs stay inside the cluster. Data is sent to Amazon Bedrock only when a
 
 Where Amazon Bedrock processes the request depends on your cluster:
 
-* EU clusters use the `eu.` inference profile, which keeps processing inside EU regions.
-* All other clusters use the `global.` inference profile, which can process requests in any commercial Amazon Web Services (AWS) region.
+* Maia Operate agents use the `eu.` inference profile, which keeps processing inside EU regions.
+* The Logs summary API, which the agents call, uses the `eu.` inference profile for EU clusters. For all other clusters, it uses the `global.` inference profile.
 
 ## Is the Data Preprocessed Before It Is Sent to the Model? {#preprocessing}
 
-Yes. The log search engine counts, groups, and detects patterns and events in the logs. Before the request is sent, the service does the following:
+Yes. Maia Operate agents are multi-turn, and every message and tool call goes through request guardrails. Before each request is sent to the model, the service does the following:
 
 * Redacts personally identifiable information
 * Strips prompt-injection patterns from log strings

@@ -101,7 +101,7 @@ These can be used in various ways, for example `--bar-primary-bg` and `--bar-sec
 
 Atlas Core does not set the region variables, such as `--topbar-bg`, `--sidebar-bg`, the `--navsidebar-*` and `--navtopbar-*` colors, and `--navigation-color`. You can still set them to give one region the same look in every layout. If you set only the background of a region, also set the text colors of that region (or `--navigation-color`). Otherwise, the text is dark where that region is the secondary bar.
 
-Layouts that you copy from Atlas Core get the bar colors only if they keep the `region-topbar` and `region-sidebar` classes. To show the app logo and app name, add the **AppInfo** snippet from Atlas Core. The app name uses the title color of the bar, unless you set `--navbar-brand-name`. The logo height is set by `--brand-logo-height`, and the width follows the logo. To replace the default logo, add your own *logo.svg* to *theme/web*, or to the **public** folder of a theme module.
+Layouts that you copy from Atlas Core get the bar colors only if they keep the `region-topbar` and `region-sidebar` classes. To show the app logo and app name, add the **AppInfo** snippet from Atlas Core. The app name uses the title color of the bar, unless you set `--navbar-brand-name`. The logo height is set by `--brand-logo-height`, and the width follows the logo. To replace the default logo, add your own *logo.svg* to **theme/web**, or to the **public** folder of a theme module.
 
 ### Using the Styling Editor {#styling-editor}
 
@@ -117,9 +117,9 @@ To learn more about the file and folder structure, see the [File and Folder Stru
 
 ### Adding Custom Styling {#add-custom-styling}
 
-Developers can add custom styling for apps in the `theme/web` or `theme/native` folder.
+Developers can add custom styling for apps in the **theme/web** or **theme/native** folder.
 
-For (progressive) web apps, custom styling should be placed in `theme/web` and linked from (or placed in) *main.scss*. For native mobile apps, custom styling should be placed in *theme/native* and linked from (or placed in) *main.js*.
+For (progressive) web apps, custom styling should be placed in **theme/web** and linked from (or placed in) *main.scss*. For native mobile apps, custom styling should be placed in *theme/native* and linked from (or placed in) *main.js*.
 
 While custom styling can be added directly in the *main.scss* or *main.js* it is a best practice to separate styling in files and include these files in *main.scss* or *main.js*.
 

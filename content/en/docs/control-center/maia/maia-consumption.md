@@ -40,10 +40,6 @@ To manage an individual user’s usage limit, follow these steps:
 
 {{< figure src="/attachments/control-center/maia/user-limit-manage.png" alt="Manage User Limit dialog box showing Monthly Maia Unit Limit options and a Custom Limit field" max-width="60%" >}}
 
-{{% alert color="info" %}}
-The **Manage** button is unavailable when the company only has free resources. To enable this button and manage a user's Maia Units limit, the company must have at least one provisioned resource.
-{{% /alert %}}
-
 If no individual limit is set, the user is subject to the default company-wide user limit. To set a company-wide limit, go to the [Resources](/control-center/maia-settings/#resources) tab in Maia Settings.
 
 Once a user reaches their individual limit, they cannot use Maia for the rest of the current monthly cycle.

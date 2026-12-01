@@ -26,7 +26,7 @@ To create a testflow, follow these steps:
 
 The testflow opens in the editor, and the **Test Runner** pane shows the new testflow.
 
-For naming conventions for testflows, see the [Testflows and Test Microflows](/refguide/naming-convention-best-practices/#unit-test-microflows) section in *Naming Convention Best Practices*.
+For naming conventions for testflows, see the [Testflows](/refguide/naming-convention-best-practices/#testflows) section in *Naming Convention Best Practices*.
 
 ## Testflow Elements {#elements}
 

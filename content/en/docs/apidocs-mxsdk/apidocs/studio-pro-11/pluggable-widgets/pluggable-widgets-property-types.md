@@ -907,11 +907,11 @@ In Studio Pro, the **Label orientation** property of the widget controls how the
 
 | Value | Description |
 | --- | --- |
-| Based on data view | The label follows the [form orientation](/refguide/data-view/#orientation) of the data view around the widget. It is placed next to the widget when a horizontal data view surrounds the widget, and above the widget otherwise. *(Default value for widgets inside a data view)* |
+| Based on data view | The label follows the [form orientation](/refguide/data-view/#orientation) of the data view around the widget. It is placed next to the widget when a horizontal data view surrounds the widget: and is placed above the widget in all other cases. *(Default value for widgets inside a data view)* |
 | Not enclosed by a data view | The label is placed above the widget. *(Default value for widgets outside a data view)* |
 | Inherited from snippet call | The label follows the data view around the snippet call, and is placed above the widget when the snippet call is not enclosed by a data view. *(Default value for widgets outside a data view inside a snippet)* |
 | Horizontal | The label is placed next to the widget. You set the width of the label in **Label width (weight)**, using column weights from 1 to 11. The default is 3. |
-| Vertical | The label is placed above the widget, even inside a data view with a horizontal orientation. |
+| Vertical | The label is placed above the widget, even when inside a data view with a horizontal orientation. |
 
 #### DefaultShown (Optional) {#defaultShown}
 
@@ -935,7 +935,7 @@ Configuring the value of a property with the `setLabel` attribute will automatic
 
 Only attribute and association properties can use the `setLabel` attribute. 
 
-The `Label` value is set only if it lacks a non-default value when you set it. If a property become hidden, the `Label` value is reverted back to default. More than one property can set the label. However if multiple properties with the `setLabel` attribute are visible simultaneously, the first one updated sets the label. For example, when properties are defined as follows:
+The `Label` value is set only if it lacks a non-default value when you set it. If a property become hidden, the `Label` value is reverted back to default. More than one property can set the label. However if multiple properties with the `setLabel` attribute are visible simultaneously, the first one updated sets the label. This occurs, for example, when properties are defined as follows:
 
 ```xml
 <property key="myAttribute" setLabel="true" type="attribute">
@@ -960,7 +960,7 @@ The `Label` value is set only if it lacks a non-default value when you set it. I
 </property>
 ```
 
-Then the `Label` property will be set by the first property configured. 
+In the above example, the `Label` property will be set by the first property configured. 
 
 ### Name {#name}
 

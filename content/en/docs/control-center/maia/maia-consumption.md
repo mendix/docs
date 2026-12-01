@@ -7,7 +7,8 @@ weight: 30
 
 ## Introduction
 
-The Maia **Consumption** page allows company administrators to view and manage consumption and usage limits.
+The Maia **Consumption** page allows company administrators to view and manage consumption and usage limits.     
+You can manage limits even if your company does not have Maia Units provisioned.
 
 ## Page Tabs
 
@@ -42,6 +43,8 @@ To manage an individual user’s usage limit, follow these steps:
 
 If no individual limit is set, the user is subject to the default company-wide user limit. To set a company-wide limit, go to the [Resources](/control-center/maia-settings/#resources) tab in Maia Settings.
 
+You can set a custom limit that exceeds your company's Maia Units capacity.
+
 Once a user reaches their individual limit, they cannot use Maia for the rest of the current monthly cycle.
 
 #### Manage Multiple Users {#manage-multiple-users}
@@ -62,7 +65,6 @@ To manage usage limits for multiple users at once, follow these steps:
 {{% alert color="info" %}}
 This action is processed in the background and may take some time to complete, especially for a large number of users. You will receive a notification when the changes have been applied.
 {{% /alert %}}
-
 
 #### Export Data {#export-data}
 

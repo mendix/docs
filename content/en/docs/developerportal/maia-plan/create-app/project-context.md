@@ -13,7 +13,7 @@ Providing context is the foundation for Maia to build your project plan. Give Ma
 
 1. In **Projects**, click **Create App** in the upper right corner.
 
-2. Select **Plan & Build**. The **Plan & Build with Maia** window is displayed.
+2. On the **Plan & Create App** card, click **Start with AI Guidance**. The **Plan & Build with Maia** window is displayed.
 
 3. In the **Project Context** text box, enter as much detail as possible about your app. Include the following information to help Maia generate an accurate app plan:
 

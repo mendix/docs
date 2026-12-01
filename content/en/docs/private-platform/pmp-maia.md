@@ -76,7 +76,7 @@ The following Maia capabilities are not available in Private Mendix Platform: Ma
 
 The following diagram shows where each component runs and which connections are made. Each arrow starts at the component that opens the connection.
 
-{{< figure src="/attachments/private-platform/pmp-maia/07-where-everything-runs.png" alt="Where everything runs: the developer workstation and the administrator's browser connect over HTTPS to the ingress controller of your cluster. The ingress routes three host names to Private Mendix Platform, maia-appgen, and maia-llm-gateway in the Private Mendix Platform namespace. Private Mendix Platform writes two configuration Secrets, which the Maia services watch. The Maia services call your LLM provider over HTTPS with the API key." class="no-border" >}}
+{{< figure src="/attachments/private-platform/pmp-maia/diagram1.png" alt="Where everything runs: the developer workstation and the administrator's browser connect over HTTPS to the ingress controller of your cluster. The ingress routes three host names to Private Mendix Platform, maia-appgen, and maia-llm-gateway in the Private Mendix Platform namespace. Private Mendix Platform writes two configuration Secrets, which the Maia services watch. The Maia services call your LLM provider over HTTPS with the API key." class="no-border" >}}
 
 | Component | Runs in | Purpose |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ The following connections cross a boundary:
 
 The following diagram shows the order of the setup steps.
 
-{{< figure src="/attachments/private-platform/pmp-maia/11-setup-checklist-flow.png" alt="Setup steps: 1 prepare the LLM provider, 2 create the DNS names and TLS certificates, 3 get the charts and images, 4 install maia-appgen and maia-llm-gateway, 5 re-apply Private Mendix Platform, 6 configure Maia in Private Mendix Platform, 7 install Studio Pro with the patch file, 8 verify." class="no-border" >}}
+{{< figure src="/attachments/private-platform/pmp-maia/checklist.png" alt="Setup steps: 1 prepare the LLM provider, 2 create the DNS names and TLS certificates, 3 get the charts and images, 4 install maia-appgen and maia-llm-gateway, 5 re-apply Private Mendix Platform, 6 configure Maia in Private Mendix Platform, 7 install Studio Pro with the patch file, 8 verify." class="no-border" >}}
 
 ### Prerequisites {#prerequisites}
 
@@ -120,7 +120,7 @@ The Maia components are released with each Private Mendix Platform version. You 
 
 ### Installation Steps
 
-{{< figure src="/attachments/private-platform/pmp-maia/08-what-to-install.png" alt="What to install: the base installation of Private Mendix Platform is already present. You install the maia-appgen and maia-llm-gateway charts in the Private Mendix Platform namespace and then re-apply the mxplatform chart. You provide the ingress controller, DNS, TLS, the Operator setting, registry access, the LLM provider account, and Studio Pro with the patch file." class="no-border" >}}
+{{< figure src="/attachments/private-platform/pmp-maia/diagram2.png" alt="What to install: the base installation of Private Mendix Platform is already present. You install the maia-appgen and maia-llm-gateway charts in the Private Mendix Platform namespace and then re-apply the mxplatform chart. You provide the ingress controller, DNS, TLS, the Operator setting, registry access, the LLM provider account, and Studio Pro with the patch file." class="no-border" >}}
 
 Install `maia-appgen` and `maia-llm-gateway` in the namespace where Private Mendix Platform runs. Studio Pro 11.6 needs only `maia-appgen`. Studio Pro 11.12 needs both. Use the installation method that you used for Private Mendix Platform:
 
@@ -186,7 +186,7 @@ To configure Maia to use your own Large Language Model, perform the following st
 
 The **Appgen** tab and the **LLM Gateway** tab each store their own API key and are saved independently.
 
-{{< figure src="/attachments/private-platform/pmp-maia/09-where-each-value-comes-from.png" alt="Where each value comes from: the provider, region, model IDs, and API key come from your LLM provider and are entered on the Maia page of Private Mendix Platform. The host names come from your DNS and are entered as ingress.hostName. The TLS certificates are stored as TLS Secrets and referenced as ingress.certSecret. The OIDC URL of Private Mendix Platform is set as MXASSIST_COPILOT_MXID3_URL in both charts. Versions and registry paths come from the Download Portal. The Studio Pro patch file comes from the home page of Private Mendix Platform." class="no-border" >}}
+{{< figure src="/attachments/private-platform/pmp-maia/diagram3.png" alt="Where each value comes from: the provider, region, model IDs, and API key come from your LLM provider and are entered on the Maia page of Private Mendix Platform. The host names come from your DNS and are entered as ingress.hostName. The TLS certificates are stored as TLS Secrets and referenced as ingress.certSecret. The OIDC URL of Private Mendix Platform is set as MXASSIST_COPILOT_MXID3_URL in both charts. Versions and registry paths come from the Download Portal. The Studio Pro patch file comes from the home page of Private Mendix Platform." class="no-border" >}}
 
 #### Configuring the Appgen Tab {#appgen-tab}
 
@@ -274,7 +274,7 @@ You do not need to configure an LLM provider in Studio Pro. The **Enable configu
 
 The following diagram shows how a Maia request travels and which credential is used at each step.
 
-{{< figure src="/attachments/private-platform/pmp-maia/10-request-path.png" alt="Request flow: Studio Pro signs in to Private Mendix Platform and receives a token. It sends Maia Make requests to maia-llm-gateway and app generation requests to maia-appgen, using that token. The Maia services check the token with Private Mendix Platform and call the LLM provider with the API key. The answer returns to Studio Pro, which applies the changes to your local app." class="no-border" >}}
+{{< figure src="/attachments/private-platform/pmp-maia/request.png" alt="Request flow: Studio Pro signs in to Private Mendix Platform and receives a token. It sends Maia Make requests to maia-llm-gateway and app generation requests to maia-appgen, using that token. The Maia services check the token with Private Mendix Platform and call the LLM provider with the API key. The answer returns to Studio Pro, which applies the changes to your local app." class="no-border" >}}
 
 ## Verifying the Installation {#verifying}
 

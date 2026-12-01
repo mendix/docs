@@ -179,7 +179,7 @@ This example shows the same logo SVG at two sizes and in two colors, using the *
 1. Set the **Class** property of the first **Image** widget to `logoSmall`, and of the second one to `logoLarge`.
 1. Run the app and open the page in the Make It Native app. The first logo is shown at 100 × 30 in dark blue, and the second one at 300 × 90 in bright blue. Both stay sharp, because the SVG is scaled instead of stretched as a bitmap.
 
-{{% todo %}}Add a screenshot of both logos on a device, with alt text "The same logo SVG shown small in dark blue and large in bright blue".{{% /todo %}}
+{{< figure src="/attachments/refguide/mobile/native-mobile/native-svg/logo-example.png" alt="The same SVG shown at 100 × 30 in dark blue and at 300 × 90 in bright blue" max-width="60%" >}}
 
 ### Using SVGs in Pluggable Native Widgets {#svg-pluggable}
 

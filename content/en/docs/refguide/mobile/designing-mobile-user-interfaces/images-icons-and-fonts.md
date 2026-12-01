@@ -47,6 +47,8 @@ On native pages, images are shown with the **Image** widget, which is part of th
 
 Make sure the root `<svg>` element has a `viewBox`, or both `width` and `height`. Otherwise, the widget cannot determine the size of the SVG and does not show it.
 
+If the root `<svg>` element has `width` and `height` as well as a `viewBox`, make sure they have the same values as the width and height of the `viewBox`, or remove `width` and `height`. Otherwise, the drawing is shown at the size of the `viewBox` in the top-left corner of the image, instead of filling it.
+
 For example, this SVG has a default size of 100 × 30:
 
 ```svg
@@ -72,7 +74,7 @@ You can change the size of an SVG in two ways:
 
 When you size an SVG with a class, follow these guidelines:
 
-* Set both `width` and `height` as numbers. If you set only one of them, the SVG keeps its default size.
+* Set both `width` and `height` as numbers. If you set only one of them, the SVG keeps its default size. Percentage values, such as `"50%"`, are not supported.
 * Use the same aspect ratio as the default size of the SVG. For the example SVG above, 200 × 60 and 50 × 15 work as expected. If the aspect ratio is different, the widget does not keep the width you set.
 
 {{% alert color="info" %}}Apps created in older versions of Studio Pro can still contain the **Static image** widget. Its **Width** and **Height** properties are not supported on native mobile pages. You can convert it to an **Image** widget through the context menu of the widget.{{% /alert %}}

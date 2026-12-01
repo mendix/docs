@@ -87,7 +87,3 @@ The service records the environment ID, so Mendix can identify the environment f
 ## Can I Disable This Feature for My Company? {#disable-feature}
 
 Yes. To disable it, contact Mendix Support.
-
-## Read More
-
-* [Status Summary and Root Cause Analysis](/developerportal/maia-operate/status-summary-root-cause-analysis/)

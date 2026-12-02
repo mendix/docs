@@ -39,7 +39,7 @@ The Studio Pro MCP Server runs on your workstation as part of Studio Pro. It wor
 3. The MCP Server carries out the request with Maia capabilities on the app that is open in Studio Pro.
 4. Studio Pro shows the changes in real time. You can review them in the regular editors and in the **Errors** pane.
 
-The external client works with Mendix documents, such as domain models, microflows, and nanoflows, through the tools the MCP Server exposes.
+The external client works with Mendix documents, such as domain models and microflows, through the tools the MCP Server exposes.
 
 ## Use Cases {#use-cases}
 
@@ -55,7 +55,7 @@ Use the Studio Pro MCP Server in the following situations:
 This feature is available from Studio Pro 11.18. In Studio Pro 11.17, it was available as a public beta.
 {{% /alert %}}
 
-The Studio Pro terminal is a pane in Studio Pro where you can run your own coding agent, such as Claude Code, GitHub Copilot, or Codex. When you start an agent in the terminal, Studio Pro connects it to the app that is open through the MCP Server. You do not have to configure the connection yourself, but the MCP Server must be enabled.
+The Studio Pro terminal is a pane in Studio Pro where you can run your own coding agent, such as Claude Code, GitHub Copilot, or Codex. When you start an agent in the terminal, Studio Pro connects it to the app that is open through the MCP Server. You do not have to configure the connection yourself, but the MCP Server must be enabled. The agent can do everything that Maia can do in Studio Pro.
 
 You can also use the terminal on its own, without an agent, as a regular command-line terminal.
 
@@ -107,10 +107,6 @@ The following limitations apply only to Studio Pro 11.10:
 
 * The MCP Server cannot generate pages.
 * Web fetch is blocking – When a web fetch tool call is performed by the MCP Client, the operation awaits user approval in Studio Pro. For more information, see [Maia Web Fetch](/refguide/maia-web-fetch/).
-
-The following limitation applies to Studio Pro 11.17 and below:
-
-* External agents cannot work with nanoflows.
 
 ## Read More
 

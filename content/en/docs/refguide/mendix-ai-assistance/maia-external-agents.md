@@ -27,7 +27,7 @@ You can combine these options. For example, you can use a custom AI provider for
 
 ## Bring Your Own Agent {#byo-agent}
 
-Bring your own agent (BYO Agent) lets you use an external AI agent, such as an AI coding assistant, with the same capabilities as Maia in Studio Pro. These agents can generate and change Mendix documents, such as domain models, pages, microflows, and nanoflows, and Studio Pro shows the changes in real time.
+Bring your own agent (BYO Agent) lets you use an external AI agent, such as an AI coding assistant, with the same capabilities as Maia in Studio Pro. These agents can do everything that Maia can do in Studio Pro, such as generating and changing domain models, pages, and microflows. Studio Pro shows the changes in real time.
 
 You can bring your own agent in the following ways:
 
@@ -35,7 +35,7 @@ You can bring your own agent in the following ways:
 * Connect an agent that runs outside Studio Pro – Enable the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) and connect your agent to it. Use this option when your agent does not run in a terminal, for example, an agent in your IDE.
 
 {{% alert type="info" %}}
-In Studio Pro 11.10, the MCP Server cannot generate pages. In Studio Pro 11.17 and below, external agents cannot work with nanoflows. For more information, see the [Limitations](/refguide/studio-pro-mcp-server/#limitations) section of *Studio Pro MCP Server*.
+In Studio Pro 11.10, the MCP Server cannot generate pages. For more information, see the [Limitations](/refguide/studio-pro-mcp-server/#limitations) section of *Studio Pro MCP Server*.
 {{% /alert %}}
 
 This approach has the following benefits:

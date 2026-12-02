@@ -54,6 +54,10 @@ You can run all testflows in your app, or only the testflows and modules you sel
 
 Testflows run without a user session, as the system user.
 
+{{% alert color="info" %}}
+Running testflows does not run the microflows that you set on the [Runtime tab](/refguide/runtime-tab/) of the app settings for [After startup](/refguide/runtime-tab/#after-startup), [Before shutdown](/refguide/runtime-tab/#before-shutdown), and [Health check](/refguide/runtime-tab/#health-check). To test one of these microflows, call it from your testflow directly.
+{{% /alert %}}
+
 ## Best Practices {#best-practices}
 
 Follow these best practices when you create testflows:

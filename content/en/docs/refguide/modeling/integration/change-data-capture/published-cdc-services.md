@@ -59,6 +59,8 @@ The **Revision** column is the schema revision of the entity's event payload. Se
 
 The **Topic** column is the Kafka topic name for this entity, in the format `cdc.<app-name>.<ExposedName>.<revision>.{space}`, where `{space}` is replaced at runtime by the Event Broker space name. See the [Bring Your Own Kafka (BYOK)](/refguide/change-data-capture/#byok-configuration) section of *Change Data Capture* for more information.
 
+To replace the `cdc.<app-name>` part of the topic name at runtime, see [Topic Prefix](/refguide/change-data-capture/#topic-prefix). The **Topic** column keeps showing the default name.
+
 ## Attribute and Association Selection {#attributes}
 
 Expand an entity row to see each attribute and association with a checkbox. Uncheck an item to exclude it from the event payload. The **Exposed name** column allows you to rename individual attributes in the payload independently of their domain model names.

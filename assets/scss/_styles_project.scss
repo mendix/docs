@@ -50,6 +50,23 @@ body {
     }
 }
 
+// Dark mode alert backgrounds and white text
+.theme-dark .alert {
+    color: $main-brand-white;
+}
+
+.theme-dark .alert-info {
+    background-color: #193966;
+}
+
+.theme-dark .alert-warning {
+    background-color: #421a00;
+}
+
+.theme-dark .alert-danger {
+    background-color: #42000c;
+}
+
 .alert-content { // Format all alert content
     display: flex; // Nested flexbox container
 }
@@ -257,6 +274,11 @@ main a[href*="https://"]:not(.btn):not(.td-breadcrumbs a):not(.get-started)::aft
 // Change external link icon color upon hover
 main a[href*="https://"]:hover::after {
       background-color: $color-link-hover;
+}
+
+// Content link hover uses the same theme token as the landing page panels
+.td-content a:not(.btn):hover {
+    color: $color-link-hover;
 }
 
 button,

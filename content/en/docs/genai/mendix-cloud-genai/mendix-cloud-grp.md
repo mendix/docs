@@ -16,7 +16,7 @@ Mendix Cloud GenAI Resource Packs provide turn-key access to Generative AI techn
 Model Resource Packs now use a Cloud Token for the GenAI Units conversion that allows you to use any supported Anthropic Claude model from a single resource, while Cohere Embed models are provided through separate Embeddings Resource Packs.
 {{% /alert %}}
 
-* Model Resource Packs offer access to large language model capacity. You choose a monthly Cloud Token amount, which is converted to [GenAI Units](/agents/mx-cloud-genai/Navigate-MxGenAI/#what-are-tokens-and-genai-units) at a rate of 100 GenAI Units per Cloud Token. GenAI Units are consumed against a model-specific exchange rate, so you can use any supported Anthropic Claude model, for example, Haiku, Sonnet, or Opus from a single resource.
+* Model Resource Packs offer access to large language model capacity. You choose a monthly Cloud Token amount, which is converted to [GenAI Units](/agents/mx-cloud-genai/Navigate-MxGenAI/#what-are-tokens-and-genai-units) at a rate of 100 GenAI Units per Cloud Token. GenAI Units are consumed against a model-specific exchange rate, so you can use any supported Anthropic Claude model, for example, Haiku, Sonnet, or Opus from a single resource. Text generation resources can also use an optional [guardrail](#guardrails) that filters prompts and responses.
 
 * Embeddings Resource Packs provide access to Cohere Embed models for generating embedding vectors. New model versions are automatically available on your existing resource as Mendix adds them. No resource changes or key updates are required. For a full list of available models, see [Supported Models](#supported-models).
 
@@ -98,6 +98,23 @@ There are no fixed capacity tiers. You choose any Cloud Token amount that matche
 Unused GenAI Units at the end of a bundle month do not carry over. Your balance is refilled at the start of each new bundle month.
 {{% /alert %}}
 
+## Guardrails {#guardrails}
+
+Text generation resources can have an optional guardrail that filters prompts and model responses. A guardrail can detect and block prompt attacks, and block or mask personally identifiable information (PII).
+
+A Company Admin turns on guardrails in the Control Center, and resource members configure them in the Mendix Cloud GenAI Portal. For more information, see [Guardrails for Mendix Cloud GenAI Resources](/agents/mx-cloud-genai/guardrails/).
+
+### Guardrail GenAI Unit Rates {#guardrail-genai-unit-rates}
+
+An active guardrail consumes GenAI Units from the resource's balance, in addition to the GenAI Units that the model consumes. Guardrail consumption is measured in text units. A text unit contains up to 1,000 characters. Longer text is split into multiple text units.
+
+The guardrail evaluates both the prompt and the model response. Each filter type that you configure is charged once for the text it evaluates, regardless of how many settings it has. For example, a sensitive information filter with two PII types is charged once at the sensitive information filter rate, not once per PII type. The prompt attacks filter is charged at the content filter rate. The rates are as follows:
+
+| Guardrail Filter Type | GenAI Units per 1K Text Units |
+| --- | --- |
+| Content filters | 4.88 |
+| Sensitive information filters | 3.26 |
+
 ## Accessing GenAI Resources
 
 Company Admins can obtain access to GenAI resources through a self-service capability, enabling them to provision, deprovision, and manage resources independently from the Control Center. This enables faster provisioning and reduces manual dependency.
@@ -159,6 +176,7 @@ Compliance with these terms is mandatory to maintain access to the services.
 The [Mendix Cloud GenAI Portal](https://genai.home.mendix.com/) allows easy access to manage your resources.
 
 * Monitor GenAI Unit consumption and input/output token usage for Text and Embeddings Generation Resources.
+* Configure and manage guardrails for Text Generation Resources.
 * Manage content for Knowledge Bases.
 * Manage team access to all resources, including assigning the Technical Contact.
 * Create and manage connection keys to connect your apps with all resources.

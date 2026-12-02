@@ -375,6 +375,15 @@ div.date-format{
     vertical-align:0.05rem;
   }
 
+// Inline icons without a fixed color follow the white text in dark mode
+.theme-dark .inline-svg {
+    color: $main-brand-white;
+
+    path[fill="currentColor"] {
+        fill: $main-brand-white;
+    }
+  }
+
 // Images
 
 // DB – Add borders around images

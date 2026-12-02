@@ -27,4 +27,5 @@ swap:
   'the information icon': '**Information** ({{% icon name="info-circle" %}})'
   'the alert icon': '**Alert** ({{% icon name="alert-circle" %}})'
   'the error icon': '**Error** ({{% icon name="remove-circle-filled" %}})'
+  'the Maia icon': '**Maia** ({{% icon name="sparkles" %}})'
   'the paperclip icon': '**Attach** ({{% icon name="paperclip" %}})'

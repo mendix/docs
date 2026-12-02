@@ -241,21 +241,8 @@ a:not(.btn):not(.td-sidebar-link):not(.card-text a):visited {
     color: $color-link-visited;
 }
 
-// Add icon after external links in main content (but exclude some content)
-main a[href*="https://"]:not(.btn):not(.td-breadcrumbs a):not(.get-started):not(.lp-panel-list a)::after {
-    content: "";
-    display: inline-block;
-    width: 1rem;
-    height: 1rem;
-    margin-left: .2rem;
-    vertical-align: sub;
-    background-color: $color-link;
-    -webkit-mask: url("/mx-icons/external.svg") center / contain no-repeat;
-    mask: url("/mx-icons/external.svg") center / contain no-repeat;
-}
-
-// Add icon after external links in lp-panel-list - need to be a different colour
-.lp-panel-list a[href*="https://"]:not(.btn):not(.td-breadcrumbs a):not(.get-started)::after {
+// Add icon after external links in main content, including landing page panels
+main a[href*="https://"]:not(.btn):not(.td-breadcrumbs a):not(.get-started)::after {
     content: "";
     display: inline-block;
     width: 1rem;
@@ -532,6 +519,20 @@ img {
     .td-sidebar-link.tree-root{
         display: none; // DB – added to prevent linktitle from index page
     }
+}
+
+
+.theme-dark .td-sidebar-nav a.td-sidebar-link:not(.text-muted):hover {
+    color: $data-interactive-coral-400 !important;
+}
+
+.theme-dark .td-sidebar-nav .td-sidebar-link.text-muted {
+    color: $main-deep-blue-300 !important;
+}
+
+// Matching foldable arrow for old content sections. Docsy sets the caret color on the label, so this targets the caret.
+.theme-dark .td-sidebar-nav label:has(> a.text-muted)::before {
+    color: $main-deep-blue-300 !important;
 }
 
 .td-sidebar {

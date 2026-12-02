@@ -15,6 +15,8 @@ To open the pane, select **View** > **Branches**. Selecting **Version Control** 
 From Studio Pro 11.18, the **Branches** pane replaces the [Branch Line Manager](/refguide/branch-line-manager-dialog/) dialog box.
 {{% /alert %}}
 
+{{< figure src="/attachments/refguide/modeling/menus/view-menu/branches-pane/branches-pane.png" alt="Branches pane with a toolbar containing Create, Delete, Switch, Search, Last refreshed, and Refresh, and a grid with the Name and Last Commit columns" class="no-border" >}}
+
 The pane consists of a [toolbar](#toolbar) and a [grid](#grid).
 
 ## Toolbar {#toolbar}

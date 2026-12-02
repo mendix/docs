@@ -117,6 +117,10 @@ Make sure that users cannot bypass the reverse proxy by connecting to the Mendix
 
 ## Hosting Your App on a Subpath {#subpath}
 
+{{% alert color="info" %}}
+Hosting an app on a subpath is supported as of Mendix 10.3 and is not supported in Mendix Cloud. For more information, see the [Paths](/developerportal/deploy/deployment-location/#paths) section in *Deployment Location*.
+{{% /alert %}}
+
 If you host your app on a subpath, the reverse proxy needs to forward the request from `https://subdomain.domain/my/sub/path` to the internal address where the Mendix Runtime is running, and set the `X-Forwarded-Prefix` header. The following example shows a location block for nginx:
 
 ```nginx
@@ -144,7 +148,7 @@ location /my/sub/path/ {
 }
 ```
 
-The Mendix Runtime also needs to know the public URL of your app, and not all versions support subpaths. For more information, see the [Paths](/developerportal/deploy/deployment-location/#paths) section in *Deployment Location*.
+The Mendix Runtime also needs to know the public URL of your app. For more information, see [Generating Public URLs](#public-urls) above.
 
 ## Serving Static Content {#static-content}
 

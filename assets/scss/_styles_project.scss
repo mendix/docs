@@ -56,15 +56,15 @@ body {
 }
 
 .theme-dark .alert-info {
-    background-color: #193966;
+    background-color: $main-blue-900;
 }
 
 .theme-dark .alert-warning {
-    background-color: #421a00;
+    background-color: $main-orange-900;
 }
 
 .theme-dark .alert-danger {
-    background-color: #42000c;
+    background-color: $main-red-900;
 }
 
 .alert-content { // Format all alert content
@@ -384,6 +384,15 @@ div.date-format{
     }
   }
 
+// Dark mode: lighter gray for the last modified date and the current breadcrumb item
+.theme-dark .date-format.text-muted {
+    color: $main-deep-blue-300 !important; // Overrides Bootstrap's .text-muted utility, which uses !important
+}
+
+.theme-dark .td-breadcrumbs .breadcrumb-item.active {
+    color: $main-deep-blue-300;
+}
+
 // Images
 
 // DB – Add borders around images
@@ -555,6 +564,16 @@ img {
 
 .theme-dark .td-sidebar-nav a.td-sidebar-link:not(.text-muted):hover {
     color: $data-interactive-coral-400 !important;
+}
+
+// Right-side ToC hover in dark mode
+.theme-dark .td-toc #TableOfContents a:hover,
+.theme-dark .td-toc #TableOfContents a:focus {
+    color: $data-interactive-coral-400;
+}
+
+.theme-dark .td-toc #TableOfContents .activeToc {
+    border-left-color: $data-interactive-coral-400;
 }
 
 .theme-dark .td-sidebar-nav .td-sidebar-link.text-muted {
@@ -793,6 +812,11 @@ img.ToC-icon{
     &:hover {
         background-color: $color-surface-subtle;
     };
+}
+
+// Shifts the #006b80 icon fill toward #00cccc in dark mode without changing the markup
+.theme-dark img.ToC-icon {
+    filter: hue-rotate(-10deg) brightness(1.85);
 }
 
 // Olu - Mobile sidebar open/close behaviour (apply to small and medium screens)

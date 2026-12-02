@@ -47,6 +47,10 @@ For example, to check that a microflow called from the testflow returned a total
 $Total = 100
 ```
 
+{{% alert color="info" %}}
+Avoid testing a large expression in a single Assert activity, because it is difficult to find the cause when it fails. Instead, break the expression up into multiple Assert activities. For more information, see the [Best Practices](/refguide/testflows/#best-practices) section in *Testflows*.
+{{% /alert %}}
+
 ### Failure Result Expression {#failure-result-expression}
 
 The message that is shown when the Assert activity fails. The failure result expression is an [expression](/refguide/expressions/) that must evaluate to a string. Use it to explain what went wrong, for example by including the actual value:

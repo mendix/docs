@@ -64,6 +64,7 @@ Follow these best practices when you create testflows:
 
 * Keep logic out of your tests. A test that contains complex logic can contain errors itself, and it is harder to understand.
 * Start with many small tests and only a few tests that cover a full business flow.
+* Avoid testing large expressions in a single [Assert](/refguide/assert/) activity. When a large expression fails, it is difficult to find the cause. Instead, break the expression up into multiple Assert activities.
 
 ## Pipelines and Deployment {#pipelines-deployment}
 

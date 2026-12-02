@@ -41,7 +41,7 @@ Ask for confirmation before making these changes:
 
 ## Tool Use
 
-Default to the dedicated file tools (Read, Edit, Write, and Glob or Grep when available) to read, search, and change files. When Glob and Grep aren't available, search with the shell. Ad hoc Bash commands and scripts usually need approval, so use them only when clearly the better choice, such as for bulk changes, counting or aggregation, or an explicit user request.
+Default to the dedicated file tools (Read, Edit, Write, and Glob or Grep when available) over shell commands, which usually need extra approvals. For example, use Read with offset and limit instead of `cat`, `head`, `tail`, or `sed -n`, and Edit instead of `sed` or `awk`. Use Bash or a script when it's clearly the better choice, such as for bulk changes or counting.
 
 To resolve a documentation URL (for example, `/community-tools/contribute-to-mendix-docs/`) to its source Markdown file, run `bash .claude/scripts/resolve-doc-url.sh "/url/path/"` instead of spawning an agent.
 

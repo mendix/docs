@@ -182,7 +182,7 @@ Wherever you need the Mendix Runtime URL, use the URL of the reverse proxy inste
 
 You need secure cookies, for example, when you [embed the Mendix Client](/refguide/mendix-client/embedding-the-client/) in a host application that runs on HTTPS. In that case, the Mendix Runtime has to set its cookies as `Secure` and `SameSite=None`.
 
-To only set secure cookies, the reverse proxy does not have to accept HTTPS connections. It only has to set the `X-Forwarded-Proto` header to `https`. The following example shows a configuration for nginx:
+To only set secure cookies, the reverse proxy does not have to accept HTTPS connections. It only has to set the `X-Forwarded-Proto` or `X-Forwarded-Scheme` header to `https`. The following example shows a configuration for nginx:
 
 ```nginx
 events {

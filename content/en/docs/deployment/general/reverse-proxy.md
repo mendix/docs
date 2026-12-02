@@ -18,6 +18,10 @@ A load balancer that forwards HTTP requests to the Mendix Runtime acts as a reve
 
 This document describes how the Mendix Runtime works with a reverse proxy, gives an example configuration, and links to the configuration for specific platforms. You can also use a reverse proxy when you run your app locally. For more information, see the [Using a Reverse Proxy When You Run Your App Locally](#local) section below.
 
+{{% alert color="info" %}}
+You cannot set up your own reverse proxy for apps deployed to [Mendix Cloud](/developerportal/deploy/mendix-cloud-deploy/). Mendix Cloud manages the reverse proxy for you, so this document does not apply. To change settings such as custom domains, HTTP headers, and access restrictions, see the [Network Tab](/developerportal/deploy/environments-details/#network-tab) section in *Environment Details*.
+{{% /alert %}}
+
 ## Headers the Mendix Runtime Uses {#headers}
 
 A reverse proxy can be configured to pass the following headers to the Mendix Runtime:

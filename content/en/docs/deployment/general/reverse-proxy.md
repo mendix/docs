@@ -25,7 +25,7 @@ A reverse proxy can be configured to pass the following headers to the Mendix Ru
 | Header | Description |
 | --- | --- |
 | `X-Forwarded-Proto` | The scheme users connect with, for example `https`. |
-| `X-Forwarded-Scheme` | An alternative to `X-Forwarded-Proto`. |
+| `X-Forwarded-Scheme` | Used in conjunction with `X-Forwarded-Proto`—see below. |
 | `X-Forwarded-Host` | The host name users connect to. It can include a port, for example `app.example.com:8443`. |
 | `X-Forwarded-Port` | The port users connect to. The Runtime uses it only if `X-Forwarded-Host` does not include a port. |
 | `X-Forwarded-Prefix` | The subpath the app is hosted on, if any, for example `/my/sub/path`. |

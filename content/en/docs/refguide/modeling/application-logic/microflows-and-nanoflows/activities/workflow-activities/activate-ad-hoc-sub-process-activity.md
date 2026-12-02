@@ -6,20 +6,22 @@ weight: 3
 description: "Describes the Activate ad-hoc sub-process activity in Mendix microflows, including its execution behavior, properties, and consistency errors."
 ---
 
+{{% alert color="warning" %}}
+Ad-hoc sub-processes are in public beta, available in Studio Pro 11.18 and above. For more information, see [Release Status](/releasenotes/release-status/).
+
+To use this activity, enable the **Enable the ad-hoc sub-process in the workflow editor (public Beta)** option in the **Preferences** dialog box, as described in [Enabling Ad-Hoc Sub-Processes](/refguide/workflow-ad-hoc-sub-processes/#enable).
+{{% /alert %}}
+
 {{% alert color="info" %}}
 This activity can only be used in microflows.
 {{% /alert %}}
 
-{{% alert color="warning" %}}
-Ad-hoc sub-processes are a beta feature, available in Studio Pro 11.18 and above. To use this activity, you first need to enable ad-hoc sub-processes in the **Preferences** dialog box, as described in [Enabling Ad-Hoc Sub-Processes](/refguide/workflow-ad-hoc-sub-processes/#enable).
-{{% /alert %}}
-
 ## Introduction
 
-The **Activate ad-hoc sub-process activity** starts a flow inside an [ad-hoc sub-process](/refguide/workflow-ad-hoc-sub-processes/). It takes a workflow object and a target activity as inputs, and returns a Boolean that indicates whether the flow was activated.
+The **Activate ad-hoc sub-process activity** activates an activity inside an [ad-hoc sub-process](/refguide/workflow-ad-hoc-sub-processes/). The target activity must be the first activity of a flow. The activities connected after it are activated automatically when the workflow reaches them. The microflow activity takes a workflow object and a target activity as inputs, and returns a Boolean that indicates whether the target activity was activated.
 
 {{% alert color="warning" %}}
-Attempting to activate a flow in a workflow that is **Completed** or **Aborted** results in a runtime error. For information on how to handle these cases, see [Error Handling in Microflows](/refguide/error-handling-in-microflows/).
+Attempting to activate an activity in a workflow that is **Completed** or **Aborted** results in a runtime error. For information on how to handle these cases, see [Error Handling in Microflows](/refguide/error-handling-in-microflows/).
 {{% /alert %}}
 
 ### Execution Behavior {#execution-behavior}
@@ -30,11 +32,11 @@ The table below describes how the Workflow Engine responds when an **Activate ad
 | --- | --- | --- |
 | Aborted or Completed | Error | The activation fails because the workflow is in an incorrect state. |
 | Ad-hoc sub-process not active | False | The ad-hoc sub-process is not waiting. This occurs when the workflow has not yet reached the sub-process, when the sub-process has already completed or moved on after a jump, or when the sub-process failed because its completion condition could not be evaluated. |
-| Flow already running | False | A new instance of the flow is not created. |
-| Ad-hoc sub-process active, target flow not running | True | The first activity of the flow starts. |
-| Failed because of an error outside the ad-hoc sub-process | True | The flow starts running when the workflow is retried. |
-| Failed because of an error inside a flow — target flow is not running | True | The flow starts running when the workflow is retried. |
-| Paused or Incompatible | True | The flow starts running after the workflow is unpaused or the conflict is resolved. |
+| Flow of the target activity still running | False | The target activity is not activated again while an activity of its flow is running. |
+| Ad-hoc sub-process active, flow of the target activity not running | True | The target activity starts. The activities connected after it are activated when the workflow reaches them. |
+| Failed because of an error outside the ad-hoc sub-process | True | The target activity starts when the workflow is retried. |
+| Failed because of an error inside a flow — flow of the target activity not running | True | The target activity starts when the workflow is retried. |
+| Paused or Incompatible | True | The target activity starts after the workflow is unpaused or the conflict is resolved. |
 | Target not found in the current workflow definition | Error | A technical error is raised. |
 
 ## Properties
@@ -60,11 +62,11 @@ You can also open the dialog box by double-clicking the activity, or right-click
 
 ### Workflow Object {#workflow}
 
-The workflow instance that contains the ad-hoc sub-process to activate a flow in. This is a `System.Workflow` object; use the [Retrieve workflows](/refguide/retrieve-workflows/) activity to obtain it from the workflow context object.
+The workflow instance that contains the ad-hoc sub-process with the activity to activate. This is a `System.Workflow` object; use the [Retrieve workflows](/refguide/retrieve-workflows/) activity to obtain it from the workflow context object.
 
 ### Target
 
-The first activity of the flow to activate. The target must be the first activity of a flow in an ad-hoc sub-process in the same workflow as the **Workflow object**.
+The activity to activate. The target must be the first activity of a flow in an ad-hoc sub-process in the same workflow as the **Workflow object**. The activities connected after the target are activated automatically when the workflow reaches them.
 
 {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/workflow-activities/activate-ad-hoc-sub-process-activity/activate-target-tree.png" alt="Target activity dialog showing a tree organized by module, workflow, ad-hoc sub-process, and the first activities of its flows" class="no-border" >}}
 
@@ -72,7 +74,7 @@ The dialog shows a tree organized by module and workflow. Under each workflow, e
 
 ### Variable Name
 
-The name of the variable returned by this activity. The variable is a Boolean that indicates whether the flow was activated. The default variable name is `IsActivityActivated`.
+The name of the variable returned by this activity. The variable is a Boolean that indicates whether the target activity was activated. The default variable name is `IsActivityActivated`.
 
 For the full list of return values, see [Execution Behavior](#execution-behavior).
 

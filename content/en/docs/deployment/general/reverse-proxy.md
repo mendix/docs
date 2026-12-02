@@ -208,7 +208,7 @@ http {
 }
 ```
 
-In this example, nginx listens on `localhost:8081` and forwards every request to the Mendix app on `localhost:8080`, adding the `X-Forwarded-Proto` header. Use `http://localhost:8081` as the Mendix Runtime URL.
+In this example, nginx listens on `localhost:8081` and forwards every request to the Mendix app on `localhost:8080`, adding the `X-Forwarded-Proto` header. Use `http://localhost:8081` as the Mendix Runtime URL. Because nginx is not configured for SSL in this example, `https://localhost:8081` does not work; if you need an `https://` URL, see [Running Your App over HTTPS](#local-https) below.
 
 ### Running Your App over HTTPS {#local-https}
 

@@ -107,6 +107,24 @@ For more examples by SASL mechanism, see [JAAS configuration for Kafka clients](
 
 For an unauthenticated plaintext connection, leave the credentials empty and remove any custom authentication settings for that connection.
 
+### Topic Prefix {#topic-prefix}
+
+By default, the Kafka topic names of a CDC service start with `cdc.<app-name>`. For example, the topic of the `Order` entity can be `cdc.MyApp.Order.1.production`.
+
+As of Mendix 11.18.0, you can replace this prefix with the following runtime setting. Use this setting only with a Bring Your Own Kafka (BYOK) cluster, and do not set it for Mendix Event Broker. Add it through [custom runtime settings](/refguide/custom-settings/) in your environment.
+
+| Name | Description | Default Value |
+| --- | --- | --- |
+| `EventBroker.CdcTopicPrefixOverride` | The prefix that replaces `cdc.<app-name>` in the topic names of all tracked entities. For example, with the value `acme.orders`, the topic `cdc.MyApp.Order.1.production` becomes `acme.orders.Order.1.production`. | Not set |
+
+The prefix can contain letters, digits, dots, underscores, and hyphens.
+
+The complete topic name, including the exposed name, the revision, and the Event Broker space, can have at most 249 characters. It can contain only letters, digits, dots, underscores, and hyphens. If the prefix, the Event Broker space, or a topic name is not valid, the Runtime does not start.
+
+When you set or change the prefix, the topic names change. The Runtime then creates a snapshot of every tracked entity on the new topics. Update your consumers to read from the new topic names.
+
+Studio Pro and the AsyncAPI document keep showing the default `cdc.<app-name>` prefix.
+
 ### Active-Producer Election {#active-producer-election}
 
 {{% alert type="info" %}}

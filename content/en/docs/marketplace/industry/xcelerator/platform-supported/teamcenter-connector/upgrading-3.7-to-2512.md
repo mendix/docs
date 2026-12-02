@@ -1,7 +1,7 @@
 ---
 title: "Upgrading Teamcenter Connector 3.7.x to 2512.1.x"
 url: /appstore/industry/teamcenter-connector/upgrade-teamcenter-connector-3.7-to-2512/
-weight: 4
+weight: 5
 description: "Describes how to upgrade an app from Teamcenter Connector 3.7.x (Mendix 9) to Teamcenter Connector 2512.1.x (Mendix 10), including prerequisites, breaking changes, data migration, and behavior changes."
 ---
 
@@ -14,7 +14,7 @@ This is a large upgrade:
 * Teamcenter Connector 3.7.x is built for Mendix 9. Teamcenter Connector 2512.1.x requires Mendix 10.
 * The upgrade skips three release lines (2406, 2412, and 2506). This document combines the changes of all of them.
 * Version 2512 reimplemented the login and Single Sign-On (SSO) options. Most breaking changes come from this rework.
-* No Teamcenter version supports both connector versions. You must plan the Teamcenter upgrade together with the connector upgrade.
+* Teamcenter Connector 2512.1.x does not support Teamcenter 14.x and 13.3. Upgrade Teamcenter first.
 
 Use the latest 2512.1.x patch.
 
@@ -35,20 +35,21 @@ Check these items before you start:
 
 ## Planning the Teamcenter Upgrade {#plan-teamcenter-upgrade}
 
-No Teamcenter version supports both Teamcenter Connector 3.7.x and Teamcenter Connector 2512.1.x. For the supported versions, refer to the [Compatibility Matrix](/appstore/industry/teamcenter-connector/compatibility-matrix/). This means that your app cannot connect to Teamcenter between the Teamcenter upgrade and the connector upgrade:
+Teamcenter Connector 2512.1.x does not support Teamcenter 14.x and 13.3. Before the upgraded app goes live, upgrade Teamcenter to a version that Teamcenter Connector 2512.1.x supports. For the supported versions, refer to the [Compatibility Matrix](/appstore/industry/teamcenter-connector/compatibility-matrix/).
 
-* Teamcenter Connector 3.7.x cannot connect to a Teamcenter version that only version 2512.1.x supports.
-* Teamcenter Connector 2512.1.x cannot connect to a Teamcenter version that only version 3.7.x supports.
-* Teamcenter SSO in version 3.7.x does not fully support Teamcenter versions after Teamcenter 14.
+Plan the work in two tracks that run in parallel:
 
-Plan the work in two tracks that run in parallel, and go live with both in one maintenance window:
+* Teamcenter track: the Teamcenter administrators upgrade Teamcenter to a supported version. This track usually takes more time and effort, so start it first.
+* Mendix track: you upgrade the app, as described in [Upgrading Your App](#upgrade-stages). Test the upgraded app against a Teamcenter test system that runs the new Teamcenter version.
 
-1. Teamcenter track: the Teamcenter administrators upgrade Teamcenter to a version that Teamcenter Connector 2512.1.x supports. This track usually takes more time and effort, so start it first.
-2. Mendix track: you upgrade the app, as described in [Upgrading Your App](#upgrade-stages). Test the upgraded app against a Teamcenter test system that runs the new Teamcenter version.
-3. Go live: in one maintenance window, upgrade the production Teamcenter, deploy the upgraded app, and update the Teamcenter SSO callback URL in Teamcenter Security Services.
+When both tracks are ready, go live in this order:
+
+1. Upgrade the production Teamcenter.
+2. Deploy the upgraded app directly after the Teamcenter upgrade.
+3. If your app uses Teamcenter SSO, update the callback URL in Teamcenter Security Services. For details, refer to step 9 of [Upgrading the Teamcenter Connector and Its Dependencies](#upgrade-connector).
 
 {{% alert color="warning" %}}
-Do not deploy the upgraded app to production before the production Teamcenter is upgraded. Do not upgrade the production Teamcenter before you can deploy the upgraded app. Between the two, your app cannot connect to Teamcenter.
+If your app uses Teamcenter SSO and you upgrade to self-hosted Teamcenter 2506 or later, Teamcenter SSO login stops working until you deploy the upgraded app. Upgrade the production Teamcenter and deploy the upgraded app in one maintenance window.
 {{% /alert %}}
 
 ## Upgrading Your App {#upgrade-stages}
@@ -61,7 +62,7 @@ The upgrade of your app has two stages. Do them in this order:
 During development and testing, you do not have to do the two stages in one go.
 
 {{% alert color="warning" %}}
-Teamcenter Connector 3.7.x might run on Mendix 10, but this is not recommended. After you move to a new major Mendix version, download the module versions that support that major version. Do stage 2 directly after stage 1.
+Teamcenter Connector 3.7.x is built for Mendix 9. Do stage 2 directly after stage 1. After you move to a new major Mendix version, download the module versions that support that major version.
 {{% /alert %}}
 
 ### Upgrading from Mendix 9 to Mendix 10
@@ -160,7 +161,7 @@ The following table lists the changes that can break an app built on version 3.7
 | Area | Change | Introduced in | Action required |
 | --- | --- | --- | --- |
 | Platform | Studio Pro 10.24.8 or above is required. | 2406 | Upgrade the app to Mendix 10 first (stage 1). |
-| Platform | Older Teamcenter versions, such as Teamcenter 14.x, are not supported. | 2512 | Upgrade Teamcenter to a supported version in the same maintenance window. Refer to [Planning the Teamcenter Upgrade](#plan-teamcenter-upgrade). |
+| Platform | Older Teamcenter versions, such as Teamcenter 14.x, are not supported. | 2512 | Upgrade Teamcenter to a supported version before the connector upgrade. Refer to [Planning the Teamcenter Upgrade](#plan-teamcenter-upgrade). |
 | Dependencies | Connector JAR files moved from the **userlib** folder to managed dependencies. | 2406 | Delete the old JAR files from the **userlib** folder before the import. |
 | Dependencies | Community Commons and Encryption are required. | 2412 | Install both modules and set `Encryption.EncryptionKey`. |
 | Java actions | The generated Java action classes extend `UserAction` instead of `CustomJavaAction`. | 2406 | Recompile custom Java code that uses the connector's Java action classes. |

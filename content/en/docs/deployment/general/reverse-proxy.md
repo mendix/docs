@@ -59,13 +59,20 @@ In Mendix version 10 and above, the [ApplicationRootUrl](/refguide/custom-settin
 
 ## Serving Your App over HTTPS {#https}
 
-A reverse proxy can accept HTTPS connections from users and forward the requests to the Mendix Runtime over HTTP. In that case, the Mendix Runtime is not aware that users access the app over HTTPS. To make the Runtime aware of this, set the `X-Forwarded-Proto` header to `https` on every request that the reverse proxy forwards. The Mendix Runtime then sets the `Secure` attribute on its cookies.
+A reverse proxy can accept HTTPS connections from users and forward requests to the Mendix Runtime over HTTP. You can use any reverse proxy that accepts HTTPS connections using a certificate for your app's domain and forwards every request to the Mendix Runtime.
 
-You can use any reverse proxy, as long as it does the following:
+### Making the Mendix Runtime Aware of HTTPS {#runtime-https}
 
-* Accepts HTTPS connections, using a certificate for the domain of your app
-* Forwards every request to the Mendix Runtime
-* Sets the `X-Forwarded-Proto` header to `https` on every request it forwards
+When the reverse proxy forwards requests to the Mendix Runtime over HTTP, the Runtime is not aware that users access the app over HTTPS and does not set the `Secure` attribute on its cookies. To make the Runtime aware of HTTPS, use one of the following methods:
+
+* Configure the [ApplicationRootUrl](/refguide/custom-settings/#applicationrooturl-section) Runtime setting with an `https://` URL
+* Set the `X-Forwarded-Proto` or `X-Forwarded-Scheme` header to `https` on every request that the reverse proxy forwards
+
+The behavior of these two methods varies depending on your Mendix version:
+
+* **Mendix versions 10.17 and below** – Setting [ApplicationRootUrl](/refguide/custom-settings/#applicationrooturl-section) to an `https://` URL does not make the Runtime aware that the app is served over HTTPS. You must use the `X-Forwarded-Proto` or `X-Forwarded-Scheme` header instead.
+* **Mendix versions 10.18 to 10.23** – Setting [ApplicationRootUrl](/refguide/custom-settings/#applicationrooturl-section) to an `http://` URL takes precedence over the `X-Forwarded-Proto` and `X-Forwarded-Scheme` headers.
+* **Mendix versions 10.24 and above** – The `X-Forwarded-Proto` and `X-Forwarded-Scheme` headers take precedence over [ApplicationRootUrl](/refguide/custom-settings/#applicationrooturl-section). Mendix recommends using `ApplicationRootUrl` as the default approach and setting the `X-Forwarded-Proto` or `X-Forwarded-Scheme` header only if needed.
 
 ### Example Configuration {#example}
 
@@ -103,19 +110,6 @@ In this example, nginx accepts HTTPS connections for `app.example.com` and forwa
 * Replace `app.example.com` with the domain of your app
 * Replace `/path/to/certificate.pem` and `/path/to/private-key.pem` with the paths to the certificate and the private key for that domain
 * Replace `127.0.0.1:8080` with the address and port of your Mendix Runtime
-
-### Making the Mendix Runtime Aware of HTTPS {#runtime-https}
-
-When the reverse proxy uses HTTP for internal communication, the Mendix Runtime must be explicitly informed that end-users are accessing the application via HTTPS. This can be done through either of these methods:
-
-* Configure the [ApplicationRootUrl](/refguide/custom-settings/#applicationrooturl-section) Runtime setting with an `https://` URL
-* Set the `X-Forwarded-Proto` or `X-Forwarded-Scheme` header to `https` in the reverse proxy
-
-The behavior of these two methods varies depending on your Mendix version:
-
-* **Mendix versions 10.17 and below** – Setting the [ApplicationRootUrl](/refguide/custom-settings/#applicationrooturl-section) Runtime setting to an `https://` URL will not make the application aware of it being served via HTTPS. You must use the `X-Forwarded-Proto` and `X-Forwarded-Scheme` headers instead.
-* **Mendix versions 10.18 to 10.23** – Setting the [ApplicationRootUrl](/refguide/custom-settings/#applicationrooturl-section) Runtime setting to an `http://` URL will take precedence over the `X-Forwarded-Proto` and `X-Forwarded-Scheme` headers.
-* **Mendix versions 10.24 and above** – The `X-Forwarded-Proto` and `X-Forwarded-Scheme` headers will take precedence over the [ApplicationRootUrl](/refguide/custom-settings/#applicationrooturl-section). Mendix recommends you use the [ApplicationRootUrl](/refguide/custom-settings/#applicationrooturl-section) setting as the default approach and only set `X-Forwarded-Proto` and `X-Forwarded-Scheme` headers if needed.
 
 ### Other Considerations {#https-considerations}
 

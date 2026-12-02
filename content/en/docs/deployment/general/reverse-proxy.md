@@ -92,7 +92,7 @@ http {
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
             proxy_set_header X-Forwarded-Proto https;
             proxy_set_header Upgrade $http_upgrade;
-            proxy_set_header Connection "upgrade";
+            proxy_set_header Connection upgrade;
         }
     }
 }
@@ -130,8 +130,8 @@ If you host your app on a subpath, the reverse proxy needs to forward the reques
 
 location /my/sub/path/ {
 
-    # Make the Mendix Runtime aware of https, see the section on serving your app over HTTPS for more information.
-    proxy_set_header X-Forwarded-Proto "https";
+    # Make the Mendix runtime aware of https, see the section on serving your app over HTTPS for more information.
+    proxy_set_header X-Forwarded-Proto https;
 
     # Forward the host to the Mendix Runtime.
     proxy_set_header X-Forwarded-Host $host;
@@ -200,7 +200,7 @@ http {
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
             proxy_set_header X-Forwarded-Proto https;
             proxy_set_header Upgrade $http_upgrade;
-            proxy_set_header Connection "upgrade";
+            proxy_set_header Connection upgrade;
         }
     }
 }

@@ -58,11 +58,11 @@ When you open the domain model, this option follows the choice for private docum
 
 Private entities, attributes, and associations of a module are not suggested when you work in another module. This applies to entity and attribute selectors, and to auto-complete in expressions, XPath constraints, and OQL queries.
 
-Private elements stay available for these cases:
+Private elements are still suggested in these cases:
 
-* Within their own module
-* For elements of the System module
-* Between solution modules of the same solution
+* In their own module
+* When they belong to the System module
+* In other solution modules of the same solution
 
 ## Upgrading Apps to Studio Pro 11.18 {#upgrading}
 

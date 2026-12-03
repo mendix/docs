@@ -7,7 +7,7 @@ description: "Describes Kafka terms used in Mendix Change Data Capture, includin
 
 ## Introduction
 
-Use this document to look up Kafka terms you encounter when setting up or monitoring Mendix [hange Data Capture (CDC) For details about what the Mendix Runtime sends to Kafka, see the [How It Works](/refguide/change-data-capture/#how-it-works) section of *Change Data Capture*.
+Use this document to look up Kafka terms you encounter when setting up or monitoring Mendix Change Data Capture (CDC). For details about what the Mendix Runtime sends to Kafka, see the [How It Works](/refguide/change-data-capture/#how-it-works) section of *Change Data Capture*.
 
 ## Where Kafka Stores Records
 
@@ -35,21 +35,17 @@ A Kafka record is the item written to a topic. Kafka documentation may also call
 
 ### Kafka Record Batch {#kafka-record-batch}
 
-The producer can send records for the same partition together in a record batch. One produce request can carry batches for multiple partitions. The [CDC batch-size gauges](/refguide/metrics/#cdc-producer-metrics) measure Kafka record batches, not the groups of events the Mendix Runtime processes.
+The producer can send records for the same partition together in a record batch. One produce request can carry batches for multiple partitions. The [CDC producer metrics](/refguide/metrics/#cdc-producer-metrics) report on these batches.
 
 ## Terms in the CDC Guide
 
 ### Groups of CDC Events {#cdc-event-groups}
 
-The Mendix Runtime processes CDC events in groups before submitting the resulting records to the Kafka producer individually. These groups are separate from [Kafka record batches](#kafka-record-batch), which the producer creates.
+The Mendix Runtime processes CDC events in groups before submitting the resulting records to the Kafka producer individually. These groups are separate from [Kafka record batches](#kafka-record-batch), which the producer creates. The [CDC batch-size gauges](/refguide/metrics/#cdc-producer-metrics) measure record batches, not these groups.
 
 ### AsyncAPI Channel {#asyncapi-channel}
 
 An AsyncAPI channel describes where applications send or receive messages. In an AsyncAPI document for Kafka, a channel can represent a Kafka topic. See [Message Format](/refguide/change-data-capture/#message-format) for where to find the CDC schema.
-
-### CDC Active-Producer Election {#cdc-active-producer-election}
-
-CDC active-producer election selects one Mendix app instance to publish CDC events. It does not select the Kafka broker that leads a partition. For configuration and failover behavior, see [Active-Producer Election](/refguide/change-data-capture/#active-producer-election).
 
 ## Read More
 

@@ -93,7 +93,7 @@ The following describe how the CDC service behaves at runtime:
 * The CDC service runs in the system context, so no user security applies
 * Events are published for every committed object change (create, update, and delete)
 * Kafka topics are created automatically on deployment for each tracked entity
-* Events use the Debezium envelope format described in the [Message Format](/refguide/change-data-capture/#message-format) section of *Change Data Capture*.
+* Events use the Debezium envelope format described in the [Message Format](/refguide/change-data-capture/#message-format) section of *Change Data Capture*
 
 ## Read More
 

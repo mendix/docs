@@ -21,9 +21,7 @@ At startup, CDC checks whether a tracked entity needs a snapshot, for example, a
 
 To publish a CDC event, the Runtime creates a [Kafka record](/refguide/kafka-concepts/#record-event-and-message) and submits it to the producer, the Kafka client responsible for sending records to Kafka. The record specifies the [topic for the tracked entity](/refguide/published-cdc-services/#topic) and carries the object ID as the key and the event as the JSON value.
 
-The Runtime processes CDC events in groups but submits each Kafka record individually. The producer chooses a partition for each record, which is an ordered log within a topic. It can then combine records for the same partition into a Kafka record batch. 
-
-The [batch-size gauges](/refguide/metrics/#cdc-producer-metrics) measure Kafka record batches, not the groups of events processed by the Runtime. If the Runtime closes the producer after an error, it creates a replacement when needed.
+The Runtime processes CDC events in [groups](/refguide/kafka-concepts/#cdc-event-groups) but submits each Kafka record individually. The producer chooses a partition for each record and can combine records for the same partition into a [Kafka record batch](/refguide/kafka-concepts/#kafka-record-batch).
 
 The [Mendix Event Broker](/appstore/services/event-broker/) or your own Kafka cluster receives the records. For connection settings, see [Kafka Connection Settings](#kafka-connection-settings). For more about clusters, topics, and partitions, see [Kafka Concepts](/refguide/kafka-concepts/).
 
@@ -174,7 +172,7 @@ The `source` block contains the following fields:
 
 Because the format is Debezium-compatible, BYOK consumers that already support Debezium (such as Kafka Connect sink connectors for databases or data warehouses) can consume CDC events without any message transformation.
 
-To parse CDC events, use the schema for the tracked entity in its AsyncAPI document. The document uses an [AsyncAPI channel](/refguide/kafka-concepts/#asyncapi-channel) to describe where applications send or receive messages. You can download the AsyncAPI document from the CDC service details page in the [Event Broker Manager](https://broker.mendix.com/).
+To parse CDC events, use the schema for the tracked entity in its AsyncAPI document, which describes each topic as an [AsyncAPI channel](/refguide/kafka-concepts/#asyncapi-channel). You can download the AsyncAPI document from the CDC service details page in the [Event Broker Manager](https://broker.mendix.com/).
 
 For details on setting up a BYOK cluster with the Mendix Event Broker, see [Mendix Event Broker](/appstore/services/event-broker/).
 

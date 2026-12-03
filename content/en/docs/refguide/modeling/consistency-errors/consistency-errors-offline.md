@@ -6,7 +6,7 @@ description: "Describes consistency errors and warnings for offline-first apps i
 
 ## Introduction
 
-In this document, we explain how to solve the consistency errors and warnings that can occur when you build an [offline-first](/refguide/mobile/building-efficient-mobile-apps/offlinefirst-data/) app in Studio Pro.
+This document lists the consistency errors and warnings that Studio Pro reports for [offline-first](/refguide/mobile/building-efficient-mobile-apps/offlinefirst-data/) apps, with the cause of each one and how to fix it.
 
 An offline-first app runs on a device that cannot always reach the Mendix Runtime, and works with data stored in a local database. Because of this, some functionality that works in an online app is not available. Studio Pro checks every page, nanoflow, and microflow call that is reachable from an offline-based navigation profile (the native mobile profile or one of the web offline profiles), and reports an error when it finds something that cannot work offline.
 
@@ -27,7 +27,7 @@ You get CE0437 if the default home page or a role-based home page of an offline-
 To fix CE0437, open **Navigation**, select the offline navigation profile, and do one of the following:
 
 * If the microflow is the **Default home page**, click **Select** and select a page.
-* If the microflow is a role-based home page, click **Edit** next to **Role-based home pages**, select the user role, click **Select target**, and select a page.
+* If the microflow is a role-based home page, click **Edit** next to **Role-based home pages**, select the user role, click **Select target**, and select a page:
 
     {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/role-based-home-pages.png" alt="Selecting the Target of a Role-Based Home Page" class="no-border" >}}
 
@@ -98,11 +98,11 @@ An association has the owner **Both** when its multiplicity is one-to-one, or wh
 
 To fix CE1202, open the properties of the association in the domain model and do one of the following:
 
-* For a one-to-one association, change the **Multiplicity** to **[1 - \*]**.
+* For a one-to-one association, change the **Multiplicity** to **[1 - \*]**:
 
     {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-multiplicity.png" alt="Multiplicity of a One-to-One Association Changed to One-to-Many" class="no-border" >}}
 
-* For a many-to-many association, under **Navigability**, select the option where only one entity refers to the other (*'X' objects refer to 'Y' objects*).
+* For a many-to-many association, under **Navigability**, select the option where only one entity refers to the other (*'X' objects refer to 'Y' objects*):
 
     {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-navigability.png" alt="Navigability of a Many-to-Many Association" class="no-border" >}}
 
@@ -116,11 +116,11 @@ An association has the owner **Both** when its multiplicity is one-to-one, or wh
 
 To fix CE8221, open the properties of the association in the domain model and do one of the following:
 
-* For a one-to-one association, change the **Multiplicity** to **[1 - \*]**.
+* For a one-to-one association, change the **Multiplicity** to **[1 - \*]**:
 
     {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-multiplicity.png" alt="Multiplicity of a One-to-One Association Changed to One-to-Many" class="no-border" >}}
 
-* For a many-to-many association, under **Navigability**, select the option where only one entity refers to the other (*'X' objects refer to 'Y' objects*).
+* For a many-to-many association, under **Navigability**, select the option where only one entity refers to the other (*'X' objects refer to 'Y' objects*):
 
     {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-navigability.png" alt="Navigability of a Many-to-Many Association" class="no-border" >}}
 

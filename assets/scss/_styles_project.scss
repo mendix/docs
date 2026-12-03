@@ -613,7 +613,12 @@ img {
 
 .table {
     margin-bottom: $spacer;
-    color: $table-color;
+    // Bootstrap sets cell text color from these variables (striped, active, and hover rows use their own), so override them to follow the light/dark theme
+    --bs-table-color: #{$color-text-primary};
+    --bs-table-striped-color: #{$color-text-primary};
+    --bs-table-active-color: #{$color-text-primary};
+    --bs-table-hover-color: #{$color-text-primary};
+    color: $color-text-primary;
     background-color: $color-surface-page; // Match the main content background so smaller tables do not show white gaps
     position: relative; // NK - added to allow movement of horizontal scroll bar, when overlaping with header below
     z-index: 2; // NK - added to allow movement of horizontal scroll bar, when overlaping with header below
@@ -667,6 +672,11 @@ img {
         margin-top: 0;
         padding-top: 0.25rem;
     }
+
+// Dark mode: visible stripe colour for alternating table rows
+.theme-dark .table {
+    --bs-table-striped-bg: #{$main-deep-blue-800};
+}
 
   // Responsive tables
   //

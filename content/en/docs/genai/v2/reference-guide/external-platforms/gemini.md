@@ -6,7 +6,6 @@ description: "Agents Kit 2: Describes the configuration and usage of the Google 
 weight: 20
 aliases:
     - /agents/reference-guide/external-connectors/gemini/
-    - /appstore/modules/genai/reference-guide/external-connectors/gemini/
 ---
 
 ## Introduction

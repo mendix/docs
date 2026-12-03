@@ -6,10 +6,6 @@ description: "Agents Kit 2: Reference documentation for the Conversational UI mo
 aliases:
     - /agents/reference-guide/conversational-ui/
     - /agents/genai-for-mx/conversational-ui/
-    - /appstore/modules/genai/conversational-ui/
-    - /appstore/modules/genai/conversational-ui-module/conversational-ui/
-    - /appstore/modules/genai/conversational-ui-module/
-    - /appstore/modules/genai/genai-for-mx/conversational-ui/
 ---
 
 ## Introduction {#introduction}

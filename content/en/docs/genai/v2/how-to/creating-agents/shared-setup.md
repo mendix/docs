@@ -5,7 +5,6 @@ weight: 60
 description: "Agents Kit 2: Describes how to set up your app with the required modules, data, domain model, and function microflows for the example IT helpdesk agent."
 aliases:
     - /agents/how-to/creating-agents/shared-setup/
-    - /appstore/modules/genai/how-to/creating-agents/shared-setup/
 ---
 
 ## Introduction

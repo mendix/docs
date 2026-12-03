@@ -6,7 +6,6 @@ description: "Agents Kit 2: Reference documentation for the MCP Client module, w
 weight: 20
 aliases:
     - /agents/reference-guide/mcp-modules/mcp-client/
-    - /appstore/modules/genai/mcp-modules/mcp-client/
 ---
 
 ## Introduction

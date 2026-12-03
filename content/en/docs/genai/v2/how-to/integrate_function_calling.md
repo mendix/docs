@@ -6,8 +6,6 @@ weight: 40
 description: "Agents Kit 2: Integrate function calling in your Mendix app to enhance functionality."
 aliases:
     - /agents/how-to/howto-functioncalling/
-    - /appstore/modules/genai/using-genai/howto-functioncalling/
-    - /appstore/modules/genai/how-to/howto-functioncalling/
 ---
 
 ## Introduction

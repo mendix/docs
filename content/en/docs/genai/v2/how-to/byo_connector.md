@@ -6,7 +6,6 @@ weight: 70
 description: "Agents Kit 2: Build your own GenAI connector to integrate alternative AI providers with Agents Kit."
 aliases:
     - /agents/how-to/byo-connector/
-    - /appstore/modules/genai/how-to/byo-connector/
 ---
 
 ## Introduction

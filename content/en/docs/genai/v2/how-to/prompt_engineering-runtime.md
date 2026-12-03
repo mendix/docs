@@ -6,8 +6,6 @@ weight: 30
 description: "Agents Kit 2: Enable prompt engineering at runtime using Agent Commons to let users refine prompts without redeploying."
 aliases:
     - /agents/how-to/howto-prompt-engineering/
-    - /appstore/modules/genai/how-to/howto-prompt-management/
-    - /appstore/modules/genai/how-to/howto-prompt-engineering/
 ---
 
 ## Introduction

@@ -6,9 +6,6 @@ description: "Agents Kit 2: Reference documentation for the GenAI Commons module
 aliases:
     - /agents/reference-guide/commons/
     - /agents/genai-for-mx/commons/
-    - /appstore/modules/genai-commons/
-    - /appstore/modules/genai/commons/
-    - /appstore/modules/genai/genai-for-mx/commons/
 ---
 
 ## Introduction {#introduction}

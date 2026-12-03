@@ -6,8 +6,6 @@ description: "Agents Kit 2: Reference documentation for the MCP Server module, w
 weight: 20
 aliases:
     - /agents/reference-guide/mcp-modules/mcp-server/
-    - /appstore/modules/genai/genai-for-mx/mcp-server/
-    - /appstore/modules/genai/mcp-modules/mcp-server/
 ---
 
 ## Introduction

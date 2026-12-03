@@ -6,7 +6,6 @@ weight: 50
 description: "Agents Kit 2: Use Mendix Cloud GenAI to ground your large language model in data within your Mendix app."
 aliases:
     - /agents/how-to/howto-groundllm/
-    - /appstore/modules/genai/how-to/howto-groundllm/
 ---
 
 ## Introduction

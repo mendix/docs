@@ -5,8 +5,6 @@ description: "Agents Kit 2: Describes how to configure and use the Amazon Bedroc
 weight: 20
 aliases:
     - /agents/reference-guide/external-connectors/bedrock/
-    - /appstore/modules/genai/bedrock/
-    - /appstore/modules/genai/reference-guide/external-connectors/bedrock/
 ---
 
 ## Introduction

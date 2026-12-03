@@ -248,11 +248,15 @@ Now that you are on the **Expenses** tab, you will want to create a new expense.
 3. Open the **Desktop_Expense_NewEdit_Admin** page.
 4. Find the names of the following elements (as you did in step 3):
 
+    {{< expandable-table >}}
+
     | Element | Name |
     | --- | --- |
     | Amount field | `textBox6` |
     | Description dropdown | `referenceSelector1` |
     | Save button | `saveButton1` |
+
+    {{< /expandable-table >}}
 
     {{% alert color="info" %}}
 
@@ -296,9 +300,13 @@ After you have created an expense, you will want to sign out. To add the fifth t
 1. Open Studio Pro and then open the **Desktop_MyInfo** snippet.
 2. Find the name of the following element:
 
+    {{< expandable-table >}}
+
     | Element | Name |
     | --- | --- |
     | Sign out button | `signOutButton1` |
+
+    {{< /expandable-table >}}
 
 3. Add a new test method called `signOut`. Use the following code:
 

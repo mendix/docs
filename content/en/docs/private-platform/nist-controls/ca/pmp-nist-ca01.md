@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the CA-01 control.
 
+{{< expandable-table >}}
+
 | Control ID | CA-01 |
 | --- | --- |
 | Control category | CA - Security Assessment and Authorization |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -67,11 +71,15 @@ This document outlines the process for managing Common Vulnerabilities and Expos
 
 Mendix currently uses the following tools for comprehensive vulnerability scanning:  
 
+{{< expandable-table >}}
+
 | Tool | Purpose | Scan Frequency |
 | --- | --- | --- |
 | AWS Inspector | Scans OS and application-level vulnerabilities in all Private Mendix Platform images and components. | Weekly (or on image rebuild) |
 | Snyk | Scans dependencies (libraries, packages) in all Private Mendix Platform components. | Weekly (or on dependency updates) |
 | Sysdig | Runtime security and vulnerability scanning for all deployed images. | Continuously (in production) |
+
+{{< /expandable-table >}}
 
 All tools are integrated into GitLab CI/CD pipelines and trigger automated scans.
 

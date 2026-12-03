@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the PS-03 (03) control.
 
+{{< expandable-table >}}
+
 | Control ID | PS-03 (03) |
 | --- | --- |
 | Control category | PS - Personnel Security |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

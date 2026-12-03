@@ -141,6 +141,8 @@ You can configure content groups for various levels of access to your company co
 
 This table breaks down the roles and permissions for content groups:
 
+{{< expandable-table >}}
+
 | Roles                                       | Manage groups (create & delete) | Manage group members | Assign content to group | Manage content (Add new release, manage releases) | View & download group content | View group list | Manage drafts |
 | ------------------------------------------- | ------------------------------- | -------------------- | ----------------------- | -------------------------------------------------- | ----------------------------- | --------------- | ------------------ |
 | Mendix Admin                                | ✔                               | ✔                    | ✔                       | ✔                                                  | ✔                             | ✔               | ✘          |
@@ -148,6 +150,8 @@ This table breaks down the roles and permissions for content groups:
 | Group Member                                | ✘                               | ✘                    | ✘                       | ✔                                                  | ✔                             | ✔               |      ✔     |
 | Organization member (not part of any group) | ✘                               | ✘                    | ✘                       | ✘                                                  | ✔                             | ✔               |      ✘     |
 | Developer (not part of any group)           |       ✘                  |   ✘              |      ✘          |   ✔       |    ✔  | ✔ | ✔ |
+
+{{< /expandable-table >}}
 
 ### Content Tab {#group-content}
 

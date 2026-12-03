@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-08 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-08 (01) |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | FedRAMP Moderate |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Studio Pro/Runtime, Mendix - Operator, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 

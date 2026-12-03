@@ -42,6 +42,8 @@ Configuring a REST call needs following tab entries:
 
 The following entries are required in the **General** tab:
 
+{{< expandable-table >}}
+
 |Entry|Description
 |-----|-----|
 |Location|$DestinationObject/Url followed by any additional parameters|
@@ -51,6 +53,8 @@ The following entries are required in the **General** tab:
 |Port|$DestinationObject/ProxyPort|
 |Username|$DestinationObject/SapConnectivityProxyCredentials|
 |Password|empty|
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/deployment/sap-btp/sap-destination-with-rest/rest-general.png" alt="REST general tab" class="no-border" >}}
 
@@ -63,12 +67,16 @@ The HTTP Headers do the following:
 * Authenticate the user to access the endpoint defined by the destination
 * Request to return the data in JSON format
 
+{{< expandable-table >}}
+
 |Key|Value|
 |---|---|
 |SAP-Connectivity-Authentication|$DestinationObject/SapConnectivityAuthentication|
 |SAP-Connectivity-SCC-Location_ID|$DestinationObject/SapConnectivitySccLocationId|
 |Proxy-Authorization|'Bearer ' + $DestinationObject/SapConnectivityProxyCredentials|
 |Accept|'application/json'|
+
+{{< /expandable-table >}}
 
 For more information, see [rest-service-httpHeaders](https://github.com/mendix/docs/assets/17471702/58ebc5ae-0e19-4509-9ab5-045467f57a0c).
 
@@ -79,6 +87,8 @@ Configuring a SOAP call needs following tab entries:
 #### Operation Tab
 
 The following entries are required in the **Operation** tab:
+
+{{< expandable-table >}}
 
 |Entry|Description
 |-----|-----|
@@ -91,6 +101,8 @@ The following entries are required in the **Operation** tab:
 |Username|$DestinationObject/SapConnectivityProxyCredentials|
 |Password|empty|
 
+{{< /expandable-table >}}
+
 {{< figure src="/attachments/deployment/sap-btp/sap-destination-with-rest/web-service-general.png" alt="SOAP web service general tab" class="no-border" >}}
 
 #### HTTP Headers Tab
@@ -102,12 +114,16 @@ The same HTTP Headers are required as for a REST call. They do the following:
 * Authenticate the user to access the endpoint defined by the destination
 * Request to return the data in JSON format
 
+{{< expandable-table >}}
+
 |Key|Value|
 |---|---|
 |SAP-Connectivity-Authentication|$DestinationObject/SapConnectivityAuthentication|
 |SAP-Connectivity-SCC-Location_ID|$DestinationObject/SapConnectivitySccLocationId|
 |Proxy-Authorization|'Bearer ' + $DestinationObject/SapConnectivityProxyCredentials|
 |Accept|'application/json'|
+
+{{< /expandable-table >}}
 
 For more information, see [web-service-httpHeaders](https://github.com/mendix/docs/assets/17471702/32d677eb-a968-490f-8f90-b058d41ec868).
 

@@ -261,6 +261,8 @@ For Private deployment, you need to be ready to start that process immediately i
 
 This table outlines the Mendix on Kubernetes responsibility matrix:
 
+{{< expandable-table >}}
+
 | Service | Mendix | Customer |
 | --- | --- | --- |
 | Mendix for Private Cloud | {{< icon name="remove-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} |
@@ -272,6 +274,8 @@ This table outlines the Mendix on Kubernetes responsibility matrix:
 | Networking | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="remove-circle-filled" color="green" >}} |
 | Monitoring and Logging | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="remove-circle-filled" color="green" >}} |
 | Registry | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="remove-circle-filled" color="green" >}} |
+
+{{< /expandable-table >}}
 
 ### Options for Development Resources {#review-options-for-development-resources}
 

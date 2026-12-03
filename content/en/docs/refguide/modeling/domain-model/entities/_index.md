@@ -17,10 +17,14 @@ The properties or features of an entity are described using [attributes](/refgui
 
 For example, you have a collection of CDs like the one in the table below:
 
+{{< expandable-table >}}
+
 | Title | Artist |
 | --- | --- |
 | How to Dismantle an Atomic Bomb | U2 |
 | Exodus | Bob Marley and The Wailers |
+
+{{< /expandable-table >}}
 
 The rows in the table are CDs. The type of the two rows is *CD* and this is the entity name. A specific CD like *How to Dismantle an Atomic Bomb* from the band *U2* is called an object of the entity *CD*. Characteristics like the title and artist are called attributes.
 
@@ -74,10 +78,14 @@ The name has to be unique only within the domain model of a module. You can have
 
 **Export level** allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution.
 
+{{< expandable-table >}}
+
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
 | Hidden *(default)* | The document/element content is hidden from a consumer.      |
 | Usable             | Consumers can see the entity in the domain model and use it in their app. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 **Export level** is only available for add-on and solution modules. For more information on types of modules, see the [Module Types](/refguide/modules/#module-types) section in *Modules*. 
@@ -115,10 +123,14 @@ Define whether instances of this entity can be stored in the database. For more 
 
 This property defines whether the entity contains the system attribute 'createdDate'. This is an attribute of type **Date and time** that stores the date and time when the object was created. The value of this attribute is automatically set by the server upon creating an object.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | True | Entity contains the system attribute 'createdDate'. |
 | False *(default)* | Entity does not contain the system attribute 'createdDate'. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Data grids do not directly display this date.
@@ -128,10 +140,14 @@ Data grids do not directly display this date.
 
 This property defines whether the entity contains the system attribute 'changedDate'. This is an attribute of type **Date and time** that stores the date and time when the changed object was committed.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | True | Entity contains the system attribute 'changedDate'. |
 | False *(default)* | Entity does not contain the system attribute 'changedDate'. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Data grids do not directly display this date.
@@ -145,10 +161,14 @@ The 'changedDate' attribute is updated when the changed object is committed.
 
 This property defines whether the entity has the system association 'owner'. This is an association to the system entity 'User' that (initially) stores a reference to the user that created the object. This association is automatically set by the server upon creating an object.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | True | Entity has the system association 'owner'. |
 | False  *(default)* | Entity does not have the system association 'owner'. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Data grids do not directly display the associated System.User entity or its specializations.
@@ -158,10 +178,14 @@ Data grids do not directly display the associated System.User entity or its spec
 
 This property defines whether the entity has the system association 'changedBy'. This is an association to the system entity 'User' that stores a reference to the user that most recently changed the object.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | True | Entity has the system association 'changedBy'. |
 | False *(default)*  | Entity does not have the system association 'changedBy'. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Data grids do not directly display the associated System.User entity or its specializations.

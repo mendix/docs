@@ -15,10 +15,14 @@ A **Customer**, for example, typically has attributes for the name of the custom
 
 The domain model editor uses the following symbols to help visualize attribute properties:
 
+{{< expandable-table >}}
+
 | Symbol | Description |
 | --- | --- |
 | {{< figure src="/attachments/refguide10/modeling/domain-model/entities/attributes/917593.png" class="no-border" >}} | This attribute has one or more validation rules. |
 | {{< figure src="/attachments/refguide10/modeling/domain-model/entities/attributes/917592.png" class="no-border" >}} | This attribute has a microflow that calculates the value of the attribute. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Attributes for external entities are specified in the **External Entity Properties**. These attributes are defined in the originating app and the only local changes that can be applied to these entities is a local name and description. For further information see the [Attributes](/refguide10/external-entities/#attributes) section of *External Entities*.
@@ -65,10 +69,14 @@ This property will not be shown for attributes if the entity is set to **Hidden*
 
 **Export level** allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution. 
 
+{{< expandable-table >}}
+
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
 | Hidden *(default)* | The document/element content is hidden from a consumer.      |
 | Usable             | Consumers can see the attribute in the domain model and use it in their app. |
+
+{{< /expandable-table >}}
 
 #### Documentation
 
@@ -101,9 +109,13 @@ String *(default)* | A text containing letters, spaces, numbers and other charac
 
 ¹ The approximate maximum size that can be stored in an attribute of type binary depends on the database:
 
+{{< expandable-table >}}
+
 | HSQLDB | PostgreSQL | SQL Server | Oracle |
 | --- | --- | --- | --- |
 | 1 MB | 1 GB | 2 GB | 128 TB or limited by hard disk of server |
+
+{{< /expandable-table >}}
 
 ² You will get an error if you assign a value outside the permitted values for an integer to an integer attribute.
 
@@ -200,6 +212,8 @@ The **Default value** property defines the value of this attribute when an objec
 Default value property is not supported for offline-first apps created in Mendix 9.7 and below. For such an attribute the value specified under the "Default Value When Not Specified" column will be used.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Type of Attribute | Default Value When Not Specified | Additional Comments |
 | --- | --- | --- |
 | AutoNumber | 1 | Starting value of this attribute. If there are already objects of this entity, the AutoNumber values will be based on the right 32 bits of the id column value. This can cause gaps in the AutoNumber ranges with jumps of 100, because id values are reserved by the Runtime in blocks of 100. |
@@ -212,6 +226,8 @@ Default value property is not supported for offline-first apps created in Mendix
 | Integer | 0 |   |
 | Long | 0 |   |
 | String | (empty) |   |
+
+{{< /expandable-table >}}
 
 ### Limitations {#limitations}
 

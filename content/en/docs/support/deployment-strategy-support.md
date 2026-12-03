@@ -13,6 +13,8 @@ With our Multi-Cloud strategy, Mendix allows the apps that you build to be deplo
 
 The full stack is depicted in the table below. This indicates which components are **Mendix** supported, or supported by a **Mendix Partner** or a third party. If no support is indicated, then you will need to arrange support of this component yourself. Each of the components is described in more detail in [Components of the Mendix Stack](/support/mendix-stack-components/).
 
+{{< expandable-table >}}
+
 | Stack (refer to [Components of the Mendix Stack](/support/mendix-stack-components/) for more information) | Mendix Cloud | Cloud Dedi&shy;cated | Mendix on Kubernetes - Con&shy;nected | Mendix on Kubernetes - Stand&shy;alone | Private Mendix Platform | SAP BTP | Cloud Foundry, Docker & Kuber­netes, Mendix Portable Runtime, Tradi&shy;tional³ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Appli&shy;cation** | | | | | | | | |
@@ -26,6 +28,8 @@ The full stack is depicted in the table below. This indicates which components a
 | **Contain&shy;er Platform/ OS/ Java/ Web Server** | Mendix | Mendix | | | Certified Mendix Partner or Certified Customer² | Mendix Partner¹ | |
 | **Infra&shy;structure** | Mendix | Mendix | | | Certified Mendix Partner or Certified Customer² | Mendix Partner¹ | |
 | **Database/ File Storage/ Network** | Mendix | Mendix | | | Certified Mendix Partner or Certified Customer² | Mendix Partner¹ | |
+
+{{< /expandable-table >}}
 
 ¹Support will go through [SAP Support](https://launchpad.support.sap.com/#/incident/create/prefilled/comp_name=XX-PART-MDX-RAD).
 

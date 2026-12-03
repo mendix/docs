@@ -224,6 +224,8 @@ The following values are provided separately in a bindings structure:
 
 This table maps Mendix attribute types to Snowflake data types, along with common binding types and usage notes.
 
+{{< expandable-table >}}
+
 | Mendix Attribute Type | Snowflake Data Type | Typical Binding Type | Notes |
 | --- | --- | --- | --- |
 | Integer | `INT` / `NUMBER` | FIXED | Maps from Snowflake *INT* or *NUMBER*, depending on the range. |
@@ -236,6 +238,8 @@ This table maps Mendix attribute types to Snowflake data types, along with commo
 | DateTime | `TIMESTAMP_TZ` | TIMESTAMP_TZ / TEXT | Time zone-aware; stored in UTC. |
 | DateTime | `TIMESTAMP_LTZ` | TIMESTAMP_LTZ / TEXT | Local time zone; stored in UTC. |
 | DateTime | `TIMESTAMP_NTZ` | TIMESTAMP_NTZ / TEXT | No time zone; stored in UTC. |
+
+{{< /expandable-table >}}
 
 ## Proxy Usage
 
@@ -264,9 +268,13 @@ The `ExecuteStatement` activity allows you to execute a command in Snowflake usi
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `Statement` | `{HttpResponseList}` |
+
+{{< /expandable-table >}}
 
 #### TransformResponsesToMxObjects {#transform-response-to-mx-object}
 
@@ -274,11 +282,17 @@ The `TransformResponsesToMxObjects` activity allows you to transform the list of
 
 It requires a list of `HttpResponse` objects and the entity of the objects that you would like to create with the received information. It returns a list of Mendix objects of the entity given in the input.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `HttpResponseList`, `EntityType` | `{EntityType}ObjectList` |
 
+{{< /expandable-table >}}
+
 To showcase this, we have created an example entity in the domain model of the connector:
+
+{{< expandable-table >}}
 
 | ExampleObject |
 | --- |
@@ -289,6 +303,8 @@ To showcase this, we have created an example entity in the domain model of the c
 | `ATTR_DECI` (decimal) |
 | `ATTR_ENUM` (enumeration) |
 | `ParsedDate` (date and time)|
+
+{{< /expandable-table >}}
 
 This entity is only an example. You must review properties such as the naming of the attributes, what datatypes they have or in which order they are added, and configure them according to your needs. This information is important after the entity has been decided on and the data will be received from a Snowflake account. The order in which you receive the columns from a Snowflake table, the name of these columns as well as the datatypes of these values must match the entity that you have selected.
 

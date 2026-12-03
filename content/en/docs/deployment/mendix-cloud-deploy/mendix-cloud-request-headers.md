@@ -34,14 +34,20 @@ This ensures consistent handling regardless of the casing used in incoming reque
 
 The following headers are usually set by the HTTP client. Mendix Cloud does not touch the value of these headers. This also means that they might not be available if the HTTP client does not set them.
 
+{{< expandable-table >}}
+
 | Header name                                 | Example values                                             | Description |
 | ------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | **Host**                                    | `custom-domain.example.com`                                  | The domain name that was used by the client to access the application |
 | **User-Agent**                              | `Mozilla/5.0 (X11; Linux x86_64; rv:66.0) Gecko/20100101 Firefox/66.0` | The user agent, describing itself |
 
+{{< /expandable-table >}}
+
 ### Available Request Headers Inserted by Mendix Cloud
 
 The following headers are set by Mendix Cloud. If any of these are present in the request sent from the user agent, they will be forcibly overwritten.
+
+{{< expandable-table >}}
 
 | Header name                                 | Example values                                             | Description
 | ------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -51,5 +57,7 @@ The following headers are set by Mendix Cloud. If any of these are present in th
 | **SSL-Client-S-DN**                         | `CN=Hans van Kranenburg,OU=RnD,O=Mendix,C=NL`                | The Subject DN string of the client certificate for an established TLS connection according to [RFC 2253](https://tools.ietf.org/html/rfc2253). |
 | **SSL-Client-Fingerprint**                  | `74e034c13a38003b433605f5a13062eb816e467e`                   | The SHA1 fingerprint of the client certificate for an established TLS connection. |
 | **SSL-Client-Serial**                       | `02`                                                         | The serial number of the client certificate for an established TLS connection. |
+
+{{< /expandable-table >}}
 
 There may be additional headers that are set by Mendix Cloud but not documented in the table above. Do not rely on the presence of these headers and their values. They are for internal use only.

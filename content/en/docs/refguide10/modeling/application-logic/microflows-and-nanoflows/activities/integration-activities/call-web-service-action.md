@@ -218,21 +218,29 @@ If the selected mapping requires a parameter, you can choose it here.
 
 Indicates whether the resulting objects should be committed to the database, and whether event handlers should be triggered.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | Yes | The objects are saved in the database and the [event handlers](/refguide10/event-handlers/) are triggered. |
 | Yes without events | The objects are saved in the database, but the [event handlers](/refguide10/event-handlers/) are not triggered (default). |
 | No | The objects are created without being saved in the database. You will need a [commit action](/refguide10/committing-objects/) to save them. |
 
+{{< /expandable-table >}}
+
 ### Range (If the Mapping Returns a List)
 
 The range determines how many objects are mapped and returned.
+
+{{< expandable-table >}}
 
 | Range | Meaning |
 | --- | --- |
 | All | Map and return all objects. |
 | First | Map and return only the first object. The result of the action will be a single object instead of a list. |
 | Custom | Map and return a given number of objects (limit). The limit is a microflow expression that must result in a number. |
+
+{{< /expandable-table >}}
 
 ### Store in Variable
 

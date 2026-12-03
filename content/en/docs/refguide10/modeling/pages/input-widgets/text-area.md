@@ -84,11 +84,15 @@ This type of message can also occur when a loaded or stored value exceeds the ch
 
 This property specifies the maximum number of characters that can be typed in this text area.
 
+{{< expandable-table >}}
+
 | Value                                       | Description                                                                                   |
 |---------------------------------------------|-----------------------------------------------------------------------------------------------|
 | Attribute length *(default for attributes)* | The maximum number of characters is the same as the maximum length of the connected attribute |
 | Unlimited *(default for variables)*         | The maximum number of characters is unlimited                                                 |
 | Custom                                      | The maximum number of characters is specified in the widget properties                        |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Attribute length option is not available when the widget is configured with a variable.

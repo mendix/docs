@@ -85,6 +85,8 @@ The following tables list all the ways to earn points.
 
 These are points you can gain through activity in the [Mendix Community](https://community.mendix.com/).
 
+{{< expandable-table >}}
+
 | Activity | Points | Maximum Points per Day |
 | --- | --- | --- |
 | Have your answer marked as accepted | 15 | N/A |
@@ -93,9 +95,13 @@ These are points you can gain through activity in the [Mendix Community](https:/
 | Downvote someone | -1 | N/A |
 | Receive a downvote | -2 | N/A |
 
+{{< /expandable-table >}}
+
 #### Marketplace Points {#app-store-points}
 
 These are points you can gain through activity in the [Mendix Marketplace](https://marketplace.mendix.com/).
+
+{{< expandable-table >}}
 
 | Activity | Points | Maximum Points per Day |
 | --- | --- | --- |
@@ -105,7 +111,11 @@ These are points you can gain through activity in the [Mendix Marketplace](https
 | Download [Mendix Studio Pro](https://marketplace.mendix.com/link/studiopro/) | 5 | 5 |
 | Download an app from the Marketplace | 1 | 5 |
 
+{{< /expandable-table >}}
+
 #### Platform Points
+
+{{< expandable-table >}}
 
 | Activity | Points | Maximum Points per Day |
 | --- | --- | --- |
@@ -122,7 +132,11 @@ These are points you can gain through activity in the [Mendix Marketplace](https
 | Deploy to a licensed node | 1 | 5 |
 | Deploy a Free App | 1 | N/A |
 
+{{< /expandable-table >}}
+
 #### Impact Points
+
+{{< expandable-table >}}
 
 | Activity | Points | Maximum Points per Day |
 | --- | --- | --- |
@@ -136,7 +150,11 @@ These are points you can gain through activity in the [Mendix Marketplace](https
 | Invite a friend to Mendix | 5 | 50 |
 | Have a user sign up via your referral URL | 5 | 50 |
 
+{{< /expandable-table >}}
+
 #### Learning Points
+
+{{< expandable-table >}}
 
 | Activity | Points | Maximum Points per Day |
 | --- | --- | --- |
@@ -151,9 +169,13 @@ These are points you can gain through activity in the [Mendix Marketplace](https
 | Complete a lecture in the Mendix Academy | 1 | N/A |
 | Complete a learning path in the [Mendix Academy](https://academy.mendix.com/) | 25 | N/A |
 
+{{< /expandable-table >}}
+
 #### Point Levels {#level}
 
 When you earn enough points, you gain a level:
+
+{{< expandable-table >}}
 
 | Level | Points Needed |
 | --- | --- |
@@ -168,6 +190,8 @@ When you earn enough points, you gain a level:
 | 9   | 25000 |
 | 10  | 32500 |
 | 11  | 50000 |
+
+{{< /expandable-table >}}
 
 ### Quick-View Cards
 

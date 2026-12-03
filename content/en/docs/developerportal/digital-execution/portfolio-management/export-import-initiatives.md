@@ -73,6 +73,8 @@ All the details of an initiative are exported, except the data of the following 
 
     {{% alert color="info" %}}If you import initiatives using an Excel file [exported from a portfolio](#export-initiatives), the Excel file contains the following additional columns: **RICEScore**, **WSJFScore**, **ExpectedValue**, and **CreationDate**. You can import this Excel file as it is, but the data from these columns will not be imported.{{% /alert %}}
 
+   {{< expandable-table >}}
+
    | Column | Required                                                     | Format                       | Additional Constraints | Remarks               | Example Value                          |
    | --------------------- | ------------------------------------------------------------ | ---------------------------- | ------------------------------------------------------------ |--| -------------------------------------- |
    | **Name**              | {{< icon name="checkmark-circle-filled" color="green" >}} | String                       |  Character limit: 200                                                           | If an initiative with the same name already exists in the portfolio, a duplicate will be created. |`My first initiative`|
@@ -96,6 +98,8 @@ All the details of an initiative are exported, except the data of the following 
    | **WSJFTimeCriticality** | {{< icon name="remove-circle-filled" color="red" >}} | String                       | The selectable options can be found in the [WSJF](/developerportal/portfolio-management/prioritization-models/#wsjf) section in *Prioritization Models*. |                               |`Highest`|
    | **WSJFRiskReduction** | {{< icon name="remove-circle-filled" color="red" >}} | String                       | The selectable options can be found in the [WSJF](/developerportal/portfolio-management/prioritization-models/#wsjf) section in *Prioritization Models*. |                                |`Medium`|
    | **WSJFJobSize**     | {{< icon name="remove-circle-filled" color="red" >}} | String                       | The selectable options can be found in the [WSJF](/developerportal/portfolio-management/prioritization-models/#wsjf) section in *Prioritization Models*. |                                    |`XS`|
+
+   {{< /expandable-table >}}
 
 4. When your Excel file is ready to be imported, drag it to the **Import Initiatives** dialog box, or click **Upload** and select the file.
 

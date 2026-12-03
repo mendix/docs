@@ -97,17 +97,25 @@ You can select the priority that you feel the request should have. Please note t
 
 The priority is based on the combination of impact and urgency: 
 
+{{< expandable-table >}}
+
 | Impact  | Description |
 | ------- | ------- |
 | High    | A high-priority production issue with a high impact on the customer's business, impacting (almost) all users. |
 | Medium  | A production issue with intermediate impact on the customer's business, impacting a group of users. |
 | Low     | A trivial production issue with no impact on the customer's business. |
 
+{{< /expandable-table >}}
+
+{{< expandable-table >}}
+
 | Urgency | Description |
 | ------- | ------- |
 | High    | The operational functionality is severely disrupted. |
 | Medium  | The operational functionality is fairly disrupted. |
 | Low     | The operational functionality is hardly disrupted. |
+
+{{< /expandable-table >}}
 
 You can set the priority to the following levels:
 

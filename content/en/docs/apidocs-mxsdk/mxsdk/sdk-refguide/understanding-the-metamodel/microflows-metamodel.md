@@ -67,6 +67,8 @@ Annotation flows are used to connect annotations to other microflow objects.
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/16842853.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | ---  |
 | [Sequence Flow](/refguide/sequence-flow/) | [Flow](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Flow.html) |
@@ -74,6 +76,8 @@ Annotation flows are used to connect annotations to other microflow objects.
 | |[AnnotationFlow](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.AnnotationFlow.html) |
 | |Properties [`origin`](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Flow.html#origin) and [`destination`](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Flow.html#destination) of Flow |
 | |[CaseValue](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.CaseValue.html) and its inheritance hierarchy |
+
+{{< /expandable-table >}}
 
 ### Decisions
 
@@ -90,6 +94,8 @@ A decision conditionally splits on either an expression or a rule. In case of a 
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/16842854.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- | 
 | [Decision](/refguide/decision/) |[ExclusiveSplit](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ExclusiveSplit.html) |
@@ -99,6 +105,8 @@ A decision conditionally splits on either an expression or a rule. In case of a 
 | |[RuleSplitCondition](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.RuleSplitCondition.html) |
 | |[RuleCall](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.RuleCall.html) |
 | |[RuleCallParameterMapping](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.RuleCallParameterMapping.html) |
+
+{{< /expandable-table >}}
 
 ## Microflow Activities
 
@@ -126,6 +134,8 @@ A retrieve action is either an association-based retrieve or a database-based re
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/18582244.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Retrieve object(s)](/refguide/retrieve-objects/) |[RetrieveSource](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.RetrieveSource.html) |
@@ -133,6 +143,8 @@ A retrieve action is either an association-based retrieve or a database-based re
 | |[DatabaseRetrieveSource](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.DatabaseRetrieveSource.html) |
 | |[Range](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Range.html), [ConstantRange](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ConstantRange.html) and [CustomRange](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.CustomRange.html) |
 | |[SortItemList](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.SortItemList.html) and [SortItem](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.SortItem.html) |
+
+{{< /expandable-table >}}
 
 ### Microflow Calls
 
@@ -142,11 +154,15 @@ Microflows can call other microflows by defining a mapping of expressions to par
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/16842821.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Call Microflow](/refguide/microflow-call/) |[MicroflowCallAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.MicroflowCallAction.html) |
 | |[MicroflowCall](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.MicroflowCall.html) |
 | |[MicroflowCallParameterMapping](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.MicroflowCallParameterMapping.html) |
+
+{{< /expandable-table >}}
 
 ### Web Client Activities
 
@@ -172,12 +188,16 @@ An app service call action points to a specific app service action (which is par
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/16842823.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | | [AppServiceCallAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.AppServiceCallAction.html) |
 | |[AppServiceAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/appservices.AppServiceAction.html) |
 | |[AppServiceCallParameterMapping](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.AppServiceCallParameterMapping.html) |
 | |[AppServiceActionParameter](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/appservices.AppServiceActionParameter.html) |
+
+{{< /expandable-table >}}
 
 ### Web Service Calls
 
@@ -189,11 +209,15 @@ A web service call to an imported web service has an HTTP configuration, and a r
 
 See the following diagrams for details on the HTTP configuration, request handling, and response handling.
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Call Web Service](/refguide/call-web-service-action/) |[WebServiceCallAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.WebServiceCallAction.html) |
 | |[HttpConfiguration](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.HttpConfiguration.html) |
 | |[RequestHandling](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.RequestHandling.html) and [ResultHandling](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ResultHandling.html) |
+
+{{< /expandable-table >}}
 
 ### Web Service Calls – Request HTTP Configuration
 
@@ -203,10 +227,14 @@ An HTTP configuration has an optional custom endpoint location, authentication c
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/16842844.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Call Web Service](/refguide/call-web-service-action/) |[HttpConfiguration](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.HttpConfiguration.html) |
 | |[HttpHeaderEntry](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.HttpHeaderEntry.html) |
+
+{{< /expandable-table >}}
 
 ### Web Service Calls – Request Handling
 
@@ -221,6 +249,8 @@ A web service operation request needs to be mapped from Mendix app concepts to t
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/18582232.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Call Web Service](/refguide/call-web-service-action/) |[RequestHandling](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.RequestHandling.html) |
@@ -228,6 +258,8 @@ A web service operation request needs to be mapped from Mendix app concepts to t
 | |[AdvancedRequestHandling](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.AdvancedRequestHandling.html) - [WebServiceOperationAdvancedParameterMapping](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.WebServiceOperationAdvancedParameterMapping.html) |
 | |[MappingRequestHandling](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.MappingRequestHandling.html) |
 | |[CustomRequestHandling](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.CustomRequestHandling.html) |
+
+{{< /expandable-table >}}
 
 ### Web Service Calls – Response Handling
 
@@ -237,12 +269,16 @@ The result of a web service operation needs to be mapped to Mendix app concepts 
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/16842842.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Call Web Service](/refguide/call-web-service-action/) |[ResultHandling](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ResultHandling.html) |
 | |[ImportMappingCall](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ImportMappingCall.html) |
 | |[ImportMapping](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/importmappings.ImportMapping.html) |
 | |[Range](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Range.html) |
+
+{{< /expandable-table >}}
 
 ### Variables
 
@@ -265,6 +301,8 @@ Lists can be created, changed and deleted with specific actions. List aggregatio
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/18582227.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Create List](/refguide/create-list/) |[CreateListAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.CreateListAction.html) |
@@ -272,6 +310,8 @@ Lists can be created, changed and deleted with specific actions. List aggregatio
 | [Aggregate List](/refguide/aggregate-list/) |[DeleteAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.DeleteAction.html) |
 | [List Operation](/refguide/list-operation/) |[AggregateListAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.AggregateListAction.html) |
 | |[ListOperationAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ListOperationAction.html) and [ListOperation](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ListOperation.html) |
+
+{{< /expandable-table >}}
 
 ### Lists – Operations
 
@@ -281,12 +321,16 @@ Lists can be manipulated with different types of operations. Lists can be sorted
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/18582228.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [List Operation](/refguide/list-operation/) |[ListOperation](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ListOperation.html) |
 | |[Head](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Head.html) and [Tail](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Tail.html) |
 | |[Sort](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Sort.html), [SortItemList](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.SortItemList.html) and [SortItem](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.SortItem.html) |
 | |[Filter](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Filter.html) and [Find](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Find.html) |
+
+{{< /expandable-table >}}
 
 ### Lists – Binary Operations
 
@@ -295,6 +339,8 @@ Lists can be manipulated with several binary operations, which take two lists as
 #### Graphical Overview
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/16842849.svg" class="no-border" >}}
+
+{{< expandable-table >}}
 
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
@@ -305,6 +351,8 @@ Lists can be manipulated with several binary operations, which take two lists as
 | |[Subtract](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Subtract.html) |
 | |[Union](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Union.html) |
 
+{{< /expandable-table >}}
+
 ### Java Action Calls
 
 Java action calls point to a specific Java action and have a parameter mapping with an expression for every parameter of the Java action.
@@ -313,12 +361,16 @@ Java action calls point to a specific Java action and have a parameter mapping w
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/18582230.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Call Java Action](/refguide/call-java-action/) |[JavaAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/javaactions.JavaAction.html) |
 | |[JavaActionParameter](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/javaactions.JavaActionParameter.html) |
 | |[JavaActionCallAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.JavaActionCallAction.html) |
 | |[JavaActionParameterMapping](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.JavaActionParameterMapping.html) |
+
+{{< /expandable-table >}}
 
 ### Logging
 
@@ -328,12 +380,16 @@ Logging actions target a single log node on a specific log level. The log messag
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/16844080.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Log Message](/refguide/log-message/) |[LogMessageAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.LogMessageAction.html) |
 | |[LogLevel](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.LogLevel.html) |
 | |[StringTemplate](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.StringTemplate.html) |
 | |[TemplateArgument](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.TemplateArgument.html) |
+
+{{< /expandable-table >}}
 
 ### Importing and Exporting XML
 
@@ -362,8 +418,12 @@ Documents are generated from a document template. Such a template has parameters
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/16844082.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Generate Document](/refguide/generate-document/) |[GenerateDocumentAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.GenerateDocumentAction.html) |
 | |[DocumentTemplate](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/documenttemplates.DocumentTemplate.html) |
 | |[DocumentTemplateParameterMapping](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.DocumentTemplateParameterMapping.html) |
+
+{{< /expandable-table >}}

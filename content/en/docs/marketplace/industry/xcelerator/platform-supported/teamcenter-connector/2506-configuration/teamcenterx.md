@@ -46,6 +46,8 @@ Ensure that the [Mendix OIDC module](/appstore/modules/oidc/) and its dependent 
     For more information, see the [Mx Model Reflection documentation](/appstore/modules/oidc/#mxmodelreflection).
 Setup SAMAuth registration in the configuration folder of the OIDC module by [setting the following constants](/appstore/modules/oidc/#deploy-time-idps-for-sso-and-api-security-configuration).
 
+{{< expandable-table >}}
+
 | **Field** | **Description** |
 | --------- | ----------------|
 | **Client Alias** | A custom name for the client. |
@@ -54,6 +56,8 @@ Setup SAMAuth registration in the configuration folder of the OIDC module by [se
 | **AutomaticConfigurationURL** | The well-known config URL that provides metadata for the SamAuth configuration.<br>For example, `https://samauth.us-east-1.sws.siemens.com/.well-known/openid-configuration`. |
 | **SelectedScope** | The scope for **openid** and **sam_account**.<br>Multiple values can be separated by a space. |
 
+{{< /expandable-table >}}
+
 ## Configuring the Mendix OIDC Module with your Mendix App
 
 To allow users of your Mendix app to log on via Single Sign-On (SSO), you must set up the OIDC module.    
@@ -61,12 +65,16 @@ To allow users of your Mendix app to log on via Single Sign-On (SSO), you must s
 1. Assign admin and user roles to their respective equivalents.
 2. Give the admin and user roles access to the following elements in the OIDC module:
 
+    {{< expandable-table >}}
+
     | **Element** | **Element name** |
     | ------- | ------------ |
     | Microflow | **DS_GetClientConfigurationList** <br> **GetAuthorizationURL** |
     | Nanoflow | **ACT_StartWebSignIn** <br> **DS_GetReturnURL** <br> **DS_StartWebLogin** |
     | Entities | **ClientConfig** <br> **ClientConfig_Ext** |
     | Pages | **Login_Web_Button** |
+
+    {{< /expandable-table >}}
 
 ## Connecting the Teamcenter Connector to Teamcenter X
 

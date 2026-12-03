@@ -121,12 +121,16 @@ Selenium² Support          | {{< figure src="/attachments/appstore/partner-solu
 
 ATS does not support the uploading of files in every situation. This table presents a summary of the different possibilities:
 
+{{< expandable-table >}}
+
 | Selenium Setup | Uploading Your Own File | Uploading a File | Uploading Possible? |
 | :-------------- | :---------------------- | :--------------- | :------------------ |
 | Local Selenium Server (Docker) | {{< figure src="/attachments/appstore/partner-solutions/ats/ov/ov-deployment/grey.png" class="no-border" >}} Limited¹ | {{< figure src="/attachments/appstore/partner-solutions/ats/ov/ov-deployment/green.png" class="no-border" >}} Yes | {{< figure src="/attachments/appstore/partner-solutions/ats/ov/ov-deployment/green.png" class="no-border" >}} Yes |
 | BrowserStack (SaaS) | {{< figure src="/attachments/appstore/partner-solutions/ats/ov/ov-deployment/red.png" class="no-border" >}} No | {{< figure src="/attachments/appstore/partner-solutions/ats/ov/ov-deployment/green.png" class="no-border" >}} Yes | {{< figure src="/attachments/appstore/partner-solutions/ats/ov/ov-deployment/green.png" class="no-border" >}} Yes |
 | Sauce Labs (SaaS) | {{< figure src="/attachments/appstore/partner-solutions/ats/ov/ov-deployment/red.png" class="no-border" >}} No | {{< figure src="/attachments/appstore/partner-solutions/ats/ov/ov-deployment/red.png" class="no-border" >}} No | {{< figure src="/attachments/appstore/partner-solutions/ats/ov/ov-deployment/red.png" class="no-border" >}} No |
 | Selenium SaaS Agent | {{< figure src="/attachments/appstore/partner-solutions/ats/ov/ov-deployment/grey.png" class="no-border" >}} Limited² | {{< figure src="/attachments/appstore/partner-solutions/ats/ov/ov-deployment/green.png" class="no-border" >}} Yes | {{< figure src="/attachments/appstore/partner-solutions/ats/ov/ov-deployment/green.png" class="no-border" >}} Yes |
+
+{{< /expandable-table >}}
 
 <small>¹ This is only possible when you prepare your own files on that server.<br />
 ² This depends on where the agent is installed.</small>

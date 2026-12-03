@@ -17,6 +17,8 @@ This how-to uses the results of [Get Started with the Web Extensibility API](/ap
 
 A menu has the following properties:
 
+{{< expandable-table >}}
+
 | Property             | Description |
 |----------------------|-------------|
 | `caption`            | The text of the menu item                                                     |
@@ -25,6 +27,8 @@ A menu has the following properties:
 | `hasSeparatorBefore` <br> (default: `false`)  | Adds a visual separator before the item              |
 | `hasSeparatorAfter` <br> (default: `false`)  | Adds a visual separator after the item                |
 | `enabled`  <br> (default: `true`)  | Indicates that the menu item notifies the listener when clicked |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/apidocs-mxsdk/apidocs/extensibility-api/web/menus/grouped_menus.png" width="200" >}}
 

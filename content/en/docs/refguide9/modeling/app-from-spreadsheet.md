@@ -62,6 +62,8 @@ Once you select the spreadsheet for import, your data is analyzed and is convert
 
 In the table below, you can see how the Excel data corresponds to the attribute types: 
 
+{{< expandable-table >}}
+
 | Excel Data                                                   | Attribute Type It Is Converted to                            |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | One of the following conditions should be met: <ul><li>No data: no values, an empty column</li><li>If the value does not fall under any of the cases described below</li></ul> | String                                                       |
@@ -71,6 +73,8 @@ In the table below, you can see how the Excel data corresponds to the attribute 
 | Other numbers that do not fall under Integer and Long attribute type conditions and the column does not contain empty cells. | Decimal                                                      |
 | Data of type Date or Time that does not contain empty cells. | Date and Time **Note** If only the date is indicated, the time is set to 00:00 in the preview |
 | All of the following conditions should be met:  <ul><li>The value is identified as a string</li><li>Values in the column are used more than once</li><li>The number of such values is less than or equals ten</li></ul>When all conditions listed above are met, the column is treated as enumeration, and the values are turned into enumeration items. Values which are identical apart from being spelled with a lowercase or an uppercase will be combined under the version which is most common, or under the first one if all values are used the same number of times. For example, the values "Test" and "test" will be combined. | Enumeration                                                  |
+
+{{< /expandable-table >}}
 
 #### Previewing Associations
 

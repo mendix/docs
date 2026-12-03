@@ -80,12 +80,16 @@ Since a full SBOM contains all project details, this is only a partial represent
 
 The table below describes what components are currently covered in the generated SBOM, and from what version. It is recommended to use version `10.10`, `9.24.22`, or `10.6.9` and above.
 
+{{< expandable-table >}}
+
 | Feature | Description | Version
 | --- | --- | --- |
 | Mendix Modules | `9.24.14`, `10.4.0` | Mendix Modules imported from the Marketplace. This does not include Add-on Modules, Solutions, Extensions, or manually imported modules. |
 | [Java Dependencies](/refguide10/managed-dependencies/) | `9.24.14`, `10.4.0` | Java libraries imported into your project using [Managed Dependencies](/refguide10/managed-dependencies/), or those manually added in the `userlib` folder. Libraries added through managed dependencies will have access to information of the package manager and will include more details, such as the used license. |
 | [Widgets](/appstore/widgets/) | `10.9.0`, `10.6.6`, `10.10.0`, `9.24.18` | User interface elements downloaded from the Marketplace, such as drop-downs or buttons. |
 | JavaScript Actions(/refguide10/javascript-actions/) | `10.10` | npm libraries that are used in your JavaScript actions. |
+
+{{< /expandable-table >}}
 
 ## Read More
 

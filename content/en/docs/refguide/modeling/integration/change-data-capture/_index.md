@@ -53,6 +53,8 @@ If your app does not have a [CDC service document](/refguide/published-cdc-servi
 
 The following runtime settings control connections to the Kafka broker:
 
+{{< expandable-table >}}
+
 | Name | Description | Default Value |
 | --- | --- | --- |
 | `Kafka.BootstrapServers` | One or more Kafka broker addresses. Supply a comma-separated list of `host:port` pairs, such as `broker1:9092,broker2:9092`. | Not set |
@@ -62,6 +64,8 @@ The following runtime settings control connections to the Kafka broker:
 | `Kafka.Sasl.Mechanism` | The [SASL authentication mechanism](https://kafka.apache.org/44/configuration/producer-configs/#producerconfigs_sasl.mechanism) enabled on your broker listener (introduced in Mendix 11.16.0.). [Kafka's built-in mechanisms](https://kafka.apache.org/44/security/authentication-using-sasl/#sasl-mechanisms) requires `Kafka.Security.Protocol`. The built-in mechanisms are: <br><ul><li> `GSSAPI` (Kerberos) </li><li> `PLAIN` </li><li> `SCRAM-SHA-256` </li><li> `SCRAM-SHA-512` </li><li> `OAUTHBEARER` </li>   | Not set |
 | `Kafka.Sasl.Jaas.Config` | The [Kafka JAAS configuration](https://kafka.apache.org/44/configuration/producer-configs/#producerconfigs_sasl.jaas.config)(introduced in Mendix 11.16.0.). It contains the client login module and options for your SASL mechanism. Requires `Kafka.Security.Protocol`. | Not set |
 | `EventBroker.Space` | The Event Broker space in which the app is placed. This defines which other applications can exchange events with this app. | `local` |
+
+{{< /expandable-table >}}
 
 In Mendix Cloud environments with Mendix Event Broker enabled, the platform manages broker connection credentials. For Bring Your Own Kafka (BYOK) deployments, configure the settings above through [custom runtime settings](/refguide/custom-settings/) in your environment.
 
@@ -91,11 +95,15 @@ For local runs, keep the broker addresses in the **Kafka** tab and add the authe
 
 For example, for a broker configured for SASL/PLAIN over TLS, use the following authentication settings by replacing the example credentials with your broker credentials:
 
+{{< expandable-table >}}
+
 | Name | Example Value |
 | --- | --- |
 | `Kafka.Security.Protocol` | `SASL_SSL` |
 | `Kafka.Sasl.Mechanism` | `PLAIN` |
 | `Kafka.Sasl.Jaas.Config` | `org.apache.kafka.common.security.plain.PlainLoginModule required username="your-username" password="your-password";` |
+
+{{< /expandable-table >}}
 
 JAAS configuration can contain credentials. Do not share real credentials in screenshots or commit them to version control.
 
@@ -119,6 +127,8 @@ If any of the three election settings is missing, the Mendix Runtime logs a warn
 
 CDC events follow the [Debezium](https://debezium.io/) envelope format. Each event includes the following fields:
 
+{{< expandable-table >}}
+
 | Field | Description |
 |---|---|
 | `op` | The operation type: `c` for create, `u` for update, `d` for delete, and `r` for read/snapshot. |
@@ -127,8 +137,12 @@ CDC events follow the [Debezium](https://debezium.io/) envelope format. Each eve
 | `ts_ms`, `ts_us`, `ts_ns` | The time the event was produced, in milliseconds, microseconds, and nanoseconds since the Unix epoch. |
 | `source` | A block containing metadata about the origin of the change, such as the timestamp and Mendix version. See the `source` table below for more information. |
 
+{{< /expandable-table >}}
+
 The `source` block contains the following fields:
  
+{{< expandable-table >}}
+
 | Field | Description |
 |---|---|
 | `version` | The Mendix version that produced the event. |
@@ -143,6 +157,8 @@ The `source` block contains the following fields:
 | `userName` | *(Optional)* The user who made the change. This feature was introduced in Studio Pro 11.17.0. |
 | `userRoles` | *(Optional)* The roles of the user who made the change. This feature was introduced in Studio Pro 11.17.0. |
 
+{{< /expandable-table >}}
+
 Because the format is Debezium-compatible, BYOK consumers that already support Debezium (such as Kafka Connect sink connectors for databases or data warehouses) can consume CDC events without any message transformation.
 
 To parse messages, the schema for each tracked entity is available as an AsyncAPI document. You can download it from the [Event Broker Manager](https://broker.mendix.com/) on the service details page for the CDC service.
@@ -153,6 +169,8 @@ For details on setting up a BYOK cluster with the Mendix Event Broker, see [Mend
 
 As of Studio Pro 11.16.0, CDC supports OpenTelemetry tracing. The runtime generates the following spans during CDC publishing and snapshot updates:
 
+{{< expandable-table >}}
+
 | Span | Description | Count Attribute |
 | --- | --- | --- |
 | `CDC publish change events` | Processes fetched event IDs in batches. The count is the number of IDs fetched for the poll. | `mx.cdc.producer.change_events.count` |
@@ -160,6 +178,8 @@ As of Studio Pro 11.16.0, CDC supports OpenTelemetry tracing. The runtime genera
 | `CDC create producer records` | Creates Kafka records for a batch. The record count is set after successful creation. | `mx.cdc.producer.records.count` |
 | `CDC publish Kafka records` | Publishes a non-empty batch of records to Kafka. The count is the number of submitted records. | `mx.cdc.producer.records.count` |
 | `CDC update snapshot state` | Plans snapshots and updates snapshot state. The count is the number of entities planned for a snapshot. | `mx.cdc.producer.snapshot.entities.count` |
+
+{{< /expandable-table >}}
 
 Record creation and Kafka publishing are nested within batch processing. These spans are not generated for individual change events.
 Snapshot updating is a separate operation. Its entity count does not indicate how many snapshots completed.

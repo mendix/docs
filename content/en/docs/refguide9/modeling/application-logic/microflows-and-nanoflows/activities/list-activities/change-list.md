@@ -44,12 +44,16 @@ The name of the list to be changed.
 
 Defines the type of change that is applied to the list.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | Add *(default)* | The object(s) in the value property are added to the list. See [notes](#notes) below for additional information. |
 | Remove | The object(s) in the value property are removed from the list. If there are duplicate objects in the list, then only one will be removed. If you ask to remove an object which isn't in the list, there is no error. |
 | Clear | The list is emptied. |
 | Replace | The list is emptied and the object(s) in the value property are added to the list. |
+
+{{< /expandable-table >}}
 
 #### Notes When Using the Add Type{#notes}
 

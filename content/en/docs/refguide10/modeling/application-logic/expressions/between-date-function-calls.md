@@ -16,18 +16,26 @@ The `millisecondsBetween` function calculates the absolute difference between th
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type    |
 | ------------------------------------------------------------ | ------- |
 | The absolute difference between the two dates measured in milliseconds | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -51,18 +59,26 @@ The `secondsBetween` function calculates the absolute difference between the inp
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                     | Type    |
 | --------------------------------------------------------- | ------- |
 | The absolute difference between the two dates measured in seconds. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -86,18 +102,26 @@ The `minutesBetween` function calculates the absolute difference between the inp
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                     | Type    |
 | --------------------------------------------------------- | ------- |
 | The absolute difference between the two dates measured in minutes. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -121,18 +145,26 @@ The `hoursBetween` function calculates the absolute difference between the input
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                   | Type    |
 | ------------------------------------------------------- | ------- |
 | The absolute difference between the two dates measured in hours. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -156,18 +188,26 @@ The `daysBetween` function calculates the absolute difference between the input 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type             |
 | ------------------------------------------------------------ | ---------------- |
 | The absolute difference between the two dates as a Decimal measured in days. Time is taken into consideration, so comparing `date-x 0:00` with `date-x 06:00` will result in `0.25000000`. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -191,18 +231,26 @@ The `weeksBetween` function calculates the absolute difference between the input
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                   | Type    |
 | ------------------------------------------------------- | ------- |
 | The absolute difference between the two dates measured in weeks. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -226,18 +274,26 @@ The `calendarMonthsBetween` function calculates the absolute difference between 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                    | Type            |
 | -------------------------------------------------------- | --------------- |
 | The absolute difference between the two dates measured in months. | Integer/Long    |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -261,18 +317,26 @@ The `calendarYearsBetween` function calculates the absolute difference between t
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                   | Type            |
 | ------------------------------------------------------- | --------------- |
 | The absolute difference between the two dates measured in years. | Integer/Long    |
+
+{{< /expandable-table >}}
 
 ### Example
 

@@ -139,6 +139,8 @@ If you select an export mapping that supports both XML and JSON (for example, a 
 
     <a id="table1">**Recognized media types**</a>
 
+    {{< expandable-table >}}
+
     | Media Type                   | Recognized As |
     | ---                          | --- |
     | *application/xml*            | XML |
@@ -146,6 +148,8 @@ If you select an export mapping that supports both XML and JSON (for example, a 
     | anything ending with *+xml*  | XML |
     | *application/json*           | JSON |
     | anything ending with *+json* | JSON |
+
+    {{< /expandable-table >}}
 
 * When the microflow sets the Content-Type header to something else, the operation returns JSON.
 

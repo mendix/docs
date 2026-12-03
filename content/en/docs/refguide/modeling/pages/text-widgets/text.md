@@ -103,21 +103,29 @@ Empty attributes used as parameters do not cause the fallback text to be shown. 
 
 For example: The template `Hello, {1}!` with the fallback text `"Nobody to greet."` would get rendered as follows:
 
+{{< expandable-table >}}
+
 | Scenario         | Rendered text      |
 | ---------------- | ------------------ |
 | Filled attribute | "Hello, World!"    |
 | Empty attribute  | "Hello, !"         |
 | Missing object   | "Nobody to greet." |
 
+{{< /expandable-table >}}
+
 #### Render Mode
 
 The render mode determines how the text will be displayed. 
+
+{{< expandable-table >}}
 
 | Value | Description  |
 |-------|----------|
 | Text  *(default)* | The text will be rendered inline with the previous/next texts on a page (`<span>` tag in HTML).  |
 | Paragraph | The text will be rendered as a separate paragraph (`<p>` tag in HTML).  |
 | Heading 1 - Heading 6 | The text will be rendered as a selected heading (for example, `<h1>` tag in HTML). **Heading 1** is the largest type of heading, **Heading 6** is the smallest one. |
+
+{{< /expandable-table >}}
 
 ### Visibility Section {#visibility}
 

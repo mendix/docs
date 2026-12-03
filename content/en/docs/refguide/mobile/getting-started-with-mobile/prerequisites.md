@@ -74,10 +74,14 @@ For information on which mobile operating systems are supported by the Mendix na
 
 Download the latest version (current LTS 11.12) of Make It Native using these QR codes:
 
+{{< expandable-table >}}
+
 |                                  Android                                  |                                iOS                                |
 | :-----------------------------------------------------------------------: | :---------------------------------------------------------------: |
 | {{< figure src="/attachments/refguide/mobile/native-mobile/getting-the-make-it-native-app/android-min-10.png" alt="Android QR Code" class="no-border" >}} | {{< figure src="/attachments/refguide/mobile/native-mobile/getting-the-make-it-native-app/ios-min-10.png" alt="iOS QR Code" class="no-border" >}} |
 |   [Latest Version](https://play.google.com/store/apps/details?id=com.mendix.developerapp.mx10)    |        [Latest Version](https://apps.apple.com/us/app/make-it-native/id6450037464)         |        |
+
+{{< /expandable-table >}}
 
 ### Using the Versions of Make It Native
 

@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-08 (02) control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-08 (02) |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | DOD IMPACT LEVEL 5 |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Studio Pro/Runtime, Mendix - Operator, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 

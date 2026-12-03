@@ -79,6 +79,8 @@ public static List<IMendixObject> getAttachments(GenericObject object, IContext 
 }
 ```
 
+{{< expandable-table >}}
+
 | Line | Description |
 | --- | --- |
 | 1 | The help method is defined here. Its parameters are the `GenericObject` proxy object and the context in which you are performing the query. |
@@ -87,6 +89,8 @@ public static List<IMendixObject> getAttachments(GenericObject object, IContext 
 | 5 | The ID of the `currentObject` is retrieved from the `GenericObject` proxy object method `getGUID();`. |
 | 6 | You construct a query on the `Attachment` entity that is related to the object with `currentid`. The prefix `$` denotes that this is a variable, which can later be safely inserted using the `Core.createXPathQuery` API.
 | 7 | The `Core` method `createXPathQuery` is used to create a query. This query fills the variable `currentid` with the ID of the current object. You pass the context in which you want the query to be executed. After this, its result (a list of `IMendixObjects`) is immediately returned.
+
+{{< /expandable-table >}}
 
 Using the createXPathQuery API, you can also enter conditions, such as a sorting mechanism and a maximum number of objects returned. After executing the query, these are taken into account. View the JavaDoc for more information.
 
@@ -106,6 +110,8 @@ for (IMendixObject iMendixObject: getAttachments(sourceObject, context))
 }
 ```
 
+{{< expandable-table >}}
+
 | Line | Description |
 | --- | --- |
 | 1 | Declaring an `Attachment` variable named `newAttachment`. |
@@ -115,6 +121,8 @@ for (IMendixObject iMendixObject: getAttachments(sourceObject, context))
 | 6 | A new `Attachment` is instanced. |
 | 7 | The relation to the destination object is set on our new `Attachment`. |
 | 8 | The content of the retrieved `InputStream` is stored in our new `Attachment` using the `Core` method `storeFileDocumentContent()`. This method takes a number of parameters: the context in which you are performing this store; the `IMendixObject` of the `Attachment` proxy, which is retrieved by calling `getMendixObject()` on the `Attachment` proxy; the file name of the `FileDocument` in string format, which is copied from the attachment you are copying from by using the `getValue()` method passing the member name you wish to know the value of; and the `InputStream` containing the actual file. |
+
+{{< /expandable-table >}}
 
 After this, all `Attachments` belonging to one `GenericObject` are copied to another.
 

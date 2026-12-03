@@ -26,11 +26,15 @@ There are three types of messages, each having its own button and icon:
 
 The table below provides the details on each type of the message:
 
+{{< expandable-table >}}
+
 | Type         | Icon                                              | Function                                                     |
 | ------------ | ------------------------------------------------- | ------------------------------------------------------------ |
 | Errors       | {{< figure src="/attachments/refguide10/modeling/menus/view-menu/errors-pane/error-icon.png" class="no-border" >}}       | Consistency errors that prevent your app from functioning in a correct way and being deployed (for example, if you do not specify an entity for the data view, your app cannot function correctly). |
 | Deprecations | {{< figure src="/attachments/refguide10/modeling/menus/view-menu/errors-pane/deprecation-icon.png" class="no-border" >}} | This type shows information on features that are deprecated and can be entirely removed in the future versions. This does not affect the app now, but may cause problems when upgrading to the next version. |
 | Warnings     | {{< figure src="/attachments/refguide10/modeling/menus/view-menu/errors-pane/warning-icon.png" class="no-border" >}}     | Errors that are not critical, so you can publish your app having warnings. However, it is highly recommended to take action based on the warnings, because your app has logical gaps (for example, clicking a button does nothing). |
+
+{{< /expandable-table >}}
 
 ## Interacting with the Errors Pane
 

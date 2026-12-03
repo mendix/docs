@@ -19,10 +19,14 @@ The caption of a column is the text that appears as a header above the rows. Thi
 
 A column can show its contexts as text (default) or as image.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Text | Show the contents of the connected attribute as a text. |
 | Image | Show the image of the enumeration value. |
+
+{{< /expandable-table >}}
 
 ### Decimal Precision (Only for Decimal Attributes)
 

@@ -572,12 +572,16 @@ The data grid settings support the case where it is possible to have both a sele
 
 The setting for action triggers is related to the selection method and can sometimes be ambiguous. See the table below to see which combinations of selection method and trigger are supported.
 
+{{< expandable-table >}}
+
 | Selection method | Action trigger          | Selection trigger                                                                                           | Supported |
 | ---------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------- | --------- |
 | Checkbox         | Single click on the row | Click on the checkbox, <kbd>Ctrl</kbd> + click on the row (or <kbd>Command</kbd> + click on the row on Mac) | Yes       |
 | Checkbox         | Double-click on the row | Click on the checkbox, <kbd>Ctrl</kbd> + click on the row (or <kbd>Command</kbd> + click on the row on Mac) | Yes       |
 | Row click        | Single click on the row |                                                                                                             | No        |
 | Row click        | Double-click on the row | Click on the row; <kbd>Ctrl</kbd> + click (or <kbd>Command</kbd> + click on Mac) toggles the row            | Yes       |
+
+{{< /expandable-table >}}
 
 To use the **Row click** selection method together with an on-click action, set the **On click trigger** to **Double click**. When a data grid is configured this way, the end-user selects a row with a single click and triggers the action by double-clicking the row.
 
@@ -613,6 +617,8 @@ To configure selection, do the following:
 
 ## Keyboard Support {#keyboard-support}
 
+{{< expandable-table >}}
+
 | Key                                                                  | Function                                                                                            |
 | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | <kbd>→</kbd>                                                         | Moves focus one cell to the right.                                                                  |
@@ -631,12 +637,18 @@ To configure selection, do the following:
 | <kbd>Shift</kbd> + <kbd>Page&nbsp;up</kbd>/<kbd>Page&nbsp;down</kbd> | Moves focus one page up/down and selects all rows between current and final row. (1)(2)             |
 | <kbd>Shift</kbd> + <kbd>Home</kbd>/<kbd>End</kbd>                    | Moves focus to the start/end of the grid and selects all rows between current and final row. (1)(2) |
 
+{{< /expandable-table >}}
+
 Legend:
+
+{{< expandable-table >}}
 
 | Symbol | Meaning                                                 |
 | ------ | ------------------------------------------------------- |
 | 1      | Available only when selection is enabled.               |
 | 2      | Available only when selection mode should be **Multi**. |
+
+{{< /expandable-table >}}
 
 ## Resetting Filters {#resetting-filters}
 

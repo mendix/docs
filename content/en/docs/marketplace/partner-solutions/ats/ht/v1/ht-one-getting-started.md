@@ -121,11 +121,15 @@ The repository is where you create and store all your test cases, test suites, a
 
 The repository has three tabs:
 
+{{< expandable-table >}}
+
 | Tab | Description |
 | --- | --- |
 | **Tests** | Where you can view all the test suites and test cases within a project and start creating a new test case or test suite. |
 | **All objects** | Where you can create folders, actions, and enumerations.  |
 | **Test data** | Where all your test data is saved and maintained. |
+
+{{< /expandable-table >}}
 
 In this how-to, only the **Tests** tab is described.
 
@@ -255,11 +259,15 @@ When you click **Run** in the upper-right corner of your test case, the **Select
 
 Here, you can select your AUT and Selenium hub for ATS to use.
 
+{{< expandable-table >}}
+
 | Field | Description |
 | --- | --- |
 | **Application** | Select the app you want to test. |
 | **Selenium Hub** | Select the Selenium hub you want to use to execute the test case. |
 | **Browser** | Select the browser that the Selenium hub uses to execute the test case. Please note that these are the supported browsers. |
+
+{{< /expandable-table >}}
 
 Now click **Run** again in the upper-right corner to execute the test case against the provided parameters. For more information on the run configuration, see [Run Configuration](/appstore/partner-solutions/ats/rg-one-test-run/).
 

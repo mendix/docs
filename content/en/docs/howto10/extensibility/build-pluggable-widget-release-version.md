@@ -24,11 +24,15 @@ Before starting this how-to, make sure you have completed the following prerequi
 
 ## Differences Between a Development Build and a Release Build
 
+{{< expandable-table >}}
+
 | | Development build | Release build |
 | --- | --- | --- |
 | Source maps | Included | Not included |
 | Code | Not minified | Minified and transpiled |
 | Third-party dependency list | Not included | Included in the *.mpk* file as *dependencies.txt* and *dependencies.json* |
+
+{{< /expandable-table >}}
 
 ## Creating a Release Build
 

@@ -38,6 +38,8 @@ For more information on how to ensure optimal performance of Maia, see the [Best
 
 Maia is available at each stage of the application lifecycle. In Studio Pro, Maia Make is the single chat interface for all build stages: in one conversation, you can create and change any part of your model, such as data, logic, UI, workflows, and translations, and ask for guidance. The table below gives an overview. For a detailed description of each stage, including example prompts, see [Maia Across the Development Lifecycle](/refguide/maia-development-lifecycle/).
 
+{{< expandable-table >}}
+
 | Lifecycle Stage | How Maia Helps | Capabilities |
 | --- | --- | --- |
 | Discover and learn | Explains Mendix concepts and answers development questions. | <ul><li>[Maia Learn](/refguide/maia-learn/)</li><li>[Maia Make](/refguide/maia-make/)</li> |
@@ -53,6 +55,8 @@ Maia is available at each stage of the application lifecycle. In Studio Pro, Mai
 | Localize | Creates and updates translations of the texts in your app (Studio Pro 11.15 and above). | <ul><li>[Maia Make](/refguide/maia-make/)</li><li>[Translation Generator](/refguide/translation-generator/)</li>  |
 | Work with external AI agents | Lets external AI agents use Maia capabilities, and lets Maia use your own AI provider. | <ul><li>[Studio Pro MCP Server](/refguide/studio-pro-mcp-server/)</li><li>[Maia Plan as MCP Server](/developerportal/maia-plan-mcp/)</li><li>[Custom AI provider](/refguide/maia-make/#custom-provider) </li>   |
 | Operate and evolve | Summarizes the status of your environments, organizes end-user feedback, and changes existing documents for new requirements. | <ul><li>[Status Summary and Root Cause Analysis](/developerportal/maia-operate/status-summary-root-cause-analysis/) (beta)</li><li>[Maia for Feedback](/portal/maia/#maia-capabilities-in-mendix-portal)</li><li> [Maia Make](/refguide/maia-make/)</li> |
+
+{{< /expandable-table >}}
 
 ## Ways to Work with Maia {#ways-to-work}
 
@@ -170,6 +174,8 @@ To ensure the smooth operation of Mendix AI Assistance (Maia), the following net
 
 [Maia Make](/refguide/maia-make/) uses the following Claude model, depending on your Studio Pro version. If you [configure a custom AI provider](/refguide/maia-make/#custom-provider), Maia Make sends requests to that provider instead.
 
+{{< expandable-table >}}
+
 | Studio Pro Version | Model |
 | --- | --- |
 | 11.17 and above | Claude Sonnet 5.5 |
@@ -177,7 +183,11 @@ To ensure the smooth operation of Mendix AI Assistance (Maia), the following net
 | 11.12 and above | Claude Sonnet 4.6 |
 | 11.8 and above | Claude Sonnet 4.5 |
 
+{{< /expandable-table >}}
+
 The table below presents all the third-party services each Maia capability uses for Studio Pro versions below 11.8, and what data are sent to the third-party services.
+
+{{< expandable-table >}}
 
 | Maia | Third-Party Service | Data Sent to Third-Party Service |
 | --- | --- | --- |
@@ -198,6 +208,8 @@ The table below presents all the third-party services each Maia capability uses 
 | Maia Rewrite | [Claude in Amazon Bedrock](https://aws.amazon.com/bedrock/claude/) | The draft question description from users |
 | Maia Summarize | [Claude in Amazon Bedrock](https://aws.amazon.com/bedrock/claude/) | [Community](https://community.mendix.com/p/community) threads |
 | Maia Create User Story | [Claude in Amazon Bedrock](https://aws.amazon.com/bedrock/claude/) | User prompts |
+
+{{< /expandable-table >}}
 
 ## Best Practice for Maia Performance {#maia-performance-best-practice}
 

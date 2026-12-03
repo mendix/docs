@@ -51,6 +51,8 @@ Validation rule properties consist of the following sections:
 
 The rule defines which condition an attribute should satisfy.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | Required *(default)*  | The attribute needs to have a value. It cannot be empty. |
@@ -59,6 +61,8 @@ The rule defines which condition an attribute should satisfy.
 | Range | The attribute value needs to be greater than or equal to, less than or equal to, or between two values. The values are either specified fixed values or values of other attributes of the same object. |
 | Regular expression | The attribute needs to match a regular expression stored in a [regular expression](/refguide9/regular-expressions/) resource. |
 | Maximum length | The attribute may have no more than the specified number of characters. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Date values should be entered in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format, for example 2015-07-26.

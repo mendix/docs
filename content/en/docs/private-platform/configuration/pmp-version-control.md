@@ -166,10 +166,14 @@ This user needs to be invited into the project with the **Create repository** pe
 
 This section describes the configuration of an Azure DevOps repository for use with the Private Mendix Platform. Private Mendix Platform supports two deployment types:
 
+{{< expandable-table >}}
+
 | Deployment Type | Use For | Authentication |
 | --- | --- | --- |
 | **Azure DevOps Services (cloud)** | `dev.azure.com` | Microsoft Entra ID OAuth, which creates the users' Personal Access Tokens (PATs), plus an organization admin PAT |
 | **Azure DevOps Server (on-premises)** | Your own Azure DevOps Server, version 2022.1 or above | PATs only. Private Mendix Platform does not call Microsoft Entra ID or `dev.azure.com` |
+
+{{< /expandable-table >}}
 
 Select the type in **Settings** > **Version Control** > **Azure DevOps** > **Deployment Type**. Existing configurations and settings exports from earlier versions use **Azure DevOps Services (cloud)**.
 
@@ -271,10 +275,14 @@ Use HTTPS. An `http://` Host URL is accepted, but the PATs are then sent unencry
 
 #### Personal Access Tokens {#ado-server-pats}
 
+{{< expandable-table >}}
+
 | PAT | Owner | Scopes |
 | --- | --- | --- |
 | Organization Admin PAT | The service account | Project and Team (Read, write & manage); Code (Read, write & manage); Identity (Read & manage) |
 | Users' PAT | Each user, their own account | Code (Read & write); Project and Team (Read) |
+
+{{< /expandable-table >}}
 
 A PAT works only in the collection where it was created. A PAT is checked when it is saved; if it expires or is revoked later, Git actions and builds fail with an authentication error (AZ003) until a new PAT is entered.
 
@@ -326,10 +334,14 @@ To find out what your server offers, request the collection URL without credenti
 curl.exe -k -sS -o NUL -D - https://YOUR-SERVER/YOUR-COLLECTION/_apis/projects | findstr /i www-authenticate
 ```
 
+{{< expandable-table >}}
+
 | The Server Offers | Enable Current Windows User Authentication for Git | Git Setting on the Windows Machine | What Signs In to Git |
 | --- | --- | --- | --- |
 | Negotiate and NTLM (Windows authentication on, the default) | **On** | `git config --global http.emptyAuth true` | The signed-in Windows user. The machine must be joined to the domain, and the Windows account must be the account of the PAT saved in Private Mendix Platform. The PAT is not sent to the server. |
 | Bearer and Basic only (Windows authentication off) | **Off** | None | The PAT from the user's Private Mendix Platform profile |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/private-platform/pmp-vc7.png" alt="Studio Pro preferences, Version control, Git" class="no-border" >}}
 
@@ -364,6 +376,8 @@ These settings are per Windows user. The certificate store (`Cert:\CurrentUser\R
 
 If opening the app fails, check the following messages. The Git output of Studio Pro is in `%LOCALAPPDATA%\Mendix\log\<STUDIO PRO VERSION>\git\git.log.txt`.
 
+{{< expandable-table >}}
+
 | Message | Cause | What to Do |
 | --- | --- | --- |
 | *user canceled certificate check* | Windows does not trust the server certificate | Step 1 |
@@ -374,6 +388,8 @@ If opening the app fails, check the following messages. The Git output of Studio
 | 401 or 403 after a successful connection | The Windows account is not the account of the PAT saved in Private Mendix Platform, or the user has no role with Git access on the app | Save a PAT of the Windows account; check the app role |
 | Creating the app works, but the first commit fails with *Git command line client has exited with code 128* | The Git settings were made for another Windows account, so Git for Windows has no `http.emptyAuth` or `http.sslBackend` setting for this user | Run the steps again as the Windows account that starts Studio Pro (check with `whoami`) |
 | The settings were made, but nothing changes | A setting is overridden elsewhere, for example in the system Git configuration or a `GIT_*` environment variable | Run `git config --list --show-origin` and check where `http.sslbackend`, `http.emptyauth` and `credential` come from |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 A PAT cannot be used against a server that offers NTLM: Studio Pro's Git library answers NTLM and the PAT fails. Use Windows authentication in that case. Windows authentication uses Kerberos when the client can obtain a ticket and NTLM otherwise; the settings above are the same for both. Kerberos needs a service principal name (SPN) for the host name that users type, registered for the identity of the Azure DevOps application pool.
@@ -401,17 +417,23 @@ The settings export contains the deployment type, the Host URL and the collectio
 
 #### Advanced Settings
 
+{{< expandable-table >}}
+
 | Constant | Default | Use |
 | --- | --- | --- |
 | `AzureDevopsIntegration.HttpConnectTimeoutMs` | 10000 | Time to open a connection to the server, in milliseconds (at most 600000) |
 | `AzureDevopsIntegration.HttpRequestTimeoutMs` | 30000 | Time to wait for an answer, in milliseconds (at most 600000) |
 | `AzureDevopsIntegration.ServerManageMembership` | true | `false` = do not change project groups (see Repository Membership) |
 
+{{< /expandable-table >}}
+
 ##### Outbound Proxy
 
 Only the Java proxy properties (`https.proxyHost`, `https.proxyPort`, `http.nonProxyHosts`) are used; proxy authentication is not supported. Redirects are not followed; use the final URL as the Host URL.
 
 #### Troubleshooting {#ado-server-troubleshooting}
+
+{{< expandable-table >}}
 
 | Code | Meaning | What to Do |
 | --- | --- | --- |
@@ -424,6 +446,8 @@ Only the Java proxy properties (`https.proxyHost`, `https.proxyPort`, `http.nonP
 | AZ009 | Request not supported | Use Azure DevOps Server 2022.1 or above |
 | AZ010 | Server error, or the configuration could not be read | Check the server and the Private Mendix Platform log, then retry |
 | AZ011 | Invalid value | Check the Host URL and the collection |
+
+{{< /expandable-table >}}
 
 #### Limitations
 

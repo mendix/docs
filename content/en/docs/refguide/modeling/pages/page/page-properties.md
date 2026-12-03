@@ -41,6 +41,8 @@ The values for the **Platform** property are:
 
 The **Layout type**, determines the purpose of the page and how it is opened.
 
+{{< expandable-table >}}
+
 | Layout Type         | Description                                                  |
 | ------------------- | ------------------------------------------------------------ |
 | **Responsive**      | Pages that will work fine on all types of devices.           |
@@ -48,6 +50,8 @@ The **Layout type**, determines the purpose of the page and how it is opened.
 | **Phone specific**  | Pages to be displayed on a phone because the responsive option does not provide a good user interface on a phone. |
 | **Modal pop-up**    | Pages that appear as [modal pop-up windows](https://www.wikiwand.com/en/Modal_window). |
 | **Pop-up**          | Pages that appear as *modeless* pop-up windows.              |
+
+{{< /expandable-table >}}
 
 #### Layout
 
@@ -65,11 +69,15 @@ The **Autofocus** property determines which element (if any) receives focus when
 
 However, autofocus can interfere with accessibility tools (particularly screen readers) and may disorient users by unexpectedly moving their focus position. Therefore, we recommended disabling it on most pages. Note that even with autofocus disabled, users can still navigate through interactive elements using the **Tab** key for keyboard navigation. You can choose to enable autofocus only for desktop platforms or across all devices, depending on your specific needs.
 
+{{< expandable-table >}}
+
 | Value | Behavior |
 |-------|----------|
 | Off | No autofocus |
 | Desktop only | Autofocus is only enabled on desktop devices (computers/laptops) |
 | All platforms | Autofocus is enabled on all devices (desktop, mobile, tablets) |
+
+{{< /expandable-table >}}
 
 By default, **Autofocus** is set to "Off" for any newly created pages. For backwards compatibility, pages created in versions prior to Mendix 11.1 **Autofocus** default to "Desktop only", as this was the autofocus behavior in earlier versions.
 

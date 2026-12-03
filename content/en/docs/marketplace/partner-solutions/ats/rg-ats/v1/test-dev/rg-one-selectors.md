@@ -25,6 +25,8 @@ Pattern |Name | Meaning
 
 You can use any CSS Selector defined in CSS3 and supported by your browser. The following table shows some of the commonly used CSS3 selectors in ATS.
 
+{{< expandable-table >}}
+
 | Pattern | Name | Meaning |
 | -----|---------|-------- |
 | .myClass | Class Selector | Selects every element with class **myClass** |
@@ -35,6 +37,8 @@ You can use any CSS Selector defined in CSS3 and supported by your browser. The 
 | :last-child | Last-Child pseudo-class | Selects the **last** child of its parent |
 | :checked | Checked pseudo-class | Selects a user interface element which is **checked** |
 | E > F | Child Combinator | Selects an **F element child** of an E element |
+
+{{< /expandable-table >}}
 
 For more information, visit the official [W3C CSS3 selectors reference](https://www.w3.org/TR/css3-selectors/).
 

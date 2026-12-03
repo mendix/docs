@@ -11,6 +11,8 @@ aliases:
 
 ### Entities
 
+{{< expandable-table >}}
+
 | Name | Generalization | Documentation |
 | --- | --- | --- |
 | `TcSession` |  | Represents the data required for maintaining a session with a Teamcenter server. |
@@ -141,11 +143,15 @@ aliases:
 | `Image` | System.Image |  |
 | `OAuthToken` |  |  |
 
+{{< /expandable-table >}}
+
 #### Entity `TcSession`
 
 Represents the data required for maintaining a session with a Teamcenter server.
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -155,17 +161,25 @@ Represents the data required for maintaining a session with a Teamcenter server.
 | SSOEnabled | Boolean | false |  |
 | SSORedirectURL | String (1024) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | TeamcenterSession | System.Session | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `Cookie`
 
 HTTP Cookie
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -174,11 +188,17 @@ HTTP Cookie
 | Path | String (200) | / | The relative path to be applied to the cookie on subsequent requests |
 | Secure | Boolean | false | If true the cookie should only be used on secure (HTTPS) requests. |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | Cookies | TcConnector.TcSession | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `SoaServiceRequest`
 
@@ -186,12 +206,16 @@ This entity is used by TcConnector published APIs internally.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | ServiceURL | String (200) |  |  |
 | Cookies | String (2000) |  |  |
 | LogCorrelationID | String (1000) |  |  |
 | Body | String (unlimited) |  |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -203,6 +227,8 @@ Credentials of the Teamcenter user.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | user | String (200) |  | The Teamcenter user name of the user. |
@@ -212,6 +238,8 @@ Credentials of the Teamcenter user.
 | locale | String (20) |  | The locale to be used by the Teamcenter server process for this session. |
 | descrimator | String (200) |  | Client defined identifier for this session. |
 | LastError | String (2000) |  |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -224,6 +252,8 @@ Entity to store the Teamcenter server information.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | Version | String (200) |  |  |
@@ -232,11 +262,17 @@ Entity to store the Teamcenter server information.
 | ServerID | String (200) |  |  |
 | Locale | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | _user | TcConnector.TcServerInfo | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `BaseCreateInput`
 
@@ -246,11 +282,15 @@ This is an abstract entity representing object properties common across Teamcent
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | __boName | String (200) |  | Type name of the business object. |
 | object_name | String (128) |  | Name of the Teamcenter business object to be created. |
 | object_desc | String (240) |  | Description of the Teamcenter business object to be created. |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -270,9 +310,13 @@ Entity `CreateInput` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | compoundCreateInput__0 | TcConnector.CompndCreateInput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `CompndCreateInput`
 
@@ -286,15 +330,23 @@ TcConnector.BaseCreateInput
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | __referencePropName | String (200) |  | This entity holds type referenced property name available on the CreateInput descriptor of the Teamcenter business object type. |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | compoundCreateInput__0 | TcConnector.CompndCreateInput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ItemCreateInput`
 
@@ -308,15 +360,23 @@ TcConnector.CreateInput
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | item_id | String (128) |  | Identifier of the Teamcenter Item to be created. |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | compoundCreateInput__0 | TcConnector.CompndCreateInput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ItemRevisionCompoundCreateInput`
 
@@ -330,15 +390,23 @@ TcConnector.CompndCreateInput
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | item_revision_id | String (32) |  | Revision Identifier of the Teamcenter Item Revision to be created. |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | compoundCreateInput__0 | TcConnector.CompndCreateInput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ModelObject`
 
@@ -346,13 +414,19 @@ Represents an abstract entity representing a Teamcenter business object.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | UID | String (1000) |  |  |
 | _Type | String (200) |  |  |
 | ClassName | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -386,22 +460,32 @@ Represents an abstract entity representing a Teamcenter business object.
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `Property`
 
 Represents name of the property.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | Name | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | Properties | TcConnector.ModelObject | OneToMany |  |
 | Property_Property | TcConnector.Property | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `PropertyValue`
 
@@ -409,16 +493,24 @@ Represents value of the property
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | Value | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | UIValues | TcConnector.Property | OneToMany |  |
 | DBValues | TcConnector.Property | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `User`
 
@@ -430,12 +522,18 @@ TcConnector.ModelObject
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | person | String (200) |  |  |
 | userid | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -472,6 +570,8 @@ TcConnector.ModelObject
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `ServiceData`
 
 ServiceData is part of ServiceResponse, It contains information regarding created, updated and deleted objects. It also has partial error information.
@@ -482,9 +582,13 @@ Entity `ServiceData` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `UID`
 
@@ -492,15 +596,23 @@ Represents unique identifier for Teamcenter business object.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | UID | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | Deleted | TcConnector.ServiceData | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ItemRevision`
 
@@ -512,12 +624,18 @@ TcConnector.WorkspaceObject
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | item_id | String (128) |  |  |
 | item_revision_id | String (32) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -563,6 +681,8 @@ TcConnector.WorkspaceObject
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `WorkspaceObject`
 
 Represents the Workspaceobject business object type from Teamcenter.
@@ -573,6 +693,8 @@ TcConnector.POM_application_object
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | object_name | String (128) |  |  |
@@ -581,7 +703,11 @@ TcConnector.POM_application_object
 | checked_out | String (200) |  |  |
 | checked_out_date | Date and time |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -621,6 +747,8 @@ TcConnector.POM_application_object
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `POM_application_object`
 
 Represents the POM_application_object business object type from Teamcenter.
@@ -631,13 +759,19 @@ TcConnector.ModelObject
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | creation_date | Date and time |  |  |
 | last_mod_date | Date and time |  |  |
 | object_string | String (4000) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -675,16 +809,22 @@ TcConnector.ModelObject
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `Pair`
 
 Represents name value pair.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | Name | String (unlimited) |  |  |
 | Value | String (unlimited) |  |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -696,6 +836,8 @@ Input entity for the Query-2014-11-Finder/performSearch Teamcenter service.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | providerName | String (200) | Awp0SavedQuerySearchProvider |  |
@@ -705,11 +847,17 @@ Input entity for the Query-2014-11-Finder/performSearch Teamcenter service.
 | maxToReturn | Integer | 50 |  |
 | searchFilterFieldSortType | String (200) | Priority |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | searchCriteria | TcConnector.SearchCriteriaInput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `SearchCriteriaInput`
 
@@ -721,9 +869,13 @@ Entity `SearchCriteriaInput` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | searchCriteria | TcConnector.SearchCriteriaInput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `FindSavedQueryInput`
 
@@ -731,9 +883,13 @@ Input entity for the Query-2010-04-SavedQuery/findSavedQueries Teamcenter servic
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | queryNames | String (200) |  |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -750,6 +906,8 @@ TcConnector.SearchCriteriaInput
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | utcOffset | String (200) | 330 |  |
@@ -759,11 +917,17 @@ TcConnector.SearchCriteriaInput
 | typeOfSearch | String (200) | ADVANCED_SEARCH |  |
 | queryUID | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | searchCriteria | TcConnector.SearchCriteriaInput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `GeneralQuery`
 
@@ -775,6 +939,8 @@ This entity is used for the active workspace provider.
 TcConnector.SearchCriteria_SavedQuery
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -792,11 +958,17 @@ TcConnector.SearchCriteria_SavedQuery
 | WorkflowTemplateName | String (200) |  |  |
 | CurrentTask | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | searchCriteria | TcConnector.SearchCriteriaInput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ItemSimpleQuery`
 
@@ -809,6 +981,8 @@ TcConnector.SearchCriteria_SavedQuery
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | Name | String (200) |  |  |
@@ -816,11 +990,17 @@ TcConnector.SearchCriteria_SavedQuery
 | Description | String (200) |  |  |
 | _Type | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | searchCriteria | TcConnector.SearchCriteriaInput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ImanQuery`
 
@@ -832,12 +1012,18 @@ TcConnector.POM_application_object
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | query_name | String (128) |  |  |
 | query_desc | String (512) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -876,6 +1062,8 @@ TcConnector.POM_application_object
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `Item`
 
 Represents the Item business object type from Teamcenter.
@@ -886,11 +1074,17 @@ TcConnector.WorkspaceObject
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | item_id | String (128) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -931,6 +1125,8 @@ TcConnector.WorkspaceObject
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `ListOfModelObject`
 
 Represents a list of ModelObjects. This list is introduced to access objects to be displayed on the page through association.
@@ -941,9 +1137,13 @@ Entity `ListOfModelObject` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | PrimaryOrSecondaryObjects | TcConnector.ListOfModelObject | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `Group`
 
@@ -955,12 +1155,18 @@ TcConnector.ModelObject
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | name | String (128) |  |  |
 | roles | String (unlimited) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -995,6 +1201,8 @@ TcConnector.ModelObject
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `ReviseInputs`
 
 Input entity for the Core-2013-05-DataManagement/reviseObjects Teamcenter service.
@@ -1017,11 +1225,15 @@ TcConnector.ReviseInputs
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | item_revision_id | String (200) |  |  |
 | object_name | String (200) |  |  |
 | object_desc | String (200) |  |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -1032,6 +1244,8 @@ Entity `ReviseItemRevision` does not own any associations.
 Entity to store the Teamcenter configuration.
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -1050,6 +1264,8 @@ Entity to store the Teamcenter configuration.
 | TokenExchangeClientSecret | String (200) |  |  |
 | TokenExchTokenEndPt | String (unlimited) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
 
 Entity `TeamcenterConfiguration` does not own any associations.
@@ -1064,11 +1280,17 @@ TcConnector.WorkspaceObject
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | dataset_type | String (32) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -1114,6 +1336,8 @@ TcConnector.WorkspaceObject
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `PSBOMView`
 
 Represents the PSBOMView business object type from Teamcenter.
@@ -1127,6 +1351,8 @@ TcConnector.WorkspaceObject
 Entity `PSBOMView` has no attributes.
 
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -1167,6 +1393,8 @@ Entity `PSBOMView` has no attributes.
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `RevisionRule`
 
 Represents the RevisionRule business object type from Teamcenter.
@@ -1180,6 +1408,8 @@ TcConnector.WorkspaceObject
 Entity `RevisionRule` has no attributes.
 
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -1223,6 +1453,8 @@ Entity `RevisionRule` has no attributes.
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `BOMLine`
 
 Represents the BOMLine business object type in Teamcenter.
@@ -1232,6 +1464,8 @@ Represents the BOMLine business object type in Teamcenter.
 TcConnector.ModelObject
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -1243,7 +1477,11 @@ TcConnector.ModelObject
 | bl_plmxml_abs_xform | String (1000) |  |  |
 | bl_item_item_revision | String (400) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -1287,6 +1525,8 @@ TcConnector.ModelObject
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `CreateRelationInput`
 
 Input entity for the Core-2006-03-DataManagement/createRelations Teamcenter service.  
@@ -1294,17 +1534,25 @@ Primary object, Secondary object and RelationType is input for the service.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | relationType | String (200) |  | Name of the relation type to create. |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | primaryObject | TcConnector.ModelObject | OneToOne | The primary object to create the relation from |
 | secondaryObject | TcConnector.ModelObject | OneToOne | The secondary object to create the relation to |
 | userData | TcConnector.ModelObject | OneToOne | The user data object used to create the relation. This parameter is optional. |
+
+{{< /expandable-table >}}
 
 #### Entity `SessionUser`
 
@@ -1320,6 +1568,8 @@ TcConnector.User
 Entity `SessionUser` has no attributes.
 
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -1357,6 +1607,8 @@ Entity `SessionUser` has no attributes.
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `ServiceResponse`
 
 Represents an abstract entity representing a Teamcenter service response.
@@ -1367,9 +1619,13 @@ Entity `ServiceResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `SearchResponse`
 
@@ -1381,22 +1637,32 @@ TcConnector.ServiceResponse
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | totalFound | Integer | 0 |  |
 | totalLoaded | Integer | 0 |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ErrorStack`
 
 Represents the Teamcenter error stack.
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -1406,12 +1672,18 @@ Represents the Teamcenter error stack.
 | Level | Integer | 0 |  |
 | Message | String (unlimited) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | PartialErrors | TcConnector.ServiceData | OneToMany |  |
 | ClientObject | TcConnector.ErrorStack | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ImanRelation`
 
@@ -1426,6 +1698,8 @@ TcConnector.POM_application_object
 Entity `ImanRelation` has no attributes.
 
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -1466,6 +1740,8 @@ Entity `ImanRelation` has no attributes.
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `CreateRelationResponse`
 
 Entity representing a response returned by the Core-2006-03-DataManagement/createRelations Teamcenter service.  
@@ -1482,9 +1758,13 @@ Entity `CreateRelationResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `FindSavedQueryResponse`
 
@@ -1500,9 +1780,13 @@ Entity `FindSavedQueryResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ReviseObjectsResponse`
 
@@ -1518,9 +1802,13 @@ Entity `ReviseObjectsResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ReviseOutputResponse`
 
@@ -1532,9 +1820,13 @@ Entity `ReviseOutputResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | output | TcConnector.ReviseObjectsResponse | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ReviseTreesResponse`
 
@@ -1546,12 +1838,16 @@ Entity `ReviseTreesResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | reviseTrees | TcConnector.ReviseObjectsResponse | OneToMany |  |
 | originalObject | TcConnector.ModelObject | OneToOne |  |
 | objectCopy | TcConnector.ModelObject | OneToOne |  |
 | childReviseNodes | TcConnector.ReviseTreesResponse | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `CreateBomWindowInput`
 
@@ -1564,6 +1860,8 @@ Entity `CreateBomWindowInput` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | itemRev__BOMWindow | TcConnector.ItemRevision | OneToOne | ItemRevision object reference. |
@@ -1571,6 +1869,8 @@ Entity `CreateBomWindowInput` has no attributes.
 | configContext | TcConnector.CreateBomWindowInput | OneToOne |  |
 | bomWinPropFlagMap | TcConnector.BomWindowPropFlagMap | OneToOne |  |
 | CreateBomWindowInput_CreateBomWindowResponse | TcConnector.CreateBomWindowResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `CreateBomWindowResponse`
 
@@ -1587,12 +1887,16 @@ Entity `CreateBomWindowResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | bomLine__BOMWindow | TcConnector.CreateBomWindowResponse | OneToOne | Object reference for the created BOMLine |
 | bomWindow__BOMWindow | TcConnector.BOMWindow | OneToOne |  |
 | CreateBomWindowInput_CreateBomWindowResponse | TcConnector.CreateBomWindowResponse | OneToOne |  |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ExpandPSOneLevelInput`
 
@@ -1601,9 +1905,13 @@ BOMLine is input for the service.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | RelationName | String (200) |  |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -1624,9 +1932,13 @@ Entity `ExpandPSOneLevelResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ReleaseStatus`
 
@@ -1638,13 +1950,19 @@ TcConnector.ModelObject
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | name | String (32) |  |  |
 | effectivity_text | String (1000) |  | The property “effectivity_text” is a runtime string which represents the start to end effectivity of the “ReleaseStatus” object. “effectivity_text” will be displayed in an easy to understand format so that the user can easily identify the start date and end date effectivity of the “ReleaseStatus” object. “effectivity_text” will also display the start serial number and end serial numbers of the “ReleaseStatus” object. “effectivity_text” has a hard-coded length of up to 256 characters (This is incorrect, so the size here is limited to 1000) |
 | date_released | Date and time |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -1679,6 +1997,8 @@ TcConnector.ModelObject
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `FileDocument`
 
 Represents the subtype of System.FileDocument object.
@@ -1689,10 +2009,14 @@ System.FileDocument
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | datasetUID | String (200) |  |  |
 | imanFileID | String (200) |  |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -1703,6 +2027,8 @@ Entity `FileDocument` does not own any associations.
 Represents the input criteria for General Query.
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -1720,6 +2046,8 @@ Represents the input criteria for General Query.
 | WorkflowTemplateName | String (200) |  |  |
 | CurrentTask | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
 
 Entity `SavedGeneralQuery` does not own any associations.
@@ -1730,12 +2058,16 @@ Represents the input criteria for Item Simple Query.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | Name | String (200) |  |  |
 | ItemID | String (200) |  |  |
 | Description | String (200) |  |  |
 | _Type | String (200) |  |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -1754,6 +2086,8 @@ TcConnector.ModelObject
 Entity `BOMWindow` has no attributes.
 
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -1791,21 +2125,31 @@ Entity `BOMWindow` has no attributes.
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `Relation_BOMLine`
 
 Dataset object references attached by given relation name are returned.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | relationName | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | info | TcConnector.ExpandPSOneLevelInput | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ChildrenObject`
 
@@ -1817,12 +2161,16 @@ Entity `ChildrenObject` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | children | TcConnector.ExpandPSOneLevelResponse | OneToMany |  |
 | itemRevOfBOMLine | TcConnector.ItemRevision | OneToOne |  |
 | bomLine__ExpandPSOneLevel | TcConnector.BOMLine | OneToOne |  |
 | children__ExpandPSAllLevels | TcConnector.ExpandPSAllLevelsOutput | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `GetRevisionRulesResponse`
 
@@ -1839,9 +2187,13 @@ Entity `GetRevisionRulesResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `RevisionRulesResponseOutput`
 
@@ -1853,16 +2205,22 @@ Entity `RevisionRulesResponseOutput` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | output__GetRevisionRule | TcConnector.GetRevisionRulesResponse | OneToMany |  |
 | revRule | TcConnector.RevisionRule | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `CreateWorkflowInput`
 
 Input entity for Workflow-2014-10-Workflow/createWorkflow Teamcenter service.  
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -1871,12 +2229,18 @@ Input entity for Workflow-2014-10-Workflow/createWorkflow Teamcenter service.
 | processTemplate | String (200) |  |  |
 | dueDate | Date and time |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | workflowOwner | TcConnector.CreateWorkflowInput | OneToOne |  |
 | responsibleParty | TcConnector.CreateWorkflowInput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `CreateWorkflowResponse`
 
@@ -1892,11 +2256,15 @@ Entity `CreateWorkflowResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | workflowTask | TcConnector.CreateWorkflowResponse | OneToOne |  |
 | workflowRootTask | TcConnector.CreateWorkflowResponse | OneToOne |  |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `EPMTask`
 
@@ -1907,6 +2275,8 @@ Represents the EPMTask business object type from Teamcenter.
 TcConnector.WorkspaceObject
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -1919,7 +2289,11 @@ TcConnector.WorkspaceObject
 | fnd0EndDate | Date and time |  |  |
 | job_name | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -1965,21 +2339,31 @@ TcConnector.WorkspaceObject
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `createWorkflowtRelationTypes`
 
 Entity to represent Attachment Relation Types, This has association with CreateWorkflowInput entity.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | attachmentRelationTypes | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | relationTypes | TcConnector.CreateWorkflowInput | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `GetAllTasksInput`
 
@@ -1987,15 +2371,23 @@ Input entity for Workflow-2008-06-Workflow/getAllTasks Teamcenter service.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | state | Integer | 0 |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | process | TcConnector.GetAllTasksInput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `EPMJob`
 
@@ -2010,6 +2402,8 @@ TcConnector.WorkspaceObject
 Entity `EPMJob` has no attributes.
 
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -2051,6 +2445,8 @@ Entity `EPMJob` has no attributes.
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `GetAllTasksResponse`
 
 Response entity for Workflow-2008-06-Workflow/getAllTasks Teamcenter service.  
@@ -2065,15 +2461,21 @@ Entity `GetAllTasksResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `PerformActionInput`
 
 Input entity for Workflow-2012-10-Workflow/performAction2 Teamcenter service.
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -2082,12 +2484,18 @@ Input entity for Workflow-2012-10-Workflow/performAction2 Teamcenter service.
 | password | String (200) |  |  |
 | supportingValue | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | task | TcConnector.PerformActionInput | OneToOne |  |
 | supportingObject | TcConnector.PerformActionInput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `StringObject`
 
@@ -2095,16 +2503,24 @@ Entity represnt the the string array in the response.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | value | String (unlimited) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | lov_values__0 | TcConnector.LOVInternalValue | OneToMany |  |
 | lov_values__1 | TcConnector.LOVDisplayValue | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `IntegerObject`
 
@@ -2112,9 +2528,13 @@ Entity represnt the the integer array in the response.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | value | Integer | 0 |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -2126,15 +2546,23 @@ List of PropInfo structure which consists of information about the objects and t
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | name | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | objectsSetProperties | TcConnector.ModelObject | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ValuesInput`
 
@@ -2142,15 +2570,23 @@ Values of the property
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | value | String (unlimited) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | values | TcConnector.UpdatedPropertiesInput | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `FindUsersTasksResponse`
 
@@ -2166,9 +2602,13 @@ Entity `FindUsersTasksResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `TaskInbox`
 
@@ -2183,6 +2623,8 @@ TcConnector.WorkspaceObject
 Entity `TaskInbox` has no attributes.
 
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -2225,15 +2667,21 @@ Entity `TaskInbox` has no attributes.
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `GetWorkflowTemplatesInput`
 
 Input entity for Workflow-2008-06-Workflow/getWorkflowTemplates Teamcenter service.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | allOrAssignedCriteria | String (200) | SOA_EPM_All |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -2253,9 +2701,13 @@ Entity `GetWorkflowTemplatesResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `EPMTaskTemplate`
 
@@ -2267,6 +2719,8 @@ TcConnector.POM_application_object
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | object_name | String (200) |  |  |
@@ -2274,7 +2728,11 @@ TcConnector.POM_application_object
 | template_name | String (128) |  |  |
 | task_type | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -2313,6 +2771,8 @@ TcConnector.POM_application_object
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `TC_Project`
 
 Represents the TC_Project business object type from Teamcenter.
@@ -2323,13 +2783,19 @@ TcConnector.POM_application_object
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | project_name | String (32) |  |  |
 | project_desc | String (240) |  |  |
 | project_id | String (64) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -2369,6 +2835,8 @@ TcConnector.POM_application_object
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `VariantRule`
 
 Represents the VariantRule business object type from Teamcenter.
@@ -2379,11 +2847,17 @@ TcConnector.WorkspaceObject
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | contents | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -2425,6 +2899,8 @@ TcConnector.WorkspaceObject
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `ConfigurationContext`
 
 Represents the ConfigurationContext business object type from Teamcenter.
@@ -2438,6 +2914,8 @@ TcConnector.WorkspaceObject
 Entity `ConfigurationContext` has no attributes.
 
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -2478,11 +2956,15 @@ Entity `ConfigurationContext` has no attributes.
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `BomWindowPropFlagMap`
 
 Map of property name (key) and property values (values) in string format, to be set on info input to create BOM window.
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -2494,11 +2976,17 @@ Map of property name (key) and property values (values) in string format, to be 
 | fnd0show_uncnf_occ_eff | String (200) | true |  |
 | fnd0bw_in_cv_cfg_to_load_md | String (200) | true |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | bomWinPropFlagMap | TcConnector.BomWindowPropFlagMap | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ParentObject`
 
@@ -2510,11 +2998,15 @@ Entity `ParentObject` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | bomLine__ExpandPSAllLevel | TcConnector.BOMLine | OneToOne |  |
 | itemRevOfBOMLine__Parent | TcConnector.ItemRevision | OneToOne |  |
 | parent | TcConnector.ExpandPSAllLevelsOutput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ExpandPSAllLevelsOutput`
 
@@ -2527,10 +3019,14 @@ Entity `ExpandPSAllLevelsOutput` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ExpandAllLevelsOutput | TcConnector.ExpandPSAllLevelsResponse | OneToMany |  |
 | parent | TcConnector.ExpandPSAllLevelsOutput | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ExpandPSAllLevelsResponse`
 
@@ -2547,9 +3043,13 @@ Entity `ExpandPSAllLevelsResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `TcServerInformation`
 
@@ -2565,6 +3065,8 @@ Entity `TcServerInformation` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | group__ | TcConnector.Group | OneToOne |  |
@@ -2574,11 +3076,15 @@ Entity `TcServerInformation` has no attributes.
 | project | TcConnector.TC_Project | OneToOne |  |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
 
+{{< /expandable-table >}}
+
 #### Entity `ExtraInfo`
 
 Represents additional teamcenter session infomation.
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -2587,11 +3093,17 @@ Represents additional teamcenter session infomation.
 | TcServerID | String (200) |  |  |
 | TCServerLocale | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | extraInfo__ | TcConnector.TcServerInformation | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `Role`
 
@@ -2603,13 +3115,19 @@ TcConnector.POM_application_object
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | role_name | String (32) |  |  |
 | object_name | String (200) |  |  |
 | description | String (240) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -2648,6 +3166,8 @@ TcConnector.POM_application_object
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `PSBOMViewRevision`
 
 ##### Generalization
@@ -2659,6 +3179,8 @@ TcConnector.WorkspaceObject
 Entity `PSBOMViewRevision` has no attributes.
 
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -2700,6 +3222,8 @@ Entity `PSBOMViewRevision` has no attributes.
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `CloseBOMWindowslInput`
 
 ##### Attributes
@@ -2732,10 +3256,14 @@ Entity `GetItemFromIdResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | Items_GetItemFromIdResponse | TcConnector.GetItemFromIdResponse | OneToOne |  |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ItemRevisionOutput`
 
@@ -2745,20 +3273,28 @@ Entity `ItemRevisionOutput` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | itemRevOutput | TcConnector.GetItemFromIdResponse | OneToMany |  |
 | itemRevision__ | TcConnector.ItemRevisionOutput | OneToOne |  |
 
+{{< /expandable-table >}}
+
 #### Entity `GetItemFromIdInput`
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | ItemId | String (200) |  |  |
 | NumberOfRevision | Integer | -1 |  |
 | RelationTypeName | String (200) |  |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -2768,30 +3304,46 @@ Entity `GetItemFromIdInput` does not own any associations.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | RevisionIDs | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | revIds | TcConnector.GetItemFromIdInput | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `ObjectTypeNames`
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | ObjectTypeNames | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | objectTypeNames__ | TcConnector.GetItemFromIdInput | OneToMany |  |
 | objectTypeNames__ExpandPS | TcConnector.ExpandPSOneLevelInput | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ExpandGRMInput`
 
@@ -2801,9 +3353,13 @@ Entity `ExpandGRMInput` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | PrimaryOrSecondaryObjects | TcConnector.ListOfModelObject | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ExpandGRMResponse`
 
@@ -2817,23 +3373,35 @@ Entity `ExpandGRMResponse` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `Relation__`
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | relationTypeName | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | relations | TcConnector.ExpandGRMInput | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `relationshipObject`
 
@@ -2843,11 +3411,15 @@ Entity `relationshipObject` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | relationshipObjects | TcConnector.ExpandGRMResponse | OneToMany |  |
 | otherSideObject | TcConnector.ModelObject | OneToMany |  |
 | _relation | TcConnector.ImanRelation | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `RootTargetAttachments`
 
@@ -2860,6 +3432,8 @@ TcConnector.WorkspaceObject
 Entity `RootTargetAttachments` has no attributes.
 
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -2900,15 +3474,21 @@ Entity `RootTargetAttachments` has no attributes.
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `ExpandPSOneLevel2Input`
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | RelationName | String (200) |  |  |
 | NamedRefHandler | String (200) | AllNamedRefs |  |
 | ObjectTypeName | String (200) |  |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -2926,9 +3506,13 @@ Entity `ExpandPSOneLevel2Response` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ParentChildWrapper`
 
@@ -2938,10 +3522,14 @@ Entity `ParentChildWrapper` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | output__ExpandPSOneLevel2Response | TcConnector.ExpandPSOneLevel2Response | OneToMany |  |
 | parent__ParentChildWrapper | TcConnector.ParentChildWrapper | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `Parent__`
 
@@ -2951,10 +3539,14 @@ Entity `Parent__` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | parent__ParentChildWrapper | TcConnector.ParentChildWrapper | OneToOne |  |
 | bomLine__Parent | TcConnector.Parent__ | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `Child`
 
@@ -2964,12 +3556,16 @@ Entity `Child` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | children__ParentChildWrapper | TcConnector.ParentChildWrapper | OneToMany |  |
 | objectOfBOMLine | TcConnector.Child | OneToOne |  |
 | BOMLine_childrenObj | TcConnector.BOMLine | OneToMany |  |
 | bomLine__Child | TcConnector.Child | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `relatedObjectsEntity`
 
@@ -2979,14 +3575,20 @@ Entity `relatedObjectsEntity` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | relatedObjects | TcConnector.Child | OneToMany |  |
 | relatedObject | TcConnector.relatedObjectsEntity | OneToOne |  |
 
+{{< /expandable-table >}}
+
 #### Entity `namedRefListEntity`
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -2994,12 +3596,18 @@ Entity `relatedObjectsEntity` has no attributes.
 | namedReferenceName | String (200) |  |  |
 | fileTicket | String (1000) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | namedRefList | TcConnector.relatedObjectsEntity | OneToMany |  |
 | referenceObject | TcConnector.namedRefListEntity | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ExpandBOMParentChild`
 
@@ -3009,47 +3617,71 @@ Entity `ExpandBOMParentChild` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | ParentBOMLIne | TcConnector.ExpandBOMParentChild | OneToOne |  |
 
+{{< /expandable-table >}}
+
 #### Entity `WhereUsedInput`
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | numLevels | Integer | 1 |  |
 | whereUsedPrecise | Boolean | false |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | rule | TcConnector.WhereUsedInput | OneToOne |  |
 
+{{< /expandable-table >}}
+
 #### Entity `WhereUsedResponseInfo`
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | level | Integer | 0 |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | parentItemRev | TcConnector.WhereUsedResponseInfo | OneToOne |  |
 | WhereUsedResponseInfo_ModelObject | TcConnector.ModelObject | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `BooleanObject`
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | value | Boolean | false |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -3059,11 +3691,17 @@ Entity `BooleanObject` does not own any associations.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | propertyName | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -3072,25 +3710,37 @@ Entity `BooleanObject` does not own any associations.
 | filterData__0 | TcConnector.LOVFilterDataInputEntity | OneToOne |  |
 | lov__0 | TcConnector.ListOfValues | OneToOne |  |
 
+{{< /expandable-table >}}
+
 #### Entity `LovInputEntity`
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | operationName | String (200) |  |  |
 | boName | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovInput | TcConnector.LovInputEntity | OneToOne |  |
 
+{{< /expandable-table >}}
+
 #### Entity `LOVFilterDataInputEntity`
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -3100,11 +3750,17 @@ Entity `BooleanObject` does not own any associations.
 | order | Integer | 1 |  |
 | sortPropertyName | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | filterData__0 | TcConnector.LOVFilterDataInputEntity | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `GetLOVValuesResponse`
 
@@ -3114,20 +3770,30 @@ TcConnector.ServiceResponse
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | moreValuesExist | Boolean | false |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | lovData | TcConnector.GetLOVValuesResponse | OneToOne |  |
 | ResponseData | TcConnector.ServiceResponse | OneToOne |  |
 
+{{< /expandable-table >}}
+
 #### Entity `LOVDataEntity`
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -3135,12 +3801,18 @@ TcConnector.ServiceResponse
 | additionalValuesSkipped | Boolean | false |  |
 | currentIndex | Integer | 0 |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | lovData | TcConnector.GetLOVValuesResponse | OneToOne |  |
 | filterData__1 | TcConnector.LOVFilterDataOutputEntity | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `LOVValuesEntity`
 
@@ -3150,12 +3822,16 @@ Entity `LOVValuesEntity` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | lovValues | TcConnector.GetLOVValuesResponse | OneToMany |  |
 | propInternalValues | TcConnector.LOVValuesEntity | OneToOne |  |
 | propInternalValueTypes | TcConnector.LOVInternalValueType | OneToOne |  |
 | propDisplayValues | TcConnector.LOVValuesEntity | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `LOVInternalValue`
 
@@ -3165,23 +3841,35 @@ Entity `LOVInternalValue` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | propInternalValues | TcConnector.LOVValuesEntity | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `LOVInternalValueType`
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | lov_values | Integer | 8 |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | propInternalValueTypes | TcConnector.LOVInternalValueType | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `LOVDisplayValue`
 
@@ -3191,13 +3879,19 @@ Entity `LOVDisplayValue` has no attributes.
 
 ##### Associations
 
+{{< expandable-table >}}
+
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | propDisplayValues | TcConnector.LOVValuesEntity | OneToOne |  |
 
+{{< /expandable-table >}}
+
 #### Entity `LOVFilterDataOutputEntity`
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -3207,11 +3901,17 @@ Entity `LOVDisplayValue` has no attributes.
 | order | Integer | 1 |  |
 | sortPropertyName | String (200) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | filterData__1 | TcConnector.LOVFilterDataOutputEntity | OneToOne |  |
+
+{{< /expandable-table >}}
 
 #### Entity `ListOfValues`
 
@@ -3221,6 +3921,8 @@ TcConnector.ModelObject
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | lov_desc | String (240) |  |  |
@@ -3229,7 +3931,11 @@ TcConnector.ModelObject
 | lov_usage | Integer | 0 |  |
 | lov_value_type | Integer | 0 |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -3264,6 +3970,8 @@ TcConnector.ModelObject
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `DummyModelObject`
 
 ##### Generalization
@@ -3275,6 +3983,8 @@ TcConnector.ModelObject
 Entity `DummyModelObject` has no attributes.
 
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
@@ -3310,9 +4020,13 @@ Entity `DummyModelObject` has no attributes.
 | owningObject | TcConnector.ModelObject | OneToOne |  |
 | lovs | TcConnector.LOVDataEntity | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Entity `ImanFile`
 
 ##### Attributes
+
+{{< expandable-table >}}
 
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
@@ -3322,11 +4036,17 @@ Entity `DummyModelObject` has no attributes.
 | creationDate | Date and time |  |  |
 | lastModifiedDate | Date and time |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | imanFiles | TcConnector.Dataset | OneToMany |  |
+
+{{< /expandable-table >}}
 
 #### Entity `Image`
 
@@ -3336,10 +4056,14 @@ System.Image
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | datasetUID | String (200) |  |  |
 | imanFileID | String (200) |  |  |
+
+{{< /expandable-table >}}
 
 ##### Associations
 
@@ -3349,17 +4073,27 @@ Entity `Image` does not own any associations.
 
 ##### Attributes
 
+{{< expandable-table >}}
+
 | Name | Type | Default value | Documentation |
 | --- | --- | --- | --- |
 | AccessToken | String (unlimited) |  |  |
 
+{{< /expandable-table >}}
+
 ##### Associations
+
+{{< expandable-table >}}
 
 | Name | Connected to | Multiplicity | Documentation |
 | --- | --- | --- | --- |
 | TcTokens | TcConnector.TcSession | OneToMany |  |
 
+{{< /expandable-table >}}
+
 #### Annotations
+
+{{< expandable-table >}}
 
 | Caption |
 | --- |
@@ -3383,7 +4117,11 @@ Entity `Image` does not own any associations.
 | Following entities are used to read LOV values for a Business Object property |
 | Activities GetInitialLOVValues/GetNextLOVValues returns ListOfValues as ModelObject and NOT as ListOfValues object with these properties. To read the properties of ListOfValues or any of its subtype, use GetProperties activity.  <br>  <br>GetAttachedLOV activity returns ListOfValues along with properties available on the Entity. |
 
+{{< /expandable-table >}}
+
 ### Microflows
+
+{{< expandable-table >}}
 
 | Name | Return type | Documentation |
 | --- | --- | --- |
@@ -3417,6 +4155,8 @@ Entity `Image` does not own any associations.
 | `ChangeActiveTeamcenterConfiguration` | Nothing | Microflow to set Teamcenter configuration as active. |
 | `TeamcenterConfiguration_ValidateMandatorySSOAttributes` | Boolean |  |
 | `TeamcenterConfiguration_EnsureSingleTCConfigurationsIsActive]` | Boolean | Event handler to validate the only single configuration is active if EnableMultipleActiveConfig is set to false. |
+
+{{< /expandable-table >}}
 
 #### Microflow `SSO_RegisterRequestHandlers`
 
@@ -3472,9 +4212,13 @@ Microflow to perform Teamcenter log out for given teamcenter configuration.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | TeamcenterConfiguration | TcConnector.TeamcenterConfiguration |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3496,6 +4240,8 @@ Boolean
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | AccessToken | String |  |
@@ -3503,6 +4249,8 @@ Boolean
 | TcSession | TcConnector.TcSession |  |
 | TeamcenterConfiguration | TcConnector.TeamcenterConfiguration |  |
 | TcSessionObj | TcConnector.TcSession |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3514,10 +4262,14 @@ Microflow to perform Teamcenter login.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | Credentials | TcConnector.Credentials | Teamcenter credentials. |
 | TeamcenterConfiguration | TcConnector.TeamcenterConfiguration |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3541,9 +4293,13 @@ Microflow to retrieve Teamcenter configuration from database.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | TcSession | TcConnector.TcSession |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3555,9 +4311,13 @@ Microflow to retrieve Teamcenter configuration from database.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | ConfigName | String |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3591,9 +4351,13 @@ Microflow to retrieve Tc session from database for given Teamcenter configuratio
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | ConfigName | String |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3603,11 +4367,15 @@ TcConnector.TcSession
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | Dataset | TcConnector.Dataset |  |
 | ConfigurationName | String |  |
 | FileDownloadType | Enumeration TcConnector.FileDownloadType |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3617,10 +4385,14 @@ Boolean
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | BOMWindow | TcConnector.BOMWindow |  |
 | configName | String |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3630,9 +4402,13 @@ TcConnector.ServiceResponse
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | ConfigException | System.Error |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3644,9 +4420,13 @@ This microflow retrieves partial errors from service data.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | ServiceResponse | TcConnector.ServiceResponse |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3658,9 +4438,13 @@ Microflow to handle service errors.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | ServiceException | System.Error |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3680,9 +4464,13 @@ TcConnector.Credentials
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | TeamcenterConfiguration | TcConnector.TeamcenterConfiguration |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3694,9 +4482,13 @@ This microflow constructs Teamcenter SSO redirect URL.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | TeamcenterConfiguration | TcConnector.TeamcenterConfiguration | Teamcenter configuration detail. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3706,9 +4498,13 @@ String
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | TcSession | TcConnector.TcSession |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3718,9 +4514,13 @@ Nothing
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | TeamcenterConfiguration | TcConnector.TeamcenterConfiguration |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3742,9 +4542,13 @@ Microflow to perform Teamcenter log in if multiiple teamcenter configurations ar
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | TeamcenterConfiguration | TcConnector.TeamcenterConfiguration |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3754,9 +4558,13 @@ Nothing
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | SoaServiceRequest | TcConnector.SoaServiceRequest |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3768,9 +4576,13 @@ Microflow to set Teamcenter configuration as active.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | TeamcenterConfiguration | TcConnector.TeamcenterConfiguration | Teamcenter configuration detail. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3780,9 +4592,13 @@ Nothing
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | TeamcenterConfiguration | TcConnector.TeamcenterConfiguration |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3794,15 +4610,21 @@ Event handler to validate the only single configuration is active if EnableMulti
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | TeamcenterConfiguration | TcConnector.TeamcenterConfiguration |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
 Boolean
 
 ### Java actions
+
+{{< expandable-table >}}
 
 | Name | Return type | Documentation |
 | --- | --- | --- |
@@ -3853,6 +4675,8 @@ Boolean
 | `__SSOCallBackRequest` | Boolean |  |
 | `CloseBOMWindows` | TcConnector.ServiceResponse | SOA URL:  <br>Cad-2007-01-StructureManagement/closeBOMWindows  <br>  <br>Description:  <br>Closes a BOMWindow. Must be used to close the BOMWindow created during Create BOM Window after calls to Expand Product Structure services are complete.  <br>  <br>Returns:  <br>Partial errors can be retrieved using association TcConnector.ResponseData/TcConnector.PartialErrors. |
 
+{{< /expandable-table >}}
+
 #### Java action `ExpandPSAllLevels`
 
 SOA URL:  
@@ -3870,12 +4694,16 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputEntity | TcConnector.ExpandPSOneLevelInput | Input for ExpandPSAllLevels. |
 | BusinessObjectMappings | String | SOA URL:  <br>Cad-2007-01-StructureManagement/expandPSAllLevels  <br>  <br>Tc Version: Teamcenter 2007  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
 | populateServiceDataObjects | Boolean | Indicates whether to populate service data with Created/Updated/Plain objects while constructing a service response.  <br>Following are the valid values:  <br>true - Populates Service Data with model objects and partial errors if any.  <br>false - Does not populate Service Data with any model object however partial errors can still be read if any. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3905,6 +4733,8 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputEntity | TcConnector.ExpandPSOneLevel2Input | Input for creating ExpandPSOneLevel2 |
@@ -3912,6 +4742,8 @@ This has no type parameters.
 | BusinessObjectMappings | String | SOA URL:  <br>Cad-2008-06-StructureManagement/expandPSOneLevel API  <br>  <br>Tc Version: Teamcenter 8.0  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
 | populateServiceDataObjects | Boolean | Indicates whether to populate service data with Created/Updated/Plain objects while constructing a service response.  <br>Following are the valid values:  <br>true - Populates Service Data with model objects and partial errors if any.  <br>false - Does not populate Service Data with any model object however partial errors can still be read if any. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3934,11 +4766,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | ItemRevision | TcConnector.ItemRevision | References of ItemRevision to get variant rules |
 | BusinessObjectMappings | String | SOA URL:  <br>Cad-2007-01-StructureManagement/getVariantRules  <br>  <br>Tc Version: Teamcenter 2007  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3961,11 +4797,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputEntity | TcConnector.CreateBomWindowInput | Input for creating CreateBOMWindows2 |
 | BusinessObjectMappings | String | SOA URL:  <br>Cad-2013-05-StructureManagement/createBOMWindows2  <br>  <br>Tc Version: Teamcenter 10.1  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -3988,10 +4828,14 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | BusinessObjectMappings | String | SOA URL:  <br>Cad-2007-01-StructureManagement/getRevisionRules  <br>  <br>Tc Version: Teamcenter 2007  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4014,12 +4858,16 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | inputEntity | TcConnector.ExpandPSOneLevelInput | Input for expand one level. |
 | businessObjectMapping | String | SOA URL:  <br>Cad-2007-01-StructureManagement/expandPSOneLevel  <br>  <br>Tc Version: Teamcenter 2007  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
 | populateServiceDataObjects | Boolean | Indicates whether to populate service data with Created/Updated/Plain objects while constructing a service response.  <br>Following are the valid values:  <br>true - Populates Service Data with model objects and partial errors if any.  <br>false - Does not populate Service Data with any model object however partial errors can still be read if any. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4042,11 +4890,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputData | TcConnector.CreateBomWindowInput | Input for creating CreateBOMWindows2 |
 | BusinessObjectMappings | String | SOA URL:  <br>Cad-2013-05-StructureManagement/createBOMWindows2  <br>  <br>Tc Version: Teamcenter 10.1  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4068,11 +4920,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputData | TcConnector.GetWorkflowTemplatesInput | Input for getWorkflowTemplates service |
 | BusinessObjectMappings | String | SOA URL:  <br>Workflow-2008-06-Workflow/getWorkflowTemplates  <br>  <br>Tc Version: Teamcenter 8.0  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4094,11 +4950,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputData | TcConnector.GetAllTasksInput | Input for getAllTask service |
 | BusinessObjectMappings | String | SOA URL:  <br>Workflow-2008-06-Workflow/getAllTasks  <br>  <br>Tc Version: Teamcenter 8.0  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4135,11 +4995,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputData | TcConnector.PerformActionInput | Input for performAction Service |
 | BusinessObjectMappings | String | SOA URL:  <br>Workflow-2012-10-Workflow/performAction2  <br>  <br>Tc Version: Teamcenter 9.1.2  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4161,11 +5025,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputData | TcConnector.CreateWorkflowInput | Input for Create Workflow service |
 | BusinessObjectMappings | String | SOA URL:  <br>Workflow-2014-10-Workflow/createWorkflow  <br>  <br>Tc Version: Teamcenter 11.1  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4191,9 +5059,13 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4212,11 +5084,17 @@ An entity of type ServiceResponse. Search Results can be retrieved using associa
 
 ##### Type parameters
 
+{{< expandable-table >}}
+
 | Name |
 | --- |
 | searchCriteria |
 
+{{< /expandable-table >}}
+
 ##### Parameters
+
+{{< expandable-table >}}
 
 | Name | Type | Documentation |
 | --- | --- | --- |
@@ -4224,6 +5102,8 @@ An entity of type ServiceResponse. Search Results can be retrieved using associa
 | InputData | Type parameter `searchCriteria` | This is a searchCriteria entity which represents the information required for Searching the business object. |
 | BusinessObjectMappings | String | SOA URL:  <br>Query-2010-04-SavedQuery/findSavedQueries  <br>Query-2008-06-SavedQuery/executeSavedQueries  <br>  <br>Tc Version: Teamcenter 8.2 and Teamcenter 8.0  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision;WorkspaceObject=TcConnector.WorkspaceObject) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4250,11 +5130,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | generalQuerySearchInput | TcConnector.SearchInput | This is a type of SearchInput entity which represents the information required for Searching the business object. |
 | businessObjectMapping | String | SOA URL:  <br>Query-2010-04-SavedQuery/findSavedQueries  <br>Query-2014-11-Finder/performSearch  <br>  <br>Tc Version: Teamcenter 8.2  <br>Tc Version: Teamcenter 9.1.3  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision;WorkspaceObject=TcConnector.WorkspaceObject) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4281,11 +5165,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | itemSimpleQuerySearchInput | TcConnector.SearchInput | This is a type of SearchInput entity which represents the information required for Searching the business object. |
 | businessObjectMapping | String | SOA URL:  <br>Query-2010-04-SavedQuery/findSavedQueries  <br>Query-2014-11-Finder/performSearch  <br>  <br>Tc Version: Teamcenter 8.2  <br>Tc Version: Teamcenter 9.1.3  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;WorkspaceObject=TcConnector.WorkspaceObject) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4308,11 +5196,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputData | TcConnector.FindSavedQueryInput | This is a type of FindSavedQueryInput entity which represents the information required for Fetching business object of the given query name. |
 | BusinessObjectMappings | String | SOA URL:  <br>Query-2010-04-SavedQuery/findSavedQueries  <br>  <br>Tc Version: Teamcenter 8.2  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(ImanQuery=TcConnector.ImanQuery) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4331,11 +5223,17 @@ An entity of type ServiceResponse. Search Results can be retrieved using associa
 
 ##### Type parameters
 
+{{< expandable-table >}}
+
 | Name |
 | --- |
 | searchCriteria |
 
+{{< /expandable-table >}}
+
 ##### Parameters
+
+{{< expandable-table >}}
 
 | Name | Type | Documentation |
 | --- | --- | --- |
@@ -4343,6 +5241,8 @@ An entity of type ServiceResponse. Search Results can be retrieved using associa
 | InputData | Type parameter `searchCriteria` | This is a searchCriteria entity which represents the information required for Searching the business object. |
 | BusinessObjectMappings | String | SOA URL:  <br>Query-2010-04-SavedQuery/findSavedQueries  <br>Query-2008-06-SavedQuery/executeSavedQueries  <br>  <br>Tc Version: Teamcenter 8.2 and Teamcenter 8.0  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision;WorkspaceObject=TcConnector.WorkspaceObject) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4365,11 +5265,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputData | TcConnector.SearchInput | This is a type of SearchInput entity which represents the information required for Searching the business object. |
 | BusinessObjectMappings | String | SOA URL:  <br>Query-2014-11-Finder/performSearch  <br>  <br>Tc Version: Teamcenter 9.1.3  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision;WorkspaceObject=TcConnector.WorkspaceObject) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4386,9 +5290,13 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | Cookie | TcConnector.Cookie | Input Cookie |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4409,11 +5317,17 @@ For more information on the usage of this Java Action kindly refer to connector 
 
 ##### Type parameters
 
+{{< expandable-table >}}
+
 | Name |
 | --- |
 | InputArguments |
 
+{{< /expandable-table >}}
+
 ##### Parameters
+
+{{< expandable-table >}}
 
 | Name | Type | Documentation |
 | --- | --- | --- |
@@ -4423,6 +5337,8 @@ For more information on the usage of this Java Action kindly refer to connector 
 | OperationMapping | String | Path (relative to resources/OperationMappings) for the operation mapping definition.  <br>The InputArgument and Response are mapped to the service operation input/output based on the definition in the mapping file. |
 | BusinessObjectMappings | String | A semicolon separated list of Teamcenter business object names and Entity names (BOMLine=TcConnector.BOMLine;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4445,11 +5361,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | typeName | String |  |
 | propertyName | String |  |
 | configurationName | String |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4474,10 +5394,14 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | inputEntity | TcConnector.GetInitialLOVValuesInputEntity | Input entity comprising information about Business Object, Property for which LOV information is to be read. It also contains information about number of values to fetch in this call and if any filtering to be applied on the list of values to be retrieved. |
 | configurationName | String | Teamcenter Configuraiton name. Request will be made to a Teamcenter instance specified in the input configuration. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4502,10 +5426,14 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | lovDataEntity | TcConnector.LOVDataEntity | Input entity comprising information about LOV object is to be read. It also contains information about number of values to fetch in this call and if any filtering to be applied on the list of values to be retrieved. |
 | configurationName | String | Teamcenter Configuraiton name. Request will be made to a Teamcenter instance specified in the input configuration. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4525,10 +5453,14 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | businessObjectMapping | String | SOA URL:  <br>Core-2007-01-Session/getTCSessionInfo  <br>  <br>Tc Version: Teamcenter 2007  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4550,9 +5482,13 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4577,9 +5513,13 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4631,11 +5571,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | UserCredentials | TcConnector.Credentials | Credentials to use for Logging int to Teamcenter. |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
 | TcSession | TcConnector.TcSession |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4687,10 +5631,14 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | UserCredentials | TcConnector.Credentials | Credentials to use for Logging int to Teamcenter. |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4720,11 +5668,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | DatasetParameter | TcConnector.Dataset | SOA URL:  <br>Core-2010-04-DataManagement/createDatasets  <br>Core-2006-03-FileManagement/commitDatasetFiles  <br>  <br>Tc Version: Teamcenter 8.2 and TcEng 2005 SR1  <br>  <br>Placeholder to maintain the file(s) to be uplaoded to Teamcenter. Dataset.Documents association should hold files to be uploaded  <br>Input Dataset object would be updated with UID for reference once all the files are uploaded to Teamcenter. UID can be used in future to download the files from Teamcenter. |
 | NamedReference | String | Reference name to be used to associate Uploaded File(s) to the Dataset.  <br>  <br>Please use getFileTypesForDatasetType Java Action to get list of valid NamedReference names for the given dataset type. |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4751,10 +5703,14 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | DatasetParameter | TcConnector.Dataset | SOA URL:  <br>Core-2006-03-DataManagement/getProperties  <br>Core-2006-03-FileManagement/getFileReadTickets  <br>  <br>Tc Version: TcEng 2005 SR1  <br>  <br>Must contain UID of the Teamcenter dataset whose files are to be downloaded. |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4778,11 +5734,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputEntity | TcConnector.WhereUsedInput | Input for whereUsed Service |
 | BusinessObjectMappings | String | SOA URL:  <br>Core-2007-01-DataManagement/whereUsed  <br>  <br>Tc Version: Teamcenter 2007  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4809,10 +5769,14 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | dataset_type | String | SOA URL:  <br>Core-2007-06-DataManagement/getDatasetTypeInfo  <br>  <br>Tc Version: Teamcenter 8.2  <br>  <br>Dataset Type for which list of NamedReference names is to be returned. |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4835,11 +5799,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputEntity | TcConnector.ExpandGRMInput | Input for ExpandGRMRelationsForPrimary |
 | BusinessObjectMappings | String | SOA URL:  <br>Core-2007-09-DataManagement/expandGRMRelationsForPrimary  <br>  <br>Tc Version: Teamcenter 2007  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4868,10 +5836,14 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | DatasetParameter | TcConnector.Dataset | SOA URL:  <br>Core-2006-03-DataManagement/getProperties  <br>Core-2006-03-FileManagement/getFileReadTickets  <br>  <br>Tc Version: TcEng 2005 SR1  <br>  <br>Must contain UID of the Teamcenter dataset whose files are to be downloaded. |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4901,9 +5873,13 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4926,11 +5902,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputEntity | TcConnector.GetItemFromIdInput | Input for GetItemFromId Service |
 | BusinessObjectMappings | String | SOA URL:  <br>Core-2007-01-DataManagement/getItemFromId  <br>  <br>Tc Version: Teamcenter 2007  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4954,11 +5934,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputObjects | List of TcConnector.ModelObject | List of Mendix objects whose properties are to be fetched. All the properties available on the input object will be retrieved. |
 | BusinessObjectMappings | String | SOA URL:  <br>Core-2006-03-DataManagement/getProperties  <br>  <br>Tc Version: TcEng 2005 SR1  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(ImanQuery=TcConnector.ImanQuery) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -4986,10 +5970,14 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
 | Files | List of TcConnector.FileDocument | List of files to be uploaded to Teamcenter Transient Volume. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -5013,11 +6001,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | modelObjects | List of TcConnector.ModelObject | List of model object entities ( with updated values ) whose corresponding Teamcenter objects to be updated on Teamcenter site. |
 | businessObjectMapping | String | SOA URL:  <br>Core-2010-09-DataManagement/setProperties  <br>  <br>Tc Version: Teamcenter 8.3  <br>  <br>Business object mappings  <br>e.g. ItemRevision=TcConnector.ItemRevision |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -5040,11 +6032,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputData | TcConnector.CreateRelationInput | Input argument for invoking createRelations service. |
 | BusinessObjectMappings | String | SOA URL:  <br>Core-2006-03-DataManagement/createRelations  <br>  <br>Tc Version: TcEng 2005 SR1  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(ImanRelation=TcConnector.ImanRelation) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -5068,11 +6064,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | createInput | TcConnector.CreateInput | This is a type of CreateInput entity which represents the information required for Creating the business object. |
 | businessObjectMapping | String | SOA URL:  <br>Core-2015-07-DataManagement/createRelateAndSubmitObjects2  <br>  <br>Tc Version: Teamcenter 11.2  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -5096,12 +6096,16 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | objectToRevise | TcConnector.WorkspaceObject | The target business object being revised. |
 | reviseInput | TcConnector.ReviseInputs | This is a type of ReviseInput entity which represents the information required for revising the business object. |
 | businessObjectMapping | String | SOA URL:  <br>Core-2015-07-DataManagement/getDeepCopyData  <br>Core-2013-05-DataManagement/reviseObjects  <br>Core-2007-09-DataManagement/loadObjects  <br>  <br>Tc Version: Teamcenter 11.2  <br>Tc Version: Teamcenter 10.1  <br>Tc Version: Teamcenter 2007.1 MP1  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision;WorkspaceObject=TcConnector.WorkspaceObject) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -5124,11 +6128,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputEntity | TcConnector.ExpandGRMInput | Input for ExpandGRMRelationsForSecondary |
 | BusinessObjectMappings | String | SOA URL:  <br>Core-2007-09-DataManagement/expandGRMRelationsForSecondary  <br>  <br>Tc Version: Teamcenter 2007  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -5159,10 +6167,14 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | DatasetParameter | TcConnector.Dataset | SOA URL:  <br>Core-2006-03-DataManagement/getProperties  <br>Core-2006-03-FileManagement/getFileReadTickets  <br>  <br>Tc Version: TcEng 2005 SR1  <br>  <br>Must contain UID of the Teamcenter dataset whose files are to be downloaded. |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -5176,9 +6188,13 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | contextPath | String |  |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -5201,11 +6217,15 @@ This has no type parameters.
 
 ##### Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Documentation |
 | --- | --- | --- |
 | InputEntity | TcConnector.CloseBOMWindowslInput | Input for creating CloseBOMWindows |
 | BusinessObjectMappings | String | SOA URL:  <br>Cad-2007-01-StructureManagement/closeBOMWindows  <br>  <br>Tc Version: Teamcenter 2007  <br>  <br>A semicolon separated list of Teamcenter business object names and Entity names. e.g.(Item=TcConnector.Item;ItemRevision=TcConnector.ItemRevision) |
 | ConfigurationName | String | The teamcenter configuration name for which the action is to be performed. In case of single active connection pass the configuration name or empty value. |
+
+{{< /expandable-table >}}
 
 ##### Return type
 
@@ -5213,27 +6233,41 @@ TcConnector.ServiceResponse
 
 ### Enumerations
 
+{{< expandable-table >}}
+
 | Name | Documentation |
 | --- | --- |
 | `FileDownloadType` |  |
 
+{{< /expandable-table >}}
+
 #### Enumeration `FileDownloadType`
 
 ##### Values
+
+{{< expandable-table >}}
 
 | Name | Caption |
 | --- | --- |
 | FileDocument | FileDocument |
 | Image | Image |
 
+{{< /expandable-table >}}
+
 ### ModuleRoles
+
+{{< expandable-table >}}
 
 | Name | Documentation |
 | --- | --- |
 | Administrator | This module role gives the admin rights to the assigned user roles. |
 | User | This module role only give the user rights to the assigned user roles. |
 
+{{< /expandable-table >}}
+
 ### Pages
+
+{{< expandable-table >}}
 
 | Title | Documentation | Allowed Roles |
 | --- | --- | --- |
@@ -5245,7 +6279,11 @@ TcConnector.ServiceResponse
 | Teamcenter Login |  |  |
 | Active Configurations |  | TcConnector.Administrator, TcConnector.User |
 
+{{< /expandable-table >}}
+
 ### Constants
+
+{{< expandable-table >}}
 
 | Name | Value | Documentation |
 | --- | --- | --- |
@@ -5254,9 +6292,15 @@ TcConnector.ServiceResponse
 | SSO_ContextURLPath | TCSSO |  |
 | UseSharedSession | True | Set to true to share a single TcServer session for a given user across all Mendix sessions.  <br>When set to false, a new TcServer is assinged for each Mendix session. |
 
+{{< /expandable-table >}}
+
 ### Snippets
+
+{{< expandable-table >}}
 
 | Name | Documentation |
 | --- | --- |
 | _TCSSO_Connector_Documentation |  |
 | _TCX_Connector_Documentation |  |
+
+{{< /expandable-table >}}

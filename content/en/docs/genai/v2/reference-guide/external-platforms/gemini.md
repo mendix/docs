@@ -61,6 +61,8 @@ After you install the Gemini and OpenAI connectors, you can find them in the **M
 
 The following inputs are required for the Gemini configuration: 
 
+{{< expandable-table >}}
+
 | Parameter | Value |
 | ----------- | ------------------------------------------------------------ |
 | Display name | This is the name identifier of a configuration (for example, *MyConfiguration*). |
@@ -68,6 +70,8 @@ The following inputs are required for the Gemini configuration:
 | Authentication type | This is the way your API calls are authorized. Select **API Key** to use a stored API key, or **Microflow** to get the credentials from a microflow before each request. |
 | Token | This is the access token to authorize your API call. It is only used for the **API Key** authentication type. <br />To get an API key, follow the steps mentioned in the [Gemini API quickstart](https://ai.google.dev/gemini-api/docs/quickstart). |
 | Get credentials microflow | This is the microflow that returns the HTTP headers to authorize your API call. It is only used for the **Microflow** authentication type. The microflow must return a list of `System.HttpHeader` objects and can have either no input parameters or a single input parameter of type `GoogleGeminiConnector.GeminiConfiguration` or `OpenAIConnector.Configuration`. For more information, see [Authenticating with a Microflow](/agents/agents-kit-2/reference-guide/external-connectors/openai/#get-credentials-microflow) in the OpenAI connector documentation. |
+
+{{< /expandable-table >}}
 
 #### Configuring the Gemini Deployed Models
 
@@ -175,11 +179,15 @@ The **Documentation** pane displays the documentation for the currently selected
 
 Gemini supports the following [tool choice types](/agents/agents-kit-2/reference-guide/commons/#enum-toolchoice) of GenAI Commons for the [Tools: Set Tool Choice](/agents/agents-kit-2/reference-guide/commons/#set-toolchoice) action. For API mapping reference, see the table below:
 
+{{< expandable-table >}}
+
 | GenAI Commons (Mendix) | Gemini |
 | ----------------------- | ------- |
 | auto | auto |
 | any | any |
 | none | none |
+
+{{< /expandable-table >}}
 
 ### List Models {#list-models}
 

@@ -34,10 +34,14 @@ For more information, see the [Caption](/refguide9/microflow-element-common-prop
 
 **Decision type** defines whether an expression or a rule is used to define conditions of the decision. Possible decision types are described in the table below:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | [Expression](#expression) | Expressions can be used to create or change an object or a variable based on logic. |
 | [Rule](#rule) | A rule is a special kind of microflow, the outcomes of which can be used in a decision instead of calling a sub-microflow and using the return variable of that sub-microflow. The idea is that complicated decisions can be consolidated in rules and reused in various places. |
+
+{{< /expandable-table >}}
 
 ### Error Handling Type
 

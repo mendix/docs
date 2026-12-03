@@ -341,10 +341,14 @@ To get a full list of licenses with one command, use `--page 0 --limit 10000` to
 
 You will receive the result in the following format:
 
+{{< expandable-table >}}
+
 | LICENSE-ID                           | TYPE       | EXPIRATION-DATE      | CREATED-AT           | PRODUCTS |
 |--------------------------------------|------------|----------------------|----------------------|----------|
 | 5025defa-a442-47c3-ae2e-2ac6628926e3 | mx-runtime | 2024-05-02T14:38:39Z | 2023-05-02T14:38:39Z | standard |
 | c823eeb1-7eb2-471c-a818-7be132c9cdb1 | mx-runtime | 2024-05-02T14:38:39Z | 2023-05-02T14:38:39Z | standard |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The **PRODUCTS** field represents the product type requested for the runtime license. If the requested license is any value other than standard, then this product type needs to be specified in the Mendix app CR. For more information, see how *runtimeLicenseProduct* is configured in [Edit MendixApp CR](/developerportal/deploy/private-cloud-operator/#edit-cr).
@@ -374,9 +378,13 @@ To get a full list of licenses with one command, use `--page 0 --limit 10000` to
 
 You will receive the result in the following format:
 
+{{< expandable-table >}}
+
 | LICENSE-ID                           | TYPE       | EXPIRATION-DATE      | CREATED-AT           | PRODUCTS |
 |--------------------------------------|------------|----------------------|----------------------|----------|
 | c97ecdae-0376-42ab-9d91-22a45a88a3e4 | mx-operator| 2024-05-02T14:38:39Z | 2023-05-02T14:38:39Z | standard |
+
+{{< /expandable-table >}}
 
 ## Applying Licenses to Your Operator and Apps
 
@@ -502,10 +510,14 @@ To get a full list of licenses with one command, use `--page 0 --limit 10000` to
 
 Which would reply with something similar to this:
 
+{{< expandable-table >}}
+
 | LICENSE-ID | NAMESPACE | APP-ID | TYPE | CREATED-AT |
 | --- | --- | --- | --- | --- |
 | `<license-id>` | `<namepace>` | `<app-ID>` | mx-operator | yyyy-mm-dd hh:mm:ss |
 | `<license-id>` | `<namepace>` | `<app-ID>` | mx-runtime  | yyyy-mm-dd hh:mm:ss |
+
+{{< /expandable-table >}}
 
 #### From Mendix Application Custom Resources Installed in the Namespace
 
@@ -571,10 +583,14 @@ mx-pclm-cli license list-usage -s <pclm-http-url> \
 
 This will indicate that licenses have been applied to the operator and apps in the selected namespace:
 
+{{< expandable-table >}}
+
 | License-ID                           | Namespace  | App-ID   | Type        |
 | ------------------------------------ | ---------- | -------- | ----------- |
 | `<license-id>` | `<namepace>` | `<app-ID>` | mx-operator |
 | `<license-id>` | `<namepace>` | `<app-ID>` | mx-runtime  |
+
+{{< /expandable-table >}}
 
 ## Upgrade PCLM Server
 

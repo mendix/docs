@@ -58,6 +58,8 @@ The **errorCode** attribute describes the error in a machine-readable form, whic
 
 The following errors might be returned by the service. In general, 4xx errors indicate that something was wrong with the client's request, and 5xx errors indicate that something went wrong at the server.
 
+{{< expandable-table >}}
+
 | Status code | Description |
 | --- | --- |
 | 400 (Bad Request) | The requester made an incorrect call. Either the JSON was not well formed or the request arguments were invalid. The "message" field will elaborate on the error. |
@@ -70,6 +72,8 @@ The following errors might be returned by the service. In general, 4xx errors in
 | 502 (Bad Gateway) / 503 (Service Unavailable) | The server is currently offline. Please contact Support if this problem persists. |
 | 504 (Gateway timeout) | Your request is being processed but the server aborted the response because the request took too long. Note that the request might have been applied still. Please contact Support if this happens. |
 
+{{< /expandable-table >}}
+
 ### Error Codes
 
 On errors (4xx and 5xx responses), the response can contain an errorCode. This is a request-specific code that describes the error in a machine-readable form. The API documentation describes possible error codes per request.
@@ -78,14 +82,20 @@ On errors (4xx and 5xx responses), the response can contain an errorCode. This i
 
 The following error codes can be returned on authentication and authorization errors.
 
+{{< expandable-table >}}
+
 | Error code | Description |
 | --- | --- |
 | UNAUTHORIZED 401 | Authentication failed. Credentials provided with the request are either invalid or incomplete. |
 | FORBIDDEN 403 | Authentication succeeded, but user is not authorized to execute this request. |
 
+{{< /expandable-table >}}
+
 #### General Error Codes
 
 ##### Client Errors (4xx)
+
+{{< expandable-table >}}
 
 | Error code | Description |
 | --- | --- |
@@ -94,11 +104,17 @@ The following error codes can be returned on authentication and authorization er
 | RESOURCE_NOT_FOUND 404 | The requested resource cannot be found on the server. |
 | RESOURCE_ALREADY_EXISTS 409 | The resource cannot be created on the server because it already exists. |
 
+{{< /expandable-table >}}
+
 ##### Server Errors (5xx)
+
+{{< expandable-table >}}
 
 | Error code | Description |
 | --- | --- |
 | SERVICE_UNAVAILABLE 503 | Service is unavailable. Please try again later. |
+
+{{< /expandable-table >}}
 
 ## API Calls
 

@@ -22,12 +22,16 @@ https://repository.api.mendix.com/v1
 
 All available endpoints are shown in the following table:
 
+{{< expandable-table >}}
+
 | Method | Endpoint | Description |
 | --- | --- | --- |
 | GET | [`/repositories/<appId>/info`](#retrieve-repository-info) | Gets repository information for an app |
 | GET | [`/repositories/<appId>/branches`](#retrieve-branches) | Gets a list of branches of a repository |
 | GET | [`/repositories/<appId>/branches/<branchName>`](#retrieve-branch) | Gets information of a branch of a repository |
 | GET | [`/repositories/<appId>/branches/<branchName>/commits`](#retrieve-commits) | Gets a list of commits of a branch of a repository |
+
+{{< /expandable-table >}}
 
 ## Authentication
 
@@ -58,16 +62,24 @@ This is the generic error response format. The payload example format applies to
 
 #### Heading
 
+{{< expandable-table >}}
+
 | Name | Value |
 | --- | --- |
 | `Content-Type` | `application/json; charset=utf-8` |
 
+{{< /expandable-table >}}
+
 #### Payload
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `errorCode` | String | A code that can be used to look up the error. |
 | `errorMessage` | String | A short, human-readable message explaining the error. |
+
+{{< /expandable-table >}}
 
 Payload Example:
 
@@ -82,6 +94,8 @@ Payload Example:
 
 The service can return the following errors. In general, 4xx errors indicate that something was wrong with the client’s request, and 5xx errors indicate that something went wrong at the server side.
 
+{{< expandable-table >}}
+
 | HTTP Status | Title | Detail |
 | --- | --- | --- |
 | 400 | Bad Request | Invalid app ID or branch name |
@@ -89,6 +103,8 @@ The service can return the following errors. In general, 4xx errors indicate tha
 | 403 | Forbidden | Access denied |
 | 404 | Not Found | Repository or branch not found |
 | 500 | Internal Server Error | Something went wrong |
+
+{{< /expandable-table >}}
 
 ## API Calls
 
@@ -105,9 +121,13 @@ Returns information about the version control repository for a Mendix app.
 
 ##### Path Parameters
 
+{{< expandable-table >}}
+
 |Name|Type|Required|Description|
 |---|---|---|---|
 |`AppId`|String|Yes|The App ID of the Mendix app for which the repository information should be returned. You can find this under **Project ID** in the [General](/developerportal/general-settings/) tab of the **Settings** page after you open your app in [Projects](https://projects.home.mendix.com/). |
+
+{{< /expandable-table >}}
 
 ##### Example
 
@@ -120,19 +140,27 @@ Authorization: MxToken hZUPhAV4ELPrRm7U7JAKf5BnxJk6q7dcsvFdw6ZR4wRYdv7egHjwHEYBw
 
 #### Response Headers
 
+{{< expandable-table >}}
+
 |Name|Value|
 |---|---|
 |`Content-Type`|`application/json; charset=utf-8`|
 
+{{< /expandable-table >}}
+
 #### Response Payload
 
 List of objects with the following key-value pairs:
+
+{{< expandable-table >}}
 
 |Name|Type|Description|
 |---|---|---|
 |`appId`|String|The App ID of the Mendix app.|
 |`type`|String|The type of repository. At the moment this is either `"svn"` or `"git"`, but later on other repository types may be introduced.|
 |`url`|String|The URL of the repository.|
+
+{{< /expandable-table >}}
 
 ##### Payload Example
 
@@ -159,16 +187,24 @@ HTTP Method: GET
 
 ##### Path Parameter
 
+{{< expandable-table >}}
+
 |Name|Type|Required|Description|
 |---|---|---|---|
 |`AppId`|String|Yes|The App ID of the Mendix app for which the repository information should be returned.|
 
+{{< /expandable-table >}}
+
 ##### Query Parameter
+
+{{< expandable-table >}}
 
 |Name|Type|Required|Description
 |---|---|---|---|
 |`limit`|Integer|No|The number of items to return per result page. Defaults to 20 items. Maximum is 100 items.|
 |`cursor`|String|No|A cursor specifying which page to retrieve. To obtain a cursor value, see the `cursors` property of the response payload of this operation. If no cursor is specified, the first page is returned. {{% alert color="info" %}}To the user of this API, a cursor is an opaque value that can only be obtained from a previous API response.{{% /alert %}}|
+
+{{< /expandable-table >}}
 
 ##### Example
 
@@ -181,13 +217,19 @@ Authorization: MxToken hZUPhAV4ELPrRm7U7JAKf5BnxJk6q7dcsvFdw6ZR4wRYdv7egHjwHEYBw
 
 #### Response Headers
 
+{{< expandable-table >}}
+
 |Name|Value|
 |---|---|
 |`Content-Type`|`application/json; charset=utf-8`|
 
+{{< /expandable-table >}}
+
 #### Response Payload
 
 List of objects with the following key-value pairs:
+
+{{< expandable-table >}}
 
 |Name|Type|Description|
 |---|---|---|
@@ -197,6 +239,8 @@ List of objects with the following key-value pairs:
 |`cursors.prev`|String, optional|A cursor that can be used to retrieve the previous page. The absence of this property indicates that this is the first page.|
 |`cursors.next`|String, optional|A cursor that can be used to retrieve the next page. The absence of this property indicates that this is the last page.|
 |`cursors.last`|String|A cursor that can be used to retrieve the last page.|
+
+{{< /expandable-table >}}
 
 ##### Payload Example
 
@@ -241,10 +285,14 @@ HTTP Method: GET
 
 ##### Path Parameters
 
+{{< expandable-table >}}
+
 |Name|Type|Required|Description|
 |---|---|---|---|
 |`AppId`|String|Yes|The App ID of the Mendix app for which the repository information should be returned.|
 |`Name`|String|Yes|The name of the branch for which to return information. The name of the branch should be [URL-encoded](https://www.w3schools.com/tags/ref_urlencode.asp).|
+
+{{< /expandable-table >}}
 
 ##### Example
 
@@ -264,13 +312,19 @@ Authorization: MxToken hZUPhAV4ELPrRm7U7JAKf5BnxJk6q7dcsvFdw6ZR4wRYdv7egHjwHEYBw
 
 #### Response Headers
 
+{{< expandable-table >}}
+
 |Name|Value|
 |---|---|
 |`Content-Type`|`application/json; charset=utf-8`|
 
+{{< /expandable-table >}}
+
 #### Response Payload {#response-payload}
 
 An object with the following key-value pairs:
+
+{{< expandable-table >}}
 
 |Name|Type|Description|
 |---|---|---|
@@ -284,6 +338,8 @@ An object with the following key-value pairs:
 |`latestCommit.message`|String|The commit message.|
 |`latestCommit.relatedStories`|Array|An array of related user story IDs, if available.|
 |`latestCommit.mendixVersion`|String, optional|The Mendix version used to make this commit, if available.|
+
+{{< /expandable-table >}}
 
 ##### Example
 
@@ -320,17 +376,25 @@ HTTP Method: GET
 
 ##### Path Parameters
 
+{{< expandable-table >}}
+
 |Name|Type|Required|Description|
 |---|---|---|---|
 |`AppId`|String|Yes|The App ID of the Mendix app for which the repository information should be returned.|
 |`Name`|String|Yes|The name of the branch for which to return information. The name of the branch should be [URL-encoded](https://www.w3schools.com/tags/ref_urlencode.asp).|
 
+{{< /expandable-table >}}
+
 ##### Query Parameters
+
+{{< expandable-table >}}
 
 |Name|Type|Required|Description|
 |---|---|---|---|
 |`limit`|Integer|No|The number of items to return per result page. Defaults to 20 items. Maximum is 100 items.|
 |`cursor`|String|No|A cursor specifying which page to retrieve. To obtain a cursor value, see the `cursors` property of the response payload of this operation. If no cursor is specified, the first page is returned. {{% alert color="info" %}}To the user of this API, a cursor is an opaque value that can only be obtained from a previous API response.{{% /alert %}}|
+
+{{< /expandable-table >}}
 
 ##### Examples
 
@@ -350,13 +414,19 @@ Authorization: MxToken hZUPhAV4ELPrRm7U7JAKf5BnxJk6q7dcsvFdw6ZR4wRYdv7egHjwHEYBw
 
 #### Response Headers
 
+{{< expandable-table >}}
+
 |Name|Value|
 |---|---|
 |`Content-Type`|`application/json; charset=utf-8`|
 
+{{< /expandable-table >}}
+
 #### Response Payload
 
 List of objects with the following key-value pairs:
+
+{{< expandable-table >}}
 
 |Name|Type|Description|
 |---|---|---|
@@ -374,6 +444,8 @@ List of objects with the following key-value pairs:
 |`cursors.prev`|String, optional|A cursor that can be used to retrieve the previous page. The absence of this property indicates that this is the first page.|
 |`cursors.next`|String, optional|A cursor that can be used to retrieve the next page. The absence of this property indicates that this is the last page.|
 |`cursors.last`|String|A cursor that can be used to retrieve the last page.|
+
+{{< /expandable-table >}}
 
 ##### Example
 

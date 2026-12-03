@@ -72,6 +72,8 @@ You cannot add custom languages that are not listed in supported languages below
 
 The list below is provided to enable you to quickly evaluate whether Mendix supports your desired language.
 
+{{< expandable-table >}}
+
 | Language | Region | Locale | Available Since |
 | --- | --- | --- | --- |
 | Afrikaans | South Africa| af_ZA | 10.4.0 |
@@ -241,11 +243,17 @@ The list below is provided to enable you to quickly evaluate whether Mendix supp
 | Xhosa | Zimbabwe | xh_ZW | 10.4.0 |
 | Zulu | South Africa | zu_ZA | 10.4.0 |
 
+{{< /expandable-table >}}
+
 ## ⚠ List of Deprecated Languages
 
 You can find the list of deprecated languages in the table below:
+
+{{< expandable-table >}}
 
 | Language                     | Region                | Locale   | Available Since | Deprecated In |
 | ---------------------------- | --------------------- | -------- | --------------- | ------------- |
 | Japanese (Imperial calendar) | Japan                 | ja_JP_JP | 9.0.5           | 9.6.0         |
 | Serbian (Cyrillic)           | Serbia and Montenegro | sr_CS    | 9.0.5           | 9.14.0        |
+
+{{< /expandable-table >}}

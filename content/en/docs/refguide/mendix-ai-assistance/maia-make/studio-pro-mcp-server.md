@@ -34,7 +34,10 @@ When you connect external agents or AI tools to Studio Pro's MCP Server, those t
 
 The Studio Pro MCP Server runs on your workstation as part of Studio Pro. It works in the following way:
 
-1. You enable the MCP Server in Studio Pro. Then you start your agent in the [Studio Pro terminal](#terminal), and Studio Pro connects it to the MCP Server. Alternatively, you connect an external client to the MCP Server on `localhost`.
+1. You enable the MCP Server in Studio Pro and start your agent in the [Studio Pro terminal](#terminal). Studio Pro connects it to the MCP Server.
+
+    Alternatively, you connect an external client to the MCP Server on `localhost`.
+
 2. Your external client sends a request to its own LLM, which decides to use one of the tools the MCP Server exposes.
 3. The MCP Server carries out the request with Maia capabilities on the app that is open in Studio Pro.
 4. Studio Pro shows the changes in real time. You can review them in the regular editors and in the **Errors** pane.

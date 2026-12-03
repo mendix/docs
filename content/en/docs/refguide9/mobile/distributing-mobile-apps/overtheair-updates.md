@@ -107,7 +107,6 @@ A Mendix version upgrade is backwards compatible as long as the model stays comp
 
 Because both clients continue to work, you can release the new native client through a normal app store release. You cannot use OTA to update the Mendix version itself, because OTA updates do not support version changes. Some users keep the old client and some users get the new client, and both work with the upgraded Mendix runtime until every user has updated.
 
-
 ## Enabling and Building an App with Mendix OTA Updates Enabled {#build-with-ota-support}
 
 By default OTA updates are disabled for your Native Mobile Profile. To enable them, do the following: 

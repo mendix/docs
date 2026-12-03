@@ -36,10 +36,6 @@ There are two ways to use Maia Explain:
 * Use the chat interface directly to get explanations of your document (for example, a microflow or a page).
 * In the App Explorer, right-click a document to open its context menu, and click **Maia Explain**.
 
-{{% alert color="info" %}}
-Maia Make does not currently support nanoflows.
-{{% /alert %}}
-
 ### In Studio Pro 11.7 and Below
 
 In Studio Pro 11.7 and below, Maia Explain is enabled by default. If you want to disable this feature, go to **Edit** > **Preferences** > the **Maia** tab and clear the **Enable Maia Explain** checkbox.

@@ -30,10 +30,10 @@ After you complete these steps, continue to one of the implementation approach g
 
 ## Prerequisites {#prerequisites}
 
-Before you build an agent in your app, make sure your scenario meets the following requirements:
+Before starting this how-to, complete the following:
 
-* An existing app – Use a GenAI starter app such as the [Blank GenAI Starter App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
-* Studio Pro 10.24 or above (or Studio Pro 11.9.1 or above if you plan to use [Agent Editor](/agents/agents-kit-1/how-to/create-agent-with-agent-editor/))
+* Use Mendix Studio Pro 10.24 or above (or 11.9.1 or above if you plan to use [Agent Editor](/agents/agents-kit-1/how-to/create-agent-with-agent-editor/))
+* Use a GenAI starter app such as the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
 * Optional – If you are not yet familiar with implementing specific GenAI concepts with Agents Kit, follow these GenAI documents: [Grounding Your LLM in Data](/agents/agents-kit-1/how-to/howto-groundllm/), [Prompt Engineering at Runtime](/agents/agents-kit-1/how-to/howto-prompt-engineering/), and [Integrate Function Calling into Your Mendix App](/agents/agents-kit-1/how-to/howto-functioncalling/)
 * Optional – Review the [Model Context Protocol](/agents/glossary/#model-context-protocol) and the related Mendix modules: [MCP Server module](/agents/agents-kit-1/reference-guide/mcp-modules/mcp-server/) and [MCP Client module](/agents/agents-kit-1/reference-guide/mcp-modules/mcp-client/)
 
@@ -43,7 +43,7 @@ Before you build an agent in your app, make sure your scenario meets the followi
 This guide uses the Mendix Cloud GenAI Connector for text generation. You can also use alternative [supported connectors](/agents/agents-kit-1/#connectors), such as [Amazon Bedrock](/agents/agents-kit-1/reference-guide/external-connectors/bedrock/) or [OpenAI](/agents/agents-kit-1/reference-guide/external-connectors/openai/). For knowledge base operations, this guide uses the Mendix Cloud Knowledge Base, but the [pgVector Knowledge Base](/agents/agents-kit-1/reference-guide/external-connectors/pgvector/) is also supported. As long as you configure access to a provider and knowledge base according to the connector documentation, and the knowledge base supports inserting chunks from a microflow, the remaining steps in this guide apply.
 {{% /alert %}}
 
-If you are using a GenAI starter app such as the Blank GenAI Starter App, you can skip ahead to [Creating the Agent's Functional Prerequisites](#creating-functional-prerequisites) because the following setup steps are completed by default. Otherwise, follow these steps to add the required modules and configuration to your app:
+If you are using a GenAI starter app such as the Blank GenAI App, you can skip ahead to [Creating the Agent's Functional Prerequisites](#creating-functional-prerequisites) because the following setup steps are completed by default. Otherwise, follow these steps to add the required modules and configuration to your app:
 
 1. Set your app's [security level](/refguide/app-security/) to **Production**.
 2. Install the [GenAI Commons](https://marketplace.mendix.com/link/component/239448), [Agent Commons](https://marketplace.mendix.com/link/component/240371), [Mendix Cloud GenAI Connector](https://marketplace.mendix.com/link/component/239449), and [ConversationalUI](https://marketplace.mendix.com/link/component/239450) modules from Marketplace. You also need to install their dependencies, including [MCP Client](https://marketplace.mendix.com/link/component/244893), [Community Commons](https://marketplace.mendix.com/link/component/170), and [Encryption](https://marketplace.mendix.com/link/component/1011).

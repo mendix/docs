@@ -11,15 +11,15 @@ aliases:
 
 ## Introduction
 
-This document guides you on building a smart app using a starter template. Alternatively, you can create your smart app from scratch using a blank GenAI app template. For more details, see [Build a Smart App from a Blank GenAI App](/agents/agents-kit-1/how-to/blank-app/).
+This document guides you on building a smart app using a starter template. Alternatively, you can create your smart app from scratch using a blank GenAI app template. For more details, see [Build a Chatbot Using the Blank GenAI App](/agents/agents-kit-1/how-to/blank-app/).
 
-### Prerequisites
+## Prerequisites
 
-Before starting this guide, make sure you have completed the following prerequisites:
+Before starting this how-to, complete the following:
 
-* Be on Mendix Studio Pro 10.12.4 or higher.
+* Use Mendix Studio Pro 10.12.4 or above
 
-### Learning Goals
+## Learning Goals
 
 By the end of this document, you will:
 

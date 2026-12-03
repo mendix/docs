@@ -17,13 +17,13 @@ Build a custom connector when you need to integrate an LLM provider that is not 
 
 {{< figure src="/attachments/genai/howto-byo/connectors_diagram.png" alt="" >}}
 
-### Prerequisites
+## Prerequisites
 
-Before starting this guide, complete the following prerequisites:
+Before starting this how-to, complete the following:
 
-* Be on Mendix Studio Pro 11.12 or higher
+* Use Mendix Studio Pro 11.12 or above
 
-### GenAI for Mendix
+## GenAI for Mendix
 
 Before building your own connector, determine whether starting from scratch is necessary. If your provider’s API structure is similar to an existing connector, you can use that connector’s code as a foundation and modify it as needed.
 

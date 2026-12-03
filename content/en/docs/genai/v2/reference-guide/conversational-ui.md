@@ -49,11 +49,11 @@ The Conversational UI module provides the following functionalities:
 
 This module is intended to simplify the process of building chat interactions between a human user and an AI model. It is not designed to support conversations between two human users.
 
-### Prerequisites {#prerequisites}
+### Dependencies {#dependencies}
 
 This page documents Conversational UI module versions [compatible with Agents Kit 2](/agents/agents-kit-2/#core-modules), so make sure to use an app running on Studio Pro 11.12 or above.
 
-Ensure that you have the prerequisite modules that Conversational UI requires. These modules are included by default in the [Agents Kit starter apps](/agents/agents-kit-2/#starter-apps). If you do not have the following modules, install them manually.
+Ensure that you have the modules that Conversational UI requires. These modules are included by default in the [Agents Kit starter apps](/agents/agents-kit-2/#starter-apps). If you do not have the following modules, install them manually.
 
 * [GenAI Commons](https://marketplace.mendix.com/link/component/239448)
 * [Agent Commons](https://marketplace.mendix.com/link/component/240371)
@@ -62,7 +62,13 @@ Ensure that you have the prerequisite modules that Conversational UI requires. T
 * [Nanoflow Commons](https://marketplace.mendix.com/link/component/109515)
 * [Web Actions](https://marketplace.mendix.com/link/component/114337)
 
-Finally, set up a connector that is compatible with [GenAI Commons](/agents/agents-kit-2/reference-guide/commons/). One option is to use the [Mendix Cloud GenAI connector](https://marketplace.mendix.com/link/component/239449). For more information on how to configure this connector, see the [Configuration](/agents/agents-kit-2/mx-cloud-genai/mxgenai-connector/#configuration) section of *Mendix Cloud GenAI connector*. Additionally, Mendix offers platform-supported integration with [(Azure) OpenAI](/agents/agents-kit-2/reference-guide/external-connectors/openai/) and [Amazon Bedrock](/agents/agents-kit-2/reference-guide/external-connectors/bedrock/). If desired, you need to download these integrations manually from the Marketplace. Alternatively, you can integrate with custom models by creating your own connector and making its operations and object structure compatible with the [GenAI Commons](/agents/agents-kit-2/reference-guide/commons/) `Request` and `Response`.
+### Prerequisites {#prerequisites}
+
+Set up a connector that is compatible with [GenAI Commons](/agents/agents-kit-2/reference-guide/commons/). Choose one of the following options:
+
+* Use the [Mendix Cloud GenAI connector](https://marketplace.mendix.com/link/component/239449). For configuration details, see [Configuration](/agents/agents-kit-2/mx-cloud-genai/mxgenai-connector/#configuration) in *Mendix Cloud GenAI connector*.
+* Use a platform-supported integration with [(Azure) OpenAI](/agents/agents-kit-2/reference-guide/external-connectors/openai/) or [Amazon Bedrock](/agents/agents-kit-2/reference-guide/external-connectors/bedrock/). Download these integrations from Marketplace.
+* Create your own connector for custom models. Make its operations and object structure compatible with the [GenAI Commons](/agents/agents-kit-2/reference-guide/commons/) `Request` and `Response`.
 
 ## Installation {#installation}
 

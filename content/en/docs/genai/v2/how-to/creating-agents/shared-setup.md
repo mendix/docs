@@ -27,10 +27,10 @@ After you complete these steps, continue to one of the implementation approach g
 
 ## Prerequisites {#prerequisites}
 
-Before you build an agent in your app, make sure your scenario meets the following requirements:
+Before starting this how-to, complete the following:
 
-* Be on Mendix Studio Pro 11.12 or higher
-* An existing app – Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI Starter App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
+* Use Mendix Studio Pro 11.12 or above
+* Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
 * Optional – If you are not yet familiar with implementing specific GenAI concepts with Agents Kit, follow these GenAI documents: [Grounding Your LLM in Data](/agents/agents-kit-2/how-to/howto-groundllm/), [Prompt Engineering at Runtime](/agents/agents-kit-2/how-to/howto-prompt-engineering/), and [Integrate Function Calling into Your Mendix App](/agents/agents-kit-2/how-to/howto-functioncalling/)
 * Optional – Review the [Model Context Protocol](/agents/glossary/#model-context-protocol) and the related Mendix modules: [MCP Server module](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-server/) and [MCP Client module](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-client/)
 

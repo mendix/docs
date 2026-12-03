@@ -18,7 +18,7 @@ The steps below use Mendix Cloud GenAI. You need the text generation resource ke
 
 ## Prerequisites
 
-Before you begin, complete the following prerequisites:
+Before starting this how-to, complete the following:
 
 * Complete [Set Up Your App for Agent Creation](/agents/agents-kit-2/how-to/creating-agents/shared-setup/) to configure your application, knowledge base, domain model, UI, and function microflows
 * Install [Agent Editor](/agents/agents-kit-2/reference-guide/agent-editor/), including the [first-time setup](/agents/agents-kit-2/reference-guide/agent-editor/#setup) steps

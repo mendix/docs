@@ -14,24 +14,22 @@ Looking for Mendix's newest agentic and generative AI features? [This page has b
 
 ## Introduction
 
-This document explains how to add data to your smart app to integrate with a [large language model](/agents/glossary/#large-language-model) (LLM). To do this, you can use your existing app or follow the [Build a Smart App from a Blank GenAI App](/agents/agents-kit-1/how-to/blank-app/) guide to start from scratch.
+This document explains how to add data to your smart app to integrate with a [large language model](/agents/glossary/#large-language-model) (LLM). To do this, you can use your existing app or follow the [Build a Chatbot Using the Blank GenAI App](/agents/agents-kit-1/how-to/blank-app/) guide to start from scratch.
 
 In this document, you will:
 
 * Learn how to ground your LLM in data within your Mendix application using the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/).
 * Discover how to integrate GenAI capabilities with a [knowledge base](/agents/glossary/#knowledge-base) to address specific business requirements.
 
-### Prerequisites
+## Prerequisites
 
-Before implementing this capability into your app, make sure you meet the following requirements:
+Before starting this how-to, complete the following:
 
-* Start from scratch: to simplify your first use case, start building from a preconfigured setup [Blank GenAI Starter App](https://marketplace.mendix.com/link/component/227934). For more information, see [Build a Chatbot from Scratch Using the Blank GenAI App](/agents/agents-kit-1/how-to/blank-app/). 
-
-* Install the [Mendix GenAI Connector](https://marketplace.mendix.com/link/component/239449) and [GenAICommons](https://marketplace.mendix.com/link/component/239448) modules (version 2.2.0 and above) from Mendix Marketplace. If you start with the Blank GenAI App, you can skip this installation.
-
-* Set up a Knowledge Base resource within the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/). 
-
-* Set up data to add to your LLM. In this example, a modified and streamlined version of the demo data is used. This data is available in the [GenAI Showcase App](https://marketplace.mendix.com/link/component/220475) and located in the **ExampleMicroflows** module > **Ground in data - Mendix Cloud** > **Example data set**. If you need to create the demo data yourself, you need to know how to create [import mappings](/refguide/import-mappings/) and work with JSON structures.
+* Use Mendix Studio Pro 10.12.4 or above
+* Use a GenAI starter app such as the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
+    * If you are not using a GenAI starter app, install the [Mendix GenAI Connector](https://marketplace.mendix.com/link/component/239449) and [GenAICommons](https://marketplace.mendix.com/link/component/239448) modules (version 2.2.0 and above) from Mendix Marketplace
+* Set up a knowledge base resource within the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/)
+* Set up data to add to your LLM. In this example, a modified and streamlined version of the demo data is used. This data is available in the [GenAI Showcase App](https://marketplace.mendix.com/link/component/220475) and located in the **ExampleMicroflows** module > **Ground in data - Mendix Cloud** > **Example data set**. If you create the demo data yourself, you need to know how to create [import mappings](/refguide/import-mappings/) and work with JSON structures.
 
 ## Grounding Your LLM in a Data Use Case
 

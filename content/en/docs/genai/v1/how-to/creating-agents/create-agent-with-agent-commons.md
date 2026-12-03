@@ -17,10 +17,10 @@ This approach uses the Agent Commons UI to define and manage agents at runtime. 
 
 ## Prerequisites
 
-Before you begin, complete the following:
+Before starting this how-to, complete the following:
 
-* [Set Up Your App for Agent Creation](/agents/agents-kit-1/how-to/creating-agents/shared-setup/) to configure your application, knowledge base, domain model, UI, and function microflows
-* Configure text generation and knowledge base keys (for details, see [Configuration](/agents/agents-kit-1/reference-guide/agent-commons/#configuration) in *Agent Commons*)
+* Complete [Set Up Your App for Agent Creation](/agents/agents-kit-1/how-to/creating-agents/shared-setup/) to configure your application, knowledge base, domain model, UI, and function microflows
+* Configure text generation and knowledge base keys (for details, see [Configuration](/agents/agents-kit-1/reference-guide/agent-commons/#configuration) in the *Agent Commons* documentation)
 
 ## Setting Up the Agent with a Prompt
 

@@ -14,10 +14,10 @@ This approach uses microflows and GenAI Commons building blocks to define agents
 
 ## Prerequisites
 
-Before you begin, ensure that you have met the following prerequisites:
+Before starting this how-to, complete the following:
 
 * Complete [Set Up Your App for Agent Creation](/agents/agents-kit-2/how-to/creating-agents/shared-setup/) to configure your application, knowledge base, domain model, UI, and function microflows
-* Configure text generation and knowledge base keys (for details, see [Configuration](/agents/agents-kit-2/reference-guide/agent-commons/#configuration) in the *Agent Commons* documentation).
+* Configure text generation and knowledge base keys (for details, see [Configuration](/agents/agents-kit-2/reference-guide/agent-commons/#configuration) in the *Agent Commons* documentation)
 
 ## Creating Your Agent
 

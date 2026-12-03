@@ -19,12 +19,12 @@ Through this document, you will:
 * Understand how to implement function calling within your Mendix application.
 * Learn to integrate GenAI capabilities to address specific business requirements.
 
-### Prerequisites {#prerequisites}
+## Prerequisites {#prerequisites}
 
-Before integrating function calling into your app, make sure you meet the following requirements:
+Before starting this how-to, complete the following:
 
-* Be on Mendix Studio Pro 11.12 or higher
-* Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI Starter App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built.
+* Use Mendix Studio Pro 11.12 or above
+* Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
     * If you are not using an Agents Kit starter app, install the [Mendix GenAI Connector](https://marketplace.mendix.com/link/component/239449) and [GenAICommons](https://marketplace.mendix.com/link/component/239448) modules from Mendix Marketplace. The starter apps have these dependencies preinstalled.
 
 ## Function Calling Use Case {#use-case}

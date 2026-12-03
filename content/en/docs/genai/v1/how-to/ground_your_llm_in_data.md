@@ -14,12 +14,12 @@ Looking for Mendix's newest agentic and generative AI features? [This page has b
 
 ## Introduction
 
-This document explains how to add data to your smart app to integrate with a Large Language Model (LLM). To do this, you can use your existing app or follow the [Build a Smart App from a Blank GenAI App](/agents/agents-kit-1/how-to/blank-app/) guide to start from scratch.
+This document explains how to add data to your smart app to integrate with a [large language model](/agents/glossary/#large-language-model) (LLM). To do this, you can use your existing app or follow the [Build a Smart App from a Blank GenAI App](/agents/agents-kit-1/how-to/blank-app/) guide to start from scratch.
 
 In this document, you will:
 
 * Learn how to ground your LLM in data within your Mendix application using the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/).
-* Discover how to integrate GenAI capabilities with a knowledge base to address specific business requirements.
+* Discover how to integrate GenAI capabilities with a [knowledge base](/agents/glossary/#knowledge-base) to address specific business requirements.
 
 ### Prerequisites
 
@@ -31,11 +31,7 @@ Before implementing this capability into your app, make sure you meet the follow
 
 * Set up a Knowledge Base resource within the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/). 
 
-* Set up data to add to your LLM. In this example, a modified and streamlined version of the demo data is used. This data is available in the [GenAI Showcase App](https://marketplace.mendix.com/link/component/220475) and located in the **ExampleMicroflows** module > **Ground in data - Mendix Cloud** > **Example data set**. If you need to create the demo data yourself, a basic understanding of import mappings and JSON structures is required.
-
-* Intermediate understanding of GenAI concepts: See the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page for foundational knowledge and familiarize yourself with the [concepts](/agents/get-started/).
-
-* Basic understanding of [Prompt Engineering](/agents/get-started/#prompt-engineering).
+* Set up data to add to your LLM. In this example, a modified and streamlined version of the demo data is used. This data is available in the [GenAI Showcase App](https://marketplace.mendix.com/link/component/220475) and located in the **ExampleMicroflows** module > **Ground in data - Mendix Cloud** > **Example data set**. If you need to create the demo data yourself, you need to know how to create [import mappings](/refguide/import-mappings/) and work with JSON structures.
 
 ## Grounding Your LLM in a Data Use Case
 

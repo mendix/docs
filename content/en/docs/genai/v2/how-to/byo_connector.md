@@ -11,7 +11,7 @@ aliases:
 
 ## Introduction
 
-This guide explains how to build a custom connector that uses [GenAICommons](/agents/agents-kit-2/reference-guide/commons/) entities to integrate the large language model (LLM) of your choice with the [ConversationalUI](/agents/agents-kit-2/reference-guide/conversational-ui/) module.
+This guide explains how to build a custom connector that uses [GenAICommons](/agents/agents-kit-2/reference-guide/commons/) entities to integrate the [large language model](/agents/glossary/#large-language-model) (LLM) of your choice with the [ConversationalUI](/agents/agents-kit-2/reference-guide/conversational-ui/) module.
 
 Build a custom connector when you need to integrate an LLM provider that is not supported by the existing [Agents Kit connectors](/agents/agents-kit-2/#connectors). Building a connector that follows the [GenAICommons](/agents/agents-kit-2/reference-guide/commons/) interface means that your connector is compatible with other Agents Kit modules, so you can reuse chat UI components from [ConversationalUI](/agents/agents-kit-2/reference-guide/conversational-ui/), build agentic functionality with [Agent Commons](/agents/agents-kit-2/reference-guide/agent-commons/), and set up using [starter apps](/agents/agents-kit-2/#starter-apps) such as the Blank GenAI App.
 
@@ -22,8 +22,6 @@ Build a custom connector when you need to integrate an LLM provider that is not 
 Before starting this guide, complete the following prerequisites:
 
 * Be on Mendix Studio Pro 11.12 or higher
-* Basic understanding of GenAI concepts – Review the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page to gain foundational knowledge and become familiar with the key [concepts](/agents/get-started/).
-* Understanding Large Language Models (LLMs) and prompt engineering – Read about [LLMs](/agents/get-started/#llm) and [prompt engineering](/agents/get-started/#prompt-engineering).
 
 ### GenAI for Mendix
 

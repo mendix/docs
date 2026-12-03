@@ -27,8 +27,6 @@ Before integrating Agent Commons into your app, make sure you meet the following
 * Be on Mendix Studio Pro 11.12 or higher
 * Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI Starter App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built.
 * Access to an LLM of your choice, using Mendix Cloud GenAI or another compatible connector
-* Basic understanding of GenAI concepts: review the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page for foundational knowledge and to familiarize yourself with [GenAI Concepts](/agents/get-started/)
-* Basic understanding of Mendix: knowledge of simple page building, microflow modeling, and domain model creation
 
 ## Use Case
 

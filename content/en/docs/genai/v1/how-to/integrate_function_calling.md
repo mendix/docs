@@ -15,7 +15,7 @@ Looking for Mendix's newest agentic and generative AI features? [This page has b
 
 ## Introduction
 
-This document explains how to use function calling in your smart app. To do this, you can use your existing app or follow the [Build a Smart App from a Blank GenAI App](/agents/agents-kit-1/how-to/blank-app/) guide to start from scratch, as demonstrated in the sections below.
+This document explains how to use [function calling](/agents/glossary/#tool-calling) in your smart app. To do this, you can use your existing app or follow the [Build a Smart App from a Blank GenAI App](/agents/agents-kit-1/how-to/blank-app/) guide to start from scratch, as demonstrated in the sections below.
 
 Through this document, you will:
 
@@ -31,12 +31,6 @@ Before integrating function calling into your app, make sure you meet the follow
 * Be on Mendix Studio Pro 10.12.4 or higher.
 
 * Install the [Mendix GenAI Connector](https://marketplace.mendix.com/link/component/239449) and [GenAICommons](https://marketplace.mendix.com/link/component/239448) modules (version 2.2.0 and above) from Mendix Marketplace. If you start with the Blank GenAI App, you can skip this installation.
-
-* Intermediate knowledge of the Mendix platform: Familiarity with Mendix Studio Pro, microflows, and modules.
-
-* Basic understanding of GenAI concepts: Review the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page for foundational knowledge and familiarize yourself with the [concepts](/agents/get-started/).
-
-* Understanding Function Calling and Prompt Engineering: Learn about [Function Calling](/agents/function-calling/) and [Prompt Engineering](/agents/get-started/#prompt-engineering) to use them within the Mendix ecosystem.
 
 ## Function Calling Use Case {#use-case}
 

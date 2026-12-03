@@ -27,12 +27,6 @@ Before integrating function calling into your app, make sure you meet the follow
 * Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI Starter App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built.
     * If you are not using an Agents Kit starter app, install the [Mendix GenAI Connector](https://marketplace.mendix.com/link/component/239449) and [GenAICommons](https://marketplace.mendix.com/link/component/239448) modules from Mendix Marketplace. The starter apps have these dependencies preinstalled.
 
-* Intermediate knowledge of the Mendix platform: Familiarity with Mendix Studio Pro, microflows, and modules.
-
-* Basic understanding of GenAI concepts: Review the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page for foundational knowledge and familiarize yourself with the [concepts](/agents/get-started/).
-
-* Understanding Function Calling and Prompt Engineering: Learn about [Function Calling](/agents/function-calling/) and [Prompt Engineering](/agents/get-started/#prompt-engineering) to use them within the Mendix ecosystem.
-
 ## Function Calling Use Case {#use-case}
 
 {{< figure src="/attachments/genai/howto-functioncalling/structure_functioncalling.png" alt="" >}}

@@ -19,12 +19,6 @@ Before starting this guide, make sure you have completed the following prerequis
 
 * Be on **Mendix Studio Pro 10.12.4 or higher**
 
-* Intermediate knowledge of the Mendix platform: Familiarity with Mendix Studio Pro, microflows, and modules is required.
-
-* Basic understanding of GenAI concepts: Review the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page to gain foundational knowledge and become familiar with the key [concepts](/agents/get-started/).
-
-* Understanding Large Language Models (LLMs) and Prompt Engineering: Learn about [LLMs](/agents/get-started/#llm) and [prompt engineering](/agents/get-started/#prompt-engineering) to use these within the Mendix ecosystem.
-
 ### Learning Goals
 
 By the end of this document, you will:

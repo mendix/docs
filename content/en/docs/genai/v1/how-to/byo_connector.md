@@ -14,19 +14,11 @@ Looking for Mendix's newest agentic and generative AI features? [This page has b
 
 ## Introduction
 
-If you want to create your own connection to the LLM model of your choice while leveraging the chat UI capabilities of the [ConversationalUI](/agents/agents-kit-1/reference-guide/conversational-ui/) module, which is built using entities from [GenAICommons](/agents/agents-kit-1/reference-guide/commons/), then this document will guide you on how to get started with building your own GenAI Commons connector.
+If you want to create your own connection to the [large language model](/agents/glossary/#large-language-model) (LLM) of your choice while leveraging the chat UI capabilities of the [ConversationalUI](/agents/agents-kit-1/reference-guide/conversational-ui/) module, which is built using entities from [GenAICommons](/agents/agents-kit-1/reference-guide/commons/), then this document will guide you on how to get started with building your own GenAI Commons connector.
 
 Building your own GenAI Commons connector offers several practical benefits that streamline development and enhance flexibility. You can reuse [ConversationalUI](/agents/agents-kit-1/reference-guide/conversational-ui/) components, quickly set up with [starter apps](/agents/agents-kit-1/how-to/starter-template/), and switch providers effortlessly. This guide will help you integrate your preferred LLM while maintaining a seamless and user-friendly chat experience.
 
 {{< figure src="/attachments/genai/howto-byo/connectors_diagram.png" alt="" >}}
-
-### Prerequisites
-
-Before starting this guide, make sure you have completed the following prerequisites:
-
-* Basic understanding of GenAI concepts: Review the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page to gain foundational knowledge and become familiar with the key [concepts](/agents/get-started/).
-
-* Understanding Large Language Models (LLMs) and Prompt Engineering: Learn about [LLMs](/agents/get-started/#llm) and [prompt engineering](/agents/get-started/#prompt-engineering) to use these within the Mendix ecosystem.
 
 ### GenAI for Mendix
 

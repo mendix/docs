@@ -12,6 +12,13 @@ These release notes cover changes made to the [Mendix Cloud GenAI Resource Packs
 
 ## 2026
 
+### December 3, 2026
+
+#### Improvements
+
+* We improved the visual design of the consumption graph.
+* The **Guardrails** tab now also shows the message for blocked responses, in addition to the message for blocked prompts. For more information, see [Guardrails for Mendix Cloud GenAI Resources](/agents/mx-cloud-genai/guardrails/).
+
 ### November 26, 2026
 
 #### New Features

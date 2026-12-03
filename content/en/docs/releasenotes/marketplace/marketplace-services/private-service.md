@@ -9,10 +9,12 @@ numberless_headings: true
 
 ## 2.0.0 (`latest`)
 
-**Release date: November 24, 2026**
+**Release date: December 1, 2026**
 
 {{% alert color="warning" %}}
 This is a major release with breaking changes. Review the changes below before you upgrade.
+
+Version 2.0.1 follows with updates to Chromium and Node.js that fix security vulnerabilities. Mendix recommends that you upgrade to version 2.0.1 when it is available.
 {{% /alert %}}
 
 ### Breaking Changes
@@ -33,7 +35,22 @@ This is a major release with breaking changes. Review the changes below before y
 ### Security
 
 * We upgraded Node.js to version 24.22.2, which includes the fixes from the Node.js 24.22.1 security release.
-* We included routine security updates for third-party dependencies, which do not pose any apparent risk to Mendix customers.
+* We upgraded third-party dependencies to fix vulnerabilities. CVE-2026-111181 in body-parser allows a single request to crash the service. CVE-2026-101899 in axios affects deployments that set the `HTTP_PROXY` or `NO_PROXY` environment variables.
+
+The following table lists the dependencies that we upgraded and the vulnerabilities that each upgrade fixes:
+
+| Dependency | Upgraded to | Fixed vulnerabilities |
+| --- | --- | --- |
+| axios | 1.21.1 | CVE-2026-101898, CVE-2026-101899, CVE-2026-101900, CVE-2026-101901, CVE-2026-101902, CVE-2026-101903, CVE-2026-101904, CVE-2026-101905, CVE-2026-101906, CVE-2026-101907, CVE-2026-101908, CVE-2026-101909 |
+| body-parser | 1.20.9 | CVE-2026-111181 |
+| follow-redirects | 1.16.3 | CVE-2026-111755, CVE-2026-111756, CVE-2026-116689 |
+| proxy-addr | 2.0.8 | CVE-2026-90711 |
+| qs | 6.16.2 | CVE-2026-82417, CVE-2026-82562, CVE-2026-110816, CVE-2026-110910 |
+
+Mendix recommends that you secure access to the service as follows:
+
+* Restrict access to the service (port `8085`) to your Mendix apps, for example with a Kubernetes `NetworkPolicy`. Do not expose the service outside your cluster.
+* If you set the `HTTP_PROXY` or `HTTPS_PROXY` environment variables, add the internal targets, such as your Mendix apps, to `NO_PROXY`.
 
 ## 1.0.5
 

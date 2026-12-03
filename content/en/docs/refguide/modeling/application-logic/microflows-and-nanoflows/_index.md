@@ -9,7 +9,7 @@ description: "Presents an overview of microflows, nanoflows, and testflows."
 
 Microflows and nanoflows allow you to express the logic of your application. They can perform actions such as creating and updating objects, showing pages, and making choices. It is a visual way of expressing what traditionally ends up in textual program code.
 
-Testflows use the same visual language to test the logic of your application. For more information, see [Testflows](/refguide/testflows/).
+In Mendix version 11.18.0 and above, testflows use the same visual language to test the logic of your application. For more information, see [Testflows](/refguide/testflows/).
 
 Explore the documentation for details on microflow, nanoflow, and testflow definitions, properties, and usages.
 
@@ -41,11 +41,11 @@ In the microflow, nanoflow, and rule editors, you can automatically arrange acti
 
 Auto layout is applied as a single action that you can undo.
 
-## Differences between Microflows and Nanoflows {#differences}
+## Differences between Microflows/Testflows and Nanoflows {#differences}
 
-Microflows run in the runtime server and can therefore not be used in offline apps, while nanoflows run directly on the client side (that is, on the browser/device), and can be used in an offline app. Furthermore, most of the actions in nanoflows run directly on the device, so there is also a speed benefit for logic which does not need access to the server. 
+Microflows run in the runtime server and can therefore not be used in offline apps, while nanoflows run directly on the client side (that is, on the browser/device), and can be used in an offline app. Furthermore, most of the actions in nanoflows run directly on the device, so there is also a speed benefit for logic which does not need access to the server. Testflows run within Studio Pro and are used to test your app.
 
-Below presents a list of main differences between microflows and nanoflows:
+The main differences between microflows and nanoflows are as follows. [Testflows](#testflows) generally have the same characteristics as microflows:
 
 * When a nanoflow steps through its actions, client actions are directly executed. For example, an open page action immediately opens a page instead of at the end of the nanoflow. This is different from client actions in a microflow, which only run when the client receives the result from the microflow.
 * Nanoflows and microflows do not provide the same [activities](/refguide/activities/). Some activities available in microflows are not available in nanoflows, and vice versa.
@@ -55,7 +55,7 @@ Below presents a list of main differences between microflows and nanoflows:
 
 ## Testflows {#testflows}
 
-{{% alert color="warning" %}} This feature is in beta. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
+{{% alert color="warning" %}} Testflows are available as a beta feature in Mendix 11.18.0 and above. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
 
 Testflows test the logic of your app. You build a testflow in the same way as a microflow, and like microflows, testflows run in the runtime server. A testflow can use the same activities as a microflow, plus [testing activities](/refguide/activities/#testing-activities) such as Assert, which check whether your logic gives the result you expect.
 

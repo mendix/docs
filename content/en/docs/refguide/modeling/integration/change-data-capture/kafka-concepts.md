@@ -7,7 +7,7 @@ description: "Describes Kafka terms used in Mendix Change Data Capture, includin
 
 ## Introduction
 
-Use this page to look up Kafka terms you encounter when setting up or monitoring Mendix Change Data Capture (CDC). For what the Mendix Runtime sends to Kafka, see [How It Works](/refguide/change-data-capture/#how-it-works).
+Use this document to look up Kafka terms you encounter when setting up or monitoring Mendix [hange Data Capture (CDC) For details about what the Mendix Runtime sends to Kafka, see the [How It Works](/refguide/change-data-capture/#how-it-works) section of *Change Data Capture*.
 
 ## Where Kafka Stores Records
 

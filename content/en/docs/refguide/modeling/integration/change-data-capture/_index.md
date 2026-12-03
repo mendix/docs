@@ -19,11 +19,11 @@ A CDC service document in Studio Pro defines which entities the Mendix Runtime s
 
 At startup, CDC checks whether a tracked entity needs a snapshot, for example, after a breaking change creates a new topic. A snapshot populates the topic with the entity's current data as read events. For more information, see the [Revisions](/refguide/published-cdc-services/#revisions) section of *Published CDC Services*.
 
-To publish a CDC event, the Runtime submits a [Kafka record](/refguide/kafka-concepts/#record-event-and-message) to the producer, the Kafka client that writes records. The record specifies the [topic for the tracked entity](/refguide/published-cdc-services/#topic) and carries the object ID as the key and the event as the JSON value.
+To publish a CDC event, the Runtime creates a [Kafka record](/refguide/kafka-concepts/#record-event-and-message) and submits it to the producer, the Kafka client responsible for sending records to Kafka. The record specifies the [topic for the tracked entity](/refguide/published-cdc-services/#topic) and carries the object ID as the key and the event as the JSON value.
 
-The Runtime processes CDC events in groups but submits each Kafka record individually. The producer chooses a partition for each record. A partition is an ordered log within a topic. The producer can combine records for the same partition into a Kafka record batch. The [batch-size gauges](/refguide/metrics/#cdc-producer-metrics) measure Kafka record batches, not the groups of events the Runtime processes.
+The Runtime processes CDC events in groups but submits each Kafka record individually. The producer chooses a partition for each record, which is an ordered log within a topic. It can then combine records for the same partition into a Kafka record batch. 
 
-If the Runtime closes the producer after an error, it creates a replacement when needed.
+The [batch-size gauges](/refguide/metrics/#cdc-producer-metrics) measure Kafka record batches, not the groups of events processed by the Runtime. If the Runtime closes the producer after an error, it creates a replacement when needed.
 
 The [Mendix Event Broker](/appstore/services/event-broker/) or your own Kafka cluster receives the records. For connection settings, see [Kafka Connection Settings](#kafka-connection-settings). For more about clusters, topics, and partitions, see [Kafka Concepts](/refguide/kafka-concepts/).
 
@@ -111,7 +111,7 @@ For an unauthenticated plaintext connection, leave the credentials empty and rem
 
 ### Active-Producer Election {#active-producer-election}
 
-In a horizontally-scaled deployment, multiple app instances would all publish CDC events to the same Kafka topics, producing duplicates. CDC active-producer election selects one Mendix app instance to publish events at a time. It does not select the Kafka broker that leads a partition.
+In a horizontally-scaled deployment, multiple app instances could publish the same CDC events to the same Kafka topics, resulting in duplicates. CDC active-producer election prevents this by selecting a single Mendix app instance to publish events at a time. It does not select the Kafka broker that leads a partition.
 
 Active-producer election requires all three runtime settings:
 

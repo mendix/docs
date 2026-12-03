@@ -458,7 +458,7 @@ Additionally, a suffix may be added for the unit of the metric (for example, `_b
 
 As of Studio Pro 11.17, the Mendix Runtime exposes built-in Kafka producer metrics for [Change Data Capture (CDC)](/refguide/change-data-capture/). The table maps each Kafka metric to the Mendix gauge that reports its value. The descriptions are based on the [Apache Kafka 4.4 producer monitoring reference](https://kafka.apache.org/44/operations/monitoring/#producer-monitoring). The Runtime registers these gauges automatically after the producer initializes successfully. You do not need a microflow or Java action to register them.
 
-The gauges report values for the producer as a whole, not for individual topics or partitions. For more about how the Runtime publishes CDC events to Kafka, see [How It Works](/refguide/change-data-capture/#how-it-works) in the CDC guide.
+The gauges report values for the producer as a whole, not for individual topics or partitions. For more about how the Runtime publishes CDC events to Kafka, see the [How It Works](/refguide/change-data-capture/#how-it-works) section of *Change Data Capture*.
 
 The batch-size gauges measure [Kafka record batches](/refguide/kafka-concepts/#kafka-record-batch), not the total size of a produce request. A request can contain batches for multiple partitions.
 

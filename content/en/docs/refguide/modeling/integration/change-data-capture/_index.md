@@ -83,7 +83,7 @@ By default, supplying both `Kafka.Username` and `Kafka.Password` selects `SASL_S
 
 As of Mendix 11.17.0, Studio Pro migrates `Kafka.BootstrapServers`, `Kafka.Username`, and `Kafka.Password` from **Custom** into empty **Kafka** fields.
 
-Before Studio Pro 11.16.0, add `Kafka.BootstrapServers` and any authentication settings under **Custom** in the app [configuration](/refguide/configurations-tab/).
+For Studio Pro 11.16.0 and below, add `Kafka.BootstrapServers` and any authentication settings under **Custom** in the app [configuration](/refguide/configurations-tab/).
 
 ### Kafka Custom Authentication {#byok-configuration}
 

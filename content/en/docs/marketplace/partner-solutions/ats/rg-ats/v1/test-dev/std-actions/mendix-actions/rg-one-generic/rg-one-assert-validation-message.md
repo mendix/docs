@@ -18,8 +18,12 @@ Optionally you can provide a WebElement as search context, to narrow down the se
 
 ## Input Parameters
 
-Name | Datatype |Required| Description
---- | --- | --- | ---
-Widget Name | String | yes | The name of the DataGrid, TemplateGrid or Listview
-Validation Message | String | yes | The expected validation message
-Search Context | WebElement | no |Limit the search to the given WebElement
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Widget Name | String | yes | The name of the DataGrid, TemplateGrid or Listview |
+| Validation Message | String | yes | The expected validation message |
+| Search Context | WebElement | no | Limit the search to the given WebElement |
+
+{{< /expandable-table >}}

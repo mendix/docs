@@ -11,7 +11,7 @@ This table showcases the compatibility between the Teamcenter Connector and vari
 
 {{< expandable-table >}}
 
-|Teamcenter Connector | Studio Pro version | Supported Teamcenter Self-hosted version | Supported Teamcenter X versions | Known Teamcenter incompatibility
+| Teamcenter Connector | Studio Pro version | Supported Teamcenter Self-hosted version | Supported Teamcenter X versions | Known Teamcenter incompatibility |
 | :--- | :--- | :--- | :--- | :--- |
 | 2606.1.X | 11.12.4 or above | 2606, 2512, 2506, 2412 | 2606, 2512, 2506 | N/A |
 | 2512.1.X | 10.24.8 or above* | 2512, 2506, 2412, 2406 | 2512, 2506 | N/A |

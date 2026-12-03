@@ -17,6 +17,10 @@ Pass the WebElement you want to focus as parameter for the action. To get the We
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
---- | --- | --- | ---
-Element | WebElement | yes | The WebElement you want to focus
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Element | WebElement | yes | The WebElement you want to focus |
+
+{{< /expandable-table >}}

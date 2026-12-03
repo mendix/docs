@@ -12,14 +12,18 @@ For the [Find Widget Child Node action](/appstore/partner-solutions/ats/rg-one-f
 
 You can use the custom ATS selectors like CSS3 selectors in your custom actions.
 
-Pattern |Name | Meaning
------|---------|--------
-:clickable | Clickable pseudo-class | Selects a user interface element whose CSS visibility property is set to visible.
-:containsExact(*text*) | ContainsExact pseudo-class | Selects an element whose inner HTML is exactly equal to the given text (**not** case sensitive)
-:containsExactCase(*text*) | ContainsExactCase pseudo-class |Selects an element whose inner HTML is exactly equal to the given text (case sensitive)
-:containsRegex(*regex*) | ContainsRegex pseudo-class | Selects an element whose inner HTML matches the given regex.  
-:containsText(*text*) | ContainsText pseudo-class | Selects an element whose inner text value is equal to the given text. Can only be used on text, CDATA and element nodes
-:val(*text*) | Value pseudo-class | Selects an input, select or textarea whose value is equal to the given text
+{{< expandable-table >}}
+
+| Pattern | Name | Meaning |
+| --- | --- | --- |
+| :clickable | Clickable pseudo-class | Selects a user interface element whose CSS visibility property is set to visible. |
+| :containsExact(*text*) | ContainsExact pseudo-class | Selects an element whose inner HTML is exactly equal to the given text (**not** case sensitive) |
+| :containsExactCase(*text*) | ContainsExactCase pseudo-class | Selects an element whose inner HTML is exactly equal to the given text (case sensitive) |
+| :containsRegex(*regex*) | ContainsRegex pseudo-class | Selects an element whose inner HTML matches the given regex. |
+| :containsText(*text*) | ContainsText pseudo-class | Selects an element whose inner text value is equal to the given text. Can only be used on text, CDATA and element nodes |
+| :val(*text*) | Value pseudo-class | Selects an input, select or textarea whose value is equal to the given text |
+
+{{< /expandable-table >}}
 
 ## CSS Selectors {#css-selectors}
 
@@ -28,7 +32,7 @@ You can use any CSS Selector defined in CSS3 and supported by your browser. The 
 {{< expandable-table >}}
 
 | Pattern | Name | Meaning |
-| -----|---------|-------- |
+| --- | --- | --- |
 | .myClass | Class Selector | Selects every element with class **myClass** |
 | #myID | ID Selector | Selects every element with ID **myID** |
 | E[foo="bar"] | Attribute Selector | Selects every element E whose "**foo**" attribute value is equal to "**bar**" |
@@ -52,13 +56,17 @@ In the [Execute JavaScript actions](/appstore/partner-solutions/ats/rg-one-execu
 
 The following table shows some of the additional JQuery selectors you can use in ATS.      
 
-Pattern |Name | Meaning
------|---------|--------
- :animated | Animated Selector | Selects all elements that are in the progress of an animation at the time the selector is run
- :checkbox | Checkbox Selector | Selects all elements of type checkbox.
- :input | Input Selector | Selects all input, textarea, select and button elements.
- :has(*selector*) | Has Selector | Selects elements which contain at least one element that matches the specified *selector*.
- :parent | Parent Selector | Select all elements that have at least one child node (either an element or text).
- :text | Text Selector | Selects all input elements of type text.
+{{< expandable-table >}}
+
+| Pattern | Name | Meaning |
+| --- | --- | --- |
+| :animated | Animated Selector | Selects all elements that are in the progress of an animation at the time the selector is run |
+| :checkbox | Checkbox Selector | Selects all elements of type checkbox. |
+| :input | Input Selector | Selects all input, textarea, select and button elements. |
+| :has(*selector*) | Has Selector | Selects elements which contain at least one element that matches the specified *selector*. |
+| :parent | Parent Selector | Select all elements that have at least one child node (either an element or text). |
+| :text | Text Selector | Selects all input elements of type text. |
+
+{{< /expandable-table >}}
 
 For more information, visit the [official JQuery selectors reference](https://api.jquery.com/category/selectors/).

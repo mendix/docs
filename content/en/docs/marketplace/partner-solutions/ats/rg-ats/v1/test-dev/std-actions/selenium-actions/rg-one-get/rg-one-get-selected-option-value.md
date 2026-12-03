@@ -13,12 +13,20 @@ Pass the parent WebElement of which you want to get the currently selected optio
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
----- | -------- | ------- |---------------
-Select Element | WebElement | yes | The parent WebElement, for example, select
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Select Element | WebElement | yes | The parent WebElement, for example, select |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
----- | --------- | ---------------
-Selected Option Value | String | The value of the currently selected WebElement
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Selected Option Value | String | The value of the currently selected WebElement |
+
+{{< /expandable-table >}}

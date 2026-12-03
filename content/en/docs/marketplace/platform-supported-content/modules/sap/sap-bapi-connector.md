@@ -381,8 +381,8 @@ Use this microflow action when you want to call more than one BAPI in a given or
 
 | Parameters | Description |
 | --- | --- |
-| Destination | `JCoDestination` object.  |
-| List of BAPI requests | A list of `BAPIRequest` objects.   |
+| Destination | `JCoDestination` object. |
+| List of BAPI requests | A list of `BAPIRequest` objects. |
 | Output | A Boolean indicating the success or failure of the BAPI call sequence. If you use the return value, the result will be returned as `Variable name`. |
 
 {{< /expandable-table >}}
@@ -395,9 +395,9 @@ This microflow action is used together with `CallBAPISequence`. It returns the r
 
 {{< expandable-table >}}
 
-| Parameters | Description
+| Parameters | Description |
 | --- | --- |
-| BAPI request | One `BAPIRequest` object specialization which was supplied to the `CallBAPISequence` action.   |
+| BAPI request | One `BAPIRequest` object specialization which was supplied to the `CallBAPISequence` action. |
 | Return entity type | The `BAPIResponse` specialization entity associated with the `BAPIRequest` entity given in request. <br>This entity will be defined in your BAPI module domain model. |
 | Output | An object of the entity type mentioned in **Return entity type** |
 

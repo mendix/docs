@@ -31,7 +31,7 @@ Typical use cases for Conversational UI include the following:
 * Create a chat interface for users to chat with Large Language Models (LLM). 
 * Allow users to switch between different implementations by switching providers. 
 * Include advanced capabilities to control the model's behavior, for example, by setting the temperature parameter.
-* Extend the chat interface with advanced concepts, such as RAG or the ReAct pattern. For more information, see [GenAI Concepts](/agents/get-started/).
+* Extend the chat interface with advanced concepts, such as [RAG](/agents/glossary/#retrieval-augmented-generation) or the ReAct pattern.
 
 ### Features {#features}
 
@@ -233,7 +233,7 @@ If no [user-visibility](/agents/agents-kit-1/reference-guide/commons/#enum-usera
 
 ### Human in the loop {#human-in-the-loop}
 
-When using the [Function Calling](/agents/function-calling/) pattern by adding tools to the request, you can control when those tools get executed and if they are visible to the user by setting [user access approval](/agents/agents-kit-1/reference-guide/commons/#enum-useraccessapproval) per tool. Human in the loop describes a pattern where the AI can perform powerful tasks, but still requires humans to take certain decisions and oversee the agent's behavior. When using the ConversationalUI module, its basic action microflow pattern to execute requests with history and UI snippets to display the chat, human in the loop works out of the box. Note that action microflows are called until there is a final assistant's response as described in the [Using Tool or Knowledge Base Calling](#action-microflow-tool-calling) section above, even if all tools are executed without user interaction.
+When using the [Function Calling](/agents/glossary/#tool-calling) pattern by adding tools to the request, you can control when those tools get executed and if they are visible to the user by setting [user access approval](/agents/agents-kit-1/reference-guide/commons/#enum-useraccessapproval) per tool. Human in the loop describes a pattern where the AI can perform powerful tasks, but still requires humans to take certain decisions and oversee the agent's behavior. When using the ConversationalUI module, its basic action microflow pattern to execute requests with history and UI snippets to display the chat, human in the loop works out of the box. Note that action microflows are called until there is a final assistant's response as described in the [Using Tool or Knowledge Base Calling](#action-microflow-tool-calling) section above, even if all tools are executed without user interaction.
 
 If you are not using the ConversationalUI module for [chat with history executions](/agents/agents-kit-1/reference-guide/commons/#chat-completions-with-history) or your use case does not contain a chat history, but is [task-based (without history)](/agents/agents-kit-1/reference-guide/commons/#chat-completions-without-history), you need to implement the following actions:
 

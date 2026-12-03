@@ -86,7 +86,7 @@ You can now create your first agent in the user interface. The final agent will 
 
     Task agents execute based on variables and user input, typically for single-call interactions and programmatic use in microflows. Chat agents, on the other hand, retain conversation history and are suitable for interactive dialogs. For this example, select **Task** and click **Save** to create the agent.
 
-5. On the agent's details page, where you can perform prompt engineering at runtime, enter the following prompt in the [User Prompt](/agents/prompt-engineering/#user-prompt) field: `Generate a short product description for a chair`.
+5. On the agent's details page, where you can perform prompt engineering at runtime, enter the following prompt in the [User Prompt](/agents/glossary/#user-prompt) field: `Generate a short product description for a chair`.
 
     The user prompt typically represents the end-user's input. You can also prefill it with predefined instructions, as shown here.
 
@@ -119,7 +119,7 @@ To further improve your prompts and the user experience, you can add some placeh
 
 To further refine the agent's responses, add a [system prompt](/agents/glossary/#system-prompt) that defines the assistant's role and create an additional test case for comparison.
 
-1. In the **Agent version** drop-down list, click **Draft** so that you can edit the fields again. This time, add instructions in the [System Prompt](/agents/prompt-engineering/#system-prompt) field. Enter the following: `You are a sales assistant that can write engaging and inspiring product descriptions for our online marketplace. The user asks you to create a description for various products. You should always respond in {{Language}}.` Notice that the **Language** variable appears in the **Test Card**.
+1. In the **Agent version** drop-down list, click **Draft** so that you can edit the fields again. This time, add instructions in the [System Prompt](/agents/glossary/#system-prompt) field. Enter the following: `You are a sales assistant that can write engaging and inspiring product descriptions for our online marketplace. The user asks you to create a description for various products. You should always respond in {{Language}}.` Notice that the **Language** variable appears in the **Test Card**.
 
 2. Add a new test case by clicking **New Blank Test Case** ({{% icon name="add"%}}) next to the **Test variable input** dropdown. 
    

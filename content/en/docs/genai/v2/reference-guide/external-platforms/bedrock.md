@@ -28,8 +28,6 @@ Typical use cases include the following:
 * Generating images based on text prompts and displaying them in the Mendix app.
 * Generating embedding vectors for text inputs.
 
-Typical use cases for generative AI are described in the [Typical LLM Use Cases](/agents/get-started/#llm-use-cases).
-
 ### Prerequisites {#prerequisites}
 
 To authenticate with Amazon Web Services (AWS), you must install and configure the [AWS Authentication connector version 4.1.1 or above](https://marketplace.mendix.com/link/component/120333). It is crucial for the Amazon Bedrock connector to function correctly. For more information about installing and configuring the AWS Authentication connector, see [AWS Authentication](/appstore/modules/aws/aws-authentication/).

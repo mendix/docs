@@ -15,7 +15,7 @@ Looking for Mendix's newest agentic and generative AI features? [This page has b
 
 ## Introduction
 
-This guide explains how to create an agent in your Mendix app that combines [knowledge base retrieval (RAG)](/agents/rag/) and [function calling](/agents/function-calling/) capabilities from Mendix Agents Kit.
+This guide explains how to create an agent in your Mendix app that combines [knowledge base retrieval (RAG)](/agents/glossary/#retrieval-augmented-generation) and [function calling](/agents/glossary/#tool-calling) capabilities from Mendix Agents Kit.
 
 ## Agent Use Case
 

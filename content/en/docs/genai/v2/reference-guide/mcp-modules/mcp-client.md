@@ -11,13 +11,13 @@ aliases:
 
 ## Introduction
 
-The [MCP Client](https://marketplace.mendix.com/link/component/244893) module provides easy low-code capability to set up an MCP ([Model Context Protocol](/agents/mcp/)) client connection within a Mendix app. An MCP client can consume resources (such as tools or prompts) from other external AI applications that support MCP. The Mendix MCP Client module builds a bridge between Mendix and MCP server applications such as other Mendix apps, through the [MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk). With the current implementation, it is possible to:
+The [MCP Client](https://marketplace.mendix.com/link/component/244893) module provides easy low-code capability to set up an MCP ([Model Context Protocol](/agents/glossary/#model-context-protocol)) client connection within a Mendix app. An MCP client can consume resources (such as tools or prompts) from other external AI applications that support MCP. The Mendix MCP Client module builds a bridge between Mendix and MCP server applications such as other Mendix apps, through the [MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk). With the current implementation, it is possible to:
 
 * Discover prompts and tools from servers.
 * Consume reusable prompts, including the ability to use prompt arguments
 * Call external tools as part of an LLM interaction
 
-If the tool resides within the same Mendix application, you can integrate it with an LLM using standard [function calling](/agents/function-calling/) instead of the MCP Client.
+If the tool resides within the same Mendix application, you can integrate it with an LLM using standard [function calling](/agents/glossary/#tool-calling) instead of the MCP Client.
 
 ### Limitations {#limitations}
 

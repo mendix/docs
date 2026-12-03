@@ -73,7 +73,7 @@ Since the **ConversationalUI_FullScreenChat** page contains a **Data View** usin
 
 #### Customizing the System Prompt (Optional)
 
-To tailor your application's behavior, you can customize the [System Prompt](/agents/prompt-engineering/#system-prompt) to make it more specific to your use case:
+To tailor your application's behavior, you can customize the [System Prompt](/agents/glossary/#system-prompt) to make it more specific to your use case:
 
 ##### Changing the System Prompt {#changing-system-prompt}
 

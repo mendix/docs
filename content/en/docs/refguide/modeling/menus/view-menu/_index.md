@@ -143,6 +143,10 @@ The **Properties** pane displays the properties of the currently selected elemen
 
 For [Team Server](/developerportal/repository/team-server/) apps, the **Stories** pane shows the [stories](/developerportal/project-management/epics/planning/) of the current [Sprint](/developerportal/project-management/epics/planning/). For more information, see [Stories Pane](/refguide/stories-pane/). 
 
+### Terminal {#terminal}
+
+In Studio Pro 11.18 and above, the **Terminal** pane is a command-line terminal in Studio Pro. You can use it on its own as a regular command-line terminal, or to run your own coding agent, such as Claude Code. When you run an agent, Studio Pro connects it to your app. For more information, see the [Running an Agent in the Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) section of *Studio Pro MCP Server*.
+
 ### Toolbox {#toolbox}
 
 The **Toolbox** pane displays the tools that can be used in the current editor. For example, in a page you can insert all kinds of widgets (for example, [data containers](/refguide/data-widgets/)) by dragging them from the **Toolbox** onto your page.

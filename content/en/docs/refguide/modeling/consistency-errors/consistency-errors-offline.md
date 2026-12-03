@@ -281,7 +281,12 @@ To fix CE0559, open **Navigation**, select the profile, click **Configure synchr
 
 ### Error Code: CE6043
 
+<!-- The message is quoted as Studio Pro shows it, including its spelling. -->
+<!-- vale Mendix.AmericanSpelling = NO -->
+
 CE6043 error message: *The {Entity} can't be synchronised for the offline apps, because it is not persistable.*
+
+<!-- vale Mendix.AmericanSpelling = YES -->
 
 You get CE6043 if the synchronization configuration of the navigation profile contains a non-persistable entity. This can happen when you change the **Persistable** property of an entity after configuring its synchronization mode.
 

@@ -1,8 +1,8 @@
 ---
-title: "Test Activities"
-url: /refguide/test-activities/
+title: "Testflow Activities"
+url: /refguide/testflow-activities/
 weight: 83
-description: "Describes the test activities that you can use in testflows."
+description: "Describes the testflow activities that you can use in testflows."
 beta: true
 ---
 
@@ -14,9 +14,9 @@ These activities can only be used in testflows.
 
 ## Introduction
 
-The activities described in this document are in the **Test activities** section of the **Toolbox**. This section is only available when you edit a [testflow](/refguide/testflows/).
+The activities described in this document are in the **Testflow activities** section of the **Toolbox**. This section is only available when you edit a [testflow](/refguide/testflows/).
 
-The following are the test activities you can use in your testflow:
+The following are the testflow activities you can use in your testflow:
 
 * [Assert](/refguide/assert/) – checks whether a condition is true, and stops and fails the testflow if it is not
 

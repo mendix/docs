@@ -67,7 +67,7 @@ To create a testflow for the **Promote** microflow, follow these steps:
 
     Leave the **Object name** as *NewEmployee*
 4. Add a **Call microflow** activity that calls the **MyFirstModule.Promote** microflow, with *$NewEmployee* as the argument for the **Employee** parameter.
-5. To test if the employee is promoted to the right level, add an [Assert](/refguide/assert/) activity from the **Test activities** section of the **Toolbox**, with the following properties:
+5. To test if the employee is promoted to the right level, add an [Assert](/refguide/assert/) activity from the **Testflow activities** section of the **Toolbox**, with the following properties:
     * **Target expression** – *$NewEmployee/Level = MyFirstModule.Level.Medior*
     * **Failure result expression** – *'Expected employee level to be Medior. Actual value: ' + getCaption($NewEmployee/Level)*
 6. Right-click the **Assert** activity, select **Edit caption**, and then enter *Promoted to Medior?* for the new caption.

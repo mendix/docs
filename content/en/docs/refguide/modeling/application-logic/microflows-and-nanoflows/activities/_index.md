@@ -13,7 +13,7 @@ There are different types of activity, and they are grouped together in the Stud
 {{% alert color="info" %}}
 Most activities can be used in microflows, testflows, and nanoflows. However, some can only be used in one of these types of flow, or the behavior may differ between the different types of flow. For more information, see the [Differences between Microflows/Testflows and Nanoflows](/refguide/microflows-and-nanoflows/#differences) section in *Microflows, Nanoflows, and Testflows*.
 
-A [testflow](/refguide/testflows/) can use all the activities that are available in microflows, as well as [test activities](#test-activities).
+A [testflow](/refguide/testflows/) can use all the activities that are available in microflows, as well as [testflow activities](#testflow-activities).
 {{% /alert %}}
 
 ## Object Activities
@@ -124,7 +124,7 @@ These activities can only be used in microflows.
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/increment-counter.png" alt="increment-counter" link="/refguide/metrics-increment-counter/" max-width=55% class="no-border" >}} | [Increment counter](/refguide/metrics-increment-counter/) | Allows you to increment a counter by 1. |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/gauge.png" alt="gauge" link="/refguide/metrics-gauge/" max-width=55% class="no-border" >}} | [Gauge](/refguide/metrics-gauge/) | Allows you to specify the value of a gauge. |
 
-## Test Activities {#test-activities}
+## Testflow Activities {#testflow-activities}
 
 {{% alert color="warning" %}} This feature was introduced in beta in Mendix version 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
 
@@ -132,7 +132,7 @@ These activities can only be used in microflows.
 These activities can only be used in [testflows](/refguide/testflows/).
 {{% /alert %}}
 
-[Test activities](/refguide/test-activities/) are used to check the results of the logic you test.
+[Testflow activities](/refguide/testflow-activities/) are used to check the results of the logic you test.
 
 | Name | Description |
 | --- | --- |

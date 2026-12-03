@@ -34,7 +34,7 @@ For naming conventions for testflows, see the [Testflows](/refguide/naming-conve
 
 A testflow can contain the same elements as a microflow, with the following differences:
 
-* A testflow can contain [test activities](/refguide/activities/#test-activities), such as the Assert activity. Test activities are only available in testflows.
+* A testflow can contain [testflow activities](/refguide/activities/#testflow-activities), such as the Assert activity. Testflow activities are only available in testflows.
 * A testflow cannot have [parameters](/refguide/parameter/).
 * A testflow does not return a value. The result of a testflow is determined by its Assert activities.
 

@@ -425,6 +425,7 @@ This is the Container registry URL applied to all components, unless overridden.
 * Default value - `""`
 
 For Azure:
+
 ```text
 global:
   imageRegistry:
@@ -443,6 +444,7 @@ global:
 ```
 
 For AWS:
+
 ```text
 global:
   imageRegistry:

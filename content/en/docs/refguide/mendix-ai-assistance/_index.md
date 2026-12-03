@@ -144,7 +144,6 @@ For an overview of how these options work together, see [Using Maia with Externa
 
 [Maia Operate](/developerportal/deploy/maia-operate/) supports the operation stage of the lifecycle for apps that run on Mendix Cloud. For example, Status Summary and Root Cause Analysis, which is in Public Beta, gives you a plain-language summary of the health of an environment and helps you find the cause of problems.
 
-
 ## Maia in Private Mendix Platform
 
 Various Maia features are available in Private Mendix Platform. For more information, refer to [Maia in Private Mendix Platform](/private-mendix-platform/maia/).

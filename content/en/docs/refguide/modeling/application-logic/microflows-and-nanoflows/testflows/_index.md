@@ -6,7 +6,7 @@ description: "Describes testflows, which you use to test the logic of your app i
 beta: true
 ---
 
-{{% alert color="warning" %}} This feature is in beta. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
+{{% alert color="warning" %}} This feature was introduced in beta in Mendix version 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
 
 ## Introduction
 
@@ -26,7 +26,7 @@ To create a testflow, follow these steps:
 2. Select **Add other** > **Testflow**.
 3. Enter a name for the testflow and click **OK**.
 
-The testflow opens in the editor, and the **Test Runner** pane shows the new testflow.
+The testflow opens in the editor.
 
 For naming conventions for testflows, see the [Testflows](/refguide/naming-convention-best-practices/#testflows) section in *Naming Convention Best Practices*.
 
@@ -50,9 +50,9 @@ When an Assert activity fails, the testflow stops and fails, and the **Test Runn
 
 ## Running Testflows {#run}
 
-You run testflows from the [Test Runner](/refguide/test-runner/) pane. To open this pane, click **View** > **Test Runner**. When you open a testflow in the editor, the **Test Runner** pane also opens and selects that testflow.
+You run testflows from the [Test Runner](/refguide/test-runner/) pane. To open this pane, click **View** > **Test Runner**.
 
-You can run all testflows in your app, or only the testflows and modules you select. Studio Pro runs the testflows one at a time. Each testflow runs in a dedicated runtime with its own in-memory database, so testflows do not affect each other or the data of your app. If your app is running locally, Studio Pro asks you to confirm before it stops the app to run the tests.
+You can run all testflows in your app, or only the testflows and modules you select. Studio Pro runs the testflows one at a time. Each testflow runs in a dedicated runtime with its own empty in-memory database, so testflows do not affect each other or the data of your app. If your app is running locally, Studio Pro asks you to confirm before it stops the app to run the tests.
 
 Shared logic, such as the preparation of test data, can be run through a shared [sub-microflow](/refguide/extracting-and-using-sub-microflows/) that you call from each testflow.
 
@@ -72,7 +72,7 @@ Follow these best practices when you create testflows:
 
 * Keep logic out of your tests. A test that contains complex logic can contain errors itself, and it is harder to understand.
 * Start by testing parts of your app separately (unit tests) before running tests that cover a full business flow.
-* Avoid testing large expressions in a single [Assert](/refguide/assert/) activity. When a large expression fails, it is difficult to find the cause. Instead, break the expression up into multiple Assert activities.
+* Do not attempt to test several values in a single [Assert](/refguide/assert/) activity. When a large assert expression fails, it is difficult to find the cause. Instead, test each value in a separate Assert activity.
 
 ## Pipelines and Deployment {#pipelines-deployment}
 

@@ -16,7 +16,7 @@ This how-to teaches you how to do the following:
 
 * Create a sample microflow to test
 * Test the microflow with testflows
-* Set up the Unit Testing module and test the microflow with it
+* Test the microflow with the Unit Testing module
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ Before starting this how-to, download [Mendix Studio Pro](https://marketplace.me
 
 ## Creating a Sample Microflow for Testing {#sample-microflow}
 
-For the purpose of this how-to, create a sample microflow that you can then test with testflows or with the Unit Testing module. In a real-life scenario, the steps below may be different, depending on the microflow that you want to create.
+For the purpose of this how-to, create a sample microflow that you can then test with testflows or with the Unit Testing module.
 
 To create a sample microflow for testing, create a [new app](/refguide/new-app/) and follow these steps:
 
@@ -41,19 +41,19 @@ To create a sample microflow for testing, create a [new app](/refguide/new-app/)
 
     {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/microflows/testing/employee-entity.png" alt="A view of the Employee entity used by the sample microflow" max-width=80% >}}
 
-4. Create a microflow called **Promote** that changes the **Level** attribute of the **Employee** entity based on the enumeration value:
+4. Create a microflow called **Promote** that changes the **Level** attribute of the **Employee** entity based on the enumeration value. Create a Decision which checks `Employee/Level` and takes a different flow depending on the value.
     * For the **Change Employee's level to Medior** activity, set the **Level** value to *MyFirstModule.Level.Medior*
     * For the **Change Employee's level to Senior** activity, set the **Level** value to *MyFirstModule.Level.Senior*
 
-    {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/microflows/testing/promote-microflow.png" alt="A view of the sample Promote microflow" max-width=80% >}}
+    {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/microflows/testing/promote-microflow.png" alt="Microflow with an Employee parameter and a decision on the employee's level. Junior changes the level to Medior, Medior changes the level to Senior, Senior shows the message &quot;It's already the highest level,&quot; and an empty value shows the message &quot;No level is set for this employee.&quot; Each path ends at its own end event." max-width=80% >}}
 
 {{% alert color="info" %}}As a best practice, do not test every microflow in your application. Instead, test your most essential microflows.{{% /alert %}}
 
 ## Testing with Testflows {#testflows}
 
-{{% alert color="warning" %}} This feature is in beta. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
+{{% alert color="warning" %}} This feature was introduced in beta in Mendix version 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
 
-This section describes how to create testflows for the sample microflow described in the [Creating a Sample Microflow for Testing](#sample-microflow) section above. In a real-life scenario, the steps below may be different, depending on the microflow that you want to test. For more information on testflows, see [Testflows](/refguide/testflows/).
+This section describes how to create testflows for the sample microflow described in the [Creating a Sample Microflow for Testing](#sample-microflow) section above. For more information on testflows, see [Testflows](/refguide/testflows/).
 
 ### Creating a Testflow {#create-testflow}
 
@@ -61,9 +61,11 @@ To create a testflow for the **Promote** microflow, follow these steps:
 
 1. In the App Explorer, right-click **MyFirstModule**, and then click **Add other** > **Testflow**.
 2. In the **Name** field, enter *PromoteEmployeeToMedior*.
-3. In the **PromoteEmployeeToMedior** testflow, add a new **Create object** activity for the **Employee** entity with the following members:
+3. In the **PromoteEmployeeToMedior** testflow, add a new **Create object** activity for the **Employee** entity with the following attributes:
     * **Name** – *'John'*
     * **Level** – *MyFirstModule.Level.Junior*
+
+    Leave the **Object name** as *NewEmployee*
 4. Add a **Call microflow** activity that calls the **MyFirstModule.Promote** microflow, with *$NewEmployee* as the argument for the **Employee** parameter.
 5. To test if the employee is promoted to the right level, add an [Assert](/refguide/assert/) activity from the **Test activities** section of the **Toolbox**, with the following properties:
     * **Target expression** – *$NewEmployee/Level = MyFirstModule.Level.Medior*
@@ -74,13 +76,13 @@ To create a testflow for the **Promote** microflow, follow these steps:
     * *PromoteEmployeeToSenior*
     * *EmployeeStillSenior*
 9. In the **PromoteEmployeeToSenior** testflow:
-    * Set the value of the **Level** member to *MyFirstModule.Level.Medior* for the **Create object** activity.
+    * Edit the **Create object** activity and set the value of the **Level** attribute to *MyFirstModule.Level.Medior*.
     * Set the following values for the **Assert** activity:
         * **Target expression** – *$NewEmployee/Level = MyFirstModule.Level.Senior*
         * **Failure result expression** – *'Expected employee level to be Senior. Actual value: ' + getCaption($NewEmployee/Level)*
         * Caption – *Promoted to Senior?*
 10. In the **EmployeeStillSenior** testflow:
-    * Set the value of the **Level** member to *MyFirstModule.Level.Senior* for the **Create object** activity.
+    * Edit the **Create object** activity and set the value of the **Level** attribute to *MyFirstModule.Level.Senior*.
     * Set the following values for the **Assert** activity:
         * **Target expression** – *$NewEmployee/Level = MyFirstModule.Level.Senior*
         * **Failure result expression** – *'Expected employee level to be Senior. Actual value: ' + getCaption($NewEmployee/Level)*
@@ -93,7 +95,7 @@ To run the testflows, follow these steps:
 1. Click **View** > **Test Runner** to open the [Test Runner](/refguide/test-runner/) pane.
 2. Click **Run all**.
 
-    If your app is running locally, Studio Pro asks you to confirm that it can stop the app. Each testflow runs in a dedicated runtime with its own in-memory database, so the test data does not end up in the database of your app.
+    If your app is running locally, Studio Pro asks you to confirm that it can stop the app. Each testflow runs in a dedicated runtime with its own empty in-memory database, so the test data does not end up in the database of your app.
 
 3. Verify that all the testflows pass. To see the result of a testflow, select it in the tree. If a testflow fails, the **Result** section shows the failure message of the Assert activity that failed.
 

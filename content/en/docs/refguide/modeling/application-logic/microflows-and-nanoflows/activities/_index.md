@@ -11,7 +11,7 @@ Activities define the actions that are executed in a microflow, a nanoflow, or a
 There are different types of activity, and they are grouped together in the Studio Pro **Toolbox**. All the activities are listed below. Click on each activity for more details.
 
 {{% alert color="info" %}}
-Most activities can be used in both microflows and nanoflows. However, some can only be used in one of these types of flow, or the behavior may differ between in microflows and in nanoflows. For more information, see the [Differences between Microflows and Nanoflows](/refguide/microflows-and-nanoflows/#differences) section in *Microflows, Nanoflows, and Testflows*.
+Most activities can be used in microflows, testflows, and nanoflows. However, some can only be used in one of these types of flow, or the behavior may differ between the different types of flow. For more information, see the [Differences between Microflows/Testflows and Nanoflows](/refguide/microflows-and-nanoflows/#differences) section in *Microflows, Nanoflows, and Testflows*.
 
 A [testflow](/refguide/testflows/) can use all the activities that are available in microflows, as well as [test activities](#test-activities).
 {{% /alert %}}
@@ -126,7 +126,7 @@ These activities can only be used in microflows.
 
 ## Test Activities {#test-activities}
 
-{{% alert color="warning" %}} This feature is in beta. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
+{{% alert color="warning" %}} This feature was introduced in beta in Mendix version 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
 
 {{% alert color="info" %}}
 These activities can only be used in [testflows](/refguide/testflows/).

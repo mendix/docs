@@ -6,19 +6,19 @@ description: "Describes the Test Runner pane in Studio Pro, which you use to run
 beta: true
 ---
 
-{{% alert color="warning" %}} This feature is in beta. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
+{{% alert color="warning" %}} This feature was introduced in beta in Mendix version 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
 
 ## Introduction
 
 The **Test Runner** pane shows the [testflows](/refguide/testflows/) in your app. You can use it to run testflows and view their results.
 
-To open the **Test Runner** pane, click **View** > **Test Runner**. By default, the pane is docked at the bottom of Studio Pro. When you open a testflow in the editor, or select the tab of an open testflow, the **Test Runner** pane comes to the front and selects that testflow.
+To open the **Test Runner** pane, click **View** > **Test Runner**. By default, the pane is docked at the bottom of Studio Pro.
 
 ## Test Tree {#test-tree}
 
 The left side of the pane shows your testflows in a tree, grouped by module. Modules that do not contain any testflows are not shown. If your app does not contain any testflows, the pane shows the message **There are no tests to show.**
 
-Each testflow shows the result of its last run.
+To see the result of a testflow, select it in the tree. The [Result](#result) section then shows the result.
 
 ## Toolbar {#toolbar}
 
@@ -43,9 +43,13 @@ If an error prevents the test run itself, for example because the app cannot be 
 
 When you run testflows, Studio Pro does the following:
 
-* It runs the testflows one at a time.
-* It runs each testflow in a dedicated test runtime with its own in-memory database. Testflows do not affect each other, and they do not change the data of your app.
+* If multiple testflows are being run:
+    * It runs them one at a time.
+    * It runs all the selected testflows even if one fails.
+* It runs each testflow in a dedicated test runtime with its own empty in-memory database. Testflows do not affect each other, and they do not change the data of your app.
 * It runs testflows as the system user, without a user session.
+
+In the future, testflows may run in parallel.
 
 {{% alert color="warning" %}}
 The test runtime uses the same ports as your app. For this reason, if your app is running locally, Studio Pro asks you to confirm that it can stop the app before it runs the tests. The app stays stopped after the test run. To start it again, click **Run Locally** or press <kbd>F5</kbd>.

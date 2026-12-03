@@ -54,7 +54,7 @@ Integration and API testing tests the interaction between different microflows, 
 
 You can use the following offerings to help with this test type:
 
-* [Testflows](/refguide/testflows/) (beta, Studio Pro 11.18 and above) - Lets you test how microflows and modules work together. A testflow can call several microflows, and each testflow runs in a dedicated runtime with its own in-memory database.
+* [Testflows](/refguide/testflows/) (beta, Studio Pro 11.18 and above) - Lets you test how microflows and modules work together. A testflow can call several microflows, and each testflow runs in a dedicated runtime with its own empty in-memory database.
 * [Menditect Test Automation](/appstore/partner-solutions/mta/) - Offers a no-code, visual suite of automated regression testing tools. This solution is developed by Menditect.
 
 ### UI Tests

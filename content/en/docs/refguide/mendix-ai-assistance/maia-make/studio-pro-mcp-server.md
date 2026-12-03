@@ -53,7 +53,12 @@ To enable the MCP Server, go to **Preferences** > **AI** > **MCP Server** and se
 
 ### Connecting External Clients
 
-Once enabled, you can connect external MCP clients to the MCP Server. You can use any AI coding assistant, agent, or other tool that supports MCP servers over HTTP. In the settings of your tool, set the connection type to **HTTP** (streamable HTTP) and the server URL to `http://localhost:<port>/mcp`. Replace `<port>` with the port shown in **Preferences** > **AI** > **MCP Server**.
+Once enabled, you can connect external MCP clients to the MCP Server. You can use any AI coding assistant, agent, or other tool that supports MCP servers over HTTP. 
+
+To connect an external client, in the settings of your tool, set the following properties:
+
+* Connection type - **HTTP** (streamable HTTP)
+* Server URL - `http://localhost:<port>/mcp`, where `<port>` is the port shown in **Preferences > AI > MCP Server**
 
 ## Working Practices {#working-practices}
 

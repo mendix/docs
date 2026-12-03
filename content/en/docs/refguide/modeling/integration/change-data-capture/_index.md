@@ -17,7 +17,7 @@ CDC is intended for developers who need to move Mendix domain model data to exte
 
 A CDC service document in Studio Pro defines which entities the Mendix Runtime should track. On deployment, each tracked entity gets its own Kafka topic. When an object creation, update, or deletion is committed, the Runtime publishes a CDC event to that entity's topic.
 
-At startup, CDC checks whether a tracked entity needs a snapshot, for example, after a breaking change creates a new topic. A snapshot populates the topic with the entity's current data as read events. For more information, see the [Revisions](/refguide/published-cdc-services/#revisions) section of *Published CDC Services*.
+At startup, CDC checks whether a tracked entity needs a snapshot, for example, after a breaking change creates a new topic. A snapshot populates the topic with the entity's current data as read events. For more information, see the [Revisions](/refguide/published-cdc-services/#revisions) section of *Published CDC Services* and [Snapshot Settings](#snapshot-settings).
 
 To publish a CDC event, the Runtime creates a [Kafka record](/refguide/kafka-concepts/#record-event-and-message) and submits it to the producer, the Kafka client responsible for sending records to Kafka. The record specifies the [topic for the tracked entity](/refguide/published-cdc-services/#topic) and carries the object ID as the key and the event as the JSON value.
 
@@ -113,11 +113,15 @@ For an unauthenticated plaintext connection, leave the credentials empty and rem
 
 In a horizontally-scaled deployment, multiple app instances could publish the same CDC events to the same Kafka topics, resulting in duplicates. CDC active-producer election prevents this by selecting a single Mendix app instance to publish events at a time. It does not select the Kafka broker that leads a partition.
 
-Active-producer election requires all three runtime settings:
+Active-producer election requires all three of the following runtime settings:
 
-* `EventBroker.CdcActiveProducerElectionTopic` – the Kafka topic used for election
-* `EventBroker.CdcActiveProducerElectionGroupId` – the Kafka consumer group that the app instances join
-* `EventBroker.CdcProducerTransactionId` – the transaction ID for the active producer
+| Name | Description | Default Value |
+| --- | --- | --- |
+| `EventBroker.CdcActiveProducerElectionTopic` | The Kafka topic that all instances subscribe to for the election. | Not set |
+| `EventBroker.CdcActiveProducerElectionGroupId` | The Kafka consumer group ID that all instances join for the election. | Not set |
+| `EventBroker.CdcProducerTransactionId` | The Kafka transactional ID that the active producer uses to publish events. | Not set |
+
+With Mendix Event Broker, the platform sets these runtime settings for you. Set them yourself only when you use your own Kafka cluster (BYOK) and run more than one app instance.
 
 With these settings, each instance joins the same Kafka consumer group and subscribes to the election topic. Kafka assigns partition 0 of that topic to exactly one group member, and that instance becomes the active producer. All other instances stand by without publishing.
 
@@ -126,6 +130,19 @@ If the active instance stops sending heartbeats (for example, because it crashed
 The `EventBroker.CdcProducerTransactionId` setting enables Kafka transactions on the active producer, providing exactly-once delivery guarantees during normal operation and a clean handover during failover.
 
 If any of these settings is missing, each instance starts publishing without election. If some but not all settings are configured, the Runtime logs the missing settings at debug level.
+
+### Snapshot Settings {#snapshot-settings}
+
+A snapshot publishes the current data of a tracked entity to its Kafka topic as read events. At startup, one instance of the app decides which entities need a snapshot. An entity needs a snapshot when it is new, or when its topic name changed since its last snapshot.
+
+The following runtime settings control this decision:
+
+| Name | Description | Default Value |
+| --- | --- | --- |
+| `Datastorage.StartSnapshotMinInterval` | The minimum time between two startup snapshots of new or changed entities. If the last such snapshot is more recent, the Runtime skips the snapshot and tries again at the next startup. This setting does not apply to entities in `EventBroker.CdcForceSnapshotEntities`. Enter a number of milliseconds, such as `300000`, or a value with a unit, such as `5 minutes`. | 5 minutes |
+| `EventBroker.CdcForceSnapshotEntities` | A comma-separated list of tracked entities, such as `MyModule.Customer,MyModule.Order` (introduced in Mendix 11.12.1). At every startup, the Runtime creates a snapshot of each listed entity, even when its topic name did not change. The Runtime ignores entries that are not tracked entities and logs a warning for them. | Not set |
+
+Because the forced snapshot runs at every startup, remove an entity from `EventBroker.CdcForceSnapshotEntities` when you no longer need repeated snapshots. Consumers receive the snapshot events as read (`r`) events. For more information, see [Message Format](#message-format).
 
 ### Message Format {#message-format}
 

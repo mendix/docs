@@ -115,7 +115,7 @@ As of Mendix 11.18.0, you can replace this prefix with the following runtime set
 
 | Name | Description | Default Value |
 | --- | --- | --- |
-| `EventBroker.CdcTopicPrefixOverride` | The prefix that replaces `cdc.<app-name>` in the topic names of all tracked entities. For example, with the value `acme.orders`, the topic `cdc.MyApp.Order.1.production` becomes `acme.orders.Order.1.production`. | Not set |
+| `EventBroker.CdcTopicPrefixOverride` | The prefix that replaces `cdc.<app-name>` in the topic names of all tracked entities. For example, with the value `mycompany.myservice`, the topic `cdc.MyApp.Order.1.production` becomes `mycompany.myservice.Order.1.production`. | Not set |
 
 The prefix can contain letters, digits, dots, underscores, and hyphens.
 

@@ -27,15 +27,15 @@ The elements of this category are described in the table below:
 
 {{< expandable-table >}}
 
-| Graphic                                                     | Element                           | Description                                                  |
-| ----------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------ |
-| {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/start-event.png" alt="Start Event" class="no-border" >}} | Start event                    | The starting point of a workflow. Workflows are triggered either by the [Call workflow](/refguide10/on-click-event/#call-workflow) on-click event on pages or by the [Call workflow](/refguide10/workflow-call/) action in microflows. <br />Click the start event to open [workflow properties](/refguide10/workflow-properties/). |
+| Graphic | Element | Description |
+| ------- | ------- | ----------- |
+| {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/start-event.png" alt="Start Event" class="no-border" >}} | Start event | The starting point of a workflow. Workflows are triggered either by the [Call workflow](/refguide10/on-click-event/#call-workflow) on-click event on pages or by the [Call workflow](/refguide10/workflow-call/) action in microflows. <br />Click the start event to open [workflow properties](/refguide10/workflow-properties/). |
 | {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/annotation.png" alt="Annotation" class="no-border" >}} | Annotation | An annotation is an element that can be used to put comments to a flow. For example, you can add a comment for your team that one of the user tasks needs to be changed later. <br />You can add annotations to the workflow or to individual activities. To add the annotation to the workflow, drag and drop the annotation in the editor's working area. To add the annotation to the activity, drag and drop it inside the activity. |
 | {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/decision.png" alt="Decision" class="no-border" >}} | [Decision](/refguide10/decision-in-workflows/) | Makes a choice based on a condition and follows one and only one of the outgoing paths. |
-| {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/parallel-split.png" alt="Parallel Split" class="no-border" >}} | [Parallel split](/refguide10/parallel-split/)  | Adds two parallel paths to your workflow.                    |
-| {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/jump.png" alt="Jump Activity" class="no-border" >}} | [Jump](/refguide10/jump-activity/)             | Allows you to jump to other activities in the workflow.      |
-| {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/wait-for-notification.png" alt="Wait for notification activity" class="no-border" >}} | [Wait for notification](/refguide10/wait-for-notification/)             | Allows you to suspend a workflow’s execution until the workflow is notified.      | 
-| {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/end-event.png" alt="End event" class="no-border" >}} | End event                      | Ends the path of the workflow                                |
+| {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/parallel-split.png" alt="Parallel Split" class="no-border" >}} | [Parallel split](/refguide10/parallel-split/) | Adds two parallel paths to your workflow. |
+| {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/jump.png" alt="Jump Activity" class="no-border" >}} | [Jump](/refguide10/jump-activity/) | Allows you to jump to other activities in the workflow. |
+| {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/wait-for-notification.png" alt="Wait for notification activity" class="no-border" >}} | [Wait for notification](/refguide10/wait-for-notification/) | Allows you to suspend a workflow’s execution until the workflow is notified. | 
+| {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/end-event.png" alt="End event" class="no-border" >}} | End event | Ends the path of the workflow |
 
 {{< /expandable-table >}}
 
@@ -62,9 +62,9 @@ The elements of this category are described in the table below:
 
 The elements of this category are described in the table below:
 
-| Graphic                                                     | Element                           | Description                                                  |
-| ----------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------ |
-{{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/timer.png" width="50px" alt="timer activity" class="no-border" >}} | [Timer](/refguide10/timer/)             | Allows you to configure a certain duration or a specific date and time in a workflow. It can be used as a standalone activity on a workflow path or as a [Boundary Event](/refguide10/workflow-boundary-events/) attached to another workflow activity.|
+| Graphic | Element | Description |
+| ------- | ------- | ----------- |
+{{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/timer.png" width="50px" alt="timer activity" class="no-border" >}} | [Timer](/refguide10/timer/) | Allows you to configure a certain duration or a specific date and time in a workflow. It can be used as a standalone activity on a workflow path or as a [Boundary Event](/refguide10/workflow-boundary-events/) attached to another workflow activity. |
 
 ## System Actions {#system}
 
@@ -74,8 +74,8 @@ The elements of this category are described in the table below:
 
 {{< expandable-table >}}
 
-| Graphic                                                     | Element                           | Description                                                  |
-| ----------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------ |
+| Graphic | Element | Description |
+| ------- | ------- | ----------- |
 | {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/call-microflow.png" alt="Call Microflow" class="no-border" >}} | [Call microflow](/refguide10/call-microflow/) | Calls a selected microflow. |
 | {{< figure src="/attachments/refguide10/modeling/application-logic/workflows/workflow-elements/call-workflow.png" alt="Call Workflow" class="no-border" >}} | [Call workflow](/refguide10/call-workflow/) | Calls a selected workflow. |
 

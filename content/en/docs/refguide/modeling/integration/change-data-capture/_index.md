@@ -9,7 +9,7 @@ description: "Describes Change Data Capture (CDC) services in Studio Pro, which 
 
 {{% alert color="warning" %}} This feature is in beta. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
 
-Change Data Capture (CDC) lets you stream domain model data out of a Mendix app in near real time. When objects in a tracked entity are created, updated, or deleted, the Mendix Runtime captures those changes and publishes them as events to a Kafka topic, a named stream of records. Downstream systems, such as data warehouses or analytics pipelines, can then consume the stream without polling the Mendix database.
+Change Data Capture (CDC) lets you stream domain model data out of a Mendix app in near real time. When objects in a tracked entity are created, updated, or deleted, the Mendix Runtime captures those changes and publishes them as events to a [Kafka topic](link to Kafka topic in Kafka Concept). Downstream systems, such as data warehouses or analytics pipelines, can then consume the stream without polling the Mendix database.
 
 CDC is intended for developers who need to move Mendix domain model data to external data stores, such as a data warehouse, data lake, or blob storage.
 
@@ -17,13 +17,13 @@ CDC is intended for developers who need to move Mendix domain model data to exte
 
 A CDC service document in Studio Pro defines which entities the Mendix Runtime should track. On deployment, each tracked entity gets its own Kafka topic. When an object creation, update, or deletion is committed, the Runtime publishes a CDC event to that entity's topic.
 
-At startup, CDC checks whether a tracked entity needs a snapshot, for example, after a breaking change creates a new topic. A snapshot populates the topic with the entity's current data as read events. For more information, see the [Revisions](/refguide/published-cdc-services/#revisions) section of *Published CDC Services* and [Snapshot Settings](#snapshot-settings).
+At startup, CDC checks whether a tracked entity have a new topic, thus it needs a snapshot. A snapshot populates the topic with the entity's current data as read events. For more information, see the [Revisions](/refguide/published-cdc-services/#revisions) section of *Published CDC Services* and [Snapshot Settings](#snapshot-settings).
 
 To publish a CDC event, the Runtime creates a [Kafka record](/refguide/kafka-concepts/#record-event-and-message) and submits it to the producer, the Kafka client responsible for sending records to Kafka. The record specifies the [topic for the tracked entity](/refguide/published-cdc-services/#topic) and carries the object ID as the key and the event as the JSON value.
 
-The Runtime processes CDC events in [groups](/refguide/kafka-concepts/#cdc-event-groups) but submits each Kafka record individually. The producer chooses a partition for each record and can combine records for the same partition into a [Kafka record batch](/refguide/kafka-concepts/#kafka-record-batch).
+The Runtime processes CDC events in [groups](/refguide/kafka-concepts/#cdc-event-groups). The producer maps each record from the group to a target partition and combine these records for the same partition into a [Kafka record batch](/refguide/kafka-concepts/#kafka-record-batch). If the Runtime closes the producer after an error, it creates a producer replacement as needed.
 
-The [Mendix Event Broker](/appstore/services/event-broker/) or your own Kafka cluster receives the records. For connection settings, see [Kafka Connection Settings](#kafka-connection-settings). For more about clusters, topics, and partitions, see [Kafka Concepts](/refguide/kafka-concepts/).
+The Kafka cluster, either a [Mendix Event Broker](/appstore/services/event-broker/) or Bring Your Own Kafka cluster, receives these records. For connection settings, see [Kafka Connection Settings](#kafka-connection-settings). For more information about clusters, topics, and partitions, see [Kafka Concepts](/refguide/kafka-concepts/).
 
 After deployment, configure an [Event Broker Bridge](/appstore/services/event-broker-bridges/) in the Event Broker Manager to route the stream to a destination such as Azure Blob Storage or AWS S3.
 
@@ -34,7 +34,7 @@ Change Data Capture is not available for Free Apps. A licensed Mendix Cloud envi
 {{% /alert %}}
 
 * A licensed Mendix Cloud environment
-* A [Mendix Event Broker](/appstore/services/event-broker/) license, or a BYOK Kafka cluster configured as described in [Mendix Event Broker](/appstore/services/event-broker/)
+* A [Mendix Event Broker](/appstore/services/event-broker/) license, or a Bring Your Own Kafka (BYOK) cluster configured as described in [Mendix Event Broker](/appstore/services/event-broker/)
 * An [Event Broker Bridge](/appstore/services/event-broker-bridges/) configured in the Event Broker Manager if you want to route CDC events to external storage
 
 ## Setting Up Change Data Capture
@@ -67,7 +67,7 @@ The following runtime settings control connections to the Kafka broker:
 | `Kafka.Sasl.Jaas.Config` | The [Kafka JAAS configuration](https://kafka.apache.org/44/configuration/producer-configs/#producerconfigs_sasl.jaas.config)(introduced in Mendix 11.16.0.). It contains the client login module and options for your SASL mechanism. Requires `Kafka.Security.Protocol`. | Not set |
 | `EventBroker.Space` | The Event Broker space in which the app is placed. This defines which other applications can exchange events with this app. | `local` |
 
-In Mendix Cloud environments with Mendix Event Broker enabled, the platform manages broker connection credentials. For Bring Your Own Kafka (BYOK) deployments, configure the settings above through [custom runtime settings](/refguide/custom-settings/) in your environment.
+In Mendix Cloud environments with Mendix Event Broker enabled, the platform manages broker connection credentials. For BYOK deployments, configure the settings above through [custom runtime settings](/refguide/custom-settings/) in your environment.
 
 ### Running Locally {#local-configuration}
 
@@ -109,7 +109,9 @@ For an unauthenticated plaintext connection, leave the credentials empty and rem
 
 ### Active-Producer Election {#active-producer-election}
 
-In a horizontally-scaled deployment, multiple app instances could publish the same CDC events to the same Kafka topics, resulting in duplicates. CDC active-producer election prevents this by selecting a single Mendix app instance to publish events at a time. It does not select the Kafka broker that leads a partition.
+This section applies only to app that support multi instances setup. If your app runs a single instance, leave these settings unset.
+
+In a horizontally scaled deployment, multiple app instances could publish the same CDC events to the same Kafka topics, resulting in duplicates. CDC active-producer election prevents this by selecting a single Mendix app instance to publish events at a time. It does not select the Kafka broker that leads a partition.
 
 Active-producer election requires all three of the following runtime settings:
 
@@ -119,7 +121,7 @@ Active-producer election requires all three of the following runtime settings:
 | `EventBroker.CdcActiveProducerElectionGroupId` | The Kafka consumer group ID that all instances join for the election. | Not set |
 | `EventBroker.CdcProducerTransactionId` | The Kafka transactional ID that the active producer uses to publish events. | Not set |
 
-With Mendix Event Broker, the platform sets these runtime settings for you. Set them yourself only when you use your own Kafka cluster (BYOK) and run more than one app instance.
+With Mendix Event Broker, the platform sets these runtime settings for you. With BYOK, set all three as [custom runtime settings](/refguide/custom-settings/) on every instance. For example values, see [Example for BYOK](#active-producer-election-example).
 
 With these settings, each instance joins the same Kafka consumer group and subscribes to the election topic. Kafka assigns partition 0 of that topic to exactly one group member, and that instance becomes the active producer. All other instances stand by without publishing.
 
@@ -127,7 +129,22 @@ If the active instance stops sending heartbeats (for example, because it crashed
 
 The `EventBroker.CdcProducerTransactionId` setting enables Kafka transactions on the active producer, providing exactly-once delivery guarantees during normal operation and a clean handover during failover.
 
-If any of these settings is missing, each instance starts publishing without election. If some but not all settings are configured, the Runtime logs the missing settings at debug level.
+If any of these settings is missing, the election does not run and each instance publishes, so consumers receive duplicate events. If some but not all settings are configured, the Runtime logs the missing settings at debug level.
+
+#### Example for BYOK {#active-producer-election-example}
+
+The following values suit an app that runs two or more instances. Use the same values on every instance of the app:
+
+| Name | Example Value |
+| --- | --- |
+| `EventBroker.CdcActiveProducerElectionTopic` | `mycompany.crm.cdc-election` |
+| `EventBroker.CdcActiveProducerElectionGroupId` | `mycompany-crm-cdc-election` |
+| `EventBroker.CdcProducerTransactionId` | `mycompany-crm-cdc-producer` |
+
+Follow these rules when you choose the values:
+
+* Use the same values on all instances of one app. If the values differ, each instance elects itself and publishes.
+* Use different values for each app and each environment. Apps that share a group ID or transactional ID compete in the same election.
 
 ### Snapshot Settings {#snapshot-settings}
 
@@ -138,7 +155,7 @@ The following runtime settings control this decision:
 | Name | Description | Default Value |
 | --- | --- | --- |
 | `Datastorage.StartSnapshotMinInterval` | The minimum time between two startup snapshots of new or changed entities. If the last such snapshot is more recent, the Runtime skips the snapshot and tries again at the next startup. This setting does not apply to entities in `EventBroker.CdcForceSnapshotEntities`. Enter a number of milliseconds, such as `300000`, or a value with a unit, such as `5 minutes`. | 5 minutes |
-| `EventBroker.CdcForceSnapshotEntities` | A comma-separated list of tracked entities, such as `MyModule.Customer,MyModule.Order` (introduced in Mendix 11.12.1). At every startup, the Runtime creates a snapshot of each listed entity, even when its topic name did not change. The Runtime ignores entries that are not tracked entities and logs a warning for them. | Not set |
+| `EventBroker.CdcForceSnapshotEntities` | A comma-separated list of tracked entities, such as `MyModule.Customer,MyModule.Order`. At every startup, the Runtime creates a snapshot of each listed entity, even when its topic name did not change. The Runtime ignores entries that are not tracked entities and logs a warning for them. This setting was introduced in Mendix 11.12.1. | Not set |
 
 Because the forced snapshot runs at every startup, remove an entity from `EventBroker.CdcForceSnapshotEntities` when you no longer need repeated snapshots. Consumers receive the snapshot events as read (`r`) events. For more information, see [Message Format](#message-format).
 

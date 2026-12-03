@@ -1184,9 +1184,9 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 {{< expandable-table >}}
 
-| HTTP Status | Error code | Description                                                  |
+| HTTP Status | Error code | Description |
 | ----------- | ---------- | ------------------------------------------------------------ |
-| 204         | No Content | The tag has been removed or the response is empty or Tag not found |
+| 204 | No Content | The tag has been removed or the response is empty or Tag not found |
 
 {{< /expandable-table >}}
 
@@ -1242,9 +1242,9 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 {{< expandable-table >}}
 
-| HTTP Status | Error code | Description                         |
+| HTTP Status | Error code | Description |
 | ----------- | ---------- | ----------------------------------- |
-| 404         | NOT FOUND  | An App or Environment is not found. |
+| 404 | NOT FOUND | An App or Environment is not found. |
 | 403 | FORBIDDEN | You do not have access |
 
 {{< /expandable-table >}}
@@ -1295,9 +1295,9 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 {{< expandable-table >}}
 
-| HTTP Status | Error code | Description                         |
+| HTTP Status | Error code | Description |
 | ----------- | ---------- | ----------------------------------- |
-| 404         | NOT FOUND  | An App or Environment is not found. |
+| 404 | NOT FOUND | An App or Environment is not found. |
 | 403 | FORBIDDEN | You do not have access |
 
 {{< /expandable-table >}}

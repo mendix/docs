@@ -131,7 +131,7 @@ Maia Units allow you to use Maia Make in Studio Pro and are managed through [Mai
 {{< expandable-table >}}
 
 | Maia Units per Month | Mendix Cloud Tokens |
-| --- | --: |
+| --- | -- |
 | 100 | 1 |
 
 {{< /expandable-table >}}

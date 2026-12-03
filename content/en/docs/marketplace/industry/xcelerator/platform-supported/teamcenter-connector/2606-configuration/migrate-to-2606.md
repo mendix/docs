@@ -1,104 +1,163 @@
 ---
-title: "Migrating to Teamcenter Connector 2606"
+title: "Upgrading Teamcenter Connector 2512.1.x to 2606.1.x"
 url: /appstore/industry/teamcenter-connector/migrating-to-unified-teamcenter-connector/
 weight: 20
-description: "Describes how to migrate an existing app from Teamcenter Connector 2512 and Extension v4.x to Teamcenter Connector 2606, including pre-migration steps, breaking changes, deprecated microflows, and Java actions."
+description: "Describes how to upgrade an app from Teamcenter Connector 2512.1.x and Teamcenter Extension 4.x to Teamcenter Connector 2606.1.x, including the migration scenarios, breaking changes, deprecated elements, and behavior changes."
 ---
 
 ## Introduction
 
-Teamcenter Connector 2606.0.0 introduces major changes and improvements, some of them breaking. This document provides an overview of these breaking changes and guides you through the upgrade path. 
+This document guides you through the upgrade of an app from Teamcenter Connector 2512.1.x to Teamcenter Connector 2606.1.x. Version 2606 introduces major changes and improvements, some of them breaking.
 
-One of the main changes is that the Teamcenter Connector 2606 combines the Teamcenter Connector and the Teamcenter Extension, which was previously available through a separate Marketplace module. 
+One of the main changes is that Teamcenter Connector 2606 combines the Teamcenter Connector and the Teamcenter Extension, which was previously available through a separate Mendix Marketplace module.
 
 The changes fall into three categories:
 
 * Changes to the `TcConnector` module. These include improved security, error handling, and deprecations.
-* Merging of the `TeamcenterToolkit` domain model, microflows, and Java actions, which were previously part of the Teamcenter Extension, into the `TcConnector`.
-* Introduction of the Teamcenter service document, a new Mendix Studio Pro document which allows you to create, manage, and organize your Teamcenter integrations.
+* Merging of the `TeamcenterToolkit` domain model, microflows, and Java actions, which were previously part of the Teamcenter Extension, into the `TcConnector` module.
+* Introduction of the Teamcenter service document, a new Mendix Studio Pro document that you use to create, manage, and organize your Teamcenter integrations.
 
-The migration to 2606 involves some breaking changes, but they are outweighed by the benefits:
+The upgrade to 2606 involves some breaking changes, but they are outweighed by the benefits:
 
 * Unified module
 * Modern extension framework
 * Improved security
 * Better error handling
 
-## Migration Scenarios
+Teamcenter Connector 2606.1.x requires Studio Pro 11, so you upgrade your app in two stages: first to Mendix 11, then to the new connector.
+
+All changes in this document come from the 2606 release line. Use the latest 2606.1.x patch. Where a change depends on the patch, this document says so.
+
+To see the changes per version, refer to the [Teamcenter Connector Release Notes](/releasenotes/marketplace/teamcenter-connector/).
+
+## Migration Scenarios {#migration-scenarios}
 
 There are three migration scenarios:
 
-* Upgrade the Teamcenter Connector from 2512 to 2606 – read the [pre-migration checklist](#pre-migration-checklist) and follow the steps in the [Teamcenter Connector Migration Process](#teamcenter-connector-migration-process) section.
-* Upgrade the Teamcenter Connector from 2512 to 2606 and keep the original integrations (Teamcenter Extension) – read the [pre-migration checklist](#pre-migration-checklist) and follow the steps in the [Teamcenter Connector Migration Process](#teamcenter-connector-migration-process) and [Teamcenter Toolkit Migration Process](#teamcenter-toolkit-migration-process) sections.
-* Upgrade the Teamcenter Connector from 2512 to 2606 and migrate the original integrations to the new Teamcenter service document – read the [pre-migration checklist](#pre-migration-checklist) and follow the steps in the [Teamcenter Connector Migration Process](#teamcenter-connector-migration-process) and [Migrating to a Teamcenter Service Document](#migrate-to-teamcenter-service-document) sections.
+* Upgrade the Teamcenter Connector from 2512.1.x to 2606.1.x – Read the [Pre-Upgrade Checklist](#pre-upgrade-checklist) and follow the steps in [Upgrading Your App](#upgrade-stages).
+* Upgrade the Teamcenter Connector from 2512.1.x to 2606.1.x and keep the original integrations (Teamcenter Extension) – Read the [Pre-Upgrade Checklist](#pre-upgrade-checklist) and follow the steps in [Upgrading Your App](#upgrade-stages) and [Teamcenter Toolkit Migration Process](#teamcenter-toolkit-migration-process).
+* Upgrade the Teamcenter Connector from 2512.1.x to 2606.1.x and migrate the original integrations to the new Teamcenter service document – Read the [Pre-Upgrade Checklist](#pre-upgrade-checklist) and follow the steps in [Upgrading Your App](#upgrade-stages) and [Migrating to a Teamcenter Service Document](#migrate-to-teamcenter-service-document).
 
-### Pre-Migration Checklist {#pre-migration-checklist}
+## Pre-Upgrade Checklist {#pre-upgrade-checklist}
 
-Follow these steps carefully to avoid issues:
+Check these items before you start:
 
-1. Upgrade to Studio Pro 11.12.1 or above. If you are using Studio Pro 10, you must upgrade before importing Teamcenter 2606.
-2. Have only one developer perform the migration. If multiple developers migrate simultaneously, there will be duplicate artifacts. Coordinate with your team and designate one person to handle the migration, then have others pull the updated code from version control.
-3. Migrate from Teamcenter Connector 2512. If the project still contains an older version of the Teamcenter Connector, such as 2506 or older, first follow the steps for [Upgrading Teamcenter Connector 2506.x to 2512.x](/appstore/industry/teamcenter-connector/upgrade-teamcenter-connector-2506-to-2512/).
-4. Make a backup. Before starting, either create a full backup of your app or commit all current changes to version control. This gives you a safety net in case you need to roll back.
+1. Check the Teamcenter version. Teamcenter Connector 2606.1.x does not support every Teamcenter version that version 2512.1.x supports, for example Teamcenter 2406. If your Teamcenter version is not supported, upgrade Teamcenter to a version that both connector versions support before you upgrade the connector. For details, refer to the [Compatibility Matrix](/appstore/industry/teamcenter-connector/compatibility-matrix/).
+2. Start from Teamcenter Connector 2512.1.x. If your app uses an older 2512 patch, first update it to the latest 2512.1.x patch. This is the recommended way, because this document describes the changes from the latest 2512.1.x patch. If your app still uses version 2506 or older, first follow the steps in [Upgrading Teamcenter Connector 2506.0.x to 2512.1.x](/appstore/industry/teamcenter-connector/upgrade-teamcenter-connector-2506-to-2512/).
+3. Make a backup. Commit all changes to version control, or create a full backup of your app. This gives you a safety net in case you need to roll back.
+4. Have only one developer do the upgrade. If several developers upgrade at the same time, the app gets duplicate artifacts. Coordinate with your team, and have the other developers pull the result from version control.
+5. Check if you changed the `TcConnector` module itself, including the `CUSTOM_UserProvisioning` microflow. The import of the new version overwrites these changes. Write down each change, so that you can redo it in your own module after the upgrade.
+6. Check if your app has its own operation mapping files in the *resources/OperationMapping* folder. You move them in step 2 of [Teamcenter Connector Migration Process](#teamcenter-connector-migration-process).
+7. If you use the Teamcenter Extension, choose one of the [migration scenarios](#migration-scenarios) for your integrations.
+
+## Upgrading Your App {#upgrade-stages}
+
+The upgrade of your app has two stages. Do them in this order:
+
+1. Upgrade the app from Studio Pro 10 to Studio Pro 11, with Teamcenter Connector 2512.1.x.
+2. Upgrade the Teamcenter Connector to 2606.1.x.
+
+Teamcenter Connector 2512.1.x is also compatible with Mendix 11. During development and testing, you can do the two stages separately.
+
+### Upgrading from Mendix 10 to Mendix 11 {#upgrade-mendix-11}
+
+This is stage 1. Upgrade your app to Studio Pro 11.12.4 or above. Follow the steps in [Upgrading from Mendix Studio Pro 10 to 11](/refguide/upgrading-from-10-to-11/).
+
+During this stage, update the Marketplace modules of your app to the versions that support Mendix 11. This includes [Community Commons](https://marketplace.mendix.com/link/component/170) and [Encryption](https://marketplace.mendix.com/link/component/1011), which Teamcenter Connector 2606.1.x uses. Keep the `Encryption.EncryptionKey` constant set in each environment. The connector uses it to store SSO secrets and tokens.
 
 ### Teamcenter Connector Migration Process {#teamcenter-connector-migration-process}
 
-Follow these steps in this exact order to ensure a proper migration:
+This is stage 2. Start from the app on Studio Pro 11. Then follow these steps in this exact order:
 
 1. Prepare your environment.
 
-    1. Open your app in Studio Pro 11.12.1 or above.
-    1. Make sure all changes are committed, if using version control, or backed up.
+    1. Open your app in Studio Pro 11.12.4 or above.
+    1. Make sure that all changes are committed, if you use version control, or backed up.
 
-2. Remove the resource files.    
-    In your *Resources* folder, remove the *OperationMapping*, *TeamcenterCommon*, *TeamcenterConnector* folders. The contents of these folders are now in the *TcConnector* folder.
-   
-3. Import Teamcenter Connector 2606.    
-    Download the Teamcenter Connector 2606 from Mendix Marketplace. This now also contains the new version of the extension.
-    {{% alert color="info" %}} The Teamcenter Extension is no longer found under the **Extensions** menu at the top. Instead, it is available as a new service document, similar to a microflow. You can find it by right-clicking a module in your project, selecting **Add other**, then selecting **Teamcenter service**. {{% /alert %}}
+2. Move your own operation mapping files (only if your app has them).    
+    Teamcenter Connector 2606.1.x looks for an operation mapping file in the *resources/TcConnector/OperationMapping* folder. If the file is not there, it looks in the *resources* folder. Version 2512.1.x looked in the *resources/OperationMapping* folder. Move each of your own operation mapping files from *resources/OperationMapping* to *resources/TcConnector/OperationMapping*, with the same relative path. For example, move *resources/OperationMapping/Custom/myOperation.json* to *resources/TcConnector/OperationMapping/Custom/myOperation.json*. Do this before step 3, because step 3 deletes the *OperationMapping* folder.
 
-4. Resolve breaking changes.
+3. Remove the resource files.    
+    In your *resources* folder, remove the *OperationMapping*, *TeamcenterCommon*, and *TeamcenterConnector* folders. The contents of these folders are now in the *TcConnector* folder.
 
-    * For a list of deprecated microflows and Java actions, refer to [Deprecated Microflows and Their Replacements](#deprecated-microflows-and-their-replacements) and [Deprecated Java Actions and Their Replacements](#deprecated-java-actions-and-their-replacements).
-    * Deprecated microflows and Java actions are available in the **internal > deprecated** folder in the **TcConnector** module. These microflows are no longer used by the connector, but you can include them and move them to your own module if required.
-    * Change all `FileType` references to `NamedReference`.
-    * The **Login** microflow no longer returns a Boolean value. **Login** now throws an exception whenever it is unsuccessful.
-    * Microflows that use the `TcSession` entity are deprecated. Do not use the `TcSession` entity in your code. If you want to know if someone is logged in, use `RULE_TeamcenterConfiguration_IsLoggedIn` instead.
-    * For more information, refer to the [Breaking Changes](#breaking-changes) section.
+4. Import Teamcenter Connector 2606.1.x.    
+    Download the latest 2606.1.x version of the [Teamcenter Connector](https://marketplace.mendix.com/link/component/111627). This now also contains the new version of the extension. When the **Import Module** dialog box opens, select **Replace existing module**, select the `TcConnector` module in **Module to replace**, and click **Import**. For details, refer to [Using Marketplace Content](/appstore/use-content/#install).
+{{% alert color="info" %}}The Teamcenter Extension is no longer found under the **Extensions** menu at the top. Instead, it is available as a new service document, similar to a microflow. To find it, right-click a module in your app, select **Add other**, and then select **Teamcenter service**.{{% /alert %}}
 
-5. Update security.
+5. Resolve the breaking changes.    
+    Studio Pro now shows errors where your app uses elements that were removed or changed. Resolve them as follows:
 
-    1. Click **Update Security** in the domain model of the implementing module. This synchronizes the changes coming from `TcConnector`. 
-    1. Make sure that all attributes on persistable entities have read rights. The **Administrator** role now only has access to Teamcenter Configuration, so assign the **User** role to module roles that need entity access.
+    * For the deprecated microflows, Java actions, and entities, refer to [Deprecated Microflows and Their Replacements](#deprecated-microflows-and-their-replacements), [Deprecated Java Actions and Their Replacements](#deprecated-java-actions-and-their-replacements), and [Deprecated Entities](#deprecated-entities).
+    * Deprecated microflows and Java actions are available in the **Internal** > **Deprecated** folder of the `TcConnector` module. The connector no longer uses them, but you can include them and move them to your own module if required.
+    * Several Java actions moved to the internal folder. Call the public microflows that replace them. For the list, refer to [Java Actions Moved to the Internal Folder](#internal-java-actions).
+    * The `Login` Java action no longer returns a Boolean value. It now throws an exception whenever it is unsuccessful. Use the `Login` microflow, and add an error handler.
+    * Microflows that use the `TcSession` entity are deprecated. Do not use the `TcSession` entity in your code. If you want to know if someone is logged in, use `RULE_TeamcenterConfiguration_IsLoggedIn` instead. This rule now takes the configuration name as its parameter.
+    * If you keep the `TeamcenterToolkit` module, change all `FileType` references to `NamedReference`. For details, refer to [Teamcenter Toolkit Migration Process](#teamcenter-toolkit-migration-process).
+    * For the other changes, refer to [Breaking Changes](#breaking-changes).
 
-6. Enable the React client.
+6. Update security.
 
-    1. In your App Settings, go to the **Runtime** tab.
+    1. Click **Update security** in the domain model of the implementing module. This synchronizes the changes that come from the `TcConnector` module.
+    1. Make sure that all attributes on persistable entities have read rights. The **Administrator** module role now only has access to the `TeamcenterConfiguration` entity, so assign the **User** module role to the user roles that need entity access.
+    1. No module role has create or delete rights on the connector entities anymore. Replace buttons on your pages that create or delete connector objects with microflows.
+
+7. Check the environment constants.    
+    Set `TcConnector.Version` to the installed connector version in each environment. The connector sends this value to Teamcenter as its client version. The other constants of the connector, including `SSO_ContextURLPath` and `CONST_Deeplink_Url_Prefix`, did not change.
+{{% alert color="warning" %}}Environments where the app is already deployed keep their current constant values. A new default value in the module does not overwrite them. For Mendix Cloud, refer to the [Constants](/developerportal/deploy/environments-details/#constants) section in *Environment Details*.{{% /alert %}}
+
+8. Check the user provisioning (only if you use Teamcenter SSO or Teamcenter X SSO).    
+    After the SSO login, the connector calls the `CUSTOM_UserProvisioning` microflow to decide which Mendix user gets the Teamcenter session. In version 2606.1.x, `CUSTOM_UserProvisioning` calls `EXAMPLE_UserProvisioningAnonymous` by default. This example is for a login from the login page: it creates or reuses a Mendix user, and a user who is already logged in to the app gets an error. Which default your app had before depends on the version that you upgrade from:
+
+    * Version 2512.1.4 also calls `EXAMPLE_UserProvisioningAnonymous` by default.
+    * Version 2512.1.3 and older call `EXAMPLE_UserProvisioningNamed` by default. This example links the Teamcenter session to the Mendix user who started the login.
+
+    If your users log in to the app first and then start the SSO login, change `CUSTOM_UserProvisioning` to call `EXAMPLE_UserProvisioningNamed` or your own logic. Keep your logic in a microflow in your own module, and only call it from `CUSTOM_UserProvisioning`. Each import of the connector overwrites `CUSTOM_UserProvisioning`, so you must add the call again after each upgrade. For details, refer to [User Provisioning for SSO](/appstore/industry/teamcenter-connector/configuring-connection-2512/#user-provisioning-for-sso).
+
+9. (Optional) Enable the React client.    
+    Teamcenter Connector 2606.1.x is compatible with the React client. The Dojo client is deprecated and will be removed in Mendix 12, so the React client prepares your app for later Mendix upgrades. Widgets that are based on Dojo do not work in the React client. Before you enable the React client, replace these widgets with newer versions or with React-based alternatives. To enable the React client, follow these steps:
+
+    1. In your **App Settings**, go to the **Runtime** tab.
     1. Select **Yes** next to **Use React client**.
-  
+
+    For details, refer to [React Client](/refguide/mendix-client/react/).
+
+10. Test the app.    
+    Test the login for each authentication method that you use, and each Teamcenter operation that your app calls. Pay attention to the [Behavior Changes](#behavior-changes): several actions now throw an error where version 2512.1.x returned `false` or an empty result.
+
 ### Teamcenter Toolkit Migration Process {#teamcenter-toolkit-migration-process}
 
-You can keep the original integrations using both the `TeamcenterToolkit` module and the Teamcenter Connector 2606 module. Since the `TeamcenterToolkit` module and the `TcConnector` module are merged, there are some minor errors that need to be solved in the model. These mainly involve the `BOMLine` entity. Follow these steps:
+You can keep the original integrations by using both the `TeamcenterToolkit` module and the `TcConnector` module of version 2606. Because the `TeamcenterToolkit` module is merged into the `TcConnector` module, there are some minor errors that you need to solve in the model. These mainly involve the `BOMLine` entity. In the Teamcenter Extension, `TeamcenterToolkit.BOMLine` is a specialization of `TcConnector.BOMLine` that adds the `bl_revision`, `BOMLine_BOMLine_Children`, and `BOMLine_BOMLine_Parent` associations. In version 2606, `TcConnector.BOMLine` has these associations itself. Follow these steps:
 
 1. In the `TeamcenterToolkit` module, remove the `BOMLine` entity and start using the `BOMLine` entity in the `TcConnector` module.    
     An easy way to migrate a large number of references is to follow this process:
-    
+
     1. Rename the `BOMLine` item in `TeamcenterToolkit` to `BOMLine2`.
     2. Move `BOMLine2` to the `TcConnector` module.
     3. Remove `BOMLine2`.
-    4. Rename the `BOMLine` item in the `TcConnector` module to `BOMLine2`, then back to `BOMLine`. 
+    4. Rename the `BOMLine` item in the `TcConnector` module to `BOMLine2`, then back to `BOMLine`.
     5. Repeat the process for associations.
+
 2. Map the old `TeamcenterToolkit.BOMLine` BO mappings to `TcConnector.BOMLine`. Follow these steps to do that:
 
-    1. Use **Ctrl+F** to search for `TeamcenterToolkit.BOMLine`. This allows you to see if there are any BO mappings left that reference the `TeamcenterToolkit`.
+    1. Use <kbd>Ctrl</kbd> + <kbd>F</kbd> to search for `TeamcenterToolkit.BOMLine`. This allows you to see if there are any BO mappings left that reference the `TeamcenterToolkit` module.
     2. Replace any remaining references with `TcConnector.BOMLine`.
-3. Verify that everything still works correctly. 
+
+3. Change the `FileType` references to `NamedReference`.    
+    In version 2606, the `AttachDataset_Validate`, `AttachDataset_ValidateInput`, `CreateUploadDataset`, and `CreateUploadDataset_ValidateInput` microflows have a `NamedReference` parameter instead of a `FileType` parameter. `GetFileTypesForDatasetType` is now called `GetNamedReferencesForDatasetType`. Update the calls in your microflows.
+
+4. Verify that everything still works correctly.
+
+The following Toolkit elements do not exist in the `TcConnector` module of version 2606. If your app uses them, keep the `TeamcenterToolkit` module, or regenerate the integration in a Teamcenter service document:
+
+* The pre-configured `CreateBOMWindow_` microflows (for example, `CreateBOMWindow_RevisionRule_VariantRule`) and `BomWindowPropFlagMap_Create`. Use `CreateBOMWindow` or `CreateBOMWindow_ByConfigurationContext` instead.
+* The `ItemRevisionCompoundCreateInput_SetBoName` and `ModelObject_AddToExistingOrNewList` microflows.
+* The `JA_CopyModelObjectToNewCreateInput` and `JA_CreateDatasetSpecialization` Java actions.
 
 ### Migrating to a Teamcenter Service Document {#migrate-to-teamcenter-service-document}
 
 1. Create a Teamcenter service document.
 
-    1. In the module where your Teamcenter integrations are stored, right-click and select **Add others**, then select **Teamcenter service**.
+    1. In the module where your Teamcenter integrations are stored, right-click and select **Add other**, then select **Teamcenter service**.
     1. Give it a name.
 
 2. Reconfigure your connection.
@@ -107,52 +166,95 @@ You can keep the original integrations using both the `TeamcenterToolkit` module
     1. Enter your Teamcenter URL and authentication settings.
     1. Click **Sign In** and sign in to Teamcenter.
 
-3. Recreate your integrations.
+3. Recreate your integrations.    
+    Your existing domain model entities and microflows are still in your app. However, you need to regenerate them by using the new Teamcenter service document to take advantage of the improvements and ensure compatibility with the new connector. To do that, follow these steps:
 
-    Your existing domain model entities and microflows are still in your app. However, you need to regenerate them using the new Teamcenter service document to take advantage of the improvements and ensure compatibility with the new connector. To do that, follow these steps:
-                
     1. In the Teamcenter service, click **+Add integration** and select a journey that matches each of your existing integrations.
     2. Configure the integration the same way as before. The journey types and options are the same.
-    3. Click **Generate** to save and generate the integration. 
+    3. Click **Generate** to save and generate the integration.
     4. Replace the old microflows with the newly generated microflows.
     5. You can use the **Duplicate** feature on the **Integrations** tab to create variations of an integration without reconfiguring them from scratch.
 
-4. Remove the `TeamcenterToolkit` module from your project.
+4. Remove the `TeamcenterToolkit` module from your app.
 
-    1. Before removing the `TeamcenterToolkit` module, commit your work.
-    1. Make sure that the `TeamcenterToolkit` is not used anymore by right-clicking on the `TeamcenterToolkit` module and selecting **Find usages of this module**.
+    1. Before you remove the `TeamcenterToolkit` module, commit your work.
+    1. Make sure that the `TeamcenterToolkit` module is not used anymore: right-click the `TeamcenterToolkit` module and select **Find usages of this module**.
     1. Remove the `TeamcenterToolkit` module.
-        {{% alert color="info" %}} If there are still many resources pointing to the `TeamcenterToolkit`, you can rename the `TeamcenterToolkit` to `TcConnector2`, remove the `TcConnector2`, rename the `TcConnector` to `TcConnector2` and back to `TcConnector`. This trick connects the old resources in the `TeamcenterToolkit` to the new ones in the `TcConnector`. {{% /alert %}}
-    1. Since the `TeamcenterToolkit` module is merged with the `TcConnector` module, all references to the `TeamcenterToolkit` should point to the `TcConnector`. Use **Ctrl+F** to search for *"TeamcenterToolkit."*, and identify any remaining BO mappings that reference the `TeamcenterToolkit`. If there are any, replace them with `TcConnector`.
-    1. Once all the journeys are migrated, you can remove the *TeamcenterExtension* folder from your project's resources folder on the disk.
-    1. Remove the `TeamcenterExtension` module under **Add-ons**. This is the older Teamcenter Extension which is no longer needed since you are using the Teamcenter service document.
+{{% alert color="info" %}}If there are still many resources pointing to the `TeamcenterToolkit` module, you can rename `TeamcenterToolkit` to `TcConnector2`, remove `TcConnector2`, and rename `TcConnector` to `TcConnector2` and back to `TcConnector`. This trick connects the old resources in the `TeamcenterToolkit` module to the new ones in the `TcConnector` module.{{% /alert %}}
+    1. Because the `TeamcenterToolkit` module is merged with the `TcConnector` module, all references to the `TeamcenterToolkit` module should point to the `TcConnector` module. Use <kbd>Ctrl</kbd> + <kbd>F</kbd> to search for `TeamcenterToolkit.`, and identify any remaining BO mappings that reference the `TeamcenterToolkit` module. If there are any, replace them with `TcConnector`.
+    1. When all the journeys are migrated, you can remove the *TeamcenterExtension* folder from the *resources* folder of your app on disk.
+    1. Remove the `TeamcenterExtension` module under **Add-ons**. This is the older Teamcenter Extension, which you no longer need because you use the Teamcenter service document.
 
 5. Test thoroughly.
 
     1. Run each generated microflow against your Teamcenter instance.
     2. Verify that search, create, update, and retrieval operations work as expected.
     3. Test error handling by triggering error conditions (for example, invalid search criteria).
-    4. If you have automated tests, run them to ensure integration behavior is correct.
+    4. If you have automated tests, run them to ensure that the integration behavior is correct.
 
 ## Breaking Changes {#breaking-changes}
 
-The following table lists the breaking changes and the action required for each one:
+The following table lists the changes that can break an app built on version 2512.1.x, and the action required for each one. If a change came with a specific patch, the change says so.
 
 | Area | Change | Action required |
-| --- | --- | --- | 
-| `TeamcenterToolkit` Module | The module was merged into `TcConnector`. The module no longer exists. | Update all references from `TeamcenterToolkit.*` to `TcConnector.*`. |
+| --- | --- | --- |
+| Platform | Teamcenter Connector 2606.1.x requires Studio Pro 11.12.4 or above. | Upgrade the app to Studio Pro 11 first (stage 1). Refer to [Upgrading from Mendix 10 to Mendix 11](#upgrade-mendix-11). |
+| `TeamcenterToolkit` module | The module was merged into `TcConnector`. The module no longer exists. | Update all references from `TeamcenterToolkit.*` to `TcConnector.*`. |
+| Operation mappings | The connector looks for operation mapping files in *resources/TcConnector/OperationMapping* instead of *resources/OperationMapping*. | Move your own operation mapping files, as described in step 2 of [Teamcenter Connector Migration Process](#teamcenter-connector-migration-process). |
 | Entity security | The `Create` and `Delete` rights were removed from all entities. | Remove any UI or microflow logic that relied on client-side `Create`/`Delete`. Use microflows instead. |
-| Input parameter `ConfigName` renamed to `ConfigurationName` | In generated microflows, the input parameter is now called `ConfigurationName` and is optional. | Set the `ConfigurationName` or leave it empty. |
-| Admin role | The **Administrator** no longer has entity access. | Assign the **User** role where needed. |
-| `FileType` / `File Type` | This was renamed to `NamedReference` / `Named Reference`. | Update all references in microflows and mappings. |
-| `CreateBOMWindow_Generic` | This was moved to `TcConnector`, and was updated to use `CreateOrReconfigureBOMWindows`. Pre-configured variants were removed. | Regenerate BOM microflows via the Extension or update manually to use `TcConnector.CreateBOMWindow_Generic`. |
-| `Login` Java action | No longer returns Boolean. Throws exception on failure. | Remove Boolean result handling and wrap in error handler. |
-| `Logout` Java action | Now returns Boolean. | Update callers if return value was previously ignored. |
-| Error messages | Connector no longer shows in-app messages. It throws exceptions instead. | Ensure calling microflows have error handlers. |
+| Admin role | The **Administrator** module role no longer has entity access, except for the `TeamcenterConfiguration` entity. | Assign the **User** module role where needed. |
+| Input parameter `ConfigName` renamed to `ConfigurationName` | In generated microflows, the input parameter is now called `ConfigurationName`, and it is optional. | Set the `ConfigurationName` or leave it empty. |
+| `FileType` / **File Type** | This was renamed to `NamedReference` / **Named Reference** in the microflows that come from the `TeamcenterToolkit` module. | Update all references in microflows and mappings. |
+| `CreateBOMWindow_Generic` | This was moved to `TcConnector`, and was updated to use `CreateOrReConfigureBOMWindows`. The pre-configured variants were removed. Since version 2606.1.0, `CreateBOMWindow_Generic` is internal and no longer in the toolbox. | Regenerate BOM microflows with the Teamcenter service document, or update them manually to use `CreateBOMWindow` or `CreateBOMWindow_ByConfigurationContext`. |
+| `Login` and `LoginSSO` Java actions | They no longer return a Boolean value. They throw an exception on failure. They moved to the internal folder. `LoginSSO` no longer has the `TcSession` parameter. | Use the `Login` microflow. Remove the Boolean result handling, and add an error handler. |
+| `Logout` Java action | It moved to the internal folder. It still returns a Boolean value: `false` means that the logout call to Teamcenter failed. The Mendix user is logged out from Teamcenter in both cases. | Use the `Logout` microflow. |
+| Java actions | Several Java actions moved to the internal folder and are no longer in the toolbox. | Use the public microflows that replace them. Refer to [Java Actions Moved to the Internal Folder](#internal-java-actions). |
+| Error messages | The connector no longer shows in-app messages. It throws exceptions instead. | Make sure that the calling microflows have error handlers. |
+| `RULE_TeamcenterConfiguration_IsLoggedIn` | The rule now takes the configuration name (`ConfigurationName`, a String) instead of a `TeamcenterConfiguration` object. Since version 2606.0.1, the parameter is required. | Update every call of the rule. |
+| `Credentials` entity | The `LastError` attribute was removed. The `descrimator` attribute is now called `discriminator`. | Remove `LastError` from your login pages and microflows. Show the error from your error handler instead. |
+| `GetAllTasks` | Since version 2606.1.0, the `GetAllTasks` Java action takes an `EPMJob` object as input. The `GetAllTasksInput` entity and the `process` association were removed. The Java action moved to the internal folder. | Use the `GetAllTasks` microflow or `EPMJob_GetAllTasks` with the `EPMJob` object. |
+| `CreateWorkflow` | Since version 2606.1.0, the `workflowRootTask` association was removed, and the `CreateWorkflow` Java action moved to the internal folder. | Use the `workflowTask` association. Use the `CreateWorkflow` microflow or `ItemRevision_SubmitToWorkflow`. |
+
+### Security Changes
+
+| Area | Change | Action required |
+| --- | --- | --- |
+| Entity access | All access rules of the connector entities lost the create and delete rights. The **Administrator** module role only has access to the `TeamcenterConfiguration` entity. | Click **Update security**. Assign the **User** module role to the user roles that use Teamcenter data. |
+| `GetBlankCredential`, `Login`, `Logout` (microflows) | Only the **User** module role can run them. | Assign the **User** module role to the user roles that log in to Teamcenter. |
+| `TcConnector.TCSSO` (published REST service) | The service has a new anonymous resource, `/rest/tcsso/v1/validate-session`. It returns whether the current session is signed in to Teamcenter. | Include this path in your security review. |
+
+## Data Migration {#data-migration}
+
+No data migration is needed. The persistent entities of the connector keep their attributes, so the stored Teamcenter configurations, sessions, and tokens keep their values. The only change to the persistent data is the new `Discriminator` attribute of the `SSOCallbackHelper` entity, which the connector uses during the SSO login. The entities of the `TeamcenterToolkit` module and the deprecated entities are non-persistent.
+
+Some attributes of non-persistent entities have a new length, which matches the Teamcenter default:
+
+| Entity | Attribute | Length in 2512.1.x | Length in 2606.1.x |
+| --- | --- | --- | --- |
+| `BOMLine` | `bl_plmxml_abs_xform` | 1000 | 300 |
+| `BOMLine` | `bl_quantity` | 200 | 24 |
+| `BOMLine` | `bl_rev_object_name` | 200 | 128 |
+| `ReviseItemRevision` | `item_revision_id` | 200 | 32 |
+| `User` | `userid` | 200 | 32 |
+| `WorkspaceObject` | `checked_out` | 200 | 32 |
+| `EPMTask` | `job_name` | 200 | 128 |
+| `PerformActionInput` | `comments` | 200 | 4000 |
+
+## Behavior Changes {#behavior-changes}
+
+These changes do not cause errors in Studio Pro, but they change how the app behaves at runtime:
+
+| Area | Change | Action required |
+| --- | --- | --- |
+| Configuration name | When you leave the configuration name empty, the connector uses the single active Teamcenter configuration. If there is no active configuration or more than one, the connector now throws an exception. Version 2512.1.x returned an empty result. The connector also throws an exception when no configuration has the name that you pass. | Add error handlers around the connector calls. If more than one configuration is active, pass the configuration name. |
+| `CreateWorkflow` | Since version 2606.1.0, the connector checks the input more strictly. The process template, process name, and workflow owner must be set, and the number of attachments must match the number of relation types. | Set these values before the call. |
+| SSO user provisioning | The default of `CUSTOM_UserProvisioning` depends on the version. Version 2606.1.x calls `EXAMPLE_UserProvisioningAnonymous`. Version 2512.1.3 and older called `EXAMPLE_UserProvisioningNamed`. | Check the user provisioning, as described in step 8 of [Teamcenter Connector Migration Process](#teamcenter-connector-migration-process). |
+| Business object mappings | Since version 2606.1.0, the connector has entities for more Teamcenter business object types, for example `Signoff`, `Profile`, and `EPMSignoffProfile`. Teamcenter objects of these types can now map to these entities instead of a more general entity. | Retest the integrations that return these Teamcenter types. |
+| Property policies | Since version 2606.1.0, the connector has associations for the Teamcenter properties `Fnd0EPMSignoff`, `root_reference_attachments`, `signoff_profiles`, and `user_all_signoffs`. If your app has its own associations for these properties, the same mechanism as in [Related Objects Returned Without Properties](#empty-bvr-properties) can apply. | Retest the integrations that use these properties. |
 
 ## Deprecated Microflows and Their Replacements {#deprecated-microflows-and-their-replacements}
 
-These microflows still exist in the deprecated folder, but should no longer be used. Replace them with the recommended alternatives:
+These microflows still exist in the **Internal** > **Deprecated** folder, but you should no longer use them. Replace them with the recommended alternatives:
 
 | Deprecated | Replacement |
 | --- | --- |
@@ -163,33 +265,61 @@ These microflows still exist in the deprecated folder, but should no longer be u
 | `ExecuteLogout` | `Logout` microflow |
 | `HandleActiveConfigErrors` | No replacement |
 | `HandleServiceErrors` | No replacement |
-| `RetrieveConfigNameFromSingleActiveConfiguration` | Use `empty` for the `configurationName` parameter in Java actions. Java actions now handle active configuration in the Java code. |
+| `RetrieveConfigNameFromSingleActiveConfiguration` | Use `empty` for the `configurationName` parameter in Java actions. Java actions now handle the active configuration in the Java code. |
 | `RetrieveHttpHeaderList` | No replacement |
 | `RetrieveTcSessionBasedOnConfigName` | No replacement. `TcSession` should not be manually consumed. It is automatically handled by the `TcConnector` module. |
-| `RetrieveTeamcenterConifgurationByName` | Use `empty` for the `configurationName` parameter in Java actions. Java actions now handle active configuration in the Java code. |
+| `RetrieveTeamcenterConifgurationByName` | Use `empty` for the `configurationName` parameter in Java actions. Java actions now handle the active configuration in the Java code. |
 | `RetrieveTeamcenterConifgurationFromTcSession` | No replacement. `TcSession` should not be manually consumed. It is automatically handled by the `TcConnector` module. |
 | `ShowPartialErrors` | No replacement |
 | `UpdateSession` | No replacement |
 
 ## Deprecated Java Actions and Their Replacements {#deprecated-java-actions-and-their-replacements}
 
-These Java actions still exist in the deprecated folder, but should no longer be used. Replace them with the recommended alternatives:
+These Java actions still exist in the **Internal** > **Deprecated** folder, but you should no longer use them. Replace them with the recommended alternatives:
 
 | Java Action | Replacement |
 | --- | --- |
-| `PerformAction` | `PerformAction3` |
-| `GetWorkflowTemplates` | `GetWorkflowTemplates2` |
+| `PerformAction` | `PerformAction3` microflow |
+| `GetWorkflowTemplates` | `GetWorkflowTemplates` microflow |
 | `CreateBOMWindows` | `CreateOrReConfigureBOMWindows` |
-| `CreateBOMWindows2` | `CreateOrReConfigureBOMWindows`	|
+| `CreateBOMWindows2` | `CreateOrReConfigureBOMWindows` |
 | `WhereUsed` | `WhereUsed2` |
-| `ExpandPSOneLevel` | `ExpandPSOneLevel2`	|
-| `GetTcSessionInfo` | `GetTcSessionInformation`	|
+| `ExpandPSOneLevel` | `ExpandPSOneLevel2` |
+| `GetTcSessionInfo` | `GetTcSessionInformation` microflow |
 | `GetItemFromId` | `GetItemAndRelatedObjects` |
 | `RetrieveCookie` | No replacement |
+| `FindUsersTasks` (since version 2606.1.0) | `TaskInboxList_GetSubscribedForCurrentTeamcenterUser`, `TaskInbox_RetrieveTasksToPerform`, or `TaskInbox_RetrieveTasksToTrack` microflow |
 
-## Deprecated Entities
+The `PerformAction3`, `GetWorkflowTemplates2`, and `GetTcSessionInformation` Java actions moved to the internal folder. Use the microflows in the table instead.
 
-The following entities have been deprecated. To indicate this, the entities have been renamed with an underscore prefix:
+## Java Actions Moved to the Internal Folder {#internal-java-actions}
+
+The following Java actions moved to the internal folder and are no longer in the toolbox. Each one has a public microflow in the **Published** > **Operations** folder, which is in the toolbox in the **Teamcenter Connector - Operations** category. Call the microflow instead of the Java action:
+
+| Java action | Microflow to use |
+| --- | --- |
+| `CreateWorkflow` | `CreateWorkflow` |
+| `GetAllTasks` | `GetAllTasks` |
+| `GetAvailableDatasetTypes` | `GetAvailableDatasetTypes` |
+| `GetFileTypesForDatasetType` | `GetNamedReferencesForDatasetType` |
+| `GetImanFiles` | `GetImanFilesForDataset` |
+| `GetProperties` | `GetPropertiesForModelObjectList` |
+| `GetRevisionRules` | `GetRevisionRules` |
+| `GetTcSessionInformation` | `GetTcSessionInformation` |
+| `GetVariantRule` | `GetVariantRules` |
+| `GetWorkflowTemplates2` | `GetWorkflowTemplates` |
+| `Login` | `Login` |
+| `Logout` | `Logout` |
+| `PerformAction3` | `PerformAction3` |
+| `PerformGeneralQuerySearchAW` | `PerformGeneralSearch` |
+| `SetProperties` | `UpdateObject` |
+| `UploadFiles` | `CreateUploadDataset` |
+
+The `LoginSSO` Java action also moved to the internal folder. The connector calls it during the SSO login. It has no public microflow.
+
+## Deprecated Entities {#deprecated-entities}
+
+The following entities and association have been deprecated. To indicate this, they have been renamed with an underscore prefix:
 
 * `CreateBomWindowInput`
 * `CreateBomWindowInput_CreateBomWindowResponse`
@@ -205,9 +335,47 @@ The following entities have been deprecated. To indicate this, the entities have
 * `WhereUsedInput`
 * `WhereUsedResponseInfo`
 
+The deprecated Java actions use these entities. The `FileDownloadType` enumeration is deprecated too.
+
+Since version 2606.1.0, the `task` association is deprecated. When you use `PerformAction3`, use the `actionableObject` association of `PerformActionInput` to add your task object.
+
 ## Automatically Migrated Items
 
 The following items are automatically migrated and do not need to be rebuilt:
 
 * Domain model – Entities and associations generated by the previous Extension remain in your module. They are part of your app, so they do not disappear during the migration.
 * Microflows – Generated microflows remain in your app. Only those affected by specific breaking changes, such as input entity naming or Toolkit module references, need to be regenerated or updated.
+
+## New Elements
+
+Version 2606 adds microflows for Teamcenter workflows, signoffs, and task inboxes in the toolbox category **Teamcenter Connector - Implementations**. For details, refer to [Teamcenter Workflow Integration](/appstore/industry/teamcenter-connector/unified-teamcenter-connector-workflow-integration/).
+
+The `Login` and `LoginSSO` Java actions and the `/rest/tcsso/v1/login` resource have an optional session discriminator. With it, a Mendix app that is embedded in Teamcenter Active Workspace can reuse the Teamcenter session of Active Workspace. When you leave it empty, the login works as before.
+
+## Known Issues {#known-issues}
+
+### Related Objects Returned Without Properties {#empty-bvr-properties}
+
+This issue also occurs in version 2512.1.x.
+
+`GetProperties` can return related objects without properties, and without an error, when both of these conditions are true:
+
+* Your app has its own association for a Teamcenter property for which the connector also has an association: `structure_revisions`, `bl_revision`, `top_line`, or `revision_rule`.
+* The business object mapping maps the Teamcenter type to an entity of your app that is a specialization of `TcConnector.ModelObject`, and not of the matching connector entity (for example, `TcConnector.PSBOMViewRevision`).
+
+The connector then requests the same property twice from Teamcenter, and the request without properties wins. The Teamcenter response contains the related object with an empty `props` object. This is confirmed for `structure_revisions` with BOM view revisions. The other three properties use the same mechanism.
+
+Use one of these workarounds:
+
+* Change your entity, so that it is a specialization of the matching connector entity, for example `TcConnector.PSBOMViewRevision`.
+* Call `GetProperties` again, with only the related objects as input.
+
+### English Locale with SSO {#english-locale}
+
+This issue also occurs in version 2512.1.x.
+
+With Teamcenter SSO and Teamcenter X SSO, the Teamcenter session always uses the `en_US` locale. A login with credentials uses the language of the Mendix user.
+
+## Next Steps
+
+To create new integrations with the Teamcenter service document, refer to [Getting Started with Teamcenter Connector 2606](/appstore/industry/teamcenter-connector/unified-teamcenter-connector-getting-started/).

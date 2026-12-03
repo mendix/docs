@@ -37,7 +37,7 @@ The **Upload to Version Control Server** option uploads a local app to a new or 
 
 ## Manage Branch Lines
 
-The **Manage Branch Lines** option allows you to manage branch lines on the version control server that can be used to develop functionality separately from the main line. For more information on the Branch Line Manager and creating a new branch line, see [Branch Line Manager](/refguide/branch-line-manager-dialog/) and [Create Branch Line](/refguide/create-branch-line-dialog/). 
+The **Manage Branch Lines** option opens the [Branches pane](/refguide/branches-pane/), where you can manage branch lines on the version control server that can be used to develop functionality separately from the main line. For more information, see [Branches Pane](/refguide/branches-pane/).
 
 ## Merge Changes Here {#merge-changes-here}
 

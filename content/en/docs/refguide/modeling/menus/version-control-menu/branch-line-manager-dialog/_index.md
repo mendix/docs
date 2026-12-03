@@ -1,10 +1,16 @@
 ---
 title: "Branch Line Manager"
 url: /refguide/branch-line-manager-dialog/
+description: "Describes the Branch Line Manager dialog box, which the Branches pane replaces from Studio Pro 11.18."
 weight: 80
+toc_hide: true
 ---
 
 ## Introduction
+
+{{% alert color="info" %}}
+From Studio Pro 11.18, the [Branches pane](/refguide/branches-pane/) replaces the **Branch Line Manager**. This page applies to earlier versions.
+{{% /alert %}}
 
 The **Branch Line Manager** is used to manage the [branch lines](/refguide/version-control/glossary/#branches) of an app that are stored on a version control server. You can create or delete branch lines for your app, and you can change the branch line that you are working on.
 

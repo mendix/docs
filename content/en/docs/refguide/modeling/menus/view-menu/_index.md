@@ -55,6 +55,10 @@ The [App Explorer](/refguide/app-explorer/) pane displays the complete structure
 
 For details on this virtual AI assistant, see [Best Practice Recommender](/refguide/best-practice-recommender/).
 
+### Branches
+
+For version control-enabled apps, the [Branches pane](/refguide/branches-pane/) lists the branches of your app. You can create, delete, and switch branches from here.
+
 ### Call Hierarchy
 
 The **Call Hierarchy** pane displays the call hierarchy of a document (for example, a page, a microflow, or a nanoflow). This pane helps you understand the application connections and visualize both incoming and outgoing calls. For more information, see [Call Hierarchy Pane](/refguide/call-hierarchy-pane/). 

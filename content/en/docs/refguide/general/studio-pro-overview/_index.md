@@ -90,7 +90,7 @@ At the bottom of the Studio Pro main window pane is a status bar:
 
 On the left is the current status of your app.
 
-On the right are the version control buttons (branch status, incoming commits, outgoing commits). You can use these buttons to open the **Branch Line Manager**, as well as your commit history. For more information, see [Version Control](/refguide/version-control/).
+On the right are the version control buttons (branch status, incoming commits, outgoing commits). You can use these buttons to open the [Branches pane](/refguide/branches-pane/), as well as your commit history. For more information, see [Version Control](/refguide/version-control/).
 
 Next to version control is the currently selected language. If you have set up multiple languages in your app, you can use the drop-down to change the language you are currently using. For more information, see [Language Menu](/refguide/translatable-texts/).
 

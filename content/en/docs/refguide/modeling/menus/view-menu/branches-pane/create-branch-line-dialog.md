@@ -1,26 +1,29 @@
 ---
 title: "Create Branch Line"
 url: /refguide/create-branch-line-dialog/
+description: "Describes the settings in the Create Branch Line dialog box, which you use to create a branch line from the Branches pane."
 weight: 10
 ---
 
 ## Introduction
 
-Use the **Create Branch Line** dialog box to create a new [branch line](/refguide/version-control/glossary/#branches) via the **Branch Line Manager**:
+Use the **Create Branch Line** dialog box to create a new [branch line](/refguide/version-control/glossary/#branches) from the [Branches pane](/refguide/branches-pane/):
 
-{{< figure src="/attachments/refguide/modeling/menus/version-control-menu/branch-line-manager-dialog/create-branch-line-dialog/create-branch-line.png" class="no-border" width="550" >}}
+{{< figure src="/attachments/refguide/modeling/menus/version-control-menu/branch-line-manager-dialog/create-branch-line-dialog/create-branch-line.png" alt="Create Branch Line dialog box" class="no-border" width="550" >}}
 
-To view the **Create Branch Line** dialog box, do the following:
+To open the **Create Branch Line** dialog box, do the following:
 
-1. Open **Version Control** > **Manage Branch Lines**.
+1. Open the **Branches** pane by selecting **View** > **Branches**.
+2. Select a branch in the grid.
+3. Click **Create**, or right-click the branch and select **Create**.
 
-2. In the **Branch Line Manager**, click **New**. 
+After you create the branch line, Studio Pro asks whether you want to switch to it.
 
-    {{% alert color="info" %}}You can only create a new branch for Git when it is the current checked-out and open app, otherwise the **New** button is disabled.{{% /alert %}}
+{{% alert color="info" %}}
+In Studio Pro versions before 11.18, you open this dialog box from the **Branch Line Manager** instead. Select **Version Control** > **Manage Branch Lines**, and then click **New**. For Git, you can only create a new branch line when it is the current checked-out and open app. Otherwise, the **New** button is disabled.
+{{% /alert %}}
 
-The **Create Branch Line** dialog box is displayed.
-
-For more information on how to manage branch lines, see [Branch Line Manager](/refguide/branch-line-manager-dialog/). For information on the version control, see [Version Control](/refguide/version-control/). 
+For information on version control, see [Version Control](/refguide/version-control/).
 
 ## Create Branch From
 
@@ -62,4 +65,5 @@ Since branch line names must be unique, this option shows the existing branch li
 
 ## Read More
 
+* [Branches Pane](/refguide/branches-pane/)
 * [Version Control](/refguide/version-control/)

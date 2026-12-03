@@ -31,7 +31,10 @@ Bring your own agent (BYO Agent) lets you use an external AI agent, such as an A
 
 You can bring your own agent in the following ways:
 
-* Run the agent in the Studio Pro terminal – In Studio Pro 11.18 and above, open the terminal with **View** > **Terminal** and start your agent there. Studio Pro connects the agent to the app that is open through the Studio Pro MCP Server, so you do not have to configure the connection yourself. The MCP Server must be enabled. This is the recommended way. For more information, see the [Running an Agent in the Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) section of *Studio Pro MCP Server*.
+* Run the agent in the Studio Pro terminal – In Studio Pro 11.18 and above, open the terminal with **View** > **Terminal** and start your agent there. 
+
+    Studio Pro connects the agent to the app that is open through the Studio Pro MCP Server, so you do not have to configure the connection yourself. The MCP Server must be enabled. This is the recommended way. For more information, see the [Running an Agent in the Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) section of *Studio Pro MCP Server*.
+    
 * Connect an agent that runs outside Studio Pro – Enable the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) and connect your agent to it. Use this option when your agent does not run in a terminal, for example, an agent in your IDE.
 
 {{% alert type="info" %}}

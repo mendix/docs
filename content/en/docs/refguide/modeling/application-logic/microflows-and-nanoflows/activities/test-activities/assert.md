@@ -75,5 +75,5 @@ A failed Assert activity must always stop the testflow, so that the test fails. 
 ## Read More
 
 * [Testflows](/refguide/testflows/)
-* [Testing Activities](/refguide/testing-activities/)
+* [Test Activities](/refguide/test-activities/)
 * [Error Handling in Microflows](/refguide/error-handling-in-microflows/)

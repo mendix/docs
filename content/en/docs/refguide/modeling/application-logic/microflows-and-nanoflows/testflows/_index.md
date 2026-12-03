@@ -10,11 +10,13 @@ beta: true
 
 ## Introduction
 
-A testflow is a document that tests the logic of your app. You build a testflow in the same way as a [microflow](/refguide/microflows/): you add activities, decisions, and loops, and you connect them with sequence flows. In addition, a testflow can contain Assert activities, which check whether the result of your logic is what you expect.
+A testflow is a document that tests the logic of your app. You build a testflow in the same way as a [microflow](/refguide/microflows/): you add activities and connect them with sequence flows. In addition, a testflow can contain Assert activities, which check whether the result of your logic is what you expect.
 
 You run testflows from the **Test Runner** pane in Studio Pro. A testflow passes when all of its Assert activities pass. It fails as soon as an Assert activity fails or another error occurs.
 
+{{% alert color="info" %}}
 Testflows are available in Studio Pro 11.18 and above.
+{{% /alert %}}
 
 ## Creating a Testflow {#create}
 
@@ -32,13 +34,13 @@ For naming conventions for testflows, see the [Testflows](/refguide/naming-conve
 
 A testflow can contain the same elements as a microflow, with the following differences:
 
-* A testflow can contain [testing activities](/refguide/activities/#testing-activities), such as the Assert activity. Testing activities are only available in testflows.
+* A testflow can contain [test activities](/refguide/activities/#test-activities), such as the Assert activity. Test activities are only available in testflows.
 * A testflow cannot have [parameters](/refguide/parameter/).
 * A testflow does not return a value. The result of a testflow is determined by its Assert activities.
 
-If a testflow contains an element that is not allowed, Studio Pro shows a consistency error.
+For information on the consistency errors that Studio Pro shows for testflows, see the [Testflows](/refguide/consistency-errors/#testflows) section in *Consistency Errors*.
 
-Because Studio Pro runs testflows from the **Test Runner** pane, a testflow does not need to be called from other parts of your app. Studio Pro does not report testflows as unused documents.
+Because Studio Pro runs testflows from the **Test Runner** pane, a testflow cannot be called from other parts of your app. Studio Pro does not report testflows as unused documents.
 
 ## Checking Results with the Assert Activity {#assert}
 
@@ -52,7 +54,13 @@ You run testflows from the [Test Runner](/refguide/test-runner/) pane. To open t
 
 You can run all testflows in your app, or only the testflows and modules you select. Studio Pro runs the testflows one at a time. Each testflow runs in a dedicated runtime with its own in-memory database, so testflows do not affect each other or the data of your app. If your app is running locally, Studio Pro asks you to confirm before it stops the app to run the tests.
 
+Shared logic, such as the preparation of test data, can be run through a shared [sub-microflow](/refguide/extracting-and-using-sub-microflows/) that you call from each testflow.
+
 Testflows run without a user session, as the system user.
+
+{{% alert color="info" %}}
+Testing with entity access is not available yet. Because testflows run as the system user, you cannot test the behavior of microflows that depend on the current user, such as microflows that use [Apply entity access](/refguide/microflow/#apply-entity-access).
+{{% /alert %}}
 
 {{% alert color="info" %}}
 Running testflows does not run the microflows that you set on the [Runtime tab](/refguide/runtime-tab/) of the app settings for [After startup](/refguide/runtime-tab/#after-startup), [Before shutdown](/refguide/runtime-tab/#before-shutdown), and [Health check](/refguide/runtime-tab/#health-check). To test one of these microflows, call it from your testflow directly.
@@ -63,7 +71,7 @@ Running testflows does not run the microflows that you set on the [Runtime tab](
 Follow these best practices when you create testflows:
 
 * Keep logic out of your tests. A test that contains complex logic can contain errors itself, and it is harder to understand.
-* Start with many small tests and only a few tests that cover a full business flow.
+* Start by testing parts of your app separately (unit tests) before running tests that cover a full business flow.
 * Avoid testing large expressions in a single [Assert](/refguide/assert/) activity. When a large expression fails, it is difficult to find the cause. Instead, break the expression up into multiple Assert activities.
 
 ## Pipelines and Deployment {#pipelines-deployment}

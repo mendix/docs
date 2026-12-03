@@ -139,15 +139,15 @@ Would produce the following button and SVG:
 
 {{< figure src="/attachments/refguide/mobile/native-mobile/native-svg/blue-svg.png" alt="blue svg" class="no-border" >}}
 
-### Example: Resizing and Recoloring a Logo {#logo-example}
+### Resizing and Recoloring a Logo {#logo-example}
 
-This example shows the same logo SVG at two sizes and in two colors, using the **Image** widget.
+This example shows the same logo SVG at two sizes and in two colors, using the **Image** widget:
 
 1. Open the logo SVG in a text editor and prepare it:
-    * Make sure the root `<svg>` element has a `viewBox`.
-    * Remove the `fill` attributes from the elements you want to recolor, and from the root `<svg>` element.
+    1. Make sure the root `<svg>` element has a `viewBox`.
+    1. Remove the `fill` attributes from the elements you want to recolor, and from the root `<svg>` element.
 
-    After these changes, the SVG looks like this:
+    * After these changes, the SVG looks like this:
 
     ```svg
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30">
@@ -179,7 +179,7 @@ This example shows the same logo SVG at two sizes and in two colors, using the *
     ```
 
 1. Set the **Class** property of the first **Image** widget to `logoSmall`, and of the second one to `logoLarge`.
-1. Run the app and open the page in the Make It Native app. The first logo is shown at 100 × 30 in dark blue, and the second one at 300 × 90 in bright blue. Both stay sharp, because the SVG is scaled instead of stretched as a bitmap.
+1. Run the app and open the page in the Make It Native app. The first logo is shown at 100 × 30 in dark blue, and the second one at 300 × 90 in bright blue. Both stay sharp, because the SVG is scaled instead of stretched as a bitmap:
 
 {{< figure src="/attachments/refguide/mobile/native-mobile/native-svg/logo-example.png" alt="The same SVG shown at 100 × 30 in dark blue and at 300 × 90 in bright blue" max-width="60%" >}}
 

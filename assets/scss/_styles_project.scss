@@ -678,6 +678,13 @@ img {
     --bs-table-striped-bg: #{$main-deep-blue-800};
 }
 
+// Dark mode: inline code background. Scoped under .td-content so it outranks the base inline code rule.
+.theme-dark .td-content {
+    p code, li code, table code {
+        background-color:$light;
+    }
+}
+
   // Responsive tables
   //
   // Generate series of `.table-responsive-*` classes for configuring the screen

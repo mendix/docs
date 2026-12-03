@@ -39,13 +39,13 @@ Mendix suggests manually removing these elements from your SVGs, or using the to
 
 ### Sizing SVGs {#sizing}
 
-On native pages, images are shown with the **Image** widget, which is part of the [Native Mobile Resources](/appstore/modules/native-mobile-resources/) module. The widget shows an SVG at its default size, which comes from the attributes on the root `<svg>` element:
+On native pages, images are shown with the **Image** widget, which is part of the [Native Mobile Resources](/appstore/modules/native-mobile-resources/) module. The widget shows an SVG at its default size, which comes from the attributes on the root `<svg>` element. Here is how **Image** widget sizing is governed:
 
 * If the SVG has both `width` and `height`, those values are used.
 * If the SVG has only one of them, the other is calculated from the aspect ratio of the `viewBox`.
 * If the SVG has neither, the width and height of the `viewBox` are used.
 
-If the root `<svg>` element has neither a `viewBox` nor `width` and `height`, the widget cannot determine the size of the SVG and does not show it. Always include a `viewBox`.
+If the root `<svg>` element lacks`viewBox`, `width`, and `height`, the widget cannot determine the size of the SVG and does not show it. Thus, at minimum, always include a `viewBox`.
 
 If the root `<svg>` element has `width` and `height` as well as a `viewBox`, make sure they have the same values as the width and height of the `viewBox`, or remove `width` and `height`. Otherwise, the drawing is shown at the size of the `viewBox` in the top-left corner of the image, instead of filling it.
 
@@ -77,11 +77,13 @@ When you size an SVG with a class, follow these guidelines:
 * Set both `width` and `height` as numbers. If you set only one of them, the SVG keeps its default size. Percentage values, such as `"50%"`, are not supported.
 * Use the same aspect ratio as the default size of the SVG. For the example SVG above, 200 × 60 works as expected. If the aspect ratio is different, the image can take up the full width of its container instead of the width you set.
 
-{{% alert color="info" %}}Apps created in older versions of Studio Pro can still contain the [Static Image](/refguide/image/) widget. Its **Width** and **Height** properties are not supported on native mobile pages. You can convert it to an **Image** widget through the context menu of the widget.{{% /alert %}}
+{{% alert color="info" %}}
+Apps created in older versions of Studio Pro can still contain the [Static Image](/refguide/image/) widget. Its **Width** and **Height** properties are not supported on native mobile pages. You can convert it to an **Image** widget through the context menu of the widget.
+{{% /alert %}}
 
 #### Icons {#sizing-icons}
 
-SVG icons in buttons and bottom bar items are always drawn as a square. Set their size with the `size` property of the `icon` element, for example `icon: { size: 24 }`. For more information, see the [Action Button](/refguide/mobile/designing-mobile-user-interfaces/widget-styling-guide/#action-button) section of *Widget Styling Guide*.
+SVG icons in buttons and bottom bar items are always drawn as squares. Set their size with the `size` property of the `icon` element, for example `icon: { size: 24 }`. For more information, see the [Action Button](/refguide/mobile/designing-mobile-user-interfaces/widget-styling-guide/#action-button) section of *Widget Styling Guide*.
 
 ### Styling SVGs {#styling}
 

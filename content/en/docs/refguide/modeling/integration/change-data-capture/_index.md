@@ -9,7 +9,7 @@ description: "Describes Change Data Capture (CDC) services in Studio Pro, which 
 
 {{% alert color="warning" %}} This feature is in beta. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
 
-Change Data Capture (CDC) lets you stream domain model data out of a Mendix app in near real time. When objects in a tracked entity are created, updated, or deleted, the Mendix Runtime captures those changes and publishes them as events to a [Kafka topic](link to Kafka topic in Kafka Concept). Downstream systems, such as data warehouses or analytics pipelines, can then consume the stream without polling the Mendix database.
+Change Data Capture (CDC) lets you stream domain model data out of a Mendix app in near real time. When objects in a tracked entity are created, updated, or deleted, the Mendix Runtime captures those changes and publishes them as events to a [Kafka topic](/refguide/kafka-concepts/#topic). Downstream systems, such as data warehouses or analytics pipelines, can then consume the stream without polling the Mendix database.
 
 CDC is intended for developers who need to move Mendix domain model data to external data stores, such as a data warehouse, data lake, or blob storage.
 
@@ -17,13 +17,13 @@ CDC is intended for developers who need to move Mendix domain model data to exte
 
 A CDC service document in Studio Pro defines which entities the Mendix Runtime should track. On deployment, each tracked entity gets its own Kafka topic. When an object creation, update, or deletion is committed, the Runtime publishes a CDC event to that entity's topic.
 
-At startup, CDC checks whether a tracked entity have a new topic, thus it needs a snapshot. A snapshot populates the topic with the entity's current data as read events. For more information, see the [Revisions](/refguide/published-cdc-services/#revisions) section of *Published CDC Services* and [Snapshot Settings](#snapshot-settings).
+At startup, CDC checks whether a tracked entity has a [new topic](/refguide/published-cdc-services/#topic). If it does, the entity needs a snapshot. A snapshot populates the topic with the entity's current data as read events. For more information, see the [Revisions](/refguide/published-cdc-services/#revisions) section of *Published CDC Services* and [Snapshot Settings](#snapshot-settings).
 
 To publish a CDC event, the Runtime creates a [Kafka record](/refguide/kafka-concepts/#record-event-and-message) and submits it to the producer, the Kafka client responsible for sending records to Kafka. The record specifies the [topic for the tracked entity](/refguide/published-cdc-services/#topic) and carries the object ID as the key and the event as the JSON value.
 
-The Runtime processes CDC events in [groups](/refguide/kafka-concepts/#cdc-event-groups). The producer maps each record from the group to a target partition and combine these records for the same partition into a [Kafka record batch](/refguide/kafka-concepts/#kafka-record-batch). If the Runtime closes the producer after an error, it creates a producer replacement as needed.
+The Runtime processes CDC events in [groups](/refguide/kafka-concepts/#cdc-event-groups), and the producer sends the resulting records to the topic's partitions in [Kafka record batches](/refguide/kafka-concepts/#kafka-record-batch). If the Runtime closes the producer after an error, it creates a replacement when needed.
 
-The Kafka cluster, either a [Mendix Event Broker](/appstore/services/event-broker/) or Bring Your Own Kafka cluster, receives these records. For connection settings, see [Kafka Connection Settings](#kafka-connection-settings). For more information about clusters, topics, and partitions, see [Kafka Concepts](/refguide/kafka-concepts/).
+The Kafka cluster, either the [Mendix Event Broker](/appstore/services/event-broker/) or a Bring Your Own Kafka (BYOK) cluster, receives these records. For connection settings, see [Kafka Connection Settings](#kafka-connection-settings). For more information about clusters, topics, and partitions, see [Kafka Concepts](/refguide/kafka-concepts/).
 
 After deployment, configure an [Event Broker Bridge](/appstore/services/event-broker-bridges/) in the Event Broker Manager to route the stream to a destination such as Azure Blob Storage or AWS S3.
 
@@ -34,7 +34,7 @@ Change Data Capture is not available for Free Apps. A licensed Mendix Cloud envi
 {{% /alert %}}
 
 * A licensed Mendix Cloud environment
-* A [Mendix Event Broker](/appstore/services/event-broker/) license, or a Bring Your Own Kafka (BYOK) cluster configured as described in [Mendix Event Broker](/appstore/services/event-broker/)
+* A [Mendix Event Broker](/appstore/services/event-broker/) license, or a BYOK cluster configured as described in [Mendix Event Broker](/appstore/services/event-broker/)
 * An [Event Broker Bridge](/appstore/services/event-broker-bridges/) configured in the Event Broker Manager if you want to route CDC events to external storage
 
 ## Setting Up Change Data Capture
@@ -109,7 +109,7 @@ For an unauthenticated plaintext connection, leave the credentials empty and rem
 
 ### Active-Producer Election {#active-producer-election}
 
-This section applies only to app that support multi instances setup. If your app runs a single instance, leave these settings unset.
+This section applies only to apps that run in a multi-instance setup, which means more than one instance of the same app. If your app runs a single instance, leave these settings unset.
 
 In a horizontally scaled deployment, multiple app instances could publish the same CDC events to the same Kafka topics, resulting in duplicates. CDC active-producer election prevents this by selecting a single Mendix app instance to publish events at a time. It does not select the Kafka broker that leads a partition.
 
@@ -133,7 +133,7 @@ If any of these settings is missing, the election does not run and each instance
 
 #### Example for BYOK {#active-producer-election-example}
 
-The following values suit an app that runs two or more instances. Use the same values on every instance of the app:
+The following values suit an app in a multi-instance setup. Use the same values on every instance of the app:
 
 | Name | Example Value |
 | --- | --- |

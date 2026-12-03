@@ -35,7 +35,7 @@ A Kafka record is the item written to a topic. Kafka documentation may also call
 
 ### Kafka Record Batch {#kafka-record-batch}
 
-The producer can send records for the same partition together in a record batch. One produce request can carry batches for multiple partitions. The [CDC producer metrics](/refguide/metrics/#cdc-producer-metrics) report on these batches.
+The producer can send records for the same partition together in a record batch. As of Mendix 11.16.0 and 11.12.6, the Mendix producer waits up to 10 milliseconds to fill a batch of up to 64 KiB. You cannot change these values. One produce request can carry batches for multiple partitions. The [CDC producer metrics](/refguide/metrics/#cdc-producer-metrics) report on these batches.
 
 ## Terms in the CDC Guide
 

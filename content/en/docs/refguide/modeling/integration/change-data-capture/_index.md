@@ -192,7 +192,7 @@ As of Studio Pro 11.16.0, CDC supports OpenTelemetry tracing. The runtime genera
 | `CDC update snapshot state` | Plans snapshots and updates snapshot state. The count is the number of entities planned for a snapshot. | `mx.cdc.producer.snapshot.entities.count` |
 
 {{< /expandable-table >}}
-
+  
 Record creation and Kafka publishing are nested within the span for processing a group of CDC events. These spans are not generated for individual change events. Snapshot updating is a separate operation. Its entity count does not indicate how many snapshots completed.
 
 These spans are excluded when [Minimal Tracing Mode](/refguide/opentelemetry-in-runtime/#minimal-tracing-mode) is enabled.

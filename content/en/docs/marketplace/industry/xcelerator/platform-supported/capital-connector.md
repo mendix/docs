@@ -85,7 +85,7 @@ For information about the Capital REST API, please refer to the REST API documen
 {{< expandable-table >}}
 
 | Capital Connector | Studio Pro version | Supported Capital versions |
-| :--- | :--- | :--- |
+| --- | --- | --- |
 | 2512.0.X | 10.24.8 or above* | 2512, 2408 |
 
 {{< /expandable-table >}}

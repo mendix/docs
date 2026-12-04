@@ -12,15 +12,11 @@ A deployment package can be deployed to Mendix Cloud, another cloud provider (su
 {{% alert color="warning" %}}
 Most deployment targets have a limit on the uncompressed size of deployment package you can deploy. Here are some examples:
 
-{{< expandable-table >}}
-
 | Target | Maximum Deployment Package Size |
 | --- | --- |
 | Mendix Cloud | 1 GB |
 | SAP BTP | 1.5 GB |
 | Mendix on Kubernetes | 1024 MB |
-
-{{< /expandable-table >}}
 
 This is the uncompressed size of the deployment package (*.mda* file). You can find the uncompressed size by opening your package file in a file archiving program such as [7-Zip](https://www.7-zip.org/) and looking at the file properties or **Info**.
 

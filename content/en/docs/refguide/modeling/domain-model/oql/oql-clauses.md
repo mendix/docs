@@ -316,30 +316,22 @@ SELECT *
 FROM Sales.Customer
 ```
 
-{{< expandable-table >}}
-
 | ID              | FirstName | LastName |
 | --------------- | -----     | -----    |
 | 562949953421521 | John      | Doe      |
 | 562949953421923 | Jane      | Moose    |
 | 562949953422131 | Jim       | Elk      |
 
-{{< /expandable-table >}}
-
 ```sql
 SELECT *
 FROM Sales.Request
 ```
-
-{{< expandable-table >}}
 
 | ID               | CustomerName | Number |
 | ---------------- | ------------ | ------ |
 | 1688849860264073 | Doe          | 1      |
 | 1688849860264231 | Moose        | 2      |
 | 1688849860264654 | Caribou      | -1     |
-
-{{< /expandable-table >}}
 
 {{% /alert %}}
 You can select data from both entities at once.
@@ -782,8 +774,6 @@ SELECT Brand, City, Stock, Address, LocationNumber
 FROM Sales.Location
 ```
 
-{{< expandable-table >}}
-
 | Brand  | City      | Stock | Address   | LocationNumber |
 | ------ | -----     | ----- | --------- | -----          |
 | Cinco  | Rotterdam | 5     | Address 1 | 1              |
@@ -792,8 +782,6 @@ FROM Sales.Location
 | Veidt  | Rotterdam | 23    | Address 2 | 2              |
 | Veidt  | Rotterdam | 1     | Address 6 | 6              |
 | Veidt  | Utrecht   | 2     | Address 5 | 5              |
-
-{{< /expandable-table >}}
 
 {{% /alert %}}
 

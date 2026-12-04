@@ -97,16 +97,12 @@ There is a timeout set on the after startup microflow. If your after startup mic
 
 The duration of the timeout will depend on the environment you are deploying to. The table below lists the timeouts for common deployment options.
 
-{{< expandable-table >}}
-
 | Deployment Target | Timeout | Comment |
-| --- | ---: | --- |
+| --- | --- | --- |
 | Mendix Cloud | 15 minutes | This can be changed¹—discuss with [support](https://support.mendix.com/) |
 | Cloud Foundry | 11 minutes | Also for older Mendix versions running on Mendix Cloud |
 | Mendix on Kubernetes | Configurable | See [Customize Liveness Probe](/developerportal/deploy/private-cloud-cluster/#customize-liveness) for more information
 | SAP BTP | 60 seconds | This is [configurable](/developerportal/deploy/sap-cloud-platform/#DeployPackage) |
-
-{{< /expandable-table >}}
 
 ¹ If your after startup microflow is timing out, reassess what it is doing. Extending the timeout is not usually the best solution.
 {{% /alert %}}

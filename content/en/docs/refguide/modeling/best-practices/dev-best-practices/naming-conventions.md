@@ -184,6 +184,14 @@ Microflows containing unit tests should have the prefix **TEST_** or **UT_** (ca
 
 [//]: # (<!-- markdownlint-enable no-space-in-emphasis -->)
 
+### Testflows {#testflows}
+
+To clearly identify a [testflow](/refguide/testflows/), use the prefix **TF_**.
+
+| Document Type | Prefix                    |
+| ------------- | ------------------------- |
+| Testflow      | TF_{Testflow description} |
+
 ### Integration Microflows
 
 For integrations, you have the following types of microflow:

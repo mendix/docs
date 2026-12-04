@@ -27,9 +27,7 @@ A sequence flow can be rendered as one of two types:
 
 The flow type is purely visual. It is stored in the model, but it does not affect deployment or the running app in any way.
 
-{{% alert color="info" %}}
-Using orthogonal flows is a beta feature, available in Studio Pro 11.15 and above. To use it, you first need to enable it in the **Preferences** dialog box, as described in the [Enabling Orthogonal Flows](#enable-orthogonal) section below.
-{{% /alert %}}
+Orthogonal flows are available in Studio Pro 11.15 and above.
 
 ### Enabling Orthogonal Flows {#enable-orthogonal}
 

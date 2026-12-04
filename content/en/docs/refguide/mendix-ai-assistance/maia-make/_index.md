@@ -54,6 +54,7 @@ Maia Make can generate new documents, modify existing documents, and explain app
 | Export Mappings | Studio Pro 11.16 | Maia can create export mappings with a JSON structure as the source and map them automatically to new entities. Changing existing export mappings is not supported. |
 | External Database Connector | Studio Pro 11.16 | |
 | XML Schemas | Studio Pro 11.17 | |
+| Consumed OData services | Studio Pro 11.18 | Maia can create, read, and update consumed OData services. It supports metadata from a metadata URL or a file. It can also create external entities based on the entities in the metadata. Consuming an OData service from the Catalog is not supported. |
 
 ### Maia Make Standalone Capabilities
 

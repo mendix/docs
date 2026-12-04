@@ -15,7 +15,13 @@ If you need to test app-specific native dependencies, you can also [create a cus
 Mendix does not support self-built Make It Native apps for older Studio Pro versions. If you use one, you are responsible for building and maintaining it.
 {{% /alert %}}
 
-This page is kept for reference. For current build instructions and future updates, see the [Make It Native README](https://github.com/mendix/make-it-native/blob/main/README.md) in the open-source repository.
+This page is kept for reference. For current build instructions and future updates, use the README for your Studio Pro release line in the open-source Make It Native repository:
+
+* [Studio Pro 10.24 LTS](https://github.com/mendix/make-it-native/blob/mx/10.24/README.md)
+* [Studio Pro 11.12 LTS](https://github.com/mendix/make-it-native/blob/mx/11.12/README.md)
+* [Studio Pro 11.17 and later (`main`)](https://github.com/mendix/make-it-native/blob/main/README.md)
+
+For another release line, look for a matching branch in the [Make It Native repository](https://github.com/mendix/make-it-native/branches/all).
 
 ### Getting Started
 

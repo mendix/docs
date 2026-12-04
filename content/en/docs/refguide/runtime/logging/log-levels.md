@@ -54,7 +54,7 @@ These are the log levels used by Mendix:
 
 {{< expandable-table >}}
 
-| Level | Icon | Color | Description
+| Level | Icon | Color | Description |
 | --- | --- | --- | --- |
 | Trace | | | More detailed information. These are only written to logs. |
 | Debug | | | Detailed information, typically of interest only when diagnosing problems. |

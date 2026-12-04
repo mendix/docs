@@ -35,10 +35,14 @@ For example, a simple microflow could consist of a start event, a single activit
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/16842811.svg" class="no-border" >}}
 
-Studio Pro Guide | Model SDK API docs
---- | --- |
-[Activities](/refguide/activities/) | [MicroflowObjectCollection](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.MicroflowObjectCollection.html)
-[Sequence Flow](/refguide/sequence-flow/) | [SequenceFlow](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.SequenceFlow.html)
+{{< expandable-table >}}
+
+| Studio Pro Guide | Model SDK API docs |
+| --- | --- |
+| [Activities](/refguide/activities/) | [MicroflowObjectCollection](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.MicroflowObjectCollection.html) |
+| [Sequence Flow](/refguide/sequence-flow/) | [SequenceFlow](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.SequenceFlow.html) |
+
+{{< /expandable-table >}}
 
 ### Microflow Objects
 
@@ -52,7 +56,7 @@ There are several types of objects that can be added to a microflow. One type is
 
 {{< expandable-table >}}
 
-Studio Pro Guide | Model SDK API docs |
+| Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Activities](/refguide/activities/) | [MicroflowParameterObject](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.MicroflowParameterObject.html), [Activity](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.Activity.html) |
 | [Start](/refguide/start-event/) and [End](/refguide/end-event/) events | [StartEvent](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.StartEvent.html), [EndEvent](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.EndEvent.html) |
@@ -186,9 +190,9 @@ Microflows can trigger behavior in the browser: showing and closing pages, showi
 
 {{< expandable-table >}}
 
-Studio Pro Guide | Model SDK API docs |
+| Studio Pro Guide | Model SDK API docs |
 | --- | --- |
-| [Show Page](/refguide/show-page/) and [Show Home Page](/refguide/show-home-page/) |[ShowPageAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ShowPageAction.html) and [ShowHomePageAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ShowHomePageAction.html) |
+| [Show Page](/refguide/show-page/) and [Show Home Page](/refguide/show-home-page/) | [ShowPageAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ShowPageAction.html) and [ShowHomePageAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ShowHomePageAction.html) |
 | [Close Page](/refguide/close-page/) | [CloseFormAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.CloseFormAction.html) |
 | [Show Message](/refguide/show-message/) | [ShowMessageAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ShowMessageAction.html) |
 | [Validation Feedback](/refguide/validation-feedback/) | [ValidationFeedbackAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ValidationFeedbackAction.html) |
@@ -304,10 +308,14 @@ Microflow variables can be created and changed with specific actions. A create v
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/microflows-metamodel/16842846.svg" class="no-border" >}}
 
-Studio Pro Guide | Model SDK API docs
---- | --- |
-[Create Variable](/refguide/create-variable/) |[CreateVariableAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.CreateVariableAction.html)
-[Change Variable](/refguide/change-variable/) |[ChangeVariableAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ChangeVariableAction.html)
+{{< expandable-table >}}
+
+| Studio Pro Guide | Model SDK API docs |
+| --- | --- |
+| [Create Variable](/refguide/create-variable/) | [CreateVariableAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.CreateVariableAction.html) |
+| [Change Variable](/refguide/change-variable/) | [ChangeVariableAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/microflows.ChangeVariableAction.html) |
+
+{{< /expandable-table >}}
 
 ### Lists
 

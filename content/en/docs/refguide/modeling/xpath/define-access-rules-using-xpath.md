@@ -84,7 +84,7 @@ To prepare the data structure, GUI, and example data, follow these steps:
 
     {{< expandable-table >}}
 
-    | Number | CustomerID | Date | Total price | Order status
+    | Number | CustomerID | Date | Total price | Order status |
     | --- | --- | --- | --- | --- |
     | 1 | Harry | 01/28/2025 | 345.00 | Open |
     | 2 | Olav | 12/30/2024 | 1234.60 | Processing |

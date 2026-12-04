@@ -44,15 +44,15 @@ The following entries are required in the **General** tab:
 
 {{< expandable-table >}}
 
-|Entry|Description
-|-----|-----|
-|Location|$DestinationObject/Url followed by any additional parameters|
-|Proxy configuration|Override|
-|Use proxy|true|
-|Host|$DestinationObject/ProxyHost|
-|Port|$DestinationObject/ProxyPort|
-|Username|$DestinationObject/SapConnectivityProxyCredentials|
-|Password|empty|
+| Entry | Description |
+| --- | --- |
+| Location | $DestinationObject/Url followed by any additional parameters |
+| Proxy configuration | Override |
+| Use proxy | true |
+| Host | $DestinationObject/ProxyHost |
+| Port | $DestinationObject/ProxyPort |
+| Username | $DestinationObject/SapConnectivityProxyCredentials |
+| Password | empty |
 
 {{< /expandable-table >}}
 
@@ -90,16 +90,16 @@ The following entries are required in the **Operation** tab:
 
 {{< expandable-table >}}
 
-|Entry|Description
-|-----|-----|
-|Override location|*Checked*|
-|Location|$DestinationObject/Url|
-|Proxy configuration|Override|
-|Use proxy|true|
-|Host|$DestinationObject/ProxyHost|
-|Port|$DestinationObject/ProxyPort|
-|Username|$DestinationObject/SapConnectivityProxyCredentials|
-|Password|empty|
+| Entry | Description |
+| --- | --- |
+| Override location | *Checked* |
+| Location | $DestinationObject/Url |
+| Proxy configuration | Override |
+| Use proxy | true |
+| Host | $DestinationObject/ProxyHost |
+| Port | $DestinationObject/ProxyPort |
+| Username | $DestinationObject/SapConnectivityProxyCredentials |
+| Password | empty |
 
 {{< /expandable-table >}}
 

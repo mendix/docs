@@ -184,10 +184,14 @@ Now that you are on the login window, you will want to sign in. To add the secon
 
 4. Repeat steps 5–6 for the **Password** input field and the **Sign in** button:
 
-    Element | CSS Selector
-    --- | ---
-    **Password** input field | `#passwordInput`
-    **Sign in** button | `#loginButton`
+    {{< expandable-table >}}
+
+    | Element | CSS Selector |
+    | --- | --- |
+    | **Password** input field | `#passwordInput` |
+    | **Sign in** button | `#loginButton` |
+
+    {{< /expandable-table >}}
 
 5. Add a new test method called `login`. Use the following code:
 

@@ -82,7 +82,7 @@ The table below describes what components are currently covered in the generated
 
 {{< expandable-table >}}
 
-| Feature | Description | Version
+| Feature | Description | Version |
 | --- | --- | --- |
 | Mendix Modules | `9.24.14`, `10.4.0` | Mendix Modules imported from the Marketplace. This does not include Add-on Modules, Solutions, Extensions, or manually imported modules. |
 | [Java Dependencies](/refguide10/managed-dependencies/) | `9.24.14`, `10.4.0` | Java libraries imported into your project using [Managed Dependencies](/refguide10/managed-dependencies/), or those manually added in the `userlib` folder. Libraries added through managed dependencies will have access to information of the package manager and will include more details, such as the used license. |

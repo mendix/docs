@@ -499,7 +499,7 @@ img {
 
             &:hover,
             &:focus {
-                color: $link-hover-color;
+                color: $color-link-hover;
                 text-decoration: underline;
                 background-color: transparent; // Override Docsy 0.15+ hover background
             }
@@ -507,7 +507,7 @@ img {
 
         // Styling for ToC highlighting
         .activeToc {
-            border-left-color: $link-color;
+            border-left-color: $color-link;
         }
 
         .activeToc > a {
@@ -774,7 +774,7 @@ img {
    }
     
    .mx-footer__link:hover {
-         color: $link-hover-color;
+         color: $color-link-hover;
          text-decoration: underline;
    }
     
@@ -828,7 +828,7 @@ img.ToC-icon{
     border-radius: 4px;
     &:hover {
         background-color: $color-surface-subtle;
-    };
+    }
 }
 
 // Shifts the #006b80 icon fill toward #00cccc in dark mode without changing the markup
@@ -903,19 +903,19 @@ img.ToC-icon{
         gap: 0.35rem;
         font-size: 0.75rem;
         padding: 0.2rem 0.5rem;
-        border: 1px solid $gray-border;
-        color: $link-color;
+        border: 1px solid $color-border-default;
+        color: $color-link;
         background: transparent;
         border-radius: 4px;
         white-space: nowrap;
 
         &:hover {
-            background: $gray-100;
-            border-color: $link-color;
+            background: $color-surface-subtle;
+            border-color: $color-link;
         }
 
         &:focus {
-            outline: 2px solid $link-color;
+            outline: 2px solid $color-link;
             outline-offset: 2px;
         }
     }
@@ -936,7 +936,7 @@ img.ToC-icon{
 .expandable-table-inner[tabindex],
 .expandable-table-body[tabindex] {
     &:focus-visible {
-        outline: 2px solid $link-color;
+        outline: 2px solid $color-link;
         outline-offset: 2px;
     }
 }
@@ -967,7 +967,7 @@ body.expandable-table-open {
         width: 90%;
         max-width: 1100px;
         max-height: 85vh;
-        background: white;
+        background: $color-surface-page;
         border-radius: 6px;
         box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
         display: flex;
@@ -977,8 +977,8 @@ body.expandable-table-open {
 
     .expandable-table-header {
         padding: 0.75rem 1rem;
-        border-bottom: 1px solid $gray-border;
-        background: $gray-100;
+        border-bottom: 1px solid $color-border-default;
+        background: $color-surface-subtle;
         display: grid;
         grid-template-columns: 1fr minmax(0, auto) 1fr;
         align-items: center;
@@ -1004,7 +1004,7 @@ body.expandable-table-open {
             font-size: 0.875rem;
 
             &:focus {
-                outline: 2px solid $link-color;
+                outline: 2px solid $color-link;
                 outline-offset: 2px;
             }
         }

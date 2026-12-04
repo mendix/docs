@@ -213,18 +213,31 @@ p.rn-date {
     color: $main-deep-blue-300;
 }
 
-// Mobile hamburger bar on landing page — matches hero background
+// Mobile hamburger bar on landing page — matches page background in light and dark mode
 .lp-mobile-bar {
-    background-color: $color-surface-hero-inverse;
+    background-color: $color-surface-page;
     margin-left: -2.5rem;
     margin-right: -2.5rem;
     padding: 4rem 2.5rem 0.75rem;
     color: $color-text-inverse;
 
     .btn {
-        color: $color-text-inverse;
+        color: $main-interactive-blue-700;
         font-size: 0.75rem;
         font-weight: 400;
         margin-bottom: 0rem;
     }
+}
+
+.theme-dark .lp-mobile-bar .btn {
+    color: $main-brand-interactive-coral;
+}
+
+// Mobile sidebar close icon on landing page, matches the hamburger bar
+.td-main:has(main.lp) #td-mobile-sidebar-close .fa-times {
+    color: $main-interactive-blue-700 !important;
+}
+
+.theme-dark .td-main:has(main.lp) #td-mobile-sidebar-close .fa-times {
+    color: $main-brand-interactive-coral !important;
 }

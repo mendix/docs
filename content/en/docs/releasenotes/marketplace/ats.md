@@ -767,11 +767,15 @@ These are the new features on the ATS side:
 
 This table compares the nomenclature:
 
+{{< expandable-table >}}
+
 | ATS              | BrowserStack |
 | ---------------- | ------------ |
 | App              | Project      |
 | Job              | Build        |
 | Single test case | Session      |
+
+{{< /expandable-table >}}
 
 ### Other Improvements
 

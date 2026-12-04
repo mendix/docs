@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-12 control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-12 |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Studio Pro/Runtime |
+
+{{< /expandable-table >}}
 
 ## Control
 

@@ -26,8 +26,12 @@ The first time you open this page it will present you with a wizard to set up th
 
 When selecting a platform to support, the wizard will ask for the Google Firebase project ID and service account private key. Upload the private key file here.
 
+{{< expandable-table >}}
+
 | **File**    | **Source**   | **Usage**      |
 | -------- | -------- | ------- |
 | **{project_id}-firebase-adminsdk-{identifier}.json** | Google Firebase | Private key for the Firebase service account, used in runtime configuration. |  
+
+{{< /expandable-table >}}
 
 Now you completed the initial setup wizard, you can move on the next section to set up push notifications in your native mobile app or to part 6 do so in a progressive web app.

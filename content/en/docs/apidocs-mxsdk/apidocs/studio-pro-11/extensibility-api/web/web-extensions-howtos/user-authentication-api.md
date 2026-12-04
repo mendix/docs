@@ -102,18 +102,26 @@ This API provides events and methods that relate to the signed-in user's authent
 * `isSignedIn`
 * `getUserProfile`
 
+{{< expandable-table >}}
+
 | Event        | Description                   | Payload        |
 |--------------|-------------------------------|----------------|
 | `signedIn`   | Triggers when a user signs in. | Empty object  |
 | `signedOut`  | Triggers when a user signs out. | Empty object |
 
+{{< /expandable-table >}}
+
 ### `UserProfile` Properties
+
+{{< expandable-table >}}
 
 | Property      | Type   | Description                                |
 |---------------|--------|--------------------------------------------|
 | `userName`    | string | The user's username.                        |
 | `displayName` | string | The user's display name.                    |
 | `avatarUrl`   | string | A URL pointing to the user's avatar image.  |
+
+{{< /expandable-table >}}
 
 ### How to Listen to an Event
 

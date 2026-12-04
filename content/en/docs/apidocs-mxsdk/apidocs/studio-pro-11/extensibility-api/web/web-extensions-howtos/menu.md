@@ -8,6 +8,8 @@ url: /apidocs-mxsdk/apidocs/web-extensibility-api-11/menu/
 
 A menu has the following properties:
 
+{{< expandable-table >}}
+
 | Property             | Description                                                                   |
 |----------------------|-------------------------------------------------------------------------------|
 | `caption`            | The text of the menu item                                                     |
@@ -17,6 +19,8 @@ A menu has the following properties:
 | `hasSeparatorAfter` <br> (default: `false`)  | Adds a visual separator after the item                |
 | `enabled`  <br> (default: `true`)  | If disabled, the action of the menu will not be invoked when clicked |
 | `action` | The action that executes when the menu is clicked |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/apidocs-mxsdk/apidocs/extensibility-api/web/menus/grouped_menus.png" width="300" >}}
 

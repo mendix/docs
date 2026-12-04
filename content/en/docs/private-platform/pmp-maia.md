@@ -24,12 +24,16 @@ In Private Mendix Platform, you run the Maia services yourself and connect them 
 Maia in Private Mendix Platform is available only in Studio Pro 11: Studio Pro 11.6 MTS and Studio Pro 11.12 LTS. Studio Pro 9.24 and 10.24 cannot use the Maia services of Private Mendix Platform.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Studio Pro | Maia in Private Mendix Platform | Maia services used | Minimum Private Mendix Platform version |
 | --- | --- | --- | --- |
 | 9.24 LTS | Not supported | – | – |
 | 10.24 LTS | Not supported | – | – |
 | 11.6 MTS | Supported | `maia-appgen` | 2.6 |
 | 11.12 LTS | Supported, including the Maia Make chat | `maia-appgen` and `maia-llm-gateway` | 2.8 (2.8.2 for Studio Pro 11.12.8 and above) |
+
+{{< /expandable-table >}}
 
 For Studio Pro 11.12.8 and above, use Private Mendix Platform 2.8.2 or above. With earlier Private Mendix Platform versions, the Maia Make chat in Studio Pro 11.12.8 fails with *Model 'Claude Sonnet 5.5' is not supported*.
 
@@ -59,6 +63,8 @@ Generators:
 
 The following table shows which Private Mendix Platform service each capability uses:
 
+{{< expandable-table >}}
+
 | Capability | Studio Pro 11.6 | Studio Pro 11.12 | Private Mendix Platform service used |
 | --- | --- | --- | --- |
 | Start with Maia | Yes | Yes | `maia-appgen` (11.6 and 11.12) |
@@ -67,6 +73,8 @@ The following table shows which Private Mendix Platform service each capability 
 | Maia Make chat (through the LLM Gateway) | No | Yes | `maia-llm-gateway` (11.12 only) |
 | Best Practice, UI, and Workflow Recommenders | Yes | Yes | None: runs in Studio Pro |
 | Validation Assist | Yes | Yes | None: runs in Studio Pro |
+
+{{< /expandable-table >}}
 
 In Studio Pro 11.6, Maia Make sends its requests to `maia-appgen`. In Studio Pro 11.12, Maia Make is an agent that sends every request to `maia-llm-gateway`, and only Start with Maia still uses `maia-appgen`. So for Studio Pro 11.12 you need both services, configured on the **Appgen** tab and the **LLM Gateway** tab of the Maia settings.
 
@@ -83,6 +91,8 @@ The following diagram shows where each component runs and which connections are 
 
 {{< figure src="/attachments/private-platform/pmp-maia/diagram1.png" alt="Component diagram" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Component | Runs in | Purpose |
 | --- | --- | --- |
 | Studio Pro with the Private Mendix Platform patch file | Developer workstation | Sends Maia requests to the Maia services, using the developer's Private Mendix Platform sign-in |
@@ -91,6 +101,8 @@ The following diagram shows where each component runs and which connections are 
 | `maia-llm-gateway` | Private Mendix Platform namespace | Serves the Maia Make chat in Studio Pro 11.12 |
 | Two Kubernetes Secrets | Private Mendix Platform namespace | Hold the LLM configuration, including the API key. The charts create them empty; Private Mendix Platform fills them when you save the Maia settings |
 | LLM provider | Your provider account | Runs the language models |
+
+{{< /expandable-table >}}
 
 The following connections link the components to other elements:
 
@@ -144,10 +156,14 @@ In addition to a working Private Mendix Platform installation, Maia needs the fo
 
 The Maia components are released with each Private Mendix Platform version. You can find them in the [Private Mendix Platform Download Portal](/private-mendix-platform/download-portal/). The charts are in `registry.mendix.com/maia/charts/` and the images in `registry.mendix.com/maia/`.
 
+{{< expandable-table >}}
+
 | Private Mendix Platform | `maia-appgen` chart | `maia-appgen` image | `maia-llm-gateway` chart | `maia-llm-gateway` image |
 | --- | --- | --- | --- | --- |
 | 2.8.1 | 0.1.5 | 0.39.4 | 0.1.1 | 0.13.4 |
 | 2.8.2 | 0.1.6 | 0.39.5 | 0.1.3 | 0.15.6 |
+
+{{< /expandable-table >}}
 
 ### Installation Steps
 
@@ -194,6 +210,8 @@ For AWS Bedrock, model access is granted per region. Use a long-term API key tha
 
 The following table shows which Maia capabilities are supported by various models.
 
+{{< expandable-table >}}
+
 | Maia Capability | AWS Bedrock | Anthropic | Azure | OpenAI |
 | --- | --- | --- | --- | --- |
 | **Pages in Maia Make** | Full support | Full support | Simple requests only | Simple requests only |
@@ -204,6 +222,8 @@ The following table shows which Maia capabilities are supported by various model
 | **UI Recommender** | Full support | Full support | Full support | Full support |
 | **Workflow Recommender** | Full support | Full support | Full support | Full support |
 | **Validation Assist** | Full support | Full support | Full support | Full support |
+
+{{< /expandable-table >}}
 
 In summary, Maia on AWS Bedrock and Anthropic models can handle complex requests with high accuracy and reliability. For Azure and OpenAI models, the output quality for some request types may be low or inconsistent.
 
@@ -351,6 +371,8 @@ The configuration Secrets contain your API key. Do not display them with `-o yam
 
 ## Troubleshooting {#troubleshooting}
 
+{{< expandable-table >}}
+
 | Symptom | Cause | Solution |
 | --- | --- | --- |
 | The installation fails with *env must contain MXASSIST_COPILOT_MXID3_URL with a non-empty value*. | The variable is missing. | Set `MXASSIST_COPILOT_MXID3_URL` for the component. |
@@ -375,6 +397,8 @@ The configuration Secrets contain your API key. Do not display them with `-o yam
 | Maia returns errors after you sign in. | The Maia services cannot check your sign-in, or cannot reach the provider. | Check `MXASSIST_COPILOT_MXID3_URL`, outbound access from the cluster, and the Maia logs. If the certificate of Private Mendix Platform is issued by a private certificate authority, set `MXASSIST_COPILOT_MXID3_SSL_CA_CERT` for `maia-llm-gateway`. |
 | The Maia logs show provider errors, such as access denied or model not found. | The region, model ID, model access, or API key is incorrect. | Check the model access for that region in your provider console, and enter model IDs without a provider prefix. |
 | Pages or workflows generated by Azure or OpenAI models are incomplete. | Some request types are not fully supported by these models. | Use AWS Bedrock or Anthropic Claude models. See [Feature Comparison](#feature-comparison). |
+
+{{< /expandable-table >}}
 
 To view the Maia logs, run the following commands:
 

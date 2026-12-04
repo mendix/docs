@@ -168,10 +168,14 @@ The user account that is used to execute the Mendix runtime needs read access to
 
 In case you deploy on [Microsoft Windows](/developerportal/deploy/deploy-mendix-on-microsoft-windows/), you need to add the following rules when configuring the [reverse proxy inbound rules](/developerportal/deploy/deploy-mendix-on-microsoft-windows/#reverse-proxy-rules):
 
-Rule | Name | Pattern | Rewrite URL
----- | ---- | ------- | -----------
-1 | p | `^(p/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
-2 | docgen | `^(docgen/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
+{{< expandable-table >}}
+
+| Rule | Name | Pattern | Rewrite URL |
+| ---- | ---- | ------- | ----------- |
+| 1 | p | `^(p/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+| 2 | docgen | `^(docgen/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}Rule 1 is based on the default URL prefix (`p`) for page/microflow URLs. If you configured a different prefix in the runtime settings of your app, adjust the rule accordingly.{{% /alert %}}
 

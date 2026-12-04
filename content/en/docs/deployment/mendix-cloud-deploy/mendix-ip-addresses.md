@@ -35,6 +35,8 @@ This is the IP address other servers see when the Mendix application initiates t
 
 Mendix uses the following static IP addresses. If you need more information, file a support ticket with Mendix Support.
 
+{{< expandable-table >}}
+
 | Region | Location | IP Addresses | Default URL |
 | ------ | -------- | ------------ | ----------- |
 | Mendix Cloud Free Tier EU | Ireland (eu-west-1) | `52.18.20.119` <br /> `52.18.122.238` <br /> `52.211.106.230` | `{app-name}-sandbox.mxapps.io`<br/>or<br/>`{app-name}.mxapps.io` |
@@ -54,6 +56,8 @@ Mendix uses the following static IP addresses. If you need more information, fil
 | Mendix Cloud UK | London (eu-west-2) | `18.130.169.15` <br /> `35.177.185.47` <br /> `52.56.174.215` | `{app-name}.mendixcloud.com`<br/>or<br/>`{app-name}-{environment-type}.mendixcloud.com` |
 | Mendix Cloud US | North Virginia (us-east-1) | `34.197.224.250` <br /> `52.55.243.62` <br /> `52.205.207.103` | `{app-name}.mendixcloud.com`<br/>or<br/>`{app-name}-{environment-type}.mendixcloud.com` |
 | Mendix Cloud US | Oregon (us-west-2) | `35.160.4.29` <br /> `44.236.131.88` <br /> `54.190.172.197` | `{app-name}.apps.us-2a.mendixcloud.com`<br/>or<br/>`{app-name}-{environment-type}.apps.us-2a.mendixcloud.com` |
+
+{{< /expandable-table >}}
 
 #### Accessing AWS Services in Mendix Cloud
 

@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-07 (12) control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-07 (12) |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

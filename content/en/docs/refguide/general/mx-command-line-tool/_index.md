@@ -27,6 +27,8 @@ To see a list of commands, use the command `mx --help`.
 
 These are the available [app commands](/refguide/mx-command-line-tool/app/):
 
+{{< expandable-table >}}
+
 | Command  | Description |
 | --- | --- |
 | [check](/refguide/mx-command-line-tool/app/#check) | Checks the app for issues. |
@@ -38,18 +40,26 @@ These are the available [app commands](/refguide/mx-command-line-tool/app/):
 | [translate](/refguide/mx-command-line-tool/app/#translate) | Exports and imports all translatable texts included in your application. |
 | [analyze-mpr](/refguide/mx-command-line-tool/analyze-mpr/) | Shows the contents of the MPR file and their contribution to file size. |
 
+{{< /expandable-table >}}
+
 ### Adaptable Solutions Commands
 
 These are the available [adaptable solutions commands](/refguide/mx-command-line-tool/adaptable/):
+
+{{< expandable-table >}}
 
 | Command | Description|
 | --- | --- |
 | [show-app-version](/refguide/mx-command-line-tool/adaptable/#show-app-version) | Shows the application version of the app. |
 | [set-app-version](/refguide/mx-command-line-tool/adaptable/#set-app-version) | Sets the application version of the app. |
 
+{{< /expandable-table >}}
+
 ### Module Commands
 
 These are the available [module commands](/refguide/mx-command-line-tool/module/):
+
+{{< expandable-table >}}
 
 |  Command | Description |
 |---|---|
@@ -57,9 +67,13 @@ These are the available [module commands](/refguide/mx-command-line-tool/module/
 | [set-module-version](/refguide/mx-command-line-tool/module/#set-module-version) | Sets the version of a module. |
 | [module-import](/refguide/mx-command-line-tool/module/#module-import) | Imports a module from an mpk package into an app. |
 
+{{< /expandable-table >}}
+
 ### Export Package Commands
 
 These are the available [export package commands](/refguide/mx-command-line-tool/export/):
+
+{{< expandable-table >}}
 
 |  Command | Description |
 | --- | --- |
@@ -67,9 +81,13 @@ These are the available [export package commands](/refguide/mx-command-line-tool
 | [create-solution-package](/refguide/mx-command-line-tool/export/#create-solution-package) | Exports a solution package. |
 | [create-module-package](/refguide/mx-command-line-tool/export/#create-module-package) | Exports a module package. |
 
+{{< /expandable-table >}}
+
 ### Merging and Diffing Commands
 
 These are the available [merging and diffing commands](/refguide/mx-command-line-tool/merge/):
+
+{{< expandable-table >}}
 
 |   Command | Description |
 | --- | --- |
@@ -77,14 +95,20 @@ These are the available [merging and diffing commands](/refguide/mx-command-line
 | [diff](/refguide/mx-command-line-tool/merge/#diff) | Shows the diff of the *.mpr* files. |
 | [dump-mpr](/refguide/mx-command-line-tool/dump-mpr/) | Creates a JSON description of the model of a Mendix app. |
 
+{{< /expandable-table >}}
+
 ### Private Values Commands
 
 These are the available [private values commands](/refguide/mx-command-line-tool/private-values/):
+
+{{< expandable-table >}}
 
 |   Command | Description |
 | --- | --- |
 | [show-private-values](/refguide/mx-command-line-tool/private-values/#show-private-values) | Shows private values. |
 | [delete-private-values](/refguide/mx-command-line-tool/private-values/#delete-private-values) | Deletes private values. |
+
+{{< /expandable-table >}}
 
 ### Security Overview Command
 

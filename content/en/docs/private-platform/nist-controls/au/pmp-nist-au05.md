@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AU-05 control.
 
+{{< expandable-table >}}
+
 | Control ID | AU-05 |
 | --- | --- |
 | Control category | AU - Audit and Accountability |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 

@@ -18,23 +18,35 @@ Scheduled events can be tested locally, but they will not be run if your app is 
 
 ## Common Properties
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Name | The name of the scheduled event. This name is recorded in the `System.ProcessedQueueTask` objects at runtime, so that you can identify when this scheduled event has been processed. For compatibility with legacy scheduled events, it is also stored in the `ScheduledEventInformation` objects but this is deprecated and will be removed in Mendix 11. |
 | Documentation | This field is for documentation purposes in the app model only. Its value is not visible to end-users and doesn't influence the behavior of your application. |
 
+{{< /expandable-table >}}
+
 ## Execution Properties{#execution-properties}
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
 | Microflow | The microflow that is executed when the scheduled event is executed. It should have no parameters and is run with all rights (see [Microflow](/refguide9/microflow/)). |
 | Enabled | The microflow is only executed if the scheduled event is enabled. This setting only applies when running from Studio Pro or from Eclipse. On production environments, scheduled events are enabled/disabled via the platform tools (for example [Projects](https://projects.home.mendix.com/) or Windows Service Console). |
 
+{{< /expandable-table >}}
+
 ## Timing Properties
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
 | Interval type | The type of scheduled that should be executed. Valid values are [Yearly](#yearly), [Monthly](#monthly), [Weekly](#weekly), [Daily](#daily), [Hourly](#hourly) or [Minutes](#minutes). |
+
+{{< /expandable-table >}}
 
 ### Yearly Properties {#yearly}
 
@@ -47,11 +59,15 @@ Yearly events come in 2 flavors:
 
 This allows you to run the event on the same date every year (for example, April 5).
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Date | The month and day on which to execute the event. |
 | Time | The time at which to execute the event. |
 | On overlap | See explanation of options in [Long-running Events](#long-events). |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 It is possible to select the leap day (February 29). In non-leap years the event will then be executed on February 28th.
@@ -61,12 +77,16 @@ It is possible to select the leap day (February 29). In non-leap years the event
 
 This allows you to run the event on a certain day of the week every year. For example, the first Monday in April.
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Month | The month in which to execute the event. |
 | Day | The day on which to execute the event. |
 | Time | The time at which to execute the event. |
 | On overlap | See explanation of options in [Long-running Events](#long-events). |
+
+{{< /expandable-table >}}
 
 ### Monthly Properties {#monthly}
 
@@ -79,6 +99,8 @@ Monthly events also come in 2 flavors:
 
 This allows you to run the event on the same date every month, or number of months (for example, the 5th of each month).
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Interval | The number of months in between executions of the event. This must be a divisor of 12. |
@@ -86,6 +108,8 @@ This allows you to run the event on the same date every month, or number of mont
 | Day | The day of the month on which to execute the event. |
 | Time | The time at which to execute the event. |
 | On overlap | See explanation of options in [Long-running Events](#long-events). |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 The selected day might not exist in all selected months. In those months the event will be executed on the last day of the month.
@@ -95,6 +119,8 @@ The selected day might not exist in all selected months. In those months the eve
 
 This allows you to run the event on a certain day of the week every month, or number of months. For example, the first Monday of each month.
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Month | The month in which to execute the event. |
@@ -102,9 +128,13 @@ This allows you to run the event on a certain day of the week every month, or nu
 | Time | The time at which to execute the event. |
 | On overlap | See explanation of options in [Long-running Events](#long-events). |
 
+{{< /expandable-table >}}
+
 #### Weekly Properties {#weekly}
 
 This allows you to run the event on certain days every week. For example every Monday, Wednesday, and Friday.
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
@@ -112,24 +142,34 @@ This allows you to run the event on certain days every week. For example every M
 | Time | The time at which to execute the event. |
 | On overlap | See explanation of options in [Long-running Events](#long-events). |
 
+{{< /expandable-table >}}
+
 ### Daily Properties {#daily}
 
 This allows you to run the event every day.
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
 | Time | The time at which to execute the event. |
 | On overlap | See explanation of options in [Long-running Events](#long-events). |
 
+{{< /expandable-table >}}
+
 ### Hourly Properties {#hourly}
 
 This allows you to run the event every hour, or number of hours. It also allows you to set an offset, so the first event is not run at midnight. For example, every three hours starting at 01:30.
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
 | Interval | The number of hours in between executions of the event. This must be a divisor of 24. |
 | Offset (minutes) | The offset in minutes from the start time of an event period. For instance, set to 90 in order to execute halfway during a 3 hour interval. The offset must be shorter than the specified interval|
 | On overlap | See explanation of options in [Long-running Events](#long-events). |
+
+{{< /expandable-table >}}
 
 Example times will be shown in the dialog to illustrate the effects of the offset.
 
@@ -139,10 +179,14 @@ Example times will be shown in the dialog to illustrate the effects of the offse
 
 This allows you to run the event every minute, or number of minutes.
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Interval | The number of minutes in between executions of the event. This must be a divisor of 60. |
 | On overlap | See explanation of options in [Long-running Events](#long-events). |
+
+{{< /expandable-table >}}
 
 ### Long-running Events {#long-events}
 

@@ -28,11 +28,15 @@ For each XML or JSON object, a Mendix object needs to be obtained. You can creat
 
 This is what will happen when you use an [Import with Mapping](/refguide/import-mapping-action/) action in your microflow.
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | **Create an object** | Creates a new object.<br/>An error can be thrown if there are any [Before Create](/refguide/event-handlers/#when) microflows that fail. |
 | **Find an object (by key)** | Searches for an object using keys defined in the attributes list. The runtime searches for the object by taking all attributes marked as **Key** (in the **Value element to attribute mapping** section below) and converting them to an XPath query.<br/>If more than one object is returned by the XPath query, an error will be thrown. |
 | **Call a microflow** | Calls a microflow to obtain an object and return it. If the microflow expects any parameters, these need to be specified in the **Select...** window. Possible parameters are the input parameter (see above), any parent entity in the mapping and any attributes in the current XML element. The microflow must return an object of the correct entity type. If it returns a null object, the selected **If no object was found** action will be performed. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 In each case, if the object is found or created, mapped attributes will be given the value from the XML or JSON input. Unmapped attributes will retain their current (default for a newly-created object) values. See [Mapping Attributes in Import Mappings](#mapping-attributes), below for more information.
@@ -44,11 +48,15 @@ This is the action that the runtime will perform when an error occurred in the s
 
 {{< figure src="/attachments/refguide/modeling/integration/mapping-documents/import-mappings/no-object-found.png" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | **Create** | Create an object of the correct entity to map to and process as in **Create an object**, above. |
 | **Ignore** | Do not map this element and continue parsing the rest of the XML. |
 | **Error** | Explicitly stop parsing the XML and throw an error. This error needs to be handled in the calling microflow. |
+
+{{< /expandable-table >}}
 
 If this is the top level of the mapping, you can check **Decide this at the place where the mapping gets used**. If this is checked, the option **If no object was found** can be set whenever you use the mapping, for instance in an [import mapping action](/refguide/import-mapping-action/) or a [call REST service action](/refguide/call-rest-action/).
 
@@ -74,6 +82,8 @@ Having defined the mappings for the attributes, these mappings are also shown in
 
 ### Mapping Attribute Properties
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Entity Attribute | You can select an attribute to map this value element to. Each value mapping needs to be mapped, except when it is used as a parameter in the microflow to obtain an object. |
@@ -82,6 +92,8 @@ Having defined the mappings for the attributes, these mappings are also shown in
 | Convert using (optional) | If the incoming data of a value element is not in the right format, you can use a microflow to convert it to a different data type. The conversion microflow should have one parameter that matches the element type. Alternatively, the parameter may be of type String, as all incoming data is in fact a String. For example, when the incoming data contains an unusual DateTime format, you can parse this format yourself by using a conversion microflow with a String parameter. If this value element maps to an attribute, the return type of the conversion microflow must match the attribute type. Conversion microflows of value elements are executed before these value elements are used as search keys or microflow parameters to obtain an object. This means that when using a value element with a conversion microflow as parameter for the microflow to obtain an object, the parameter type should match the return type of the conversion microflow. |
 | Key | This property specifies whether the value element is used as search key to obtain an object. If a value element is used as search key, you must specify the attribute it maps to. The XML value will be matched to the value of this attribute when searching for an object. Attribute with 'binary' type is not supported to be set as key.
 | Map attributes by name | If this button is clicked, an attempt is made to match attributes by name. A dialog appears reporting what has been changed. |
+
+{{< /expandable-table >}}
 
 ## Mapping Parameter
 

@@ -21,6 +21,8 @@ PWA Wrapper itself does not download anything when it is installed or when Studi
 
 Android builds are run via the Gradle Wrapper, which is standard for Android and Gradle-based projects. On the first Android build, the Gradle Wrapper checks whether the required Gradle distribution is already cached locally. If it is not, the wrapper downloads the following archive and caches it for all subsequent builds:
 
+{{< expandable-table >}}
+
 | Property | Value |
 | --- | --- |
 | File | `gradle-8.9-bin.zip` |
@@ -28,6 +30,8 @@ Android builds are run via the Gradle Wrapper, which is standard for Android and
 | Host | `services.gradle.org` (Gradle's official distribution server, operated by Gradle, Inc.) |
 | Cache location | `~/.gradle/wrapper/dists/gradle-8.9-bin/` |
 | Trigger | First Android build on a machine; not re-downloaded on subsequent builds or on extension install |
+
+{{< /expandable-table >}}
 
 This is standard Gradle Wrapper behavior, identical to any Gradle-based Android project. It is not custom logic added by PWA Wrapper.
 
@@ -37,6 +41,8 @@ To avoid this download in air-gapped environments, pre-populate the Gradle wrapp
 
 In addition to the runtime downloads above, PWA Wrapper ships the following binaries inside its own extension package. These are not downloaded at build time—they are included in the extension at install time and are invoked as local subprocesses during Android and HarmonyOS build, signing, and packaging steps. They run with the same operating-system privileges as the Studio Pro process.
 
+{{< expandable-table >}}
+
 | Binary | Purpose | Platform |
 | --- | --- | --- |
 | `apktool.jar` | Decoding and rebuilding Android APKs | Android |
@@ -44,6 +50,8 @@ In addition to the runtime downloads above, PWA Wrapper ships the following bina
 | `aapt2` / `aapt2.exe` | Android Asset Packaging Tool | Android |
 | `apksigner.jar` | APK signing | Android |
 | `android.jar` | Android SDK stub library used during compilation | Android |
+
+{{< /expandable-table >}}
 
 These binaries are third-party open-source tools redistributed with the extension. They are not fetched from the network at runtime.
 
@@ -57,12 +65,16 @@ PWA Wrapper needs a Java runtime to execute the build tools listed above. It sea
 
 ### macOS Method
 
+{{< expandable-table >}}
+
 | Step | Method |
 | --- | --- |
 | 1 | Read the `JAVA_HOME` environment variable, if set |
 | 2 | Run `/usr/libexec/java_home`—the operating-system JDK registry |
 | 3 | Resolve `java` on the shell `PATH` (equivalent to `which java`) |
 | 4 | Scan `/Library/Java/JavaVirtualMachines/`—the standard directory where installers such as Adoptium/Temurin, Oracle, and Azul place JDKs |
+
+{{< /expandable-table >}}
 
 ### Windows Method
 
@@ -82,11 +94,15 @@ PWA Wrapper needs to locate the Mendix Studio Pro installation to access the run
 
 Consult the following summary for information at a glance:
 
+{{< expandable-table >}}
+
 | Category | What happens | When | Data leaves machine? |
 | --- | --- | --- | --- |
 | Gradle distribution download | Downloads `gradle-8.9-bin.zip` from `services.gradle.org` | First Android build only | No (download only; no data sent) |
 | Bundled binary execution | Runs `apktool.jar`, `bundletool.jar`, `aapt2`, `apksigner.jar`, `android.jar` locally | Every applicable build | No |
 | JDK filesystem scan | Reads `JAVA_HOME`, `/Library/Java/JavaVirtualMachines/`, version manager directories, or Windows Studio Pro settings | When the builder opens | No |
 | Studio Pro filesystem scan | Scans `/Applications/` and `~/Applications/` for Studio Pro app bundles (macOS only) | When the builder opens | No |
+
+{{< /expandable-table >}}
 
 PWA Wrapper makes no telemetry calls, analytics requests, or other network connections beyond the two build-time package downloads described above.

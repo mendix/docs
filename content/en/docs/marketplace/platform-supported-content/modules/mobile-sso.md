@@ -18,12 +18,16 @@ The following diagram gives an overview of architecture of the module:
 
 There are below versions of the Mobile SSO module, compatible with Mendix and OIDC SSO versions.
 
+{{< expandable-table >}}
+
 | Mobile SSO Version | Mendix Version | OIDC SSO Version |
 | --- | --- | --- |
 | 2.1.0 | 10.12.3 and above | from 3.0.0 to 4.1.2 |
 | 2.0.0 | 10.9.0 and above | 2.4.0 and above |
 | 1.1.0 | 9.24.2 | 3.0.0 and above |
 | 1.0.1 | 9.24.2 | 2.4.0 and above |
+
+{{< /expandable-table >}}
 
 ### Typical Usage Scenarios
 
@@ -76,10 +80,14 @@ This guide provides the step-by-step process of integrating the Mobile Single Si
 
 4. Ensure that you have allocated the following user roles to the Mobile SSO module roles:
 
+    {{< expandable-table >}}
+
     | **User Role** | **Mobile SSO Module Role** |
     | --- | --- |
     | Anonymous | MobileSSO.Anonymous |
     | User| MobileSSO.User |
+
+    {{< /expandable-table >}}
 
     {{% alert color="info" %}} Make sure to assign *Anonymous* user role to the OIDC SSO module. For more information, see the [Configuring Roles](/appstore/modules/oidc/#configuring-roles) section of *OIDC SSO*.{{% /alert %}}
 

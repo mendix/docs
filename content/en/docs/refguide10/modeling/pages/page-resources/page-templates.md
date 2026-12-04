@@ -56,11 +56,15 @@ The category weight determines the order of categories inside the **Create Page*
 
 Depending on the context in which a page is created, the user is presented with a different set of page templates to choose from. This setting determines which set the page template belongs to.
 
-Value | Description
---- | ---
-Creating new pages *(default)* | The page template is available when creating new pages from most contexts, such as from the App Explorer.
-Generating edit pages | The page template is available when a user generates a new page from a new or edit button.
-Generating select pages | The page templates is available when the user generates a new page from a select button.
+{{< expandable-table >}}
+
+| Value | Description |
+| --- | --- |
+| Creating new pages *(default)* | The page template is available when creating new pages from most contexts, such as from the App Explorer. |
+| Generating edit pages | The page template is available when a user generates a new page from a new or edit button. |
+| Generating select pages | The page templates is available when the user generates a new page from a select button. |
+
+{{< /expandable-table >}}
 
 This setting may also place extra restrictions on the template. Page templates intended as new or edit pages require exactly one top-level data view be present. Page templates intended as Select pages require exactly one list view, data grid, or template grid. 
 

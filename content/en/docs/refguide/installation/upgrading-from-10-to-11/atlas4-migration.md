@@ -532,6 +532,8 @@ This section addresses common problems you might encounter during the Atlas 4 mi
 
 For information on SASS functions and their CSS equivalents, see the table below:
 
+{{< expandable-table >}}
+
 | SASS Function | CSS Equivalent | Example |
 |--------------|----------------|---------|
 | `$variable` | `var(--variable)` | `color: var(--brand-primary);` |
@@ -541,9 +543,13 @@ For information on SASS functions and their CSS equivalents, see the table below
 | `rgba($color, 0.5)` | `rgba(var(--color-rgb), 0.5)` | Define color as RGB: `--color-rgb: 38, 74, 229;` |
 | `transparentize($color, 0.5)` | `rgba(var(--color-rgb), 0.5)` | Same as rgba |
 
+{{< /expandable-table >}}
+
 ### Useful Regex Patterns for Migration
 
 Use these regex patterns in your code editor's **find/replace** function:
+
+{{< expandable-table >}}
 
 | Purpose | Regex Pattern | Replacement |
 |---------|--------------|-------------|
@@ -551,6 +557,8 @@ Use these regex patterns in your code editor's **find/replace** function:
 | Find SASS variable declarations | `^\s*\$([a-zA-Z0-9_-]+):\s*(.+);` | `--$1: $2;` (wrap in `:root {}`) |
 | Find darken() usage | `darken\(\$([a-zA-Z0-9_-]+),\s*(\d+)%\)` | Manual conversion needed |
 | Find lighten() usage | `lighten\(\$([a-zA-Z0-9_-]+),\s*(\d+)%\)` | Manual conversion needed |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Always review regex replacements carefully before applying them. Complex SASS usage may require manual conversion.

@@ -142,12 +142,16 @@ To execute and test the query in Studio Pro, follow these steps:
     7. In the **Query** list, select the query name that you entered in step 2.
     8. In the **Parameters** section, add the following parameters:
 
+        {{< expandable-table >}}
+
         | Name | Type | Value |
         | --- | --- | --- |
         | *filterPostalCode1* | **String** | *$HistoryDayFilter/PostalCode* |
         | *filterPostalCode2* | **String** | *$HistoryDayFilter/PostalCode* |
         | *filterCountry1* | **String** | *$HistoryDayFilter/Country* |
         | *filterCountry2* | **String** | *$HistoryDayFilter/Country* |
+
+        {{< /expandable-table >}}
 
     9. In the **Output** section, provide the following values:
         * **Return type** - **List of *{your module name}*.HISTORY_DAY**

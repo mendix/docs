@@ -138,6 +138,8 @@ You can keep the original integrations using both the `TeamcenterToolkit` module
 
 The following table lists the breaking changes and the action required for each one:
 
+{{< expandable-table >}}
+
 | Area | Change | Action required |
 | --- | --- | --- | 
 | `TeamcenterToolkit` Module | The module was merged into `TcConnector`. The module no longer exists. | Update all references from `TeamcenterToolkit.*` to `TcConnector.*`. |
@@ -150,9 +152,13 @@ The following table lists the breaking changes and the action required for each 
 | `Logout` Java action | Now returns Boolean. | Update callers if return value was previously ignored. |
 | Error messages | Connector no longer shows in-app messages. It throws exceptions instead. | Ensure calling microflows have error handlers. |
 
+{{< /expandable-table >}}
+
 ## Deprecated Microflows and Their Replacements {#deprecated-microflows-and-their-replacements}
 
 These microflows still exist in the deprecated folder, but should no longer be used. Replace them with the recommended alternatives:
+
+{{< expandable-table >}}
 
 | Deprecated | Replacement |
 | --- | --- |
@@ -171,9 +177,13 @@ These microflows still exist in the deprecated folder, but should no longer be u
 | `ShowPartialErrors` | No replacement |
 | `UpdateSession` | No replacement |
 
+{{< /expandable-table >}}
+
 ## Deprecated Java Actions and Their Replacements {#deprecated-java-actions-and-their-replacements}
 
 These Java actions still exist in the deprecated folder, but should no longer be used. Replace them with the recommended alternatives:
+
+{{< expandable-table >}}
 
 | Java Action | Replacement |
 | --- | --- |
@@ -186,6 +196,8 @@ These Java actions still exist in the deprecated folder, but should no longer be
 | `GetTcSessionInfo` | `GetTcSessionInformation`	|
 | `GetItemFromId` | `GetItemAndRelatedObjects` |
 | `RetrieveCookie` | No replacement |
+
+{{< /expandable-table >}}
 
 ## Deprecated Entities
 

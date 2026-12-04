@@ -34,10 +34,14 @@ This module contains a powerful set of widgets and nanoflow actions created for 
 * [Download from the Mendix Marketplace](https://marketplace.mendix.com/link/component/109513)
 * [GitHub Repository](https://github.com/mendix/native-widgets)
 
+{{< expandable-table >}}
+
 | Module Version  | Compatible Studio Pro Versions |
 | --------------- | ------------------------------ |
 | 4.0.4 - 4.99.99 | 9.24.1 - 9.24.99               |
 | 4.0.0 - 4.0.3   | 9.24                           |
+
+{{< /expandable-table >}}
 
 ### Nanoflow Commons
 
@@ -46,9 +50,13 @@ This module contains nanoflow actions commonly used across mobile apps, enabling
 * [Download from the Mendix Marketplace](https://marketplace.mendix.com/link/component/109515)
 * [GitHub Repository](https://github.com/mendix/native-widgets)
 
+{{< expandable-table >}}
+
 | Module Version  | Compatible Studio Pro Versions |
 | --------------- | ------------------------------ |
 | 3.0.1 - 3.99.99 | 9.24.1 - 9.24.99               |
+
+{{< /expandable-table >}}
 
 ### Native Template
 

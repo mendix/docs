@@ -254,6 +254,8 @@ Earlier versions of Mendix Cloud had a setting that let you prevent embedding yo
 
 Mendix Cloud supports the following HTTP headers in the Mendix Portal:
 
+{{< expandable-table >}}
+
 | Header                        | Description |
 | ----------------------------- | ----------- |
 | `Access-Control-Allow-Origin` | Indicates whether the response can be shared with requesting code from the given origin. |
@@ -264,6 +266,8 @@ Mendix Cloud supports the following HTTP headers in the Mendix Portal:
 | `X-Frame-Options`             | Indicates whether or not a browser should be allowed to render a page in a `<frame>`, `<iframe>`, `<embed>`, or `<object>`. The default is not to allow apps to be rendered inside frames. This was the value set previously to prevent embedding in an iframe.<br/>For details on running your app inside an iframe, see [Running Your App in an Iframe](#iframe), below. |
 | `X-Permitted-Cross-Domain-Policies` | Specifies whether the page can load resources from a different domain. |
 | `X-XSS-Protection`            | Stops pages from loading when they detect reflected cross-site scripting (XSS) attacks.<br/>{{% alert color="warning" %}}This header is [deprecated](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection) and not recommended for new implementations.{{% /alert %}} |
+
+{{< /expandable-table >}}
 
 There are three types of values for these headers:
 
@@ -287,12 +291,16 @@ For more information about HTTP headers, see [MDN's HTTP headers overview](https
 
 Mendix and the deployment environment automatically add some non-configurable response headers. These are listed below.
 
+{{< expandable-table >}}
+
 | Response Header | Added In |
 | --------------- | -------- |
 | `cache-control`| The buildpack for *index.html* and *login.html* – the Mendix Runtime for other pages |
 | `permissions-policy: interest-cohort=()` | Exclude from Federated Learning of Cohorts (FLoC) calculation |
 | `strict-transport-security` | TLS terminating webservers – set to `max-age=31536000` (365 days, in seconds)|
 | `X-Request-ID` | Kubernetes to track requests through the Mendix Cloud platform |
+
+{{< /expandable-table >}}
 
 #### Running Your App in an Iframe {#iframe}
 
@@ -398,6 +406,8 @@ Click **Save** to apply your range. The new values take effect within a few minu
 
 IP addresses must be within the following ranges:
 
+{{< expandable-table >}}
+
 | IP Start    | IP End          |
 | ----------- | --------------- |
 | 0.0.0.0     | 9.255.255.255   |
@@ -405,6 +415,8 @@ IP addresses must be within the following ranges:
 | 169.255.0.0 | 172.15.255.255  |
 | 172.32.0.0  | 192.167.255.255 |
 | 192.169.0.0 | 255.255.255.255 |
+
+{{< /expandable-table >}}
 
 ### IP Access Restrictions {#ip-access-restrictions}
 
@@ -465,6 +477,8 @@ When using the **Log Levels** tab, bear in mind the following considerations:
 
 The log level types are as follows:
 
+{{< expandable-table >}}
+
 | Level    | Color  | Description |
 | -------- | ------ | ----------- |
 | Trace    |        | Provides highly detailed information. Trace level messages are written only to logs. |
@@ -473,6 +487,8 @@ The log level types are as follows:
 | Warning  | Orange | Indicates that something unexpected happened or warns about an upcoming problem (for example, "disk space low"). The application is still working as expected. |
 | Error    | Red    | Indicates a serious problem that prevented the application from performing some function. |
 | Critical | White text, red background | Indicates that a serious error has occurred; the application may be unable to continue running. |
+
+{{< /expandable-table >}}
 
 For more information about log levels, see [How to Set Log Levels](/howto/monitoring-troubleshooting/log-levels/).
 

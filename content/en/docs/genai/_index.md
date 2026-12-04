@@ -47,12 +47,18 @@ Mendix [connectors](/agents/agents-kit-2/#connectors) offer direct support for t
 
 ### Mendix Cloud GenAI
 
+{{< expandable-table >}}
+
 | Models | Category | Input | Output | Additional Capabilities |
 | --- | --- | --- | --- | --- |
 | [Anthropic Claude Models](/agents/mx-cloud-genai/resource-packs/#supported-models) | Chat completions | text, image, document | text | Function calling |
 | [Cohere Embed Models](/agents/mx-cloud-genai/resource-packs/#supported-models) | Embeddings | text | embeddings | |
 
+{{< /expandable-table >}}
+
 ### Microsoft Foundry (OpenAI) / OpenAI
+
+{{< expandable-table >}}
 
 | Models | Category | Input | Output | Additional Capabilities |
 | --- | --- | --- | --- | --- |
@@ -60,9 +66,13 @@ Mendix [connectors](/agents/agents-kit-2/#connectors) offer direct support for t
 | gpt-image-1, gpt-image-1.5, gpt-image-2 | Image generation | text | image | |
 | text-embedding-ada-002, text-embedding-3-small, text-embedding-3-large | Embeddings | text | embeddings | |
 
+{{< /expandable-table >}}
+
 For a list of all OpenAI models, see [Models](https://developers.openai.com/api/docs/models) in the OpenAI documentation.
 
 ### Mistral
+
+{{< expandable-table >}}
 
 | Models | Category | Input | Output | Additional Capabilities |
 | --- | --- | --- | --- | --- |
@@ -71,22 +81,32 @@ For a list of all OpenAI models, see [Models](https://developers.openai.com/api/
 | (Open) Mistral Nemo 12B | Chat completions | text | text | |
 | Mistral Embed, Codestral Embed | Embeddings | text | embeddings | |
 
+{{< /expandable-table >}}
+
 For a list of all Mistral models, see [Models Overview](https://docs.mistral.ai/models/overview) in the Mistral documentation.
 
 ### Google Gemini
+
+{{< expandable-table >}}
 
 | Models | Category | Input | Output | Additional Capabilities |
 | --- | --- | --- | --- | --- |
 | Gemini 2.5 Flash, Gemini 2.5 Flash-Lite, Gemini 2.5 Pro, Gemini Flash Latest, Gemini Flash-Lite Latest, Gemini Pro Latest | Chat completions | text, image | text | Function calling |
 | Gemini 3 Flash Preview, Gemini 3.1 Flash-Lite, Gemini 3.1 Pro Preview, Gemini 3.5 Flash | Chat completions | text, image | text | |
 
+{{< /expandable-table >}}
+
 ### Amazon Bedrock
+
+{{< expandable-table >}}
 
 | Models | Category | Input | Output | Additional Capabilities |
 | --- | --- | --- | --- | --- |
 | Native support for models that support the Converse API, with providers including Anthropic Claude, DeepSeek, Meta, and OpenAI (OSS models). | Chat completions | text, document, image | text | Function calling |
 | Native support for [models by Cohere](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-cohere.html), and configurable support for all other models that support the Invoke API. | Embeddings | text | embeddings | |
 | Native support for Titan Image Generator G1 v2 (availability varies by region), and configurable support for all other models that support the Invoke API. | Image generation | text | image | |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 For embeddings and image generation, models that support the Invoke API but lack native support can be supported after minor configuration changes.

@@ -71,11 +71,15 @@ The Embedded profile defines a default home page and can also define a fallback 
 
 Mendix Runtime automatically redirects end-users to the home page of the appropriate device type based on the device they are using. This happens by examining the `User-Agent` string that is sent by the device. The default configuration for this redirection is as follows:
 
+{{< expandable-table >}}
+
 | User-Agent String Regular Expression | Device Type |
 | --- | --- |
 | Android.*Mobile&#124;iPhone&#124;iPod&#124;BlackBerry | Phone |
 | Android&#124;iPad | Tablet |
 | *(other)* | Responsive |
+
+{{< /expandable-table >}}
 
 To configure the regular expressions used to match phone or tablet end-users, see [Runtime Customization](/refguide/custom-settings/).
 

@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the IR-07 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | IR-07 (01) |
 | --- | --- |
 | Control category | IR - Incident Response |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Operator, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 

@@ -45,6 +45,8 @@ In the basic mode, configure the following properties:
 
 In the basic mode, you can show a group header in the following formats:
 
+{{< expandable-table >}}
+
 | Option | Explanation | Example |
 | --- | --- | --- |
 | **Day** / **Day name** | This will show the full name of the weekday. | Monday |
@@ -53,6 +55,8 @@ In the basic mode, you can show a group header in the following formats:
 | **Month** / **Month** name | This will show the full name of the month. | April |
 | **Month** / **Month** and **year** | This will show the short name of the month and the full year. | Apr 2020 |
 | **Year** | This will show the full year. | 2020 |
+
+{{< /expandable-table >}}
 
 ### Custom Mode-Specific Fields {#custom}
 

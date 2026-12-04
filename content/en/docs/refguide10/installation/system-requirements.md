@@ -41,9 +41,13 @@ The following frameworks are required. They will be installed automatically by t
 
 * Microsoft .NET desktop runtime (x64) and all applicable Windows security patches
 
+    {{< expandable-table >}}
+
     | Studio Pro 10.0.0 - 10.10.0 | Studio Pro 10.11.0 - 10.24.15 | Studio Pro 10.24.16 and above |
     | --- | --- | --- |
     | .NET 6 Desktop Runtime | .NET 8 Desktop Runtime | .NET 10 Desktop Runtime |
+
+    {{< /expandable-table >}}
     
 * Microsoft Visual C++ 2019 Redistributable Package (x64)
 * A Java Developer Kit (JDK) - if not yet installed on your machine, Mendix will install Eclipse Temurin (x64 or ARM64) - see [Java](#java) for the exact version required.
@@ -56,9 +60,13 @@ When you are running Studio Pro on a Parallels virtual machine on an ARM64 devic
 
 * .NET Desktop Runtime (arm64)
 
+    {{< expandable-table >}}
+
     | Studio Pro 10.0.0 - 10.10.0 | Studio Pro 10.11.0 - 10.24.15 | Studio Pro 10.24.16 and above |
     | --- | --- | --- |
     | .NET 6 Desktop Runtime | .NET 8 Desktop Runtime | .NET 10 Desktop Runtime |
+
+    {{< /expandable-table >}}
 
 * Microsoft Edge WebView2 Evergreen Runtime (arm64)
 
@@ -138,12 +146,16 @@ Studio Pro does not support Large File Storage (LFS) for any provider.
 
 You can find a list of known limitations below, however, we advise you to check the most up-to-date limitations on respective web sites before considering using a certain service provider.
 
+{{< expandable-table >}}
+
 | Vendor      | Repository Size Limit                      | Push Limit      | Non-LFS File Size Limit | LFS File Size Limit |
 | ----------- | ------------------------------------------ | --------------- | ----------------------- | ------------------- |
 | GitHub      | Warnings on 5 GB, 100 GB theoretical limit | Information n/a | 100 MB¹ (warning 50 MB) | 5 GB                |
 | GitLab      | 5 GB (free) and 250 GB (enterprise)        | 5 GB            | None                    | 5 GB                |
 | Azure Repos | 250 GB                                     | 5 GB            | None                    | 50 GB               |
 | Bitbucket   | 4 GB                                       | 3.5 GB          | None                    | 10 + 100 GB         |
+
+{{< /expandable-table >}}
 
 ¹ You will not be able to work with GitHub, and other providers with a file size limitation, if your .mpr file exceeds the limit. 
 
@@ -327,9 +339,13 @@ MxBuild is a Windows and Linux command-line tool that can be used to build a Men
 
 * .NET
 
+    {{< expandable-table >}}
+
     | Studio Pro 10.0.0 - 10.10.0 | Studio Pro 10.11.0 and above |
     | --- | --- |
     | .NET 6 | .NET 8 |
+
+    {{< /expandable-table >}}
 
 * The appropriate JDK, 11, 17, or 21, see [Java](#java), above for more information.
 

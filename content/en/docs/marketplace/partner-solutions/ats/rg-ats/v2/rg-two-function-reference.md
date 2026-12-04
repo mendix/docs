@@ -9,6 +9,8 @@ The tables below list all the built-in functions of ATS. There is one table per 
 
 ## Widget – Set
 
+{{< expandable-table >}}
+
 | Function         | Supported Widgets | Description                              |
 | ---------------- | ----------------- | ---------------------------------------- |
 | Set BooleanSlider Value          | BooleanSlider                    | ⚠ Deprecated in favor of **Set Value**.<br /> Checks if the given value is available for the BooleanSlider and sets the value. |
@@ -26,11 +28,15 @@ The tables below list all the built-in functions of ATS. There is one table per 
 | Set Value¹ | Standard widgets: TextBox, TextArea, DropDown, RadioButton, DatePicker², ReferenceSelector, SearchInput Text, SearchInput DropDown.<br /> Marketplace widgets: OnChange Inputbox, BooleanSlider, Bootstrap Wysiwyg Editor (Bootstrap RTE), CK Editor For Mendix, Input Reference Selector, Radiobutton List, Switch³, AutoComplete. | Sets the value of all supported widgets. |
 | Set Value (by index) | Drop-Down, Reference Selector, Search Input Drop-Down | Sets the value of all supported drop-down widgets by index. |
 
+{{< /expandable-table >}}
+
 ¹  Since ATS version 2.9.4 the Set Value function will unfocus the widget after setting the value and wait for any on change / on leave microflows to finish before proceeding with the next steps in a test case.<br />
 ² The date/time format depends on the device type. For *mobile* devices, the date/time should be formatted in the ISO 8601 standard (meaning, `yyyy-MM-ddTHH:mm` for date and time, `yyyy-MM-dd` for date, or `HH:mm` for just time). Seconds should be omitted. For *desktop* devices, the string should be formatted so as to match the date/time picker format. This format is locale-dependent (for example, for the US, the format is `MM/dd/yyyy, hh:mm a`).
 ³ Use values `on` and `off` for Switch widget.
 
 ## Widget – Get
+
+{{< expandable-table >}}
 
 | Function         | Supported Widgets | Description                              |
 | ---------------- | ----------------- | ---------------------------------------- |
@@ -54,10 +60,14 @@ The tables below list all the built-in functions of ATS. There is one table per 
 | Get Visible Item/Row Count | DataGrid, TemplateGrid, ListView | Returns the number of currently visible items/rows in a template grid, data grid, or list view. |
 | Groupbox is Collapsed | GroupBox | Gets the group box collapsed state: true if collapsed, otherwise false. |
 
+{{< /expandable-table >}}
+
 ¹ The Get Value function for CKEditor returns the inner HTML of the widget. Because of the way the CKEditor is implemented, it might generate different HTML tags depending on which browser is used (for example, in some versions of Firefox, the tag `<br type="_moz">` is added. This means that we cannot guarantee that the returned HTML from Get Value will be the same across all browsers.
 ² Use values `on` and `off` for Switch widget.
 
 ## Widget – Assert
+
+{{< expandable-table >}}
 
 | Function         | Supported Widgets | Description                              |
 | ---------------- | ----------------- | ---------------------------------------- |
@@ -74,9 +84,13 @@ The tables below list all the built-in functions of ATS. There is one table per 
 | Assert Value | Standard widgets: Text Box, Text Area, DropDown, RadioButton, DatePicker, ReferenceSelector, SearchInput Text, SearchInput DropDown, Label input reference set selector.<br /> Marketplace widgets: OnChange Inputbox, BooleanSlider, BootstrapWysiwygEditor (Bootstrap RTE), CKEditor For Mendix, InputReferenceSelector, RadiobuttonList, Switch¹, AutoComplete, Format String, Custom String. | Asserts the current value of all supported widgets. |
 | Dropdown has Option | DropDown, ReferenceSelector, SearchInput DropDown | Returns true if the value is available in a drop-down menu. |
 
+{{< /expandable-table >}}
+
 ¹ Use values `on` and `off` for Switch widget.
 
 ## Widget – Find
+
+{{< expandable-table >}}
 
 | Function         | Supported Widgets | Description                              |
 | ---------------- | ----------------- | ---------------------------------------- |
@@ -93,7 +107,11 @@ The tables below list all the built-in functions of ATS. There is one table per 
 | Find Simple Checkbox Set Selector | Simple Checkbox Set Selector | Finds the checkbox by the given value. |
 | Find Widget Child Node | All widgets | Find a node within a Mendix widget. Also matches the widget node itself. The function is limited to search only within widgets that are visible. |
 
+{{< /expandable-table >}}
+
 ## Widget – Other
+
+{{< expandable-table >}}
 
 | Function         | Supported Widgets | Description                              |
 | ---------------- | ----------------- | ---------------------------------------- |
@@ -117,7 +135,11 @@ The tables below list all the built-in functions of ATS. There is one table per 
 | Toggle Grid Selector Checkbox Value | Grid Selector | Inverses the checkbox found by a given column and row caption. |
 | Toggle Simple Checkbox Set Selector Value | Simple Checkbox Set Selector | Inverses the value of the checkbox found by the given entity attribute value. |
 
+{{< /expandable-table >}}
+
 ## Mendix
+
+{{< expandable-table >}}
 
 | Function         | Supported Widgets | Description                              |
 | ---------------- | ----------------- | ---------------------------------------- |
@@ -128,7 +150,11 @@ The tables below list all the built-in functions of ATS. There is one table per 
 | Mendix wait | N/A | Wait for microflow and UI activities. |
 | Open Mendix Application | N/A | Opens a Mendix application at the website URL in a browser with Mendix-specific settings. |
 
+{{< /expandable-table >}}
+
 ## Web
+
+{{< expandable-table >}}
 
 | Function         | Description                              |
 | ---------------- | ---------------------------------------- |
@@ -170,7 +196,11 @@ The tables below list all the built-in functions of ATS. There is one table per 
 | Wait for Condition | Repeatedly runs the condition JavaScript snippet every Interval (in milliseconds) until one of the following is fulfilled: <br /><ul><li>The snippet returns neither null nor false</li><li>The snippet throws an unignored exception</li><li> The timeout (in milliseconds) expires</li></ul>|
 | Wait for Condition JS | Waits until the given expression returns true. |
 
+{{< /expandable-table >}}
+
 ## Mouse & Keyboard
+
+{{< expandable-table >}}
 
 | Function         | Supported Widgets | Description                              |
 | ---------------- | ----------------- | ---------------------------------------- |
@@ -187,7 +217,11 @@ The tables below list all the built-in functions of ATS. There is one table per 
 | Send Enter | N/A                  | Simulates pressing <kbd>Enter</kbd> in the element. |
 | Send Keys | N/A                  | Simulates typing <kbd>Text</kbd> into the element. |
 
+{{< /expandable-table >}}
+
 ## Logic
+
+{{< expandable-table >}}
 
 | Function         | Supported Widgets | Description                              |
 | ---------------- | ----------------- | ---------------------------------------- |
@@ -231,7 +265,11 @@ The tables below list all the built-in functions of ATS. There is one table per 
 | Set Return Value | N/A | Use this function in custom actions to set the return value of the custom action. When using the "extract action" feature this function call will be added automatically, where applicable. |
 | Sleep | N/A | The waits "sleep time" in milliseconds. |
 
+{{< /expandable-table >}}
+
 ## Generators
+
+{{< expandable-table >}}
 
 | Function         | Supported Widgets | Description                              |
 | ---------------- | ----------------- | ---------------------------------------- |
@@ -239,3 +277,5 @@ The tables below list all the built-in functions of ATS. There is one table per 
 | Get Current DateTime String | N/A | Returns the current date and time in the supplied format (Java date format) (for example, `yyyy-MM-dd HH:mm:ss`. |
 | Random Number | N/A | Creates a random integer using `Math.floor(Math.random() * (max - min)) + min`. You need to define the min (included) and max (excluded). |
 | Random String | N/A | Creates a random alphanumeric string using `Math.random().toString(36).slice(2,8)`. Optionally, it allows you to add a prefix or postfix. |
+
+{{< /expandable-table >}}

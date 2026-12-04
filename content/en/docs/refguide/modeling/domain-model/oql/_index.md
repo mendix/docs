@@ -35,12 +35,18 @@ OQL is under constant development so some expressions and features are not avail
 
 ### General Features
 
+{{< expandable-table >}}
+
 | Feature | Mendix Version |
 | --- | --- |
 | Comments | 11.7.0 |
 | Parentheses around individual `UNION` subqueries | 11.15.0 |
 
+{{< /expandable-table >}}
+
 ### [OQL Expressions](/refguide/oql-expression-syntax/)
+
+{{< expandable-table >}}
 
 | Feature | Mendix Version |
 | --- | --- |
@@ -57,9 +63,13 @@ OQL is under constant development so some expressions and features are not avail
 | SUBSTRING | 11.9.0 |
 | TRIM | 11.11.0 |
 
+{{< /expandable-table >}}
+
 ### [OQL Statements](/refguide/oql-statements/){#statement-versions}
 
 The following are bulk update features.
+
+{{< expandable-table >}}
 
 | Feature | Mendix Version |
 | --- | --- |
@@ -69,6 +79,8 @@ The following are bulk update features.
 | OQL `INSERT` attributes *beta* | 11.6.0 |
 | OQL `INSERT` associations *beta* | 11.7.0 |
 | OQL bulk update *GA* | 11.8.0 |
+
+{{< /expandable-table >}}
 
 ## Syntax Basics
 

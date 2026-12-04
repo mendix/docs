@@ -45,9 +45,13 @@ This module contains nanoflow actions commonly used across mobile apps, enabling
 * [Download from the Mendix Marketplace](https://marketplace.mendix.com/link/component/109515)
 * [GitHub Repository](https://github.com/mendix/native-widgets)
 
+{{< expandable-table >}}
+
 | Module Version  | Compatible Studio Pro Versions |
 | --------------- | ------------------------------ |
 | 5.*             | 10.17 and above                |
+
+{{< /expandable-table >}}
 
 ### Native Template
 

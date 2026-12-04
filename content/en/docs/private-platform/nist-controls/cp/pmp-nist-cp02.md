@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the CP-02 control.
 
+{{< expandable-table >}}
+
 | Control ID | CP-02 |
 | --- | --- |
 | Control category | CP - Contingency Planning |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

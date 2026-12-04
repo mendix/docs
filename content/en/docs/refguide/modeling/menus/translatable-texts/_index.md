@@ -54,6 +54,8 @@ The **Language** menu allows you to manage additional languages and translations
 
 The following table describes the **Language** menu items:
 
+{{< expandable-table >}}
+
 | Menu Item                                                               | Description                                                                                           | Shortcut Key |
 |-------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------| --- |
 | <a id="current-language"></a>**Current Language**                       | Chooses the current language from one of the languages set up in **Language Settings…**.               | *None* |
@@ -65,6 +67,8 @@ The following table describes the **Language** menu items:
 | [Language Operations…](/refguide/language-operations/)                  | Manipulates (for example, copies) translations between languages.                                        | *None* |
 | [Advanced Translations Import](/refguide/advanced-translations-import/) | Imports translations from Excel or PO files.                                                           | *None* |
 | [Advanced Translations Export](/refguide/advanced-translations-export/) | Exports translations as Excel or PO files.                                                             | *None* |
+
+{{< /expandable-table >}}
 
 ## Setting the End-User's Language
 

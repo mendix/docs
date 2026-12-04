@@ -68,6 +68,8 @@ An entity in your app domain model(s) on which to base the message definition. U
 
 The structure tree shows the attributes and some of the associations of the entity. Use the **Filter** to find specific attributes.
 
+{{< expandable-table >}}
+
 | Column | Description | Can edit? | Notes |
 | --- | --- | :---: | --- |
 | Checkbox | Check if the attribute or association is part of the message. | y | |
@@ -78,6 +80,8 @@ The structure tree shows the attributes and some of the associations of the enti
 | External Single Item Name | The XML node that represents a single item. | y | Only relevant for XML when the occurrence is `0..*`<br /> By default, the entity name. |
 | Example value | A typical value for an attribute. | y | For a published REST service, this value shows up in the [interactive documentation](/refguide9/published-rest-services/#interactive-documentation).<br />A date/time value is specified in the format `year-month-day` or `year-month-day hour:minute:second`. |
 | Public Documentation | Additional information to be displayed in the [interactive documentation](/refguide9/published-rest-services/#interactive-documentation). | y | |
+
+{{< /expandable-table >}}
 
 ### Documentation
 

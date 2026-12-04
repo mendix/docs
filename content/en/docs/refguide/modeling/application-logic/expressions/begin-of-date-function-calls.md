@@ -21,17 +21,25 @@ The `beginOfDay` function calculates the beginning of the day compared to the in
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                  | Type          |
 | -------------------------------------- | ------------- |
 | Initial date                           | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the beginning of the day relative to the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -55,17 +63,25 @@ The `beginOfWeek` function calculates the beginning of the week compared to the 
 
 Input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                  | Type          |
 | -------------------------------------- | ------------- |
 | Initial date                           | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the beginning of the week relative to the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -89,17 +105,25 @@ The `beginOfMonth` function calculates the beginning of the month compared to th
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                  | Type          |
 | -------------------------------------- | ------------- |
 | Initial date                           | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the beginning of the month relative to the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -123,17 +147,25 @@ The `beginOfYear` function calculates the beginning of the year compared to the 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                  | Type          |
 | -------------------------------------- | ------------- |
 | Initial date                           | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the beginning of the year relative to the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 

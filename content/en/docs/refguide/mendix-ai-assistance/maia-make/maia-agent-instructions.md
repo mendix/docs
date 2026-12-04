@@ -31,11 +31,15 @@ These agent instructions can be used with any agent. The Mendix platform include
 
 Maia supports both [agent skills](/refguide/maia-agent-skills/) and agent instructions. The following table summarizes their differences:
 
+{{< expandable-table >}}
+
 | Aspects       | Instructions                                                                                                  | Skills                                                                                                              |
 | ------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Loading       | Deterministically loaded, whenever working with the given project or module.                                  | Agent decides to load skills on demand, based on their name and description.                                        |
 | Applicability | Project or module-wide instructions that should always be part of context (for example, company preferences). | Instructions that are applicable only in certain situations (for example, microflow conventions).                   |
 | Organization  | Single file, should be kept as short as possible.                                                             | Allows you to split instructions into the core skill and additional references that Maia reads on demand as needed. |
+
+{{< /expandable-table >}}
 
 ## Creating a New Agent Instruction {#creating-instructions}
 

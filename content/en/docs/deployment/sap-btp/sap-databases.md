@@ -91,6 +91,8 @@ If your SAP HANA database has performance issues, you can improve it by performi
 1. Go to the [Runtime tab](/developerportal/deploy/sap-cloud-platform/environments/#runtime-tab) of your app environment.
 1. Enter the following unsupported environment variables with the associated values, using the values taken from the service binding credentials:
 
+    {{< expandable-table >}}
+
     | Variable | Value |
     | --- | --- |
     | MXRUNTIME_DatabaseHost | {host} |
@@ -100,9 +102,13 @@ If your SAP HANA database has performance issues, you can improve it by performi
     | MXRUNTIME_DatabaseUserName | {user} |
     | MXRUNTIME_DatabaseType | `SAPHANA` |
 
+    {{< /expandable-table >}}
+
 1. Go to the [General tab](/developerportal/deploy/sap-cloud-platform/environments/#general-tab) and restart your app to apply the changes.
 
 The additional parameters that you added to the URL in the `MXRUNTIME_DatabaseJdbcUrl` set the following tuning parameters:
+
+{{< expandable-table >}}
 
 | Parameter | Value |
 | --- | --- |
@@ -114,3 +120,5 @@ The additional parameters that you added to the URL in the `MXRUNTIME_DatabaseJd
 | statementCacheSize | 500 |
 | timeZonePerObject | false |
 | transactionalLobs | false |
+
+{{< /expandable-table >}}

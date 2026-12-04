@@ -42,11 +42,15 @@ The **Action** section of the properties pane shows the action associated with t
 
 This property allows you to control how many pages should be closed.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Single | Close one page (default behavior). |
 | Multiple | Close multiple pages in the current stack at once, showing only a single animation. This number can be configured using an expression. |
 | All | Close all pages in the current stack at once, except for the first page in the stack, showing only a single animation. |
+
+{{< /expandable-table >}}
 
 ## Common Section {#common}
 

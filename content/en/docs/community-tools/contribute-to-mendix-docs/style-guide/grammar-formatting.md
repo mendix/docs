@@ -210,11 +210,15 @@ When listing all possible values, mark the default with the italicized word *def
 
 You can put the values in a table:
 
+{{< expandable-table >}}
+
 | **Value** | **Description** |
 | --- | --- |
 | Small | The pop-up window is small, only a quarter of the screen |
 | Medium *(default)* | The pop-up window is medium-sized, around half the area of the screen |
 | Large | The pop-up window is large and takes up nearly the whole screen |
+
+{{< /expandable-table >}}
 
 Or you can put them in a bulleted list:
 

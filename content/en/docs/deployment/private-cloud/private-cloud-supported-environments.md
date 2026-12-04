@@ -182,12 +182,16 @@ When used together with an [Azure Kubernetes Service](https://azure.microsoft.co
 
 The following databases are supported, and provide the features listed.
 
+{{< expandable-table >}}
+
 | Database | Data Persists | Provisioned by Operator |
 | --- | --- | --- |
 | Ephemeral | No | Yes |
 | Standard PostgreSQL | Yes | Yes |
 | Microsoft SQL Server | Yes | Yes |
 | Dedicated JDBC | Yes | No |
+
+{{< /expandable-table >}}
 
 ### Ephemeral Database
 

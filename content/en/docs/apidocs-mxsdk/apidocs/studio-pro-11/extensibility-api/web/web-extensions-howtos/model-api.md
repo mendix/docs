@@ -36,12 +36,16 @@ Each component (for example, pages at `studioPro.app.model.pages`) exposes the u
 
 The unit info, described by the `UnitInfo` interface, contains the following fields:
 
+{{< expandable-table >}}
+
 | Name | Description | Example Value |
 | --- | --- | --- |
 | `$ID` | The unique ID of the unit | `077d1338-a548-49a9-baee-c291e93d19af` |
 | `$Type` | The type of the unit | `Pages$Page` |
 | `moduleName` | (Optional) The name of the module that contains the unit | `MyFirstModule` | 
 | `name` | (Optional) The name of the unit | `ExamplePage` |
+
+{{< /expandable-table >}}
 
 For example, you can retrieve all the units managed by the `domainModels` component with the following code:
 

@@ -9,6 +9,8 @@ weight: 4
 
 If you encounter any issues while registering your app environment, refer to the following table for more details and suggestions on how to resolve them.
 
+{{< expandable-table >}}
+
 | Error | Error message | Description | Suggestion |
 |-------|------------------|-------------|------------|
 | **Invalid Developer Credentials** | "Invalid developer credentials" | The developer information as provided in the **Email** and **API key** fields is incorrect. | Verify that the provided email address in the **Email** field matches the username in your Mendix developer profile, and also that the API key that is being used is correct and still active. |
@@ -19,6 +21,8 @@ If you encounter any issues while registering your app environment, refer to the
 | **Invalid Token** | "Domain verification failed, invalid token" | The cloud service was able to reach your app, but could not verify that this app is currently trying to register. | Verify that the application URL matches the current environment. |
 | **Domain fetch failed** | "Domain verification failed with error (fetch failed)" | The cloud service failed to connect to the app during domain verification. This can occur when the app is deployed on Private Cloud with outgoing network restrictions or a self-signed SSL certificate. | Make sure that you have allow-listed the [Mendix IP addresses](/developerportal/deploy/mendix-ip-addresses/), and that you have a valid SSL/TLS certificate that is not self-signed. |
 | **Other Errors** |<ul><li>"Project verification failed"</li></ul><ul><li>"Domain verification failed, invalid response from verification endpoint"</li></ul><ul><li>"Domain verification failed for unknown reason"</li></ul> | An unexpected error occurred. | Verify that your app was not restarted by someone else during the registration process. If not, submit a ticket in the Mendix Support Portal. |
+
+{{< /expandable-table >}}
 
 ## Module Usage and Runtime Issues {#module-usage-runtime-issues}
 
@@ -37,13 +41,19 @@ The following sections contain the exceptions that can possibly occur during the
 
 If you encounter a `DocGenWaitForContentException` exception with error code `DOCGEN_WAIT_FOR_CONTENT_ERROR` while generating a document, refer to the following table for more details and suggestions on how to resolve them.
 
+{{< expandable-table >}}
+
 | Error message                            | Potential reasons                                            |
 | ---------------------------------------- | ------------------------------------------------------------ |
 | "Failed while waiting for page content." | <ul><li>The required `Enable PDF export` design property is not set to *Yes* for the page you are trying to export to PDF.</li><li>Loading the page failed or took too much time. When this occurs, verify that the page loads successfully within the fixed timeout of 30 seconds and does not trigger any client errors. To verify this, we recommend temporarily adding the page to, for example, the app navigation.</li><li>A widget or add-on is being used in the `index.html` file that performs long polling network requests. This is not supported, since the document generation service waits until there are no more pending network requests.</li><li>The [configuration steps](/appstore/modules/document-generation/installation-configuration/#configuration) have not been correctly or entirely followed.</li></ul> |
 
+{{< /expandable-table >}}
+
 #### Navigation Exception
 
 If you encounter a `DocGenNavigationException` exception with error code `DOCGEN_NAVIGATION_ERROR` while generating a document, refer to the following table for more details and suggestions on how to resolve them.
+
+{{< expandable-table >}}
 
 | Error message                                                | Potential reasons                                            |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -53,14 +63,20 @@ If you encounter a `DocGenNavigationException` exception with error code `DOCGEN
 | "Failed to navigate to page due to an error: `<error message>`." | The service was unable to reach the app, for example due to the following reasons: <ul><li>Your app is configured to [restrict access for incoming requests](/developerportal/deploy/access-restrictions/). This is not supported. Also refer to the [Limitations](/appstore/modules/document-generation/#limitations) section in *PDF Document Generation*.</li><li>A timeout or network error occurred. Try again.</li></ul> |
 | "Failed to navigate to page due to an invalid response code: `<code>`." | The module rejected the request from the service. Verify the application logs. |
 
+{{< /expandable-table >}}
+
 #### Runtime Exception
 
 If you encounter a `DocGenRuntimeException` exception with error code `DOCGEN_RUNTIME_ERROR` while generating a document, refer to the following table for more details and suggestions on how to resolve them.
+
+{{< expandable-table >}}
 
 | Error message                                                | Potential reasons                                            |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | "Failed to export to PDF due to an error: `<error message>`." | The service was unable to export the PDF due to a timeout or memory limitation. This can happen for large or complex documents. Try to reduce the number of widgets inside repeatable widgets as much as possible. |
 | "Failed to send result back: `<error message>`."             | The service was unable to send the resulting PDF. This can happen if your document exceeds the maximum file size limit. If this is the case, we recommend compressing high-resolution images to reduce their file size. |
+
+{{< /expandable-table >}}
 
 If you encounter a `DocGenRuntimeException` exception with a message that is not mentioned in the table above, we recommend you [submit a support request](/support/submit-support-request/).
 

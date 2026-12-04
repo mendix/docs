@@ -64,6 +64,8 @@ A list operation action can execute any of the following operations. The operati
 
 These binary operations have as an input a list and either another list or an object. They return another list or a Boolean, depending on the operation. All lists and objects must relate to the same entity.
 
+{{< expandable-table >}}
+
 | Operation | Description | Result Type |
 | --- | --- | --- |
 | Union | The result is a combination of the elements of both parameters avoiding duplicates. | List |
@@ -72,9 +74,13 @@ These binary operations have as an input a list and either another list or an ob
 | Contains | Checks whether all elements of the second parameter are present in the first parameter. | Boolean |
 | Equals | Checks whether the lists contain the same elements. | Boolean |
 
+{{< /expandable-table >}}
+
 #### Member Inspections
 
 These operations takes a list and one or more members (attributes or associations) as input. They return either an object or another list, depending on the operation.
+
+{{< expandable-table >}}
 
 | Operation | Description | Result Type |
 | --- | --- | --- |
@@ -82,23 +88,33 @@ These operations takes a list and one or more members (attributes or association
 | Find | Finds the first object of which the member has the given value. | Object |
 | Filter | Finds all objects of which the member has the given value. | List |
 
+{{< /expandable-table >}}
+
 #### Unary
 
 These unary operations have a list as the single operand and return either an object or another list, depending on the operation.
+
+{{< expandable-table >}}
 
 | Operation | Description | Result Type |
 | --- | --- | --- |
 | Head | The result is the first element of the list, or empty if the parameter contains zero elements or was initialized as empty. | Object |
 | Tail | The result is a list containing all elements of the parameter except the first, or an empty list if the parameter contains zero elements or was initialized as empty. | List |
 
+{{< /expandable-table >}}
+
 #### Expression
 
 These operations take a list and filter it based on an expression. Inside the expression, `$currentObject` can be used to perform the filtering.
+
+{{< expandable-table >}}
 
 | Operation | Description | Result Type |
 | --- | --- | --- |
 | Find by expression | Finds the first object that matches the given expression. | Object |
 | Filter by expression | Finds all the objects that match the given expression. | List |
+
+{{< /expandable-table >}}
 
 #### Range {#range}
 
@@ -108,9 +124,13 @@ This list operation action was introduced in Studio Pro 9.24.
 
 This operation takes a list and filters it based on two expressions: `offset` and `amount`.
 
+{{< expandable-table >}}
+
 | Operation | Description | Result Type |
 | --- | --- | --- |
 | Range | Retrieve a given number of objects (**Amount**) starting at a given index (**Offset**). The `amount` and `offset` are expressions that should result in a number. Note that the first object has an offset of 0. An amount of 0 means that all objects are retrieved. | List |
+
+{{< /expandable-table >}}
 
 ### List Name, Object Name, or Variable Name
 

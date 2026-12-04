@@ -41,11 +41,15 @@ Run the tool with `java -jar jmt-1.0.2.jar <COMMAND> [OPTIONS]`.
 * If Java is on your `PATH`, call `java` directly. If not, provide the full path to the `java` executable.
 * Run the command from the folder where you saved `jmt-1.0.2.jar`, or specify its full path in the command.
 
+{{< expandable-table >}}
+
 | Command | Description |
 |---------|-------------|
 | `version` | Display the tool version |
 | `recipes` | List all available migration recipes |
 | `rewrite <PATHS>` | Rewrites Java files that are in the given paths (files or folders) in the [selected Mendix version](#rewrite-options). If `<PATHS>` is omitted, all the Java files in `javasource/` and its subfolders are converted. |
+
+{{< /expandable-table >}}
 
 ## Options {#options}
 

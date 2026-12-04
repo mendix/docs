@@ -33,12 +33,16 @@ The TcConnector does not provide dedicated retrieval actions or TcConnector enti
 
 These are the action categories available for each type of object:
 
+{{< expandable-table >}}
+
 | Object Type | Actions |
 | --- | --- |
 | `EPMTask` | <ul><li>Workflow Task Abort</li><li>Workflow Task Add Reviewer</li><li>Workflow Task Add Additional Reviewer</li><li>Workflow Task Complete</li><li>Workflow Task Complete with Task Result</li><li>Workflow Task Suspend</li><li>Workflow Task Resume</li><li>Workflow Task Reassign</li><li>Workflow Task Claim</li><li>Workflow Task Attach Target</li><li>Workflow Task Attach Reference</li></ul> |
 | `Signoff` | <ul><li>Claim</li><li>Workflow Task Approve</li><li>Workflow Task Reject</li><li>Workflow Signoff Replace Reviewer</li></ul> |
 | `ItemRevision` | <ul><li>Workflow Submit Item Revision</li></ul> |
 | Query actions | <ul><li>Retrieve Workflow Tasks to Perform for Inbox</li><li>Retrieve Workflow Tasks to Track for Inbox</li><li>Task Inboxes Get My Tasks for Current Teamcenter User</li><li>Task Inboxes Get Subscribed for Current Teamcenter User</li><li>Workflow Process Get All Tasks</li><li>Workflow Task Get Parent Process</li><li>Workflow Signoff Task Get Signoff Profiles</li><li>Workflow Task Get User Actionable Signoffs</li><li>Workflow Template Get By Name</li><li>Workflow Template Get Assigned</li><li>Workflow Templates Get All</li></ul> |
+
+{{< /expandable-table >}}
 
 ## Teamcenter Workflow Actions
 

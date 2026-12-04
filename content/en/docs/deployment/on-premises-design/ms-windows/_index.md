@@ -200,19 +200,23 @@ These instructions use port 8080, which is the default port. Please use the port
 
 You need to add a number of rules to configure the following request handlers.
 
-Rule | Name | Pattern | Rewrite URL
-:--- | :--- | :--- | :---
-1 | xas | `^(xas/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
-2 | ws | `^(ws/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
-3 | ws-doc | `^(ws-doc/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
-4 | file | `^(file)(.*)` | `http://localhost:8080/{R:1}{R:2}`
-5 | link | `^(link/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
-6 | rest | `^(rest/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
-7 | rest-doc | `^(rest-doc/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
-8 | debugger | `^(debugger/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
-9 | oauth | `^(oauth/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
-10 | p | `^(p/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
-11 | manifest | `^(manifest.webmanifest)(.*)` | `http://localhost:8080/{R:1}{R:2}`
+{{< expandable-table >}}
+
+| Rule | Name | Pattern | Rewrite URL |
+| --- | --- | --- | --- |
+| 1 | xas | `^(xas/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+| 2 | ws | `^(ws/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+| 3 | ws-doc | `^(ws-doc/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+| 4 | file | `^(file)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+| 5 | link | `^(link/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+| 6 | rest | `^(rest/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+| 7 | rest-doc | `^(rest-doc/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+| 8 | debugger | `^(debugger/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+| 9 | oauth | `^(oauth/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+| 10 | p | `^(p/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+| 11 | manifest | `^(manifest.webmanifest)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Some patterns include a trailing slash, `/`, when they need to match an exact path. For example, the pattern `ws-doc/` will match `/ws-doc/mydoc/1234`, but it will not match similar prefixes like `/ws-documentation/`.

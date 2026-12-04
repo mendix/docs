@@ -183,10 +183,14 @@ Response object with the following fields:
 
 **Error Codes**
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PROJECTID | Invalid ProjectId |
 | 400 | APPLICATION_ALREADY_EXISTS | Application already exists |
+
+{{< /expandable-table >}}
 
 **Example Output**
 
@@ -237,10 +241,14 @@ Object with the following key-value pairs:
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_APPID | Invalid AppId |
 | 404 | APP_NOT_FOUND | App not found |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -361,11 +369,15 @@ An object with the following key-value pairs:
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
 | 400 | INVALID_ENVIRONMENT | Could not parse environment mode 'mode'. Valid options are Test, Acceptance, Production or the name of a [flexible environment](/developerportal/deploy/mendix-cloud-deploy/#flexible-environments). |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -421,6 +433,8 @@ An object with the following key-value pairs:
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 200 | ALREADY_STARTED | Cannot start app. App is already running. |
@@ -428,6 +442,8 @@ An object with the following key-value pairs:
 | 404 | APP_NOT_FOUND | App not found |
 | 500 | NO_MDA_HAS_BEEN_DEPLOYED | Cannot start app. There is no MDA deployed. |
 | 500 | APP_ALREADY_HAS_A_STARTING_JOB | Cannot start app. There is already a starting job id found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -469,6 +485,8 @@ An object with the following key-value pair:
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
@@ -484,6 +502,8 @@ An object with the following key-value pair:
 | 500 | INSECURE_ADMIN_PASSWORD | Cannot start app. There is a user with administrator role with password '1'. This is not allowed. |
 | 500 | STARTUP_ACTION_FAILED | Cannot start app. Startup action failed. |
 | 500 | START_FAILED | Cannot start app: result (detail status) |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -521,12 +541,16 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
 | 400 | INVALID_ENVIRONMENT | Could not parse environment mode 'mode'. Valid options are Test, Acceptance, Production or the name of a [flexible environment](/developerportal/deploy/mendix-cloud-deploy/#flexible-environments). |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found |
 | 500 | STOP_FAILED | Cannot stop app: reason |
+
+{{< /expandable-table >}}
 
 ### Retrieve Environment Package {#retrieve-environment-package}
 
@@ -578,11 +602,15 @@ An object with the following key-value pairs:
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
 | 400 | INVALID_ENVIRONMENT | Could not parse environment mode 'mode'. Valid options are Test, Acceptance, Production or the name of a [flexible environment](/developerportal/deploy/mendix-cloud-deploy/#flexible-environments). |
 | 404 | PACKAGE_NOT_FOUND | No package found for this environment |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -656,12 +684,16 @@ curl -v -F "file=@%USERPROFILE%/Documents/Mendix/calc-main/releases/calc_1.0.0.4
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_APPID | Invalid AppId. |
 | 404 | APP_NOT_FOUND | App not found. |
 | 500 | UPLOAD_COPY_FAILED | Failed to store the deployment package. |
 | 500 | INVALID_PACKAGE | Failed to process the deployment package. |
+
+{{< /expandable-table >}}
 
 ### Transport a Deployment Package to an Environment {#transport-deployment-package}
 
@@ -703,6 +735,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
@@ -716,6 +750,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 | 404 | PACKAGE_NOT_FOUND | Package not found. |
 | 500 | PACKAGE_PARSE_FAILED | Failed to parse deployment package file. |
 | 503 | SERVICE UNAVAILABLE | Cannot transport - MDA is still being processed, retry later |
+
+{{< /expandable-table >}}
 
 ### Clean environment
 
@@ -750,6 +786,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
@@ -758,6 +796,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
 | 422 | ENVIRONMENT_NOT_DEPLOYED | No app deployed to the environment. |
 | 500 | ENVIRONMENT_CLEAN_FAILED | Unable to clean the environment. Please contact Support. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -804,11 +844,15 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
 | 400 | INVALID_ENVIRONMENT | Could not parse environment mode 'mode'. Valid options are Test, Acceptance, Production or the name of a [flexible environment](/developerportal/deploy/mendix-cloud-deploy/#flexible-environments). |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -892,6 +936,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
@@ -901,6 +947,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 | 400 | SCHEDULED_EVENT_NOT_FOUND | Scheduled Event not found: scheduled event name. |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
 | 500 | INVALID_SCHEDULED_EVENT_PARAMETER | Scheduled Event parameter should be Enabled or Disabled. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -964,6 +1012,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_REQUEST | You have allocated more memory than is available under your plan. Please contact Support to upgrade your plan. |
@@ -971,6 +1021,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 | 400 | NOT_ALLOWED| Horizontal scaling (to multiple instances) is only available for apps built with Mendix 7.0 or above. Please upgrade to activate this functionality. |
 | 400 | NOT_ALLOWED| Scaling is only available for licensed apps using a supported version of Mendix. |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -1028,9 +1080,13 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description                         |
 | ----------- | ---------- | ----------------------------------- |
 | 404         | NOT_FOUND  | An App or Environment is not found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -1074,9 +1130,13 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description                         |
 | ----------- | ---------- | ----------------------------------- |
 | 404         | NOT FOUND  | An App or Environment is not found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -1122,15 +1182,23 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Response Code
 
-| HTTP Status | Error code | Description                                                  |
+{{< expandable-table >}}
+
+| HTTP Status | Error code | Description |
 | ----------- | ---------- | ------------------------------------------------------------ |
-| 204         | No Content | The tag has been removed or the response is empty or Tag not found |
+| 204 | No Content | The tag has been removed or the response is empty or Tag not found |
+
+{{< /expandable-table >}}
 
 ##### Error Code
+
+{{< expandable-table >}}
 
 | HTTP Status | Error code | Description                         |
 | ----------- | ---------- | ----------------------------------- |
 | 404         | NOT FOUND  | An App or Environment is not found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -1172,10 +1240,14 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
-| HTTP Status | Error code | Description                         |
+{{< expandable-table >}}
+
+| HTTP Status | Error code | Description |
 | ----------- | ---------- | ----------------------------------- |
-| 404         | NOT FOUND  | An App or Environment is not found. |
+| 404 | NOT FOUND | An App or Environment is not found. |
 | 403 | FORBIDDEN | You do not have access |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -1221,10 +1293,14 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
-| HTTP Status | Error code | Description                         |
+{{< expandable-table >}}
+
+| HTTP Status | Error code | Description |
 | ----------- | ---------- | ----------------------------------- |
-| 404         | NOT FOUND  | An App or Environment is not found. |
+| 404 | NOT FOUND | An App or Environment is not found. |
 | 403 | FORBIDDEN | You do not have access |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 

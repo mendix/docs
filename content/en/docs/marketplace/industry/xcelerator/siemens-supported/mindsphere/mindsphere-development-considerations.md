@@ -49,6 +49,8 @@ The microflow uses the [Insights Hub Application Credentials](#app-creds) functi
 
     The following Cloud Foundry environment variables must be set for the app:
 
+    {{< expandable-table >}}
+
     | Developer Tenant | Description |
     | ----- | ----- |
     | `MDSP_KEY_STORE_CLIENT_ID` | enable Application Credentials in the Developer Cockpit for your app and use the Client ID |
@@ -56,9 +58,13 @@ The microflow uses the [Insights Hub Application Credentials](#app-creds) functi
     | `MDSP_OS_VM_APP_NAME` | enter the name of your app in Developer Cockpit |
     | `MDSP_OS_VM_APP_VERSION` | enter the version of your app in Developer Cockpit |
 
+    {{< /expandable-table >}}
+
 3. Operator Tenant:
 
     Some of the following environment variables are set automatically:
+
+    {{< expandable-table >}}
 
     | Operator Tenant | Description |
     | ----- | ----- |
@@ -66,6 +72,8 @@ The microflow uses the [Insights Hub Application Credentials](#app-creds) functi
     | `MDSP_KEY_STORE_CLIENT_SECRET` | created automatically on an Operator Tenant when application credentials are enabled for the app |
     | `MDSP_OS_VM_APP_NAME` | name of your app |
     | `MDSP_OS_VM_APP_VERSION` | version of your app |
+
+    {{< /expandable-table >}}
 
 Make sure these environment variables exists. Use the returned token as usual in your REST calls to Insights Hub. Do not delete the token after usage as it is not transferred to the client and it is cached in SiemensInsightsHubSingleSignOn module.
 

@@ -72,15 +72,15 @@ You can add, edit, delete, export, or import suppression rules. You can also sup
 After modifying suppression rules, click **OK** to close the **Manage Suppression Rules** dialog box and apply changes. 
 {{% /alert %}}
 
-### Suppressing Marketplace Warnings {#suppress-appstore-warnings}
+### Suppressing Imported module Warnings {#suppress-imported-warnings}
 
-To suppress Marketplace warnings, do the following:
+To suppress Imported module warnings, do the following:
 
 1. Click the **Suppression rules** button in the **Errors** pane.
-2. In the **Manage Suppression Rules** dialog box, check the **Suppress warnings from Marketplace modules** option.
+2. In the **Manage Suppression Rules** dialog box, check the **Suppress warnings from imported modules** option.
 3. Click **OK** to apply the new setting.
 
-Warnings from Marketplace modules are suppressed. 
+Warnings from Imported modules are suppressed. 
 
 ### Adding a Rule
 

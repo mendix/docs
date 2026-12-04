@@ -59,7 +59,7 @@ It is the responsibility of the Infra Operator and the App Operator to ensure on
 
 ## Proof and Remarks
 
-For more information about identity and access, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/reference-guide/admin/system/#identity--access).
+For more information about identity and access, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/integrations/#identity).
 
 IdP OICD configuration in Private Mendix Platform:
 

@@ -15,7 +15,10 @@ This document explains the configuration options available when configuring a Co
 
 To configure the CI/CD pipeline, prepare the following:
 
-* An Azure organization where you want to build your Mendix app.
+* An Azure DevOps Services organization where you want to build your Mendix app. The Azure DevOps CI build utility runs on Microsoft-hosted agents and works with Azure DevOps Services only. 
+
+    For apps on Azure DevOps Server (on-premises), use the Kubernetes build method, because the Azure DevOps CI build method works with Azure DevOps Services only. For more information, see [Azure DevOps Server Builds](/private-mendix-platform/configure-k8s/#azure-devops-server).
+
 * An Azure blob or an AWS S3 endpoint where you can store the built MDA files.
 
 ## Configuring the CI/CD Pipeline
@@ -25,7 +28,7 @@ If you have an Azure organization, you can set Azure as your CI System in **Swit
 * [Azure blob settings](#blob)
 * [S3 bucket settings](#bucket)
 
-Finally, you must also [register your Kubernetes cluster](/private-mendix-platform/reference-guide/admin/company/#cluster-manager).
+Finally, you must also [register your Kubernetes cluster](/private-mendix-platform/admin-company/deployment/).
 
 {{< figure src="/attachments/private-platform/pmp-cicd4.png" class="no-border" >}}
 

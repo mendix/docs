@@ -71,8 +71,9 @@ After installing Vale:
       - Violations show as squiggly underlines in the file and appear in the **Problems** tab in the bottom pane.
       - Many Vale rules support automatic fixes—hover over an underlined issue and click **Quick Fix** or click the light bulb icon next to flagged text in the **Problems** tab.
       - Save changes to rerun the linter.
-   - If desired, you can adjust the extension's settings in VS Code to show a different minimum alert level. For example, if you set `minAlertLevel` to `warning`, it will report only warnings and errors, not suggestions.
-
+   - If you are getting too many alerts, you can adjust the following settings:
+      - To see only the active file's alerts, click the **More Filters** icon in the **Problems** tab and select **Show Active File Only**.
+      - From the VS Code **Extensions** pane, open the Vale Linter settings and change **Min Alert Level** from `Inherited` to `Warning`. This prevents suggestion-level alerts from showing up.
 4. **If you have open PRs without the Vale configuration files:** Merge `development` into your branch.
 
 ## Updates

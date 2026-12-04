@@ -49,7 +49,7 @@ Vulnerability findings are handled based on priority. The priority of a finding 
 
 | Base Score Range | Severity | Remediation time |
 | --- | --- | --- |
-| 9.0 – 10.0 | Critical Fix released as soon as possible but no later than 7 days |
+| 9.0 – 10.0 | Critical | Fix released as soon as possible but no later than 7 days |
 | 7.0 - 8.9 | High | Fix released within 30 days |
 | 4.0 - 6.9 | Medium | Fix released within 60 days |
 | 0.1 - 3.9 | Low | Fix released within 180 days |

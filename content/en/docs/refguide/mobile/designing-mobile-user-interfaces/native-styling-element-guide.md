@@ -2257,10 +2257,10 @@ export const com_mendix_widget_native_popupmenu_PopupMenu = {
 
 {{< expandable-table >}}
 
-| Element | Style Properties | Description  |
-| ---| --- | ---|
-| `basic`     | BasicItemStyle |Styles basic items.  | N/A |
-| `custom`    | CustomItemStyle |Styles custom items.  | N/A |
+| Element | Style Properties | Description |
+| --- | --- | --- |
+| `basic` | BasicItemStyle | Styles basic items. |
+| `custom` | CustomItemStyle | Styles custom items. |
 | `buttonContainer` | This has all ViewStyle properties. | Styles the wrapper view of triggerer since there could be multiple elements, and it has to be wrapped in a view. |
 | `container` | This has all ViewStyle properties. | Styles the wrapper view around the whole menu. |
 

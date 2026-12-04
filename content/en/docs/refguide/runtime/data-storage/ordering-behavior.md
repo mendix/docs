@@ -44,11 +44,11 @@ This table presents the `NULLs` default sort ordering provided by different data
 
 {{< expandable-table >}}
 
-| NULL Ordering Behavior/Database Types  | HSQLDB | MARIADB/ MYSQL | ORACLE | POSTGRESQL | SAP HANA | SQL SERVER |
-|---------------------:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **ASC NULLS FIRST** | ✔ | ✔ |  |   | ✔ | ✔ |
-| **ASC NULLS LAST**|  |  |  ✔ |  ✔| | |
-| **DESC NULLS FIRST**| ✔ |   | ✔  | ✔| | |
-| **DESC NULLS LAST**| | ✔ |   |  | ✔ | ✔ |
+| NULL Ordering Behavior/Database Types | HSQLDB | MARIADB/ MYSQL | ORACLE | POSTGRESQL | SAP HANA | SQL SERVER |
+| ----------- | ---- | ---- | ---- | ---- | ---- | ---- |
+| **ASC NULLS FIRST** | ✔ | ✔ | | | ✔ | ✔ |
+| **ASC NULLS LAST** | | | ✔ | ✔ | | |
+| **DESC NULLS FIRST** | ✔ | | ✔ | ✔ | | |
+| **DESC NULLS LAST** | | ✔ | | | ✔ | ✔ |
 
 {{< /expandable-table >}}

@@ -434,8 +434,8 @@ Private Mendix Platform must connect to services within your premises. Mandatory
 
 | Type | Tool | Version |
 | --- | --- | --- |
-| Container orchestration | Kubernetes | See [Supported Cluster Types](#supported-clusters) | |
-| Database | PostgreSQL | See [Databases](#databases) | |
+| Container orchestration | Kubernetes | See [Supported Cluster Types](#supported-clusters) |
+| Database | PostgreSQL | See [Databases](#databases) |
 | Object storage | S3-type Bucket | S3 API compatible |
 | Application management | Mendix on Kubernetes Operator | 2.12+ |
 | Runtime | Mendix | 9.24+ |

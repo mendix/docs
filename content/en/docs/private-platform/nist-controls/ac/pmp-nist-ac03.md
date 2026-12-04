@@ -92,7 +92,7 @@ The infrastructure implementer and operator is responsible for ensuring that the
 
 ## Proof and Remarks
 
-For more information about identity and access integration for Private Mendix Platfrom, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/reference-guide/admin/system/#identity--access).
+For more information about identity and access integration for Private Mendix Platfrom, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/integrations/#identity).
 
 For more information about user roles and access roles, see [App Security](/refguide/app-security/).
 

@@ -61,6 +61,7 @@ Here are some icons that might be particularly useful for the docs. In the list 
 * remove: **Remove** ({{% icon name="remove" %}})
 * remove-circle-filled: **Error** ({{% icon name="remove-circle-filled" color="red" %}})
 * search: **Search** ({{% icon name="search" %}})
+* sparkles: **Maia** ({{% icon name="sparkles" %}})
 * star: **Favorite** ({{% icon name="star" %}})
 * subtract-circle-filled: **Not Running** ({{% icon name="subtract-circle-filled"  color="gray" %}})
 * three-dots-menu-horizontal: **More Options** ({{% icon name="three-dots-menu-horizontal" %}})

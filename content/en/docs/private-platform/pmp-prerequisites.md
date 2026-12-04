@@ -86,9 +86,9 @@ Your Mendix app will be deployed with and run by the Private Mendix Platform Ope
 
 | Tool | Version |
 | --- | --- |
-| Grafana | 12.2.1 |
-| Prometheus | 3.7.3 |
-| Loki | 2.6.1 |
+| Grafana | 12.4 |
+| Prometheus | 3.13 |
+| Loki | 3.7 |
 
 #### Supported Cluster Types{#supported-clusters}
 
@@ -396,6 +396,7 @@ Private Mendix Platform must connect to services within your premises. Mandatory
 | Version control | GitHub Enterprise Server | 3.6 or higher | Required for projects and collaboration |
 | Version control | Bitbucket | Latest | Required for projects and collaboration |
 | Version control | Azure DevOps Services | Cloud | Required for projects and collaboration |
+| Version control | Azure DevOps Server (on-premises) | 2022.1 or higher | Required for projects and collaboration |
 | CI/CD | Kubernetes | See See [Supported Cluster Types](#supported-clusters) | Default for CI/CD |
 | CI/CD | Jenkins | 2.346.1 or newer, with support for the Docker agent | Required for CI/CD |
 | CI/CD | Azure DevOps  | Latest | Required for CI/CD |
@@ -596,7 +597,7 @@ Mendix Operator v1.11.0 added support for service mesh sidecar injection, but on
 
 ## LLM Providers for Maia
 
-Starting in Private Mendix Platform 2.6, instead of usign the default Large Language Model, you can connect [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) to several different models of your choice. Currently this includes the following LLMs:
+Starting in Private Mendix Platform 2.6, instead of using the default Large Language Model, you can connect [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) to several different models of your choice. Currently this includes the following LLMs:
 
 * Anthropic
     * Small text model - Claude Haiku 4.5
@@ -604,10 +605,13 @@ Starting in Private Mendix Platform 2.6, instead of usign the default Large Lang
 * [AWS Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html)
     * Small text model - Claude Haiku 4.5
     * Large text model - Claude Sonnet 4.5
-    * Fallback model - Claude Sonnet 4
+    * Fallback model - Claude Sonnet 4.5
+    * LLM Gateway model (Studio Pro 11.12 Maia Make chat) - Claude Sonnet 5.5
 * [Azure](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure)
     * o3-mini
 * OpenAI
     * GPT-5-Mini
 
-  For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/).
+The LLM Gateway, which serves the Maia Make chat in Studio Pro 11.12, supports Amazon Bedrock only. Maia in Private Mendix Platform is available in Studio Pro 11.6 and 11.12 only.
+
+For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/).

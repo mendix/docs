@@ -1,0 +1,388 @@
+---
+title: "Offline-First Consistency Errors"
+url: /refguide/consistency-errors-offline/
+description: "Describes consistency errors and warnings for offline-first apps in Mendix Studio Pro and the way to fix them."
+---
+
+## Introduction
+
+This document lists the consistency errors and warnings that Studio Pro reports for [offline-first](/refguide/mobile/building-efficient-mobile-apps/offlinefirst-data/) apps, with the cause of each one and how to fix it.
+
+An offline-first app runs on a device that cannot always reach the Mendix Runtime, and works with data stored in a local database. Because of this, some functionality that works in an online app is not available. Studio Pro checks every page, nanoflow, and microflow call that is reachable from an offline-based navigation profile (the native mobile profile or one of the web offline profiles), and reports an error when it finds something that cannot work offline.
+
+{{% alert color="info" %}}
+For errors found on a page, the **Errors** pane shows the path from the navigation profile to that page in the error details. Use this path to find out why the page is considered part of the offline profile.
+{{% /alert %}}
+
+## Page and Widget Consistency Errors {#pages-widgets}
+
+These errors occur on pages that are reachable from an offline-based navigation profile.
+
+### Error Code: CE0437
+
+CE0437 error message: *Using a microflow as a home page is not supported for offline apps.*
+
+You get CE0437 if the default home page or a role-based home page of an offline-based navigation profile is a microflow. A microflow runs on the server, so it cannot be used to start an app that has to work without a connection.
+
+To fix CE0437, open **Navigation**, select the offline navigation profile, and do one of the following:
+
+* If the microflow is the **Default home page**, click **Select** and select a page.
+* If the microflow is a role-based home page, click **Edit** next to **Role-based home pages**, select the user role, click **Select target**, and select a page:
+
+    {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/role-based-home-pages.png" alt="Selecting the Target of a Role-Based Home Page" class="no-border" >}}
+
+### Error Code: CE1347
+
+CE1347 error message: *{Action} cannot be used on pages that are accessible through an offline-based navigation profile.*
+
+You get CE1347 if a widget on the page uses one of the following workflow actions as its event: **Call workflow**, **Show user task page**, **Complete user task**, or **Show workflow admin page**. Workflows are executed on the server and are not available offline.
+
+To fix CE1347, do one of the following:
+
+* Select a different action for the event.
+* Move the widget to a page that is only reachable from an online navigation profile.
+
+### Error Code: CE9269
+
+CE9269 error message: *Custom widget '{WidgetName}' is not offline capable and cannot be used on pages that are accessible through an offline-based navigation profile.*
+
+You get CE9269 if the page contains a pluggable or custom widget that is not marked as offline capable in its widget definition.
+
+To fix CE9269, do one of the following:
+
+* Replace the widget with one that is offline capable.
+* If you maintain the widget and it works without a connection to the Mendix Runtime, set `offlineCapable="true"` in the widget definition XML. For more information, see [Pluggable Widgets API](/apidocs-mxsdk/apidocs/pluggable-widgets/).
+
+### Error Code: CE2282
+
+CE2282 error message: *Attribute paths in grid columns cannot be used on pages that are accessible through an offline-based navigation profile.*
+
+You get CE2282 if a data grid column shows an attribute of an associated entity.
+
+To fix CE2282, do one of the following:
+
+* Select an attribute of the entity of the data grid.
+* Use a list view, and show the attribute of the associated entity in a nested data view.
+
+### Error Code: CE6206
+
+CE6206 error message: *Attribute paths with multiple steps cannot be used on pages that are accessible through an offline-based navigation profile.*
+
+You get CE6206 if a widget is connected to an attribute through more than one association.
+
+To fix CE6206, shorten the attribute path to at most one association. For example, place the widget in a nested data view that has the associated object as its data source.
+
+### Error Code: CE1477
+
+CE1477 error message: *Attribute paths cannot be used for sorting on pages that are accessible through an offline-based navigation profile.*
+
+You get CE1477 if the sort order of a grid uses an attribute of an associated entity.
+
+To fix CE1477, sort on an attribute of the entity of the grid.
+
+### Error Code: CE4614
+
+CE4614 error message: *List views with a search field containing steps are not supported on pages that are accessible through an offline-based navigation profile.*
+
+You get CE4614 if the search field of a list view searches on an attribute of an associated entity.
+
+To fix CE4614, open the search configuration of the list view and select only attributes of the entity of the list view.
+
+### Error Code: CE1202
+
+CE1202 error message: *Associations with owner 'Both' cannot be used on pages that are accessible through an offline-based navigation profile.*
+
+You get CE1202 if a reference selector uses an association of which the owner is set to **Both**. Offline-first apps only support the default association owner.
+
+An association has the owner **Both** when its multiplicity is one-to-one, or when it is many-to-many and both entities refer to each other.
+
+To fix CE1202, open the properties of the association in the domain model and do one of the following:
+
+* For a one-to-one association, change the **Multiplicity** to **[1 - \*]**:
+
+    {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-multiplicity.png" alt="Multiplicity of a One-to-One Association Changed to One-to-Many" class="no-border" >}}
+
+* For a many-to-many association, under **Navigability**, select the option where only one entity refers to the other (*'X' objects refer to 'Y' objects*):
+
+    {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-navigability.png" alt="Navigability of a Many-to-Many Association" class="no-border" >}}
+
+### Error Code: CE8221
+
+CE8221 error message: *Associations with owner 'Both' cannot be changed on pages that are accessible through an offline-based navigation profile.*
+
+You get CE8221 if a nanoflow changes an association of which the owner is set to **Both**. Offline-first apps only support the default association owner.
+
+An association has the owner **Both** when its multiplicity is one-to-one, or when it is many-to-many and both entities refer to each other.
+
+To fix CE8221, open the properties of the association in the domain model and do one of the following:
+
+* For a one-to-one association, change the **Multiplicity** to **[1 - \*]**:
+
+    {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-multiplicity.png" alt="Multiplicity of a One-to-One Association Changed to One-to-Many" class="no-border" >}}
+
+* For a many-to-many association, under **Navigability**, select the option where only one entity refers to the other (*'X' objects refer to 'Y' objects*):
+
+    {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-navigability.png" alt="Navigability of a Many-to-Many Association" class="no-border" >}}
+
+## Object Creation and Deletion {#create-delete}
+
+### Error Code: CE6904
+
+CE6904 error message: *Entity '{EntityName}' has the following association '{AssociationName}' that has a non-default association delete behavior which is not allowed to be deleted on pages that are accessible through an offline-based navigation profile.*
+
+You get CE6904 if a **Delete** activity in a nanoflow or a **Delete** button deletes an object of a persistable entity, and that entity has an association with a delete behavior other than the default. Offline-first apps cannot apply delete behavior on the device.
+
+To fix CE6904, open the properties of the association in the domain model. In the **On delete of** section for the entity of the object that is deleted, select the option that keeps the associated objects:
+
+{{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-delete-behavior.png" alt="Default Delete Behavior of an Association" class="no-border" >}}
+
+If associated objects have to be deleted as well, delete them explicitly in the nanoflow.
+
+### Error Code: CE6900
+
+CE6900 error message: *Variable '{VariableName}' is a non-persistable entity, which is not allowed in a delete action called from a nanoflow on pages that are accessible through an offline-based navigation profile.*
+
+You get CE6900 if a **Delete** activity in a nanoflow deletes an object of a non-persistable entity.
+
+To fix CE6900, remove the **Delete** activity from the nanoflow.
+
+### Warning Code: CW9517
+
+CW9517 warning message: *Entities with AutoNumber attributes that are instantiated using a Create action in an offline profile will have their AutoNumber attribute set to 0 until the next synchronization, when the server assigns the correct value.*
+
+You get CW9517 if an object is created offline for an entity that has an attribute of type AutoNumber. The server assigns the number, so the attribute has the value `0` until the object is synchronized.
+
+You do not have to fix CW9517. Make sure that your app does not show or use the attribute before the object has been synchronized.
+
+### Warning Code: CW9518
+
+CW9518 warning message: *Entities with Calculated attributes that are instantiated using a Create action in an offline profile will have their Calculated attribute set to an empty value, as the calculation cannot be evaluated offline.*
+
+You get CW9518 if an object is created offline for an entity that has a calculated attribute. The value is calculated by a microflow on the server, so it is empty on the device.
+
+You do not have to fix CW9518. Make sure that your app does not show or use the attribute offline.
+
+## Microflow Calls from an Offline Profile {#microflow-calls}
+
+A microflow can be called from an offline-first app, for example with a **Call microflow** activity in a nanoflow or as a data source. Objects of entities that are synchronized to the device can be different on the device and on the server, so they cannot be passed to or returned from such a microflow. For more information, see the [Microflows](/refguide/mobile/building-efficient-mobile-apps/offlinefirst-data/best-practices/#microflows) section of *Offline Best Practices*.
+
+### Error Code: CE6897
+
+CE6897 error message: *Parameter '{ParameterName}' is a persistable entity with an offline synchronization mode, which is not allowed in a microflow called from a nanoflow on pages that are accessible through an offline-based navigation profile.*
+
+You get CE6897 if a parameter of the microflow is an object or a list of a persistable entity that is synchronized to the device.
+
+To fix CE6897, do one of the following:
+
+* Pass a non-persistable object or primitive values instead.
+* Commit and synchronize the object before calling the microflow, pass an attribute that identifies it, and retrieve the object in the microflow.
+
+### Error Code: CE6898
+
+CE6898 error message: *Parameter '{ParameterName}' is associated to a persistable entity with an offline synchronization mode over path '{Path}', which is not allowed in a microflow called from a nanoflow on pages that are accessible through an offline-based navigation profile.*
+
+You get CE6898 if a parameter of the microflow is an object or a list of a non-persistable entity that is associated, directly or indirectly, with a persistable entity that is synchronized to the device. The path in the message shows the associations that lead to that entity.
+
+To fix CE6898, use a non-persistable entity that has no association path to an entity that is synchronized to the device.
+
+### Error Code: CE4995
+
+CE4995 error message: *Persistable entities with an offline synchronization mode are not allowed to be return values when calling a microflow from a nanoflow on pages that are accessible through an offline-based navigation profile.*
+
+You get CE4995 if the microflow returns an object or a list of a persistable entity that is synchronized to the device.
+
+To fix CE4995, do one of the following:
+
+* Return a non-persistable object or a primitive value.
+* Do not return the objects. Synchronize after the microflow call and retrieve the objects from the local database.
+
+### Error Code: CE6899
+
+CE6899 error message: *Return type '{EntityName}' is associated to a persistable entity over path '{Path}', which is not allowed in a microflow called from a nanoflow on pages that are accessible through an offline-based navigation profile.*
+
+You get CE6899 if the microflow returns an object or a list of a non-persistable entity that is associated, directly or indirectly, with a persistable entity that is synchronized to the device.
+
+To fix CE6899, return a non-persistable entity that has no association path to an entity that is synchronized to the device.
+
+## Synchronization Mode Consistency Errors {#sync-modes}
+
+These errors are related to the synchronization mode of entities, which you configure with **Configure synchronization** in the navigation profile. For more information, see the [Customizable Synchronization](/refguide/mobile/building-efficient-mobile-apps/offlinefirst-data/synchronization/#customizable-synchronization) section of *Offline Synchronization* and [Online Synchronization Mode](/refguide/mobile/building-efficient-mobile-apps/offlinefirst-data/online-sync-mode/).
+
+To change the synchronization mode of an entity, open **Navigation**, select the offline navigation profile, click **Configure synchronization**, and select a mode for the entity:
+
+{{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/synchronization-modes.png" alt="Selecting the Synchronization Mode of an Entity" class="no-border" >}}
+
+### Error Code: CE1686
+
+CE1686 error message: *Specialization '{Specialization}' should have an offline synchronization mode as its generalization ('{Generalization}') has an offline synchronization mode*
+
+You get CE1686 if an entity is synchronized to the device, but one of its specializations has the **Online** synchronization mode. Objects of the specialization can be sent to the device as objects of the generalization, and the device must be able to store them.
+
+To fix CE1686, do one of the following:
+
+* Select a synchronization mode other than **Online** for the specialization.
+* Set the synchronization mode of the generalization to **Online**.
+
+### Error Code: CE2011
+
+CE2011 error message: *Cannot query the entity {EntityName} which is an entity with an offline sync mode, because of the specializations with an online sync mode: {SpecializationNames}*
+
+You get CE2011 if a data source or a **Retrieve** activity retrieves objects of an entity that is synchronized to the device, while one or more of its specializations have the **Online** synchronization mode. Retrieving the generalization also retrieves its specializations, and these are not stored in the same place.
+
+The error is not linked to a specific element. To find the data source or activity that causes it, use the path to the page in the error details.
+
+To fix CE2011, do one of the following:
+
+* Give all entities in the generalization hierarchy the same kind of synchronization mode.
+* Retrieve a specialization instead of the generalization.
+
+### Error Code: CE2012
+
+CE2012 error message: *Cannot query the entity {EntityName} which is an entity with an online sync mode, because of the specializations with an offline sync mode: {SpecializationNames}*
+
+You get CE2012 if a data source or a **Retrieve** activity retrieves objects of an entity with the **Online** synchronization mode, while one or more of its specializations are synchronized to the device.
+
+The error is not linked to a specific element. To find the data source or activity that causes it, use the path to the page in the error details.
+
+To fix CE2012, do one of the following:
+
+* Give all entities in the generalization hierarchy the same kind of synchronization mode.
+* Retrieve a specialization instead of the generalization.
+
+### Error Code: CE2994
+
+CE2994 error message: *Cannot refer to entity '{Entity}' (having '{Mode}' synchronization mode) in an XPath constraint, because it has a conflicting synchronization mode with the source entity '{SourceEntity}' (having '{SourceMode}' synchronization mode) of the XPath constraint.*
+
+You get CE2994 if an XPath constraint on an entity that is synchronized to the device refers to an entity with the **Online** synchronization mode, or the other way around. The constraint is evaluated either on the device or on the server, and the data of the other entity is not available or can be different there.
+
+To fix CE2994, do one of the following:
+
+* Remove the entity from the XPath constraint.
+* Give both entities the same kind of synchronization mode.
+
+### Error Code: CE2995
+
+CE2995 error message: *Cannot refer to association '{Association}' in an XPath constraint, because it is owned by entity '{Entity}' (having '{Mode}' synchronization mode) which has a conflicting synchronization mode with the source entity '{SourceEntity}' (having '{SourceMode}' synchronization mode) of the XPath constraint.*
+
+You get CE2995 if an XPath constraint on an entity that is synchronized to the device uses an association that is owned by an entity with the **Online** synchronization mode, or the other way around.
+
+To fix CE2995, do one of the following:
+
+* Remove the association from the XPath constraint.
+* Give both entities the same kind of synchronization mode.
+
+### Error Code: CE0559
+
+CE0559 error message: *Multiple synchronization configurations found for entity '{EntityName}'.*
+
+You get CE0559 if the navigation profile contains more than one synchronization configuration for the same entity.
+
+To fix CE0559, open **Navigation**, select the profile, click **Configure synchronization**, and configure the synchronization mode of the entity again so that only one configuration remains.
+
+### Error Code: CE6043
+
+<!-- The message is quoted as Studio Pro shows it, including its spelling. -->
+<!-- vale Mendix.AmericanSpelling = NO -->
+
+CE6043 error message: *The {Entity} can't be synchronised for the offline apps, because it is not persistable.*
+
+<!-- vale Mendix.AmericanSpelling = YES -->
+
+You get CE6043 if the synchronization configuration of the navigation profile contains a non-persistable entity. This can happen when you change the **Persistable** property of an entity after configuring its synchronization mode.
+
+To fix CE6043, do one of the following:
+
+* Reset the synchronization mode of the entity in **Configure synchronization**.
+* Make the entity persistable.
+
+### Error Code: CE6044
+
+CE6044 error message: *The {Entity} cannot have synchronization mode {Mode} in offline apps, because it is not accessible.*
+
+You get CE6044 if `System.FileDocument`, `System.Image`, or `System.SynchronizationErrorFile` has the synchronization mode **All Objects** or **By XPath**.
+
+To fix CE6044, select a different synchronization mode for the entity. To synchronize files or images, configure the synchronization mode of your own specializations of these entities instead.
+
+## Synchronization Activity Consistency Errors {#sync-activities}
+
+These errors occur in the [Synchronize](/refguide/synchronize/), [Synchronize to device](/refguide/synchronize-to-device/), and [Clear from device](/refguide/clear-from-device/) activities.
+
+### Error Code: CE2004
+
+CE2004 error message: *No variables to synchronize have been selected.*
+
+You get CE2004 if a **Synchronize** or **Clear from device** activity is set to work on selected objects, but no object or list is selected.
+
+To fix CE2004, select at least one object or list, or change the type of the activity.
+
+### Error Code: CE6789
+
+CE6789 error message: *Variable should be an object or a list.*
+
+You get CE6789 if a variable that is selected in a **Synchronize**, **Synchronize to device**, or **Clear from device** activity is not an object or a list. This can happen when the type of the variable changes after you selected it.
+
+To fix CE6789, select a variable that contains an object or a list.
+
+### Error Code: CE2005
+
+CE2005 error message: *Cannot synchronize non-persistable entities. Variable '{VariableName}' is a non-persistable object or list.*
+
+You get CE2005 if a variable that is selected in a **Synchronize** or **Clear from device** activity contains an object or a list of a non-persistable entity. Only persistable objects are stored in the local database.
+
+To fix CE2005, deselect the variable.
+
+### Error Code: CE2006
+
+CE2006 error message: *Cannot synchronize '{EntityName}'. Variable '{VariableName}' is an object or list of entity with online synchronization mode.*
+
+You get CE2006 if a variable that is selected in a **Synchronize** activity contains an object or a list of an entity with the **Online** synchronization mode. Objects of such an entity are not stored on the device, so there is nothing to synchronize.
+
+To fix CE2006, deselect the variable.
+
+### Error Code: CE0040
+
+CE0040 error message: *The 'Object' or the 'List' property is required.*
+
+You get CE0040 in a **Synchronize to device** activity if no object or list is selected.
+
+To fix CE0040, select the object or list that you want to synchronize to the device.
+
+### Error Code: CE6788
+
+CE6788 error message: *Cannot synchronize non-persistable entities to a device. Variable '{VariableName}' is a non-persistable object or list.*
+
+You get CE6788 if the variable that is selected in a **Synchronize to device** activity contains an object or a list of a non-persistable entity.
+
+To fix CE6788, select an object or a list of a persistable entity.
+
+### Error Code: CE6801
+
+CE6801 error message: *Cannot synchronize external file entities to a device. Variable '{VariableName}' is an external file object or list.*
+
+You get CE6801 if the variable that is selected in a **Synchronize to device** activity contains an object or a list of an external file entity.
+
+To fix CE6801, select an object or a list of an entity that is not an external file entity.
+
+### Error Code: CE2009
+
+CE2009 error message: *The 'Entity' property is required for this action.*
+
+You get CE2009 in a **Clear from device** activity that is set to clear all objects of an entity, if no entity is selected.
+
+To fix CE2009, select the entity of which you want to clear the objects.
+
+### Error Code: CE2010
+
+CE2010 error message: *Entity '{EntityName}' must be a persistable entity.*
+
+You get CE2010 in a **Clear from device** activity if the selected entity is non-persistable.
+
+To fix CE2010, select a persistable entity.
+
+## Read More
+
+* [Consistency Errors](/refguide/consistency-errors/)
+* [Offline-First Data](/refguide/mobile/building-efficient-mobile-apps/offlinefirst-data/)
+* [Offline Best Practices](/refguide/mobile/building-efficient-mobile-apps/offlinefirst-data/best-practices/)
+* [Offline Synchronization](/refguide/mobile/building-efficient-mobile-apps/offlinefirst-data/synchronization/)
+* [Online Synchronization Mode](/refguide/mobile/building-efficient-mobile-apps/offlinefirst-data/online-sync-mode/)

@@ -5,8 +5,6 @@ description: "Agents Kit 2: Describes how to configure and use the Amazon Bedroc
 weight: 20
 aliases:
     - /agents/reference-guide/external-connectors/bedrock/
-    - /appstore/modules/genai/bedrock/
-    - /appstore/modules/genai/reference-guide/external-connectors/bedrock/
 ---
 
 ## Introduction
@@ -27,8 +25,6 @@ Typical use cases include the following:
 * Building an AI agent to answer questions about proprietary data.
 * Generating images based on text prompts and displaying them in the Mendix app.
 * Generating embedding vectors for text inputs.
-
-Typical use cases for generative AI are described in the [Typical LLM Use Cases](/agents/get-started/#llm-use-cases).
 
 ### Prerequisites {#prerequisites}
 

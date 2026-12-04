@@ -31,7 +31,7 @@ Typical use cases for Conversational UI include the following:
 * Create a chat interface for users to chat with Large Language Models (LLM). 
 * Allow users to switch between different implementations by switching providers. 
 * Include advanced capabilities to control the model's behavior, for example, by setting the temperature parameter.
-* Extend the chat interface with advanced concepts, such as RAG or the ReAct pattern. For more information, see [GenAI Concepts](/agents/get-started/).
+* Extend the chat interface with advanced concepts, such as [RAG](/agents/glossary/#retrieval-augmented-generation) or the ReAct pattern.
 
 ### Features {#features}
 
@@ -54,11 +54,11 @@ The Conversational UI module provides the following functionalities:
 
 This module is intended to simplify the process of building chat interactions between a human user and an AI model. It is not designed to support conversations between two human users.
 
-### Prerequisites {#prerequisites}
+### Dependencies {#dependencies}
 
 To use the Conversational UI module, your Mendix Studio Pro version must be 10.24.0 or above.
 
-You must also ensure you have the other prerequisite modules that Conversational UI requires. These modules are included by default in the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934), the [AI Bot Starter App](https://marketplace.mendix.com/link/component/227926), the [Support Assistant Starter App](https://marketplace.mendix.com/link/component/231035), and the [RFP Assistant Starter App](https://marketplace.mendix.com/link/component/235917). If not, you need to install them manually.
+Conversational UI requires the following modules. They are included in the [GenAI starter apps](/agents/agents-kit-1/#starter-apps). If you are not using one of these apps, install the modules manually.
 
 * [GenAI Commons](https://marketplace.mendix.com/link/component/239448)
 * [Agent Commons](https://marketplace.mendix.com/link/component/240371)
@@ -67,7 +67,13 @@ You must also ensure you have the other prerequisite modules that Conversational
 * [Nanoflow Commons](https://marketplace.mendix.com/link/component/109515)
 * [Web Actions](https://marketplace.mendix.com/link/component/114337)
 
-Finally, you must also set up a connector that is compatible with [GenAI Commons](/agents/agents-kit-1/reference-guide/commons/). One option is to use the [Mendix Cloud GenAI connector](https://marketplace.mendix.com/link/component/239449). For more information on how to configure this connector, see the [Configuration](/agents/agents-kit-1/mx-cloud-genai/mxgenai-connector/#configuration) section of *Mendix Cloud GenAI connector*. Additionally, Mendix offers platform-supported integration with [(Azure) OpenAI](/agents/agents-kit-1/reference-guide/external-connectors/openai/) and [Amazon Bedrock](/agents/agents-kit-1/reference-guide/external-connectors/bedrock/). If desired, you need to download these integrations manually from the Marketplace. Alternatively, you can integrate with custom models by creating your own connector and making its operations and object structure compatible with the [GenAI Commons](/agents/agents-kit-1/reference-guide/commons/) `Request` and `Response`.
+### Prerequisites {#prerequisites}
+
+Set up a connector that is compatible with [GenAI Commons](/agents/agents-kit-1/reference-guide/commons/). Choose one of the following options:
+
+* Use the [Mendix Cloud GenAI connector](https://marketplace.mendix.com/link/component/239449). For configuration details, see [Configuration](/agents/agents-kit-1/mx-cloud-genai/mxgenai-connector/#configuration) in *Mendix Cloud GenAI connector*.
+* Use a platform-supported integration with [(Azure) OpenAI](/agents/agents-kit-1/reference-guide/external-connectors/openai/) or [Amazon Bedrock](/agents/agents-kit-1/reference-guide/external-connectors/bedrock/). Download these integrations from Marketplace.
+* Create your own connector for custom models. Make its operations and object structure compatible with the [GenAI Commons](/agents/agents-kit-1/reference-guide/commons/) `Request` and `Response`.
 
 ## Installation {#installation}
 
@@ -227,7 +233,7 @@ If no [user-visibility](/agents/agents-kit-1/reference-guide/commons/#enum-usera
 
 ### Human in the loop {#human-in-the-loop}
 
-When using the [Function Calling](/agents/function-calling/) pattern by adding tools to the request, you can control when those tools get executed and if they are visible to the user by setting [user access approval](/agents/agents-kit-1/reference-guide/commons/#enum-useraccessapproval) per tool. Human in the loop describes a pattern where the AI can perform powerful tasks, but still requires humans to take certain decisions and oversee the agent's behavior. When using the ConversationalUI module, its basic action microflow pattern to execute requests with history and UI snippets to display the chat, human in the loop works out of the box. Note that action microflows are called until there is a final assistant's response as described in the [Using Tool or Knowledge Base Calling](#action-microflow-tool-calling) section above, even if all tools are executed without user interaction.
+When using the [Function Calling](/agents/glossary/#tool-calling) pattern by adding tools to the request, you can control when those tools get executed and if they are visible to the user by setting [user access approval](/agents/agents-kit-1/reference-guide/commons/#enum-useraccessapproval) per tool. Human in the loop describes a pattern where the AI can perform powerful tasks, but still requires humans to take certain decisions and oversee the agent's behavior. When using the ConversationalUI module, its basic action microflow pattern to execute requests with history and UI snippets to display the chat, human in the loop works out of the box. Note that action microflows are called until there is a final assistant's response as described in the [Using Tool or Knowledge Base Calling](#action-microflow-tool-calling) section above, even if all tools are executed without user interaction.
 
 If you are not using the ConversationalUI module for [chat with history executions](/agents/agents-kit-1/reference-guide/commons/#chat-completions-with-history) or your use case does not contain a chat history, but is [task-based (without history)](/agents/agents-kit-1/reference-guide/commons/#chat-completions-without-history), you need to implement the following actions:
 

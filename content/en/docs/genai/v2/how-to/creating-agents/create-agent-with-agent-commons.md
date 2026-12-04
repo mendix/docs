@@ -5,7 +5,6 @@ weight: 80
 description: "Agents Kit 2: Learn how to create and manage agents using the Agent Commons UI for runtime configuration, versioning, and rapid experimentation without redeployment."
 aliases:
     - /agents/how-to/create-agent-with-agent-commons/
-    - /appstore/modules/genai/how-to/create-agent-with-agent-commons/
 ---
 
 ## Introduction
@@ -14,10 +13,10 @@ This approach uses the Agent Commons UI to define and manage agents at runtime. 
 
 ## Prerequisites
 
-Before you begin, complete the following:
+Before starting this how-to, complete the following:
 
-* [Set Up Your App for Agent Creation](/agents/agents-kit-2/how-to/creating-agents/shared-setup/) to configure your application, knowledge base, domain model, UI, and function microflows
-* Configure text generation and knowledge base keys (for details, see [Configuration](/agents/agents-kit-2/reference-guide/agent-commons/#configuration) in *Agent Commons*)
+* Complete [Set Up Your App for Agent Creation](/agents/agents-kit-2/how-to/creating-agents/shared-setup/) to configure your application, knowledge base, domain model, UI, and function microflows
+* Configure text generation and knowledge base keys (for details, see [Configuration](/agents/agents-kit-2/reference-guide/agent-commons/#configuration) in the *Agent Commons* documentation)
 
 ## Setting Up the Agent with a Prompt
 
@@ -55,7 +54,7 @@ Create an agent that can be called to interact with the LLM. The [Agent Commons]
     If the retrieved results are not helpful to answer the request, inform the user in a user-friendly way.
     ```
     
-7. Add the `{{UserInput}}` expression to the [User Prompt](/agents/prompt-engineering/#user-prompt) field. The user prompt typically represents the end-user's input. You can also prefill it with predefined instructions. In this example, the prompt consists only of a placeholder variable for the actual input the user provides while interacting with the running app.
+7. Add the `{{UserInput}}` expression to the [User Prompt](/agents/glossary/#user-prompt) field. The user prompt typically represents the end-user's input. You can also prefill it with predefined instructions. In this example, the prompt consists only of a placeholder variable for the actual input the user provides while interacting with the running app.
 
 8. Add a value in the **UserInput** variable field in the **Test Case** section. This lets you test the current prompt behavior by calling the agent. For example, type `How can I implement an agent in my Mendix app?` and click **Test**. You may need to scroll down to see the **Output** on the page after a few seconds. Ideally, the model does not attempt to answer requests that fall outside its scope, as it is restricted to handling IT-related issues and providing information about ticket data. If you ask a question that requires tools that are not yet implemented, the model might [hallucinate](/agents/glossary/#hallucination) and generate a response as if it had used those tools.
 

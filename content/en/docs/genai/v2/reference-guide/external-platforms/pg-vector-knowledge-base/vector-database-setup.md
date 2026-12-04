@@ -6,8 +6,6 @@ weight: 5
 description: "Agents Kit 2: Set up a PostgreSQL vector database to store and manage embeddings for knowledge base retrieval."
 aliases:
    - /agents/reference-guide/external-connectors/pgvector-setup/
-   - /appstore/modules/genai/pgvector-setup/
-   - /appstore/modules/genai/reference-guide/external-connectors/pgvector-setup/
 ---
 
 ## Introduction

@@ -6,9 +6,6 @@ description: "Agents Kit 2: Reference documentation for the GenAI Commons module
 aliases:
     - /agents/reference-guide/commons/
     - /agents/genai-for-mx/commons/
-    - /appstore/modules/genai-commons/
-    - /appstore/modules/genai/commons/
-    - /appstore/modules/genai/genai-for-mx/commons/
 ---
 
 ## Introduction {#introduction}
@@ -649,7 +646,7 @@ To include files within a message, you must provide them in the form of a file c
 
 ##### Tools: Add Function to Request {#add-function-to-request}
 
-Adds a new Function to a [ToolCollection](#toolcollection) that is part of a Request. Use this action to expose microflows as tools to the LLM via [function calling](/agents/function-calling/). If supported by the LLM connector, the chat completion operation calls the right functions based on the LLM response and continues the process until the assistant's final response is returned.
+Adds a new Function to a [ToolCollection](#toolcollection) that is part of a Request. Use this action to expose microflows as tools to the LLM via [function calling](/agents/glossary/#tool-calling). If supported by the LLM connector, the chat completion operation calls the right functions based on the LLM response and continues the process until the assistant's final response is returned.
 
 ###### Input Parameters
 

@@ -6,7 +6,6 @@ description: "Agents Kit 2: Reference documentation for the Agent Editor module,
 aliases:
     - /agents/reference-guide/agent-editor/
     - /agents/genai-for-mx/agent-editor/
-    - /appstore/modules/genai/genai-for-mx/agent-editor/
 ---
 
 ## Introduction

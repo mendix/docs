@@ -71,7 +71,7 @@ In Mendix Cloud environments with Mendix Event Broker enabled, the platform mana
 
 ### Running Locally {#local-configuration}
 
-As of Studio Pro 11.16.0, Studio Pro provides a **Kafka** tab for simplified local configuration. This tab can be found in the App Explorer under **Settings** > [Configurations](/refguide/configurations-tab/) > **Kafka**. 
+Studio Pro provides a **Kafka** tab for simplified local configuration. This tab can be found in the App Explorer under **Settings** > [Configurations](/refguide/configurations-tab/) > **Kafka**. 
 
 {{% alert type="info" %}}
 The **Kafka** tab is available as of Studio Pro 11.16.0. 

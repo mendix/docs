@@ -28,11 +28,10 @@ The following frameworks are required. They will be installed automatically by t
     
 * Microsoft Visual C++ 2015 Redistributable Package (x64)
 * Microsoft Visual C++ 2019 Redistributable Package (x64)
-* A Java Developer Kit (JDK) version 11, 17, or 21 - the flavor which will be installed if the correct version of Java is not already installed on your machine—this depends on which version of Studio Pro you are installing
-    * AdoptOpenJDK 11 (x64) – for Mendix 9.13 and below
-    * Adoptium Temurin JDK 11 (x64) – for Mendix 9.14 to 9.17
-    * Eclipse Temurin JDK 11 (x64)– for Mendix between 9.18.1 and 9.18.15
-    * Eclipse Temurin JDK 17 (x64)– for Mendix 9.18.16 and above
+* A Java Developer Kit (JDK) version 11, 17, or 21 - the flavor which will be installed if the correct version of Java is not already installed on your machine; this depends on which version of Studio Pro you are installing:
+    * Eclipse Temurin JDK 11, 17, or 21 (x64) – for Mendix 9.24.23 and above
+    * Eclipse Temurin JDK 11 or 17 (x64) – for Mendix between 9.24.19 and 9.24.22
+    * Eclipse Temurin JDK 11 (x64) – for Mendix 9.24.18 and below
 * Git for Windows (x64)
 * Mendix Native Mobile Builder
 * Microsoft Edge WebView2 Evergreen Runtime (x64)
@@ -209,7 +208,7 @@ Current support:
 * [Azure SQL](https://docs.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-compatibility-level?view=sql-server-2017): v12 compatibility mode 140 or higher
 * [MySQL](/refguide9/mysql/): 8.4, 9.7
 * [Oracle Database](/refguide9/oracle/): 19, 21c, 23ai (including 26ai)
-* PostgreSQL: 14, 15, 16, 17, 18
+* PostgreSQL: 14, 15, 16, 17, 18, 19
 * [SAP HANA](/refguide9/saphana/): 2.00.076.00.1705400033
 
 {{% alert color="warning" %}}

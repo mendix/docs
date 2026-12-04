@@ -33,11 +33,17 @@ Make these changes autonomously without asking:
 
 Ask for confirmation before making these changes:
 * Deleting substantial content (more than a sentence)
-* Changing URLs or anchor IDs that may be referenced elsewhere (always use Grep to check for references first)
+* Changing URLs or anchor IDs that may be referenced elsewhere (always search for references first)
 * Major structural reorganization or moving content between files
 * Changing the meaning or technical accuracy of content
 * Adding new sections, examples, or substantial content not explicitly requested
 * Making changes that could affect functionality or user workflows
+
+## Tool Use
+
+Default to the dedicated file tools (Read, Edit, Write, and Glob or Grep when available) over shell commands, which usually need extra approvals. For example, use Read with offset and limit instead of `cat`, `head`, `tail`, or `sed -n`, and Edit instead of `sed` or `awk`. Use Bash or a script when it's clearly the better choice, such as for bulk changes or counting.
+
+To resolve a documentation URL (for example, `/community-tools/contribute-to-mendix-docs/`) to its source Markdown file, run `bash .claude/scripts/resolve-doc-url.sh "/url/path/"` instead of spawning an agent.
 
 ## Project Overview
 
@@ -52,7 +58,7 @@ The canonical tree is **`/content/en/docs`**. Top‑level directories correspond
 * **Index files (`_index.md`)** define landing pages or categories. They often use `cascade` to pass metadata to children and may set `type`, `layout`, `no_list`, `description_list`, etc.
 * Other `.md` files represent individual articles, how‑tos, reference topics, release notes, etc. File names must be simple, lowercase, and hyphen‑separated.
 
-Before creating a new file, use Glob to explore the directory structure and understand where the topic belongs.
+Before creating a new file, explore the directory structure and understand where the topic belongs.
 
 ## Style Standards
 
@@ -79,12 +85,6 @@ For detailed guidance beyond the basics above, consult these Mendix style guide 
 When encountering style questions not covered in this file, read the relevant style guide file above before falling back to the Microsoft Writing Style Guide.
 
 Project‑specific preferences are also documented in the templates; consult them for tricky formatting cases.
-
-## URL Resolution and Modification
-
-To resolve a documentation URL (for example, `/community-tools/contribute-to-mendix-docs/`) to its source Markdown file, run `bash .claude/scripts/resolve-doc-url.sh "/url/path/"` instead of spawning an agent.
-
-When modifying URLs or anchor IDs, search for the old value across all documentation files and update every reference in the same change to prevent broken links.
 
 ## Technical Implementation Details
 
@@ -113,14 +113,15 @@ Hugo shortcodes start with `{{`. Some common ones:
   {{< figure src="/attachments/quickstarts/part1/3.login.png" alt="Sign in to Studio Pro" max-width="80%" >}}
   ```
 
-* `alert` – Callouts of `color` (required) `info` or `warning`.
+* `alert` – Callouts of `color` (required) `info` or `warning`. Use one for information that doesn't fit the flow of text: `info` for context, such as a version-specific behavior, and `warning` for risk, such as data loss, an action that can't be undone, or a beta feature. Keep alerts to one or two short paragraphs.
+
   ```md
   {{% alert color="warning" %}}
   This action cannot be undone.
   {{% /alert %}}
   ```
 
-* `icon` – Inline SVG icons stored in `static/mx-icons` (`name` required, optional `color`) for use in UI descriptions.
+* `icon` – Inline SVG icons (`name` required, optional `color`). Choose `name` from the file names in `static/mx-icons`, without `.svg`. For common icons and their standard tooltips, see `content/en/docs/community-tools/contribute-to-mendix-docs/icon-demo.md`. Show an icon in parentheses after its bold tooltip text, like this:
 
   ```md
   Click **Delete** ({{< icon name="trash-can" >}}).
@@ -139,9 +140,9 @@ Less common shortcodes (`button`, `expandable-table`, `youtube`, `vidyard`, `swa
 
 If asked to create new content:
 
-1. Read the appropriate template from `templates/`: `how-to-template.md`, `reference-template.md`, `marketplace-component-page-template.md`, or `release-notes-template.md`.
+1. Read the appropriate template from `templates/`.
 2. Use Write tool to create the new file based on the template.
-3. Remove comment lines (`#`) from the template.
+3. Remove the guidance comments from the template: `#` comments and inline comments in the front matter, and `[//]: #` comments in the body. Complete `title`, `url`, and `description`.
 4. Follow the editorial workflow above.
 
 For all pages, required sections are front matter and the introduction; other sections vary by content type.

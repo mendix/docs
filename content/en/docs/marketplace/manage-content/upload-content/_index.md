@@ -72,8 +72,8 @@ Some fields only apply to specific component types, so follow the on-screen prom
 
 6. Select the **Studio Pro Version** on which you built the content.  
 
-7. If you are uploading a widget, select the **Compatible with Mendix React Client** checkbox to indicate compatibility.    
-   This checkbox is mandatory starting with Studio Pro 11.
+7. Mendix scans the component during upload, and shows whether it is compatible with Mendix React Client. If it is not, an alert is displayed, prompting you to ensure support for Mendix React Client.     
+    For Studio Pro versions below 12, findings are non-blocking, so you can proceed with publishing your package. You can click **View Findings** to access the findings window. You can then address the issues and upload a new source file before proceeding to the next step.      
    
 8. Add a version for your component in the **Release Version** section.     
     {{% alert color="warning" %}}Starting with Studio Pro 11.12.0, you need to add the module version in the Studio Pro module settings before exporting the package. The version is stored in the `manifest.json` file which is included in the exported package. Marketplace picks up the version from the `manifest.json` file, so the **Studio Pro Version** and **Release Version** fields cannot be edited while uploading the module. For details, refer to the [Module Version](/refguide/module-settings/#module-version) section of the **Module Settings** page in the Studio Pro guide. {{% /alert %}}  

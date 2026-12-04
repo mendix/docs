@@ -893,11 +893,39 @@ System properties is a way for a pluggable widget to adopt extended widget funct
 
 ### Label {#label}
 
-Label property allows a pluggable widget to have labeling functionality similar to a [core input widget](/refguide/text-box/#label). This allows a user to set a label, a label position, and a label width. If a widget has a label configured, its client component will automatically be wrapped into a correct markup.
+Label property allows a pluggable widget to have labeling functionality similar to a [core input widget](/refguide/text-box/#label). This allows a user to set a label, a label orientation, and a label width. If a widget has a label configured, its client component will automatically be wrapped into a correct markup.
 
 ```xml
 <systemProperty key="Label"/>
 ```
+
+{{% alert color="info" %}}
+Overriding the label orientation and width was introduced in Mendix [11.18](/releasenotes/studio-pro/11.18/).
+{{% /alert %}}
+
+In Studio Pro, the **Label orientation** property of the widget controls how the label is placed. For the first two values, Studio Pro adds the resulting orientation in parentheses, for example **Based on data view (Horizontal)** or **Not enclosed by a data view (Vertical)**.
+
+| Value | Description |
+| --- | --- |
+| Based on data view | The label follows the [form orientation](/refguide/data-view/#orientation) of the data view around the widget. It is placed next to the widget when a horizontal data view surrounds the widget: and is placed above the widget in all other cases. *(Default value for widgets inside a data view)* |
+| Not enclosed by a data view | The label is placed above the widget. *(Default value for widgets outside a data view)* |
+| Inherited from snippet call | The label follows the data view around the snippet call, and is placed above the widget when the snippet call is not enclosed by a data view. *(Default value for widgets outside a data view inside a snippet)* |
+| Horizontal | The label is placed next to the widget. You set the width of the label in **Label width (weight)**, using column weights from 1 to 11. The default is 3. |
+| Vertical | The label is placed above the widget, even when inside a data view with a horizontal orientation. |
+
+#### DefaultShown (Optional) {#defaultShown}
+
+{{% alert color="info" %}}
+`defaultShown` was introduced in Mendix [11.18](/releasenotes/studio-pro/11.18/).
+{{% /alert %}}
+
+When a user adds a widget with the `Label` system property to a page, Studio Pro shows the label by default. Set the `defaultShown` attribute to `false` to add new instances of the widget without a label:
+
+```xml
+<systemProperty key="Label" defaultShown="false"/>
+```
+
+Users can still turn on the label by setting **Show label** to **Yes** in the properties of the widget. The default value of `defaultShown` is `true`. You can use this attribute only on the `Label` system property.
 
 #### setLabel {#setLabel}
 
@@ -907,7 +935,7 @@ Configuring the value of a property with the `setLabel` attribute will automatic
 
 Only attribute and association properties can use the `setLabel` attribute. 
 
-The `Label` value is set only if it lacks a non-default value when you set it. If a property become hidden, the `Label` value is reverted back to default. More than one property can set the label. However if multiple properties with the `setLabel` attribute are visible simultaneously, the first one updated sets the label. For example, when properties are defined as follows:
+The `Label` value is set only if it lacks a non-default value when you set it. If a property become hidden, the `Label` value is reverted back to default. More than one property can set the label. However if multiple properties with the `setLabel` attribute are visible simultaneously, the first one updated sets the label. This occurs, for example, when properties are defined as follows:
 
 ```xml
 <property key="myAttribute" setLabel="true" type="attribute">
@@ -932,7 +960,7 @@ The `Label` value is set only if it lacks a non-default value when you set it. I
 </property>
 ```
 
-Then the `Label` property will be set by the first property configured. 
+In the above example, the `Label` property will be set by the first property configured. 
 
 ### Name {#name}
 

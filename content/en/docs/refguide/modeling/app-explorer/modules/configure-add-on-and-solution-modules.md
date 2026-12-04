@@ -17,34 +17,42 @@ Solution modules are always part of a solution, which is any Mendix app that is 
 
 You can mark a standard module (app module) as an add-on or solution module at any time, but it is recommended to do so right as you start developing. Mendix also recommends changing the module version for add-on and solution modules every time you make changes to them. 
 
-All the content in add-on and solution modules is set to be hidden from consumers by default (as modules have IP protection enabled). You can then decide what parts of the module you would like to make as usable, if any. For example, you can allow consumers to use certain entities and attributes. 
+Documents and elements in add-on and solution modules have an [import visibility](/refguide/import-visibility/). Only **Public** documents and elements are available to consumers. For example, you can allow consumers to use certain entities and attributes.
 
-### Changing the Export Level of a Document/Element {#export-level}
+{{% alert color="warning" %}}
+In Studio Pro 11.18 and above, new documents and elements are **Public** by default. In Studio Pro 11.17 and below, all content of add-on and solution modules was hidden from consumers by default. Set everything that consumers should not use to **Private** before you export the module.
+{{% /alert %}}
 
-Documents and some elements in the add-on and solution modules have the **Export level** property. This property defines whether the consumers are able to use a certain document/element in their app. For details on what documents and elements are supported for add-on and solution modules, see the [Supported Documents](#supported-documents) section below. 
+### Changing the Import Visibility of a Document/Element {#export-level}
 
-The **Export level** has two values:
+The **Import visibility** defines whether consumers are able to use a certain document or element in their app. For details on which documents and elements can be made available to consumers, see the [Supported Documents](#supported-documents) section below.
 
-* **Hidden** – the document/element content is hidden from a consumer
-* **Usable** – consumers are able to use the document/element in their apps (for example, you can mark some entities and their attributes as usable)
+The **Import visibility** has two values:
 
-To change the **Export level** and mark documents/elements as **Usable**, do the following:
+* **Public** – consumers are able to use the document or element in their apps (for example, you can mark some entities and their attributes as public)
+* **Private** – the document or element is hidden from consumers
 
-1. In the **App Explorer**, double-click **Settings** for the module you would like to set as an add-on or solution module. 
+To change the import visibility of a document or element, do the following:
+
+1. In the **App Explorer**, double-click **Settings** for the module you would like to set as an add-on or solution module.
 2. In the **Module settings** dialog box, select the type of the module and click **OK**.
-3. Open the document/element that you would like to mark as **Usable**.
-4. Navigate to its properties.
-5. Set the **Export level** property to **Usable**:
+3. Do one of the following:
+    * Right-click the document in the **App Explorer**, or the element in the domain model, and select **Set to private** or **Set to public**.
+    * Open the document or element, and set its **Import visibility** property.
 
-    {{< figure src="/attachments/refguide/modeling/app-explorer/modules/configure-add-on-and-solution-modules/export-level-property.png" class="no-border" >}}   
+        {{< figure src="/attachments/refguide/modeling/app-explorer/modules/configure-add-on-and-solution-modules/export-level-property.png" alt="Import visibility of an entity and its attributes in the entity properties" width="795px" class="no-border" >}}
 
-You can see that documents/elements that are marked as usable have an eye icon ({{% icon name="view" %}}). This means the document is a part of the API. The domain model gets an eye icon if any entity is usable. 
+Public documents and elements have an eye icon ({{% icon name="view" %}}), which means they are part of the API. Private documents and elements have the {{% icon name="view-off" %}} icon. The domain model gets an eye icon if any entity is public.
+
+{{% alert color="info" %}}
+In Studio Pro 11.17 and below, the property is called **Export level**, and its values are **Usable** and **Hidden**. When you open the module in Studio Pro 11.18, usable documents and elements become public, and hidden ones become private.
+{{% /alert %}}
 
 ### Supported Documents {#supported-documents}
 
-Not all documents/elements can be marked as **Usable** in add-on and solution modules. Some can only be **Hidden**. 
+Not all documents and elements can be made available to consumers of add-on and solution modules.
 
-Below is the list of documents and elements that can be marked as **Usable**:
+Below is the list of documents and elements that consumers can use when they are **Public**:
 
 * Domain model:
     * Entity and attributes (including external entities)
@@ -59,7 +67,7 @@ Below is the list of documents and elements that can be marked as **Usable**:
 * Custom widgets
 
 {{% alert color="info" %}}
-Pages cannot be made **Usable**. Instead, a navigation microflow that opens the page can be made **Usable**.
+Pages cannot be made available to consumers. Instead, make a navigation microflow that opens the page **Public**.
 {{% /alert %}}
 
 ## Exporting Add-on Modules and Solutions {#export}

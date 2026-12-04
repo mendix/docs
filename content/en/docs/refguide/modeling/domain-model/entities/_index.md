@@ -70,19 +70,19 @@ The name property defines the name of the entity. This name is used to refer to 
 
 The name has to be unique only within the domain model of a module. You can have two entities with the same name, provided they are in the domain models of different modules.
 
-#### Export Level 
+#### Import Visibility {#export-level}
 
-**Export level** allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution.
+**Import visibility** defines whether the entity is meant to be used outside its module. For more information, see [Import Visibility](/refguide/import-visibility/).
 
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
-| Hidden *(default)* | The document/element content is hidden from a consumer.      |
-| Usable             | Consumers can see the entity in the domain model and use it in their app. |
+| Public *(default)* | Other modules can use the entity. In an add-on or solution module, consumers can see the entity in the domain model and use it in their app. |
+| Private            | The entity is internal to its module. It is not suggested in other modules, and it is hidden from consumers of an add-on or solution module. |
+
+If the entity is set to **Private**, all its attributes are private too, and their import visibility cannot be set separately.
 
 {{% alert color="info" %}}
-**Export level** is only available for add-on and solution modules. For more information on types of modules, see the [Module Types](/refguide/modules/#module-types) section in *Modules*. 
-
-If the entity is set to **Hidden**, all attributes will be hidden automatically and cannot be set to **Usable**.
+In Studio Pro 11.17 and below, this property is called **Export level** and is only available for add-on and solution modules. Its values are **Hidden** (the default) and **Usable**.
 {{% /alert %}}
 
 #### Generalization {#generalization}

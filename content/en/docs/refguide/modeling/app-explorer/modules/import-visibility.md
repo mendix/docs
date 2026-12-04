@@ -29,10 +29,14 @@ When you develop an [add-on or solution module](/refguide/configure-add-on-and-s
 
 To change the import visibility of a document, right-click it in the App Explorer and select **Set to private** or **Set to public**. You can select several documents at once.
 
+{{< figure src="/attachments/refguide/modeling/app-explorer/modules/import-visibility/set-document-private.png" alt="Set to private in the context menu of a microflow in the App Explorer" width="450px" class="no-border" >}}
+
 To change the import visibility of a domain model element, do one of the following:
 
 * Right-click the entity, attribute, or association in the domain model and select **Set to private** or **Set to public**.
 * Set the **Import visibility** property in the element's properties.
+
+{{< figure src="/attachments/refguide/modeling/app-explorer/modules/import-visibility/set-element-private.png" alt="Set to private in the context menu of an association in the domain model" width="600px" class="no-border" >}}
 
 {{% alert color="info" %}}
 The import visibility cannot be changed for documents and elements of imported modules. The attributes of a private entity are always private, so their import visibility cannot be set separately.
@@ -44,6 +48,8 @@ Private documents are marked with the {{% icon name="view-off" %}} icon in the A
 
 You can choose per module whether private documents are shown. Right-click the module in the App Explorer and select **Show private documents** or **Hide private documents**. This option is available when the module contains private documents.
 
+{{< figure src="/attachments/refguide/modeling/app-explorer/modules/import-visibility/hide-private-documents.png" alt="Hide private documents in the context menu of a module that contains a private microflow" width="600px" class="no-border" >}}
+
 By default, private documents are shown for the modules of your app and hidden for imported modules and add-on modules. Your choice is stored per module in your local settings for the app, so it does not change the app for other team members.
 
 The same choice also applies when you select a document, for example in a document selector or in the **Go To** dialog: hidden private documents are not offered.
@@ -51,6 +57,8 @@ The same choice also applies when you select a document, for example in a docume
 ## Showing and Hiding Private Elements in the Domain Model {#show-private-elements}
 
 In the domain model editor, you can show or hide private elements with the **Private elements** option in the **View** menu of the toolbar. Private elements are marked with the {{% icon name="view-off" %}} icon.
+
+{{< figure src="/attachments/refguide/modeling/app-explorer/modules/import-visibility/private-elements-view-option.png" alt="Private elements option in the View menu of the domain model editor" width="390px" class="no-border" >}}
 
 When you open the domain model, this option follows the choice for private documents of the module. When you hide a private entity, its associations are hidden too. When you go to a private element, for example from **Find** results, private elements are shown automatically.
 

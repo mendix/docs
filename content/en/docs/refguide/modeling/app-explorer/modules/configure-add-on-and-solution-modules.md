@@ -40,7 +40,7 @@ To change the import visibility of a document or element, do the following:
     * Right-click the document in the **App Explorer**, or the element in the domain model, and select **Set to private** or **Set to public**.
     * Open the document or element, and set its **Import visibility** property.
 
-        {{< figure src="/attachments/refguide/modeling/app-explorer/modules/configure-add-on-and-solution-modules/export-level-property.png" class="no-border" >}}
+        {{< figure src="/attachments/refguide/modeling/app-explorer/modules/configure-add-on-and-solution-modules/export-level-property.png" alt="Import visibility of an entity and its attributes in the entity properties" width="795px" class="no-border" >}}
 
 Public documents and elements have an eye icon ({{% icon name="view" %}}), which means they are part of the API. Private documents and elements have the {{% icon name="view-off" %}} icon. The domain model gets an eye icon if any entity is public.
 

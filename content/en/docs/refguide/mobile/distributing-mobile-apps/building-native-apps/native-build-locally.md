@@ -173,6 +173,24 @@ To remove dependencies which support auto-linking, do the following:
 
 To remove dependencies which do not support auto-linking, revert the steps you applied when adding the dependency.
 
+## Finding Native Mobile Builder Logs {#native-builder-logs}
+
+Mendix Native Mobile Builder writes logs to help you troubleshoot configuration and build failures. If **View Logs** is available on an error screen, click it to open the log folder.
+
+The builder uses the following default log locations:
+
+* Windows: `%LOCALAPPDATA%\Mendix Builder\logs`, in the Native Mobile Builder installation folder.
+* macOS: `~/Library/Application Support/Build Native App/logs`, in the builder's user-data folder.
+
+The folder contains two types of log files:
+
+* `<timestamp>-main.log` records application startup, shutdown, and update activity.
+* `<timestamp>-native_builder.log` records app configuration and build workflow messages, warnings, and errors.
+
+Files with the same timestamp prefix belong to the same Native Mobile Builder session.
+
+The Native Mobile Toolkit has a separate configuration log. When run with `--dump`, it writes `native_mobile_toolkit.log` to the current working directory. Add `--verbose` to include informational messages; otherwise, it records only errors.
+
 ## Read More
 
 * [How to Create a Custom Developer App](/howto/mobile/how-to-devapps/)

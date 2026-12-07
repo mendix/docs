@@ -41,7 +41,7 @@ When you import an add-on module, it shows up in the **Add-ons** folder in the A
 
 You also might not see the full domain model of the module, only entities, attributes, and associations that were specifically exposed by the publisher. The visible parts of the domain model are intended to be reused; hidden elements are not needed for proper use of the module.
 
-### Replacing Solution Modules During a Solution Upgrade {#replace-during-solution-upgrade}
+## Replacing Solution Modules During a Solution Upgrade {#replace-during-solution-upgrade}
 
 When a new version of a solution replaces solution modules with app modules of the same name, the data of these modules is also retained when you [upgrade the solution](/appstore/creating-content/sol-upgrade/). After the upgrade, Studio Pro lists the entities and attributes of the previous solution modules that no longer exist in the new versions. Their data is no longer available.
 
@@ -58,7 +58,6 @@ Before you start, make sure that the following conditions are met:
 * Your app uses version control, and you have committed or reverted all your changes.
 * No other module update is in progress.
 * The app module has the same name as the add-on or solution module that it replaces.
-* Your add-on module does not have extensions.
 
 To replace the module, do the following:
 
@@ -66,9 +65,7 @@ To replace the module, do the following:
    * Download the new version of the module from the Marketplace.
    * Right-click your app in the **App Explorer**, select **Import module package**, and select the *.mpk* file that the publisher provided.
 2. Studio Pro asks whether you want to replace the existing module with the module in the package. Click **Yes**.
-   {{% alert color="info" %}}
-   You cannot add the app module next to the add-on or solution module. If you click **No**, the import stops.
-   {{% /alert %}}
+   {{% alert color="info" %}}   You cannot add the app module next to the add-on or solution module. If you click **No**, the import stops.   {{% /alert %}}
 3. Studio Pro converts the add-on or solution module to an app module and updates it to the new version with a [three-way merge](/refguide/updating-marketplace-modules/#three-way-merge-process). If there are conflicts, resolve them. For more information on resolving conflicts, see [Combining Changes and Resolving Conflicts](/refguide/resolving-conflicts/).
 4. When the update is complete, test your app and finish the update in the bar at the top of Studio Pro.
 

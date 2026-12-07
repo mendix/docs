@@ -96,13 +96,15 @@ The solution package gets an *.mxsolution* extension.
 
 When you update an individual add-on or a solution module to another version, you can export this module and distribute the new module package to your consumers. 
 
-{{% alert color="warning" %}}
-If for some reason you switch the add-on and solution module to an app module (for example, to provide the source code to customers), their module data is lost once they upload a new version of this module to their app in Studio Pro 11.17 and below.
-{{% /alert %}}
-
 ### Providing an Add-on or Solution Module as an App Module {#provide-as-app-module}
 
-In Studio Pro 11.18 and above, you can provide a new version of an add-on or solution module as a regular app module, and your consumers keep the data of the module when they replace it. To do so, follow these steps:
+{{% alert color="warning" %}}
+If you switch an add-on or solution module to an app module (for example, to provide the source code to customers), the module data of your consumers is lost when they import the new version of this module into their app in Studio Pro 11.17 and below.
+{{% /alert %}} 
+
+In Studio Pro 11.18 and above, you can provide a new version of an add-on or solution module as a regular app module, and your consumers keep the data of the module when they replace it. 
+
+To do so, follow these steps:
 
 1. In the **Module settings** of the module, set **Module type** to **App module**. For more information, see the [Module Type](/refguide/module-settings/#module-type) section in *Module Settings*.
 2. Keep the names of the module and of the entities, attributes, and associations whose data consumers should retain.

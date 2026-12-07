@@ -30,13 +30,15 @@ To allow a Mendix application to run in an iframe, the `frame-ancestors` directi
 
 ## Resolving Browser Issues
 
-Most browsers have additional security to ensure that iframes are only allowed when they are from the same domain as the main page. If your application does not have the same domain as the main page containing the iframe, it will only run if the *SameSite* cookie is set to allow this. You can find a good explanation of SameSite cookies in [SameSite cookies explained](https://web.dev/samesite-cookies-explained/) on the *web.dev* website.
+If the iframe and the main page are on different sites, the session cookie needs `SameSite=None` and `Secure` so the browser can send it in the iframe. For more information, see [SameSite cookies explained](https://web.dev/samesite-cookies-explained/).
 
 When running your application in Mendix Cloud, you can set the SameSite cookie through a custom runtime setting as explained in the [Running Your App in an Iframe](/developerportal/deploy/environments-details/#iframe) section of *Environment Details*.
 
 If your application is deployed outside Mendix Cloud (on premises, for example), then you will need to configure your webserver to set the SameSite cookie to the correct value.
 
 If you run your application locally, it is not served over HTTPS, so the Mendix runtime does not set the `Secure` attribute that browsers require on cookies with `SameSite=None`. To make the runtime set this attribute, see the [Setting Secure Cookies](/developerportal/deploy/reverse-proxy/#local-secure-cookies) section in *Configuring a Reverse Proxy*.
+
+Some browsers block unpartitioned third-party cookies even with `SameSite=None`. In Mendix 11.18.0 and above, set the [ServerResponse.PartitionedCookies](/refguide/custom-settings/#ServerResponsePartitionedCookies) custom runtime setting to `true` to partition the app's HttpOnly cookies when the app is served over HTTPS. The runtime sets `SameSite=None` on these cookies. In browsers that support partitioned cookies (CHIPS), the app can maintain a separate session for each top-level site.
 
 ## Limitations
 

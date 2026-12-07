@@ -184,11 +184,21 @@ The embedded Mendix app can still navigate internally. For example, it can open 
 
 ## Cross-Site Cookies
 
-Cross-site cookies must be enabled in the browser when the Mendix application is hosted on a different domain from the host application.
+When the Mendix app and the host app are on different sites, the browser must allow the Mendix session cookie in a cross-site context. Different origins, however, can belong to the same site. For example, embedding `https://app.example.com` in `https://portal.example.com` requires CORS configuration but not cross-site cookies.
 
-If the host application runs on HTTPS, the Mendix app is rendered inside a secure context, and the Mendix runtime has to set its cookies as `Secure` and `SameSite=None`. For information on how to set `SameSite=None`, see the [Settings to Configure](/refguide/configure-cors/#settings) section in *Configuring CORS in the Mendix Runtime*.
+For cross-site embedding, the session cookie needs both `Secure` and `SameSite=None`. For information on how to set `SameSite=None`, see the [Settings to Configure](/refguide/configure-cors/#settings) section in *Configuring CORS in the Mendix Runtime*.
 
 The Mendix runtime sets the `Secure` attribute on its cookies when the app is served over HTTPS. When you run the Mendix app locally, it is not served over HTTPS. To make the runtime set the attribute anyway, see the [Setting Secure Cookies](/developerportal/deploy/reverse-proxy/#local-secure-cookies) section in *Configuring a Reverse Proxy*.
+
+### Partitioned Cookies {#partitioned-cookies}
+
+{{% alert color="info" %}}
+Partitioned cookies were introduced in Mendix version 11.18.0.
+{{% /alert %}}
+
+To maintain a session when the browser blocks unpartitioned third-party cookies, set the [ServerResponse.PartitionedCookies](/refguide/custom-settings/#ServerResponsePartitionedCookies) custom runtime setting to `true` and serve the app over HTTPS. The Mendix runtime then sets its HttpOnly cookies, including the session cookie, as [partitioned cookies (CHIPS)](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Third-party_cookies/Partitioned_cookies) with `SameSite=None`. In browsers that support CHIPS, the app can maintain a separate session for each top-level site. Signing in on one site does not share that session with another site that embeds the same app.
+
+The name of a partitioned cookie ends in `_Partitioned`. Cookies that are not HttpOnly, such as `originURI`, `OfflineLogout`, and `clear_cache`, are not partitioned and keep their name. This does not affect embedded apps. The `originURI` cookie has no effect in an embedded app, because the embedded client disables redirects so that it does not redirect the host app. The `OfflineLogout` and `clear_cache` cookies are only used by offline apps, which are not supported as embedded apps.
 
 ## Cross-Origin Requests
 

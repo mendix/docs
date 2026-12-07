@@ -49,7 +49,7 @@ This feature is available in Studio Pro 11.18 and above.
 
 The publisher of an add-on or solution module can provide a new version of the module as a regular app module (an *.mpk* file). You can replace the add-on or solution module in your app with this app module, and keep the existing data of the module.
 
-Before you start, check the following:
+Before you start, make sure that the following conditions are met:
 
 * Your app uses version control, and you have committed or reverted all your changes.
 * No other module update is in progress.
@@ -61,10 +61,10 @@ To replace the module, do the following:
     * Download the new version of the module from the Marketplace.
     * Right-click your app in the **App Explorer**, select **Import module package**, and select the *.mpk* file that the publisher provided.
 2. Studio Pro asks whether you want to replace the existing module with the module in the package. Click **Yes**.
-
-    {{% alert color="info" %}}You cannot add the app module next to the add-on or solution module. If you click **No**, the import stops.{{% /alert %}}
-
-3. Studio Pro converts the add-on or solution module and updates it to the new version with a [three-way merge](/refguide/updating-marketplace-modules/#three-way-merge-process). If there are conflicts, resolve them. For more information, see [Combining Changes and Resolving Conflicts](/refguide/resolving-conflicts/).
+{{% alert color="info" %}}
+You cannot add the app module next to the add-on or solution module. If you click **No**, the import stops.
+{{% /alert %}}
+3. Studio Pro converts the add-on or solution module to an app module and updates it to the new version with a [three-way merge](/refguide/updating-marketplace-modules/#three-way-merge-process). If there are conflicts, resolve them. For more information, see [Combining Changes and Resolving Conflicts](/refguide/resolving-conflicts/).
 4. When the update is complete, test your app and conclude the update in the bar at the top of Studio Pro.
 
 The data of the module is retained for the entities, attributes, and associations that keep their names in the new version. Data of elements that the publisher renamed or removed is no longer available. For more information, see the [Rules for Replacing an Existing Module](/refguide/import-and-export/#replace-existing-modules) section in *Importing and Exporting Apps, Modules, Widgets, and Documents*.

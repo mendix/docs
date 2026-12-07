@@ -32,7 +32,8 @@ In the `menuItemActivated` listener event, call `studioPro.ui.dialogs.showModal(
 
     * `componentName` – The name of the extension prefixed with `extension/`. For example, `extension/myextension`.
     * `uiEntryPoint` – The name mapped from the `manifest.json` file.
-    * `queryParams` (optional) – A key-value pair object for passing data to your web content inside the dialog.
+    * `componentInput` (optional) – An object for passing data to your web content inside the dialog. This property is available in Studio Pro 11.18 and above. For more information, see [UI Spec](/apidocs-mxsdk/apidocs/web-extensibility-api-11/uispec/).
+    * `queryParams` (optional) – A key-value pair object for passing data to your web content inside the dialog. This property will be deprecated; use `componentInput` instead.
 
 {{% alert color="info" %}}
 When the `showModal` method is called, it returns a `Promise` of `unknown` or `null`. This return value represents anything the web content determines should be returned when the dialog closes. The API cannot determine the type in advance, since it can be anything. 
@@ -200,6 +201,8 @@ The `dialogId` property is retrieved from the query parameters of the web page. 
 This form contains two text boxes for `firstName` and `lastName`. When you submit the form, it closes the dialog and passes the content of the object modified by the form. The form also contains a **Close** button, which calls the `close` method without any extra data, except the required `dialogId`.
 
 After you build and install the extension in Studio Pro, the dialog opens when you click the menu and displays the web content from the `dialog.tsx` file.
+
+To pass data to the dialog, set `queryParams` or `componentInput` in the `<uiSpec>`. The `componentInput` property is only available in Studio Pro 11.18 and above. The `dialogId` is added to the input of the dialog, so you can use it when you call the `close`, `closeWithResult`, and `update` methods. For more information and code samples, see [UI Spec](/apidocs-mxsdk/apidocs/web-extensibility-api-11/uispec/).
 
 ## Modifying a Modal Dialog
 

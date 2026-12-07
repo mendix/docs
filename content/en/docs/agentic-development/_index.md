@@ -17,7 +17,7 @@ This section describes the tools you use to work with AI agents on Mendix apps. 
 
 For more information on agentic development in Studio Pro, see the following pages:
 
-* [Agentic and Model-Driven Development](/refguide/agentic-development/)
+* [Agentic and Model-Driven Development](/refguide/what-is-agentic-development/)
 * [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/)
 * [Using Maia with External AI Agents](/refguide/maia-external-agents/)
 

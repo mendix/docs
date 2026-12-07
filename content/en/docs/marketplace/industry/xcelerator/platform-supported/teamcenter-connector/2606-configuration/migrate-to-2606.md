@@ -42,7 +42,7 @@ There are three migration scenarios:
 
 Check these items before you start:
 
-* Check the Teamcenter version. Teamcenter Connector 2606.1.x does not support every Teamcenter version that version 2512.1.x supports, such as Teamcenter 2406. If your Teamcenter version is not supported, upgrade Teamcenter to a version that both connector versions support before you upgrade the connector. For details, refer to the [Compatibility Matrix](/appstore/industry/teamcenter-connector/compatibility-matrix/).
+* Check the Teamcenter version. Teamcenter Connector 2606.1.x does not officially support every Teamcenter version that version 2512.1.x supports, such as Teamcenter 2406. Before you upgrade the connector, upgrade Teamcenter to a version that the [Compatibility Matrix](/appstore/industry/teamcenter-connector/compatibility-matrix/) lists for both connector versions.
 * Start from Teamcenter Connector 2512.1.x. If your app uses an older 2512 patch, first update it to the latest 2512.1.x patch. This is the recommended way, because this document describes the changes from the latest 2512.1.x patch. If your app still uses version 2506 or older, first follow the steps in [Upgrading Teamcenter Connector 2506.0.x to 2512.1.x](/appstore/industry/teamcenter-connector/upgrade-teamcenter-connector-2506-to-2512/).
 * Make a backup. Commit all changes to version control, or create a full backup of your app. This gives you a safety net in case you need to roll back.
 * Have only one developer do the upgrade. If several developers upgrade at the same time, the app gets duplicate artifacts. Coordinate with your team, and have the other developers pull the result from version control.

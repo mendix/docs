@@ -4,6 +4,10 @@ url: /refguide/mxcli/
 description: "Describes mxcli, a command-line tool that lets AI coding assistants read and change Mendix apps."
 weight: 30
 beta: true
+no_list: false
+description_list: true
+cascade:
+    - beta: true
 ---
 
 {{% alert color="warning" %}}

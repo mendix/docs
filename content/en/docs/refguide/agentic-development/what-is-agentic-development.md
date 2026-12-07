@@ -1,8 +1,8 @@
 ---
 title: "Agentic and Model-Driven Development"
-linktitle: "Agentic Development"
-url: /refguide/agentic-development/
-weight: 1
+linktitle: "Introduction to Agentic Development"
+url: /refguide/what-is-agentic-development/
+weight: 10
 description: "Describes agentic development, how agentic development and model-driven development reinforce each other in Mendix, and how Maia and other agents work with professional developers."
 ---
 

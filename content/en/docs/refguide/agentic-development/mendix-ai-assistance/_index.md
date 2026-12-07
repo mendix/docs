@@ -20,7 +20,7 @@ This foundation has the following practical results for you as a developer:
 * You stay in control of the development process. You decide what Maia builds, review the changes, and undo them if needed. When you are satisfied with the result, you commit the changes to version control.
 * You can extend Maia with your own conventions, connect external tools, use your own AI provider, or use your own agent with Studio Pro. Agent instructions and agent skills follow industry standards, so they work with any agentic tool.
 
-Maia works with professional developers; it does not replace them. Maia takes on tasks such as creating a first version of a document, applying conventions, explaining existing logic, and detecting anti-patterns. You keep ownership of the requirements, the architecture, and the quality of your app. For more information on this approach, see [Agentic and Model-Driven Development](/refguide/agentic-development/).
+Maia works with professional developers; it does not replace them. Maia takes on tasks such as creating a first version of a document, applying conventions, explaining existing logic, and detecting anti-patterns. You keep ownership of the requirements, the architecture, and the quality of your app. For more information on this approach, see [Agentic and Model-Driven Development](/refguide/what-is-agentic-development/).
 
 Maia's agentic capabilities do not use any project, customer, company, or user-entered data for model training. Maia operates on pre-trained, off-the-shelf large language models (LLMs). The Maia recommenders leverage machine learning capabilities built on anonymized application data. For more information on Mendix data storage policies and practices for Maia, see [Maia Privacy Policy](https://www.mendix.com/legal/privacy/maia/). 
 
@@ -202,11 +202,11 @@ The table below presents all the third-party services each Maia capability uses 
 
 For optimal performance, Maia works best when handling focused, well-scoped requests. When working on complex or lengthy content generation tasks, you will get faster and more reliable results by breaking them into smaller, manageable steps. This approach not only reduces the risk of network issues, but often leads to higher-quality outputs that better meet your specific needs.
 
-For more working practices, such as how to give Maia context and how to review its changes, see the [Working Practices for Agentic Development](/refguide/agentic-development/#working-practices) section in *Agentic and Model-Driven Development*.
+For more working practices, such as how to give Maia context and how to review its changes, see the [Working Practices for Agentic Development](/refguide/what-is-agentic-development/#working-practices) section in *Agentic and Model-Driven Development*.
 
 ## Read More
 
-* [Agentic and Model-Driven Development](/refguide/agentic-development/)
+* [Agentic and Model-Driven Development](/refguide/what-is-agentic-development/)
 * [Maia Across the Development Lifecycle](/refguide/maia-development-lifecycle/)
 * [Using Maia with External AI Agents](/refguide/maia-external-agents/)
 * [Maia Make Capabilities](/refguide/maia-make/)

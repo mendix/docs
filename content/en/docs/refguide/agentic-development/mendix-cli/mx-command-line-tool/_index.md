@@ -10,7 +10,7 @@ description: "Describes the options of the mx command-line tool."
 The `mx` tool is a Windows, Linux, and macOS command-line tool that can be used to perform various actions on a Mendix app.
 
 {{% alert color="info" %}}
-If you are looking for the Mendix CLI (`mxcli`) tool from Mendix Labs, you can find it in GitHub at [mendixlabs/mxcli](https://github.com/mendixlabs/mxcli).
+If you are looking for the `mxcli` tool from Mendix Labs, see [`mxcli`](/refguide/mxcli/).
 {{% /alert %}}
 
 ## Location

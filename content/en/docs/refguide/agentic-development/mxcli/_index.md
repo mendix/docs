@@ -15,7 +15,7 @@ This feature is in beta. For more information, see [Release Status](/releasenote
 {{% /alert %}}
 
 {{% alert color="info" %}}
-This page describes the `mxcli` tool, which lets AI coding assistants work with Mendix apps. If you are looking for the `mx` command-line tool that comes with Studio Pro, see [mx Command-Line Tool](/refguide/mx-command-line-tool/).
+This page describes the `mxcli` tool, which lets AI coding assistants work with Mendix apps. If you are looking for the `mx` command-line tool that comes with Studio Pro, see [mx Command-Line Tool](/refguide/mx-command-line-tool/). If you are looking for Mendix CLI, whose command is `mendix`, see [Mendix CLI](/refguide/mendix-cli/).
 {{% /alert %}}
 
 ## Introduction

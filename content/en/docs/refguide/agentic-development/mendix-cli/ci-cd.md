@@ -1,7 +1,7 @@
 ---
 title: "Automate Mendix Apps in CI/CD with Mendix CLI"
 linktitle: "CI/CD and Automation"
-url: /agentic-development/mendix-cli/ci-cd/
+url: /refguide/mendix-cli/ci-cd/
 weight: 40
 description: "Describes how to use Mendix CLI in CI/CD pipelines and scripts to check, upgrade, and build Mendix apps."
 beta: true
@@ -26,8 +26,8 @@ This how-to shows you how to do the following:
 
 Before starting this how-to, make sure you have the following:
 
-* A pipeline runner on macOS, Linux, or Windows that can install Mendix CLI – for more information, see [Install Mendix CLI](/agentic-development/mendix-cli/install/)
-* To build packages, the build tools and a JDK on the runner – for more information, see the [Setting Up Build Tools](/agentic-development/mendix-cli/install/#build-tools) section of *Install Mendix CLI*
+* A pipeline runner on macOS, Linux, or Windows that can install Mendix CLI – for more information, see [Install Mendix CLI](/refguide/mendix-cli/install/)
+* To build packages, the build tools and a JDK on the runner – for more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*
 
 ## Installing Mendix CLI in a Pipeline {#install}
 
@@ -98,9 +98,9 @@ export MENDIX_OUTPUT=legacy
 mendix check path/to/App.mpr -j findings.json
 ```
 
-For more information, see the [Compatibility with mx](/agentic-development/mendix-cli/command-reference/#mx-compatibility) section of *Mendix CLI Command Reference*.
+For more information, see the [Compatibility with mx](/refguide/mendix-cli/command-reference/#mx-compatibility) section of *Mendix CLI Command Reference*.
 
 ## Read More
 
-* [Mendix CLI Command Reference](/agentic-development/mendix-cli/command-reference/)
+* [Mendix CLI Command Reference](/refguide/mendix-cli/command-reference/)
 * [MxBuild](/refguide/mxbuild/)

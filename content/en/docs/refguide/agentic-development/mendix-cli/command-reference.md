@@ -1,7 +1,7 @@
 ---
 title: "Mendix CLI Command Reference"
 linktitle: "Command Reference"
-url: /agentic-development/mendix-cli/command-reference/
+url: /refguide/mendix-cli/command-reference/
 weight: 20
 description: "Describes the commands and options of the mendix command of Mendix CLI, and how they relate to the mx command-line tool."
 beta: true
@@ -72,7 +72,7 @@ These commands are specific to Mendix CLI.
 | `agents setup` | Registers the MCP server with each AI agent it finds. Use `--agents <names>` to choose agents, and `--dry-run` to see what would change. |
 | `agents remove` | Removes what `agents setup` registered. |
 | `agents doctor` | Checks that each registration runs this `mendix` and that its server answers. |
-| `run-mcp-server [project]` | Runs the MCP server for an AI agent. For more information, see [Use Mendix CLI with External AI Agents](/agentic-development/mendix-cli/ai-agents/). |
+| `run-mcp-server [project]` | Runs the MCP server for an AI agent. For more information, see [Use Mendix CLI with External AI Agents](/refguide/mendix-cli/ai-agents/). |
 | `export-skills <folder>`, `show-skill` | Writes the agent skills of the MCP server to a folder, or shows one skill. |
 | `show-conversion-diagnostics <project>` | Lists the conversion diagnostics an upgrade or a save left open. |
 | `resolve-conversion-diagnostics <project>` | Marks conversion diagnostics resolved, with a note. |
@@ -144,4 +144,4 @@ On Linux and macOS, a shell reads only the lowest byte of an exit code. A shell 
 ## Read More
 
 * [mx Command-Line Tool](/refguide/mx-command-line-tool/)
-* [Automate Mendix Apps in CI/CD with Mendix CLI](/agentic-development/mendix-cli/ci-cd/)
+* [Automate Mendix Apps in CI/CD with Mendix CLI](/refguide/mendix-cli/ci-cd/)

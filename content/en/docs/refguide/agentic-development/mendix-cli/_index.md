@@ -1,7 +1,7 @@
 ---
 title: "Mendix CLI"
-url: /agentic-development/mendix-cli/
-weight: 20
+url: /refguide/mendix-cli/
+weight: 40
 description: "Describes Mendix CLI, the command-line tool and MCP server that reads, checks, changes, and builds Mendix apps without Studio Pro."
 beta: true
 no_list: false
@@ -10,6 +10,10 @@ description_list: true
 
 {{% alert color="warning" %}}
 Mendix CLI is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
+{{% /alert %}}
+
+{{% alert color="info" %}}
+This page describes Mendix CLI, whose command is `mendix`. It is a different tool from [mxcli](/refguide/mxcli/), and from the [mx command-line tool](/refguide/mx-command-line-tool/) that comes with Studio Pro.
 {{% /alert %}}
 
 ## Introduction
@@ -53,6 +57,6 @@ Mendix CLI has the following limitations:
 * The checks of Mendix CLI do not yet cover everything Studio Pro checks. A clean result does not prove your app is valid. Open your app in Studio Pro to confirm.
 * Model checks do not replace tests. Test the behavior of your app in a running app, against a development or test database.
 * Mendix CLI does not search or download Marketplace modules. Download the module package (*.mpk*) yourself, and import it with `mendix module-import`.
-* To build and run an app, Mendix CLI needs the Mendix build tools and a Java Development Kit (JDK). For more information, see the [Setting Up Build Tools](/agentic-development/mendix-cli/install/#build-tools) section of *Install Mendix CLI*.
+* To build and run an app, Mendix CLI needs the Mendix build tools and a Java Development Kit (JDK). For more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*.
 
 ## Documents in This Category

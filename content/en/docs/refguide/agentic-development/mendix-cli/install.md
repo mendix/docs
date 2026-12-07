@@ -1,6 +1,6 @@
 ---
 title: "Install Mendix CLI"
-url: /agentic-development/mendix-cli/install/
+url: /refguide/mendix-cli/install/
 weight: 10
 description: "Describes how to install Mendix CLI, keep it up to date, and set up the build tools to build and run Mendix apps."
 beta: true
@@ -116,7 +116,7 @@ To use Mendix CLI from an AI agent, register its MCP server with the agents on y
 mendix agents setup
 ```
 
-Then restart each agent. For more information, see [Use Mendix CLI with External AI Agents](/agentic-development/mendix-cli/ai-agents/).
+Then restart each agent. For more information, see [Use Mendix CLI with External AI Agents](/refguide/mendix-cli/ai-agents/).
 
 ## Setting Up Build Tools {#build-tools}
 
@@ -155,5 +155,5 @@ Mendix CLI runs your app with the database of the app's configuration named Defa
 
 ## Read More
 
-* [Mendix CLI Command Reference](/agentic-development/mendix-cli/command-reference/)
+* [Mendix CLI Command Reference](/refguide/mendix-cli/command-reference/)
 * [MxBuild](/refguide/mxbuild/)

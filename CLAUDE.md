@@ -9,19 +9,17 @@
 When instructions conflict, follow this order of precedence:
 
 1. The user's current request.
-2. Task-specific prompt files in `.github/prompts/*.prompt.md` (for Copilot) or skills in `.claude/skills/*/SKILL.md` (for Claude) when explicitly referenced or invoked.
-3. Overlay instruction files (for example, `.github/release-notes-instructions.md`) when path-scoped.
-4. This file (`CLAUDE.md`).
-5. Mendix Style Guide files in `content/en/docs/community-tools/contribute-to-mendix-docs/style-guide/` for detailed grammar, terminology, and formatting rules.
-6. Existing conventions in nearby pages within the same folder.
-7. Microsoft Writing Style Guide.
+2. Task-specific skills in `.claude/skills/*/SKILL.md` when explicitly referenced or invoked.
+3. This file (`CLAUDE.md`).
+4. Mendix Style Guide files in `content/en/docs/community-tools/contribute-to-mendix-docs/style-guide/` for detailed grammar, terminology, and formatting rules.
+5. Existing conventions in nearby pages within the same folder.
+6. Microsoft Writing Style Guide.
 
 ### Critical Constraints
 
 * Edit existing files in place using the Edit tool. Do not create new files unless explicitly requested.
 * Preserve meaning and intent. Make the smallest set of edits that fully resolves the request.
 * Never add product claims, technical behavior, ticket numbers, or release facts unless explicitly requested and sourced from provided content.
-* Use Read to view files, Edit to modify them, Glob to find files by pattern, and Grep to search file contents.
 
 ### Autonomy Guidelines
 
@@ -35,11 +33,17 @@ Make these changes autonomously without asking:
 
 Ask for confirmation before making these changes:
 * Deleting substantial content (more than a sentence)
-* Changing URLs or anchor IDs that may be referenced elsewhere (always use Grep to check for references first)
+* Changing URLs or anchor IDs that may be referenced elsewhere (always search for references first)
 * Major structural reorganization or moving content between files
 * Changing the meaning or technical accuracy of content
 * Adding new sections, examples, or substantial content not explicitly requested
 * Making changes that could affect functionality or user workflows
+
+## Tool Use
+
+Default to the dedicated file tools (Read, Edit, Write, and Glob or Grep when available) over shell commands, which usually need extra approvals. For example, use Read with offset and limit instead of `cat`, `head`, `tail`, or `sed -n`, and Edit instead of `sed` or `awk`. Use Bash or a script when it's clearly the better choice, such as for bulk changes or counting.
+
+To resolve a documentation URL (for example, `/community-tools/contribute-to-mendix-docs/`) to its source Markdown file, run `bash .claude/scripts/resolve-doc-url.sh "/url/path/"` instead of spawning an agent.
 
 ## Project Overview
 
@@ -51,26 +55,10 @@ Ask for confirmation before making these changes:
 
 The canonical tree is **`/content/en/docs`**. Top‑level directories correspond to major product areas (e.g. `quickstarts`, `refguide`, `deployment`, `marketplace`); each may contain subfolders and `_index.md` files that define section landing pages.
 
-Typical structure:
-
-```
-content/en/docs/
-├── _index.md
-├── quickstarts/
-│   ├── _index.md
-│   ├── hello-world.md
-│   └── responsive-web-app.md
-├── refguide/
-│   ├── _index.md
-│   ├── modeling/ …
-│   └── runtime/ …
-…
-```
-
 * **Index files (`_index.md`)** define landing pages or categories. They often use `cascade` to pass metadata to children and may set `type`, `layout`, `no_list`, `description_list`, etc.
 * Other `.md` files represent individual articles, how‑tos, reference topics, release notes, etc. File names must be simple, lowercase, and hyphen‑separated.
 
-Before creating a new file, use Glob to explore the directory structure and understand where the topic belongs.
+Before creating a new file, explore the directory structure and understand where the topic belongs.
 
 ## Style Standards
 
@@ -80,6 +68,7 @@ Before creating a new file, use Glob to explore the directory structure and unde
 * **Terminology** – Capitalize product names (Mendix Portal, Studio Pro, Team Server); use "microflow", "nanoflow", etc. consistently. Never use e.g. or i.e.
 * **Text formatting** – Reserve bold for UI labels, button names, menu items, or other interface text, or for introductions in list items. Don't use italics except to refer to titles and sections. Use wording or alert shortcodes for emphasis; don't use text formatting for emphasis. Use code font only to wrap literal code, filenames, paths, or command-line input. Use `<kbd>` for keyboard shortcuts.
 * **Headings** – H1 is generated from the front‑matter title. Subsequent headings increment by one level at a time. Don't use bold or italics as a replacement for headings. Use title case. Never start headings with numerals.
+* **Subsections** – A subsection is the content under a heading one level below its section, such as an H3 under an H2. Add one only for two or more parts that each need a paragraph or more. For a set of options or components that contain figures or tables, use one subsection per member instead of a list or table. Keep procedure steps in a numbered list, even with figures. A linked part can be shorter or stand alone if it has an anchor ID.
 * **Lists and tables** – Bullet lists use asterisks; ordered lists use numbers followed by a period. If there are more than three data points per item, use a table instead. Use the same syntax and structure for all list items in a given list. Use complete sentences to introduce lists and tables, not partial sentences completed with the list items.
 * **Indentation** – Four spaces for sub-lists and nested content. Alerts in lists are an exception:  don't indent alert lines but do omit preceding blank line.
 * **Links** – Link using the target page's `url` front matter field, not its file system path (e.g., `/deployment/` from front matter, not `content/en/docs/deployment/_index.md`). Use descriptive link text such as the page title, not "click here". To link to a heading, add an anchor ID (`{#anchor-id}`) next to the heading and use that ID in the URL (for example, `[Prerequisites](/deployment/mendix-cloud/#prerequisites)` to link to a heading in another page or `[Prerequisites](#prerequisites)` to link to a heading in the same page).
@@ -98,32 +87,6 @@ When encountering style questions not covered in this file, read the relevant st
 
 Project‑specific preferences are also documented in the templates; consult them for tricky formatting cases.
 
-## Tool Usage Guidelines
-
-### Parallel Tool Calls
-
-Call tools in parallel for independent operations (reading multiple files, multiple searches). Use sequential only when later operations depend on earlier results.
-
-### Tool Selection
-
-* **Helper Scripts**
-    * For URL resolution, use `bash .claude/scripts/resolve-doc-url.sh` instead of spawning agents. This resolves documentation URLs (e.g., `/community-tools/contribute-to-mendix-docs/`) to their source Markdown files and ensures Grep uses efficient flags consistently.
-* **Read** – Use to view specific files you know the path to
-* **Edit** – Use to modify existing files with targeted changes
-* **Glob** – Use to find files by pattern (e.g., `*.md`, `**/*config*`)
-* **Grep** – Use to search file contents for specific text or patterns
-* **Write** – Use only for creating new files (prefer Edit for existing files)
-
-### Cross-Reference Verification
-
-When following or verifying documentation links:
-* Use `bash .claude/scripts/resolve-doc-url.sh "/url/path/"` to quickly find the source file for a URL
-
-When modifying URLs or anchor IDs:
-1. Use Grep to search for the old URL/anchor across all documentation files
-2. Identify all references that need updating
-3. Update or fix those references in the same change to prevent broken links
-
 ## Technical Implementation Details
 
 ### Front Matter
@@ -131,7 +94,7 @@ When modifying URLs or anchor IDs:
 All Markdown files begin with YAML metadata.
 
 * `title` – Human‑readable page title. (Required)
-* `url` – Page URL. Start and end with `/`, use only lowercase letters, numbers, and hyphens. Doesn't need to match the file path. (Required)
+* `url` – Page URL. Start and end with `/`, use only lowercase letters, numbers, and hyphens. Doesn't need to match the file path. Must be unique. (Required)
 * `description` – Summary used for metadata, search snippets, and content lists. Write it as one‑ or two‑clear active sentences beginning with "How to…", "Describes…", or a similar action phrase; keep the focus on the page's purpose and imagine it as a search result. (Required)
 * `linktitle` – Short text shown in the left navigation pane; use when `title` is longer than 40 characters. (Optional)
 * `aliases` – Redirect paths for moved or renamed pages. Add old URLs as alias entries. (Optional)
@@ -151,73 +114,44 @@ Hugo shortcodes start with `{{`. Some common ones:
   {{< figure src="/attachments/quickstarts/part1/3.login.png" alt="Sign in to Studio Pro" max-width="80%" >}}
   ```
 
-* `alert` – Callouts of type `info` and `warning`.
+* `alert` – Callouts of `color` (required) `info` or `warning`. Use one for information that doesn't fit the flow of text: `info` for context, such as a version-specific behavior, and `warning` for risk, such as data loss, an action that can't be undone, or a beta feature. Keep alerts to one or two short paragraphs.
+
   ```md
   {{% alert color="warning" %}}
   This action cannot be undone.
   {{% /alert %}}
   ```
 
-* `button` – Link buttons with `color`, `href`, `text`, and optional `title`.
-* `icon` – Inline SVG icons stored in `static/mx-icons` (`name` required, optional `color`) for use in UI descriptions.
-* `youtube` / `vidyard` – Embed videos by ID.
-* `swaggerui` / `swaggerui-disable-try-it-out` – Render OpenAPI specs on pages with `type:swagger`.
-* `snippet` – Include external code or page content.
-* `tabpane` / `tab` – Create tabbed code examples.
-* `todo` – Internal draft notes; omitted in production.
+* `icon` – Inline SVG icons (`name` required, optional `color`). Choose `name` from the file names in `static/mx-icons`, without `.svg`. For common icons and their standard tooltips, see `content/en/docs/community-tools/contribute-to-mendix-docs/icon-demo.md`. Show an icon in parentheses after its bold tooltip text, like this:
 
-For comprehensive shortcode examples and edge cases, read `community-tools/contribute-to-mendix-docs/markdown-shortcodes.md`.
+  ```md
+  Click **Delete** ({{< icon name="trash-can" >}}).
+  ```
+
+Less common shortcodes (`button`, `expandable-table`, `youtube`, `vidyard`, `swaggerui`, `snippet`, `tabpane`, `tab`, `todo`) are documented in `community-tools/contribute-to-mendix-docs/markdown-shortcodes.md`. Read it before using or editing one.
 
 ## Editorial Workflow
 
-1. **Locate target content** - Use Glob to find files by pattern or Grep to search content. Read the target page(s) and related section index files. When reading multiple related files, make parallel Read calls.
-2. **Metadata check** - Validate front matter fields; adapt from similar existing pages when needed.
-3. **Edit pass** - Use Edit tool to apply style, clarity, terminology, and structure fixes without changing intent unless requested.
-4. **Cross-reference check** - Use absolute paths to the document URL (not the Markdown file path). Use Glob to verify linked pages exist. If updating or removing an existing URL or anchor ID, use Grep to search for it across all documentation files to identify any links that reference it. Update or fix those links to prevent broken cross-references.
-5. **Accessibility check** - Ensure images use the `figure` shortcode and include appropriate alt text.
-6. **Final review** - Proofread for spelling, grammar, consistency, and formatting.
+1. **Locate and read** - Find the target page and its section `_index.md`. Run independent lookups in parallel.
+2. **Check front matter** - Confirm the required fields (`title`, `url`, `description`) are present and follow the Front Matter rules above.
+3. **Proofread and edit** - Apply style, clarity, terminology, accessibility (alt text, `figure` shortcode), and structure fixes. Keep the meaning unless the user asks otherwise. Stop and ask before any change listed under "Ask for confirmation".
+4. **Verify links** - Link by page `url`, not file path, and confirm each target exists. If you changed or removed a `url` or anchor ID, search all docs for the old value and update every reference.
 
-## Content Templates
+## Content Creation Workflow
 
 If asked to create new content:
 
-1. Read the appropriate template from `templates/`: `how-to-template.md`, `reference-template.md`, `marketplace-component-page-template.md`, or `release-notes-template.md`
-2. Use Write tool to create the new file based on the template
-3. Remove comment lines (`#`) from the template
-4. Follow the editorial workflow above
+1. Read `templates/README.md` to choose the template that matches the content type, then read that template.
+2. Use Write tool to create the new file based on the template.
+3. Remove the guidance comments from the template: `#` comments and inline comments in the front matter, and `[//]: #` comments in the body. Complete `title`, `url`, and `description`.
+4. Follow the editorial workflow above.
 
 For all pages, required sections are front matter and the introduction; other sections vary by content type.
 
-## Mendix AI Engineering Toolkit Safety Rules (NON-NEGOTIABLE)
+## Safety Rules
 
-- NEVER run commands that delete, destroy, or modify production resources
-- NEVER use AWS credentials for production accounts — only sandbox accounts
-- NEVER deploy code, infrastructure, or configuration changes — a human must do this
-- NEVER run `terraform apply`, `terraform destroy`, `kubectl apply`, `kubectl delete` against production
-- NEVER read or output secrets, API keys, tokens, or credentials from files or environment variables
-- NEVER run commands with `sudo`
-- NEVER run `rm -rf` on any path outside the current project directory
-- NEVER disable, bypass, or modify the guardrail hooks in `.claude/hooks/`
-- NEVER push to `main` or `master` branches directly
+Non-negotiable safety and AWS rules are in `.claude/rules/security.md` and `.claude/rules/aws.md`, which load automatically. Follow them.
 
-### When In Doubt
-
-If you are unsure whether a command is safe to run, **do not run it**. Instead, explain what you would do and let the human decide.
-
-### AWS Context
-
-- We use AWS Bedrock for AI model invocation
-- Sandbox accounts are accessed via Mendix SSO
-- Production accounts exist on the same machine — DO NOT use them
-- If a command references an AWS profile or region you don't recognize, STOP and ask
-
-### Coding Standards
-
-- Follow existing code patterns in the repository
-- Run tests after making changes: see project-specific test commands
-- Do not add dependencies without asking
-- Do not refactor code beyond what was requested
-
-### Claude Code Settings Management
+## Claude Code Settings Management
 
 For personal configuration changes (AWS_PROFILE, etc.), always suggest `.claude/settings.local.json` instead of modifying `.claude/settings.json`. The local file is gitignored and overrides shared settings.

@@ -63,6 +63,10 @@ Solution modules are only used for developing a solution and are an inseparable 
 
 When the module is set as the solution module, it gets the letter **S** as an icon.
 
+{{% alert color="info" %}}
+In Studio Pro 11.18 and above, solution modules of the same solution can use each other's [private](/refguide/import-visibility/) entities, attributes, and associations.
+{{% /alert %}}
+
 ### Module Version {#module-version}
 
 {{% alert color="info" %}}

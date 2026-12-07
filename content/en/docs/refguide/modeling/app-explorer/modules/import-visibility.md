@@ -23,7 +23,9 @@ You can set the import visibility for all documents, and for these domain model 
 * [Associations](/refguide/association-properties/#export-level)
 * [Annotations](/refguide/annotations/#import-visibility)
 
-When you develop an [add-on or solution module](/refguide/configure-add-on-and-solution-modules/), the import visibility also decides what consumers of the module can use: only **Public** documents and elements are exposed.
+{{% alert color="info" %}}
+For add-on and solution modules, see [Configuring Add-on and Solution Modules for Publishing](/refguide/configure-add-on-and-solution-modules/#export-level) for more information.
+{{% /alert %}}
 
 ## Marking Documents and Elements as Private or Public {#set-import-visibility}
 
@@ -39,7 +41,11 @@ To change the import visibility of a domain model element, do one of the followi
 {{< figure src="/attachments/refguide/modeling/app-explorer/modules/import-visibility/set-element-private.png" alt="Set to private in the context menu of an association in the domain model" width="600px" class="no-border" >}}
 
 {{% alert color="info" %}}
-The import visibility cannot be changed for documents and elements of imported modules. The attributes of a private entity are always private, so their import visibility cannot be set separately.
+The import visibility cannot be changed for documents and elements of imported modules.
+{{% /alert %}}
+
+{{% alert color="info" %}}
+The attributes of a private entity are always private, so their import visibility cannot be set separately.
 {{% /alert %}}
 
 ## Showing and Hiding Private Documents {#show-private-documents}
@@ -50,7 +56,7 @@ You can choose per module whether private documents are shown. Right-click the m
 
 {{< figure src="/attachments/refguide/modeling/app-explorer/modules/import-visibility/hide-private-documents.png" alt="Hide private documents in the context menu of a module that contains a private microflow" width="600px" class="no-border" >}}
 
-By default, private documents are shown for the modules of your app and hidden for imported modules and add-on modules. Your choice is stored per module in your local settings for the app, so it does not change the app for other team members.
+By default, private documents are shown for the modules of your app and hidden for imported modules. Your choice is stored per module in your local settings for the app, so it does not change the app for other team members.
 
 The same choice also applies when you select a document, for example in a document selector or in the **Go To** dialog: hidden private documents are not offered.
 
@@ -64,20 +70,15 @@ When you open the domain model, this option follows the choice for private docum
 
 ## Using Private Elements in Other Modules {#use-private-elements}
 
-Private entities, attributes, and associations of a module are not suggested when you work in another module. This applies to entity and attribute selectors, and to auto-complete in expressions, XPath constraints, and OQL queries.
+Private entities, attributes, and associations of a module cannot be used from another module. They are not offered in entity and attribute selectors, or in auto-complete in expressions, XPath constraints, and OQL queries.
 
-Private elements are still suggested in these cases:
+Private elements can only be used in these cases:
 
-* In their own module
-* When they belong to the System module
-* In other solution modules of the same solution
+* In the same module
+* In [solution modules](/refguide/module-settings/#solution-module) of the same solution, which can use each other's private elements
 
 ## Upgrading Apps to Studio Pro 11.18 {#upgrading}
 
 Before Studio Pro 11.18, the export level of documents and elements was only used in add-on and solution modules, and its default was **Hidden**. The values have been renamed: **Hidden** is now **Private**, and **Usable** is now **Public**. The default is now **Public**.
 
 When you open an app in Studio Pro 11.18, all documents and elements in the modules of your app are set to **Public**. In add-on and solution modules that you develop, the existing values are kept. Because the stored value changes, you will see the affected documents in the **Changes** pane.
-
-{{% alert color="warning" %}}
-New documents and elements in an add-on or solution module are now **Public** by default, so consumers can use them. Set the documents and elements that consumers should not use to **Private** before you publish the module.
-{{% /alert %}}

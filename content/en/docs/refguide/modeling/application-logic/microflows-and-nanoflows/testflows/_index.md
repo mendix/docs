@@ -76,7 +76,7 @@ Follow these best practices when you create testflows:
 
 ## Pipelines and Deployment {#pipelines-deployment}
 
-When you deploy your app, its testflows are currently deployed with it, including to production environments. This will change in an upcoming 11.18 patch release, after which testflows are no longer deployed.
+In the 11.18.0 beta version, when you deploy your app, its testflows are deployed with it, including to production environments. This will change in an upcoming 11.18 patch release, after which testflows are no longer deployed.
 
 You cannot run testflows in a CI/CD pipeline yet. This is on the roadmap.
 

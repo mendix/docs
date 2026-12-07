@@ -61,7 +61,7 @@ The **Topic** column is the Kafka topic name for this entity, in the format `cdc
 
 The topic name changes when an entity gets a new major [revision](#revisions), because the major revision is part of the name. The topic name also changes when you change the [`EventBroker.Space`](/refguide/change-data-capture/#kafka-connection-settings) setting, because the space is part of the name. When the topic name of an entity changes, CDC creates a snapshot of that entity at startup. For the conditions, see the [Snapshot Settings](/refguide/change-data-capture/#snapshot-settings) section in *Change Data Capture*.
 
-To replace the `cdc.<app-name>` part of the topic name at runtime, see [Topic Prefix](/refguide/change-data-capture/#topic-prefix). The **Topic** column keeps showing the default name.
+To replace the `cdc.<app-name>` part of the topic name at runtime, see the [Topic Prefix](/refguide/change-data-capture/#topic-prefix) section of *Change Data Capture*. The **Topic** column keeps showing the default name.
 
 ## Attribute and Association Selection {#attributes}
 

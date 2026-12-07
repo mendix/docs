@@ -695,19 +695,24 @@ For security reasons, root CAs can only be enabled in custom [TLS section](/deve
 
 ### Runtime Tab {#runtime-tab}
 
-On the **Runtime** tab, you can add [Custom Runtime Settings](#custom-environment-variables) and [Custom Environment Variables](#custom-environment-variables). You can also use it to enable [leaderless mode](#leaderless-mode) for the environment.
+On the **Runtime** tab, you can add [Custom Runtime Settings](#custom-environment-variables), [Custom Environment Variables](#custom-environment-variables), [Custom JVM Options](#custom-jvm-options) and specify custom settings for Prometheus metrics.
+You can also use it to enable [leaderless mode](#leaderless-mode) for the environment.
 
 {{% alert color="info" %}}
 When you use some settings on the Runtime tab for Mendix on Kubernetes they may work differently from how they work in Mendix Cloud.
 {{% /alert %}}
 
-### Leaderless Mode {#leaderless-mode}
+#### Leaderless Mode {#leaderless-mode}
 
 In leaderless mode, the leader node is selected dynamically. To enable it for your environment, set the **Enable Leaderless Mode** to **On**.
 
 {{< figure src="/attachments/deployment/private-cloud/private-cloud-deploy/runtime-tab.png" class="no-border" >}}
 
-### Custom Runtime Settings {#custom-runtime-settings}
+{{% alert color="warning" %}}
+Leaderless mode requires Mendix 10.24 or later, and Mendix Operator 2.23 or later.
+{{% /alert %}}
+
+#### Custom Runtime Settings {#custom-runtime-settings}
 
 Use the **Custom Runtime Settings** section to perform the following actions:
 
@@ -721,9 +726,19 @@ For more information, see [Environment Details: Runtime Tab](/developerportal/de
 If the custom runtime settings are configured in both the CSI Secrets Storage and another location (such as the Mendix Portal or MendixApp CR), the secret storage configuration has a higher priority and overrides the value specified elsewhere.
 {{% /alert %}}
 
-### Custom Environment Variables {#custom-environment-variables}
+#### Custom Environment Variables {#custom-environment-variables}
 
 Use the **Custom Environment Variables** section to add, edit, or delete an environment variable. For more information, see [Environment Details: Runtime Tab](/developerportal/deploy/environments-details/#runtime-tab) in the Mendix Cloud documentation.
+
+#### Custom JVM Options {#custom-jvm-options}
+
+Use the **Custom JVM Options** section to set or edit additional Java Runtime Arguments to fine-tune the JVM settings.
+
+#### Runtime Metrics Configuration {#runtime-metrics-configuration}
+
+Use the **Runtime Metrics Configuration** section to use custom settings for Prometheus metrics. For more information, see [Generating Metrics](/developerportal/deploy/private-cloud-monitor/#generating).
+
+When **Custom Configuration** is not enabled, the envrionment will use default metrics configuration from the namespace.
 
 ### Log Levels Tab {#log-levels-tab}
 

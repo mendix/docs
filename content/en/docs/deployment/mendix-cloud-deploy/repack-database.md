@@ -14,7 +14,12 @@ The database of a Mendix app in Mendix Cloud usually grows over time. Deleting r
 
 PostgreSQL keeps old versions of updated and deleted rows to support concurrent reads. Over time, these dead rows can accumulate and cause table bloat, which increases disk usage and can reduce query performance. Mendix Cloud runs autovacuum on all PostgreSQL databases, which is sufficient for most apps. For apps with a high number of transactions that create, update, and delete large amounts of data, autovacuum can fail to keep up.
 
-Repack reclaims the disk space used by bloat. It uses the PostgreSQL extension `pg_repack` to rebuild tables and indexes without holding exclusive locks, so your app stays running during the process. After the repack, the database disk usage reflects only live data.
+Repack reclaims the disk space used by bloat. It uses the PostgreSQL extension `pg_repack` to rebuild tables and indexes while your app stays online. After the repack, the database disk usage reflects only live data.
+Repack does not lock a table for the whole rebuild. It copies the table in the background while your app keeps reading and writing. It takes a short exclusive lock on each table twice: at the start and at the end, when it swaps in the rebuilt table.
+To keep the impact low:
+* [Schedule the repack](/developerportal/deploy/repack-database/#scheduling-a-repack) to run during the maintenance window of the environment using the Schedule option. The exclusive locks must wait for open transactions on the table to finish. While waiting, new queries on that table queue behind the lock, which can cause a short delay on busy tables. Heavy write activity also makes the repack slower.
+* Avoid long-running transactions. They delay the locks and the final swap.
+* Make sure enough free disk space is available. The rebuild needs about the size of [the largest table](/developerportal/operate/metrics/#Trends-dblargesttablesize), until the old copy is dropped.
 
 ## Prerequisites {#prerequisites}
 

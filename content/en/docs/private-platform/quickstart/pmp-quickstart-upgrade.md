@@ -106,6 +106,7 @@ Select the upgrade method based on the original installation method. That is to 
 ```text
 imagePullSecrets:
     - name: private-registry-secret
+```
 
 7. Upgrade the Operator CRDS by running the following command: `kubectl apply -f mx-privatecloud-operator-crd/crds/`.
 8. Upgrade the Operator release by performing the following command: `helm upgrade operator mx-privatecloud-operator-installer-0.2.43.tgz -f <operatorValues file> --namespace <ns-name>`.

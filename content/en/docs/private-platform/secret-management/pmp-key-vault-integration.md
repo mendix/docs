@@ -104,10 +104,10 @@ EOF
 
 The following limitations apply:
 
+* Azure Key Vault integration is supported only in Standalone mode. It is not supported in Connected (Interactor-Agent) mode.
 * In the current version of Private Mendix Platform, Azure Key Vault integration can only be enabled during environment creation. It cannot be enabled for existing environments.
 * Database and blob storage connection secrets are not supported through this automatic flow. You must provision them manually. For more information, refer to the general Secret Store documentation.
-* Azure-wi storage and database plans are not compatible with Interactor-Agent deployments that also use the external secret store. The `azure.workload.identity/client-id` annotation on the ServiceAccount can only hold one value at a time, and the Operator may overwrite it. This feature is supported only in Standalone mode.
-* An environment can use either a `SecretProviderClass` or a regular Kubernetes Secret for its configuration, never both at the same time.
+* Private Mendix Platform creates and manages the environment's `SecretProviderClass`. Do not create a separate Kubernetes Secret with the environment's internal name in the same namespace - the Mendix Operator ignores it while the `SecretProviderClass` exists.
 * Secret store cannot be enabled for the following custom properties:
 
     * Custom environment variables

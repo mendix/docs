@@ -49,7 +49,7 @@ The top level of the **Changes** pane is a grid listing changed documents, for e
 The grid contains information on the following items:
 
 * **Maia icon** – when Maia has edited at least one document, a Maia icon column appears in the grid and marks the documents that are edited by Maia
-	{{% alert color="info" %}}When Maia adds a new document and you commit without explicitly keeping or undoing the Maia changes, the commit succeeds. However, the new document can still appear as **Modified** in the **Changes** pane afterward, even though it contains no further changes. Refreshing or reopening the app resolves this.{{% /alert %}}
+    {{% alert color="info" %}}When Maia adds a new document and you commit without explicitly keeping or undoing the Maia changes, the commit succeeds. However, the new document can still appear as **Modified** in the **Changes** pane afterward, even though it contains no further changes. Refreshing or reopening the app resolves this.{{% /alert %}}
 * **Status** – shows the type of changes applied to the document. The status can be one of the following:
     * **Added** – a new document was created; indicated with a green circle
     * **Modified** – changes to an existing document were made, such as adding or deleting elements or changing element properties; indicated with a yellow circle

@@ -15,7 +15,7 @@ On Windows servers, instead of deploying your application manually, you can auto
 Before starting this how-to, make sure you complete the following prerequisites:
 
 * Manually deploy your Mendix app and ensure that there are no errors during the deployment. For more information, see [Microsoft Windows](/developerportal/deploy/deploy-mendix-on-microsoft-windows/).
-* To run powershell cmdlets on Mendix Service Console 4.9.0 and above, ensure that your PowerShell version is [7.6.5](https://github.com/PowerShell/PowerShell/releases/download/v7.6.5/PowerShell-7.6.5-win-x64.msi).
+* To run PowerShell cmdlets on Mendix Service Console 4.9.0 and above, ensure that your PowerShell version is [7.6.5](https://github.com/PowerShell/PowerShell/releases/download/v7.6.5/PowerShell-7.6.5-win-x64.msi).
 
     {{% alert color="warning" %}} For Mendix Service Console 4.8.3 and below, use Windows PowerShell version 5.1. Currently, other versions are not supported.
     {{% /alert %}}

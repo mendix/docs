@@ -26,6 +26,7 @@ A sequence flow can be rendered as one of two types:
 * **Orthogonal** – the flow is drawn with right angles. You can use this type to make your microflows, nanoflows, and rules look tidier on screen.
 
 The flow type is purely visual. It is stored in the model, but it does not affect deployment or the running app in any way.
+
 {{% alert color="info" %}}
 Orthogonal flows are available in Studio Pro 11.15 and above. 
 {{% /alert %}}

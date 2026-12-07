@@ -5,13 +5,13 @@ weight: 50
 description: "Describes the options of the mx command-line tool."
 ---
 
+{{% alert color="info" %}}
+This page describes the `mx` command-line tool that comes with Studio Pro. If you are looking for the `mxcli` tool, which lets AI coding assistants work with Mendix apps, see [`mxcli`](/refguide/mxcli/).
+{{% /alert %}}
+
 ## Introduction
 
 The `mx` tool is a Windows, Linux, and macOS command-line tool that can be used to perform various actions on a Mendix app.
-
-{{% alert color="info" %}}
-If you are looking for the `mxcli` tool from Mendix Labs, see [`mxcli`](/refguide/mxcli/).
-{{% /alert %}}
 
 ## Location
 

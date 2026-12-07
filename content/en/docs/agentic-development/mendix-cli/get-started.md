@@ -37,7 +37,7 @@ Work on a copy or a version control branch of your app. When the agent saves an 
 
 To install Mendix CLI and connect it to your agent, follow these steps:
 
-1. Install Mendix CLI as described in [Install Mendix CLI](/agentic-development/mendix-cli/install/), and check the installation:
+1. Install Mendix CLI. If you install Studio Pro 11.18 or above on macOS or Windows, keep the **Mendix CLI** option of the installer selected. Otherwise, use an install script. For more information, see [Install Mendix CLI](/agentic-development/mendix-cli/install/). Then open a new terminal, and check the installation:
 
     ```sh
     mendix --version

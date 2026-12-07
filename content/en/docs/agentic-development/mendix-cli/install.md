@@ -16,21 +16,53 @@ This how-to describes how to install the `mendix` command of Mendix CLI on macOS
 
 This how-to shows you how to do the following:
 
-* Install Mendix CLI, and update or uninstall it
+* Install Mendix CLI with Studio Pro or with an install script, and update or uninstall it
 * Set up the build tools to build and run apps
 
 ## Prerequisites
 
 Before starting this how-to, make sure you have the following:
 
-* macOS or Linux with `curl`, or Windows with Windows PowerShell 5.1 or PowerShell 7
+* To install with Studio Pro, the installer of Studio Pro 11.18 or above for macOS or Windows
+* To install with a script, macOS or Linux with `curl`, or Windows with Windows PowerShell 5.1 or PowerShell 7
 * On Linux, OpenSSL 3 (`libssl.so.3`)
 
 You do not need administrator rights.
 
+## Choosing How to Install {#choose}
+
+You can install Mendix CLI in the following ways:
+
+* **With Studio Pro** – On macOS and Windows, the Studio Pro installer can install Mendix CLI for you. For more information, see [Installing Mendix CLI with Studio Pro](#install-studio-pro).
+* **With an install script** – On macOS, Linux, and Windows, run an install script in a terminal. Use this way when you do not install Studio Pro, such as on Linux or on a CI/CD runner.
+
+Both ways install Mendix CLI in the same place, and you can update it with the install script either way.
+
+## Installing Mendix CLI with Studio Pro {#install-studio-pro}
+
+From Studio Pro 11.18, the Studio Pro installer for macOS and Windows has an option to install Mendix CLI. The option is selected by default. On macOS, it is the **Mendix CLI** package on the **Installation Type** step.
+
+When the option is selected, the installer downloads the latest release of Mendix CLI, installs it for your user account, and adds the `mendix` command to your `PATH`. It needs an internet connection. If Mendix CLI is already installed, the installer leaves it alone. To replace a copy that the installer or the install script installed earlier, also select **Update Mendix CLI**, which is cleared by default.
+
+If the installer cannot install Mendix CLI, Studio Pro is still installed, and the installer log names the command to install Mendix CLI later.
+
+After the install, do the following:
+
+1. Open a new terminal, and check the installation:
+
+    ```sh
+    mendix --version
+    ```
+
+2. To use Mendix CLI from an AI agent, register it with your agents, as described in [Connecting Your AI Agents](#connect-agents).
+
+{{% alert color="info" %}}
+IT administrators can turn off the option in an unattended install. On Windows, pass `/MERGETASKS="!mendixcli"` to the installer. On macOS, change the choice with `installer -applyChoiceChangesXML`.
+{{% /alert %}}
+
 {{% todo %}}The public download location of Mendix CLI is not confirmed yet. Replace the `<install-sh-url>` and `<install-ps1-url>` placeholders on this page, and update the download troubleshooting row, once it is.{{% /todo %}}
 
-## Installing Mendix CLI on macOS or Linux {#install-macos-linux}
+## Installing Mendix CLI with a Script on macOS or Linux {#install-macos-linux}
 
 The install script downloads the release for your machine, checks it, and unpacks it to `~/.local/share/mendix-cli/cli`. It adds a link to `mendix` in `~/.local/bin`.
 
@@ -52,7 +84,7 @@ To install Mendix CLI, follow these steps:
 
 To update Mendix CLI, run the install script again. To uninstall Mendix CLI, run the script with `sh -s -- --uninstall`. Uninstalling keeps your settings in `~/.local/share/mendix-cli`.
 
-## Installing Mendix CLI on Windows {#install-windows}
+## Installing Mendix CLI with a Script on Windows {#install-windows}
 
 The install script downloads the release for your machine, checks it, unpacks it to `%LOCALAPPDATA%\mendix-cli\cli`, and adds that folder to your user `PATH`.
 

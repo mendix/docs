@@ -56,7 +56,7 @@ Mobile app development allows you to create native mobile and progressive web ap
 
 ## Agentic Development
 
-In agentic development, you give an AI agent a development goal, and the agent carries out the work. For information on working with the Maia agent, external AI agents, and the `mxcli` command-line tool, see [Agentic Development](/refguide/agentic-development/).
+In agentic development, you give an AI agent a development goal, and the agent carries out the work. You can work with agents in Studio Pro, using Maia or an external AI agent, or without Studio Pro, using an external AI agent with Mendix CLI. For more information, see [Agentic Development](/refguide/agentic-development/).
 
 ## Guide Categories
 

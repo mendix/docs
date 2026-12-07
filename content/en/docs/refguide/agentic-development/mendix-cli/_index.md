@@ -1,8 +1,9 @@
 ---
-title: "Mendix CLI"
+title: "Agentic Development with Mendix CLI"
+linktitle: "With Mendix CLI"
 url: /refguide/mendix-cli/
-weight: 40
-description: "Describes Mendix CLI, the command-line tool and MCP server that reads, checks, changes, and builds Mendix apps without Studio Pro."
+weight: 30
+description: "Describes how to work with an external AI agent on Mendix apps without Studio Pro, using Mendix CLI, the command-line tool and MCP server that reads, checks, changes, and builds Mendix apps."
 beta: true
 no_list: false
 description_list: true
@@ -12,11 +13,9 @@ description_list: true
 Mendix CLI is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 
-{{% alert color="info" %}}
-This page describes Mendix CLI, whose command is `mendix`. It is a different tool from [mxcli](/refguide/mxcli/), and from the [mx command-line tool](/refguide/mx-command-line-tool/) that comes with Studio Pro.
-{{% /alert %}}
-
 ## Introduction
+
+When you work on a Mendix app without Studio Pro, you use an external AI agent, such as Claude Code or GitHub Copilot. The agent connects to Mendix CLI through the Mendix CLI MCP server, and works on your app through it. To work with Maia, or with an external AI agent in Studio Pro, see [Agentic Development with Studio Pro](/refguide/agentic-development-studio-pro/).
 
 Mendix CLI is a command-line tool that reads, checks, changes, and saves Mendix apps without Studio Pro. It puts the knowledge Studio Pro has of a valid Mendix model, such as its checks and its converters, in a tool that AI agents, scripts, and CI pipelines can use.
 

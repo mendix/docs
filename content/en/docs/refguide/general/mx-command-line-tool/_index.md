@@ -6,7 +6,7 @@ description: "Describes the options of the mx command-line tool."
 ---
 
 {{% alert color="info" %}}
-This page describes the `mx` command-line tool that comes with Studio Pro. If you are looking for the `mxcli` tool, which lets AI coding assistants work with Mendix apps, see [`mxcli`](/refguide/mxcli/).
+This page describes the `mx` command-line tool that comes with Studio Pro. If you are looking for Mendix CLI, which lets AI agents work with Mendix apps without Studio Pro, see [Agentic Development with Mendix CLI](/refguide/mendix-cli/).
 {{% /alert %}}
 
 ## Introduction

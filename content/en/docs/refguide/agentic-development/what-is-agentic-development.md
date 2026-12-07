@@ -31,6 +31,18 @@ The developer directs the agent, provides context, and reviews the results, whil
 
 In Mendix, Maia is the agent built into the platform. In Studio Pro, [Maia Make](/refguide/maia-make/) works as an agent: it uses your app model as context, considers its built-in capabilities and your enabled MCP tools, and creates and changes regular Mendix documents. You can also use your own agent with Studio Pro through the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/).
 
+## Choosing Your Approach {#choosing-your-approach}
+
+Your first choice is whether you work in Studio Pro or without it. The following table describes the options:
+
+| Where You Work | Agent | How the Agent Works on Your App | Read More |
+| --- | --- | --- | --- |
+| In Studio Pro | Maia | Maia is built into Studio Pro, and changes your app in the Studio Pro editors. | [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) |
+| In Studio Pro | External AI agent | The agent, such as Claude Code or GitHub Copilot, connects to Studio Pro through the Studio Pro MCP server. | [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) |
+| Without Studio Pro | External AI agent | The agent connects to Mendix CLI through the Mendix CLI MCP server, and works on your app files. You can also use Mendix CLI in scripts and CI/CD pipelines. | [Agentic Development with Mendix CLI](/refguide/mendix-cli/) |
+
+Work in Studio Pro when you want to see and review each change in the Studio Pro editors as the agent makes it. Work without Studio Pro when you want to use an external AI agent in your usual development environment, on any operating system, or in an automated pipeline. You can open an app that the agent changed with Mendix CLI in Studio Pro to review it.
+
 ## How Agentic Development Changes Software Delivery {#agentic-changes-delivery}
 
 In traditional software delivery, a large part of the effort goes into producing the application, such as writing code and modeling each element by hand. Agentic development changes where the effort goes:

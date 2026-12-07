@@ -5,7 +5,6 @@ weight: 60
 description: "Agents Kit 2: Describes how to set up your app with the required modules, data, domain model, and function microflows for the example IT helpdesk agent."
 aliases:
     - /agents/how-to/creating-agents/shared-setup/
-    - /appstore/modules/genai/how-to/creating-agents/shared-setup/
 ---
 
 ## Introduction
@@ -27,15 +26,12 @@ After you complete these steps, continue to one of the implementation approach g
 
 ## Prerequisites {#prerequisites}
 
-Before you build an agent in your app, make sure your scenario meets the following requirements:
+Before starting this how-to, complete the following:
 
-* Be on Mendix Studio Pro 11.12 or higher
-* An existing app – Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI Starter App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
-* Intermediate understanding of Mendix – Knowledge of simple page building, microflow modeling, domain model creation, and import/export mappings
-* Basic understanding of GenAI concepts – Review [Enrich Your Mendix App with Agentic Capabilities](/agents/) for foundational knowledge and familiarize yourself with the [concepts of GenAI](/agents/get-started/) and [agents](/agents/agents/)
-* Basic understanding of function calling and prompt engineering – Learn about [Function Calling](/agents/function-calling/) and [Prompt Engineering](/agents/get-started/#prompt-engineering) to use them within the Mendix ecosystem
+* Use Mendix Studio Pro 11.12 or above
+* Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
 * Optional – If you are not yet familiar with implementing specific GenAI concepts with Agents Kit, follow these GenAI documents: [Grounding Your LLM in Data](/agents/agents-kit-2/how-to/howto-groundllm/), [Prompt Engineering at Runtime](/agents/agents-kit-2/how-to/howto-prompt-engineering/), and [Integrate Function Calling into Your Mendix App](/agents/agents-kit-2/how-to/howto-functioncalling/)
-* Optional – Basic understanding of the [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) and the related Mendix modules: [MCP Server module](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-server/) and [MCP Client module](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-client/)
+* Optional – Review the [Model Context Protocol](/agents/glossary/#model-context-protocol) and the related Mendix modules: [MCP Server module](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-server/) and [MCP Client module](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-client/)
 
 ## Setting Up Your Application
 

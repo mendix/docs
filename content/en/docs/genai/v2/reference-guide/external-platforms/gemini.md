@@ -6,7 +6,6 @@ description: "Agents Kit 2: Describes the configuration and usage of the Google 
 weight: 20
 aliases:
     - /agents/reference-guide/external-connectors/gemini/
-    - /appstore/modules/genai/reference-guide/external-connectors/gemini/
 ---
 
 ## Introduction
@@ -15,7 +14,7 @@ The [Google Gemini Connector](https://marketplace.mendix.com/link/component/2547
 
 ### Features {#features}
 
-The Google Gemini Connector is commonly used for text generation based on the [Chat Completions API](https://ai.google.dev/gemini-api/docs/openai). Typical use cases for generative AI are described in the [Typical LLM Use Cases](/agents/get-started/#llm-use-cases).
+The Google Gemini Connector is commonly used for text generation based on the [Chat Completions API](https://ai.google.dev/gemini-api/docs/openai).
 
 For more information about the models, see [Gemini models](https://ai.google.dev/gemini-api/docs/models).
 

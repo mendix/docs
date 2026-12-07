@@ -13,19 +13,13 @@ aliases:
 
 This document guides you on building a smart app from scratch using a blank GenAI app template. Alternatively, you can use a starter app template to begin your build. For more details, see [Build a Smart App Using a Starter Template](/agents/agents-kit-1/how-to/starter-template/).
 
-### Prerequisites
+## Prerequisites
 
-Before starting this guide, make sure you have completed the following prerequisites:
+Before starting this how-to, complete the following:
 
-* Be on **Mendix Studio Pro 10.12.4 or higher**
+* Use Mendix Studio Pro 10.12.4 or above
 
-* Intermediate knowledge of the Mendix platform: Familiarity with Mendix Studio Pro, microflows, and modules is required.
-
-* Basic understanding of GenAI concepts: Review the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page to gain foundational knowledge and become familiar with the key [concepts](/agents/get-started/).
-
-* Understanding Large Language Models (LLMs) and Prompt Engineering: Learn about [LLMs](/agents/get-started/#llm) and [prompt engineering](/agents/get-started/#prompt-engineering) to use these within the Mendix ecosystem.
-
-### Learning Goals
+## Learning Goals
 
 By the end of this document, you will:
 
@@ -79,7 +73,7 @@ Since the **ConversationalUI_FullScreenChat** page contains a **Data View** usin
 
 #### Customizing the System Prompt (Optional)
 
-To tailor your application's behavior, you can customize the [System Prompt](/agents/prompt-engineering/#system-prompt) to make it more specific to your use case:
+To tailor your application's behavior, you can customize the [System Prompt](/agents/glossary/#system-prompt) to make it more specific to your use case:
 
 ##### Changing the System Prompt {#changing-system-prompt}
 

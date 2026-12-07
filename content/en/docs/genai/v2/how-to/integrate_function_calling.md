@@ -6,8 +6,6 @@ weight: 40
 description: "Agents Kit 2: Integrate function calling in your Mendix app to enhance functionality."
 aliases:
     - /agents/how-to/howto-functioncalling/
-    - /appstore/modules/genai/using-genai/howto-functioncalling/
-    - /appstore/modules/genai/how-to/howto-functioncalling/
 ---
 
 ## Introduction
@@ -19,19 +17,13 @@ Through this document, you will:
 * Understand how to implement function calling within your Mendix application.
 * Learn to integrate GenAI capabilities to address specific business requirements.
 
-### Prerequisites {#prerequisites}
+## Prerequisites {#prerequisites}
 
-Before integrating function calling into your app, make sure you meet the following requirements:
+Before starting this how-to, complete the following:
 
-* Be on Mendix Studio Pro 11.12 or higher
-* Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI Starter App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built.
+* Use Mendix Studio Pro 11.12 or above
+* Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
     * If you are not using an Agents Kit starter app, install the [Mendix GenAI Connector](https://marketplace.mendix.com/link/component/239449) and [GenAICommons](https://marketplace.mendix.com/link/component/239448) modules from Mendix Marketplace. The starter apps have these dependencies preinstalled.
-
-* Intermediate knowledge of the Mendix platform: Familiarity with Mendix Studio Pro, microflows, and modules.
-
-* Basic understanding of GenAI concepts: Review the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page for foundational knowledge and familiarize yourself with the [concepts](/agents/get-started/).
-
-* Understanding Function Calling and Prompt Engineering: Learn about [Function Calling](/agents/function-calling/) and [Prompt Engineering](/agents/get-started/#prompt-engineering) to use them within the Mendix ecosystem.
 
 ## Function Calling Use Case {#use-case}
 

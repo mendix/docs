@@ -6,18 +6,16 @@ description: "Agents Kit 2: Reference documentation for the MCP Server module, w
 weight: 20
 aliases:
     - /agents/reference-guide/mcp-modules/mcp-server/
-    - /appstore/modules/genai/genai-for-mx/mcp-server/
-    - /appstore/modules/genai/mcp-modules/mcp-server/
 ---
 
 ## Introduction
 
-The [MCP Server](https://marketplace.mendix.com/link/component/240380) module provides easy low-code capability to set up an MCP ([Model Context Protocol](/agents/mcp/)) server within a Mendix app. An MCP server can seamlessly expose resources (such as tools or prompts) to other external AI applications that support MCP. The Mendix MCP Server module builds a bridge between Mendix and MCP client applications, such as Claude Desktop, through the [MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk). With the current implementation, it is possible to:
+The [MCP Server](https://marketplace.mendix.com/link/component/240380) module provides easy low-code capability to set up an MCP ([Model Context Protocol](/agents/glossary/#model-context-protocol)) server within a Mendix app. An MCP server can seamlessly expose resources (such as tools or prompts) to other external AI applications that support MCP. The Mendix MCP Server module builds a bridge between Mendix and MCP client applications, such as Claude Desktop, through the [MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk). With the current implementation, it is possible to:
 
 * Expose reusable prompts, including the ability to use prompt parameters
 * List and execute microflows implemented in the application as tools
 
-To use function calling within the same Mendix application and integrating to an LLM, consider [function calling](/agents/function-calling/).
+To use function calling within the same Mendix application and integrating to an LLM, consider [function calling](/agents/glossary/#tool-calling).
 
 {{% alert color="info" %}}
 Agent Editor provides a simplified Studio Pro configuration experience for publishing MCP services. This configuration uses the MCP Server module to expose tools to external MCP clients. For more information, see [Configuring Published MCP Service](/agents/agents-kit-2/reference-guide/agent-editor/#published-mcp-service).

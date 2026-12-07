@@ -6,9 +6,6 @@ description: "Agents Kit 2: Reference documentation for the PgVector Knowledge B
 weight: 70
 aliases:
     - /agents/reference-guide/external-connectors/pgvector/
-    - /appstore/modules/pgvector-knowledge-base/
-    - /appstore/modules/genai/pgvector/
-    - /appstore/modules/genai/reference-guide/external-connectors/pgvector/
 ---
 
 ## Introduction {#introduction}

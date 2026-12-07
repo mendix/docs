@@ -6,9 +6,6 @@ description: "Agents Kit 2: Describes how to configure and use the OpenAI connec
 weight: 20
 aliases:
     - /agents/reference-guide/external-connectors/openai/
-    - /appstore/connectors/openai-connector/
-    - /appstore/modules/genai/openai/
-    - /appstore/modules/genai/reference-guide/external-connectors/openai/
 ---
 
 ## Introduction {#introduction}

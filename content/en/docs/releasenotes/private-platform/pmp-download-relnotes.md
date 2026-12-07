@@ -8,7 +8,9 @@ cascade:
     - numberless_headings: true
 ---
 
-These release notes cover changes made to the Private Mendix Platform Download Portal:
+These release notes cover changes made to the Private Mendix Platform Download Portal.
+
+For a list of important security-related updates, see also [Private Mendix Platform Security Updates](/releasenotes/security-updates/).
 
 ## 2026
 

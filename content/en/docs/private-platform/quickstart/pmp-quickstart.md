@@ -12,7 +12,7 @@ In interactive mode, you manually install Private Mendix Platform components. Fo
 
 * [Install Private Mendix Platform with Helmfile](/private-mendix-platform/helmfile-installation/)
 
-## Preparing the Installation Files
+## Preparing the Installation Files {#preparing-files}
 
 Before you start the installation, download the required files by performing the following steps:
 
@@ -637,7 +637,7 @@ To enable PDF Document Generation for Private Mendix Platform, perform the follo
     * **Namespace** – The namespace where PDF Document Generation will be installed
     * **Image Prefix** – The registry and namespace (if it exists) where the *document-generation-service* image is located
     * **Image Name** – The image name, for example, *document-generation-service* 
-    * **Image Tag** – The image tag of the AppGen image, for example, *1.0.2*
+    * **Image Tag** – The image tag of the AppGen image, for example, *2.0.0*
 
 {{% alert color="info" %}}
 PDF Document Generation requires additional configuration for your Mendix apps to use the private service. For more information, see [Private PDF Document Generation Service: Configuring your Mendix Apps](/appstore/services/private-document-generation-service/#configuring-your-mendix-apps).

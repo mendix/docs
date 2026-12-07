@@ -11,7 +11,7 @@ Use the **Create Branch Line** dialog box to create a new [branch line](/refguid
 
 {{< figure src="/attachments/refguide/modeling/menus/version-control-menu/branch-line-manager-dialog/create-branch-line-dialog/create-branch-line.png" alt="Create Branch Line dialog box" class="no-border" width="550" >}}
 
-To open the **Create Branch Line** dialog box, do the following:
+To open the **Create Branch Line** dialog box, follow these steps:
 
 1. Open the **Branches** pane by selecting **View** > **Branches**.
 2. Select a branch in the grid.

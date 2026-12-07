@@ -57,7 +57,7 @@ For details on this virtual AI assistant, see [Best Practice Recommender](/refgu
 
 ### Branches
 
-For version control-enabled apps, the [Branches pane](/refguide/branches-pane/) lists the branches of your app. You can create, delete, and switch branches from here.
+For version-controlled apps, the [Branches pane](/refguide/branches-pane/) lists the branches of your app. You can create, delete, and switch branches from here.
 
 ### Call Hierarchy
 

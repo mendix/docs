@@ -83,7 +83,7 @@ Logic defines how your app behaves. In Mendix, you model logic with microflows, 
 
 Maia helps in the following ways:
 
-* Maia Make – Maia Make generates and changes microflows from a description. In Studio Pro 11.18 and above, it can also generate and change nanoflows and rules. In Studio Pro 11.10 and above, it can also generate JavaScript actions. For the current scope per document type, see the [Supported Document Types](/refguide/maia-make/#supported-document-types) section of *Maia Make Capabilities*.
+* Maia Make – Maia Make generates and changes microflow, nanoflows, or rules from a description. The support of nanoflows and rules are in 11.18 and above. For the current scope per document type, see the [Supported Document Types](/refguide/maia-make/#supported-document-types) section of *Maia Make Capabilities*.
 * [Logic Recommender](/refguide/logic-recommender/) – The Logic Recommender recommends the next best activity while you model a microflow, nanoflow, or rule, and prefills its parameters. 
 * [Validation Assist](/refguide/validation-assist/) – Validation Assist helps you build validation microflows with pre-built expressions, for example, for a button with the **Save changes** on-click event. 
 

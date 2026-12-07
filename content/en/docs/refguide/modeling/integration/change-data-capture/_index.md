@@ -111,13 +111,13 @@ For an unauthenticated plaintext connection, leave the credentials empty and rem
 
 By default, the Kafka topic names of a CDC service start with `cdc.<app-name>`. For example, the topic of the `Order` entity can be `cdc.MyApp.Order.1.production`.
 
-You can replace this prefix with the following runtime setting. Use it only with your own Kafka cluster (BYOK), and do not set it for Mendix Event Broker. Add it through [custom runtime settings](/refguide/custom-settings/) in your environment.
+You can replace this prefix with the following runtime setting. Use it only with your own Kafka cluster (BYOK), and do not set it for the Mendix Event Broker. Instead, add it through [custom runtime settings](/refguide/custom-settings/) in your environment.
 
-| Name | Description | Default Value |
-| --- | --- | --- |
-| `EventBroker.CdcTopicPrefixOverride` | The prefix that replaces `cdc.<app-name>` in the topic names of all tracked entities (introduced in Mendix 11.18.0). For example, with the value `mycompany.myservice`, the topic `cdc.MyApp.Order.1.production` becomes `mycompany.myservice.Order.1.production`. | Not set |
+| Name | Description | Default Value | Introduced in |
+| --- | --- | --- | --- |
+| `EventBroker.CdcTopicPrefixOverride` | The prefix that replaces `cdc.<app-name>` in the topic names of all tracked entities. For example, with the value `mycompany.myservice`, the topic `cdc.MyApp.Order.1.production` becomes `mycompany.myservice.Order.1.production`. | Not set | Studio Pro 11.18.0 |
 
-The prefix and the complete topic name can contain only letters, digits, dots, underscores, and hyphens. The complete topic name, including the exposed name, the revision, and the Event Broker space, can have at most 249 characters. When a topic name is not valid, the Runtime does not start.
+The prefix and the complete topic name can contain only letters, digits, dots, underscores, and hyphens. The complete topic name, including the exposed name, the revision, and the Event Broker space, can have a maximum of 249 characters. When a topic name is not valid, the runtime does not start.
 
 ### Active-Producer Election {#active-producer-election}
 

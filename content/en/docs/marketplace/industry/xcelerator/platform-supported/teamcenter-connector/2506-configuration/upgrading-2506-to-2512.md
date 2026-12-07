@@ -9,13 +9,13 @@ aliases:
 
 ## Introduction
 
-This document guides you through the upgrade of an app from Teamcenter Connector 2506.0.x to Teamcenter Connector 2512.1.x.
+This document describes how to upgrade an app from Teamcenter Connector 2506.0.x to Teamcenter Connector 2512.1.x.
 
-Both versions run on Mendix 10, so you upgrade the connector and its dependencies in one stage. Most changes come from version 2512, which reimplemented the login and Single Sign-On (SSO) options:
+Both versions run on Studio Pro 10, so you upgrade the connector and its dependencies in one stage. Most changes come from version 2512, which reimplemented the login and Single Sign-On (SSO) options:
 
 * Teamcenter SSO and Teamcenter X SSO use one new callback path in your app.
 * Teamcenter X SSO no longer uses the OIDC module. Its settings moved to the Teamcenter configuration of the connector.
-* The connector now does the user provisioning for SSO logins: it finds or creates the Mendix user and links the Teamcenter session to that user. You can change the user provisioning in the `CUSTOM_UserProvisioning` microflow.
+* The connector now does the user provisioning for SSO logins. It finds or creates the Mendix user and links the Teamcenter session to that user. You can change the user provisioning in the `CUSTOM_UserProvisioning` microflow.
 
 All changes in this document come from the 2512 release line. Use the latest 2512.1.x patch.
 
@@ -25,33 +25,40 @@ To see the changes per version, refer to the [Teamcenter Connector Release Notes
 
 Check these items before you start:
 
-1. Check the Teamcenter version. Teamcenter Connector 2512.1.x supports the Teamcenter versions that version 2506.0.x supports. For details, refer to the [Compatibility Matrix](/appstore/industry/teamcenter-connector/compatibility-matrix/).
-2. Make a backup. Commit all changes to version control, or create a full backup of your app.
-3. Have only one developer do the upgrade. Other developers pull the result from version control.
-4. Check if you changed the `TcConnector` module itself. The import of the new version overwrites these changes. Write down each change, so that you can redo it in your own module after the upgrade.
-5. Write down your Teamcenter configurations. For each configuration, note the name, the Teamcenter URL, the FMS URL, and whether **SSO Enabled** or **Is TcX Environment** is selected. The upgrade deletes these two settings, and all configurations start as **Credentials**. You set them again after the upgrade. For details, refer to [Data Migration](#data-migration).
-6. If you use Teamcenter X SSO, write down the token exchange client secret, and the client ID, client secret, and automatic configuration URL of the Teamcenter X client in the OIDC module. You enter these values in the Teamcenter configuration after the upgrade.
-7. If you use Teamcenter SSO, plan the change in Teamcenter Security Services with its administrator. The callback URL of your Mendix application changes, and Teamcenter SSO login does not work until Teamcenter Security Services has the new URL.
-8. If you use Teamcenter X SSO, ask your Siemens CApS representative to register the new callback URL of your Mendix application for Teamcenter X SSO. Teamcenter X SSO login does not work until the new URL is registered.
+* Check the Teamcenter version. Teamcenter Connector 2512.1.x supports the Teamcenter versions that version 2506.0.x supports. For details, refer to the [Compatibility Matrix](/appstore/industry/teamcenter-connector/compatibility-matrix/).
+* Make a backup. Commit all changes to version control, or create a full backup of your app.
+* Have only one developer do the upgrade. Other developers pull the result from version control.
+* Check whether you changed the `TcConnector` module itself. The import of the new version overwrites these changes. Write down each change so that you can redo it in your own module after the upgrade.
+* Write down your Teamcenter configurations. For each configuration, note the name, the Teamcenter URL, the FMS URL, and whether **SSO Enabled** or **Is TcX Environment** is selected. The upgrade deletes these two settings, and all configurations start as **Credentials**. You set them again after the upgrade. For details, refer to [Data Migration](#data-migration).
+* If you use Teamcenter X SSO, write down the token exchange client secret, and the client ID, client secret, and automatic configuration URL of the Teamcenter X client in the OIDC module. You enter these values in the Teamcenter configuration after the upgrade.
+* If you use Teamcenter SSO, plan the change with the Teamcenter Security Services administrator. The callback URL of your Mendix app changes, and Teamcenter SSO login does not work until Teamcenter Security Services has the new URL.
+* If you use Teamcenter X SSO, ask your Siemens CApS representative to register the new callback URL of your Mendix app for Teamcenter X SSO. Teamcenter X SSO login does not work until the new URL is registered.
 
-For details about the new callback URL, refer to step 9 of [Upgrading the Teamcenter Connector and Its Dependencies](#upgrade-connector).
+For details about the new callback URL, refer to step 9 of [Upgrading Teamcenter Connector and Its Dependencies](#upgrade-connector).
 
-## Upgrading the Teamcenter Connector and Its Dependencies {#upgrade-connector}
+## Upgrading Teamcenter Connector and Its Dependencies {#upgrade-connector}
 
 Follow these steps in this order:
 
 1. Remove the old JAR files.    
-    In the **userlib** folder of your app, delete *teamcenter_sso_applib.jar* and *teamcenter_sso_common.jar*, and their *.TcConnector.RequiredLib* files. Teamcenter Connector 2512.1.x no longer uses them, and the import does not delete them.
-{{% alert color="warning" %}}If another module in your app also needs one of these files, keep that file. A file is needed by another module when a *.{ModuleName}.RequiredLib* file with the same name exists.{{% /alert %}}
+    In the **userlib** folder of your app, delete *teamcenter_sso_applib.jar* and *teamcenter_sso_common.jar*, as well as their matching *.TcConnector.RequiredLib* files. Teamcenter Connector 2512.1.x no longer uses them, and the import does not delete them.
+
+    {{% alert color="warning" %}}If another module in your app also needs one of these files, keep that file. A file is needed by another module when a *.{ModuleName}.RequiredLib* file with the same name exists.{{% /alert %}}
 
 2. Update the required Mendix Marketplace modules.    
-    Teamcenter Connector 2512.1.x uses more functions of [Community Commons](https://marketplace.mendix.com/link/component/170) and [Encryption](https://marketplace.mendix.com/link/component/1011). Download the latest version of each module that supports your Mendix version. Keep the `Encryption.EncryptionKey` constant set in each environment. The connector uses it to store SSO secrets and tokens.
+    Teamcenter Connector 2512.1.x uses more functions of [Community Commons](https://marketplace.mendix.com/link/component/170) and [Encryption](https://marketplace.mendix.com/link/component/1011). Download the latest version of each module that supports your Studio Pro version. Keep the `Encryption.EncryptionKey` constant set in each environment. The connector uses it to store SSO secrets and tokens.
 
 3. Import the Teamcenter Connector.    
-    Download the latest 2512.1.x version of the [Teamcenter Connector](https://marketplace.mendix.com/link/component/111627). When the **Import Module** dialog box opens, select **Replace existing module**, select the `TcConnector` module in **Module to replace**, and click **Import**. For details, refer to [Using Marketplace Content](/appstore/use-content/#install).
+    Download the latest 2512.1.x version of the [Teamcenter Connector](https://marketplace.mendix.com/link/component/111627). When the **Import Module** dialog box opens, follow these steps:
+
+    1. Select **Replace existing module**.
+    2. In **Module to replace**, select the `TcConnector` module.
+    3. Click **Import**.
+
+    For details, refer to [Using Marketplace Content](/appstore/use-content/#install).
 
 4. Resolve the errors.    
-    Mendix Studio Pro now shows errors where your app uses elements that were removed or changed. Resolve them with the [Breaking Changes](#breaking-changes) table.
+    Mendix Studio Pro now shows errors where your app uses elements that were removed or changed. Resolve them by applying the solutions outlined in the [Breaking Changes](#breaking-changes) table.
 
 5. Replace the navigation and login microflows:
 
@@ -60,7 +67,7 @@ Follow these steps in this order:
     * Replace the `AdminHomePage` page with `NAV_AdminHomePage`.
     * If you use Teamcenter SSO, remove `SSO_RegisterRequestHandlers` from your after-startup microflow. It is no longer needed.
     * If you use Teamcenter X SSO, remove the calls to `PerformTokenExchangeAndLoginToTC`, and the OIDC login flow that calls it. Users now start the Teamcenter X SSO login from `NAV_UserLogin`.
-    * (Optional) If you use the Teamcenter widgets in Active Workspace, for example the TcBOM widget, call the `TcConnector.Startup` microflow from your after-startup microflow.
+    * (Optional) If you use Teamcenter widgets in Active Workspace, such as the TcBOM widget, call the `TcConnector.Startup` microflow from your after-startup microflow.
 
 6. Update security:
 
@@ -72,7 +79,7 @@ Follow these steps in this order:
 7. Check the Teamcenter configurations.    
     Run the app, log in as an administrator, and open `NAV_AdminHomePage`. For each configuration:
 
-    1. Set **Authentication Method**. All configurations start as **Credentials** after the upgrade. Select **Teamcenter SSO** for each configuration that had **SSO Enabled** selected, and **Teamcenter X SSO** for each configuration that had **Is TcX Environment** selected.
+    1. Set the **Authentication Method**. All configurations start as **Credentials** after the upgrade. Select **Teamcenter SSO** for each configuration that had **SSO Enabled** selected, and **Teamcenter X SSO** for each configuration that had **Is TcX Environment** selected.
     2. Check that the Teamcenter URL begins with `http://` or `https://` and ends with `/tc`, for example `https://tcserver.example.com/tc`. The configuration page no longer accepts URLs that do not begin with `http://` or `https://`.
     3. Check that the FMS URL contains only one URL. Lists of FMS URLs separated by commas are no longer supported.
     4. If you use Teamcenter X SSO, enter the values that you wrote down. Enter the client ID, client secret, and automatic configuration URL from the OIDC module in **Mendix Client ID**, **Mendix Client Secret**, and **Well-known Configuration URL**. Enter the token exchange client secret again in **Token Exchange Client Secret**. **Teamcenter X Client ID** and **Token Exchange Client ID** keep their values.
@@ -81,27 +88,30 @@ Follow these steps in this order:
     For details, refer to [Configuring the Connection to Teamcenter with Teamcenter Connector 2512.0.0 and Above](/appstore/industry/teamcenter-connector/configuring-connection-2512/).
 
 8. Check the environment constants.    
-    Set `TcConnector.Version` to the installed connector version in each environment. The connector sends this value to Teamcenter as its client version. If your app uses a [URL prefix](/refguide10/app-settings/#url-prefix) other than `p`, set `TcConnector.CONST_Deeplink_Url_Prefix` to the same value. The last step of the SSO login opens the URL `/<prefix>/tcsso/ssologin` of your app. If the constant does not match the URL prefix, the SSO login does not finish.
-{{% alert color="warning" %}}Environments where the app is already deployed keep their current constant values. A new default value in the module does not overwrite them. For Mendix Cloud, refer to the [Constants](/developerportal/deploy/environments-details/#constants) section in *Environment Details*.{{% /alert %}}
+    Set `TcConnector.Version` to the installed connector version in each environment. The connector sends this value to Teamcenter as its client version.    
+    If your app uses a [URL prefix](/refguide10/app-settings/#url-prefix) other than `p`, set `TcConnector.CONST_Deeplink_Url_Prefix` to the same value. The last step of the SSO login opens the URL `/<prefix>/tcsso/ssologin` of your app. If the constant does not match the URL prefix, the SSO login does not finish.
+
+    {{% alert color="warning" %}}Environments where the app is already deployed keep their current constant values. A new default value in the module does not overwrite them. For Mendix Cloud, refer to the [Constants](/developerportal/deploy/environments-details/#constants) section in *Environment Details*.{{% /alert %}}
 
 9. Update the SSO callback URL (only if you use Teamcenter SSO or Teamcenter X SSO).    
     The callback URL of the app changed. It was the app URL followed by `/TCSSO`. It is now the app URL followed by `/rest/tcsso/v1/callback`, for example `https://myapp.mendixcloud.com/rest/tcsso/v1/callback`. Teamcenter SSO and Teamcenter X SSO both use this URL. Do these steps for each environment:
 
     1. Set the `TcConnector.SSO_ContextURLPath` constant to `rest/tcsso/v1/callback`. An environment that ran version 2506.0.x keeps `TCSSO` until you change it.
-    2. If you use Teamcenter SSO, replace the registered callback URL of your Mendix application in Teamcenter Security Services with the new callback URL. Teamcenter Security Services still has the old `/TCSSO` URL registered.
-    3. If you use Teamcenter X SSO, make sure that your Siemens CApS representative registered the new callback URL for your Mendix application. In version 2506.0.x, the OIDC module handled the callback.
-    4. Make sure that the path `/rest/tcsso/v1/` of your app is reachable from the browsers of your users. The published REST service `TcConnector.TCSSO` handles the SSO login and callback on this path. Check path-based access restrictions, proxies, and firewalls.
+    2. If you use Teamcenter SSO, replace the registered callback URL of your Mendix app in Teamcenter Security Services with the new callback URL. Teamcenter Security Services still has the old `/TCSSO` URL registered.
+    3. If you use Teamcenter X SSO, make sure that your Siemens CApS representative registered the new callback URL for your Mendix app. In version 2506.0.x, the OIDC module handled the callback.
+    4. Make sure that the `/rest/tcsso/v1/` path of your app is reachable from the browsers of your users. The `TcConnector.TCSSO` published REST service handles the SSO login and callback on this path. Check path-based access restrictions, proxies, and firewalls.
 
 10. Set up user provisioning (only if you use Teamcenter SSO or Teamcenter X SSO).    
-    After the SSO login, the connector calls the `CUSTOM_UserProvisioning` microflow to decide which Mendix user gets the Teamcenter session. Since version 2512.1.4, `CUSTOM_UserProvisioning` calls `EXAMPLE_UserProvisioningAnonymous` by default. This example is for a login from the login page: it creates or reuses a Mendix user, and a user who is already logged in to the app gets an error. Choose the provisioning that matches your login:
+    After the SSO login, the connector calls the `CUSTOM_UserProvisioning` microflow to decide which Mendix user gets the Teamcenter session. Since version 2512.1.4, `CUSTOM_UserProvisioning` calls `EXAMPLE_UserProvisioningAnonymous` by default. This example is for a login from the login page. It creates or reuses a Mendix user. A user who is already logged in to the app gets an error. Choose the provisioning that matches your login:
 
     * Teamcenter SSO – In version 2506.0.x, the Teamcenter session belonged to the Mendix user who started the login. To keep this behavior, change `CUSTOM_UserProvisioning` to call `EXAMPLE_UserProvisioningNamed` or your own logic.
     * Teamcenter X SSO – The user provisioning of the OIDC module is no longer used. The default `EXAMPLE_UserProvisioningAnonymous` replaces it. It reuses the existing Mendix user whose user name is the email address of the Teamcenter X user, so the users that the OIDC module created are found when their user name is this email address. Otherwise, it creates a new user with the `User` user role and the English language.
 
-    Keep your logic in a microflow in your own module, and only call it from `CUSTOM_UserProvisioning`. Each import of the connector overwrites `CUSTOM_UserProvisioning`, so you must add the call again after each upgrade. For details, refer to [User Provisioning for SSO](/appstore/industry/teamcenter-connector/configuring-connection-2512/#user-provisioning-for-sso).
+    Keep your logic in a microflow in your own module, and only call it from `CUSTOM_UserProvisioning`. Each import of the connector overwrites `CUSTOM_UserProvisioning`, so add the call again after each upgrade. For details, refer to [User Provisioning for SSO](/appstore/industry/teamcenter-connector/configuring-connection-2512/#user-provisioning-for-sso).
 
 11. (Optional) Enable the React client.    
-    Teamcenter Connector 2512.1.x is compatible with the React client. The Dojo client is deprecated and will be removed in Mendix 12, so the React client prepares your app for later Mendix upgrades. Widgets that are based on Dojo do not work in the React client. Before you enable the React client, replace these widgets with newer versions or with React-based alternatives. To find them without errors, you can first use the migration mode, which shows warnings for incompatible widgets. For details, refer to [React Client](/refguide10/mendix-client/react/).
+    Teamcenter Connector 2512.1.x is compatible with the React client. The Dojo client is deprecated and will be removed in Studio Pro 12, so the React client prepares your app for later Studio Pro upgrades.    
+    Widgets that are based on Dojo do not work in the React client. Before you enable the React client, replace these widgets with newer versions or with React-based alternatives. To find them without errors, first use the migration mode, which shows warnings for incompatible widgets. For details, refer to [React Client](/refguide10/mendix-client/react/).
 
 12. (Optional) Remove the Marketplace modules that the connector no longer uses.    
     Teamcenter Connector 2512.1.x does not use the [OIDC SSO](/appstore/modules/oidc/) module and Nanoflow Commons. The OIDC SSO module needs User Commons and Mx Model Reflection. If no other part of your app uses these modules, you can remove them, together with the Teamcenter X client configuration in the OIDC module.
@@ -110,11 +120,11 @@ Follow these steps in this order:
     If you use the Teamcenter Extension, you can update it to the latest version of the [Teamcenter Extension](https://marketplace.mendix.com/link/component/225544). It works with Teamcenter Connector 2512.1.x.
 
 14. Test the app.    
-    Test the login for each authentication method that you use, and each Teamcenter operation that your app calls. Pay attention to the [Behavior Changes](#behavior-changes): several Java actions now throw an error where version 2506.0.x returned a result.
+    Test the login for each authentication method that you use, and each Teamcenter operation that your app calls. Pay attention to the [Behavior Changes](#behavior-changes), as several Java actions throw an error where version 2506.0.x returned a result.
 
 ## Breaking Changes {#breaking-changes}
 
-The following table lists the changes that can break an app built on version 2506.0.x. If a change needs a specific patch, the change says so.
+The following table lists the changes that can break an app built on version 2506.0.x. If a change needs a specific patch, it is reflected in the change.
 
 | Area | Change | Action required |
 | --- | --- | --- |
@@ -122,25 +132,27 @@ The following table lists the changes that can break an app built on version 250
 | Microflows | `UserLogin` and `ShowLoginPage` were removed. | Use `NAV_UserLogin`. |
 | Microflows | `LoginToMultipleTeamcenters` was removed. | Use `NAV_UserLoginMultipleActive`. |
 | Microflows | `AdminLogin` and `ExecuteAdminLogin` were removed. | Remove the calls. Assign the **User** module role to user roles that log in to Teamcenter. |
-| Microflows | `SSO_RegisterRequestHandlers` was removed. | Remove it from the after-startup microflow. |
+| Microflows | `SSO_RegisterRequestHandlers` was removed. | Remove `SSO_RegisterRequestHandlers` from the after-startup microflow. |
 | Microflows | `PerformTokenExchangeAndLoginToTC` was removed. The connector now handles the Teamcenter X SSO login itself. | Remove the calls and the OIDC login flow. Use `NAV_UserLogin`. |
 | Microflows | The internal microflows `ChangeActiveTeamcenterConfiguration`, `CreateBlankHomePage`, `GetStatusofConfiguration`, `SaveTeamcenterConfiguration`, and `SSO_CreateRedirectURL` were removed. | Remove the references. |
 | Nanoflows | `DSNF_RedirectToSSOLogin` moved to the internal folder. It no longer has the `TcSession` parameter, and it returns a `TeamcenterConfiguration` object. | Remove the references from your login pages. Use `NAV_UserLogin`. |
 | Pages | `AdminHomePage`, `HomePage`, and `LoginPage_SSO` were removed. | Use `NAV_AdminHomePage` and `NAV_UserLogin` in the navigation. |
 | Pages | `LoginPage`, `LoginPage_Multiple_Active_TeamcenterConfiguration`, `TeamcenterConfiguration_NewEdit`, and `TeamcenterConfiguration_Overview` moved to the internal folder. `TeamcenterConfiguration_NewEdit` has a second page parameter. | Do not open these pages from your app. Use the `NAV_` microflows. |
-| Layouts | The `TeamcenterLogin` layout was removed. | Change your pages that use it to another layout. |
-| Snippets | The `_TCSSO_Connector_Documentation` and `_TCX_Connector_Documentation` snippets were removed. | Remove them from your pages. |
+| Layouts | The `TeamcenterLogin` layout was removed. | Change the pages that use the `TeamcenterLogin` layout to another layout. |
+| Snippets | The `_TCSSO_Connector_Documentation` and `_TCX_Connector_Documentation` snippets were removed. | Remove the snippets from your pages. |
 | Domain model | The `HomePage` entity was removed. | Remove the references. |
 | Domain model | `TcSession` lost the `SSOEnabled` and `SSORedirectURL` attributes. | Remove the references. |
 | Domain model | `TeamcenterConfiguration` lost the `SSOEnabled` and `IsTcX` attributes. `AuthenticationType` replaces them. | Set **Authentication Method** for each configuration. Refer to [Data Migration](#data-migration). |
 | Domain model | `TeamcenterConfiguration` attributes for Teamcenter X were renamed: `TcxClientId` to `TcXClientId`, `TokenExchangeClientId` to `TcXTokenExchangeClientId`, and `TokenExchangeClientSecret` to `TcXEncryptedTokenExchangeClientSecret`. `TokenExchTokenEndPt` was removed. | Update your logic that uses these attributes. |
 | Domain model | `OAuthToken` was replaced by a new entity with the same name. Its `AccessToken` attribute is now `EncryptedAccessToken`, and the `TcTokens` association now goes from `TcSession` to `OAuthToken`. | Update your logic that uses them. |
-| Constants | The default value of `SSO_ContextURLPath` changed from `TCSSO` to `rest/tcsso/v1/callback`. Deployed environments keep their old value. | Set the new value in each deployed environment, and register the new callback URL. Refer to step 9 of [Upgrading the Teamcenter Connector and Its Dependencies](#upgrade-connector). |
+| Constants | The default value of `SSO_ContextURLPath` changed from `TCSSO` to `rest/tcsso/v1/callback`. Deployed environments keep their old value. | Set the new value in each deployed environment, and register the new callback URL. Refer to step 9 of [Upgrading Teamcenter Connector and Its Dependencies](#upgrade-connector). |
 | Java actions | `ExpandPSOneLevel2` creates `FileDocument` objects only when `DownloadFiles` is true. | Set `DownloadFiles` to true where you use the returned `FileDocument` objects. |
 | Configuration | A comma-separated list of FMS URLs is no longer supported. | Use one FMS URL per configuration. |
-| SSO user provisioning | Since version 2512.1.4, `CUSTOM_UserProvisioning` calls `EXAMPLE_UserProvisioningAnonymous` by default. A user who is already logged in to the app gets an error after the SSO login. | Change `CUSTOM_UserProvisioning`, as described in step 10 of [Upgrading the Teamcenter Connector and Its Dependencies](#upgrade-connector). |
+| SSO user provisioning | Since version 2512.1.4, `CUSTOM_UserProvisioning` calls `EXAMPLE_UserProvisioningAnonymous` by default. A user who is already logged in to the app gets an error after the SSO login. | Change `CUSTOM_UserProvisioning`, as described in step 10 of [Upgrading Teamcenter Connector and Its Dependencies](#upgrade-connector). |
 
 ### Security Changes
+
+The following table lists the changes to the security of the connector, and the action required for each one.
 
 | Area | Change | Action required |
 | --- | --- | --- |
@@ -184,6 +196,8 @@ These changes do not cause errors in Studio Pro, but they change how the app beh
 
 ## Removed, Moved, and Deprecated Elements
 
+The following table lists the elements that were removed, moved, or deprecated since version 2506.0.x, and the elements to use instead. Studio Pro shows errors for removed elements that your app still uses.
+
 | Element | Status | Replacement |
 | --- | --- | --- |
 | `UserLogin`, `ShowLoginPage` (microflows) | Removed | `NAV_UserLogin` |
@@ -201,9 +215,27 @@ These changes do not cause errors in Studio Pro, but they change how the app beh
 
 Deprecated Java actions still work in 2512.1.x. Plan to replace them before you move to version 2606.
 
-The following microflows are new since version 2506.0.x and available for use: `NAV_UserLogin`, `NAV_UserLoginMultipleActive`, `NAV_AdminHomePage`, `Startup`, `TeamcenterConfiguration_ShowLoginPage`, `CUSTOM_UserProvisioning`, `EXAMPLE_UserProvisioningAnonymous`, `EXAMPLE_UserProvisioningNamed`, `SSOUserInformation_GetTcUsername`, and `User_GetOrCreateForUsername`.
+The following microflows are new since version 2506.0.x:
 
-The following Java actions are new since version 2506.0.x and available for use: `CreateOrReConfigureBOMWindows`, `GetItemAndRelatedObjects`, `GetAttachedPropDescs2`, `GetWorkflowTemplates2`, `PerformAction3`, and `WhereUsed2`.
+* `NAV_UserLogin`
+* `NAV_UserLoginMultipleActive`
+* `NAV_AdminHomePage`
+* `Startup`
+* `TeamcenterConfiguration_ShowLoginPage`
+* `CUSTOM_UserProvisioning`
+* `EXAMPLE_UserProvisioningAnonymous`
+* `EXAMPLE_UserProvisioningNamed`
+* `SSOUserInformation_GetTcUsername`
+* `User_GetOrCreateForUsername`
+
+The following Java actions are new since version 2506.0.x:
+
+* `CreateOrReConfigureBOMWindows`
+* `GetItemAndRelatedObjects`
+* `GetAttachedPropDescs2`
+* `GetWorkflowTemplates2`
+* `PerformAction3`
+* `WhereUsed2`
 
 ## Known Issues {#known-issues}
 
@@ -216,17 +248,17 @@ This issue also occurs in version 2506.0.x.
 * Your app has its own association for a Teamcenter property for which the connector also has an association: `structure_revisions`, `bl_revision`, `top_line`, or `revision_rule`.
 * The business object mapping maps the Teamcenter type to an entity of your app that is a specialization of `TcConnector.ModelObject`, and not of the matching connector entity (for example, `TcConnector.PSBOMViewRevision`).
 
-The connector then requests the same property twice from Teamcenter, and the request without properties wins. The Teamcenter response contains the related object with an empty `props` object. This is confirmed for `structure_revisions` with BOM view revisions. The other three properties use the same mechanism.
+The connector then requests the same property twice from Teamcenter, and the request without properties takes precedence. The Teamcenter response contains the related object with an empty `props` object. This is confirmed for `structure_revisions` with BOM view revisions. The other three properties use the same mechanism.
 
 Use one of these workarounds:
 
-* Change your entity, so that it is a specialization of the matching connector entity, for example `TcConnector.PSBOMViewRevision`.
+* Change your entity so that it is a specialization of the matching connector entity, for example `TcConnector.PSBOMViewRevision`.
 * Call `GetProperties` again, with only the related objects as input.
 
 ### English Locale with SSO {#english-locale}
 
-With Teamcenter SSO and Teamcenter X SSO, the Teamcenter session always uses the `en_US` locale. For Teamcenter X SSO, this also occurs in version 2506.0.x. For Teamcenter SSO, this is new: in version 2506.0.x, the session used the language of the Mendix user.
+With Teamcenter SSO and Teamcenter X SSO, the Teamcenter session always uses the `en_US` locale. For Teamcenter X SSO, this also occurs in version 2506.0.x. For Teamcenter SSO, this is new. In version 2506.0.x, the session used the language of the Mendix user.
 
 ## Next Steps
 
-After you finish the upgrade to 2512.1.x, you can move to Teamcenter Connector 2606. For details, refer to [Migrating to Teamcenter Connector 2606](/appstore/industry/teamcenter-connector/migrating-to-unified-teamcenter-connector/).
+After you finish the upgrade to 2512.1.x, you can move to Teamcenter Connector 2606. For details, refer to [Upgrading Teamcenter Connector 2512.1.x to 2606.1.x](/appstore/industry/teamcenter-connector/migrating-to-unified-teamcenter-connector/).

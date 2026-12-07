@@ -25,20 +25,20 @@ In Studio Pro 11.18 and above, new documents and elements are **Public** by defa
 
 ### Changing the Import Visibility of a Document/Element {#export-level}
 
-The **Import visibility** defines whether consumers are able to use a certain document or element in their app. For details on which documents and elements can be made available to consumers, see the [Supported Documents](#supported-documents) section below.
+**Import visibility** defines whether consumers are able to use a certain document or element in their app. For details on which documents and elements can be made available to consumers, see the [Supported Documents](#supported-documents) section below.
 
-The **Import visibility** has two values:
+**Import visibility** has two values:
 
 * **Public** – consumers are able to use the document or element in their apps (for example, you can mark some entities and their attributes as public)
 * **Private** – the document or element is hidden from consumers
 
-To change the import visibility of a document or element, do the following:
+To change the import visibility of a document or element, follow these steps:
 
 1. In the **App Explorer**, double-click **Settings** for the module you would like to set as an add-on or solution module.
 2. In the **Module settings** dialog box, select the type of the module and click **OK**.
 3. Do one of the following:
     * Right-click the document in the **App Explorer**, or the element in the domain model, and select **Set to private** or **Set to public**.
-    * Open the document or element, and set its **Import visibility** property.
+    * Open the document or element and set its **Import visibility** property.
 
         {{< figure src="/attachments/refguide/modeling/app-explorer/modules/configure-add-on-and-solution-modules/export-level-property.png" alt="Import visibility of an entity and its attributes in the entity properties" width="795px" class="no-border" >}}
 

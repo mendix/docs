@@ -24,7 +24,7 @@ You have a module that manages the inventory and stock of your shop products. Yo
 
    {{< figure src="/attachments/refguide/modeling/domain-model/view-entities/abstracting-data/module-settings.png" width="500" >}}
 
-  With the add-on enabled, you should see an additional configurable property in the documents and other elements of your module called **Import visibility**. In Studio Pro 11.18 and above, this is set to **Public** by default, which means users of your add-on can access them. Set the documents and elements that users should not access to **Private**. In Studio Pro 11.17 and below, the property is called **Export level** and is set to **Hidden** by default. 
+  With the add-on enabled, you see an additional configurable property called **Import visibility** in the documents and other elements of your module. In Studio Pro 11.18 and above, this is set to **Public** by default, which means users of your add-on can access them. Set the documents and elements that users should not access to **Private**. In Studio Pro 11.17 and below, the property is called **Export level** and is set to **Hidden** by default. 
 
    {{< figure src="/attachments/refguide/modeling/domain-model/view-entities/abstracting-data/export-level-hidden.png" width="500" >}}
 

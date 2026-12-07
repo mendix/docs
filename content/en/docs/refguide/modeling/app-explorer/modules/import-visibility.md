@@ -24,7 +24,7 @@ You can set the import visibility for all documents, and for these domain model 
 * [Annotations](/refguide/annotations/#import-visibility)
 
 {{% alert color="info" %}}
-For add-on and solution modules, see [Configuring Add-on and Solution Modules for Publishing](/refguide/configure-add-on-and-solution-modules/#export-level) for more information.
+For more information on add-on and solution modules, see [Configuring Add-on and Solution Modules for Publishing](/refguide/configure-add-on-and-solution-modules/#export-level).
 {{% /alert %}}
 
 ## Marking Documents and Elements as Private or Public {#set-import-visibility}
@@ -58,7 +58,7 @@ You can choose per module whether private documents are shown. Right-click the m
 
 By default, private documents are shown for the modules of your app and hidden for imported modules. Your choice is stored per module in your local settings for the app, so it does not change the app for other team members.
 
-The same choice also applies when you select a document, for example in a document selector or in the **Go To** dialog: hidden private documents are not offered.
+The same choice also applies when you select a document, for example in a document selector or in the **Go To** dialog box. Hidden private documents are not offered.
 
 ## Showing and Hiding Private Elements in the Domain Model {#show-private-elements}
 
@@ -79,6 +79,6 @@ Private elements can only be used in these cases:
 
 ## Upgrading Apps to Studio Pro 11.18 {#upgrading}
 
-Before Studio Pro 11.18, the export level of documents and elements was only used in add-on and solution modules, and its default was **Hidden**. The values have been renamed: **Hidden** is now **Private**, and **Usable** is now **Public**. The default is now **Public**.
+Before Studio Pro 11.18, the export level of documents and elements was only used in add-on and solution modules, and its default was **Hidden**. Studio Pro 11.18 renames the values: **Hidden** becomes **Private**, and **Usable** becomes **Public**. The default is now **Public**.
 
-When you open an app in Studio Pro 11.18, all documents and elements in the modules of your app are set to **Public**. In add-on and solution modules that you develop, the existing values are kept. Because the stored value changes, you will see the affected documents in the **Changes** pane.
+When you open an app in Studio Pro 11.18, all documents and elements in the modules of your app are set to **Public**. In add-on and solution modules that you develop, the existing values are kept. Because the stored value changes, the affected documents appear in the **Changes** pane.

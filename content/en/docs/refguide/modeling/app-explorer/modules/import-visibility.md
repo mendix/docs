@@ -52,11 +52,11 @@ The attributes of a private entity are always private, so their import visibilit
 
 Private documents are marked with the {{% icon name="view-off" %}} icon in the App Explorer.
 
-You can choose per module whether private documents are shown. Right-click the module in the App Explorer and select **Show private documents** or **Hide private documents**. This option is available when the module contains private documents.
+By default, private documents are shown for the modules of your app and hidden for imported modules.
+
+You can choose per module whether private documents are shown. Right-click the module in the App Explorer and select **Show private documents** or **Hide private documents**. This option is available when the module contains private documents. Your choice is stored per module in your local settings for the app, so it does not change the app for other team members.
 
 {{< figure src="/attachments/refguide/modeling/app-explorer/modules/import-visibility/hide-private-documents.png" alt="Hide private documents in the context menu of a module that contains a private microflow" width="600px" class="no-border" >}}
-
-By default, private documents are shown for the modules of your app and hidden for imported modules. Your choice is stored per module in your local settings for the app, so it does not change the app for other team members.
 
 The same choice also applies when you select a document, for example in a document selector or in the **Go To** dialog box. Hidden private documents are not offered.
 

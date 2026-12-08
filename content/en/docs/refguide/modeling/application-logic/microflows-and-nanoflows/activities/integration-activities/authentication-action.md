@@ -1,17 +1,18 @@
 ---
-title: "Authentication (Beta)"
+title: "Authentication"
 url: /refguide/get-authentication-data/
 weight: 30
 description: "Describes the configuration items of the Authentication microflow activity in Studio Pro."
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
+beta: true
 ---
 
-{{% alert color="info" %}}
-This activity can only be used in microflows.
+{{% alert color="warning" %}}
+This activity is currently in beta. For more information, see [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 
 {{% alert color="info" %}}
-This activity is currently in beta. For more information, see [Release Status](/releasenotes/release-status/).
+Use this activity only in microflows.
 {{% /alert %}}
 
 ## Introduction
@@ -29,7 +30,7 @@ The **Authentication** activity properties pane consists of the following sectio
 
 The **Action** section of the properties pane shows the action associated with this activity.
 
-You can open a dialog box to configure this action by clicking the ellipsis (**…**) next to the action.
+Open a dialog box to configure this action by clicking the ellipsis (**…**) next to the action.
 
 The dialog box consists of the following sections:
 
@@ -38,7 +39,7 @@ The dialog box consists of the following sections:
 
 ### Authentication Document {#authentication-document}
 
-The **Authentication document** section contains the **Document** property. Click the selector to choose the [authentication document](/refguide/authentication/) that the activity uses. You can clear the selection by choosing **None**, but a document must be selected for the activity to work.
+The **Authentication document** section contains the **Document** property. Click **Select** to choose the [authentication document](/refguide/authentication/) that the activity uses. You can clear the selection by choosing **None**, but a document must be selected for the activity to work.
 
 ### Output {#output}
 

@@ -37,6 +37,9 @@ swap:
   '\b([Ll]eft)-hand\b': '$1'
   '\b([Rr]ight)-hand\b': '$1'
 
+  # Marketplace (not "the Marketplace" or "the Mendix Marketplace")
+  '\b[Tt]he (Mendix )?Marketplace\b': '$1Marketplace'
+
   # on-premises (not "on-premise", "on prem", "on-prem")
   '\b([Oo]n)[- ]?prem(?:ise)?\b': '$1-premises'
 

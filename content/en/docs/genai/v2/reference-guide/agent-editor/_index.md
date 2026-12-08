@@ -4,9 +4,9 @@ url: /agents/agents-kit-2/reference-guide/agent-editor/
 linktitle: "Agent Editor"
 description: "Agents Kit 2: Reference documentation for the Agent Editor module, which enables defining agents as version-controlled documents in Studio Pro."
 aliases:
-    - /agents/reference-guide/agent-editor/
-    - /agents/genai-for-mx/agent-editor/
-    - /appstore/modules/genai/genai-for-mx/agent-editor/
+  - /agents/reference-guide/agent-editor/
+  - /agents/genai-for-mx/agent-editor/
+  - /appstore/modules/genai/genai-for-mx/agent-editor/
 ---
 
 ## Introduction
@@ -28,11 +28,11 @@ Currently, Agent Editor supports two providers for text generation models: Mendi
 
 Typical use cases for Agent Editor include:
 
-* Defining and maintaining agent behavior as part of the app model in Studio Pro, including prompts, models, tools, and knowledge bases.
+- Defining and maintaining agent behavior as part of the app model in Studio Pro, including prompts, models, tools, and knowledge bases.
 
-* Building agentic patterns directly in a Mendix app that rely on LLM interactions, microflow tools, MCP services, and knowledge base retrieval, while keeping configuration close to the app logic.
+- Building agentic patterns directly in a Mendix app that rely on LLM interactions, microflow tools, MCP services, and knowledge base retrieval, while keeping configuration close to the app logic.
 
-* Supporting team-based development workflows where agent definitions are version-controlled, reviewed, tested locally, and deployed together with the app to cloud nodes.
+- Supporting team-based development workflows where agent definitions are version-controlled, reviewed, tested locally, and deployed together with the app to cloud nodes.
 
 ### Features {#features}
 
@@ -40,15 +40,16 @@ Agent Editor helps teams design, test, and ship agents as part of their app life
 
 Agent Editor provides the following features:
 
-* Agent-specific Studio Pro documents for agent definitions and related dependencies, including text generation models, knowledge bases, and consumed MCP services.
-* Prompt authoring with placeholder support, so runtime values from user or context objects can be injected during execution.
-* Tool and knowledge base configuration directly in Agent Editor, including activation toggles for fast iteration and comparison.
-* Built-in local test functionality from Studio Pro to validate prompts and agent behavior before release.
-* Microflow integration through the **Call Agent** toolbox action under the **Agent Editor** category.
-* Agent definitions as app-model documents under version control, making changes traceable and allowing rollback to previously committed states when needed.
-* Deployment together with the app model, with environment-specific flexibility through constant overrides.
-* Agentic development with Maia – Through conversation, you can set up all the building blocks your agent depends on (Models, Knowledge Bases, Consumed MCP Services, and microflow tools), create Published MCP Services to expose your app logic, and refine your agent's prompts and tool configuration. Maia can also install or update missing or incompatible Agents Kit modules to compatible Marketplace versions. This feature is available in Agent Editor version 2.5.1 and above.
-* Agent evaluation (experimental) – You can test your agent systematically with test cases, review pass and fail results, and refine the system prompt based on suggestions. This feature is available in Agent Editor version 2.8.0 and above. For more information, see [Agent Evaluation](/agents/agents-kit-2/reference-guide/agent-editor/experimental-features/#evaluation).
+- Agent-specific Studio Pro documents for agent definitions and related dependencies, including text generation models, knowledge bases, and consumed MCP services.
+- Prompt authoring with placeholder support, so runtime values from user or context objects can be injected during execution.
+- Tool and knowledge base configuration directly in Agent Editor, including activation toggles for fast iteration and comparison.
+- Built-in local test functionality from Studio Pro to validate prompts and agent behavior before release.
+- Microflow integration through the **Call Agent** toolbox action under the **Agent Editor** category.
+- Agent definitions as app-model documents under version control, making changes traceable and allowing rollback to previously committed states when needed.
+- Deployment together with the app model, with environment-specific flexibility through constant overrides.
+- Agentic development with Maia – Through conversation, you can set up all the building blocks your agent depends on (Models, Knowledge Bases, Consumed MCP Services, and microflow tools), create Published MCP Services to expose your app logic, and refine your agent's prompts and tool configuration. Maia can also install or update missing or incompatible Agents Kit modules to compatible Marketplace versions. This feature is available in Agent Editor version 2.5.1 and above.
+- Agent evaluation (experimental) – You can test your agent systematically with test cases, review pass and fail results, and refine the system prompt based on suggestions. This feature is available in Agent Editor version 2.8.0 and above. For more information, see [Agent Evaluation](/agents/agents-kit-2/reference-guide/agent-editor/experimental-features/#evaluation).
+- Exposing agents to external MCP clients through [Published MCP Services](#expose-agents), so Mendix apps or external resources can call them.
 
 ### Dependencies {#dependencies}
 
@@ -56,42 +57,42 @@ This page documents Agent Editor module versions [compatible with Agents Kit 2](
 
 The following modules are required dependencies for the supported capabilities of Agent Editor and need to be installed:
 
-* [Administration](https://marketplace.mendix.com/link/component/23513)
-* [Agent Commons](https://marketplace.mendix.com/link/component/240371)
-* [Atlas Core](https://marketplace.mendix.com/link/component/117187)
-* [Community Commons](https://marketplace.mendix.com/link/component/170)
-* [Conversational UI](https://marketplace.mendix.com/link/component/239450)
-* [Data Widgets](https://marketplace.mendix.com/link/component/116540)
-* [Encryption](https://marketplace.mendix.com/link/component/1011)
-* [GenAI Commons](https://marketplace.mendix.com/link/component/239448)
-* [MCP Client](https://marketplace.mendix.com/link/component/244893)
-* [Nanoflow Commons](https://marketplace.mendix.com/link/component/109515)
-* [Web Actions](https://marketplace.mendix.com/link/component/114337)
+- [Administration](https://marketplace.mendix.com/link/component/23513)
+- [Agent Commons](https://marketplace.mendix.com/link/component/240371)
+- [Atlas Core](https://marketplace.mendix.com/link/component/117187)
+- [Community Commons](https://marketplace.mendix.com/link/component/170)
+- [Conversational UI](https://marketplace.mendix.com/link/component/239450)
+- [Data Widgets](https://marketplace.mendix.com/link/component/116540)
+- [Encryption](https://marketplace.mendix.com/link/component/1011)
+- [GenAI Commons](https://marketplace.mendix.com/link/component/239448)
+- [MCP Client](https://marketplace.mendix.com/link/component/244893)
+- [Nanoflow Commons](https://marketplace.mendix.com/link/component/109515)
+- [Web Actions](https://marketplace.mendix.com/link/component/114337)
 
 Depending on the LLM and Knowledge bases used in your setup, you need to install the corresponding provider module for the app logic to work.
 
-* [Mendix Cloud GenAI Connector](https://marketplace.mendix.com/link/component/239449) for Mendix Cloud GenAI resources (text generation and knowledge bases)
-* [OpenAI Connector](https://marketplace.mendix.com/link/component/220472) for Azure AI Foundry resources (text generation model deployments supporting chat completions)
+- [Mendix Cloud GenAI Connector](https://marketplace.mendix.com/link/component/239449) for Mendix Cloud GenAI resources (text generation and knowledge bases)
+- [OpenAI Connector](https://marketplace.mendix.com/link/component/220472) for Azure AI Foundry resources (text generation model deployments supporting chat completions)
 
-If you configure [Published MCP services](#published-mcp-service), install the [MCP Server](https://marketplace.mendix.com/link/component/240380) module.
+If you configure [Published MCP services](#published-mcp-service) or [expose agents](#expose-agents), install the [MCP Server](https://marketplace.mendix.com/link/component/240380) module.
 
 In addition, ensure the following widgets are available in your app:
 
-* [Events Widget](https://marketplace.mendix.com/link/component/224259)
-* [Markdown Viewer Widget](https://marketplace.mendix.com/link/component/230248)
+- [Events Widget](https://marketplace.mendix.com/link/component/224259)
+- [Markdown Viewer Widget](https://marketplace.mendix.com/link/component/230248)
 
 ## Installation {#installation}
 
 If you are starting from a blank app or adding agent-editing functionality to an existing app, manually install the [Agent Editor](https://marketplace.mendix.com/link/component/257918) package from Mendix Marketplace. After downloading, you might see a warning asking for permission to add an extension to your app. Click **Trust module and enable extension** in the pop-up to install Agent Editor.
 
-Before proceeding, ensure your app includes the latest versions of the required [dependencies](#dependencies). Follow the instructions in [Using Marketplace Content](/appstore/use-content/) to install Agent Editor. 
+Before proceeding, ensure your app includes the latest versions of the required [dependencies](#dependencies). Follow the instructions in [Using Marketplace Content](/appstore/use-content/) to install Agent Editor.
 
 If you have Agent Editor version 2.5.1 or above, you can ask Maia to check that your app's modules are compatible with Agents Kit 2. For example, you can ask, "Fix my Agents Kit" or "Make my app compatible." Maia reports the status of each module (compatible, incompatible, or missing) and installs or updates required modules to compatible Marketplace versions.
 
 Installation adds two modules to your app:
 
-* **Agent Editor** in the **Add-ons** folder. This module contains the Studio Pro extension that adds the new document types and editors.
-* **Agent Editor Commons** in the **Marketplace modules** folder. This module contains the logic to call agents from microflows.
+- **Agent Editor** in the **Add-ons** folder. This module contains the Studio Pro extension that adds the new document types and editors.
+- **Agent Editor Commons** in the **Marketplace modules** folder. This module contains the logic to call agents from microflows.
 
 The detailed functionality of these modules is explained in the following sections of this page.
 
@@ -100,15 +101,14 @@ The detailed functionality of these modules is explained in the following sectio
 After installing the modules, complete the following setup before defining the model and Agent documents:
 
 1. Exclude the `/agenteditor` folder from version control.
-    In Studio Pro, go to **App** > **Show App Directory in Explorer**. In the file explorer, edit the `.gitignore` file and add `/agenteditor` on a new line. This folder contains log files and should not be tracked in Git.
-2. Ensure the encryption key is configured in **App** > **Settings** > **Configuration** in Studio Pro. 
-    Ensure it is 32 characters long. For more information, see the [EncryptionKey Constant](/appstore/modules/encryption/#encryptionkey-constant) section of *Encryption*.
+   In Studio Pro, go to **App** > **Show App Directory in Explorer**. In the file explorer, edit the `.gitignore` file and add `/agenteditor` on a new line. This folder contains log files and should not be tracked in Git.
+2. Ensure the encryption key is configured in **App** > **Settings** > **Configuration** in Studio Pro.
+   Ensure it is 32 characters long. For more information, see the [EncryptionKey Constant](/appstore/modules/encryption/#encryptionkey-constant) section of _Encryption_.
 3. Configure startup import logic.
-    Select `ASU_AgentEditor` as your [after-startup microflow](/refguide/runtime-tab/#after-startup) in **App** > **Settings** > **Runtime**. Alternatively, add it to your existing after-startup microflow.
+   Select `ASU_AgentEditor` as your [after-startup microflow](/refguide/runtime-tab/#after-startup) in **App** > **Settings** > **Runtime**. Alternatively, add it to your existing after-startup microflow.
 4. Enable extension features by going to **View** > **Extensions**. Enable the following:
-
-    * `runtime-configuration-private` permission for the extension to access private constant values that were set in Studio Pro app settings. The extension uses constant values to connect with LLM model providers or MCP servers.
-    * `register-ai-tools` permission for Maia to be able to create, edit, and iterate on Mendix agents entirely through conversation in Studio Pro. This setting is only available in Agent Editor version 2.4.0 and above.
+   - `runtime-configuration-private` permission for the extension to access private constant values that were set in Studio Pro app settings. The extension uses constant values to connect with LLM model providers or MCP servers.
+   - `register-ai-tools` permission for Maia to be able to create, edit, and iterate on Mendix agents entirely through conversation in Studio Pro. This setting is only available in Agent Editor version 2.4.0 and above.
 
 ## Configuration {#configuration}
 
@@ -134,28 +134,28 @@ Currently, the Agent Editor supports text generation models provided by Mendix C
 
 Model configuration is document-based and can be managed directly in Studio Pro:
 
-* Add a Model document from the **App Explorer** at the module level. Right-click the module or folder where you want to create your Model document, select **Add other**, and find Model in the bottom section.
-* Select the provider and follow the provider-specific configuration:
+- Add a Model document from the **App Explorer** at the module level. Right-click the module or folder where you want to create your Model document, select **Add other**, and find Model in the bottom section.
+- Select the provider and follow the provider-specific configuration:
 
 #### For Mendix Cloud GenAI {#define-model-mendix}
 
-* Configure the **Model key** with a String constant that contains the key for a text generation resource. Obtain this key from the [Mendix Cloud GenAI Portal](https://genai.home.mendix.com).
-* After you select the key, model metadata is imported and shown in the editor.
-* Click **List Models** to validate the connectivity. A table shows the available models in the resource.
+- Configure the **Model key** with a String constant that contains the key for a text generation resource. Obtain this key from the [Mendix Cloud GenAI Portal](https://genai.home.mendix.com).
+- After you select the key, model metadata is imported and shown in the editor.
+- Click **List Models** to validate the connectivity. A table shows the available models in the resource.
 
 #### For Azure AI Foundry {#define-model-azure}
 
 Select the **Authentication** type and configure the fields for that type:
 
-* **API key** – Authenticate with an Azure API key.
-    * Configure the **Project endpoint** and **API key**, each with a String constant. Obtain the **Project endpoint** and **API key** from the [Azure AI Foundry Portal](https://ai.azure.com/home). For more information, refer to [OpenAI Connector](/agents/agents-kit-2/reference-guide/external-connectors/openai/#azure-resource-name).
-    * Click **List deployments** to validate the connectivity. A table shows all the available model deployments in the Azure AI resource. Note that only deployments that support chat completions are currently usable by Agents in a Mendix app.
-* **Microflow** – Get the credentials from a microflow at runtime. Use this type when your organization requires other credentials than an API key, such as Microsoft Entra ID tokens, or when requests go through an API gateway, such as Azure API Management.
-    * Configure the **Endpoint** with a String constant. The endpoint is the base URL in front of `/openai`, for example, `https://your-resource-name.openai.azure.com` or the URL of your API gateway. Do not use a project endpoint.
-    * Select a **Credentials microflow** that returns the HTTP headers to authenticate requests. The microflow must return a list of `System.HttpHeader` objects and have either no input parameters or a single `OpenAIConnector.Configuration` parameter. For more information, see [Authenticating with a Microflow](/agents/agents-kit-2/reference-guide/external-connectors/openai/#get-credentials-microflow).
-    * In the **Deployments** section, click **Add deployment** to add each deployment name that agents and evaluators can select. Enter each deployment name exactly as it appears in Azure. You can copy and paste the names directly from Azure. With this authentication type, deployments cannot be listed automatically.
+- **API key** – Authenticate with an Azure API key.
+  - Configure the **Project endpoint** and **API key**, each with a String constant. Obtain the **Project endpoint** and **API key** from the [Azure AI Foundry Portal](https://ai.azure.com/home). For more information, refer to [OpenAI Connector](/agents/agents-kit-2/reference-guide/external-connectors/openai/#azure-resource-name).
+  - Click **List deployments** to validate the connectivity. A table shows all the available model deployments in the Azure AI resource. Note that only deployments that support chat completions are currently usable by Agents in a Mendix app.
+- **Microflow** – Get the credentials from a microflow at runtime. Use this type when your organization requires other credentials than an API key, such as Microsoft Entra ID tokens, or when requests go through an API gateway, such as Azure API Management.
+  - Configure the **Endpoint** with a String constant. The endpoint is the base URL in front of `/openai`, for example, `https://your-resource-name.openai.azure.com` or the URL of your API gateway. Do not use a project endpoint.
+  - Select a **Credentials microflow** that returns the HTTP headers to authenticate requests. The microflow must return a list of `System.HttpHeader` objects and have either no input parameters or a single `OpenAIConnector.Configuration` parameter. For more information, see [Authenticating with a Microflow](/agents/agents-kit-2/reference-guide/external-connectors/openai/#get-credentials-microflow).
+  - In the **Deployments** section, click **Add deployment** to add each deployment name that agents and evaluators can select. Enter each deployment name exactly as it appears in Azure. You can copy and paste the names directly from Azure. With this authentication type, deployments cannot be listed automatically.
 
-    The playground in Studio Pro calls the credentials microflow without a signed-in user. If the microflow relies on credentials of the signed-in user, such as the user's Microsoft Entra token, testing the agent in the playground fails. To test in the playground, make the microflow return other credentials when no user is signed in, for example, an app token. Alternatively, test the agent in the running app as a signed-in user.
+  The playground in Studio Pro calls the credentials microflow without a signed-in user. If the microflow relies on credentials of the signed-in user, such as the user's Microsoft Entra token, testing the agent in the playground fails. To test in the playground, make the microflow return other credentials when no user is signed in, for example, an app token. Alternatively, test the agent in the running app as a signed-in user.
 
 {{% alert color="info" %}}
 The value you use for a constant in Studio Pro can be different from the value used in cloud environments. Constant values can be overridden per environment during deployment. For example, you can locally connect to a text generation resource using a different key than the one used for production.
@@ -167,11 +167,11 @@ After defining the model, define the Agent document and configure the prompts an
 
 Defining an agent is also document-based and can be configured using Agent Editor:
 
-* Add an Agent document from the **App Explorer** at the module level. Right-click the module or folder where you want to create your Agent document, then select **Add other** > **Agent**.
-* Select a **Model** document for the agent to call a text generation resource. Depending on the platform chosen, an additional drop-down list will appear to select a model version (Mendix Cloud GenAI) or deployment (Azure AI Foundry). Make sure the agent is set up to use a text generation model. 
-* Configure the **System prompt**. Additionally, define a **User prompt** for task-style execution. In both prompts, include placeholders with double braces (for example, `{{variable}}`).
-* When you use placeholders, select a **Context entity** to resolve values at runtime. The placeholders used within the prompts must match the attribute names of the selected entity so that attribute values can be inserted instead of the placeholders at runtime.
-* Optionally, adjust the **Model settings** as needed (maximum tokens, temperature, and TopP), based on the supported ranges of the model provider.
+- Add an Agent document from the **App Explorer** at the module level. Right-click the module or folder where you want to create your Agent document, then select **Add other** > **Agent**.
+- Select a **Model** document for the agent to call a text generation resource. Depending on the platform chosen, an additional drop-down list will appear to select a model version (Mendix Cloud GenAI) or deployment (Azure AI Foundry). Make sure the agent is set up to use a text generation model.
+- Configure the **System prompt**. Additionally, define a **User prompt** for task-style execution. In both prompts, include placeholders with double braces (for example, `{{variable}}`).
+- When you use placeholders, select a **Context entity** to resolve values at runtime. The placeholders used within the prompts must match the attribute names of the selected entity so that attribute values can be inserted instead of the placeholders at runtime.
+- Optionally, adjust the **Model settings** as needed (maximum tokens, temperature, and TopP), based on the supported ranges of the model provider.
 
 You can also check out template agents in the **USE_ME** folder of the **AgentEditorCommons** module.
 
@@ -189,9 +189,9 @@ To use MCP tools, first create a consumed MCP service document in your module by
 
 In the consumed MCP service document, configure the following fields:
 
-* **Endpoint**: This is the URL where the server can be reached. Create or select the String constant that contains your MCP endpoint.
-* **Credentials microflow** (optional): Select this when the server requires authentication. The microflow must return a list of `System.HttpHeader` objects. Input parameters are not allowed.
-* **Protocol version**: Select the version used by your server. Typical values are `v2025_03_26` for MCP servers that support streamable HTTP transport and `v2024_11_05` for SSE-type servers.
+- **Endpoint**: This is the URL where the server can be reached. Create or select the String constant that contains your MCP endpoint.
+- **Credentials microflow** (optional): Select this when the server requires authentication. The microflow must return a list of `System.HttpHeader` objects. Input parameters are not allowed.
+- **Protocol version**: Select the version used by your server. Typical values are `v2025_03_26` for MCP servers that support streamable HTTP transport and `v2024_11_05` for SSE-type servers.
 
 To validate the configuration, click **List tools** in the **Tools** section of the consumed MCP service document. If the connection succeeds, the list of exposed tools is shown.
 
@@ -203,8 +203,8 @@ Add tools in the **Tools** section of Agent Editor by clicking **New** and selec
 
 You can choose from the following tool types:
 
-* **Microflow tool**: Select a microflow that returns a string. Provide a **Name** and **Description** so that the LLM can determine when to use the tool.
-* **MCP tool**: Select a consumed MCP service in the tool configuration.
+- **Microflow tool**: Select a microflow that returns a string. Provide a **Name** and **Description** so that the LLM can determine when to use the tool.
+- **MCP tool**: Select a consumed MCP service in the tool configuration.
 
 In Agent Editor, you can temporarily disable and re-enable tools using the **Active** checkbox. This is useful while iterating and testing the agent behavior with different tool combinations or descriptions. Only enabled tools are usable by the agent at runtime when called in the app.
 
@@ -220,9 +220,9 @@ Currently, only Mendix Cloud GenAI knowledge bases are supported.
 
 In the Knowledge base editor:
 
-* Set the **Knowledge base key** by creating or selecting a String constant in your module.
-* After you select the key, verify that the knowledge base details are imported and shown.
-* Optionally, click **List collections** to test the connection and see the available collections from the knowledge base resource under **Configured Collections**.
+- Set the **Knowledge base key** by creating or selecting a String constant in your module.
+- After you select the key, verify that the knowledge base details are imported and shown.
+- Optionally, click **List collections** to test the connection and see the available collections from the knowledge base resource under **Configured Collections**.
 
 #### Linking Knowledge Bases to the Agent {#add-knowledgebase}
 
@@ -230,12 +230,12 @@ To link a knowledge base to an agent, use the **Knowledge bases** section in Age
 
 In the knowledge base entry:
 
-* Select the configured knowledge base document in the **Knowledge base**.
-* In **Collection**, select one of the available collections from the drop-down list. Alternatively, type or paste a collection name to reference a collection that does not exist yet.
-* Provide **Name** and **Description** so the LLM can determine when to use this knowledge base. This serves the same purpose as naming tools.
-* Optionally configure retrieval settings:
-    * **Max results** controls the maximum number of chunks returned in a single retrieval.
-    * **Min similarity** sets the cosine-similarity threshold between 0 and 1. Higher values (for example, 0.8) are stricter than lower values (for example, 0.2).
+- Select the configured knowledge base document in the **Knowledge base**.
+- In **Collection**, select one of the available collections from the drop-down list. Alternatively, type or paste a collection name to reference a collection that does not exist yet.
+- Provide **Name** and **Description** so the LLM can determine when to use this knowledge base. This serves the same purpose as naming tools.
+- Optionally configure retrieval settings:
+  - **Max results** controls the maximum number of chunks returned in a single retrieval.
+  - **Min similarity** sets the cosine-similarity threshold between 0 and 1. Higher values (for example, 0.8) are stricter than lower values (for example, 0.2).
 
 You can temporarily disable and re-enable knowledge base links using the **Active** checkbox. This helps when comparing retrieval behavior during rapid iteration. Only enabled knowledge bases are usable by the agent at runtime when called in the app.
 
@@ -249,10 +249,10 @@ Agent Editor provides a **Test** button to run test calls by using your local ap
 
 Testing is available when the following conditions are met:
 
-* The app model has no consistency errors in Studio Pro (as shown in the **Errors** pane).
-* The app is running locally.
-* The after-startup logic (mentioned in the [First-Time Setup](#setup) section) has run successfully.
-* The text generation resource configured in the Model document is reachable. You can verify this by clicking **Test** on the Model document.
+- The app model has no consistency errors in Studio Pro (as shown in the **Errors** pane).
+- The app is running locally.
+- The after-startup logic (mentioned in the [First-Time Setup](#setup) section) has run successfully.
+- The text generation resource configured in the Model document is reachable. You can verify this by clicking **Test** on the Model document.
 
 If you change the agent definition (for example, by updating the system prompt or adding or removing tools), restart the local app runtime before testing again. Agent Editor provides a UI indication for this, but Mendix recommends accounting for it explicitly while iterating.
 
@@ -268,8 +268,8 @@ Streaming and user permissions for tools and knowledge bases can be configured, 
 
 Include an agent in the app logic by calling it from a microflow. Agent Editor provides **Call Agent** toolbox actions in the **Agent Editor** category:
 
-* **Call Agent without History** focuses on single-call, task-style execution
-* **Call Agent with History** supports conversational scenarios with multiple messages
+- **Call Agent without History** focuses on single-call, task-style execution
+- **Call Agent with History** supports conversational scenarios with multiple messages
 
 When configuring the action, select the Agent document so that the right agent is called. If your prompts use variable placeholders, pass a context object to the action. This object must be of the selected context entity type so that placeholders can be resolved at runtime.
 
@@ -305,31 +305,53 @@ To create a published MCP service, right-click the module or folder where you wa
 
 In the published MCP service document, configure the following fields:
 
-* **Name**: Enter the name of the MCP service.
-* **Version**: Enter a version for the MCP service in semantic versioning format. This defaults to `1.0.0`.
-* **Endpoint**: Enter the path to append to the app URL. External MCP clients use this endpoint to connect to the service. The endpoint path may only contain lowercase letters, numbers, hyphens, underscores, and forward slashes.
-* **Protocol version**: Select the MCP protocol version that connecting clients must support. This defaults to `v2025_03_26`.
-* **Requires authentication**: Select whether MCP clients must be authenticated. Mendix recommends setting up authentication if the Mendix application is reachable outside of your local environment. If set to **No**, the MCP service is accessible to anyone without authentication. When authentication is required, select a microflow that authenticates incoming requests. The microflow input can only be `System.HttpRequest` and/or `MCPServer.McpServer`, and its output must be `System.User`. Return empty if authentication fails.
-* **Authorization server URL**: Optionally, when authentication is required, enter the issuer URL of the OAuth authorization server where MCP clients obtain access tokens. Your authentication microflow must validate the tokens. For more information, see [Enable OAuth](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-server/#oauth).
-* **Scopes**: Optionally, when an authorization server URL is set, enter the scopes that MCP clients should request, separated by spaces.
+- **Name**: Enter the name of the MCP service.
+- **Version**: Enter a version for the MCP service in semantic versioning format. This defaults to `1.0.0`.
+- **Endpoint**: Enter the path to append to the app URL. External MCP clients use this endpoint to connect to the service. The endpoint path may only contain lowercase letters, numbers, hyphens, underscores, and forward slashes.
+- **Protocol version**: Select the MCP protocol version that connecting clients must support. This defaults to `v2025_03_26`.
+- **Requires authentication**: Select whether MCP clients must be authenticated. Mendix recommends setting up authentication if the Mendix application is reachable outside of your local environment. If set to **No**, the MCP service is accessible to anyone without authentication. When authentication is required, select a microflow that authenticates incoming requests. The microflow input can only be `System.HttpRequest` and/or `MCPServer.McpServer`, and its output must be `System.User`. Return empty if authentication fails.
+- **Authorization server URL**: Optionally, when authentication is required, enter the issuer URL of the OAuth authorization server where MCP clients obtain access tokens. Your authentication microflow must validate the tokens. For more information, see [Enable OAuth](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-server/#oauth).
+- **Scopes**: Optionally, when an authorization server URL is set, enter the scopes that MCP clients should request, separated by spaces.
 
 To add tools, click **New** in the **Tools** section and configure the following fields:
 
-* **Microflow**: Input parameters can only be primitives and/or `MCPServer.Tool`. The return type must be a String or `MCPServer.TextContent`.
-* **Name**: The tool name must be unique within the same published MCP service. The tool name may only contain ASCII letters, numbers, underscores, hyphens, and dots.
-* **Description**: A description of the tool so external agents can determine when to use it.
-* **Title**: Optionally, provide a human-readable title for the tool for display purposes.
-* **Schema**: Optionally, provide a schema that matches the microflow input parameters. If you leave the schema empty, it is extracted from the microflow's input parameters and all parameters are set as required.
+- **Microflow**: Input parameters can only be primitives and/or `MCPServer.Tool`. The return type must be a String or `MCPServer.TextContent`.
+- **Name**: The tool name must be unique within the same published MCP service. The tool name may only contain ASCII letters, numbers, underscores, hyphens, and dots.
+- **Description**: A description of the tool so external agents can determine when to use it.
+- **Title**: Optionally, provide a human-readable title for the tool for display purposes.
+- **Schema**: Optionally, provide a schema that matches the microflow input parameters. If you leave the schema empty, it is extracted from the microflow's input parameters and all parameters are set as required.
+
+### Exposing Agents {#expose-agents}
+
+You can expose an agent through a published MCP service, so external MCP clients, such as other agent frameworks and Mendix apps, can send messages to it. Each exposed agent appears as one tool on the MCP server. A published MCP service can expose several agents, and you can expose one agent on several published MCP services.
+
+To expose an agent, do the following:
+
+1. Open the Agent document and, on the **Build** tab, click **Expose agent via MCP** in the header bar. Alternatively, right-click the Agent document in the **App Explorer** and select **Expose agent via MCP**.
+2. Select an existing published MCP service document or create a new one.
+   The document opens in a new tab with the **Add agent** dialog open and the agent and it's send message tool name prefilled.
+3. Add a description, which explains what the agent does, so MCP clients can decide when to call it.
+4. Click **OK**. The agent is added to the **Agents** table of the published MCP service document.
+
+To remove an exposed agent, remove its entry from the **Agents** table of the published MCP service document. The agent stays exposed on other published MCP services.
+
+Additionally, configure the endpoint, version, and authentication of the published MCP service as described in [Configuring Published MCP Services](#published-mcp-service). These settings apply to all agents on the document. After you change an exposed agent or its description, restart the app so the changes take effect.
+
+{{% alert color="warning" %}}
+All agents on a published MCP service share its authentication. Any caller who is authenticated for the service can call every agent on it. Expose agents with different sensitivity on separate published MCP services.
+{{% /alert %}}
 
 ## Known Limitations {#limitations}
 
-* Currently, Agent Editor supports Mendix Cloud GenAI and Azure AI Foundry for text generation models and Mendix Cloud GenAI for knowledge bases. Support for other providers, such as OpenAI and Amazon Bedrock, is planned for a future release.
-* Support for Mac users is limited. Some functionalities might not work, such as doing a test call for Model documents. Mendix recommends using Studio Pro on Windows to use all features of Agent Editor.
-* MCP tool support is limited to whole-server integration. Selecting individual tools from a consumed MCP service to be added to an agent is not yet supported. That also means that the tool choice option `Tool` can only refer to a microflow tool currently.
-* Published MCP services support tools only. Adding prompts is not currently supported.
-* If a document referenced by an Agent document is excluded, Studio Pro shows a consistency error. These consistency errors may not be resolved automatically when you include the excluded document again. Resolve this by synchronizing the app directory (<kbd>F4</kbd>) or by making a small change in any agent-related document (for example, add a character to a system prompt and remove it again).
-* The extension creates a `/agenteditor` log folder in the app directory. This folder is not excluded from version control automatically when you include the module from Marketplace. Add this folder to `.gitignore` manually, as described in the [First-time setup](#setup) section.
-* Streaming and user permissions for tools and knowledge bases can be configured, but these settings are not reflected in the playground in Studio Pro. They are applied at runtime when calling an agent defined in Studio Pro.
+- Currently, Agent Editor supports Mendix Cloud GenAI and Azure AI Foundry for text generation models and Mendix Cloud GenAI for knowledge bases. Support for other providers, such as OpenAI and Amazon Bedrock, is planned for a future release.
+- Support for Mac users is limited. Some functionalities might not work, such as doing a test call for Model documents. Mendix recommends using Studio Pro on Windows to use all features of Agent Editor.
+- MCP tool support is limited to whole-server integration. Selecting individual tools from a consumed MCP service to be added to an agent is not yet supported. That also means that the tool choice option `Tool` can only refer to a microflow tool currently.
+- Published MCP services support tools & agents only. Adding prompts is currently not supported.
+- Exposed agents support only single-turn calls. Every call starts a new conversation, and streaming is not supported. A call is cut off after 30 seconds.
+- Only agents defined in Studio Pro can be exposed via MCP.
+- If a document referenced by an Agent document is excluded, Studio Pro shows a consistency error. These consistency errors may not be resolved automatically when you include the excluded document again. Resolve this by synchronizing the app directory (<kbd>F4</kbd>) or by making a small change in any agent-related document (for example, add a character to a system prompt and remove it again).
+- The extension creates a `/agenteditor` log folder in the app directory. This folder is not excluded from version control automatically when you include the module from Marketplace. Add this folder to `.gitignore` manually, as described in the [First-time setup](#setup) section.
+- Streaming and user permissions for tools and knowledge bases can be configured, but these settings are not reflected in the playground in Studio Pro. They are applied at runtime when calling an agent defined in Studio Pro.
 
 ## Troubleshooting {#troubleshooting}
 

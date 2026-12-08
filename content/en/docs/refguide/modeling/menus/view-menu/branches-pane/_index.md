@@ -7,15 +7,15 @@ description: "Describes the Branches pane in Mendix Studio Pro, which you use to
 
 ## Introduction
 
-The **Branches** pane lists the [branches](/refguide/version-control/glossary/#branches) of a version-controlled app. You can create, delete, and switch branches, search for a branch by name, copy a branch name, and show the history of a branch. Because the pane is dockable, you can keep it open while you continue to work in Studio Pro.
-
-To open the pane, select **View** > **Branches**. You can also open the pane by selecting **Version Control** > **Manage Branch Lines** or by clicking the branch status button in the status bar.
-
 {{% alert color="info" %}}
 In Studio Pro 11.18 and above, the **Branches** pane replaces the [Branch Line Manager](/refguide/branch-line-manager-dialog/) dialog box.
 {{% /alert %}}
 
-{{< figure src="/attachments/refguide/modeling/menus/view-menu/branches-pane/branches-pane.png" alt="Branches pane with a toolbar containing Create, Delete, Switch, Search, Last refreshed, and Refresh, and a grid with the Name and Last Commit columns" class="no-border" >}}
+The **Branches** pane lists the [branches](/refguide/version-control/glossary/#branches) of a version-controlled app. You can create, delete, and switch branches, search for a branch by name, copy a branch name, and show the history of a branch. 
+
+To open the pane, select **View** > **Branches**. You can also open the pane by selecting **Version Control** > **Manage Branch Lines** or by clicking the branch status button in the status bar.
+
+{{< figure src="/attachments/refguide/modeling/menus/view-menu/branches-pane/branches-pane.png" alt="Branches pane with a toolbar containing Create, Delete, Switch, Search, Last refreshed, and Refresh, and a grid with the Name and Last Commit columns" >}}
 
 The pane consists of a [toolbar](#toolbar) and a [grid](#grid).
 
@@ -25,7 +25,7 @@ The toolbar contains the following elements:
 
 * **Create** – Opens the **Create Branch Line** dialog box to create a new branch, with the selected branch as the starting point. After you create the branch, Studio Pro asks whether you want to switch to it. For more information, see [Create Branch Line](/refguide/create-branch-line-dialog/).
 * **Delete** – Deletes the selected branch after you confirm. This button is disabled if the selected branch is the main branch or the branch you currently have open.
-* **Switch** – Opens the selected branch. Studio Pro may ask whether you want to download the branch first. It then closes the current app and opens the branch. This button is disabled if the selected branch is the branch you currently have open.
+* **Switch** – Opens the selected branch. Studio Pro may ask whether you want to download the branch first. It then closes the current app and opens the branch. This button is disabled if the selected branch is the branch you are currently on.
 * **Search** – Filters the grid on the branch name. The search does not include the **Last Commit** column.
 * **Last refreshed** – Shows the date and time the list of branches was last refreshed.
 * **Refresh** – Fetches the latest branches from the version control server and updates the grid.
@@ -68,10 +68,6 @@ If the app is not version-controlled, the grid is replaced with a message. The *
 If the pane cannot load the branches, the grid is replaced with an error message. Click **Refresh** to try again.
 
 If the pane loads the branches it already knows but cannot fetch the latest ones from the server (for example, when you are offline), it shows a notification that the list may be out of date.
-
-### No Search Results
-
-If no branch name matches the text in the **Search** box, the grid is replaced with the message "No branches match your search."
 
 ## Read More
 

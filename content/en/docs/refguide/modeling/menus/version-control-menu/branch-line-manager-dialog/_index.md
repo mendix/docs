@@ -3,7 +3,6 @@ title: "Branch Line Manager"
 url: /refguide/branch-line-manager-dialog/
 description: "Describes the Branch Line Manager dialog box, which the Branches pane replaces from Studio Pro 11.18."
 weight: 80
-toc_hide: true
 ---
 
 ## Introduction

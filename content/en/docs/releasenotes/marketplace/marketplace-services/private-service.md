@@ -21,12 +21,9 @@ Version 2.0.1 follows with updates to Chromium and Node.js that fix security vul
 
 * We changed the base image of the service from Alpine Linux to Debian.
     * If you extend the service image, for example to [import a self-signed certificate](/appstore/services/private-document-generation-service/#importing-a-self-signed-certificate), you need to update your Docker file. Use `apt-get` instead of `apk` to install packages. For an updated Docker file, see [Version 2.0.0 and Above](/appstore/services/private-document-generation-service/#import-certificate-v2).
+    * If you import a self-signed certificate, `update-ca-certificates` is no longer enough. The service no longer uses the system certificate store when it sends the generated document back to your app. Set the `NODE_EXTRA_CA_CERTS` environment variable to your certificate file, as shown in the updated Docker file. Without this variable, sending the document back to your app fails with the `unable to verify the first certificate` error.
 * We upgraded the browser that renders documents to Chromium 150. Documents can render slightly differently compared to previous versions, for example in font rendering or page layout. Mendix recommends that you verify your documents before you upgrade a production environment.
 * We moved the Docker image to a new registry: `registry.mendix.com/docgen/document-generation-service`. The new registry contains version 1.0.2 and above. For more information, see [Installing through Docker](/appstore/services/private-document-generation-service/#installing-through-docker).
-
-### Improvements
-
-* When you import a self-signed certificate, the service now also trusts the certificate when it sends the generated document back to your app.
 
 ### Fixes
 
@@ -55,6 +52,7 @@ Mendix recommends that you secure access to the service as follows:
 ## 1.0.5
 
 **Release date: August 26, 2026**
+
 This release includes routine security updates, which do not pose any apparent risk to Mendix customers.
 
 ## 1.0.4

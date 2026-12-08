@@ -28,7 +28,7 @@ Teamcenter Connector 2606.1.x requires Studio Pro 11, so you upgrade your app in
 
 All changes in this document come from the 2606 release line. Use the latest 2606.1.x patch. Where a change depends on the patch, this document says so.
 
-To see the changes per version, refer to the [Teamcenter Connector Release Notes](/releasenotes/marketplace/teamcenter-connector/).
+For the changes per version, refer to the [Teamcenter Connector Release Notes](/releasenotes/marketplace/teamcenter-connector/).
 
 ## Migration Scenarios {#migration-scenarios}
 
@@ -45,7 +45,7 @@ Check these items before you start:
 * Check the Teamcenter version. Teamcenter Connector 2606.1.x does not officially support every Teamcenter version that version 2512.1.x supports, such as Teamcenter 2406. Before you upgrade the connector, upgrade Teamcenter to a version that the [Compatibility Matrix](/appstore/industry/teamcenter-connector/compatibility-matrix/) lists for both connector versions.
 * Start from Teamcenter Connector 2512.1.x. If your app uses an older 2512 patch, first update it to the latest 2512.1.x patch. This is the recommended way, because this document describes the changes from the latest 2512.1.x patch. If your app still uses version 2506 or older, first follow the steps in [Upgrading Teamcenter Connector 2506.0.x to 2512.1.x](/appstore/industry/teamcenter-connector/upgrade-teamcenter-connector-2506-to-2512/).
 * Make a backup. Commit all changes to version control, or create a full backup of your app. This gives you a safety net in case you need to roll back.
-* Have only one developer do the upgrade. If several developers upgrade at the same time, the app gets duplicate artifacts. Coordinate with your team, and have the other developers pull the result from version control.
+* Have one developer do the upgrade. If several developers upgrade at the same time, the app gets duplicate artifacts. Coordinate with your team, and have the other developers pull the result from version control.
 * Check whether you changed the `TcConnector` module itself, including the `CUSTOM_UserProvisioning` microflow. The import of the new version overwrites these changes. Write down each change so that you can redo it in your own module after the upgrade.
 * Check whether your app has its own operation mapping files in the *resources/OperationMapping* folder. You move them in step 2 of [Teamcenter Connector Migration Process](#teamcenter-connector-migration-process).
 * If you use the Teamcenter Extension, choose one of the [migration scenarios](#migration-scenarios) for your integrations.
@@ -67,7 +67,7 @@ During this stage, update the Marketplace modules of your app to the versions th
 
 ### Teamcenter Connector Migration Process {#teamcenter-connector-migration-process}
 
-This is stage 2. Start from the app on Studio Pro 11. Then follow these steps in this exact order:
+This is stage 2. Start from the app on Studio Pro 11. Then follow these steps:
 
 1. Prepare your environment.
 
@@ -99,11 +99,11 @@ This is stage 2. Start from the app on Studio Pro 11. Then follow these steps in
     * Deprecated microflows and Java actions are available in the **Internal** > **Deprecated** folder of the `TcConnector` module. The connector no longer uses them, but you can include them and move them to your own module if required.
     * Several Java actions moved to the internal folder. Call the public microflows that replace them. For the list, refer to [Java Actions Moved to the Internal Folder](#internal-java-actions).
     * The `Login` Java action no longer returns a Boolean value. It now throws an exception whenever it is unsuccessful. Use the `Login` microflow, and add an error handler.
-    * Microflows that use the `TcSession` entity are deprecated. Do not use the `TcSession` entity in your code. If you want to know whether someone is logged in, use `RULE_TeamcenterConfiguration_IsLoggedIn` instead. This rule now takes the configuration name as its parameter.
+    * Microflows that use the `TcSession` entity are deprecated. Do not use the `TcSession` entity in your code. If you want to know whether someone is signed in, use `RULE_TeamcenterConfiguration_IsLoggedIn` instead. This rule now takes the configuration name as its parameter.
     * If you keep the `TeamcenterToolkit` module, change all `FileType` references to `NamedReference`. For details, refer to [Teamcenter Toolkit Migration Process](#teamcenter-toolkit-migration-process).
     * For the other changes, refer to [Breaking Changes](#breaking-changes).
 
-6. Update security.
+6. Update the security settings.
 
     1. Click **Update security** in the domain model of the implementing module. This synchronizes the changes that come from the `TcConnector` module.
     1. Make sure that all attributes on persistable entities have read rights. The **Administrator** module role now only has access to the `TeamcenterConfiguration` entity, so assign the **User** module role to the user roles that need entity access.
@@ -115,12 +115,12 @@ This is stage 2. Start from the app on Studio Pro 11. Then follow these steps in
     {{% alert color="warning" %}}Environments where the app is already deployed keep their current constant values. A new default value in the module does not overwrite them. For Mendix Cloud, refer to the [Constants](/developerportal/deploy/environments-details/#constants) section in *Environment Details*.{{% /alert %}}
 
 8. Check the user provisioning (only if you use Teamcenter SSO or Teamcenter X SSO).    
-    After the SSO login, the connector calls the `CUSTOM_UserProvisioning` microflow to decide which Mendix user gets the Teamcenter session. In version 2606.1.x, `CUSTOM_UserProvisioning` calls `EXAMPLE_UserProvisioningAnonymous` by default. This example is for a login from the login page. It creates or reuses a Mendix user. A user who is already logged in to the app gets an error. Which default your app had before depends on the version that you upgrade from:
+    After the SSO login, the connector calls the `CUSTOM_UserProvisioning` microflow to decide which Mendix user gets the Teamcenter session. In version 2606.1.x, `CUSTOM_UserProvisioning` calls `EXAMPLE_UserProvisioningAnonymous` by default. This example is for a login from the login page. It creates or reuses a Mendix user. A user who is already signed in to the app gets an error. Which default your app had before depends on the version that you upgrade from:
 
     * Version 2512.1.4 also calls `EXAMPLE_UserProvisioningAnonymous` by default.
     * Version 2512.1.3 and older call `EXAMPLE_UserProvisioningNamed` by default. This example links the Teamcenter session to the Mendix user who started the login.
 
-    If your users log in to the app first and then start the SSO login, change `CUSTOM_UserProvisioning` to call `EXAMPLE_UserProvisioningNamed` or your own logic. Keep your logic in a microflow in your own module, and only call it from `CUSTOM_UserProvisioning`. Each import of the connector overwrites `CUSTOM_UserProvisioning`, so add the call again after each upgrade. For details, refer to [User Provisioning for SSO](/appstore/industry/teamcenter-connector/configuring-connection-2512/#user-provisioning-for-sso).
+    If your users sign in to the app first and then start the SSO login, change `CUSTOM_UserProvisioning` to call `EXAMPLE_UserProvisioningNamed` or your own logic. Keep your logic in a microflow in your own module, and only call it from `CUSTOM_UserProvisioning`. Each import of the connector overwrites `CUSTOM_UserProvisioning`, so add the call again after each upgrade. For details, refer to [User Provisioning for SSO](/appstore/industry/teamcenter-connector/configuring-connection-2512/#user-provisioning-for-sso).
 
 9. (Optional) Enable the React client.    
     Teamcenter Connector 2606.1.x is compatible with the React client. The Dojo client is deprecated and will be removed in Studio Pro 12, so the React client prepares your app for later Studio Pro upgrades.    
@@ -206,7 +206,7 @@ The following Toolkit elements do not exist in the `TcConnector` module of versi
 
 ## Breaking Changes {#breaking-changes}
 
-The following table lists the changes that can break an app built on version 2512.1.x, and the action required for each one. If a change came with a specific patch, it is reflected in the change.
+The following table lists the changes that can break an app built on version 2512.1.x, and the action required for each one. If a change applies only from a specific patch, the **Change** column says so.
 
 | Area | Change | Action required |
 | --- | --- | --- |
@@ -219,7 +219,7 @@ The following table lists the changes that can break an app built on version 251
 | `FileType` / **File Type** | This was renamed to `NamedReference` / **Named Reference** in the microflows that come from the `TeamcenterToolkit` module. | Update all references in microflows and mappings. |
 | `CreateBOMWindow_Generic` | This was moved to `TcConnector`, and was updated to use `CreateOrReConfigureBOMWindows`. The pre-configured variants were removed. Since version 2606.1.0, `CreateBOMWindow_Generic` is internal and no longer in the toolbox. | Regenerate BOM microflows with the Teamcenter service document, or update them manually to use `CreateBOMWindow` or `CreateBOMWindow_ByConfigurationContext`. |
 | `Login` and `LoginSSO` Java actions | They no longer return a Boolean value. They throw an exception on failure. They moved to the internal folder. `LoginSSO` no longer has the `TcSession` parameter. | Use the `Login` microflow. Remove the Boolean result handling, and add an error handler. |
-| `Logout` Java action | It moved to the internal folder. It still returns a Boolean value: `false` means that the logout call to Teamcenter failed. The Mendix user is logged out from Teamcenter in both cases. | Use the `Logout` microflow. |
+| `Logout` Java action | It moved to the internal folder. It still returns a Boolean value: `false` means that the logout call to Teamcenter failed. The Mendix user is signed out of Teamcenter in both cases. | Use the `Logout` microflow. |
 | Java actions | Several Java actions moved to the internal folder and are no longer in the toolbox. | Use the public microflows that replace them. Refer to [Java Actions Moved to the Internal Folder](#internal-java-actions). |
 | Error messages | The connector no longer shows in-app messages. It throws exceptions instead. | Make sure that the calling microflows have error handlers. |
 | `RULE_TeamcenterConfiguration_IsLoggedIn` | The rule now takes the configuration name (`ConfigurationName`, a String) instead of a `TeamcenterConfiguration` object. Since version 2606.0.1, the parameter is required. | Update every call of the rule. |
@@ -234,7 +234,7 @@ The following table lists the changes to the security of the connector, and the 
 | Area | Change | Action required |
 | --- | --- | --- |
 | Entity access | All access rules of the connector entities lost the create and delete rights. The **Administrator** module role only has access to the `TeamcenterConfiguration` entity. | Click **Update security**. Assign the **User** module role to the user roles that use Teamcenter data. |
-| `GetBlankCredential`, `Login`, `Logout` (microflows) | Only the **User** module role can run them. | Assign the **User** module role to the user roles that log in to Teamcenter. |
+| `GetBlankCredential`, `Login`, `Logout` (microflows) | Only the **User** module role can run them. | Assign the **User** module role to the user roles that sign in to Teamcenter. |
 | `TcConnector.TCSSO` (published REST service) | The service has a new anonymous resource, `/rest/tcsso/v1/validate-session`. It returns whether the current session is signed in to Teamcenter. | Include this path in your security review. |
 
 ## Data Migration {#data-migration}

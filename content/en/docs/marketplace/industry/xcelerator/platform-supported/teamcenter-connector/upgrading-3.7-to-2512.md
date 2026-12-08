@@ -317,4 +317,4 @@ With Teamcenter SSO, the Teamcenter session always uses the `en_US` locale. In v
 
 ## Next Steps
 
-After you finish the upgrade to 2512.1.x, you can move to Teamcenter Connector 2606. For details, refer to [Migrating to Teamcenter Connector 2606](/appstore/industry/teamcenter-connector/migrating-to-unified-teamcenter-connector/).
+After you finish the upgrade to 2512.1.x, you can move to Teamcenter Connector 2606. For details, refer to [Migrating from Teamcenter Connector 2512.1.x to 2606.1.x](/appstore/industry/teamcenter-connector/migrating-to-unified-teamcenter-connector/).

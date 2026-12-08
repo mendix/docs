@@ -1,7 +1,7 @@
 ---
-title: "Upgrading Teamcenter Connector 2506.0.x to 2512.1.x"
+title: "Upgrading from Teamcenter Connector 2506.0.x to 2512.1.x"
 url: /appstore/industry/teamcenter-connector/upgrade-teamcenter-connector-2506-to-2512/
-weight: 30
+weight: 5
 description: "Describes how to upgrade an app from Teamcenter Connector 2506.0.x to Teamcenter Connector 2512.1.x, including breaking changes, data migration, and behavior changes."
 aliases:
     - /appstore/modules/siemens-plm/upgrade-teamcenter-connector-2506-to-2512/
@@ -261,4 +261,4 @@ With Teamcenter SSO and Teamcenter X SSO, the Teamcenter session always uses the
 
 ## Next Steps
 
-After you finish the upgrade to 2512.1.x, you can move to Teamcenter Connector 2606. For details, refer to [Migrating from Teamcenter Connector 2512.1.x to 2606.1.x](/appstore/industry/teamcenter-connector/migrating-to-unified-teamcenter-connector/).
+After you finish the upgrade to 2512.1.x, you can move to Teamcenter Connector 2606. For details, refer to [Upgrading from Teamcenter Connector 2512.1.x to 2606.1.x](/appstore/industry/teamcenter-connector/upgrading-to-unified-teamcenter-connector/).

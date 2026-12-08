@@ -17,16 +17,24 @@ second: '\(([A-Z]{3,5})s?\)'
 exceptions+:
   - ATS
   - AWS
+  - BPMN
   - BTP
+  - BYO
+  - CVE
+  - CVV
   - DNS
   - GCP
   - GIF
+  - GPT
   - HANA
   - IAM
+  - IBAN
+  - ISO
   - JDBC
   - JPEG
   - JPG
   - JVM
+  - LLM
   - MCP
   - MDA
   - MIME
@@ -34,6 +42,7 @@ exceptions+:
   - NGINX
   - OIDC
   - OQL
+  - PIN
   - PNG
   - REST
   - SAML
@@ -42,6 +51,7 @@ exceptions+:
   - SMTP
   - SOAP
   - SSO
+  - SWIFT
   - TLS
   - UTC
   - UUID

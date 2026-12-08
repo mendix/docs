@@ -60,9 +60,9 @@ The Mendix runtime provides a variety of custom runtime settings to configure be
 
 {{< figure src="/attachments/private-platform/nist-sc/nist-sc-2301-1.png" class="no-border" >}}
 
-For more information about session management, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/reference-guide/admin/system/#preferences-1).
+For more information about session management, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/preferences/).
 
-The **Logout All Users** option is available in Admin mode under [User Management > Actions](/private-mendix-platform/reference-guide/admin/company/#user-management):
+The **Logout All Users** option is available in Admin mode under [User Management > Actions](/private-mendix-platform/admin-company/users/):
 
 {{< figure src="/attachments/private-platform/nist-sc/nist-sc-2301-2.png" class="no-border" >}}
 

@@ -29,6 +29,19 @@ To fix this issue, do the following:
 4. Remove **config.json**.
 5. Reopen the Mendix Native Mobile Builder.
 
+## Release 1.0.148 {#10148}
+
+**Release date: December 8, 2026**
+
+## Changes
+
+* We added App Transport Security exceptions for iOS apps that use an HTTP Runtime URL, in preparation for iOS 27 requirements.
+
+## Fixes
+
+* We removed unnecessary React Native push notification entries that were added during `npm run configure`.
+* We fixed the URL of the release notes docs page that the Native Mobile Builder links to.
+
 ## Release 1.0.147 {#10147}
 
 **Release date: August 12, 2026**

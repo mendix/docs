@@ -1,5 +1,5 @@
 ---
-title: "Upgrading Teamcenter Connector 2512.1.x to 2606.1.x"
+title: "Migrating from Teamcenter Connector 2512.1.x to 2606.1.x"
 url: /appstore/industry/teamcenter-connector/migrating-to-unified-teamcenter-connector/
 weight: 20
 description: "Describes how to upgrade an app from Teamcenter Connector 2512.1.x and Teamcenter Extension 4.x to Teamcenter Connector 2606.1.x, including the migration scenarios, breaking changes, deprecated elements, and behavior changes."

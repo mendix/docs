@@ -194,6 +194,7 @@ filters:
   - '^px$'
   - '^[Rr]eactively$'
   - '^[Rr]eauthenticat(e|es|ed|ion)$'
+  - '^[Rr]ebundl(e|es|ed|ing)$'
   - '^[Rr]edownload(s|ed|ing)?$'
   - '^[Rr]eprompt(s|ed|ing)?$'
   - '^revalidated$'

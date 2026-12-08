@@ -2,7 +2,7 @@
 title: "Private PDF Document Generation Service Release Notes"
 linktitle: "Private PDF Document Generation Service"
 url: /releasenotes/marketplace/private-service/
-description: "The release notes for the Private PDF Document Generation Service, with details on new features, bug fixes, and known issues."
+description: "Describes the new features, bug fixes, and known issues in each release of the Private PDF Document Generation Service."
 weight: 20
 numberless_headings: true
 ---
@@ -14,15 +14,15 @@ numberless_headings: true
 {{% alert color="warning" %}}
 This is a major release with breaking changes. Review the changes below before you upgrade.
 
-Version 2.0.1 follows with updates to Chromium and Node.js that fix security vulnerabilities. Mendix recommends that you upgrade to version 2.0.1 when it is available.
+Version 2.0.1 will bring Chromium and Node.js updates that fix security vulnerabilities. Mendix recommends that you upgrade to version 2.0.1 when it is available.
 {{% /alert %}}
 
 ### Breaking Changes
 
 * We changed the base image of the service from Alpine Linux to Debian.
-    * If you extend the service image, for example to [import a self-signed certificate](/appstore/services/private-document-generation-service/#importing-a-self-signed-certificate), you need to update your Docker file. Use `apt-get` instead of `apk` to install packages. For an updated Docker file, see [Version 2.0.0 and Above](/appstore/services/private-document-generation-service/#import-certificate-v2).
+    * If you extend the service image, for example to [import a self-signed certificate](/appstore/services/private-document-generation-service/#importing-a-self-signed-certificate), update your Docker file. Use `apt-get` instead of `apk` to install packages. For an updated Docker file, see [Version 2.0.0 and Above](/appstore/services/private-document-generation-service/#import-certificate-v2).
     * If you import a self-signed certificate, `update-ca-certificates` is no longer enough. The service no longer uses the system certificate store when it sends the generated document back to your app. Set the `NODE_EXTRA_CA_CERTS` environment variable to your certificate file, as shown in the updated Docker file. Without this variable, sending the document back to your app fails with the `unable to verify the first certificate` error.
-* We upgraded the browser that renders documents to Chromium 150. Documents can render slightly differently compared to previous versions, for example in font rendering or page layout. Mendix recommends that you verify your documents before you upgrade a production environment.
+* We upgraded the browser that renders documents to Chromium 150. Documents can render slightly differently from previous versions, for example in font rendering or page layout. Mendix recommends that you verify your documents before you upgrade a production environment.
 * We moved the Docker image to a new registry: `registry.mendix.com/docgen/document-generation-service`. The new registry contains version 1.0.2 and above. For more information, see [Installing through Docker](/appstore/services/private-document-generation-service/#installing-through-docker).
 
 ### Fixes
@@ -38,11 +38,11 @@ The following table lists the dependencies that we upgraded and the vulnerabilit
 
 | Dependency | Upgraded to | Fixed vulnerabilities |
 | --- | --- | --- |
-| axios | 1.21.1 | CVE-2026-101898, CVE-2026-101899, CVE-2026-101900, CVE-2026-101901, CVE-2026-101902, CVE-2026-101903, CVE-2026-101904, CVE-2026-101905, CVE-2026-101906, CVE-2026-101907, CVE-2026-101908, CVE-2026-101909 |
-| body-parser | 1.20.9 | CVE-2026-111181 |
-| follow-redirects | 1.16.3 | CVE-2026-111755, CVE-2026-111756, CVE-2026-116689 |
-| proxy-addr | 2.0.8 | CVE-2026-90711 |
-| qs | 6.16.2 | CVE-2026-82417, CVE-2026-82562, CVE-2026-110816, CVE-2026-110910 |
+| axios | 1.21.1 | [CVE-2026-101898](https://nvd.nist.gov/vuln/detail/cve-2026-101898), [CVE-2026-101899](https://nvd.nist.gov/vuln/detail/cve-2026-101899), [CVE-2026-101900](https://nvd.nist.gov/vuln/detail/cve-2026-101900), [CVE-2026-101901](https://nvd.nist.gov/vuln/detail/cve-2026-101901), [CVE-2026-101902](https://nvd.nist.gov/vuln/detail/cve-2026-101902), [CVE-2026-101903](https://nvd.nist.gov/vuln/detail/cve-2026-101903), [CVE-2026-101904](https://nvd.nist.gov/vuln/detail/cve-2026-101904), [CVE-2026-101905](https://nvd.nist.gov/vuln/detail/cve-2026-101905), [CVE-2026-101906](https://nvd.nist.gov/vuln/detail/cve-2026-101906), [CVE-2026-101907](https://nvd.nist.gov/vuln/detail/cve-2026-101907), [CVE-2026-101908](https://nvd.nist.gov/vuln/detail/cve-2026-101908), [CVE-2026-101909](https://nvd.nist.gov/vuln/detail/cve-2026-101909) |
+| body-parser | 1.20.9 | [CVE-2026-111181](https://nvd.nist.gov/vuln/detail/cve-2026-111181) |
+| follow-redirects | 1.16.3 | [CVE-2026-111755](https://nvd.nist.gov/vuln/detail/cve-2026-111755), [CVE-2026-111756](https://nvd.nist.gov/vuln/detail/cve-2026-111755), [CVE-2026-116689](https://nvd.nist.gov/vuln/detail/cve-2026-116689) |
+| proxy-addr | 2.0.8 | [CVE-2026-90711](https://nvd.nist.gov/vuln/detail/cve-2026-90711) |
+| qs | 6.16.2 | [CVE-2026-82417](https://nvd.nist.gov/vuln/detail/cve-2026-82417), [CVE-2026-82562](https://nvd.nist.gov/vuln/detail/cve-2026-82562), [CVE-2026-110816](https://nvd.nist.gov/vuln/detail/cve-2026-110816), [CVE-2026-110910](https://nvd.nist.gov/vuln/detail/cve-2026-110910) |
 
 Mendix recommends that you secure access to the service as follows:
 

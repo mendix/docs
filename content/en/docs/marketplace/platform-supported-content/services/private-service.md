@@ -18,7 +18,7 @@ In some cases, however, access to this public service is not available, such as 
 These are the main features of the private PDF Document Generation service:
 
 * It can run as a centralized service or as a container per app. 
-* It can run on any container infrastructure that supports Docker as the container runtime, such as Kubernetes, AWS ECS, etc.
+* It can run on any container infrastructure that supports Docker as the container runtime, such as Kubernetes or AWS ECS.
 * It has no enforced rate limits. The actual rate limit depends on the resource configuration and usage of the container.
 * It has configurable limits for maximum file size and maximum page rendering time.
 
@@ -27,7 +27,7 @@ These are the main features of the private PDF Document Generation service:
 These are the limitations of using the private PDF Document Generation service:
 
 * The setup, the management, and the monitoring of the service are your responsibility.
-* The service is open to all applications that can access it. If additional access restrictions are required, you need to set these up at the network level and configure them.
+* The service is open to all applications that can access it. If you need additional access restrictions, set them up at the network level.
 * The service does not support apps that are published as Progressive Web Apps (PWA) when you use a self-signed certificate and you disable certificate validation in the service.
 * You are responsible for setting up a retry mechanism in the application to handle failures or timeouts of the service.
 
@@ -42,11 +42,11 @@ Before you start using the private PDF Document Generation service, make sure yo
 
 ## Installation {#installation}
 
-The service can be set up in several ways, depending on the specific customer needs, such as the required isolation level and the scalability requirements. To install the service, make sure you review the following considerations and adapt your setup accordingly.
+You can set up the service in several ways, depending on your needs, such as the required isolation level and scalability. Review the following considerations and adapt your setup accordingly before you install the service.
 
 ### Required Resources
 
-The required resources depend on demand. For instance, to be able to generate 5 documents in parallel, we recommend the following as a minimum:
+The required resources depend on demand. For example, to generate 5 documents in parallel, Mendix recommends the following minimum resources:
 
 * CPU: more than 2 CPU cores
 * Memory: more than 4096 MB of RAM
@@ -59,22 +59,22 @@ The following artifact is available for installing the service:
 
 #### Installing through Docker
 
-Follow these steps to install the service through Docker:
-
-{{% alert color="info" %}}
-If you are using a self-signed certificate in your environment, skip these steps and refer to the [Importing a Self-Signed Certificate](#importing-a-self-signed-certificate) section.
-{{% /alert %}}
-
 The Docker image is available at `registry.mendix.com/docgen/document-generation-service`. This registry contains version 1.0.2 and above.
 
 {{% alert color="info" %}}
-If you pull the image from the previous registry, `private-cloud.registry.mendix.com/mendix/document-generation-service`, switch to `registry.mendix.com/docgen/document-generation-service`. The previous registry does not receive new versions.
+If you are using a self-signed certificate in your environment, skip these steps and refer to the [Importing a Self-Signed Certificate](#importing-a-self-signed-certificate) section.    
 {{% /alert %}}
+
+Follow these steps to install the service through Docker:
 
 1. Pull the Docker image using the following command: `docker pull registry.mendix.com/docgen/document-generation-service:latest`.
 2. Run the Docker container using the following command: `docker run -p 8085:8085 --name document-generation registry.mendix.com/docgen/document-generation-service:latest`. This creates a Docker container, which is exposed on port `8085`.
 
     The `latest` tag allows you to use the most recent released version of the service. If you want to use a specific version, replace `latest` with the desired version, such as `2.0.0`. You can find all versions and their release notes in the [Private PDF Document Generation Service Release Notes](/releasenotes/marketplace/private-service/).
+
+{{% alert color="info" %}} 
+If you pull the image from the previous registry, `private-cloud.registry.mendix.com/mendix/document-generation-service`, switch to `registry.mendix.com/docgen/document-generation-service`. The previous registry does not receive new versions.
+{{% /alert %}}
 
 #### Setting Up a Health Check (Optional)
 
@@ -103,7 +103,7 @@ You can scale the service in two ways:
     
     * Each container can serve multiple requests at a time.
 
-Running multiple container replicas requires additional load balancing, which is not provided by Mendix. You need to configure and use your own preferred load balancing tools, such as [Nginx](https://nginx.org/).
+Running multiple container replicas requires additional load balancing, which Mendix does not provide. Configure your own load balancing tool, such as [Nginx](https://nginx.org/).
 
 ## Configuration {#configuration}
 
@@ -117,7 +117,7 @@ The approach for setting configuration values depends on the installation type. 
 
 When using Docker to run the image, add the configuration using the provided environment variables. An example of this is `docker run -p 8085:8085 -e MAX_DOCUMENT_SIZE=<value> --name document-generation registry.mendix.com/docgen/document-generation-service:<tag>`.
 
-### Available configuration options {#configuration-options}
+### Available Configuration Options {#configuration-options}
 
 | Environment variable | Default value | Description |
 |----------------------|---------------|-------------|
@@ -132,6 +132,8 @@ If your environment uses a self-signed certificate, you can extend the PDF Docum
 The steps depend on the version of the service, because version 2.0.0 changed the base image of the service from Alpine Linux to Debian. A Docker file for one version does not work with the other version.
 
 #### Version 2.0.0 and Above {#import-certificate-v2}
+
+In version 2.0.0 and above, the service does not use the system certificate store when it sends the generated document back to your app. The Docker file therefore sets the `NODE_EXTRA_CA_CERTS` environment variable to your certificate file, so that the service also trusts your CA for these callbacks to your app.
 
 Follow these steps:
 
@@ -158,7 +160,6 @@ Follow these steps:
         && rm -rf /var/lib/apt/lists/* \
         && update-ca-certificates
 
-    # Node.js does not use the OS certificate store; trust the CA for callbacks to your app too
     ENV NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/DocumentGeneration_CA.crt
 
     USER 1000
@@ -259,23 +260,23 @@ Follow these steps:
     docker run -p 8085:8085 --name document-generation document-generation-service-with-cert
     ```
 
-This approach ensures that the service trusts your self-signed certificate for secure connections.
+    This approach ensures that the service trusts your self-signed certificate for secure connections.
 
-If you only need the service to trust this self-signed certificate, Mendix recommends setting the `ACCEPT_INSECURE_CERTIFICATES` variable to `false`.
+    If you only need the service to trust this self-signed certificate, Mendix recommends setting the `ACCEPT_INSECURE_CERTIFICATES` variable to `false`.
 
-## Configuring your Mendix Apps
+## Configuring Your Mendix Apps
 
 When you have the PDF Document Generation container running in your environment, you need to configure your Mendix apps to use the private service, as follows:
 
 * Make sure that you are using version 2.1.0 or higher of the PDF Document Generation module.
-* Configure the `DocumentGeneration.OverrideServiceType` constant to `Private`.
-* Configure the `DocumentGeneration.ServiceEndpoint` constant to point to the container address and port, such as `http://document-generation:8085`.
+* Set the `DocumentGeneration.OverrideServiceType` constant to `Private`.
+* Set the `DocumentGeneration.ServiceEndpoint` constant to the container address and port, such as `http://document-generation:8085`.
 * To generate your first document, follow the instructions in the module documentation [PDF Document Generation](/appstore/modules/document-generation/).
 
-{{% alert color="info" %}}You do not need to register your application when using a private service. In this case, it is therefore also not required to include the `Snip_AppRegistration` snippet in your app.{{% /alert %}}
+{{% alert color="info" %}}You do not need to register your application when using a private service. Therefore, you also do not need to include the `Snip_AppRegistration` snippet in your app.{{% /alert %}}
 
 ## Logging
 
-All application level errors are sent back to the module. Refer to [PDF Document Generation](/appstore/modules/document-generation/) for details. 
+All application-level errors are sent back to the module. Refer to [PDF Document Generation](/appstore/modules/document-generation/) for details. 
 
-Technical logs of the service are available at the container level. If you run multiple containers, logs are spread across them. We recommend to set up a centralized monitoring solution yourself.
+Technical logs of the service are available at the container level. If you run multiple containers, logs are spread across them. Mendix recommends that you set up a centralized monitoring solution yourself.

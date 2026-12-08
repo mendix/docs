@@ -41,6 +41,8 @@ To open a dockable pane, first register the dockable pane handle with the API. T
             });
 ```
 
+To pass data to the pane, set `queryParams` or `componentInput` in the second parameter. The `componentInput` property is only available in Studio Pro 11.18 and above. For more information and code samples, see [UI Spec](/apidocs-mxsdk/apidocs/web-extensibility-api-11/uispec/).
+
 Create two menus that open and close the pane by calling the `panes` API:
 
 ```typescript

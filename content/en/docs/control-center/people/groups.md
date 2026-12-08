@@ -18,6 +18,10 @@ A Mendix Admin can set up **App Access Groups**, which consist of end-users (who
 The Mendix SSO module has been deprecated as of May 1, 2026. As part of this deprecation, **App Access Groups** are also deprecated. You may alternatively use [OIDC SSO](/appstore/modules/oidc/), [SAML](/appstore/modules/saml/), or [LDAP](/appstore/modules/ldap/) for Mendix SSO. For **App Access Groups**, use user groups or roles configured within your Identity Provider (IdP) of choice.
 {{% /alert %}}
 
+{{% alert color="info" %}}
+App Access Groups are different from [Teams](/control-center/teams/). Teams record which group of members owns an app and manage their access to it.
+{{% /alert %}}
+
 ## Adding Access Group
 
 To create a new group, click **Add Access Group**  on the upper-right corner and then enter the **Name** and **Description**.

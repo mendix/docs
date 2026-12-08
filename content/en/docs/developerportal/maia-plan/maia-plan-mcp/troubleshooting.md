@@ -6,6 +6,7 @@ description: "Describes how to fix potential Maia Spec as an MCP server issues."
 weight: 10
 aliases:
     - /developerportal/maia-plan-mcp-troubleshooting/
+draft: true
 ---
 
 ## Introduction

@@ -15,12 +15,8 @@ In the **Spec** window, you must follow these steps to start developing your pro
 
     * **Mendix Planning Board (default)** – Use the Mendix planning board, where you can reorganize the sprints as needed.     
     * **Jira** – Use Jira to organize and prioritize your work. To do that, follow the steps in the [Connecting to Jira](#connect-jira) section.  
-    
-   {{% alert color="info" %}}
-   If you start prioritizing your work before Maia is done [finding recommendations](/developerportal/maia-spec/generate-spec/#recommender), recommended components are not displayed in the **Planning** window.
-   {{% /alert %}}
 
-2. Click **Build in Maia Make**. This opens Studio Pro, where you can continue working on your new project. Studio Pro does not currently take into account [recommended components](/developerportal/maia-spec/generate-spec/#recommender).
+2. Click **Build in Maia Make**. This opens Studio Pro, where you can continue working on your new project.
     
     For details, refer to [Maia Make](/refguide/maia-make/) in the Studio Pro documentation.    
 

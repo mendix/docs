@@ -47,9 +47,9 @@ Before you build, you define what the app must do, for whom, and how you measure
 Maia helps in the following ways:
 
 * [Maia Spec](/developerportal/maia-spec/) – Maia Spec turns your project context, such as goals, target users, requirements, and attached documents, into a project scope. After you approve the scope, Maia generates a spec made up of requirements. It can also recommend Marketplace components for specific requirements.
-* **Create and Refine a Story with Maia** – Maia can help write new user stories and improve existing ones on the **Board** and **Planning** pages in Mendix Portal. For more information, see [Maia in Mendix Portal](/portal/maia/).
+* Create and refine a story with Maia – Maia can help write new user stories and improve existing ones on the **Board** and **Planning** pages in Mendix Portal. For more information, see [Maia in Mendix Portal](/portal/maia/).
 
-You can use the requirements from the spec as input when you build with Maia Make, which supports story-based development. Clear requirements with acceptance criteria give Maia better context.
+You can use the requirements from the spec as input when you build with Maia Make. Clear requirements with acceptance criteria give Maia better context.
 
 ## Generate the App {#generate-the-app}
 
@@ -171,8 +171,7 @@ Some teams use AI coding assistants or their own AI agents next to Studio Pro. S
 
 Maia supports these scenarios in the following ways:
 
-* [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) – The Studio Pro MCP Server exposes Maia capabilities to external AI agents through the Model Context Protocol (MCP). Changes appear in Studio Pro in real time. 
-* [Maia Spec as MCP Server](/developerportal/maia-spec-mcp/) – Maia Spec as MCP Server gives external AI agents read-only access to the scope and solution of a Maia Spec project. 
+* [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) – The Studio Pro MCP Server exposes Maia capabilities to external AI agents through the Model Context Protocol (MCP). Changes appear in Studio Pro in real time.  
 * **Custom AI provider** – The Custom AI provider feature lets Maia use your own LLM provider. This feature is available in Studio Pro 11.12 and above as a beta feature. For more information, see the [Configuring a Custom AI Provider](/refguide/maia-make/#custom-provider) section of *Maia Make Capabilities*.
 
 For an overview of how these options work together, see [Using Maia with External AI Agents](/refguide/maia-external-agents/).

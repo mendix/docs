@@ -5,6 +5,7 @@ description: "Describes how to configure and use Maia Spec as an MCP server to r
 weight: 2
 aliases:
     - /developerportal/maia-plan-mcp/
+draft: true
 ---
 
 ## Introduction

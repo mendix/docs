@@ -50,23 +50,3 @@ After all the specs are generated, you can go back to the scope view by clicking
 {{% alert color="warning" %}} Maia Chat is not available for specs.{{% /alert %}}
 
 For details on the next steps, refer to [Starting the Development](/developerportal/maia-spec/start-development/).
-
-## Recommended Marketplace Components {#recommender}
-
-{{% alert color="warning" %}}
-This feature is in Public Beta. For more information, refer to [Release Status](/releasenotes/release-status/).
-{{% /alert %}}
-
-Maia identifies approved Marketplace components that can accelerate your development. If Maia finds components that can help you implement a specific story, they are displayed in the following places:
-
-* At the epic level, as a number. Example: *1 Resource*.
-* At the user story level, in the side panel. From here, you can perform the following actions:
-
-    * If you want more details about the component, click it to access its page in the Marketplace.
-    * If you do not want a component to be used, delete it by clicking the trash can icon.
-
-If your company has company-approved components, Maia only returns company-approved components from the Public and Private Marketplace.    
-If your company does not have company-approved components, Maia returns the following types of components:
-
-* Platform-supported components
-* All Private Marketplace components

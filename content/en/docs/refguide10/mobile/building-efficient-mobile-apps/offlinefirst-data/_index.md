@@ -35,7 +35,11 @@ For more details, see [Online Synchronization Mode](/refguide10/mobile/building-
 
 ## Synchronization
 
-Synchronization is the process of copying data and files from the app's server to the device and updating the server with the changes made on the local device. The local database is populated when the app starts for the first time. After this initial synchronization, data will remain available in the app so that it can work without an internet connection. You can model when and how to perform the subsequent synchronizations. In some cases, the Mendix Client may perform a synchronization automatically. Designing an efficient synchronization strategy is crucial for a high-performance app and a smooth UX. For more information, see the [Synchronization Guide](/refguide10/mobile/building-efficient-mobile-apps/offlinefirst-data/synchronization/).
+Synchronization is the process of copying data and files from the app's server to the device and updating the server with the changes made on the local device. The local database is populated when the app starts for the first time. After this initial synchronization, data will remain available in the app so that it can work without an internet connection. You can model when and how to perform the subsequent synchronizations. In some cases, the Mendix Client may perform a synchronization automatically. Designing an efficient synchronization strategy is crucial for a high-performance app and a smooth UX. 
+
+For more information on synchronization, consult one or both of the following guides:
+* [Offline Synchronization](/refguide10/mobile/building-efficient-mobile-apps/offlinefirst-data/synchronization/)
+* [Online Synchronization Mode](/refguide10/mobile/building-efficient-mobile-apps/offlinefirst-data/online-sync-mode/)
 
 ## Modeling Offline-First Apps
 

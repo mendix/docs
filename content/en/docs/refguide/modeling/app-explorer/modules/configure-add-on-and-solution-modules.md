@@ -100,9 +100,9 @@ When you update an individual add-on or a solution module to another version, yo
 
 {{% alert color="warning" %}}
 If you switch an add-on or solution module to an app module (for example, to provide the source code to customers), the module data of your consumers is lost when they import the new version of this module into their app in Studio Pro 11.17 and below.
-{{% /alert %}} 
+{{% /alert %}}
 
-In Studio Pro 11.18 and above, you can provide a new version of an add-on or solution module as a regular app module, and your consumers keep the data of the module when they replace it. 
+In Studio Pro 11.18 and above, you can provide a new version of an add-on or solution module as a regular app module, and your consumers keep the data of the module when they replace it.
 
 To do so, follow these steps:
 

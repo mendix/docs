@@ -41,10 +41,6 @@ When you import an add-on module, it shows up in the **Add-ons** folder in the A
 
 You also might not see the full domain model of the module, only entities, attributes, and associations that were specifically exposed by the publisher. The visible parts of the domain model are intended to be reused; hidden elements are not needed for proper use of the module.
 
-## Replacing Solution Modules During a Solution Upgrade {#replace-during-solution-upgrade}
-
-When a new version of a solution replaces solution modules with app modules of the same name, the data of these modules is also retained when you [upgrade the solution](/appstore/creating-content/sol-upgrade/). After the upgrade, Studio Pro lists the entities and attributes of the previous solution modules that no longer exist in the new versions. Their data is no longer available. The same applies to associations that were renamed or removed, but these are not listed.
-
 ## Replacing an Add-on or Solution Module with an App Module {#replace-with-app-module}
 
 {{% alert color="info" %}}
@@ -62,16 +58,18 @@ Before you start, make sure that the following conditions are met:
 To replace the module, do the following:
 
 1. Import the app module in one of these ways:
-   * Download the new version of the module from the Marketplace.
-   * Right-click your app in the **App Explorer**, select **Import module package**, and select the *.mpk* file that the publisher provided.
+    * Download the new version of the module from the Marketplace.
+    * Right-click your app in the **App Explorer**, select **Import module package**, and select the *.mpk* file that the publisher provided.
 2. Studio Pro asks whether you want to replace the existing module with the module in the package. Click **Yes**.
-
     {{% alert color="info" %}}Your app cannot contain both modules. If you click **No**, the import stops and the add-on or solution module stays in your app.{{% /alert %}}
-
-3. Studio Pro converts the add-on or solution module to an app module and updates it to the new version with a [three-way merge](/refguide/updating-marketplace-modules/#three-way-merge-process). You do not have to select the original and new versions of the module: Studio Pro uses the add-on or solution module in your app as the original version and the imported module as the new version. If there are conflicts, resolve them. For more information on resolving conflicts, see [Combining Changes and Resolving Conflicts](/refguide/resolving-conflicts/).
+3. Studio Pro converts the add-on or solution module to an app module and updates it to the new version with a [three-way merge](/refguide/updating-marketplace-modules/#three-way-merge-process). You do not have to select the original and new versions of the module. Studio Pro uses the add-on or solution module in your app as the original version and the imported module as the new version. If there are conflicts, resolve them. For more information on resolving conflicts, see [Combining Changes and Resolving Conflicts](/refguide/resolving-conflicts/).
 4. When the update is complete, the bar at the top of Studio Pro shows **Update complete. Test your app and conclude the update.** Test your app, and then click **Commit** in this bar to commit the update. To undo the update instead, click **Cancel update**.
 
-The same [rules](/refguide/import-and-export/#replace-existing-modules) apply as when you replace an existing module with a newer version. For example, the data of the module is retained for the entities, attributes, and associations that keep their names in the new version. Data of elements that the publisher renamed or removed is no longer available.
+The [Rules for Replacing an Existing Module](/refguide/import-and-export/#replace-existing-modules) also apply here. For example, the data of the module is retained for the entities, attributes, and associations that keep their names in the new version. Data of elements that the publisher renamed or removed is no longer available.
+
+## Replacing Solution Modules During a Solution Upgrade {#replace-during-solution-upgrade}
+
+When a new version of a solution replaces solution modules with app modules of the same name, the data of these modules is also retained when you [upgrade the solution](/appstore/creating-content/sol-upgrade/). After the upgrade, Studio Pro lists the entities and attributes of the previous solution modules that no longer exist in the new versions. The data of these entities and attributes is no longer available. The same applies to associations that were renamed or removed, but these are not listed.
 
 ## Deleting a Consumed Add-on Module 
 

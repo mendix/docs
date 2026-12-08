@@ -122,7 +122,7 @@ adversaries from reusing previously valid session IDs.
 
 ### Admin: Concurrent Session Enforcement per User
 
-* Documentation: [Private Mendix Platform - System Admin](https://docs.mendix.com/private-mendix-platform/reference-guide/admin/system/#preferences-1)
+* Documentation: [Private Mendix Platform - System Admin](https://docs.mendix.com/private-mendix-platform/admin-system/preferences/)
 * Location: Admin Reference Guide → System → Preferences
 
 Private Mendix Platform adds an admin-configurable layer on top of Runtime session management:

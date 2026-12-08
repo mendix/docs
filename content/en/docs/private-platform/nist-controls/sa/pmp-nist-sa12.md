@@ -139,4 +139,4 @@ Mendix is certified with the following security certifications and Attestations.
 
 To know about other components customers are dependent on, and what licenses they make use of, customers can [generate the SBOM of the app](/refguide/sbom-generation/).
 
-The customers can additionally protect their supply chain by [scanning marketplace bundles](/private-mendix-platform/reference-guide/admin/company/#import-content) before importing them from the public Mendix Marketplace.
+The customers can additionally protect their supply chain by [scanning marketplace bundles](/private-mendix-platform/admin-company/marketplace/) before importing them from the public Mendix Marketplace.

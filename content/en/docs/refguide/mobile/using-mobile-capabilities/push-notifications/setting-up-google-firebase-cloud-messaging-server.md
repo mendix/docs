@@ -32,22 +32,17 @@ There are two possible scenarios: you can create a new FCM project, or you can u
 
 ### Migrating a GCM project to FCM
 
-To prevent the degraded reliability of push notifications delivery, you should migrate existing GCM projects to FCM and upgrade credentials if needed.
+To prevent the degraded reliability of push notifications delivery, we recommend you migrate existing GCM projects to FCM and upgrade credentials if needed.
 
 #### Signing into the Developer's Console
 
-Open the [Firebase developer's console](https://console.firebase.google.com/) and sign in with your Google ID.
+Open the [Firebase developer's console](https://console.firebase.google.com/) and sign in with your Google ID. Then, depending on your use case, you can either use Firebase with an existing Google project or create a new FCM project. Documentation for both methods is provided below.
 
 #### Importing the Project
 
-To import your project, do the following:
+To import your project, follow the parts of Google's [Get started using Firebase with an existing Google Cloud project](https://firebase.google.com/docs/projects/use-firebase-with-existing-cloud-project) relevant to your use case.
 
-1. In the Firebase console, select **Import Google Project**. 
-1. Select your GCM project from the list of existing projects, select a region, and click **Add Firebase**:
-
-    {{< figure src="/attachments/howto/mobile/native-mobile/implementation/notifications/setting-up-google-firebase-cloud-messaging-server/Add_Firebase_to_a_Google_Project.png"   width="350"  class="no-border" >}}
-
-With that done, continue with [Configuring APNs Credentials](#configuring) below.
+After you have finished, continue with [Configuring APNs Credentials](#configuring) below.
 
 ### Creating a New FCM Project
 
@@ -59,7 +54,7 @@ Open up the [Firebase developers console](https://console.firebase.google.com/) 
 
 To create a project, do the following:
 
-1. Click **Create new project**.
+1. Click **Add app** and select your app's platforms.
 1. Fill in your application's project name and region. 
 1. Click **Create**"
 

@@ -84,7 +84,7 @@ When testing using the BrowserStack, ATS executes the test against a new VM sess
 
 Those files are always present so you don't have to change the filepath every time.
 
-You can find the BrowserStack test files [here](https://raw.githubusercontent.com/mendix/docs/development/templates/ats-browserstack-test-files.md).
+You can use [these BrowserStack test files](https://raw.githubusercontent.com/mendix/docs/development/source_files/ats-browserstack-test-files.md).
 
 {{% alert color="info" %}}
 These files are possibly outdated and not maintained by Mendix. For the latest version please contact BrowserStack.

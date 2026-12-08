@@ -28,7 +28,7 @@ To open a modal dialog, create a menu item inside the `loaded` event in the main
 In the `menuItemActivated` listener event, call `studioPro.ui.dialogs.showModal(<dialogInfo>, <uiSpec>)` to open a new dialog. The parameters are:
 
 * `<dialogInfo>` – An object containing the `title` of the dialog (shown in the title bar of your dialog in Studio Pro) and the `contentSize` object, where you can provide `height` and `width` dimensions for the dialog.
-* `<uiSpec>` – An object containing two required properties and one optional property:
+* `<uiSpec>` – An object containing two required properties and two optional properties:
 
     * `componentName` – The name of the extension prefixed with `extension/`. For example, `extension/myextension`.
     * `uiEntryPoint` – The name mapped from the `manifest.json` file.
@@ -196,13 +196,11 @@ In the previous example, the `uiEntryPoint` property of the `<uispec>` object ha
       };
     ```
 
-The `dialogId` property is retrieved from the query parameters of the web page. This value is generated when the dialog API is first called. It is then passed back to the web content so the `close` or `closeWithResult` methods can be called successfully. The dialog API needs this ID to close the correct dialog.
+The `dialogId` property is retrieved from the query parameters of the web page. This value is generated when the dialog API is first called. It is then passed back to the web content so the `close`, `closeWithResult`, or `update` methods can be called successfully. The dialog API needs this ID to identify the correct dialog.
 
 This form contains two text boxes for `firstName` and `lastName`. When you submit the form, it closes the dialog and passes the content of the object modified by the form. The form also contains a **Close** button, which calls the `close` method without any extra data, except the required `dialogId`.
 
 After you build and install the extension in Studio Pro, the dialog opens when you click the menu and displays the web content from the `dialog.tsx` file.
-
-To pass data to the dialog, set `queryParams` or `componentInput` in the `<uiSpec>`. The `componentInput` property is only available in Studio Pro 11.18 and above. The `dialogId` is added to the input of the dialog, so you can use it when you call the `close`, `closeWithResult`, and `update` methods. For more information and code samples, see [UI Spec](/apidocs-mxsdk/apidocs/web-extensibility-api-11/uispec/).
 
 ## Modifying a Modal Dialog
 

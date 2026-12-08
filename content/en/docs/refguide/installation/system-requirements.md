@@ -42,7 +42,8 @@ The following frameworks are required. They will be installed automatically by t
     | --- | --- |
     | .NET 8 Desktop Runtime | .NET 10 Desktop Runtime |
 
-* Microsoft Visual C++ 2019 Redistributable Package (x64)
+* Microsoft Visual C++ 2015-2022 Redistributable (x64) for Studio Pro MTS version 11.6 patch versions 14 and above, LTS version 11.12 patch versions 10 and above, and 11.18 and above
+    * For earlier versions of Studio Pro 11, Microsoft Visual C++ 2019 Redistributable Package (x64) is required
 * A Java Developer Kit (JDK) - if not yet installed on your machine, Mendix will install Eclipse Temurin (x64 or ARM64) - see [Java](#java) for the exact version required.
 * Gradle version 9.1 or above - if Gradle is not yet installed on your machine, Mendix will install Gradle version 9.5.1
     * For Studio Pro 11.13 and below, Gradle version 8.5 or above is required
@@ -59,6 +60,7 @@ When you are running Studio Pro on a Parallels virtual machine on an ARM64 devic
     | --- | --- |
     | .NET 8 Desktop Runtime | .NET 10 Desktop Runtime |
 
+* Microsoft Visual C++ Redistributable (ARM64) – installed together with the x64 version listed above
 * Microsoft Edge WebView2 Evergreen Runtime (ARM64)
 
 {{% alert color="info" %}}

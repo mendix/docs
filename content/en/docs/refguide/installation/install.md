@@ -60,7 +60,7 @@ The prerequisites are the following:
     | --- | --- |
     | [JDK 21](https://adoptium.net/temurin/releases/?version=21)| [JDK 25](https://adoptium.net/temurin/releases/?version=25)  |
 
-* [Microsoft Visual C++ Redistributable for Visual Studio 2015-2022 (x64)](https://aka.ms/vs/16/release/vc_redist.x64.exe)
+* [Microsoft Visual C++ Redistributable for Visual Studio 2015-2022 (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) – on ARM64, this package also installs the ARM64 version
 * [Mendix Native Mobile Builder one-click Installer](https://appdev-mx-cdn.s3.amazonaws.com/native-builders/latest.exe)
 * [Git for Windows (x64)](https://git-scm.com/download/win) 
 
@@ -113,9 +113,10 @@ It is possible to prepare the prerequisite installers beforehand so the setup pr
       * For Studio Pro versions 11.14 and above, rename the Java Development Kit 25 *msi*
          * On x64, rename *OpenJDK25U-jdk_x64_windows_hotspot_25.0.5_8.msi* to *adoptiumjdk_25_x64.msi*
          * On ARM64, rename *microsoft-jdk-25.0.5.0.2-windows-aarch64.msi* to *microsoftjdk_25_arm64.msi*
-   3. Visual C++ Redistributable for Visual Studio 2022 (x64)
-      * Rename the executable 
-        * For example, *VC_redist.x64.exe* to *vcredist_x64.exe*
+   3. Visual C++ Redistributable for Visual Studio 2015-2022 (x64)
+      * For Studio Pro versions 11.0.0 through 11.6.2, rename *VC_redist.x64.exe* to *vcredist2019_x64.exe*
+      * For Studio Pro versions 11.6.3 and above, rename *VC_redist.x64.exe* to *vcredist_x64.exe*
+      * On ARM64, use the same x64 package, as it also installs the ARM64 version
    4. Mendix Native Mobile Builder one-click installer
       * Rename the *latest.exe* executable to *mendix_native_mobile_builder.exe*
    5. Git for Windows (x64)

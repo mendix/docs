@@ -35,12 +35,12 @@ To fix this issue, do the following:
 
 ## Changes
 
-* We added App Transport Security exceptions for iOS apps that use an HTTP Runtime URL, in preparation for iOS 27 requirements.
+* We added app transport security (ATS) exceptions for iOS apps that use an HTTP Runtime URL (in preparation for iOS 27 requirements).
 
 ## Fixes
 
 * We removed unnecessary React Native push notification entries that were added during `npm run configure`.
-* We fixed the URL of the release notes docs page that the Native Mobile Builder links to.
+* We corrected the URL of the release notes documentation page that the Native Mobile Builder links to.
 
 ## Release 1.0.147 {#10147}
 

@@ -73,4 +73,6 @@ Typically, when a user visits or logs into a web app, the Mendix Runtime creates
 
 Session management in offline-first apps uses the same system mentioned above, but this introduces some challenges. Offline-first apps perform few requests to Mendix Runtime, because these apps work mostly with the local database. This causes the session on the runtime to expire while the user is still using the app. Mendix has employed solutions that differ per app type (native or PWA) to overcome this situation. 
 
+For more information, see [Session Management](/refguide/session-management/).
+
 ## Documents in This Category

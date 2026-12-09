@@ -12,9 +12,9 @@ numberless_headings: true
 **Release date: December 1, 2026**
 
 {{% alert color="warning" %}}
-This is a major release with breaking changes. Review the changes before you upgrade.
+This is a major release with breaking changes. If you use version 1.0.5 or below, Mendix recommends that you upgrade to version 2.0.0. Review the changes before you upgrade.
 
-Version 2.0.1 will bring Chromium and Node.js updates that fix security vulnerabilities. Mendix recommends that you upgrade to version 2.0.1 when it is available.
+Version 2.0.1 will bring Chromium and Node.js updates that fix security vulnerabilities. Mendix recommends that you upgrade to version 2.0.1 as soon as it is available.
 {{% /alert %}}
 
 ### Fixes

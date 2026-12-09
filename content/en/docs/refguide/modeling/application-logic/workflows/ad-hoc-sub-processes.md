@@ -13,7 +13,7 @@ To use them, enable the **Enable the ad-hoc sub-process in the workflow editor (
 
 ## Introduction
 
-An ad-hoc sub-process is a sub-process whose activities can run in any order, as often as needed, or not at all. Activities that depend on each other can be connected with a sequence flow. When one completes, the next starts automatically. Such a chain of connected activities is called a flow. You start an activity by calling the **Activate ad-hoc sub-process activity** from a microflow.
+An ad-hoc sub-process is a sub-process whose activities can run in any order, as often as needed, or not at all. Activities that depend on each other can be connected with a sequence flow. When one completes, the next starts automatically. Such a chain of connected activities is called a flow. You start an activity by calling the [Activate ad-hoc sub-process activity](/refguide/activate-ad-hoc-sub-process-activity/) from a microflow.
 
 {{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/ad-hoc-sub-process-example.png" alt="Ad-hoc sub-process example showing a Change request review workflow with four independent flows" >}}
 
@@ -28,37 +28,19 @@ Ad-hoc sub-processes are particularly useful in the following scenarios:
 ### When Not to Use {#when-not-to-use}
 
 * **All steps must always run** – If every branch must execute automatically and in parallel, use a parallel split instead.
-* **Work starts in response to an event** – If activities must start when a notification arrives or a timer elapses, use an event sub-process instead.
+* **Work starts from an event at any point in the workflow** – If activities must be triggered by an event, such as a notification or a timer, for as long as the workflow runs, use an [event sub-process](/refguide/workflow-event-sub-processes/) instead.
 * **The workflow engine selects the path** – If the workflow should follow one path based on a data condition, use a decision instead.
 * **Steps run in a fixed order** – If the order of execution is predetermined, a standard sequence flow is simpler and clearer.
 
-#### Ad-Hoc Sub-Processes Compared to Event Sub-Processes {#compared-to-event-sub-processes}
-
-Both elements group activities in a sub-process, and both use the same system entities. They differ in how their work starts and how they affect the rest of the workflow. The table below compares an ad-hoc sub-process with an [event sub-process](/refguide/workflow-event-sub-processes/):
-
-| Aspect | Event Sub-Process | Ad-Hoc Sub-Process |
-| --- | --- | --- |
-| Position | Next to the main process, outside its sequence flow | An activity in a sequence flow, for example on the main path, in a parallel split path, in a boundary event path, or in an event sub-process |
-| Start | An event: a [Notify workflow](/refguide/notify-workflow/) microflow activity or a timer | An explicit choice: an [Activate ad-hoc sub-process activity](/refguide/activate-ad-hoc-sub-process-activity/) microflow activity, which activates the first activity of one flow per call |
-| Content | One flow that begins with its start event | One or more independent flows |
-| Concurrency | One active instance per event sub-process | Activities in different flows run in parallel; an activity cannot be activated again while its flow is still running |
-| Completion | The flow reaches its end event | The completion condition evaluates to `true` after a flow ends; running flows are aborted |
-| Effect on the workflow | An interrupting event sub-process cancels the main process; a non-interrupting one runs in parallel with it | The workflow waits at the ad-hoc sub-process until it completes |
-| Jumps | Within the same event sub-process | Within the same flow |
-
 ### How Ad-Hoc Sub-Processes Work {#how-it-works}
 
-When a workflow instance reaches an ad-hoc sub-process, the following lifecycle applies:
+When a workflow reaches an ad-hoc sub-process, no activity starts on its own. While the ad-hoc sub-process is in progress, activities can be [activated](#activate-activities) from a microflow by using the **Activate ad-hoc sub-process activity**. In a flow of connected activities, only the first activity can be activated. The activities after it are activated automatically when the workflow reaches them. Activities in different flows run in parallel. After a flow finishes, its first activity can be activated again.
 
-* No activity starts automatically; the sub-process waits for activation.
-* You activate the first activity of a flow by calling the **Activate ad-hoc sub-process activity** from a microflow. Only the first activity of a flow can be activated this way.
-* The activities connected after an activated activity are activated automatically when the workflow reaches them, until the last activity of the flow finishes.
-* Activities in different flows run in parallel.
-* An activity cannot be activated again while its flow is still running. After the last activity of the flow finishes, the first activity can be activated again.
-* The **Completion condition** is evaluated after the last activity of a flow finishes. If a flow contains a parallel split, the condition is evaluated only after its paths merge and the last activity of the flow finishes.
-* If the completion condition evaluates to `true`, the activities that are still running in other flows are aborted and the workflow moves to the next element.
-* If the completion condition evaluates to `false`, the sub-process waits for the next flow to finish.
-* If the completion condition evaluates to an empty value or throws an error, the sub-process and the workflow enter a **Failed** state. After the issue is resolved, **Retry** evaluates the condition again.
+The [completion condition](#completion-condition) is evaluated only when a flow finishes. The result determines what happens next:
+
+* `true` – All activities that are still running in other flows are aborted, and the workflow continues with the next element.
+* `false` – The sub-process waits for the next flow to finish.
+* Empty or error – The ad-hoc sub-process and the workflow instance enter the **Failed** state. When the workflow instance is retried after the issue is resolved, the condition is evaluated again.
 
 ## Getting Started {#getting-started}
 
@@ -66,9 +48,9 @@ To use an ad-hoc sub-process in a workflow, do the following:
 
 1. [Enable ad-hoc sub-processes](#enable) in the **Preferences** dialog box.
 2. [Add an ad-hoc sub-process](#add-ad-hoc-sub-process) to the workflow.
-3. [Add activities](#add-activities) to the ad-hoc sub-process. Each activity that you drop on the ad-hoc sub-process starts a new flow.
+3. [Add activities](#add-activities) to the ad-hoc sub-process, so that they can be activated in the app.
 4. [Configure the completion condition](#completion-condition) that determines when the ad-hoc sub-process is complete.
-5. [Activate activities](#activate-activities) at runtime from a microflow.
+5. [Activate activities](#activate-activities) by using the [Activate ad-hoc sub-process activity](/refguide/activate-ad-hoc-sub-process-activity/) in a microflow.
 
 ### Enabling Ad-Hoc Sub-Processes {#enable}
 
@@ -113,27 +95,18 @@ A flow is removed automatically when it no longer contains any activities, or wh
 
 #### Restrictions {#restrictions}
 
-The following restrictions apply when modeling an ad-hoc sub-process. Studio Pro prevents or reports consistency errors or warnings when these rules are violated.
+{{% alert color="warning" %}}
+In this beta release, boundary events are not supported on the ad-hoc sub-process or on activities inside it.
+{{% /alert %}}
+
+Studio Pro prevents changes that break the following rules, or shows a consistency error:
+
+* An ad-hoc sub-process cannot contain another ad-hoc sub-process, an [event sub-process](/refguide/workflow-event-sub-processes/), or an [end event](/refguide/end-event-in-workflows/).
+* A flow cannot start with a **Jump** activity.
+* A flow cannot end with a **Jump** activity or with an activity that has multiple outcomes.
+* An outcome can end with a **Jump** activity, as long as at least one other outcome continues to another activity.
 
 {{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/consistency-errors.png" alt="Errors pane showing a consistency error for an ad-hoc sub-process flow that ends with a Decision activity" >}}
-
-The following elements cannot be placed inside an ad-hoc sub-process:
-
-* Another **Ad-hoc sub-process**
-* An [event sub-process](/refguide/workflow-event-sub-processes/) – Unlike BPMN, Mendix workflows do not support an event sub-process inside an ad-hoc sub-process. You can, however, place an ad-hoc sub-process inside an event sub-process.
-* An [end event](/refguide/end-event-in-workflows/)
-* Activities that have boundary events
-
-The following rules apply to the ad-hoc sub-process and its flows:
-
-* An ad-hoc sub-process must have at least one flow: "At least one flow is required for this 'Ad-hoc sub-process' activity."
-* Each flow must contain at least one activity: "Each flow of this 'Ad-hoc sub-process' activity should contain at least one activity."
-* A flow cannot start with a **Jump** activity: "A flow of an 'Ad-hoc sub-process' activity cannot start with a 'Jump' activity."
-* A flow cannot consist of only **Jump** activities: "A flow of an 'Ad-hoc sub-process' activity cannot consist of only a 'Jump' activity, because it does not perform any work."
-* The last of the connected activities must be an activity with a single outcome. It cannot be a **Jump** activity.
-* The last of the connected activities cannot be an activity that has multiple outcomes or paths: "A flow of an 'Ad-hoc sub-process' activity cannot end with a 'Decision' activity that has multiple outcomes or paths. Add an activity after it to merge them."
-* In an activity that has multiple outcomes or paths, some outcomes can end with a **Jump** activity, but at least one outcome must end with another activity, so that the workflow can continue to the next connected activity. For example, if a user task has three outcomes, two of them can end with a **Jump** activity.
-* Boundary events are not supported on the ad-hoc sub-process itself or on activities inside it.
 
 The following example is supported: two of the three outcomes of the user task end with a **Jump** activity, and the third outcome continues to the next activity, which has a single outcome:
 
@@ -145,7 +118,7 @@ The following example is not supported: all outcomes of the user task end with a
 
 ### Configuring the Completion Condition {#completion-condition}
 
-The **Completion condition** is a required Boolean expression. The workflow engine evaluates it after each flow finishes to determine whether the sub-process is complete.
+The **Completion condition** is a required property of the ad-hoc sub-process. It is a Boolean expression that decides when the ad-hoc sub-process completes.
 
 {{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/completion-condition.png" alt="Properties pane showing the Caption and Completion condition fields with an example expression" >}}
 
@@ -153,47 +126,53 @@ Inside the expression, you can reference `$WorkflowContext` and `$Workflow`. For
 
 `$WorkflowContext/IsReviewClosed`
 
-The completion condition is evaluated only when a flow ends. If the condition is always `true`, the sub-process completes when the first flow that you activate ends, and the activities that are still running in other flows are aborted. If the condition is always `false`, the sub-process cannot complete on its own; it can only be ended by an interrupting event or by using **Jump to**.
+#### How the Condition Is Evaluated {#condition-evaluated}
+
+The condition is evaluated each time a flow finishes:
+
+* `true` – The ad-hoc sub-process completes, and all running activities are aborted, including open user tasks.
+* `false` – The ad-hoc sub-process waits for the next flow to finish.
+
+If the condition is always `false`, the ad-hoc sub-process can only end through an interrupting event or **Jump to**.
+
+{{% alert color="warning" %}}
+At least one activity must be activated and its flow must finish before the ad-hoc sub-process can complete, even if the condition is already `true`.
+{{% /alert %}}
 
 ### Activating Activities {#activate-activities}
 
-You can activate an activity at any time while the ad-hoc sub-process is active. To do so, call the [Activate ad-hoc sub-process activity](/refguide/activate-ad-hoc-sub-process-activity/) microflow activity with the first activity of a flow as its **Target**. The activities connected after it are activated automatically when the workflow reaches them. The microflow activity returns `true` when the activity is activated; for all results, see the [Execution Behavior](/refguide/activate-ad-hoc-sub-process-activity/#execution-behavior) section in *Activate Ad-Hoc Sub-Process Activity*.
+While the ad-hoc sub-process is in progress, activities can be activated at any time by using the [Activate ad-hoc sub-process activity](/refguide/activate-ad-hoc-sub-process-activity/) microflow activity. If activities are connected, only the first one can be selected. The others are activated automatically when the workflow reaches them.
 
-If an activity cannot be activated, for example because its flow is still running, the microflow activity returns `false`. No message is shown to the end user automatically in this case. Handle the `false` result in your microflow, for example by showing a message or logging it.
+Note the following:
 
-A [Wait for notification](/refguide/wait-for-notification/) activity in an ad-hoc sub-process starts waiting for a notification only after it is activated, or after the workflow reaches it from a preceding activity. Until then, a [Notify workflow](/refguide/notify-workflow/) activity that targets it returns `false`. If a Wait for notification activity is a first activity, activate it first, and then notify it.
+* An activity can be activated again only after its flow finishes.
+* If a flow starts with a timer event, a notification event, or a [Wait for notification](/refguide/wait-for-notification/) activity, the timer does not start, and no notifications are received until it is activated.
+
+If an activity cannot be activated, for example because its flow is still running, the microflow activity returns `false`. The end user is not notified. To show a message, add a [Show message](/refguide/show-message/) activity for the `false` result. For all results, see the [Execution Behavior](/refguide/activate-ad-hoc-sub-process-activity/#execution-behavior) section in *Activate Ad-Hoc Sub-Process Activity*.
 
 #### Creating a Microflow That Activates an Activity {#create-activation-microflow}
 
 The following steps describe how to build a microflow that activates the first activity of a flow in an ad-hoc sub-process:
 
-1. Create a microflow and add a parameter of the workflow context entity (for example, `ChangeRequest`).
-2. Add a [Retrieve workflows](/refguide/retrieve-workflows/) activity. Set its **Workflow context** to the context parameter. The activity returns a list of `System.Workflow` instances associated with that object.
-3. Add a [List operation](/refguide/list-operation/) and select the **Head** operation to retrieve the first `System.Workflow` object from the list.
-4. From the **Workflow Activities** section in the **Toolbox**, add an [Activate ad-hoc sub-process activity](/refguide/activate-ad-hoc-sub-process-activity/).
-5. Set **Workflow object** to the `System.Workflow` object from step 3.
-6. Set **Target** to the activity you want to activate. Only the first activity of a flow can be selected.
-7. Use the `IsActivityActivated` output variable to handle the result — for example, show a message if the activity could not be activated because its flow is still running.
+1. Create a microflow that gets the workflow instance (`System.Workflow`), either as a parameter or by retrieving it from the workflow context object with a [Retrieve workflows](/refguide/retrieve-workflows/) activity.
+2. From the **Workflow Activities** section in the **Toolbox**, add an [Activate ad-hoc sub-process activity](/refguide/activate-ad-hoc-sub-process-activity/).
+3. Set **Workflow object** to the `System.Workflow` object from step 1.
+4. Set **Target** to the activity you want to activate. Only the first activity of a flow can be selected.
+5. Use the `IsActivityActivated` output variable to handle the result, for example with a [Show message](/refguide/show-message/) activity if the activity could not be activated.
 
 {{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/activate-microflow.png" alt="Microflow with an Activate ad-hoc sub-process activity that has a workflow object and the first activity of a flow as its target" >}}
 
-#### Examples {#examples}
+#### Calling the Activation Microflow {#examples}
 
-You can call the activation microflow from anywhere in your app, for example from a button on a page. The following examples show two common entry points.
+You can call the activation microflow from anywhere in your app, such as a button on a page, an event handler, or a scheduled event.
 
-##### App Page {#app-page-example}
-
-A coordinator manages a change request review from one overview page of the change request. The page has a button for each activity that can be activated, such as **Request Security Review** or **Request Legal Review**, and each button calls an activation microflow. During the review, the coordinator returns to the same page to activate additional activities, such as **Request Second Opinion**. When the review is done, the coordinator selects **Close Review**, which activates an activity that sets `IsReviewClosed` to `true`, and the workflow continues to **Decide on change request**.
+A common practice is an overview page, such as a change request overview page, with a button for each activity that can be activated. Each button calls an activation microflow and passes the change request as a parameter. Because the **Target** is set in the microflow, you need one microflow for each activity. These activities do not appear in a task inbox, so make sure that end users can find the overview page, for example from the navigation menu.
 
 {{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/app-page-pattern.png" alt="Change request overview page with buttons that each call a microflow to activate an activity of the ad-hoc sub-process" >}}
 
-This approach works well when any case worker can activate activities at any time while the ad-hoc sub-process is active. Because activities do not start on their own, the user tasks in a flow are not created until someone activates the first activity of that flow and the workflow reaches them. Until then, these tasks do not appear in any task inbox and have no due date.
+In the change request example, the coordinator selects **Request Security Review** or **Request Legal Review** to start the reviews that are needed, and can return later to request more. When no more work is needed, the coordinator selects **Close Review**. This activates an activity that sets `IsReviewClosed` to `true`, so the ad-hoc sub-process completes and the workflow continues to **Decide on change request**.
 
-##### User Task Page {#user-task-page-example}
-
-You can also place the activation button on the page of a user task in another flow of the same ad-hoc sub-process. For example, a reviewer who works on the legal review can request an additional security review from the task page.
-
-This only works while a user task is open. If all flows have ended and the completion condition is still `false`, no task page is left to activate the next activity from. In that case, provide another entry point, such as the [app page](#app-page-example).
+You can also add activation buttons to a user task page in the same ad-hoc sub-process, for example a **Request Security Review** button on the legal review task page.
 
 ## Lifecycle {#lifecycle}
 
@@ -223,28 +202,26 @@ Ad-hoc sub-processes have specific restrictions regarding the [Jump activity](/r
 
 The following rules apply to the **Jump** activity in the workflow editor:
 
-* Into, out of, and between flows – It is not possible to jump into a flow of an ad-hoc sub-process from outside, out of a flow, or between the flows of the same ad-hoc sub-process. For a jump between flows, Studio Pro reports: "It is not possible to jump between the flows of an 'Ad-hoc sub-process' activity." For a jump into or out of a flow, Studio Pro reports that it is not possible to jump into or out of an ad-hoc sub-process path.
-* Between connected activities – Jumps between activities that are connected to each other are permitted, but a **Jump** activity cannot be the last of the connected activities. In an activity that has multiple outcomes, at least one outcome must not end with a **Jump** activity.
-* To the ad-hoc sub-process – A **Jump** activity on the path that contains the ad-hoc sub-process can target the ad-hoc sub-process itself. An activity inside a flow cannot target its own ad-hoc sub-process.
+* A **Jump** activity inside a flow can only target activities in the same flow. You cannot jump into, out of, or between flows. For a jump between flows, Studio Pro reports: "It is not possible to jump between the flows of an 'Ad-hoc sub-process' activity." For a jump into or out of a flow, Studio Pro reports: "It is not possible to jump into or out of a Ad-hoc sub-process path."
+* The ad-hoc sub-process itself is a valid jump target, like any other activity on its path.
+* For where a **Jump** activity can be placed inside a flow, see [Restrictions](#restrictions).
 
 The following rules apply when you use **Jump to** on a running workflow instance:
 
-* For an activity inside a flow, the jump targets are the other activities of the same flow and **End of flow in {caption}**, where {caption} is the caption of the ad-hoc sub-process.
-* Jumping to **End of flow in {caption}** ends the flow without evaluating the completion condition. The ad-hoc sub-process keeps waiting.
-* The ad-hoc sub-process activity itself can be a jump source only when none of its flows has a running activity. Jumping away from it aborts the ad-hoc sub-process instance.
-* An activity on the path that contains the ad-hoc sub-process can jump to the ad-hoc sub-process. The ad-hoc sub-process then waits for activities to be activated.
+* For an activity inside a flow, you can jump to another activity in the same flow, or to **End of flow in {caption}**, where {caption} is the caption of the ad-hoc sub-process. Jumping to **End of flow in {caption}** ends that flow without evaluating the completion condition. The ad-hoc sub-process continues: other flows keep running, and activities can still be activated.
+* You can jump away from the ad-hoc sub-process only when none of its flows has a running activity. This aborts the ad-hoc sub-process instance.
+* You can jump to the ad-hoc sub-process from its path.
+* If the completion condition failed, you can jump from the ad-hoc sub-process to itself, but only when none of its flows has a running activity. Unlike **Retry**, this does not evaluate the condition again. Instead, it resets the **Failed** state, and the ad-hoc sub-process continues.
 
 {{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/jump-to-options.png" alt="Jump to page showing an activity inside a flow with the other activities of the flow and End of flow as jump targets" >}}
 
 ## Versioning {#versioning}
 
-When you deploy a new version of a workflow that contains an ad-hoc sub-process, running workflow instances are upgraded as described in [Workflow Versioning and Conflict Mitigation](/refguide/workflow-versioning/). The following rules apply to ad-hoc sub-processes:
+Ad-hoc sub-processes follow the rules in [Workflow Versioning and Conflict Mitigation](/refguide/workflow-versioning/). The following behavior is specific to ad-hoc sub-processes:
 
-* The first activity of a flow that you add to an ad-hoc sub-process can be activated in workflow instances that are already waiting at that ad-hoc sub-process.
-* An activity that you add to a running flow becomes part of the same ad-hoc sub-process instance.
-* If you remove a flow that has a running activity, the workflow instance becomes **Incompatible**. To resolve the conflict, use [Jump to](/refguide/jump-to/) to move the activity to **End of flow in {caption}**, where {caption} is the caption of the ad-hoc sub-process.
-
-If you change the completion condition, the new condition is used the next time a flow ends in an upgraded workflow instance.
+* **New activities** – If a new activity is the first activity of a flow, it can be activated right away in running workflow instances that are already at the ad-hoc sub-process.
+* **Resolving conflicts** – If a workflow instance becomes **Incompatible** because of a change inside a flow, you can also use [Jump to](/refguide/jump-to/) to move the activity to **End of flow in {caption}**, where {caption} is the caption of the ad-hoc sub-process.
+* **Changed completion condition** – The new condition is used the next time a flow finishes.
 
 ## Domain Model Structure {#domain-model}
 

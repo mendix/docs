@@ -31,12 +31,10 @@ The table below describes how the Workflow Engine responds when an **Activate ad
 | Workflow/Element State | Action Result | System Behavior |
 | --- | --- | --- |
 | Aborted or Completed | Error | The activation fails because the workflow is in an incorrect state. |
-| Ad-hoc sub-process not active | False | The ad-hoc sub-process is not waiting. This occurs when the workflow has not yet reached the sub-process, when the sub-process has already completed or moved on after a jump, or when the sub-process failed because its completion condition could not be evaluated. |
-| Flow of the target activity still running | False | The target activity is not activated again while an activity of its flow is running. |
-| Ad-hoc sub-process active, flow of the target activity not running | True | The target activity starts. The activities connected after it are activated when the workflow reaches them. |
-| Failed because of an error outside the ad-hoc sub-process | True | The target activity starts when the workflow is retried. |
-| Failed because of an error inside a flow — flow of the target activity not running | True | The target activity starts when the workflow is retried. |
-| Paused or Incompatible | True | The target activity starts after the workflow is unpaused or the conflict is resolved. |
+| Ad-hoc sub-process not in progress | False | The ad-hoc sub-process is not waiting. This occurs when the workflow has not yet reached the sub-process, when the sub-process has already completed or moved on after a jump, or when the sub-process failed because its completion condition could not be evaluated. |
+| Target activity or activities in its flow (In Progress) | False | The target activity is not activated again while it or an activity in its flow is in progress. |
+| Target activity or activities in its flow (Not In Progress) | True | If the ad-hoc sub-process is in progress, the target activity is activated. The activities connected after it are activated when the workflow reaches them. |
+| Workflow Failed, Paused, or Incompatible | True | The target activity starts when the workflow is retried, unpaused, or the conflict is resolved. |
 | Target not found in the current workflow definition | Error | A technical error is raised. |
 
 ## Properties
@@ -82,11 +80,11 @@ For the full list of return values, see [Execution Behavior](#execution-behavior
 
 The following consistency errors can occur when you configure this activity:
 
-* "The 'Workflow' property is required." — The **Workflow object** field is empty. Select the `System.Workflow` instance for the workflow that contains the ad-hoc sub-process.
-* "Workflow variable should be of type 'System.Workflow'." — The selected **Workflow object** is not of type `System.Workflow`. Use the [Retrieve workflows](/refguide/retrieve-workflows/) activity to obtain the correct object.
-* "A target activity must be selected." — The **Target** field is empty. Select the first activity of a flow in an ad-hoc sub-process.
-* "The target must be inside an ad-hoc sub-process." — The selected target activity is not inside an ad-hoc sub-process. Select an activity that is the first activity of a flow in an ad-hoc sub-process.
-* "The target must be the first activity of an ad-hoc sub-process." — The selected target activity is not the first activity of a flow. Select the first activity of the flow you want to activate.
+* "The 'Workflow' property is required." – The **Workflow object** field is empty. Select the `System.Workflow` instance for the workflow that contains the ad-hoc sub-process.
+* "Workflow variable should be of type 'System.Workflow'." – The selected **Workflow object** is not of type `System.Workflow`. Use the [Retrieve workflows](/refguide/retrieve-workflows/) activity to obtain the correct object.
+* "A target activity must be selected." – The **Target** field is empty. Select the first activity of a flow in an ad-hoc sub-process.
+* "The target must be inside an ad-hoc sub-process." – The selected target activity is not inside an ad-hoc sub-process. Select an activity that is the first activity of a flow in an ad-hoc sub-process.
+* "The target must be the first activity of an ad-hoc sub-process." – The selected target activity is not the first activity of a flow. Select the first activity of the flow you want to activate.
 
 ## Common Section {#common}
 

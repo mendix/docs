@@ -5,6 +5,12 @@ weight: 90
 description: "Native Template 17"
 ---
 
+## 17.4.3
+
+**Release date: Dec 9, 2026**
+
+- We fixed an issue on iOS where a deep link that cold started the app was not delivered to React Native, causing `Linking.getInitialURL()` to return `null`.
+
 ## 17.4.2
 
 **Release date: Aug 24, 2026**

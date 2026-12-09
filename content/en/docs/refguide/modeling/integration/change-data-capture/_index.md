@@ -113,7 +113,7 @@ For an unauthenticated plaintext connection, leave the credentials empty and rem
 This section only applies to apps that run in a multi-instance setup, which means more than one instance of the same app. If your app runs a single instance, do not change these settings.
 {{% /alert %}}
 
-In a horizontally scaled deployment, multiple app instances could publish the same CDC events to the same Kafka topics, resulting in duplicates. CDC active-producer election prevents this by selecting a single Mendix app instance to publish events at a time. It does not select the Kafka broker that leads a partition.
+In a horizontally scaled deployment, multiple app instances can publish the same CDC events to the same Kafka topics at the same time, which produces duplicates. CDC active-producer election prevents this by selecting a single Mendix app instance to publish events at a time. Duplicates can still occur after a failure. For more information, see the [Delivery Guarantees](#delivery-guarantees) section below. Active-producer election does not select the Kafka broker that leads a partition.
 
 Active-producer election requires all three of the following runtime settings:
 
@@ -129,9 +129,9 @@ With these settings, each instance joins the same Kafka [consumer group](/refgui
 
 If the active instance stops sending heartbeats (for example, because it crashed or was scaled down), Kafka triggers a rebalance and assigns the partition to another instance, which then starts producing. Before relinquishing the partition, the departing instance drains any in-flight events to prevent gaps.
 
-The `EventBroker.CdcProducerTransactionId` setting makes the active producer publish events in [Kafka transactions](/refguide/kafka-concepts/#kafka-transaction), so your Kafka broker must support transactions. For more information, see the [Delivery Guarantees](#delivery-guarantees) section below.
+When all three settings are set, the active producer publishes events in [Kafka transactions](/refguide/kafka-concepts/#kafka-transaction). With your own Kafka cluster (BYOK), the cluster must support transactions. For more information, see the [Delivery Guarantees](#delivery-guarantees) section below.
 
-If any of these settings are missing, the election does not run and each instance publishes, so consumers receive duplicate events. If some but not all settings are configured, the runtime logs the missing settings at debug level.
+If any of these settings are missing, the election does not run and each instance publishes events, so more than one instance can publish the same event. If some but not all settings are configured, the Runtime logs the missing settings at debug level.
 
 #### Example for BYOK {#active-producer-election-example}
 
@@ -199,16 +199,18 @@ For details on setting up a BYOK cluster with the Mendix Event Broker, see [Mend
 
 CDC delivers each change event at least once. Consumers can receive the same event more than once, so design them to handle duplicates. A repeated event has the same message key and the same `sequence` value in its `source` block. For example, skip an event when you have already processed that combination. For more information, see the [Message Format](#message-format) section above.
 
-The Runtime marks CDC events as processed only after Kafka accepts them. If an instance stops before it marks the events, the Runtime publishes them again after a restart or a takeover.
+The Runtime stores CDC events in the app database until it marks them as processed. It marks them only after Kafka accepts them. If an instance stops before it marks the events, the Runtime publishes them again after a restart or a takeover.
 
 How the Runtime publishes events depends on whether [active-producer election](#active-producer-election) is configured:
 
-* With all three election settings – the active producer publishes each [group of CDC events](/refguide/kafka-concepts/#cdc-event-groups) in one Kafka transaction. If publishing succeeds, the Runtime commits the transaction. If publishing fails, the Runtime aborts the transaction and publishes the group again on the next poll. By default, Kafka consumers also read events from aborted transactions. To skip these events, set the consumer [isolation level](/refguide/kafka-concepts/#isolation-level) to `read_committed`. When another instance takes over, Kafka blocks the previous active producer, so it can no longer publish events.
-* Without all three election settings – the Runtime publishes events without transactions. If publishing a group fails, some of its events can already be in Kafka. On the next poll, the Runtime publishes the whole group again, so consumers receive those events twice. In a multi-instance setup, every instance also publishes each event.
+* With all three election settings – the active producer publishes each [group of CDC events](/refguide/kafka-concepts/#cdc-event-groups) in one Kafka transaction. If publishing succeeds, the Runtime commits the transaction. If publishing fails, the Runtime aborts the transaction, or closes the producer when it cannot abort. On the next poll, the Runtime publishes the group again. When another instance takes over, Kafka blocks the previous active producer, so it can no longer commit transactions.
+* Without all three election settings – the Runtime publishes events without transactions. If publishing a group fails, some of its events can already be in Kafka. On the next poll, the Runtime publishes the whole group again, so consumers receive those events twice. In a multi-instance setup, more than one instance can also publish the same event.
+
+With transactions, your consumers can still read the events of an aborted transaction, depending on the default [isolation level](/refguide/kafka-concepts/#isolation-level) of the consumer client. To skip these events, set the isolation level to `read_committed`. This setting does not remove all duplicates, so your consumers must still handle them.
 
 Kafka transactions require support from your broker. If you use Azure Event Hubs as your own Kafka cluster (BYOK), only the Premium and Dedicated tiers support Kafka transactions, and this support is in public preview. For more information, see [Transactions for Apache Kafka in Event Hubs](https://learn.microsoft.com/en-us/azure/event-hubs/apache-kafka-transactions).
 
-Active-producer election is not available on the Azure Event Hubs Standard tier. If you set the election settings on the Standard tier, the active producer cannot start a transaction and does not publish events. The Runtime logs the error `Could not find a coordinator with type TRANSACTION`. On the Standard tier, run a single instance of the app and do not set the election settings.
+Active-producer election is not available on the Azure Event Hubs Standard tier. If you set the election settings on the Standard tier, the active producer cannot start a transaction and does not publish events. The Runtime logs an error that contains `Could not find a coordinator with type TRANSACTION`. The Runtime keeps the unpublished events in the app database. It publishes them after you remove the election settings and restart the app. On the Standard tier, run a single instance of the app and do not set the election settings.
 
 ## Tracing {#tracing}
 

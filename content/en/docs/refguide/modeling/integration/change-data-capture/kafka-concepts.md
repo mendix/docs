@@ -49,7 +49,7 @@ A Kafka consumer is a client that reads records from Kafka. Consumers that share
 
 ### Isolation Level {#isolation-level}
 
-The [isolation level](https://kafka.apache.org/44/configuration/consumer-configs/#consumerconfigs_isolation.level) controls whether a consumer reads records from aborted [transactions](#kafka-transaction). With `read_uncommitted`, the consumer reads all records. With `read_committed`, the consumer skips records from aborted transactions. The default depends on the Kafka client. For example, the Java client uses `read_uncommitted` by default.
+The [isolation level](https://kafka.apache.org/44/configuration/consumer-configs/#consumerconfigs_isolation.level) controls whether a consumer reads records from aborted [transactions](#kafka-transaction). With `read_uncommitted`, the consumer reads all records. With `read_committed`, the consumer skips records from aborted transactions, and it waits for open transactions to finish before it reads their records. The default depends on the Kafka client. For example, the Java client uses `read_uncommitted` by default.
 
 ## Terms in the CDC Guide
 

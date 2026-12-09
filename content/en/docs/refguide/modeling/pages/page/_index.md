@@ -128,6 +128,25 @@ You can cut/copy/paste elements on a page to different apps in Studio Pro if the
 
 To delete an element from a page, select this element and press <kbd>Delete</kbd> or right-click an element and select **Delete** in a drop-down menu. 
 
+### Editing Elements with Maia {#edit-with-maia}
+
+Starting with Mendix 11.18, you can ask [Maia](/refguide/mendix-ai-assistance/) to make changes to a specific widget directly from the page editor. You do not have to specify the exact widget on which page you mean, allowing you to focus on describing the changes you want. To edit a widget with Maia:
+
+1. Hover over a widget or select one. A Maia button appears next to the name of the widget.
+2. Clicking the Maia button opens a prompt box with the text *What do you want to change?*
+3. Describe the change you want to make. For example, *make this field required* or *change the caption to Save and close*.
+4. Press <kbd>Enter</kbd> or click the send button.
+
+After you send the requests the prompt box closes and the **Maia** pane opens, if it wasn't already open, and Maia receives the name of the page, the page of the widget and your request. For example, if you type *make this field required* for a text box, the full prompt received by Maia could be *On Page MyFirstModule.Home, for the TextBox 'textBox1': make this field required*.
+
+Maia makes the change in the same way as for any other request you type in the **Maia** pane. Maia's answer, and any follow-up questions, appear in the **Maia** pane like normal.
+
+To close the prompt box without sending a request, press <kbd>Esc</kbd>, click anywhere outside the prompt box, or select another element.
+
+The Maia button is only shown for widgets. It is not shown for the page itself or for the areas of a layout. It's also not shown for parts of a widget, such as Layout Grid rows or columns.
+
+This feature is enabled by default. You can disable it via **Edit** > **Preferences** > **Maia** > **Generative AI** > **Show a Maia button to edit the hovered or selected widget in the page editor**. The Maia button is not enabled for *Structure Mode* on Windows.
+
 ### Changing Page Parameters and Variables {#change-parameters}
 
 The top bar of the Page Editor features both the **Parameters** and **Variables** buttons. These allow you to change the parameters or variables for a page. Both buttons display the current number of parameters or variables in their caption. Additionally, the tooltip of the parameters button will list all parameters and their type, while the tooltip of the variables button lists each variable and its type.
@@ -227,4 +246,5 @@ Here is the same page with **X-ray mode** enabled:
 * [Pages](/refguide/pages/)
 * [Page Properties](/refguide/page-properties/)
 * [Page Explorer](/refguide/page-explorer/)
+* [Storyboard](/refguide/storyboard/)
 * [UI Recommender](/refguide/ui-recommender/)

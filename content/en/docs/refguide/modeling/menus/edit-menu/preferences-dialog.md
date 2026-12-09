@@ -102,13 +102,19 @@ You can specify which repositories to use for Gradle. The content of this field 
 
 ## Maia Tab
 
+### Generative AI
+
+The **Generative AI** section contains the following settings:
+
+* **Show a Maia button to edit the hovered or selected widget in the page editor** – this allows you to enable and disable the Maia button that lets you change a widget with Maia directly from the page editor. For more information, see [Editing Elements with Maia](/refguide/page/#edit-with-maia). This feature is enabled by default.
+
 ### In-Editor Recommender
 
 The **In-Editor Recommender** section contains the following settings:
 
 * **Enable for microflow, nanoflow, and rule editors** – this allows you to enable and disable [Logic Recommender](/refguide/logic-recommender/) in the microflow, nanoflow, and rule editors. 
 * **Enable for workflow editor** – this allows you to enable and disable [Workflow Recommender](/refguide/workflow-recommender/) in the workflow editor.
-* **Enable for page editor** - this allows you to enable and disable the [UI Recommendor](/refguide/ui-recommender/). This feature is enabled by default. 
+* **Enable for page editor** - this allows you to enable and disable the [UI Recommender](/refguide/ui-recommender/). This feature is enabled by default. 
 
 ### Best Practice Recommender
 

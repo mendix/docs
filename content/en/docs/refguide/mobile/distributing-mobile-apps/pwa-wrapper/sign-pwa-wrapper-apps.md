@@ -47,13 +47,13 @@ To manage signing configurations in PWA Wrapper, do the following:
 
 PWA Wrapper stores signing configurations locally on your machine. By default, the signing data is stored in the following locations:
 
-* Windows Android signing data: `%USERPROFILE%\.android\config`
-* macOS Android signing data: `~/.android/config`
-* Windows iOS signing data: `%USERPROFILE%\.ios\config`
-* macOS iOS signing data: `~/.ios/config`
+* Windows Android signing data: *%USERPROFILE%\.android\config*
+* macOS Android signing data: *~/.android/config*
+* Windows iOS signing data: *%USERPROFILE%\.ios\config*
+* macOS iOS signing data: *~/.ios/config*
 
 {{% alert color="warning" %}}
-Treat keystores, `.p12` files, provisioning profiles, and generated output packages as sensitive files. Back up the signing material you need for future updates and do not commit it to source control.
+Treat keystores, *.p12* files, provisioning profiles, and generated output packages as sensitive files. Back up the signing material you need for future updates and do not commit it to source control.
 {{% /alert %}}
 
 ## Sign Android Apps on Windows and macOS
@@ -111,9 +111,9 @@ Before creating the iOS signing configuration, make sure you have the following:
 
 * An Apple Developer account with permission to manage certificates and provisioning profiles
 * A bundle identifier for the wrapped app
-* A certificate export in `.p12` format
-* A provisioning profile in `.mobileprovision` format
-* The passphrase for the `.p12` file
+* A certificate export in *.p12* format
+* A provisioning profile in *.mobileprovision* format
+* The passphrase for the *.p12* file
 
 You can create these files yourself through the Apple Developer workflow, or receive them from the team that manages your Apple signing assets. For Apple-specific background and asset preparation, use the official Apple documentation:
 
@@ -124,11 +124,11 @@ You can create these files yourself through the Apple Developer workflow, or rec
 Before building, verify the following:
 
 * The bundle identifier in PWA Wrapper matches the app identifier used in the provisioning profile
-* The provisioning profile was generated using the same certificate that was exported as the `.p12` file
+* The provisioning profile was generated using the same certificate that was exported as the *.p12* file
 * The certificate and provisioning profile type match the intended use, such as `development` for testing or `distribution` for release
 * The target test devices are included in the provisioning profile when required
 
-If you receive signing assets from another team, ask specifically for the exported `.p12` file, the `.mobileprovision` file, and the `.p12` passphrase. A `.cer` file by itself is not sufficient for PWA Wrapper.
+If you receive signing assets from another team, ask specifically for the exported *.p12* file, the *.mobileprovision* file, and the *.p12* passphrase. A *.cer* file by itself is not sufficient for PWA Wrapper.
 
 ### Create the iOS Signing Configuration
 
@@ -138,9 +138,9 @@ After you have the Apple signing files, do the following:
 2. Go to the signing step.
 3. Select **Create New Signature**.
 4. Enter a unique signature name.
-5. Upload the `.mobileprovision` file.
-6. Upload the `.p12` file.
-7. Enter the `.p12` passphrase.
+5. Upload the *.mobileprovision* file.
+6. Upload the *.p12* file.
+7. Enter the *.p12* passphrase.
 8. Click **Create Signature** to save the signature.
 
 {{< figure src="/attachments/refguide/mobile/pwa-wrapper/create-ios-signing-config.png" alt="Create a new iOS signing configuration in PWA Wrapper" max-width=500px >}}
@@ -161,8 +161,8 @@ After the signature is configured, do the following:
 
 Depending on your configuration, the output can include the following:
 
-* A signed device `.ipa`
-* A simulator `.app`
+* A signed device *.ipa*
+* A simulator *.app*
 
 ### macOS Signing Recommendations
 
@@ -193,9 +193,9 @@ The **Build without a Mac** option is available on Windows and macOS. After the 
 2. In the build step, select **Build without a Mac (experimental)**.
 3. In the **Experimental Feature** dialog, click **OK**.
 4. Click **Build**.
-5. Open the output directory and retrieve the signed device `.ipa`.
+5. Open the output directory and retrieve the signed device *.ipa*.
 
-Depending on your configuration, the output can also include a simulator `.app` and the portable signing ZIP.
+Depending on your configuration, the output can also include a simulator *.app* and the portable signing ZIP.
 
 ### Generate the Portable Signing Bundle on Windows
 
@@ -216,11 +216,11 @@ To finish the Windows-generated package on macOS, do the following:
 2. Unzip the package.
 3. Open Terminal and change to the extracted directory.
 4. Run `chmod +x run-on-mac.sh`.
-5. Set the `.p12` passphrase as an environment variable by running `export P12_PASSWORD='your-passphrase'`.
+5. Set the *.p12* passphrase as an environment variable by running `export P12_PASSWORD='your-passphrase'`.
 6. Run `./run-on-mac.sh`.
-7. Open the `output/` folder and retrieve the generated device `.ipa` and simulator `.app`.
+7. Open the **output/** folder and retrieve the generated device *.ipa* and simulator *.app*.
 
-When the portable signing ZIP includes the `signing/` folder, the script can use the bundled `.p12` and `.mobileprovision` files for final signing.
+When the portable signing ZIP includes the **signing/** folder, the script can use the bundled *.p12* and *.mobileprovision* files for final signing.
 
 ## Limitations
 
@@ -236,7 +236,7 @@ Keep the following PWA Wrapper-specific signing limitations in mind:
 
 Common iOS signing mistakes include the following:
 
-* Uploading a `.cer` file instead of a `.p12` file
+* Uploading a *.cer* file instead of a *.p12* file
 * Exporting a certificate without its private key
 * Using a provisioning profile created for a different bundle identifier
 * Using a development certificate with a distribution profile, or vice versa
@@ -245,8 +245,8 @@ Common iOS signing mistakes include the following:
 If you use **Build without a Mac**, you can also encounter the following errors:
 
 * **The provisioning profile is expired** – PWA Wrapper rejects an expired provisioning profile before signing. Upload or select a provisioning profile that has not expired, and build again.
-* **The signing certificate is not authorized by the provisioning profile** – The `.p12` certificate is not one of the certificates the provisioning profile allows. Use a provisioning profile that was generated with the certificate in your `.p12` file, and build again.
+* **The signing certificate is not authorized by the provisioning profile** – The *.p12* certificate is not one of the certificates the provisioning profile allows. Use a provisioning profile that was generated with the certificate in your *.p12* file, and build again.
 * **The app icon cannot be processed** – The build fails with a message that names the part that could not be processed. Rebuild the app on a Mac with **Build without a Mac (experimental)** cleared.
-* **A correct `.p12` passphrase is reported as wrong on macOS** – Older `.p12` exports, such as those created by Keychain Access, use an encryption format that requires OpenSSL on macOS. Install OpenSSL by running `brew install openssl@3`, and build again.
+* **A correct *.p12* passphrase is reported as wrong on macOS** – Older *.p12* exports, such as those created by Keychain Access, use an encryption format that requires OpenSSL on macOS. Install OpenSSL by running `brew install openssl@3`, and build again.
 
 If signing succeeds but installation still fails, verify the bundle identifier, signing type, provisioning profile, and target device eligibility before rebuilding.

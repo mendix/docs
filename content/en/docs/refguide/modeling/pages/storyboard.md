@@ -13,6 +13,8 @@ Storyboard is currently in beta.
 
 Storyboard gives you a visual overview of the pages in your app and how users can navigate between them.
 
+{{< figure src="/attachments/refguide/modeling/pages/storyboard/storyboard-overview.png" alt="Storyboard showing two navigation profiles connected by arrows to page cards in the Finances module, with a minimap in the corner" >}}
+
 Storyboard stays up to date while you work on your app. You can filter it by module, navigation profile, and user role, and search it for pages. You can also ask Maia to add pages, connect pages, or change a page.
 
 ## Opening storyboard
@@ -95,6 +97,8 @@ When you hover over a page card, the following options appear:
 
 * **Change with Maia** – opens the page preview, where you can change the page with Maia. See [Changing a Page with Maia](#change-page-with-maia).
 * **Open in tab** – opens the page in the page editor
+
+{{< figure src="/attachments/refguide/modeling/pages/storyboard/page-card-hover.png" alt="Hovered page card showing the Change with Maia and Open in tab buttons, and the + handle below the card" width="500" >}}
 
 When you right-click a page card, you can choose from the following options:
 

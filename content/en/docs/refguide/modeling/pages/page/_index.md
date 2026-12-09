@@ -133,7 +133,13 @@ To delete an element from a page, select this element and press <kbd>Delete</kbd
 Starting with Mendix 11.18, you can ask [Maia](/refguide/mendix-ai-assistance/) to make changes to a specific widget directly from the page editor. You do not have to specify the exact widget on which page you mean, allowing you to focus on describing the changes you want. To edit a widget with Maia:
 
 1. Hover over a widget or select one. A Maia button appears next to the name of the widget.
+
+    {{< figure src="/attachments/refguide/modeling/pages/page/edit-with-maia-button.png" alt="Maia button next to the name of a selected button widget" width="400" class="no-border" >}}
+
 2. Clicking the Maia button opens a prompt box with the text *What do you want to change?*
+
+    {{< figure src="/attachments/refguide/modeling/pages/page/edit-with-maia-prompt.png" alt="Maia prompt box asking What do you want to change?" width="600" class="no-border" >}}
+
 3. Describe the change you want to make. For example, *make this field required* or *change the caption to Save and close*.
 4. Press <kbd>Enter</kbd> or click the send button.
 

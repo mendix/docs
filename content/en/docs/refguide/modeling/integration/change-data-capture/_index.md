@@ -129,7 +129,7 @@ With these settings, each instance joins the same Kafka consumer group and subsc
 
 If the active instance stops sending heartbeats (for example, because it crashed or was scaled down), Kafka triggers a rebalance and assigns the partition to another instance, which then starts producing. Before relinquishing the partition, the departing instance drains any in-flight events to prevent gaps.
 
-The `EventBroker.CdcProducerTransactionId` setting enables Kafka transactions on the active producer, providing exactly-once delivery guarantees during normal operation and a clean handover during failover.
+The `EventBroker.CdcProducerTransactionId` setting makes the active producer publish events in Kafka transactions, so your Kafka broker must support transactions. For more information, see the [Delivery Guarantees](#delivery-guarantees) section below.
 
 If any of these settings are missing, the election does not run and each instance publishes, so consumers receive duplicate events. If some but not all settings are configured, the runtime logs the missing settings at debug level.
 
@@ -194,6 +194,21 @@ Because the format is Debezium-compatible, BYOK consumers that already support D
 To parse CDC events, use the schema for the tracked entity in its AsyncAPI document, which describes each topic as an [AsyncAPI channel](/refguide/kafka-concepts/#asyncapi-channel). You can download the AsyncAPI document from the CDC service details page in the [Event Broker Manager](https://broker.mendix.com/).
 
 For details on setting up a BYOK cluster with the Mendix Event Broker, see [Mendix Event Broker](/appstore/services/event-broker/).
+
+## Delivery Guarantees {#delivery-guarantees}
+
+CDC delivers each change event at least once. Consumers can receive the same event more than once, so design them to handle duplicates. A repeated event has the same message key and the same `sequence` value in its `source` block. For example, skip an event when you have already processed that combination. For more information, see the [Message Format](#message-format) section above.
+
+The Runtime marks CDC events as processed only after Kafka accepts them. If an instance stops before it marks the events, the Runtime publishes them again after a restart or a takeover.
+
+How the Runtime publishes events depends on whether [active-producer election](#active-producer-election) is configured:
+
+* With all three election settings – the active producer publishes each [group of CDC events](/refguide/kafka-concepts/#cdc-event-groups) in one Kafka transaction. If publishing succeeds, the Runtime commits the transaction. If publishing fails, the Runtime aborts the transaction and publishes the group again on the next poll. By default, Kafka consumers also read events from aborted transactions. To skip these events, set the consumer [isolation level](https://kafka.apache.org/44/configuration/consumer-configs/#consumerconfigs_isolation.level) to `read_committed`. When another instance takes over, Kafka blocks the previous active producer, so it can no longer publish events.
+* Without all three election settings – the Runtime publishes events without transactions. If publishing a group fails, some of its events can already be in Kafka. On the next poll, the Runtime publishes the whole group again, so consumers receive those events twice. In a multi-instance setup, every instance also publishes each event.
+
+Kafka transactions require support from your broker. If you use Azure Event Hubs as your own Kafka cluster (BYOK), only the Premium and Dedicated tiers support Kafka transactions, and this support is in public preview. For more information, see [Transactions for Apache Kafka in Event Hubs](https://learn.microsoft.com/en-us/azure/event-hubs/apache-kafka-transactions).
+
+Active-producer election is not available on the Azure Event Hubs Standard tier. If you set the election settings on the Standard tier, the active producer cannot start a transaction and does not publish events. The Runtime logs the error `Could not find a coordinator with type TRANSACTION`. On the Standard tier, run a single instance of the app and do not set the election settings.
 
 ## Tracing {#tracing}
 

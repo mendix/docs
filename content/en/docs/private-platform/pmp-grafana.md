@@ -55,7 +55,7 @@ Prometheus supports [multiple ways](https://prometheus.io/docs/prometheus/latest
 
 To enable scraping annotations, perform the following steps:
 
-1. Enable `runtimeMetricsConfiguration` in the Mendix Operator configuration manifest, as in the following example:
+1. Enable `runtimeMetricsConfiguration` in the [Mendix Operator configuration manifest](/developerportal/deploy/private-cloud-cluster/#advanced-deployment-settings) (for all environments in a namespace), or in the [Mendix app CR]((/developerportal/deploy/private-cloud-operator/#edit-cr)) (for a specific environment), as in the following example:
 
     ```yaml
     apiVersion: privatecloud.mendix.com/v1alpha1

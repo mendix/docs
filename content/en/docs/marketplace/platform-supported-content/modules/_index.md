@@ -18,7 +18,7 @@ When you download these modules, they will go into the **App** > **Marketplace m
 {{% alert color="info" %}}
 To check an aspect of a specific Marketplace component, please visit that component's Marketplace page. In the summary details, you can see at a glance all the key aspects of a component. For example, you can see if that component is platform supported, React compatible, or requires a certain Studio Pro version. This is valuable if you are evaluating a component before bringing it into your app.
 
-To see an overview of all the components already in your app, use the [Manage Components](/appstore/home-page/#manage-components) in the *Marketplace* category of Mendix Portal.
+To see an overview of all the components already in your app, use [Manage Components](/appstore/home-page/#manage-components) in the *Marketplace* category of Mendix Portal.
 {{% /alert %}}
 
 ## Documents in This Category

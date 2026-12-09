@@ -13,6 +13,10 @@ The widgets available in the Mendix Marketplace are single user-interface elemen
 
 When you download these widgets, they will be available from the **Add widget** menu item on the [page editor](/refguide/page/) toolbar.
 
+{{% alert color="info" %}}
+To check an aspect of a specific Marketplace component, please visit that component's Marketplace page. In the summary details, you can see at a glance all the key aspects of a component. For example, you can see if that component is platform supported, React compatible, or requires a certain Studio Pro version.
+{{% /alert %}}
+
 ### Widget CSP Overview
 
 Currently, certain Mendix pluggable widgets are not fully compliant with strict content security policy (CSP). 

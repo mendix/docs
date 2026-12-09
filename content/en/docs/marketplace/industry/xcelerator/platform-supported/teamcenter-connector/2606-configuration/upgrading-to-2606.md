@@ -134,11 +134,11 @@ This is stage 2. Start from the app on Studio Pro 11. Then follow these steps:
     For details, refer to [React Client](/refguide/mendix-client/react/).
 
 10. Test the app.    
-    Test the sign-in for each authentication method that you use, and each Teamcenter operation that your app calls. Review the [Behavior Changes](#behavior-changes), because several actions throw an error where version 2512.1.x returned `false` or an empty result.
+    Test the sign-in for each authentication method that you use, and each Teamcenter operation that your app calls. Review the [Behavior Changes](#behavior-changes), because some actions behave differently at runtime.
 
 ### Teamcenter Toolkit Migration Process {#teamcenter-toolkit-migration-process}
 
-You can keep the original integrations by using both the `TeamcenterToolkit` module and the `TcConnector` module of version 2606. Because the `TeamcenterToolkit` module is merged into the `TcConnector` module, you must fix some minor errors in the model. These mainly involve the `BOMLine` entity. In the Teamcenter Extension, `TeamcenterToolkit.BOMLine` is a specialization of `TcConnector.BOMLine` that adds the `bl_revision`, `BOMLine_BOMLine_Children`, and `BOMLine_BOMLine_Parent` associations. In version 2606, `TcConnector.BOMLine` has these associations itself. Follow these steps:
+You can keep the original integrations by using both the `TeamcenterToolkit` module and the `TcConnector` module of version 2606. Because the `TeamcenterToolkit` module is merged into the `TcConnector` module, you must fix some minor errors in the model. These mainly involve the `BOMLine` entity. In the Teamcenter Extension, `TeamcenterToolkit.BOMLine` is a specialization of `TcConnector.BOMLine` that adds the `BOMLine_BOMLine_Children` and `BOMLine_BOMLine_Parent` self-associations. In version 2606, `TcConnector.BOMLine` has these associations itself. Follow these steps:
 
 1. In the `TeamcenterToolkit` module, remove the `BOMLine` entity and start using the `BOMLine` entity in the `TcConnector` module.    
     An easy way to migrate a large number of references is to follow this process:
@@ -161,9 +161,10 @@ You can keep the original integrations by using both the `TeamcenterToolkit` mod
 
 The following Toolkit elements do not exist in the `TcConnector` module of version 2606. If your app uses them, keep the `TeamcenterToolkit` module, or regenerate the integration in a Teamcenter service document:
 
-* The pre-configured `CreateBOMWindow_` microflows (for example, `CreateBOMWindow_RevisionRule_VariantRule`) and `BomWindowPropFlagMap_Create`. Use `CreateBOMWindow` or `CreateBOMWindow_ByConfigurationContext` instead.
-* The `ItemRevisionCompoundCreateInput_SetBoName` and `ModelObject_AddToExistingOrNewList` microflows.
+* The `BomWindowPropFlagMap_Create`, `ItemRevisionCompoundCreateInput_SetBoName`, and `ModelObject_AddToExistingOrNewList` microflows.
 * The `JA_CopyModelObjectToNewCreateInput` and `JA_CreateDatasetSpecialization` Java actions.
+
+The pre-configured `CreateBOMWindow_` microflows of the `TeamcenterToolkit` module (for example, `CreateBOMWindow_RevisionRule_VariantRule`) do not work with version 2606, even if you keep the `TeamcenterToolkit` module. They call the `CreateBOMWindows2` Java action, which is excluded in version 2606. They also use the `CreateBomWindowInput` entity, which is now called `_CreateBomWindowInput`. The same applies to the microflows that the **Get Structure** integration of Teamcenter Extension 4.x generated, because they call these microflows. Change these microflows to use `CreateBOMWindow` or `CreateBOMWindow_ByConfigurationContext`, or regenerate the integration in a Teamcenter service document.
 
 ### Migrating to a Teamcenter Service Document {#migrate-to-teamcenter-service-document}
 
@@ -221,9 +222,9 @@ The following table lists the changes that can break an app built on version 251
 | Admin role | The **Administrator** module role no longer has entity access, except for the `TeamcenterConfiguration` entity. | Assign the **User** module role where needed. |
 | Input parameter `ConfigName` renamed to `ConfigurationName` | In generated microflows, the input parameter is now called `ConfigurationName`, and it is optional. | Set the `ConfigurationName` or leave it empty. |
 | `FileType` / **File Type** | This was renamed to `NamedReference` / **Named Reference** in the microflows that come from the `TeamcenterToolkit` module. | Update all references in microflows and mappings. |
-| `CreateBOMWindow_Generic` | This was moved to `TcConnector`, and was updated to use `CreateOrReConfigureBOMWindows`. The pre-configured variants were removed. Since version 2606.1.0, `CreateBOMWindow_Generic` is internal and no longer in the toolbox. | Regenerate BOM microflows with the Teamcenter service document, or update them manually to use `CreateBOMWindow` or `CreateBOMWindow_ByConfigurationContext`. |
+| `CreateBOMWindow_Generic` | This was moved to `TcConnector`, and was updated to use `CreateOrReConfigureBOMWindows`. The pre-configured variants were removed. The variants in the `TeamcenterToolkit` module and the microflows that the **Get Structure** integration generated do not work with version 2606, even if you keep the `TeamcenterToolkit` module. Since version 2606.1.0, `CreateBOMWindow_Generic` is internal and no longer in the toolbox. | Regenerate BOM microflows with the Teamcenter service document, or update them manually to use `CreateBOMWindow` or `CreateBOMWindow_ByConfigurationContext`. For details, refer to [Teamcenter Toolkit Migration Process](#teamcenter-toolkit-migration-process). |
 | `Login` and `LoginSSO` Java actions | They no longer return a Boolean value. They throw an exception on failure. They moved to the internal folder. `LoginSSO` no longer has the `TcSession` parameter. | Use the `Login` microflow. Remove the Boolean result handling, and add an error handler. |
-| `Logout` Java action | It moved to the internal folder. It still returns a Boolean value: `false` means that the logout call to Teamcenter failed. The Mendix user is signed out of Teamcenter in both cases. | Use the `Logout` microflow. |
+| `Logout` Java action | It moved to the internal folder. In version 2512.1.x, it threw an exception when the logout failed, and the Mendix user stayed signed in to Teamcenter. Now it returns `false` when the logout call to Teamcenter fails, and it does not throw an exception. The Mendix user is signed out of Teamcenter in both cases. As a result, error handlers on `Logout` no longer run. | Use the `Logout` microflow. If your app handles a failed logout in an error handler, check the returned Boolean value instead. |
 | Java actions | Several Java actions moved to the internal folder and are no longer in the toolbox. | Use the public microflows that replace them. Refer to [Java Actions Moved to the Internal Folder](#internal-java-actions). |
 | Error messages | The connector no longer shows in-app messages. It throws exceptions instead. | Make sure that the calling microflows have error handlers. |
 | `RULE_TeamcenterConfiguration_IsLoggedIn` | The rule now takes the configuration name (`ConfigurationName`, a String) instead of a `TeamcenterConfiguration` object. Since version 2606.0.1, the parameter is required. | Update every call of the rule. |
@@ -276,10 +277,9 @@ These changes do not cause errors in Studio Pro, but they change how the app beh
 
 | Area | Change | Action required |
 | --- | --- | --- |
-| Configuration name | When you leave the configuration name empty, the connector uses the single active Teamcenter configuration. If there is no active configuration or more than one, the connector now throws an exception. Version 2512.1.x returned an empty result. The connector also throws an exception when no configuration has the name that you pass. | Add error handlers around the connector calls. If more than one configuration is active, pass the configuration name. |
+| Configuration name | When you leave the configuration name empty, the connector uses the single active Teamcenter configuration. If there is no active configuration or more than one, the connector throws an exception, as in version 2512.1.x. Only the error message changed. The connector also throws an exception when no configuration has the name that you pass. | If your logic checks the text of these error messages, update it. If more than one configuration is active, pass the configuration name. |
 | `CreateWorkflow` | Since version 2606.1.0, the connector checks the input more strictly. The process template, process name, and workflow owner must be set, and the number of attachments must match the number of relation types. | Set these values before the call. |
 | SSO user provisioning | The default of `CUSTOM_UserProvisioning` depends on the version. Version 2606.1.x calls `EXAMPLE_UserProvisioningAnonymous`. Version 2512.1.3 and older called `EXAMPLE_UserProvisioningNamed`. | Check the user provisioning, as described in step 8 of [Teamcenter Connector Upgrade Process](#teamcenter-connector-upgrade-process). |
-| Business object mappings | Since version 2606.1.0, the connector has entities for more Teamcenter business object types, such as `Signoff`, `Profile`, and `EPMSignoffProfile`. Teamcenter objects of these types can now map to these entities instead of a more general entity. | Retest the integrations that return these Teamcenter types. |
 | Property policies | Since version 2606.1.0, the connector has associations for the Teamcenter properties `Fnd0EPMSignoff`, `root_reference_attachments`, `signoff_profiles`, and `user_all_signoffs`. If your app has its own associations for these properties, the same mechanism as in [Related Objects Returned Without Properties](#empty-bvr-properties) can apply. | Retest the integrations that use these properties. |
 
 {{< /expandable-table >}}
@@ -340,6 +340,7 @@ The following Java actions moved to the internal folder and are no longer in the
 
 | Java action | Microflow to use |
 | --- | --- |
+| `CloseBOMWindows` | `BOMWindow_Close` |
 | `CreateWorkflow` | `CreateWorkflow` |
 | `GetAllTasks` | `GetAllTasks` |
 | `GetAvailableDatasetTypes` | `GetAvailableDatasetTypes` |

@@ -123,7 +123,7 @@ Active-producer election requires all three of the following runtime settings:
 | `EventBroker.CdcActiveProducerElectionGroupId` | The Kafka consumer group ID all instances join for the election. | Not set |
 | `EventBroker.CdcProducerTransactionId` | The Kafka transactional ID the active producer uses to publish events. | Not set |
 
-With the Mendix Event Broker, the platform sets these runtime settings for you. With BYOK, set all three as [custom runtime settings](/refguide/custom-settings/) on every instance. For example values, see the [Example for BYOK](#active-producer-election-example) section below.
+With the Mendix Event Broker, the platform sets these runtime settings for you. With your own Kafka cluster (BYOK), set all three as [custom runtime settings](/refguide/custom-settings/) on every instance. For example values, see the [Example for BYOK](#active-producer-election-example) section below.
 
 With these settings, each instance joins the same Kafka [consumer group](/refguide/kafka-concepts/#consumer-group) and subscribes to the election topic. Kafka assigns partition 0 of that topic to exactly one group member, and that instance becomes the active producer. All other instances stand by without publishing.
 

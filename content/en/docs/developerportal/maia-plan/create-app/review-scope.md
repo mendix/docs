@@ -1,7 +1,7 @@
 ---
-title: "Defining the Scope"
+title: "Reviewing the Scope"
 url: /developerportal/maia-spec/define-scope/
-description: "Describes the scope definition step of creating an app with Maia Spec."
+description: "Describes the scope review step of creating an app with Maia Spec."
 weight: 20
 aliases:
     - /developerportal/maia-plan/define-scope/

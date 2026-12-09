@@ -33,4 +33,4 @@ Providing context is the foundation for Maia to build your project plan. Give Ma
 
 Maia analyzes the context in the background, and starts producing a scope.
      
-For details on the next steps, refer to [Defining the Scope](/developerportal/maia-spec/define-scope/).
+For details on the next steps, refer to [Reviewing the Scope](/developerportal/maia-spec/define-scope/).

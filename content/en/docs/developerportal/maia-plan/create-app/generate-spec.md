@@ -11,7 +11,7 @@ aliases:
 
 Maia translates your defined scope into a concrete set of specs, where each spec corresponds to a specific capability.
 
-1. After you click **Create Specs**, the **Spec** window is displayed, and Maia starts populating it with the proposed specs based on the project scope. Each spec is made up of several requirements. For project management purposes, a spec corresponds to an epic, and a requirement corresponds to a story.
+1. After you click **Create Specs**, the **Spec** window is displayed, and Maia starts populating it with the proposed specs based on the project scope. Each spec is made up of several requirements. Together, they define and deliver vertical slices. You can, however, continue to manage and track your work in Jira or the Mendix Planning Board using your usual structure, such as epics and stories.
    
 2. Once the scope is generated, you can see the following information for each spec:
 

@@ -35,7 +35,7 @@ Follow these steps to have Maia create a project plan based on a starter app:
 
 6. Click **Create Scope**. This starts the project creation flow. The starter app that's used for the project is displayed in the top bar of the window, just under the project's name.
 
-7. Define the project scope as described in [Defining the Scope](/developerportal/maia-spec/define-scope/). With starter apps, Maia brings in all existing information to the **Define Scope** window.
+7. Define the project scope as described in [Reviewing the Scope](/developerportal/maia-spec/define-scope/). With starter apps, Maia brings in all existing information to the **Define Scope** window.
 
 8. Turn the project scope into a concrete plan, as described in [Generating the Spec](/developerportal/maia-spec/generate-spec/). The side panel displays the resources which are being used from the starter app.
 

@@ -16,6 +16,10 @@ scope:
 action:
   name: replace
 swap:
+  # ad hoc (not "ad-hoc"): a Latin phrase, so no hyphen
+  # Exception: "ad-hoc sub-process", which matches the Mendix UI
+  '([Aa])d-hoc(?! [Ss]ub-?process)': '$1d hoc'
+
   # angle brackets and braces (not "pointy brackets" or "curly brackets")
   'pointy brackets': 'angle brackets'
   'curly brackets': 'braces'

@@ -31,12 +31,10 @@ Before starting this how-to, make sure you have the following:
 
 ## Installing Mendix CLI in a Pipeline {#install}
 
-{{% todo %}}The public download location of Mendix CLI is not confirmed yet. Replace the `<install-sh-url>` placeholder once it is.{{% /todo %}}
-
 Install Mendix CLI with the install script in a pipeline step. On a Linux runner, add the following commands to the step:
 
 ```sh
-curl -fsSL <install-sh-url> | sh -s -- --no-modify-path
+curl -fsSL https://artifacts.rnd.mendix.com/mendix-cli/channels/install.sh | sh -s -- --no-modify-path
 export PATH="$HOME/.local/bin:$PATH"
 mendix --version
 ```

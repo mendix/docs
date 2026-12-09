@@ -60,8 +60,6 @@ After the install, do the following:
 IT administrators can turn off the option in an unattended install. On Windows, pass `/MERGETASKS="!mendixcli"` to the installer. On macOS, change the choice with `installer -applyChoiceChangesXML`.
 {{% /alert %}}
 
-{{% todo %}}The public download location of Mendix CLI is not confirmed yet. Replace the `<install-sh-url>` and `<install-ps1-url>` placeholders on this page, and update the download troubleshooting row, once it is.{{% /todo %}}
-
 ## Installing Mendix CLI with a Script on macOS or Linux {#install-macos-linux}
 
 The install script downloads the release for your machine, checks it, and unpacks it to `~/.local/share/mendix-cli/cli`. It adds a link to `mendix` in `~/.local/bin`.
@@ -71,7 +69,7 @@ To install Mendix CLI, follow these steps:
 1. In a terminal, run the install script:
 
     ```sh
-    curl -fsSL <install-sh-url> | sh
+    curl -fsSL https://artifacts.rnd.mendix.com/mendix-cli/channels/install.sh | sh
     ```
 
     The script prints the release it installed and where. When `~/.local/bin` is not on your `PATH`, the script adds it to your shell profile, such as `~/.zprofile`. To leave your profile unchanged, add `-s -- --no-modify-path` after `sh`, and add the line the script prints to your profile yourself.
@@ -82,7 +80,7 @@ To install Mendix CLI, follow these steps:
     mendix --version
     ```
 
-To update Mendix CLI, run the install script again. To uninstall Mendix CLI, run the script with `sh -s -- --uninstall`. Uninstalling keeps your settings in `~/.local/share/mendix-cli`.
+To update Mendix CLI, run the install script again. To install a specific release, add `-s -- --version <version>` after `sh`, as in `sh -s -- --version 0.0.4-beta`. To uninstall Mendix CLI, run the script with `sh -s -- --uninstall`. Uninstalling keeps your settings in `~/.local/share/mendix-cli`.
 
 ## Installing Mendix CLI with a Script on Windows {#install-windows}
 
@@ -93,7 +91,7 @@ To install Mendix CLI, follow these steps:
 1. In PowerShell, run the install script:
 
     ```powershell
-    irm <install-ps1-url> | iex
+    irm https://artifacts.rnd.mendix.com/mendix-cli/channels/install.ps1 | iex
     ```
 
 2. Open a new terminal, and check the installation:
@@ -102,11 +100,13 @@ To install Mendix CLI, follow these steps:
     mendix --version
     ```
 
-To update Mendix CLI, run the install script again. To uninstall Mendix CLI, run the following command. Uninstalling keeps your settings.
+To update Mendix CLI, run the install script again. To install a specific release, run the script as a script block with the `-Version` option:
 
 ```powershell
-& ([scriptblock]::Create((irm <install-ps1-url>))) -Uninstall
+& ([scriptblock]::Create((irm https://artifacts.rnd.mendix.com/mendix-cli/channels/install.ps1))) -Version 0.0.4-beta
 ```
+
+To uninstall Mendix CLI, run the same command with `-Uninstall` in place of `-Version 0.0.4-beta`. Uninstalling keeps your settings.
 
 ## Connecting Your AI Agents {#connect-agents}
 
@@ -150,7 +150,8 @@ Mendix CLI runs your app with the database of the app's configuration named Defa
 | --- | --- | --- |
 | `mendix: command not found` after the install | The terminal was open before the install, or your shell reads another profile than the one the script changed. | Open a new terminal. If that does not help, add the line the script printed to the profile your shell reads. |
 | `mendix --version` shows an older release | Another `mendix` comes first on your `PATH`. | Remove the other folder from your `PATH`. |
-| The download fails | The release you asked for does not exist, or the download is blocked in your region. | Check the version you passed to the script. |
+| `403` from `artifacts.rnd.mendix.com` | The download host does not have the release you asked for, or it blocks downloads from your country. | Open `https://artifacts.rnd.mendix.com/mendix-cli/channels/beta.json` in a browser. If it opens, check the version you passed to the script. If it also returns `403`, the host blocks your country. |
+| `mendix --version` takes minutes on Windows | Microsoft Defender scans `mendix.exe` when it starts, because the Windows binaries are not signed yet. | Install Mendix CLI on a [Dev Drive](https://learn.microsoft.com/windows/dev-drive/): uninstall it, set the `MENDIX_HOME` environment variable to a folder on the Dev Drive, and run the install script again in a new terminal. Without a Dev Drive, ask your IT department to exclude the folder from scanning. |
 | A build or run reports missing build tools or Java | Mendix CLI found no build tools of the right version, or no JDK of your app's Java version. | Read the message, which names what is missing. Then follow the steps in [Setting Up Build Tools](#build-tools). |
 
 ## Read More

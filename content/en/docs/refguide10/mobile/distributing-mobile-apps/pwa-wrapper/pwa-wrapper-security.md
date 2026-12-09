@@ -77,9 +77,9 @@ If no usable JDK is found, the build fails with an error that instructs the user
 
 PWA Wrapper needs to locate the Mendix Studio Pro installation to access the runtime and SDK files it uses during the build:
 
-* macOS – The extension scans `/Applications/` and `~/Applications/` for app bundles whose names match "Mendix Studio Pro" or "Studio Pro". Among all matches that contain a valid `runtime/` subdirectory, it selects the one with the highest version number.
+* macOS – The extension scans `/Applications/` and `~/Applications/` for app bundles whose names match `Mendix Studio Pro` or `Studio Pro`. Among all matches that contain a valid `runtime/` subdirectory, it selects the one with the highest version number.
 
-* Windows – Auto-detection is not performed. The Studio Pro path must be provided explicitly via a CLI argument, a `.env` file, or a `.launch` file.
+* Windows – Auto-detection is not performed. The Studio Pro path must be provided explicitly via a CLI argument, a *.env* file, or a *.launch* file.
 
 ## Summary for Reviewers
 
@@ -89,7 +89,7 @@ Consult the following summary for information at a glance:
 | --- | --- | --- | --- |
 | Gradle distribution download | Downloads `gradle-8.9-bin.zip` from `services.gradle.org` | First Android build only | No (download only; no data sent) |
 | Bundled binary execution | Runs `apktool.jar`, `bundletool.jar`, `aapt2`, `apksigner.jar`, `android.jar`, and `adb.exe` (Windows) locally | Every applicable build | No |
-| iOS signing without a Mac | Runs the bundled `zsign` or `zsign.exe` locally; may run a locally installed `openssl` to re-encode a temporary copy of the `.p12` file | Every iOS build with **Build without a Mac** selected | No |
+| iOS signing without a Mac | Runs the bundled `zsign` or `zsign.exe` locally; may run a locally installed `openssl` to re-encode a temporary copy of the *.p12* file | Every iOS build with **Build without a Mac** selected | No |
 | JDK filesystem scan | Reads `JAVA_HOME`, `/Library/Java/JavaVirtualMachines/`, version manager directories, or Windows Studio Pro settings | When the builder opens | No |
 | Studio Pro filesystem scan | Scans `/Applications/` and `~/Applications/` for Studio Pro app bundles (macOS only) | When the builder opens | No |
 

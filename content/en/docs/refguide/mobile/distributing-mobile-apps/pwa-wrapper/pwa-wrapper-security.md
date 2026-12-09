@@ -79,7 +79,7 @@ PWA Wrapper needs to locate the Mendix Studio Pro installation to access the run
 
 * macOS – The extension scans `/Applications/` and `~/Applications/` for app bundles whose names match "Mendix Studio Pro" or "Studio Pro". Among all matches that contain a valid `runtime/` subdirectory, it selects the one with the highest version number.
 
-* Windows – Auto-detection is not performed. The Studio Pro path must be provided explicitly via a CLI argument, a `.env` file, or a `.launch` file.
+* Windows – Auto-detection is not performed. The Studio Pro path must be provided explicitly via a CLI argument, a *.env* file, or a *.launch* file.
 
 ## Summary for Reviewers
 

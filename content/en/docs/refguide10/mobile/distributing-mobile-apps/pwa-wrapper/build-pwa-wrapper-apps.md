@@ -79,7 +79,7 @@ If you use the installation step in the builder, keep the following in mind:
 For iOS packaging, install or prepare the following:
 
 * Xcode or Xcode Command Line Tools to bundle and sign the iOS app on macOS, unless you use the experimental **Build without a Mac** option
-* Apple signing assets, including a `.p12` certificate and a `.mobileprovision` profile, if you want to build for a physical device or distribute the app
+* Apple signing assets, including a *.p12* certificate and a *.mobileprovision* profile, if you want to build for a physical device or distribute the app
 * A bundle identifier that matches the Apple signing configuration, if you want to build for a physical device or distribute the app
 
 Install full Xcode if you want to use the iOS simulator for testing.
@@ -112,8 +112,8 @@ To generate a signed iOS package on macOS, do the following:
 
 6. Wait for the build to complete.
 7. Open the output directory and retrieve the generated artifacts.
-8. Use the signed `.ipa` for physical-device testing or distribution when a valid signing configuration is provided.
-9. Use the `.app` artifact for simulator testing when it is available.
+8. Use the signed *.ipa* for physical-device testing or distribution when a valid signing configuration is provided.
+9. Use the *.app* artifact for simulator testing when it is available.
 10. If you are testing on macOS, optionally continue to the installation step to install the generated app on a simulator or connected device.
 
 ### Steps for iOS on Windows
@@ -125,7 +125,7 @@ To generate a signed IPA on Windows without a Mac, use the same steps 1 through 
 1. Select **Build without a Mac (experimental)**, then click **OK** in the **Experimental Feature** dialog.
 2. Continue to the packaging step and click **Generate Package**.
 3. Wait for the build to complete.
-4. Open the output directory and retrieve the signed `.ipa`.
+4. Open the output directory and retrieve the signed *.ipa*.
 
 For more information, see [Build a Signed IPA Without a Mac](/refguide10/mobile/distributing-mobile-apps/pwa-wrapper/sign-pwa-wrapper-apps/#build-without-a-mac) in *Sign PWA Wrapper Apps*.
 
@@ -170,8 +170,8 @@ For iOS on macOS:
 
 1. Connect the iOS device or start the iOS simulator.
 2. Make sure you generated the correct artifact:
-    * `.ipa` for a physical device
-    * `.app` for the simulator
+    * *.ipa* for a physical device
+    * *.app* for the simulator
 3. Select the target device in the builder.
 4. Click **Install to Device**.
 5. Launch the app from the device or simulator after installation completes.

@@ -44,8 +44,8 @@ For capability-specific requirements such as physical-device testing, secure con
 
 Keep the following signing-related constraints in mind:
 
-* iOS signing requires a matching `.p12` certificate, `.mobileprovision` file, and bundle identifier
+* iOS signing requires a matching *.p12* certificate, *.mobileprovision* file, and bundle identifier
 * Development and distribution signing assets are not interchangeable
-* A `.cer` file by itself is not enough for PWA Wrapper iOS signing; you need the exported `.p12` file and its passphrase
+* A *.cer* file by itself is not enough for PWA Wrapper iOS signing; you need the exported *.p12* file and its passphrase
 
 For the full signing workflow and asset requirements, see [Sign PWA Wrapper Apps](/refguide10/mobile/distributing-mobile-apps/pwa-wrapper/sign-pwa-wrapper-apps/).

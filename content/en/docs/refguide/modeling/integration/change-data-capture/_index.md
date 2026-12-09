@@ -125,11 +125,11 @@ Active-producer election requires all three of the following runtime settings:
 
 With the Mendix Event Broker, the platform sets these runtime settings for you. With BYOK, set all three as [custom runtime settings](/refguide/custom-settings/) on every instance. For example values, see the [Example for BYOK](#active-producer-election-example) section below.
 
-With these settings, each instance joins the same Kafka consumer group and subscribes to the election topic. Kafka assigns partition 0 of that topic to exactly one group member, and that instance becomes the active producer. All other instances stand by without publishing.
+With these settings, each instance joins the same Kafka [consumer group](/refguide/kafka-concepts/#consumer-group) and subscribes to the election topic. Kafka assigns partition 0 of that topic to exactly one group member, and that instance becomes the active producer. All other instances stand by without publishing.
 
 If the active instance stops sending heartbeats (for example, because it crashed or was scaled down), Kafka triggers a rebalance and assigns the partition to another instance, which then starts producing. Before relinquishing the partition, the departing instance drains any in-flight events to prevent gaps.
 
-The `EventBroker.CdcProducerTransactionId` setting makes the active producer publish events in Kafka transactions, so your Kafka broker must support transactions. For more information, see the [Delivery Guarantees](#delivery-guarantees) section below.
+The `EventBroker.CdcProducerTransactionId` setting makes the active producer publish events in [Kafka transactions](/refguide/kafka-concepts/#kafka-transaction), so your Kafka broker must support transactions. For more information, see the [Delivery Guarantees](#delivery-guarantees) section below.
 
 If any of these settings are missing, the election does not run and each instance publishes, so consumers receive duplicate events. If some but not all settings are configured, the runtime logs the missing settings at debug level.
 
@@ -203,7 +203,7 @@ The Runtime marks CDC events as processed only after Kafka accepts them. If an i
 
 How the Runtime publishes events depends on whether [active-producer election](#active-producer-election) is configured:
 
-* With all three election settings – the active producer publishes each [group of CDC events](/refguide/kafka-concepts/#cdc-event-groups) in one Kafka transaction. If publishing succeeds, the Runtime commits the transaction. If publishing fails, the Runtime aborts the transaction and publishes the group again on the next poll. By default, Kafka consumers also read events from aborted transactions. To skip these events, set the consumer [isolation level](https://kafka.apache.org/44/configuration/consumer-configs/#consumerconfigs_isolation.level) to `read_committed`. When another instance takes over, Kafka blocks the previous active producer, so it can no longer publish events.
+* With all three election settings – the active producer publishes each [group of CDC events](/refguide/kafka-concepts/#cdc-event-groups) in one Kafka transaction. If publishing succeeds, the Runtime commits the transaction. If publishing fails, the Runtime aborts the transaction and publishes the group again on the next poll. By default, Kafka consumers also read events from aborted transactions. To skip these events, set the consumer [isolation level](/refguide/kafka-concepts/#isolation-level) to `read_committed`. When another instance takes over, Kafka blocks the previous active producer, so it can no longer publish events.
 * Without all three election settings – the Runtime publishes events without transactions. If publishing a group fails, some of its events can already be in Kafka. On the next poll, the Runtime publishes the whole group again, so consumers receive those events twice. In a multi-instance setup, every instance also publishes each event.
 
 Kafka transactions require support from your broker. If you use Azure Event Hubs as your own Kafka cluster (BYOK), only the Premium and Dedicated tiers support Kafka transactions, and this support is in public preview. For more information, see [Transactions for Apache Kafka in Event Hubs](https://learn.microsoft.com/en-us/azure/event-hubs/apache-kafka-transactions).

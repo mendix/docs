@@ -17,7 +17,8 @@ The table below lists the integration options available. Each option connects Ma
 | Option | Direction | When to Use | Available From |
 | --- | --- | --- | --- |
 | [Maia MCP Client](/refguide/maia-mcp/) | Maia uses tools from external MCP servers. | When a conversation requires information or actions from other systems, such as design assets or a source code platform. | Studio Pro 11.8 |
-| [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) | External AI agents use Maia capabilities in Studio Pro. | When working with an AI agent or AI coding assistant to create and modify Mendix documents. This is also known as bring your own agent (BYO Agent). | Studio Pro 11.10 |
+| [Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) | You run an external AI agent inside Studio Pro, and Studio Pro connects it to your app. | When you want to use your own coding agent, such as Claude Code, without leaving Studio Pro. This is the recommended way to bring your own agent (BYO Agent). | Studio Pro 11.18 |
+| [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) | External AI agents use Maia capabilities in Studio Pro. | When working with an AI agent or AI coding assistant that runs outside Studio Pro to create and modify Mendix documents. | Studio Pro 11.10 |
 | [Maia Plan as MCP Server](/developerportal/maia-plan-mcp/) | External AI agents read Maia Plan content. | When an external AI agent needs access to the scope, epics, and stories of a Maia Plan project. | Mendix Portal |
 | [Custom AI provider](/refguide/maia-make/#custom-provider) | Maia uses your LLM provider. | When an organization requires a specific LLM provider or uninterrupted access to Maia without Maia Units. This is also known as bring your own LLM (BYO LLM). | Studio Pro 11.12 |
 | [Agent Instructions](/refguide/maia-agent-instructions/) and [Agent Skills](/refguide/maia-agent-skills/) | Shared context for Maia and other agents. | When all agents need to follow the same conventions and use the same domain knowledge. Both follow industry standards, making them compatible with any agentic tool that supports these standards. | Studio Pro 11.11 (Agent SKills), Studio Pro 11.12 (Agent Instructions) |
@@ -26,7 +27,15 @@ You can combine these options. For example, you can use a custom AI provider for
 
 ## Bring Your Own Agent {#byo-agent}
 
-The [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) lets external AI agents, such as an AI coding assistant, use the same capabilities as Maia in Studio Pro. These agent can generate and change Mendix documents, such as domain models, pages, and microflows, and Studio Pro shows the changes in real time. 
+Bring your own agent (BYO Agent) lets you use an external AI agent, such as an AI coding assistant, with the same capabilities as Maia in Studio Pro. These agents can do everything that Maia can do in Studio Pro, such as generating and changing domain models, pages, and microflows. Studio Pro shows the changes in real time.
+
+You can bring your own agent in the following ways:
+
+* Run the agent in the Studio Pro terminal – In Studio Pro 11.18 and above, open the terminal with **View** > **Terminal** and start your agent there. 
+
+    Studio Pro connects the agent to the app that is open through the Studio Pro MCP Server, so you do not have to configure the connection yourself. The MCP Server must be enabled. This is the recommended way. For more information, see the [Running an Agent in the Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) section of *Studio Pro MCP Server*.
+    
+* Connect an agent that runs outside Studio Pro – Enable the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) and connect your agent to it. Use this option when your agent does not run in a terminal, for example, an agent in your IDE.
 
 {{% alert type="info" %}}
 In Studio Pro 11.10, the MCP Server cannot generate pages. For more information, see the [Limitations](/refguide/studio-pro-mcp-server/#limitations) section of *Studio Pro MCP Server*.
@@ -43,7 +52,7 @@ The Studio Pro MCP Server runs locally on your workstation, so you do not need t
 
 When you use an external agent, the agent uses tokens from your own LLM provider account. Usage and billing are managed by your LLM provider, not by Mendix.
 
-To set up the Studio Pro MCP Server, see the [Enabling the MCP Server](/refguide/studio-pro-mcp-server/#enabling-the-mcp-server) section of *Studio Pro MCP Server*.
+To get started, see the [Running an Agent in the Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) and [Enabling the MCP Server](/refguide/studio-pro-mcp-server/#enabling-the-mcp-server) sections of *Studio Pro MCP Server*.
 
 ## Bring Your Own LLM {#byo-llm}
 
@@ -67,7 +76,7 @@ A team plans an app in Mendix Portal and uses an AI coding assistant to implemen
 
 1. Create a plan in [Maia Plan](/developerportal/maia-plan/). Review the scope, epics, and stories.
 2. In your AI coding assistant, configure the [Maia Plan MCP Server](/developerportal/maia-plan-mcp/#configure) with a personal access token that has the `mx:plan:v1:read` scope.
-3. Open the app in Studio Pro and [enable the Studio Pro MCP Server](/refguide/studio-pro-mcp-server/#enabling-the-mcp-server). Connect your AI coding assistant to it.
+3. Open the app in Studio Pro and [enable the Studio Pro MCP Server](/refguide/studio-pro-mcp-server/#enabling-the-mcp-server). Open **View** > **Terminal** and [start your AI coding assistant there](/refguide/studio-pro-mcp-server/#terminal). If your AI coding assistant runs outside Studio Pro, connect it to the MCP Server instead.
 4. Add an [AGENTS.md](/refguide/maia-agent-instructions/) file with your team conventions, such as naming rules and the modules that the agent must not change. Agent instructions guide the agent, but they do not enforce restrictions, so check the result in step 6.
 5. In your AI coding assistant, ask the agent to get one story from the plan and implement it in a specific module.
 6. Review the result in Studio Pro. Check the changed documents and the **Errors** pane, and run [Best Practice Recommender](/refguide/best-practice-recommender/).
@@ -80,6 +89,7 @@ Repeat steps 5 to 7 for each story. Implement one story at a time so each change
 Keep the following points in mind when you connect external AI tools:
 
 * Authentication – The Studio Pro MCP Server runs locally and does not require you to be signed in to Studio Pro. Mendix platform MCP servers require authentication with your Mendix account.
+* Agent permissions – When you start an agent in the Studio Pro terminal, Studio Pro starts it in protected mode by default. Protected mode uses the most restrictive sandbox and approval settings that the agent supports.
 * Credentials – Store personal access tokens and API keys securely, for example, in environment variables. Do not commit them to version control.
 * Tool access – Enable only the MCP tools Maia needs. Tools from new servers are disabled by default.
 * Web access – Maia asks for your approval before it fetches web content. For more information, see [Maia Web Fetch](/refguide/maia-web-fetch/).

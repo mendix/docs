@@ -422,7 +422,7 @@ Make all the items in a list consistent in structure. If one item in the list us
 
 ### Size of List Items
 
-Do not make paragraph-long bullet points or numbered steps. If you have several long bullet points, turn those into paragraphs and use sub-headings. If you have several long, numbered steps, use sub-steps.
+Do not make paragraph-long bullet points or numbered steps. If you have several long bullet points, turn those into paragraphs and use subheadings. If you have several long, numbered steps, use substeps.
 
 ## Literal Text
 

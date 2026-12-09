@@ -49,7 +49,7 @@ Agent Editor provides the following features:
 - Deployment together with the app model, with environment-specific flexibility through constant overrides.
 - Agentic development with Maia – Through conversation, you can set up all the building blocks your agent depends on (Models, Knowledge Bases, Consumed MCP Services, and microflow tools), create Published MCP Services to expose your app logic, and refine your agent's prompts and tool configuration. Maia can also install or update missing or incompatible Agents Kit modules to compatible Marketplace versions. This feature is available in Agent Editor version 2.5.1 and above.
 - Agent evaluation (experimental) – You can test your agent systematically with test cases, review pass and fail results, and refine the system prompt based on suggestions. This feature is available in Agent Editor version 2.8.0 and above. For more information, see [Agent Evaluation](/agents/agents-kit-2/reference-guide/agent-editor/experimental-features/#evaluation).
-- Exposing agents to external MCP clients through [Published MCP Services](#expose-agents), so Mendix apps or external resources can call them.
+- Exposing agents (experimental) – You can expose agents to external MCP clients through Published MCP Services, so Mendix apps or external resources can call them. For more information, see [Exposing Agents](/agents/agents-kit-2/reference-guide/agent-editor/experimental-features/#expose-agents).
 
 ### Dependencies {#dependencies}
 
@@ -74,7 +74,7 @@ Depending on the LLM and Knowledge bases used in your setup, you need to install
 - [Mendix Cloud GenAI Connector](https://marketplace.mendix.com/link/component/239449) for Mendix Cloud GenAI resources (text generation and knowledge bases)
 - [OpenAI Connector](https://marketplace.mendix.com/link/component/220472) for Azure AI Foundry resources (text generation model deployments supporting chat completions)
 
-If you configure [Published MCP services](#published-mcp-service) or [expose agents](#expose-agents), install the [MCP Server](https://marketplace.mendix.com/link/component/240380) module.
+If you configure [Published MCP services](#published-mcp-service) or [expose agents](/agents/agents-kit-2/reference-guide/agent-editor/experimental-features/#expose-agents), install the [MCP Server](https://marketplace.mendix.com/link/component/240380) module.
 
 In addition, ensure the following widgets are available in your app:
 
@@ -321,34 +321,12 @@ To add tools, click **New** in the **Tools** section and configure the following
 - **Title**: Optionally, provide a human-readable title for the tool for display purposes.
 - **Schema**: Optionally, provide a schema that matches the microflow input parameters. If you leave the schema empty, it is extracted from the microflow's input parameters and all parameters are set as required.
 
-### Exposing Agents {#expose-agents}
-
-You can expose an agent through a published MCP service, so external MCP clients, such as other agent frameworks and Mendix apps, can send messages to it. Each exposed agent appears as one tool on the MCP server. A published MCP service can expose several agents, and you can expose one agent on several published MCP services.
-
-To expose an agent, do the following:
-
-1. Open the Agent document and, on the **Build** tab, click **Expose agent via MCP** in the header bar. Alternatively, right-click the Agent document in the **App Explorer** and select **Expose agent via MCP**.
-2. Select an existing published MCP service document or create a new one.
-   The document opens in a new tab with the **Add agent** dialog open and the agent and it's send message tool name prefilled.
-3. Add a description, which explains what the agent does, so MCP clients can decide when to call it.
-4. Click **OK**. The agent is added to the **Agents** table of the published MCP service document.
-
-To remove an exposed agent, remove its entry from the **Agents** table of the published MCP service document. The agent stays exposed on other published MCP services.
-
-Additionally, configure the endpoint, version, and authentication of the published MCP service as described in [Configuring Published MCP Services](#published-mcp-service). These settings apply to all agents on the document. After you change an exposed agent or its description, restart the app so the changes take effect.
-
-{{% alert color="warning" %}}
-All agents on a published MCP service share its authentication. Any caller who is authenticated for the service can call every agent on it. Expose agents with different sensitivity on separate published MCP services.
-{{% /alert %}}
-
 ## Known Limitations {#limitations}
 
 - Currently, Agent Editor supports Mendix Cloud GenAI and Azure AI Foundry for text generation models and Mendix Cloud GenAI for knowledge bases. Support for other providers, such as OpenAI and Amazon Bedrock, is planned for a future release.
 - Support for Mac users is limited. Some functionalities might not work, such as doing a test call for Model documents. Mendix recommends using Studio Pro on Windows to use all features of Agent Editor.
 - MCP tool support is limited to whole-server integration. Selecting individual tools from a consumed MCP service to be added to an agent is not yet supported. That also means that the tool choice option `Tool` can only refer to a microflow tool currently.
 - Published MCP services support tools & agents only. Adding prompts is currently not supported.
-- Exposed agents support only single-turn calls. Every call starts a new conversation, and streaming is not supported. A call is cut off after 30 seconds.
-- Only agents defined in Studio Pro can be exposed via MCP.
 - If a document referenced by an Agent document is excluded, Studio Pro shows a consistency error. These consistency errors may not be resolved automatically when you include the excluded document again. Resolve this by synchronizing the app directory (<kbd>F4</kbd>) or by making a small change in any agent-related document (for example, add a character to a system prompt and remove it again).
 - The extension creates a `/agenteditor` log folder in the app directory. This folder is not excluded from version control automatically when you include the module from Marketplace. Add this folder to `.gitignore` manually, as described in the [First-time setup](#setup) section.
 - Streaming and user permissions for tools and knowledge bases can be configured, but these settings are not reflected in the playground in Studio Pro. They are applied at runtime when calling an agent defined in Studio Pro.

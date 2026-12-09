@@ -184,3 +184,34 @@ The pass rate trend is computed over the whole test set, so a run of only a few 
 * Judging, suggestions, and prompt optimization use the model of the selected evaluator, or the agent's own model when no evaluator is selected. Test case generation always uses the agent's own model.
 * The judge is told which tools were called and with what input, but not what they returned. Use a ground truth to check the content of an answer.
 * A run is only compared with earlier runs of the same agent and test set.
+
+## Exposing Agents {#expose-agents}
+
+You can expose an agent through a published MCP service, so external MCP clients, such as other agent frameworks and Mendix apps, can send messages to it. Each exposed agent appears as one tool on the MCP server. A published MCP service can expose several agents, and you can expose one agent on several published MCP services.
+
+### Prerequisites {#expose-prerequisites}
+
+Install the [MCP Server](https://marketplace.mendix.com/link/component/240380) module. Configure the endpoint, version, and authentication of the published MCP service as described in [Configuring Published MCP Services](/agents/agents-kit-2/reference-guide/agent-editor/#published-mcp-service). These settings apply to all agents on the document.
+
+### Exposing an Agent {#expose-agent}
+
+To expose an agent, do the following:
+
+1. Open the Agent document and, on the **Build** tab, click **Expose agent via MCP** in the header bar. Alternatively, right-click the Agent document in the **App Explorer** and select **Expose agent via MCP**.
+2. Select an existing published MCP service document or create a new one.
+    The document opens in a new tab with the **Add agent** dialog open and the agent and its send message tool name prefilled.
+3. Add a description, which explains what the agent does, so MCP clients can decide when to call it.
+4. Click **OK**. The agent is added to the **Agents** table of the published MCP service document.
+
+After you change an exposed agent or its description, restart the app so the changes take effect.
+
+To remove an exposed agent, remove its entry from the **Agents** table of the published MCP service document. The agent stays exposed on other published MCP services.
+
+{{% alert color="warning" %}}
+All agents on a published MCP service share its authentication. Any caller who is authenticated for the service can call every agent on it. Expose agents with different sensitivity on separate published MCP services.
+{{% /alert %}}
+
+### Known Limitations {#expose-limitations}
+
+* Exposed agents support only single-turn calls. Every call starts a new conversation, and streaming is not supported. A call is cut off after 30 seconds.
+* Only agents defined in Studio Pro can be exposed via MCP.

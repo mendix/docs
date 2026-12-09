@@ -63,6 +63,9 @@ swap:
   '3rd-party': 'third-party'
   '3rd party': 'third party'
 
+  # Mendix product versions: no "v" before the version number (not "Studio Pro v10")
+  'Studio Pro [vV](\d+(?:\.\d+)*)': 'Studio Pro $1'
+
   # upper/lower (not "top/bottom") for directions
   # Before "corner", the compound is hyphenated: upper-left corner
   'top[ -](left|right) corner': 'upper-$1 corner'

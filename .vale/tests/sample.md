@@ -443,6 +443,12 @@ Click the top right corner of the page.
 <!-- flagged: without "corner", the rule keeps the writer's separator -->
 Select the top right of the page.
 
+<!-- flagged: Mendix products take no "v" before the version number -->
+Use Studio Pro v10.1 to open the app.
+
+<!-- not flagged: other products and APIs keep their own version spelling -->
+Use OData v4 or Mendix Cloud v4.
+
 ## Mendix.Uppercase
 
 Flags all-caps words used for emphasis.

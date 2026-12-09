@@ -122,8 +122,8 @@ Click **Check Connection** to verify that your app can obtain an access token wi
 You can use an authentication configuration in the following places:
 
 * The [Get authentication data](/refguide/get-authentication-data/) microflow activity – runs the authentication configuration and returns the result as a `System.AuthenticationData` object that you can use in the rest of the microflow
-* The [Send Email](/refguide/send-email-action/) microflow activity – uses the authentication configuration to authenticate with the email server when you select **Use Authentication Configuration**
 * A [Java action](/refguide/java-actions/) parameter – passes the authentication configuration into a Java action, so that you can authenticate in custom Java code
+* The [Send Email](/refguide/send-email-action/) microflow activity – uses the authentication configuration to authenticate with the email server when you select **Use Authentication Configuration**
 
 ### Using an Authentication Configuration in a Java Action {#java-action}
 
@@ -175,7 +175,6 @@ If the authentication configuration does not exist or the authentication data ca
 The following example shows the user code of a Java action with an `Authentication` parameter of type **Authentication** and a `Url` parameter of type **String**. The Java action sends an authenticated `GET` request and returns the response body:
 
 ```java
-// BEGIN USER CODE
 HttpHeader[] headers = { new HttpHeader("Accept", "application/json") };
 
 try (HttpResponse response = Core.http().executeHttpRequest(
@@ -183,7 +182,6 @@ try (HttpResponse response = Core.http().executeHttpRequest(
 	LOG.info("Response status: " + response.getStatusCode() + " " + response.getReasonPhrase());
 	return new String(response.getContent().readAllBytes(), StandardCharsets.UTF_8);
 }
-// END USER CODE
 ```
 
 ## Read More

@@ -47,11 +47,14 @@ To create a sample microflow for testing, create a [new app](/refguide/new-app/)
 
     {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/microflows/testing/promote-microflow.png" alt="Microflow with an Employee parameter and a decision on the employee's level. Junior changes the level to Medior, Medior changes the level to Senior, Senior shows the message &quot;It's already the highest level,&quot; and an empty value shows the message &quot;No level is set for this employee.&quot; Each path ends at its own end event." max-width=80% >}}
 
-{{% alert color="info" %}}As a best practice, do not test every microflow in your application. Instead, test your most essential microflows.{{% /alert %}}
+{{% alert color="warning" %}}
+As a best practice, do not test every microflow in your application. Instead, test your most essential microflows.{{% /alert %}}
 
 ## Testing with Testflows {#testflows}
 
-{{% alert color="warning" %}} This feature was introduced in beta in Mendix version 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
+{{% alert color="info" %}}
+This feature was introduced in beta in Studio Pro 11.18.0. For more information, see [Release Status](/releasenotes/release-status/).
+{{% /alert %}}
 
 This section describes how to create testflows for the sample microflow described in the [Creating a Sample Microflow for Testing](#sample-microflow) section above. For more information on testflows, see [Testflows](/refguide/testflows/).
 
@@ -111,7 +114,8 @@ Review the Marketplace components used in this section:
 | --- | --- |
 | [Unit Testing](/appstore/modules/unit-testing/) | 9.6.0 |
 
-{{% alert color="info" %}}All the images, names, and steps in this section are based on the Marketplace component versions listed above. When using later versions of this content, images or names on your screen may be different than shown in this how-to.{{% /alert %}}
+{{% alert color="info" %}}
+All the images, names, and steps in this section are based on the Marketplace component versions listed above. When using later versions of this content, images or names on your screen may be different than shown in this how-to.{{% /alert %}}
 
 ### Setting up the Unit Testing Module {#setup-unit-testing}
 

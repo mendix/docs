@@ -126,7 +126,9 @@ These activities can only be used in microflows.
 
 ## Testflow Activities {#testflow-activities}
 
-{{% alert color="warning" %}} This feature was introduced in beta in Mendix version 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
+{{% alert color="info" %}} 
+This feature was introduced in beta in Studio Pro 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). 
+{{% /alert %}}
 
 {{% alert color="info" %}}
 These activities can only be used in [testflows](/refguide/testflows/).

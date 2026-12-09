@@ -55,9 +55,11 @@ The main differences between microflows and nanoflows are as follows. [Testflows
 
 ## Testflows {#testflows}
 
-{{% alert color="warning" %}} Testflows are available as a beta feature in Mendix 11.18.0 and above. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
+{{% alert color="info" %}}
+Testflows are available as a beta feature in Studio Pro 11.18.0 and above. For more information, see [Release Status](/releasenotes/release-status/).
+{{% /alert %}}
 
-Testflows test the logic of your app. You build a testflow in the same way as a microflow, and like microflows, testflows run in the runtime server. A testflow can use the same activities as a microflow, plus [testflow activities](/refguide/activities/#testflow-activities) such as Assert, which check whether your logic gives the result you expect.
+Testflows test the logic of your app. You build a testflow in the same way as a microflow, and like microflows, testflows run in the runtime server. A testflow can use the same activities as a microflow, plus [testflow activities](/refguide/activities/#testflow-activities) such as [Assert](/refguide/assert/), which check whether your logic gives the result you expect.
 
 Testflows differ from microflows in the following ways:
 

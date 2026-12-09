@@ -6,7 +6,9 @@ description: "Describes the Assert activity, which checks a condition in a testf
 beta: true
 ---
 
-{{% alert color="warning" %}} This feature was introduced in beta in Mendix version 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
+{{% alert color="info" %}}
+This feature was introduced in beta in Studio Pro 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). 
+{{% /alert %}}
 
 {{% alert color="info" %}}
 This activity can only be used in testflows.
@@ -47,7 +49,7 @@ For example, to check that the total of an order is the total that you expect, u
 $Order/Total = $ExpectedTotal
 ```
 
-{{% alert color="info" %}}
+{{% alert color="warning" %}}
 Do not attempt to test several values in a single Assert activity. When a large assert expression fails, it is difficult to find the cause. Instead, test each value in a separate Assert activity. For more information, see the [Best Practices](/refguide/testflows/#best-practices) section in *Testflows*.
 {{% /alert %}}
 

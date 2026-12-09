@@ -6,11 +6,13 @@ description: "Describes testflows, which you use to test the logic of your app i
 beta: true
 ---
 
-{{% alert color="warning" %}} This feature was introduced in beta in Mendix version 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
+{{% alert color="info" %}}
+This feature was introduced in beta in Studio Pro 11.18.0. For more information, see [Release Status](/releasenotes/release-status/).
+{{% /alert %}}
 
 ## Introduction
 
-A testflow is a document that tests the logic of your app. You build a testflow in the same way as a [microflow](/refguide/microflows/): you add activities and connect them with sequence flows. In addition, a testflow can contain Assert activities, which check whether the result of your logic is what you expect.
+A testflow is a document that tests the logic of your app. You build a testflow in the same way as a [microflow](/refguide/microflows/): you add activities and connect them with sequence flows. In addition, a testflow can contain [Assert](/refguide/assert/) activities, which check whether the result of your logic is what you expect.
 
 You run testflows from the **Test Runner** pane in Studio Pro. A testflow passes when all of its Assert activities pass. It fails as soon as an Assert activity fails or another error occurs.
 

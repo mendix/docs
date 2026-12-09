@@ -145,7 +145,9 @@ For [Team Server](/developerportal/repository/team-server/) apps, the **Stories*
 
 ### Test Runner {#test-runner}
 
-{{% alert color="warning" %}} This feature was introduced in beta in Mendix version 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
+{{% alert color="info" %}}
+This feature was introduced in beta in Studio Pro 11.18.0. For more information, see [Release Status](/releasenotes/release-status/).
+{{% /alert %}}
 
 The **Test Runner** pane shows the [testflows](/refguide/testflows/) in your app. You can use it to run testflows and view their results. For more information, see [Test Runner](/refguide/test-runner/).
 

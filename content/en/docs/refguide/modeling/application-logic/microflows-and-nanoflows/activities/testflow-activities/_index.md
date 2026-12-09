@@ -6,7 +6,9 @@ description: "Describes the testflow activities that you can use in testflows."
 beta: true
 ---
 
-{{% alert color="warning" %}} This feature was introduced in beta in Mendix version 11.18.0. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
+{{% alert color="info" %}}
+This feature was introduced in beta in Studio Pro 11.18.0. For more information, see [Release Status](/releasenotes/release-status/).
+{{% /alert %}}
 
 {{% alert color="info" %}}
 These activities can only be used in testflows.

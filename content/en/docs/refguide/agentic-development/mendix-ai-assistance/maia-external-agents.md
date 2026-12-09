@@ -20,7 +20,7 @@ The table below lists the integration options available. Each option connects Ma
 | [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) | External AI agents use Maia capabilities in Studio Pro. | When working with an AI agent or AI coding assistant to create and modify Mendix documents. This is also known as bring your own agent (BYO Agent). | Studio Pro 11.10 |
 | [Maia Plan as MCP Server](/developerportal/maia-plan-mcp/) | External AI agents read Maia Plan content. | When an external AI agent needs access to the scope, epics, and stories of a Maia Plan project. | Mendix Portal |
 | [Custom AI provider](/refguide/maia-make/#custom-provider) | Maia uses your LLM provider. | When an organization requires a specific LLM provider or uninterrupted access to Maia without Maia Units. This is also known as bring your own LLM (BYO LLM). | Studio Pro 11.12 |
-| [Agent Instructions](/refguide/maia-agent-instructions/) and [Agent Skills](/refguide/maia-agent-skills/) | Shared context for Maia and other agents. | When all agents need to follow the same conventions and use the same domain knowledge. Both follow industry standards, making them compatible with any agentic tool that supports these standards. | Studio Pro 11.11 (Agent SKills), Studio Pro 11.12 (Agent Instructions) |
+| [Agent Instructions](/refguide/maia-agent-instructions/) and [Agent Skills](/refguide/maia-agent-skills/) | Shared context for Maia and other agents. | When all agents need to follow the same conventions and use the same domain knowledge. Both follow industry standards, making them compatible with any agentic tool that supports these standards. | Studio Pro 11.11 (Agent Skills), Studio Pro 11.12 (Agent Instructions) |
 
 You can combine these options. For example, you can use a custom AI provider for Maia in Studio Pro, and connect Maia to an external MCP server at the same time.
 
@@ -91,5 +91,5 @@ Keep the following points in mind when you connect external AI tools:
 * [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/)
 * [Maia MCP Client](/refguide/maia-mcp/)
 * [Maia Plan as MCP Server](/developerportal/maia-plan-mcp/)
-* [Agentic and Model-Driven Development](/refguide/agentic-development/)
+* [Agentic and Model-Driven Development](/refguide/what-is-agentic-development/)
 * [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/)

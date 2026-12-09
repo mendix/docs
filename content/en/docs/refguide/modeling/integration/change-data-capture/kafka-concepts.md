@@ -39,7 +39,7 @@ The producer can send records for the same partition together in a record batch.
 
 ### Kafka Transaction {#kafka-transaction}
 
-A Kafka transaction lets a producer write a set of records as one unit. The producer commits the transaction to make the records final, or aborts it to cancel them. A transactional producer has a transactional ID. When a new producer starts with the same transactional ID, Kafka blocks the previous producer, so it can no longer commit transactions. Not every Kafka broker supports transactions.
+A Kafka transaction lets a producer write a set of records as one unit. The producer commits the transaction to make the records final, or aborts it to cancel them. A transactional producer has a transactional ID. When a new producer starts with the same transactional ID, Kafka blocks (fences) the previous producer, so it can no longer commit transactions. Not every Kafka cluster supports transactions.
 
 ## What a Consumer Reads
 

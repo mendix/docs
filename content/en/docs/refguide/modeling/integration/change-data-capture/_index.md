@@ -9,7 +9,7 @@ description: "Describes Change Data Capture (CDC) services in Studio Pro, which 
 
 {{% alert color="warning" %}} This feature is in beta. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
 
-Change Data Capture (CDC) lets you stream domain model data out of a Mendix app in near real time. When objects in a tracked entity are created, updated, or deleted, the Mendix Runtime captures those changes and publishes them as events to a [Kafka topic](/refguide/kafka-concepts/#topic). Downstream systems, such as data warehouses or analytics pipelines, can then consume the stream without polling the Mendix database.
+Change Data Capture (CDC) lets you stream domain model data out of a Mendix app in near real time. When objects in a tracked entity are created, updated, or deleted, the Mendix Runtime captures those changes and publishes them as events to a [Kafka topic](/refguide/kafka-concepts/#topic). Downstream systems, such as data warehouses or analytics pipelines, can then consume the stream without polling the app database.
 
 CDC is intended for developers who need to move Mendix domain model data to external data stores, such as a data warehouse, data lake, or blob storage.
 
@@ -197,18 +197,18 @@ For details on setting up a BYOK cluster with the Mendix Event Broker, see [Mend
 
 ## Delivery Guarantees {#delivery-guarantees}
 
-CDC delivers each change event at least once. Consumers can receive the same event more than once, so design them to handle duplicates. A repeated event has the same message key and the same `sequence` value in its `source` block. For example, skip an event when you have already processed that combination. For more information, see the [Message Format](#message-format) section above.
+CDC provides at-least-once delivery: consumers can receive the same event more than once, so design them to handle duplicates. For the meaning of at-least-once and the other delivery guarantees, see [Message Delivery Semantics](https://kafka.apache.org/44/design/design/#message-delivery-semantics) in the Kafka documentation. A repeated event has the same record key (the object ID) and the same `sequence` value in its `source` block. For example, skip an event when you have already processed that combination. For more information, see the [Message Format](#message-format) section above.
 
-The Runtime stores CDC events in the app database until it marks them as processed. It marks them only after Kafka accepts them. If an instance stops before it marks the events, the Runtime publishes them again after a restart or a takeover.
+The Runtime stores CDC events in the app database until it marks them as processed. It marks them only after Kafka accepts them. If an instance stops before it marks the events, the Runtime publishes them again after a restart, or after another instance becomes the active producer.
 
 How the Runtime publishes events depends on whether [active-producer election](#active-producer-election) is configured:
 
-* With all three election settings – the active producer publishes each [group of CDC events](/refguide/kafka-concepts/#cdc-event-groups) in one Kafka transaction. If publishing succeeds, the Runtime commits the transaction. If publishing fails, the Runtime aborts the transaction, or closes the producer when it cannot abort. On the next poll, the Runtime publishes the group again. When another instance takes over, Kafka blocks the previous active producer, so it can no longer commit transactions.
-* Without all three election settings – the Runtime publishes events without transactions. If publishing a group fails, some of its events can already be in Kafka. On the next poll, the Runtime publishes the whole group again, so consumers receive those events twice. In a multi-instance setup, more than one instance can also publish the same event.
+* With all three election settings – the active producer publishes each [group of CDC events](/refguide/kafka-concepts/#cdc-event-groups) in one Kafka transaction. If publishing succeeds, the Runtime commits the transaction. If publishing fails, the Runtime aborts the transaction, or closes the producer when it cannot abort. The next time the Runtime checks for new events, it publishes the group again. When another instance becomes the active producer, Kafka blocks the previous active producer, so it can no longer commit transactions.
+* Without all three election settings – the Runtime publishes events without transactions. If publishing a group fails, some of its events can already be in Kafka. The next time the Runtime checks for new events, it publishes the whole group again, so consumers receive those events twice. In a multi-instance setup, more than one instance can also publish the same event.
 
 With transactions, your consumers can still read the events of an aborted transaction, depending on the default [isolation level](/refguide/kafka-concepts/#isolation-level) of the consumer client. To skip these events, set the isolation level to `read_committed`. This setting does not remove all duplicates, so your consumers must still handle them.
 
-Kafka transactions require support from your broker. If you use Azure Event Hubs as your own Kafka cluster (BYOK), only the Premium and Dedicated tiers support Kafka transactions, and this support is in public preview. For more information, see [Transactions for Apache Kafka in Event Hubs](https://learn.microsoft.com/en-us/azure/event-hubs/apache-kafka-transactions).
+Kafka transactions require support from your Kafka cluster. If you use Azure Event Hubs as your own Kafka cluster (BYOK), only the Premium and Dedicated tiers support Kafka transactions, and this support is in public preview. For more information, see [Transactions for Apache Kafka in Event Hubs](https://learn.microsoft.com/en-us/azure/event-hubs/apache-kafka-transactions).
 
 Active-producer election is not available on the Azure Event Hubs Standard tier. If you set the election settings on the Standard tier, the active producer cannot start a transaction and does not publish events. The Runtime logs an error that contains `Could not find a coordinator with type TRANSACTION`. The Runtime keeps the unpublished events in the app database. It publishes them after you remove the election settings and restart the app. On the Standard tier, run a single instance of the app and do not set the election settings.
 

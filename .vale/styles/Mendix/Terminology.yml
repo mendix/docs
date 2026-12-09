@@ -21,7 +21,7 @@ swap:
   'curly brackets': 'braces'
 
   # click (not "click on")
-  '\b([Cc]lick(?:s|ing|ed)?) on\b': '$1'
+  '([Cc]lick(?:s|ing|ed)?) on': '$1'
 
   # functionality (not "functionalities")
   'functionalities': 'functionality'
@@ -34,19 +34,19 @@ swap:
   'hover box': 'tooltip'
 
   # left, right (not "left-hand", "right-hand")
-  '\b([Ll]eft)-hand\b': '$1'
-  '\b([Rr]ight)-hand\b': '$1'
+  '([Ll]eft)-hand': '$1'
+  '([Rr]ight)-hand': '$1'
 
   # Marketplace (not "the Marketplace" or "the Mendix Marketplace")
-  '\b[Tt]he (Mendix )?Marketplace\b': '$1Marketplace'
+  '[Tt]he (Mendix )?Marketplace': '$1Marketplace'
 
   # on-premises (not "on-premise", "on prem", "on-prem")
-  '\b([Oo]n)[- ]?prem(?:ise)?\b': '$1-premises'
+  '([Oo]n)[- ]?prem(?:ise)?': '$1-premises'
 
   # persistable, non-persistable (not "persistent", "non-persistent") for entities, objects, and attributes
   # Limited to these nouns because "persistent" is acceptable in its general sense, for example, a persistent connection
-  '\b([Nn]on)-?persistent (entity|entities|object|objects|attribute|attributes)\b': '$1-persistable $2'
-  '\b([Pp]ersist)ent (entity|entities|object|objects|attribute|attributes)\b': '$1able $2'
+  '([Nn]on)-?persistent (entity|entities|object|objects|attribute|attributes)': '$1-persistable $2'
+  '([Pp]ersist)ent (entity|entities|object|objects|attribute|attributes)': '$1able $2'
 
   # sign in, sign out (not "log in", "log out")
   # The first letter changes, so each term needs a lowercase and a capitalized line

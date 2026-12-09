@@ -16,7 +16,7 @@ Use the Mendix app where you built the module to test your module.
 
 In Studio Pro 11.18 and above, you can use [testflows](/refguide/testflows/), which are in beta. A testflow calls the microflows of your module and uses [Assert](/refguide/assert/) activities to check the results. You run testflows from the [Test Runner](/refguide/test-runner/) pane, and each testflow runs in its own runtime with an empty in-memory database. Testflows are intended to replace the Unit Testing module.
 
-In earlier versions of Studio Pro, the Unit Testing module can help call microflows and actions to aid in testing. For more information, see the [Testing with the Unit Testing Module](/refguide/testing-microflows-with-unit-testing-module/#unit-testing-module) section in *Testing Microflows*.
+In earlier versions of Studio Pro, the Unit Testing module can help call microflows and actions to aid in testing. For more information, see the [Testing with the Unit Testing Module](/refguide/testing-microflows/#unit-testing-module) section in *Testing Microflows*.
 
 ## Java Unit Tests {#unit-testing}
 

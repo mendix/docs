@@ -1,6 +1,6 @@
 ---
 title: "Testing Microflows"
-url: /refguide/testing-microflows-with-unit-testing-module/
+url: /refguide/testing-microflows/
 weight: 3
 description: "Describes how to test microflows with testflows or with the Unit Testing module."
 ---

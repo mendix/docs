@@ -21,25 +21,25 @@ The **Get authentication data** activity runs the authentication defined in an [
 
 ## Properties
 
-The **Get authentication data** activity properties pane consists of the following sections:
+The **Get authentication data** activity Properties pane consists of the following sections:
 
 * [Action](#action)
 * [Common](#common)
 
 ## Action Section {#action}
 
-The **Action** section of the properties pane shows the action associated with this activity.
+The **Action** section of the Properties pane shows the action associated with this activity.
 
 Open a dialog box to configure this action by clicking the ellipsis (**…**) next to the action.
 
-The dialog box consists of the following sections:
+The properties dialog box consists of the following sections:
 
-* [Authentication Configuration](#authentication-configuration)
+* [Authentication document](#authentication-configuration)
 * [Output](#output)
 
-### Authentication Configuration {#authentication-configuration}
+### Authentication Document {#authentication-document}
 
-The **Authentication configuration** section contains the **Document** property. Click **Select** to choose the [authentication configuration](/refguide/authentication/) the activity uses. You can clear the selection by choosing **None**, but an authentication configuration must be selected for the activity to work.
+The **Authentication document** section contains the **Document** property. Click **Select** to choose the [authentication configuration](/refguide/authentication/) the activity uses. You can clear the selection by choosing **None**, but an authentication configuration must be selected for the activity to work.
 
 ### Output {#output}
 

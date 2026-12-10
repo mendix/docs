@@ -1,0 +1,2764 @@
+openapi: 3.0.3
+info:
+  version: 3.0.0
+  title: Feedback API Version 3
+  description: |
+    The Mendix Feedback API lets you create, read, update, archive, and delete feedback items for your
+    Mendix projects, together with their attachments, comments, statuses, tags, and groups.
+
+    **Authentication.** Every operation accepts either:
+    * a Personal Access Token (PAT), sent as `Authorization: MxToken <PAT>`. The PAT must have the scope
+      the operation names: `mx:feedback:read` (read operations), `mx:feedback:write` (create, update,
+      and archive operations), or `mx:feedback:delete` (delete operations); or
+    * a User Access Token (UAT), sent as `Authorization: Bearer <UAT>`. The UAT must contain the
+      `openid` scope.
+
+    Client-credential tokens are not accepted. A missing, malformed, expired, or incorrectly scoped token,
+    or a client-credential token, results in `401 Unauthorized`.
+
+    **Authorization.** The requesting user must be a member of the project that owns the
+    resource and must have the story-access permission for that project. When either is not the
+    case, the API responds with `404 Not Found`, so it does not disclose that the resource exists.
+
+    **Pagination.** Every operation that returns a list is paginated.
+    * Lists that can be filtered with query parameters (`list_feedback_items`) use cursor-based
+      pagination: pass `limit`, then follow `links.next` (or pass its `cursor` value) to get the next
+      page. There is no `next` link on the last page.
+    * The other lists use offset-based pagination with the `offset` and `limit` query parameters. The
+      response contains `links` (`self`, `first`, `next`, `last`) and `meta.page` (`totalElements`,
+      `offset`, `elements`).
+
+    **Identifiers.** Resources are identified by UUIDs. Statuses, tags, and groups belong to one project and live under
+    `/projects/{project-id}`. To look up the IDs to use in other operations, use `list_statuses`,
+    `list_tags`, and `list_groups`.
+  termsOfService: 'https://www.mendix.com/terms-of-use/'
+  contact:
+    name: Mendix Support
+    url: 'https://support.mendix.com'
+    email: support@mendix.com
+servers:
+  - url: 'https://feedback-api.mendix.com/v3'
+    description: Base URL
+tags:
+  - name: Feedback Items
+    description: Feedback submitted for a Mendix project.
+  - name: Attachments
+    description: Files attached to a feedback item.
+  - name: Comments
+    description: Comments that project members have posted on a feedback item. Internal to the project team.
+  - name: Messages
+    description: The conversation between the project team and the person who submitted a feedback item.
+  - name: Statuses
+    description: The workflow statuses a project's feedback items can have.
+  - name: Tags
+    description: Labels that can be put on a project's feedback items.
+  - name: Groups
+    description: Groups that bundle related feedback items within a project.
+
+paths:
+  /feedback-items:
+    get:
+      tags:
+        - Feedback Items
+      summary: List feedback items
+      operationId: list_feedback_items
+      description: |
+        Returns a cursor-paginated list of feedback items that the requesting user can access, newest
+        submission first. Without `projectId` it returns items from every project the user is a member
+        of; with `projectId` it returns only that project's items. The filters `projectId`, `status`,
+        `assignee`, `submissionDate`, and `group` are optional and combine with AND; a filter that takes a
+        comma-separated list matches any of the values (OR). Use this to search or browse feedback,
+        for example "all items in project X with status In progress that are assigned to me". To get the
+        next page, call the URL in `links.next`, or call again with its `cursor` value; the filters
+        are carried in the cursor. Each item contains its status, priority, assignee, group and tags,
+        but not its attachments or comments; use `list_feedback_item_attachments` and
+        `list_feedback_item_comments` for those.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      parameters:
+        - $ref: '#/components/parameters/projectIdFilter'
+        - $ref: '#/components/parameters/statusFilter'
+        - $ref: '#/components/parameters/assigneeFilter'
+        - $ref: '#/components/parameters/submissionDateFilter'
+        - $ref: '#/components/parameters/groupFilter'
+        - $ref: '#/components/parameters/cursor'
+        - $ref: '#/components/parameters/limit'
+      responses:
+        '200':
+          $ref: '#/components/responses/FeedbackItemList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    post:
+      tags:
+        - Feedback Items
+      summary: Create a feedback item
+      operationId: create_feedback_item
+      description: |
+        Creates a new feedback item in the project given by `projectId` and returns it. Only `projectId`
+        and `subject` are required. When `submitter` is omitted, the requesting user is recorded as
+        the submitter. A new item always gets the project's `New` status. To give it another status
+        afterwards, use `update_feedback_item`. Add files with `add_feedback_item_attachment`.
+        Notification: when `assigneeId` is another user than the requesting user, that user is
+        notified by email if they watch the project and have notifications turned on.
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackItemCreate'
+            example:
+              projectId: 988df472-452c-4e7b-aa9c-384e0364960c
+              subject: Unable to export feedback
+              description: "When I click the 'Export' button on the feedback overview, I get an error telling me to contact the system administrator."
+              issueType: Problem
+              priority: Urgent
+              tagIds:
+                - 3f0c6a7e-2b1d-4c55-9f0e-6b1a2c3d4e5f
+              submitter:
+                displayName: Jane Doe
+                email: jane.doe@example.com
+      responses:
+        '201':
+          $ref: '#/components/responses/FeedbackItemCreated'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+
+  '/feedback-items/{feedback-item-id}':
+    parameters:
+      - $ref: '#/components/parameters/feedbackItemId'
+    get:
+      tags:
+        - Feedback Items
+      summary: Get a feedback item
+      operationId: get_feedback_item
+      description: |
+        Returns one feedback item by its UUID, including its status, priority, assignee, group, tags,
+        submitter and the technical context it was submitted from (page, browser, screen size).
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      responses:
+        '200':
+          $ref: '#/components/responses/FeedbackItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    patch:
+      tags:
+        - Feedback Items
+      summary: Update a feedback item
+      operationId: update_feedback_item
+      description: |
+        Changes one or more attributes of a feedback item and returns the updated item. The request
+        body is a `data` array of `key`/`value` pairs, one per attribute to change; attributes that
+        are not in the array keep their value. The keys are the attribute names used by
+        `create_feedback_item`, plus `statusId`. Each key may appear only once. An empty `value` (`""` or `null`)
+        clears the attribute, except for `subject`, `issueType` and `statusId`, which cannot be
+        cleared. The changes are applied together: if one pair is invalid, nothing changes.
+
+        | key | value |
+        |-|-|
+        | `subject` | The subject line, at most 200 characters. Cannot be empty. |
+        | `description` | The description text. |
+        | `summary` | The team's own summary text, at most 500 characters. |
+        | `issueType` | One of `Question`, `Idea`, `Problem`. Cannot be empty. |
+        | `priority` | One of `Low`, `Medium`, `High`, `Urgent`. |
+        | `statusId` | The UUID of a status of type `Custom` of the item's project (see `list_statuses`). Cannot be empty. |
+        | `assigneeId` | The Mendix user ID of a member of the item's project. |
+        | `groupId` | The UUID of a group of the item's project (see `list_groups`). |
+        | `tagIds` | Comma-separated UUIDs of tags of the item's project (see `list_tags`). Replaces the item's current tags. |
+
+        `statusId` only accepts statuses of type `Custom`: the `New` status cannot be set again, and
+        only `archive_feedback_item` archives an item, because it also sends the submitter a
+        message. Archived items are read-only: changing an archived item fails with
+        `409 FEEDBACK_ITEM_ARCHIVED`. To move the item to another project, use `move_feedback_item`; the
+        project cannot be changed here.
+        Notification: when `assigneeId` changes to another user than the requesting user, that user
+        is notified by email if they watch the project and have notifications turned on.
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackItemChanges'
+            example:
+              data:
+                - key: subject
+                  value: Export to Excel fails with an error
+                - key: issueType
+                  value: Problem
+                - key: summary
+                  value: The export template is not configured correctly.
+                - key: statusId
+                  value: 5b0f3c2a-8d4e-4f61-a2b7-9c8d7e6f5a41
+                - key: assigneeId
+                  value: 6a1e2f3b-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+                - key: priority
+                  value: High
+                - key: groupId
+                  value: ''
+                - key: tagIds
+                  value: 3f0c6a7e-2b1d-4c55-9f0e-6b1a2c3d4e5f,8b7a6c5d-4e3f-4a2b-9c1d-0e9f8a7b6c5d
+      responses:
+        '200':
+          $ref: '#/components/responses/FeedbackItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+    delete:
+      tags:
+        - Feedback Items
+      summary: Delete a feedback item
+      operationId: delete_feedback_item
+      description: |
+        Permanently deletes a feedback item together with its attachments, comments, screenshot and
+        messages with the submitter. This cannot be undone. To take an item out of the active list
+        while keeping it, use `archive_feedback_item` instead.
+        Requires PAT scope `mx:feedback:delete` or a UAT.
+      responses:
+        '204':
+          description: The feedback item has been deleted.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenDelete: []
+        - UserAccessToken: []
+
+  '/feedback-items/{feedback-item-id}/archive':
+    parameters:
+      - $ref: '#/components/parameters/feedbackItemId'
+    post:
+      tags:
+        - Feedback Items
+      summary: Archive a feedback item
+      operationId: archive_feedback_item
+      description: |
+        Action. Archives a feedback item: it moves the item to the project's `Closed` status, sets its
+        closed date, and sends the submitter the closing message given in `messageToSubmitter`. The
+        message is required. It is saved on the item, so it shows up in
+        `list_feedback_item_submitter_messages`. The item is kept, but archiving is final: an archived
+        item is read-only and cannot be reopened; it can only be moved to another project (it stays
+        archived) or deleted. Returns the archived item.
+        Fails with `409` when the item is already archived.
+        Notification: the submitter is notified by email, unless notifications for the submitter are
+        turned off on this item.
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackItemArchive'
+            example:
+              messageToSubmitter: Thanks for reporting this. The export works again since release 2.4.
+      responses:
+        '200':
+          $ref: '#/components/responses/FeedbackItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+
+  '/feedback-items/{feedback-item-id}/move':
+    parameters:
+      - $ref: '#/components/parameters/feedbackItemId'
+    post:
+      tags:
+        - Feedback Items
+      summary: Move a feedback item to another project
+      operationId: move_feedback_item
+      description: |
+        Action. Moves a feedback item to the project given by `projectId` and returns the moved item. The
+        requesting user must be a member with story access of both the current project and the target
+        project. Because statuses, tags, groups and members differ per project, the move:
+        * sets the item's status to the target project's `New` status, or, for an archived item, to the
+          target project's `Closed` status, so the item stays archived and keeps its closed date;
+        * removes its assignee, tags, group and story link;
+        * gives it a new `displayId` in the target project.
+        The item keeps its UUID, subject, description, priority, attachments, comments and messages
+        with the submitter. Moving is the only change allowed on an archived item besides deleting
+        it. A target project the user cannot access results in `404`. Moving an item to the project it is
+        already in fails with `409 FEEDBACK_ITEM_ALREADY_IN_PROJECT`.
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackItemMove'
+            example:
+              projectId: 4c3b2a1f-0e9d-4c8b-a7f6-e5d4c3b2a1f0
+      responses:
+        '200':
+          $ref: '#/components/responses/FeedbackItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+
+  '/feedback-items/{feedback-item-id}/messages':
+    parameters:
+      - $ref: '#/components/parameters/feedbackItemId'
+    get:
+      tags:
+        - Messages
+      summary: List the messages exchanged with the submitter
+      operationId: list_feedback_item_submitter_messages
+      description: |
+        Returns a paginated list of the messages exchanged with the person who submitted a feedback
+        item, oldest first. This is the conversation the submitter sees, unlike comments, which are
+        internal to the project team. It contains messages sent by project members, replies from the
+        submitter, and automated messages such as the closing message sent by
+        `archive_feedback_item`. `senderType` tells them apart.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/limit'
+      responses:
+        '200':
+          $ref: '#/components/responses/MessageList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    post:
+      tags:
+        - Messages
+      summary: Send a message to the submitter
+      operationId: send_feedback_item_submitter_message
+      description: |
+        Sends a message to the person who submitted a feedback item, with the requesting user as
+        sender, and returns the message. Use it to ask the submitter a question or tell them about
+        progress. The submitter can read and answer it. The API removes HTML from the text. You cannot
+        change or delete a message after sending it.
+        Notification: the submitter is notified by email, unless notifications for the submitter are
+        turned off on this item.
+        Archived items are read-only: this fails with `409 FEEDBACK_ITEM_ARCHIVED` when the item is archived.
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MessageCreate'
+            example:
+              text: Could you tell us which browser you used when the export failed?
+      responses:
+        '201':
+          $ref: '#/components/responses/MessageCreated'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+
+  '/feedback-items/{feedback-item-id}/attachments':
+    parameters:
+      - $ref: '#/components/parameters/feedbackItemId'
+    get:
+      tags:
+        - Attachments
+      summary: List the attachments of a feedback item
+      operationId: list_feedback_item_attachments
+      description: |
+        Returns a paginated list of the files attached to a feedback item: ID, name, MIME type and
+        size, but not the file content. Use `download_feedback_item_attachment` with an attachment ID
+        to get the content.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/limit'
+      responses:
+        '200':
+          $ref: '#/components/responses/AttachmentList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    post:
+      tags:
+        - Attachments
+      summary: Add an attachment to a feedback item
+      operationId: add_feedback_item_attachment
+      description: |
+        Uploads one file as a `multipart/form-data` request and attaches it to the feedback item.
+        Returns the new attachment's metadata. The file name in the upload becomes the attachment
+        name unless `name` is given.
+        Archived items are read-only: this fails with `409 FEEDBACK_ITEM_ARCHIVED` when the item is archived.
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AttachmentUpload'
+            encoding:
+              file:
+                contentType: application/octet-stream
+      responses:
+        '201':
+          $ref: '#/components/responses/AttachmentCreated'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+
+  '/feedback-items/{feedback-item-id}/attachments/{attachment-id}':
+    parameters:
+      - $ref: '#/components/parameters/feedbackItemId'
+      - $ref: '#/components/parameters/attachmentId'
+    get:
+      tags:
+        - Attachments
+      summary: Get an attachment's metadata
+      operationId: get_feedback_item_attachment
+      description: |
+        Returns the metadata of one attachment of a feedback item: name, MIME type, size and creation
+        date. Use `download_feedback_item_attachment` to get the file content.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      responses:
+        '200':
+          $ref: '#/components/responses/Attachment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    delete:
+      tags:
+        - Attachments
+      summary: Delete an attachment
+      operationId: delete_feedback_item_attachment
+      description: |
+        Permanently removes one attachment from a feedback item. The feedback item itself is not
+        changed.
+        Archived items are read-only: this fails with `409 FEEDBACK_ITEM_ARCHIVED` when the item is archived.
+        Requires PAT scope `mx:feedback:delete` or a UAT.
+      responses:
+        '204':
+          description: The attachment has been deleted.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenDelete: []
+        - UserAccessToken: []
+
+  '/feedback-items/{feedback-item-id}/attachments/{attachment-id}/content':
+    parameters:
+      - $ref: '#/components/parameters/feedbackItemId'
+      - $ref: '#/components/parameters/attachmentId'
+    get:
+      tags:
+        - Attachments
+      summary: Download an attachment
+      operationId: download_feedback_item_attachment
+      description: |
+        Returns the binary content of one attachment. The `Content-Type` response header is the file's
+        MIME type and `Content-Disposition` carries the file name.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      responses:
+        '200':
+          description: The file content.
+          headers:
+            Content-Disposition:
+              $ref: '#/components/headers/ContentDisposition'
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+
+  '/feedback-items/{feedback-item-id}/comments':
+    parameters:
+      - $ref: '#/components/parameters/feedbackItemId'
+    get:
+      tags:
+        - Comments
+      summary: List the comments on a feedback item
+      operationId: list_feedback_item_comments
+      description: |
+        Returns a paginated list of the comments that project members have posted on a feedback item,
+        oldest first. Each comment contains its text, author and post date.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/limit'
+      responses:
+        '200':
+          $ref: '#/components/responses/CommentList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    post:
+      tags:
+        - Comments
+      summary: Add a comment to a feedback item
+      operationId: add_feedback_item_comment
+      description: |
+        Posts a new comment on a feedback item, with the requesting user as author, and returns the
+        comment. Comments are internal to the project team, so the submitter does not see them. You
+        cannot edit a comment after posting it. To correct one, delete it and post it again.
+        Archived items are read-only: this fails with `409 FEEDBACK_ITEM_ARCHIVED` when the item is archived.
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommentCreate'
+            example:
+              content: Reproduced on the acceptance environment. The export template is missing.
+      responses:
+        '201':
+          $ref: '#/components/responses/CommentCreated'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+
+  '/feedback-items/{feedback-item-id}/comments/{comment-id}':
+    parameters:
+      - $ref: '#/components/parameters/feedbackItemId'
+      - $ref: '#/components/parameters/commentId'
+    get:
+      tags:
+        - Comments
+      summary: Get a comment
+      operationId: get_feedback_item_comment
+      description: |
+        Returns one comment on a feedback item by its UUID.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      responses:
+        '200':
+          $ref: '#/components/responses/Comment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    delete:
+      tags:
+        - Comments
+      summary: Delete a comment
+      operationId: delete_feedback_item_comment
+      description: |
+        Permanently deletes one comment from a feedback item.
+        Archived items are read-only: this fails with `409 FEEDBACK_ITEM_ARCHIVED` when the item is archived.
+        Requires PAT scope `mx:feedback:delete` or a UAT.
+      responses:
+        '204':
+          description: The comment has been deleted.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenDelete: []
+        - UserAccessToken: []
+
+  '/projects/{project-id}/statuses':
+    parameters:
+      - $ref: '#/components/parameters/projectId'
+    get:
+      tags:
+        - Statuses
+      summary: List the statuses of a project
+      operationId: list_statuses
+      description: |
+        Returns a paginated list of the statuses that feedback items in one project can have, in their
+        display order. Use it to find the status IDs to pass to `update_feedback_item` or the `status`
+        filter of `list_feedback_items`. Every project has exactly one status of type `New` (given to new
+        items) and one of type `Closed` (used for archiving); all other statuses are `Custom`.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/limit'
+      responses:
+        '200':
+          $ref: '#/components/responses/StatusList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    post:
+      tags:
+        - Statuses
+      summary: Create a status
+      operationId: create_status
+      description: |
+        Creates a new custom status in the project and returns it. Without `order`, the status is placed
+        last.
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusCreate'
+            example:
+              label: Waiting for customer
+              order: 3
+      responses:
+        '201':
+          $ref: '#/components/responses/StatusCreated'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+
+  '/projects/{project-id}/statuses/{status-id}':
+    parameters:
+      - $ref: '#/components/parameters/projectId'
+      - $ref: '#/components/parameters/statusId'
+    get:
+      tags:
+        - Statuses
+      summary: Get a status
+      operationId: get_status
+      description: |
+        Returns one status by its UUID.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      responses:
+        '200':
+          $ref: '#/components/responses/Status'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    patch:
+      tags:
+        - Statuses
+      summary: Update a status
+      operationId: update_status
+      description: |
+        Changes the label or display order of a status and returns the updated status. Omitted
+        fields keep their value. The status type cannot be changed.
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusUpdate'
+            example:
+              label: Waiting for reporter
+      responses:
+        '200':
+          $ref: '#/components/responses/Status'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+    delete:
+      tags:
+        - Statuses
+      summary: Delete a status
+      operationId: delete_status
+      description: |
+        Permanently deletes a custom status. Statuses of type `New` or `Closed` cannot be deleted
+        (`409 STATUS_NOT_DELETABLE`). A status that feedback items still have cannot be deleted either
+        (`409 STATUS_IN_USE`); move those items to another status with `update_feedback_item` first.
+        Requires PAT scope `mx:feedback:delete` or a UAT.
+      responses:
+        '204':
+          description: The status has been deleted.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenDelete: []
+        - UserAccessToken: []
+
+  '/projects/{project-id}/tags':
+    parameters:
+      - $ref: '#/components/parameters/projectId'
+    get:
+      tags:
+        - Tags
+      summary: List the tags of a project
+      operationId: list_tags
+      description: |
+        Returns a paginated list of the tags defined in one project, with their label and color. Use it
+        to find the tag IDs to pass to `update_feedback_item`.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/limit'
+      responses:
+        '200':
+          $ref: '#/components/responses/TagList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    post:
+      tags:
+        - Tags
+      summary: Create a tag
+      operationId: create_tag
+      description: |
+        Creates a new tag in the project and returns it. Without `color`, the tag is grey. Put the tag on
+        feedback items with `update_feedback_item`.
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagCreate'
+            example:
+              label: Export
+              color: blue
+      responses:
+        '201':
+          $ref: '#/components/responses/TagCreated'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+
+  '/projects/{project-id}/tags/{tag-id}':
+    parameters:
+      - $ref: '#/components/parameters/projectId'
+      - $ref: '#/components/parameters/tagId'
+    get:
+      tags:
+        - Tags
+      summary: Get a tag
+      operationId: get_tag
+      description: |
+        Returns one tag by its UUID.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      responses:
+        '200':
+          $ref: '#/components/responses/Tag'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    patch:
+      tags:
+        - Tags
+      summary: Update a tag
+      operationId: update_tag
+      description: |
+        Changes the label or color of a tag and returns the updated tag. Omitted fields keep their
+        value. The change shows on every feedback item that has the tag.
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagUpdate'
+            example:
+              color: dark-blue
+      responses:
+        '200':
+          $ref: '#/components/responses/Tag'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+    delete:
+      tags:
+        - Tags
+      summary: Delete a tag
+      operationId: delete_tag
+      description: |
+        Permanently deletes a tag and removes it from every feedback item that had it. The feedback
+        items themselves are not deleted.
+        Requires PAT scope `mx:feedback:delete` or a UAT.
+      responses:
+        '204':
+          description: The tag has been deleted.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenDelete: []
+        - UserAccessToken: []
+
+  '/projects/{project-id}/groups':
+    parameters:
+      - $ref: '#/components/parameters/projectId'
+    get:
+      tags:
+        - Groups
+      summary: List the groups of a project
+      operationId: list_groups
+      description: |
+        Returns a paginated list of the groups in one project, with their title, description and the
+        number of feedback items they contain. Use it to find the group ID to pass to
+        `update_feedback_item`.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/limit'
+      responses:
+        '200':
+          $ref: '#/components/responses/GroupList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    post:
+      tags:
+        - Groups
+      summary: Create a group
+      operationId: create_group
+      description: |
+        Creates a new, empty group in the project and returns it. Add feedback items to the group with
+        `update_feedback_item` (key `group`).
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GroupCreate'
+            example:
+              title: Export problems
+              description: All feedback about exporting feedback to Excel.
+      responses:
+        '201':
+          $ref: '#/components/responses/GroupCreated'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+
+  '/projects/{project-id}/groups/{group-id}':
+    parameters:
+      - $ref: '#/components/parameters/projectId'
+      - $ref: '#/components/parameters/groupId'
+    get:
+      tags:
+        - Groups
+      summary: Get a group
+      operationId: get_group
+      description: |
+        Returns one group by its UUID, including the number of feedback items it contains.
+        Requires PAT scope `mx:feedback:read` or a UAT.
+      responses:
+        '200':
+          $ref: '#/components/responses/Group'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenRead: []
+        - UserAccessToken: []
+    patch:
+      tags:
+        - Groups
+      summary: Update a group
+      operationId: update_group
+      description: |
+        Changes the title or description of a group and returns the updated group. Omitted fields
+        keep their value.
+        Requires PAT scope `mx:feedback:write` or a UAT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GroupUpdate'
+            example:
+              title: Excel export problems
+      responses:
+        '200':
+          $ref: '#/components/responses/Group'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenWrite: []
+        - UserAccessToken: []
+    delete:
+      tags:
+        - Groups
+      summary: Delete a group
+      operationId: delete_group
+      description: |
+        Permanently deletes a group. The feedback items in the group are not deleted; they are taken
+        out of the group.
+        Requires PAT scope `mx:feedback:delete` or a UAT.
+      responses:
+        '204':
+          description: The group has been deleted.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - PersonalAccessTokenDelete: []
+        - UserAccessToken: []
+
+components:
+  securitySchemes:
+    PersonalAccessTokenRead:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: |
+        Personal Access Token with scope `mx:feedback:read`, sent as `Authorization: MxToken <PAT>`.
+        Refer to the [Personal Access Tokens](https://docs.mendix.com/portal/user-settings/#pat) section of *User Settings* for details onhow to create a PAT.
+    PersonalAccessTokenWrite:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: |
+        Personal Access Token with scope `mx:feedback:write`, sent as `Authorization: MxToken <PAT>`.
+        Refer to the [Personal Access Tokens](https://docs.mendix.com/portal/user-settings/#pat) section of *User Settings* for details onhow to create a PAT.
+    PersonalAccessTokenDelete:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: |
+        Personal Access Token with scope `mx:feedback:delete`, sent as `Authorization: MxToken <PAT>`.
+        Refer to the [Personal Access Tokens](https://docs.mendix.com/portal/user-settings/#pat) section of *User Settings* for details onhow to create a PAT.
+    UserAccessToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        Mendix ID User Access Token containing the `openid` scope, sent as `Authorization: Bearer <UAT>`.
+        Client-credential tokens are rejected with `401`.
+
+  parameters:
+    feedbackItemId:
+      name: feedback-item-id
+      in: path
+      required: true
+      description: The UUID of the feedback item.
+      schema:
+        $ref: '#/components/schemas/Uuid'
+      example: 82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869
+    attachmentId:
+      name: attachment-id
+      in: path
+      required: true
+      description: The UUID of the attachment, as returned by `list_feedback_item_attachments`.
+      schema:
+        $ref: '#/components/schemas/Uuid'
+      example: 9d3c1e7a-5f2b-4a8c-b6d1-2e4f6a8b0c13
+    commentId:
+      name: comment-id
+      in: path
+      required: true
+      description: The UUID of the comment.
+      schema:
+        $ref: '#/components/schemas/Uuid'
+      example: c41d2e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f
+    statusId:
+      name: status-id
+      in: path
+      required: true
+      description: The UUID of the status.
+      schema:
+        $ref: '#/components/schemas/Uuid'
+      example: 5b0f3c2a-8d4e-4f61-a2b7-9c8d7e6f5a41
+    tagId:
+      name: tag-id
+      in: path
+      required: true
+      description: The UUID of the tag.
+      schema:
+        $ref: '#/components/schemas/Uuid'
+      example: 3f0c6a7e-2b1d-4c55-9f0e-6b1a2c3d4e5f
+    groupId:
+      name: group-id
+      in: path
+      required: true
+      description: The UUID of the group.
+      schema:
+        $ref: '#/components/schemas/Uuid'
+      example: 9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b
+    projectId:
+      name: project-id
+      in: path
+      required: true
+      description: The UUID of the project. The requesting user must be a member of it with story access.
+      schema:
+        $ref: '#/components/schemas/Uuid'
+      example: 988df472-452c-4e7b-aa9c-384e0364960c
+    projectIdFilter:
+      name: projectId
+      in: query
+      required: false
+      description: |
+        The UUID of the project to return feedback items for. When omitted, items from every project
+        the requesting user is a member of are returned. A project the user is not a member of results
+        in `404`.
+      schema:
+        $ref: '#/components/schemas/Uuid'
+      example: 988df472-452c-4e7b-aa9c-384e0364960c
+    statusFilter:
+      name: status
+      in: query
+      required: false
+      description: |
+        Comma-separated status UUIDs, status types (`New`, `Custom`, `Closed`), or both. Returns items
+        that have any of the given statuses or a status of any of the given types. Use the types to
+        filter across projects: `New,Custom` returns all open items and `Closed` all archived items.
+      style: form
+      explode: false
+      schema:
+        type: array
+        maxItems: 50
+        items:
+          anyOf:
+            - $ref: '#/components/schemas/Uuid'
+            - $ref: '#/components/schemas/StatusType'
+      example:
+        - New
+        - 5b0f3c2a-8d4e-4f61-a2b7-9c8d7e6f5a41
+    assigneeFilter:
+      name: assignee
+      in: query
+      required: false
+      description: Comma-separated Mendix user IDs. Returns items assigned to any of these users.
+      style: form
+      explode: false
+      schema:
+        type: array
+        maxItems: 50
+        items:
+          $ref: '#/components/schemas/Uuid'
+      example:
+        - 6a1e2f3b-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+    submissionDateFilter:
+      name: submissionDate
+      in: query
+      required: false
+      description: An RFC 3339 date (UTC). Returns items submitted on that day.
+      schema:
+        type: string
+        format: date
+      example: '2026-11-02'
+    groupFilter:
+      name: group
+      in: query
+      required: false
+      description: |
+        Comma-separated group UUIDs (see `list_groups`), `none`, or both. Returns items that belong to
+        any of the given groups; `none` matches items that are not in a group. For example,
+        `none,9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b` returns the items without a group plus the items
+        in that group.
+      style: form
+      explode: false
+      schema:
+        type: array
+        maxItems: 50
+        items:
+          anyOf:
+            - $ref: '#/components/schemas/Uuid'
+            - type: string
+              enum:
+                - none
+      example:
+        - none
+        - 9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b
+    cursor:
+      name: cursor
+      in: query
+      required: false
+      description: |
+        An opaque cursor taken from `links.next` of the previous page. Omit it to get the first page.
+        The cursor carries the filters of the first request, so do not send filters together with it.
+      schema:
+        type: string
+        maxLength: 2048
+      example: eyJzdWJtaXNzaW9uRGF0ZSI6IjIwMjYtMTEtMDJUMDk6MjI6NDFaIiwiaWQiOiI4MmZiNDc1YSJ9
+    offset:
+      name: offset
+      in: query
+      required: false
+      description: The zero-based index of the first element to return. Defaults to 0.
+      schema:
+        type: integer
+        format: int32
+        minimum: 0
+        default: 0
+      example: 0
+    limit:
+      name: limit
+      in: query
+      required: false
+      description: The maximum number of elements to return. Defaults to 100. Values above 100 are treated as 100.
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 100
+        default: 100
+      example: 20
+
+  headers:
+    Location:
+      description: The URL of the created resource.
+      schema:
+        type: string
+        format: uri
+    ContentDisposition:
+      description: Contains the file name, for example `attachment; filename="export-error.png"`.
+      schema:
+        type: string
+
+  schemas:
+    # ---------- Shared building blocks ----------
+    Uuid:
+      type: string
+      format: uuid
+      example: 82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869
+    Priority:
+      type: string
+      description: The priority of a feedback item.
+      enum:
+        - Low
+        - Medium
+        - High
+        - Urgent
+      example: Urgent
+    IssueType:
+      type: string
+      description: The kind of feedback.
+      enum:
+        - Question
+        - Idea
+        - Problem
+      example: Problem
+    StatusType:
+      type: string
+      description: |
+        `New` is the status new items get, `Custom` is a status the team defined, and `Closed` marks the
+        item as archived.
+      enum:
+        - New
+        - Custom
+        - Closed
+      example: Custom
+    TagColor:
+      type: string
+      description: The color a tag is shown in.
+      enum:
+        - blue
+        - medium-blue
+        - dark-blue
+        - green
+        - medium-green
+        - dark-green
+        - grey
+        - medium-grey
+        - dark-grey
+        - purple
+        - medium-purple
+        - dark-purple
+        - red
+        - medium-red
+        - dark-red
+        - violet
+        - medium-violet
+        - dark-violet
+        - yellow
+        - medium-yellow
+        - dark-yellow
+      example: blue
+    MemberReference:
+      type: object
+      description: A project member.
+      required:
+        - id
+        - displayName
+      properties:
+        id:
+          allOf:
+            - $ref: '#/components/schemas/Uuid'
+          description: The Mendix user ID of the member.
+          example: 6a1e2f3b-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+        displayName:
+          type: string
+          example: John Smith
+    Submitter:
+      type: object
+      description: The person who submitted the feedback.
+      properties:
+        id:
+          type: string
+          description: The ID of the submitter in the project that sent the feedback, if known.
+          maxLength: 200
+          example: 00000000-0000-0000-0000-000000000000
+        displayName:
+          type: string
+          maxLength: 200
+          example: Jane Doe
+        email:
+          type: string
+          format: email
+          maxLength: 200
+          example: jane.doe@example.com
+    SubmissionContext:
+      type: object
+      readOnly: true
+      description: The technical context the feedback was submitted from, as recorded by the feedback widget.
+      properties:
+        activeUserRoles:
+          type: string
+          example: User
+        pageName:
+          type: string
+          example: FeedbackManagement/Overview.page.xml
+        environmentUrl:
+          type: string
+          example: 'https://purchaserequest.company.com/link/feedback/overview'
+        screenSize:
+          type: string
+          example: 1920 x 1080
+        browser:
+          type: string
+          example: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)'
+    StoryReference:
+      type: object
+      readOnly: true
+      description: The story the feedback item is linked to, if any.
+      properties:
+        id:
+          type: string
+          example: '12345'
+        url:
+          type: string
+          format: uri
+          example: 'https://sprintr.home.mendix.com/link/story/12345'
+
+    # ---------- Envelopes (API guidelines: data / links / meta) ----------
+    PaginationLinks:
+      type: object
+      required:
+        - self
+        - first
+      properties:
+        self:
+          type: string
+          format: uri
+          example: 'https://feedback-api.mendix.com/v3/feedback-items?offset=20&limit=20'
+        first:
+          type: string
+          format: uri
+          example: 'https://feedback-api.mendix.com/v3/feedback-items?offset=0&limit=20'
+        next:
+          type: string
+          format: uri
+          description: Absent on the last page.
+          example: 'https://feedback-api.mendix.com/v3/feedback-items?offset=40&limit=20'
+        last:
+          type: string
+          format: uri
+          example: 'https://feedback-api.mendix.com/v3/feedback-items?offset=120&limit=20'
+    PageMeta:
+      type: object
+      required:
+        - page
+      properties:
+        page:
+          type: object
+          required:
+            - offset
+            - elements
+          properties:
+            totalElements:
+              type: integer
+              format: int64
+              description: The total number of elements that match the request.
+              example: 135
+            offset:
+              type: integer
+              format: int32
+              example: 20
+            elements:
+              type: integer
+              format: int32
+              description: The number of elements in this page.
+              example: 20
+    CollectionEnvelope:
+      type: object
+      required:
+        - links
+        - meta
+      properties:
+        links:
+          $ref: '#/components/schemas/PaginationLinks'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+    CursorPaginationLinks:
+      type: object
+      required:
+        - self
+      properties:
+        self:
+          type: string
+          format: uri
+          example: 'https://feedback-api.mendix.com/v3/feedback-items?projectId=988df472-452c-4e7b-aa9c-384e0364960c&limit=20'
+        next:
+          type: string
+          format: uri
+          description: The URL of the next page. Absent on the last page.
+          example: 'https://feedback-api.mendix.com/v3/feedback-items?cursor=eyJzdWJtaXNzaW9uRGF0ZSI6IjIwMjYtMTEtMDJUMDk6MjI6NDFaIiwiaWQiOiI4MmZiNDc1YSJ9&limit=20'
+    CursorCollectionEnvelope:
+      type: object
+      required:
+        - links
+      properties:
+        links:
+          $ref: '#/components/schemas/CursorPaginationLinks'
+
+    # ---------- Feedback items ----------
+    FeedbackItemWritable:
+      type: object
+      description: The fields of a feedback item that a client can set.
+      properties:
+        subject:
+          type: string
+          minLength: 1
+          maxLength: 200
+          example: Unable to export feedback
+        description:
+          type: string
+          maxLength: 128000
+          example: "When I click the 'Export' button on the feedback overview, I get an error telling me to contact the system administrator."
+        summary:
+          type: string
+          maxLength: 500
+          description: The team's own summary of the feedback.
+          example: The export template is not configured correctly.
+        issueType:
+          $ref: '#/components/schemas/IssueType'
+        priority:
+          $ref: '#/components/schemas/Priority'
+        assigneeId:
+          allOf:
+            - $ref: '#/components/schemas/Uuid'
+          nullable: true
+          description: The Mendix user ID of a project member. `null` removes the assignee.
+          example: 6a1e2f3b-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+        groupId:
+          allOf:
+            - $ref: '#/components/schemas/Uuid'
+          nullable: true
+          description: The UUID of a group of the item's project (see `list_groups`). `null` takes the item out of its group.
+          example: 9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b
+        tagIds:
+          type: array
+          description: The UUIDs of tags of the item's project (see `list_tags`). Replaces the item's current tags.
+          maxItems: 50
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/Uuid'
+          example:
+            - 3f0c6a7e-2b1d-4c55-9f0e-6b1a2c3d4e5f
+    FeedbackItemCreate:
+      allOf:
+        - $ref: '#/components/schemas/FeedbackItemWritable'
+        - type: object
+          required:
+            - projectId
+            - subject
+          properties:
+            projectId:
+              allOf:
+                - $ref: '#/components/schemas/Uuid'
+              description: The UUID of the project the feedback is for.
+              example: 988df472-452c-4e7b-aa9c-384e0364960c
+            submitter:
+              allOf:
+                - $ref: '#/components/schemas/Submitter'
+              description: Who submitted the feedback. Defaults to the requesting user.
+    FeedbackItemChanges:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          type: array
+          description: The attributes to change, one `key`/`value` pair per attribute. Each key may appear only once.
+          minItems: 1
+          maxItems: 9
+          items:
+            $ref: '#/components/schemas/FeedbackItemChange'
+    FeedbackItemChange:
+      type: object
+      required:
+        - key
+        - value
+      properties:
+        key:
+          type: string
+          description: |
+            The attribute to change, named as in `create_feedback_item` (plus `statusId`). See `update_feedback_item` for
+            the value each key takes.
+          enum:
+            - subject
+            - description
+            - summary
+            - issueType
+            - priority
+            - statusId
+            - assigneeId
+            - groupId
+            - tagIds
+          example: statusId
+        value:
+          type: string
+          nullable: true
+          maxLength: 128000
+          description: |
+            The new value of the attribute. An empty string or `null` clears the attribute; this is
+            rejected for `subject`, `issueType` and `statusId`, which cannot be empty.
+          example: 5b0f3c2a-8d4e-4f61-a2b7-9c8d7e6f5a41
+    FeedbackItemArchive:
+      type: object
+      required:
+        - messageToSubmitter
+      properties:
+        messageToSubmitter:
+          type: string
+          minLength: 1
+          maxLength: 10000
+          description: The closing message sent to the submitter. HTML is removed. Cannot be empty.
+          example: Thanks for reporting this. The export works again since release 2.4.
+    FeedbackItemMove:
+      type: object
+      required:
+        - projectId
+      properties:
+        projectId:
+          allOf:
+            - $ref: '#/components/schemas/Uuid'
+          description: The UUID of the project to move the feedback item to.
+          example: 4c3b2a1f-0e9d-4c8b-a7f6-e5d4c3b2a1f0
+    FeedbackItem:
+      type: object
+      required:
+        - id
+        - displayId
+        - projectId
+        - subject
+        - issueType
+        - status
+        - tags
+        - submissionDate
+        - lastChangedDate
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        displayId:
+          type: integer
+          format: int64
+          description: The number of the item within its project, as shown in App Insights.
+          example: 102
+        projectId:
+          allOf:
+            - $ref: '#/components/schemas/Uuid'
+          example: 988df472-452c-4e7b-aa9c-384e0364960c
+        subject:
+          type: string
+          example: Unable to export feedback
+        description:
+          type: string
+          example: "When I click the 'Export' button on the feedback overview, I get an error telling me to contact the system administrator."
+        summary:
+          type: string
+          example: The export template is not configured correctly.
+        issueType:
+          $ref: '#/components/schemas/IssueType'
+        priority:
+          allOf:
+            - $ref: '#/components/schemas/Priority'
+          nullable: true
+        status:
+          $ref: '#/components/schemas/Status'
+        assignee:
+          allOf:
+            - $ref: '#/components/schemas/MemberReference'
+          nullable: true
+        group:
+          allOf:
+            - $ref: '#/components/schemas/GroupReference'
+          nullable: true
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tag'
+        submitter:
+          $ref: '#/components/schemas/Submitter'
+        submissionContext:
+          $ref: '#/components/schemas/SubmissionContext'
+        story:
+          allOf:
+            - $ref: '#/components/schemas/StoryReference'
+          nullable: true
+        submissionDate:
+          type: string
+          format: date-time
+          example: '2026-11-02T09:22:41Z'
+        lastChangedDate:
+          type: string
+          format: date-time
+          example: '2026-11-03T14:05:12Z'
+        closedDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: When the item was archived; `null` if it is not archived.
+          example: null
+
+    # ---------- Attachments ----------
+    Attachment:
+      type: object
+      required:
+        - id
+        - name
+        - mimeType
+        - size
+        - createdDate
+      properties:
+        id:
+          allOf:
+            - $ref: '#/components/schemas/Uuid'
+          example: 9d3c1e7a-5f2b-4a8c-b6d1-2e4f6a8b0c13
+        name:
+          type: string
+          example: export-error.png
+        mimeType:
+          type: string
+          example: image/png
+        size:
+          type: integer
+          format: int64
+          description: The file size in bytes.
+          example: 48213
+        createdDate:
+          type: string
+          format: date-time
+          example: '2026-11-02T09:22:41Z'
+    AttachmentUpload:
+      type: object
+      required:
+        - file
+      properties:
+        file:
+          type: string
+          format: binary
+          description: The file to attach.
+        name:
+          type: string
+          minLength: 1
+          maxLength: 400
+          description: The attachment name. Defaults to the uploaded file name.
+          example: export-error.png
+
+    # ---------- Submitter messages ----------
+    MessageCreate:
+      type: object
+      required:
+        - text
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 10000
+          description: The message text. HTML is removed. Cannot be empty.
+          example: Could you tell us which browser you used when the export failed?
+    Message:
+      allOf:
+        - $ref: '#/components/schemas/MessageCreate'
+        - type: object
+          required:
+            - id
+            - senderType
+            - postDate
+          properties:
+            id:
+              allOf:
+                - $ref: '#/components/schemas/Uuid'
+              example: e7d6c5b4-a3f2-4e1d-9c0b-8a7f6e5d4c3b
+            senderType:
+              type: string
+              description: |
+                Who sent the message: `team` (a project member, see `author`), `submitter` (the person who
+                submitted the feedback) or `automated` (sent by the system, for example when the item
+                was archived).
+              enum:
+                - team
+                - submitter
+                - automated
+              example: team
+            author:
+              allOf:
+                - $ref: '#/components/schemas/MemberReference'
+              nullable: true
+              description: The project member who sent the message. `null` unless `senderType` is `team`.
+            postDate:
+              type: string
+              format: date-time
+              example: '2026-11-04T08:30:00Z'
+
+    # ---------- Comments ----------
+    CommentCreate:
+      type: object
+      required:
+        - content
+      properties:
+        content:
+          type: string
+          minLength: 1
+          maxLength: 128000
+          example: Reproduced on the acceptance environment. The export template is missing.
+    Comment:
+      allOf:
+        - $ref: '#/components/schemas/CommentCreate'
+        - type: object
+          required:
+            - id
+            - author
+            - postDate
+          properties:
+            id:
+              allOf:
+                - $ref: '#/components/schemas/Uuid'
+              example: c41d2e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f
+            author:
+              $ref: '#/components/schemas/MemberReference'
+            postDate:
+              type: string
+              format: date-time
+              example: '2026-11-02T10:01:00Z'
+
+    # ---------- Statuses ----------
+    StatusWritable:
+      type: object
+      properties:
+        label:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Waiting for customer
+        order:
+          type: integer
+          format: int32
+          minimum: 0
+          description: The display position of the status; lower comes first.
+          example: 3
+    StatusCreate:
+      allOf:
+        - $ref: '#/components/schemas/StatusWritable'
+        - type: object
+          required:
+            - label
+    StatusUpdate:
+      allOf:
+        - $ref: '#/components/schemas/StatusWritable'
+      minProperties: 1
+    Status:
+      allOf:
+        - $ref: '#/components/schemas/StatusWritable'
+        - type: object
+          required:
+            - id
+            - label
+            - type
+          properties:
+            id:
+              allOf:
+                - $ref: '#/components/schemas/Uuid'
+              example: 5b0f3c2a-8d4e-4f61-a2b7-9c8d7e6f5a41
+            type:
+              $ref: '#/components/schemas/StatusType'
+
+    # ---------- Tags ----------
+    TagWritable:
+      type: object
+      properties:
+        label:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: Export
+        color:
+          $ref: '#/components/schemas/TagColor'
+    TagCreate:
+      allOf:
+        - $ref: '#/components/schemas/TagWritable'
+        - type: object
+          required:
+            - label
+    TagUpdate:
+      allOf:
+        - $ref: '#/components/schemas/TagWritable'
+      minProperties: 1
+    Tag:
+      allOf:
+        - $ref: '#/components/schemas/TagWritable'
+        - type: object
+          required:
+            - id
+            - label
+            - color
+          properties:
+            id:
+              allOf:
+                - $ref: '#/components/schemas/Uuid'
+              example: 3f0c6a7e-2b1d-4c55-9f0e-6b1a2c3d4e5f
+
+    # ---------- Groups ----------
+    GroupWritable:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+          example: Export problems
+        description:
+          type: string
+          maxLength: 128000
+          example: All feedback about exporting feedback to Excel.
+    GroupCreate:
+      allOf:
+        - $ref: '#/components/schemas/GroupWritable'
+        - type: object
+          required:
+            - title
+    GroupUpdate:
+      allOf:
+        - $ref: '#/components/schemas/GroupWritable'
+      minProperties: 1
+    GroupReference:
+      type: object
+      description: The group a feedback item belongs to.
+      required:
+        - id
+        - displayId
+        - title
+      properties:
+        id:
+          allOf:
+            - $ref: '#/components/schemas/Uuid'
+          example: 9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b
+        displayId:
+          type: integer
+          format: int64
+          description: The number of the group within its project, as shown in App Insights.
+          example: 7
+        title:
+          type: string
+          example: Export problems
+    Group:
+      allOf:
+        - $ref: '#/components/schemas/GroupReference'
+        - $ref: '#/components/schemas/GroupWritable'
+        - type: object
+          required:
+            - feedbackItemCount
+            - createdDate
+          properties:
+            feedbackItemCount:
+              type: integer
+              format: int32
+              readOnly: true
+              description: The number of feedback items in the group.
+              example: 12
+            createdDate:
+              type: string
+              format: date-time
+              readOnly: true
+              example: '2026-10-15T08:00:00Z'
+
+    # ---------- Errors (API guidelines: errors[] array) ----------
+    Error:
+      type: object
+      required:
+        - correlationId
+        - code
+        - status
+        - title
+      properties:
+        correlationId:
+          allOf:
+            - $ref: '#/components/schemas/Uuid'
+          description: The ID the API gateway gave the request (`X-Correlation-Id`). Quote it when contacting support.
+          example: 50c9f134-4e97-4557-b2b7-6cee963d74b2
+        code:
+          type: string
+          description: A machine-readable error code. The possible codes are listed per response.
+          example: VALIDATION_ERROR
+        status:
+          type: integer
+          format: int32
+          description: The HTTP status code.
+          example: 400
+        title:
+          type: string
+          description: A short, human-readable summary of the problem type.
+          example: Validation failed
+        detail:
+          type: string
+          description: A human-readable explanation of this occurrence of the problem.
+          example: The field 'subject' is required.
+        source:
+          type: object
+          description: Where in the request the problem is.
+          properties:
+            pointer:
+              type: string
+              description: A JSON Pointer (RFC 6901) into the request body.
+              example: /subject
+            parameter:
+              type: string
+              description: The name of the query or path parameter.
+              example: limit
+            header:
+              type: string
+              description: The name of the request header.
+              example: Authorization
+    Errors:
+      type: object
+      required:
+        - errors
+      properties:
+        errors:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/Error'
+
+  responses:
+    # ---------- Success ----------
+    FeedbackItem:
+      description: The feedback item.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/FeedbackItem'
+          example:
+            data:
+              id: 82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869
+              displayId: 102
+              projectId: 988df472-452c-4e7b-aa9c-384e0364960c
+              subject: Unable to export feedback
+              description: "When I click the 'Export' button on the feedback overview, I get an error telling me to contact the system administrator."
+              summary: The export template is not configured correctly.
+              issueType: Problem
+              priority: Urgent
+              status:
+                id: 5b0f3c2a-8d4e-4f61-a2b7-9c8d7e6f5a41
+                label: In progress
+                order: 2
+                type: Custom
+              assignee:
+                id: 6a1e2f3b-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+                displayName: John Smith
+              group:
+                id: 9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b
+                displayId: 7
+                title: Export problems
+              tags:
+                - id: 3f0c6a7e-2b1d-4c55-9f0e-6b1a2c3d4e5f
+                  label: Export
+                  color: blue
+              submitter:
+                id: 00000000-0000-0000-0000-000000000000
+                displayName: Jane Doe
+                email: jane.doe@example.com
+              submissionContext:
+                activeUserRoles: User
+                pageName: FeedbackManagement/Overview.page.xml
+                environmentUrl: 'https://purchaserequest.company.com/link/feedback/overview'
+                screenSize: 1920 x 1080
+                browser: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)'
+              story: null
+              submissionDate: '2026-11-02T09:22:41Z'
+              lastChangedDate: '2026-11-03T14:05:12Z'
+              closedDate: null
+    FeedbackItemCreated:
+      description: The feedback item has been created.
+      headers:
+        Location:
+          $ref: '#/components/headers/Location'
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/FeedbackItem'
+          example:
+            data:
+              id: 82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869
+              displayId: 103
+              projectId: 988df472-452c-4e7b-aa9c-384e0364960c
+              subject: Unable to export feedback
+              description: "When I click the 'Export' button on the feedback overview, I get an error telling me to contact the system administrator."
+              issueType: Problem
+              priority: Urgent
+              status:
+                id: 1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                label: Inbox
+                order: 0
+                type: New
+              assignee: null
+              group: null
+              tags:
+                - id: 3f0c6a7e-2b1d-4c55-9f0e-6b1a2c3d4e5f
+                  label: Export
+                  color: blue
+              submitter:
+                displayName: Jane Doe
+                email: jane.doe@example.com
+              story: null
+              submissionDate: '2026-12-09T10:15:00Z'
+              lastChangedDate: '2026-12-09T10:15:00Z'
+              closedDate: null
+    FeedbackItemList:
+      description: A page of feedback items, newest submission first.
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/CursorCollectionEnvelope'
+              - type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FeedbackItem'
+          example:
+            data:
+              - id: 82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869
+                displayId: 102
+                projectId: 988df472-452c-4e7b-aa9c-384e0364960c
+                subject: Unable to export feedback
+                issueType: Problem
+                priority: Urgent
+                status:
+                  id: 5b0f3c2a-8d4e-4f61-a2b7-9c8d7e6f5a41
+                  label: In progress
+                  order: 2
+                  type: Custom
+                assignee:
+                  id: 6a1e2f3b-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+                  displayName: John Smith
+                group: null
+                tags: []
+                submissionDate: '2026-11-02T09:22:41Z'
+                lastChangedDate: '2026-11-03T14:05:12Z'
+                closedDate: null
+            links:
+              self: 'https://feedback-api.mendix.com/v3/feedback-items?projectId=988df472-452c-4e7b-aa9c-384e0364960c&status=5b0f3c2a-8d4e-4f61-a2b7-9c8d7e6f5a41&limit=1'
+              next: 'https://feedback-api.mendix.com/v3/feedback-items?cursor=eyJzdWJtaXNzaW9uRGF0ZSI6IjIwMjYtMTEtMDJUMDk6MjI6NDFaIiwiaWQiOiI4MmZiNDc1YSJ9&limit=1'
+    Attachment:
+      description: The attachment's metadata.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/Attachment'
+          example:
+            data:
+              id: 9d3c1e7a-5f2b-4a8c-b6d1-2e4f6a8b0c13
+              name: export-error.png
+              mimeType: image/png
+              size: 48213
+              createdDate: '2026-11-02T09:22:41Z'
+    AttachmentCreated:
+      description: The attachment has been added.
+      headers:
+        Location:
+          $ref: '#/components/headers/Location'
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/Attachment'
+          example:
+            data:
+              id: 4b8e2a6c-1d3f-4e5a-9c7b-8f0a2d4c6e19
+              name: export-error.png
+              mimeType: image/png
+              size: 48213
+              createdDate: '2026-12-09T10:16:00Z'
+    AttachmentList:
+      description: A page of attachments.
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/CollectionEnvelope'
+              - type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Attachment'
+          example:
+            data:
+              - id: 9d3c1e7a-5f2b-4a8c-b6d1-2e4f6a8b0c13
+                name: export-error.png
+                mimeType: image/png
+                size: 48213
+                createdDate: '2026-11-02T09:22:41Z'
+            links:
+              self: 'https://feedback-api.mendix.com/v3/feedback-items/82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869/attachments?offset=0&limit=100'
+              first: 'https://feedback-api.mendix.com/v3/feedback-items/82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869/attachments?offset=0&limit=100'
+              last: 'https://feedback-api.mendix.com/v3/feedback-items/82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869/attachments?offset=0&limit=100'
+            meta:
+              page:
+                totalElements: 1
+                offset: 0
+                elements: 1
+    Comment:
+      description: The comment.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/Comment'
+          example:
+            data:
+              id: c41d2e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f
+              content: Reproduced on the acceptance environment. The export template is missing.
+              author:
+                id: 6a1e2f3b-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+                displayName: John Smith
+              postDate: '2026-11-02T10:01:00Z'
+    CommentCreated:
+      description: The comment has been posted.
+      headers:
+        Location:
+          $ref: '#/components/headers/Location'
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/Comment'
+          example:
+            data:
+              id: c41d2e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f
+              content: Reproduced on the acceptance environment. The export template is missing.
+              author:
+                id: 6a1e2f3b-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+                displayName: John Smith
+              postDate: '2026-12-09T10:17:00Z'
+    CommentList:
+      description: A page of comments, oldest first.
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/CollectionEnvelope'
+              - type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Comment'
+          example:
+            data:
+              - id: c41d2e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f
+                content: Reproduced on the acceptance environment. The export template is missing.
+                author:
+                  id: 6a1e2f3b-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+                  displayName: John Smith
+                postDate: '2026-11-02T10:01:00Z'
+            links:
+              self: 'https://feedback-api.mendix.com/v3/feedback-items/82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869/comments?offset=0&limit=100'
+              first: 'https://feedback-api.mendix.com/v3/feedback-items/82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869/comments?offset=0&limit=100'
+              last: 'https://feedback-api.mendix.com/v3/feedback-items/82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869/comments?offset=0&limit=100'
+            meta:
+              page:
+                totalElements: 1
+                offset: 0
+                elements: 1
+    MessageCreated:
+      description: The message has been sent to the submitter.
+      headers:
+        Location:
+          $ref: '#/components/headers/Location'
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/Message'
+          example:
+            data:
+              id: e7d6c5b4-a3f2-4e1d-9c0b-8a7f6e5d4c3b
+              text: Could you tell us which browser you used when the export failed?
+              senderType: team
+              author:
+                id: 6a1e2f3b-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+                displayName: John Smith
+              postDate: '2026-12-09T10:20:00Z'
+    MessageList:
+      description: A page of messages exchanged with the submitter, oldest first.
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/CollectionEnvelope'
+              - type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Message'
+          example:
+            data:
+              - id: e7d6c5b4-a3f2-4e1d-9c0b-8a7f6e5d4c3b
+                text: Could you tell us which browser you used when the export failed?
+                senderType: team
+                author:
+                  id: 6a1e2f3b-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+                  displayName: John Smith
+                postDate: '2026-11-04T08:30:00Z'
+              - id: f8e7d6c5-b4a3-4f2e-8d1c-0b9a8f7e6d5c
+                text: I was using Edge on Windows 11.
+                senderType: submitter
+                author: null
+                postDate: '2026-11-04T09:12:00Z'
+              - id: 0a9b8c7d-6e5f-4a3b-9c2d-1e0f9a8b7c6d
+                text: Thanks for reporting this. The export works again since release 2.4.
+                senderType: automated
+                author: null
+                postDate: '2026-11-06T15:00:00Z'
+            links:
+              self: 'https://feedback-api.mendix.com/v3/feedback-items/82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869/submitter-messages?offset=0&limit=100'
+              first: 'https://feedback-api.mendix.com/v3/feedback-items/82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869/submitter-messages?offset=0&limit=100'
+              last: 'https://feedback-api.mendix.com/v3/feedback-items/82fb475a-e4dd-4a9e-acb7-e3b8a6fc8869/submitter-messages?offset=0&limit=100'
+            meta:
+              page:
+                totalElements: 3
+                offset: 0
+                elements: 3
+    Status:
+      description: The status.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/Status'
+          example:
+            data:
+              id: 5b0f3c2a-8d4e-4f61-a2b7-9c8d7e6f5a41
+              label: Waiting for customer
+              order: 3
+              type: Custom
+    StatusCreated:
+      description: The status has been created.
+      headers:
+        Location:
+          $ref: '#/components/headers/Location'
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/Status'
+          example:
+            data:
+              id: 5b0f3c2a-8d4e-4f61-a2b7-9c8d7e6f5a41
+              label: Waiting for customer
+              order: 3
+              type: Custom
+    StatusList:
+      description: A page of statuses, in display order.
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/CollectionEnvelope'
+              - type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Status'
+          example:
+            data:
+              - id: 1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                label: Inbox
+                order: 0
+                type: New
+              - id: 5b0f3c2a-8d4e-4f61-a2b7-9c8d7e6f5a41
+                label: In progress
+                order: 1
+                type: Custom
+              - id: 7c2d1e0f-9a8b-4c7d-8e6f-5a4b3c2d1e0f
+                label: Closed
+                order: 2
+                type: Closed
+            links:
+              self: 'https://feedback-api.mendix.com/v3/projects/988df472-452c-4e7b-aa9c-384e0364960c/statuses?offset=0&limit=100'
+              first: 'https://feedback-api.mendix.com/v3/projects/988df472-452c-4e7b-aa9c-384e0364960c/statuses?offset=0&limit=100'
+              last: 'https://feedback-api.mendix.com/v3/projects/988df472-452c-4e7b-aa9c-384e0364960c/statuses?offset=0&limit=100'
+            meta:
+              page:
+                totalElements: 3
+                offset: 0
+                elements: 3
+    Tag:
+      description: The tag.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/Tag'
+          example:
+            data:
+              id: 3f0c6a7e-2b1d-4c55-9f0e-6b1a2c3d4e5f
+              label: Export
+              color: blue
+    TagCreated:
+      description: The tag has been created.
+      headers:
+        Location:
+          $ref: '#/components/headers/Location'
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/Tag'
+          example:
+            data:
+              id: 3f0c6a7e-2b1d-4c55-9f0e-6b1a2c3d4e5f
+              label: Export
+              color: blue
+    TagList:
+      description: A page of tags.
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/CollectionEnvelope'
+              - type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Tag'
+          example:
+            data:
+              - id: 3f0c6a7e-2b1d-4c55-9f0e-6b1a2c3d4e5f
+                label: Export
+                color: blue
+            links:
+              self: 'https://feedback-api.mendix.com/v3/projects/988df472-452c-4e7b-aa9c-384e0364960c/tags?offset=0&limit=100'
+              first: 'https://feedback-api.mendix.com/v3/projects/988df472-452c-4e7b-aa9c-384e0364960c/tags?offset=0&limit=100'
+              last: 'https://feedback-api.mendix.com/v3/projects/988df472-452c-4e7b-aa9c-384e0364960c/tags?offset=0&limit=100'
+            meta:
+              page:
+                totalElements: 1
+                offset: 0
+                elements: 1
+    Group:
+      description: The group.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/Group'
+          example:
+            data:
+              id: 9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b
+              displayId: 7
+              title: Export problems
+              description: All feedback about exporting feedback to Excel.
+              feedbackItemCount: 12
+              createdDate: '2026-10-15T08:00:00Z'
+    GroupCreated:
+      description: The group has been created.
+      headers:
+        Location:
+          $ref: '#/components/headers/Location'
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                $ref: '#/components/schemas/Group'
+          example:
+            data:
+              id: 9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b
+              displayId: 8
+              title: Export problems
+              description: All feedback about exporting feedback to Excel.
+              feedbackItemCount: 0
+              createdDate: '2026-12-09T10:18:00Z'
+    GroupList:
+      description: A page of groups.
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/CollectionEnvelope'
+              - type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Group'
+          example:
+            data:
+              - id: 9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b
+                displayId: 7
+                title: Export problems
+                description: All feedback about exporting feedback to Excel.
+                feedbackItemCount: 12
+                createdDate: '2026-10-15T08:00:00Z'
+            links:
+              self: 'https://feedback-api.mendix.com/v3/projects/988df472-452c-4e7b-aa9c-384e0364960c/groups?offset=0&limit=100'
+              first: 'https://feedback-api.mendix.com/v3/projects/988df472-452c-4e7b-aa9c-384e0364960c/groups?offset=0&limit=100'
+              last: 'https://feedback-api.mendix.com/v3/projects/988df472-452c-4e7b-aa9c-384e0364960c/groups?offset=0&limit=100'
+            meta:
+              page:
+                totalElements: 1
+                offset: 0
+                elements: 1
+
+    # ---------- Errors ----------
+    BadRequest:
+      description: |
+        The request is invalid. Error codes:
+        * `INVALID_PARAMETER` – a path or query parameter is malformed or out of range, or the `cursor` is
+          invalid or expired (see `source.parameter`).
+        * `VALIDATION_ERROR` – the request body is invalid, for example a required field is missing, a
+          `key` in `update_feedback_item` is unknown or repeated, `subject`, `issueType` or
+          `statusId` is given an empty value, a value has the wrong format or is too long, a
+          referenced status, tag, group or assignee does not belong to the item's project, `statusId` is
+          not a status of type `Custom`, or a message
+          text is empty after HTML is removed (see `source.pointer`).
+        * `INVALID_FILE` – the uploaded attachment is missing, empty, or of a type that is not allowed.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Errors'
+          examples:
+            Invalid parameter:
+              value:
+                errors:
+                  - correlationId: 50c9f134-4e97-4557-b2b7-6cee963d74b2
+                    code: INVALID_PARAMETER
+                    status: 400
+                    title: Invalid parameter
+                    detail: "'offset' must be a non-negative integer."
+                    source:
+                      parameter: offset
+            Validation error:
+              value:
+                errors:
+                  - correlationId: 50c9f134-4e97-4557-b2b7-6cee963d74b2
+                    code: VALIDATION_ERROR
+                    status: 400
+                    title: Validation failed
+                    detail: The field 'subject' is required.
+                    source:
+                      pointer: /subject
+    Unauthorized:
+      description: |
+        The request is not authenticated. Error code `UNAUTHORIZED`. Returned when the `Authorization`
+        header is missing or malformed, the token is invalid or expired, the PAT lacks the required scope,
+        the UAT lacks the `openid` scope, or a client-credential token is used.
+      headers:
+        WWW-Authenticate:
+          description: The authentication challenge, for example `Bearer error="invalid_scope", scope="mx:feedback:read"`.
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Errors'
+          examples:
+            Invalid token:
+              value:
+                errors:
+                  - correlationId: efd447e4-9f0f-4e5d-94d1-a7474350508a
+                    code: UNAUTHORIZED
+                    status: 401
+                    title: Unauthorized
+                    detail: The provided token is expired or invalid.
+            Missing scope:
+              value:
+                errors:
+                  - correlationId: efd447e4-9f0f-4e5d-94d1-a7474350508a
+                    code: UNAUTHORIZED
+                    status: 401
+                    title: Unauthorized
+                    detail: The token does not have the required scope 'mx:feedback:write'.
+            Client credentials not allowed:
+              value:
+                errors:
+                  - correlationId: efd447e4-9f0f-4e5d-94d1-a7474350508a
+                    code: UNAUTHORIZED
+                    status: 401
+                    title: Unauthorized
+                    detail: Client-credential tokens are not accepted.
+    NotFound:
+      description: |
+        The resource does not exist, the requesting user is not a member of the project it belongs to,
+        or the user is a member without the story-access permission. Error code `NOT_FOUND`.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Errors'
+          example:
+            errors:
+              - correlationId: 0f8e7d6c-5b4a-4392-8170-6f5e4d3c2b1a
+                code: NOT_FOUND
+                status: 404
+                title: Not found
+                detail: The requested resource was not found.
+    Conflict:
+      description: |
+        The request conflicts with the current state of the resource. Error codes:
+        * `FEEDBACK_ITEM_ALREADY_ARCHIVED` – the feedback item to archive already has a status of type `Closed`.
+        * `FEEDBACK_ITEM_ARCHIVED` – the feedback item is archived and therefore read-only. Only
+          `move_feedback_item` and `delete_feedback_item` are allowed on archived items.
+        * `FEEDBACK_ITEM_ALREADY_IN_PROJECT` – the feedback item is already in the project it is moved to.
+        * `STATUS_NOT_DELETABLE` – the status is of type `New` or `Closed`.
+        * `STATUS_IN_USE` – feedback items still have the status.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Errors'
+          examples:
+            Already archived:
+              value:
+                errors:
+                  - correlationId: 3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9
+                    code: FEEDBACK_ITEM_ALREADY_ARCHIVED
+                    status: 409
+                    title: Feedback item already archived
+                    detail: Feedback item 102 already has the closed status 'Closed'.
+            Status in use:
+              value:
+                errors:
+                  - correlationId: 3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9
+                    code: STATUS_IN_USE
+                    status: 409
+                    title: Status in use
+                    detail: 4 feedback items still have this status. Assign them another status first.
+    InternalServerError:
+      description: An unexpected error occurred. Error code `INTERNAL_ERROR`. No internal details are returned.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Errors'
+          example:
+            errors:
+              - correlationId: fb828f85-d9c2-4921-b04c-42095f319d11
+                code: INTERNAL_ERROR
+                status: 500
+                title: Internal server error
+                detail: An unexpected error occurred. Please try again later.

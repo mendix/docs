@@ -45,36 +45,36 @@ To configure this widget, follow these steps:
 ### General Tab
 
 * **Data source**
-    * **Value attribute** (required) – sets a String attribute to store the rich-text content.
+    * **Value attribute** (required) – Sets a String attribute to store the rich-text content.
 * **General** 
     * **Show label** 
-        * **Yes** – if selected, you can define the label caption.
-            * **Label caption** – defines the label caption of the widget that is displayed on the page.
-        * **No** (default) – if selected, there is no label for this widget on the page.
-    * **Enable status bar** – displays a status bar at the bottom of the editor with document metrics (default: **No**). Configure the metric with **Status bar content** on the **Advanced** tab.
+        * **Yes** – If selected, you can define the label caption.
+            * **Label caption** – Defines the label caption of the widget that is displayed on the page.
+        * **No** (default) – If selected, there is no label for this widget on the page.
+    * **Enable status bar** – Displays a status bar at the bottom of the editor with document metrics (default: **No**). Configure the metric with **Status bar content** on the **Advanced** tab.
 * **Toolbar**
-    * **Toolbar** – displays a toolbar preset; this property is not available when **Location** is set to **Hide**.
+    * **Toolbar** – Displays a toolbar preset; this property is not available when **Location** is set to **Hide**.
         * **Basic** (default) – if selected, the following menu will be shown: 
             * bold italic underline strikethrough | bullist numlist checklist | outdent indent ltr/rtl | link image video | removeformat
-        * **Standard** – if selected, the following menu will be shown: 
+        * **Standard** – If selected, the following menu will be shown: 
             * undo redo | bold italic underline strikethrough | bullist numlist checklist | outdent indent ltr/rtl | alignleft aligncenter alignright alignjustify | fontfamily fontsize forecolor backcolor | link image video | blockquote code codeblock (view/edit)code | removeformat | table | fullscreen
-        * **Full** – if selected, the following menu will be shown: 
+        * **Full** – If selected, the following menu will be shown: 
             * undo redo | bold italic underline strikethrough | superscript subscript | bullist numlist checklist | outdent indent ltr/rtl | alignleft aligncenter alignright alignjustify | fontfamily fontsize forecolor backcolor | link image video | heading | blockquote code codeblock (view/edit)code | removeformat | table | fullscreen | keyboard shortcuts help
-        * **Custom** – allows you to make your own menubar selection on the **Custom toolbar** tab.
+        * **Custom** – Allows you to make your own menubar selection on the **Custom toolbar** tab.
 
         {{% alert color="info" %}}The toolbar lists above apply to Rich Text version 5 and above. The numbered list button offers the **1, 2, 3**, **a, b, c**, and **i, ii, iii** list styles.{{% /alert %}}
 
     * **Location** 
-        * **Sticky** – if selected, toolbar will be placed on the top of the editor and sticky position will apply upon scrolled.
-        * **Top** (default) – if selected, toolbar will be placed on the top of the editor.
-        * **Bottom** – if selected, toolbar will be placed on the bottom of the editor.
-        * **Hide** – if selected, toolbar will be hidden or not shown.
+        * **Sticky** – If selected, toolbar will be placed on the top of the editor and sticky position will apply upon scrolled.
+        * **Top** (default) – If selected, toolbar will be placed on the top of the editor.
+        * **Bottom** – If selected, toolbar will be placed on the bottom of the editor.
+        * **Hide** – If selected, toolbar will be hidden or not shown.
 
-* **Editable** – determines when the user can edit content in the editor and when it is read-only.
-    * **Read-only style** - determines the style of the rich text widget when set to read-only. 
-        * **Rich text** (default) – shows disabled rich text with a similar look and feel as when it is enabled.
-        * **Bordered** – shows content only with a surrounding border.
-        * **Read panel** – shows only an HTML rendering of rich text content. 
+* **Editable** – Determines when the user can edit content in the editor and when it is read-only.
+    * **Read-only style** - Determines the style of the rich text widget when set to read-only. 
+        * **Rich text** (default) – Shows disabled rich text with a similar look and feel as when it is enabled.
+        * **Bordered** – Shows content only with a surrounding border.
+        * **Read panel** – Shows only an HTML rendering of rich text content. 
 
     For more information, see the [Editability Section](/refguide/common-widget-properties/#editability) in *Properties Common in the Page Editor*.
 
@@ -83,24 +83,24 @@ To configure this widget, follow these steps:
     
 ### Custom Toolbar Tab
 
-* **Custom** – allows you to make your toolbar with customized options. The properties on this tab are available when **Toolbar** is set to **Custom**.
+* **Custom** – Allows you to make your toolbar with customized options. The properties on this tab are available when **Toolbar** is set to **Custom**.
     * **Toolbar group** 
-        * **Basic** (default) – if selected, you can select which of the following toolbar groups are available in the toolbar:
-            * **Edit History** - items: undo, redo.
-            * **Font style** - items: bold, italic, underline, strikethrough.
-            * **Font script** - items: superscript, subscript.
-            * **List** - items: bullist numlist checklist.
-            * **Indentation** - items: outdent, indent, ltr rtl.
-            * **Embedded media** - items: link, image, video.
-            * **Alignment** - items: alignleft aligncenter alignjustify alignright.
-            * **Syntax** - items: blockquote, code, codeblock, (view/edit)code.
-            * **Font colors** - items: fontfamily, fontsize, forecolor, backcolor.
-            * **Content type** - items: header.
-            * **View** - items: fullscreen.
-            * **Removal** - items: clear.
-            * **Table** - items: table.
-            * **Keyboard shortcuts** - items: a help button that opens a dialog listing the keyboard shortcuts (available in rich text version 5 and above). The button is only shown when all the other toolbar groups are enabled.
-        * **Advanced** – if selected, you can configure buttons for different toolbar groups:
+        * **Basic** (default) – If selected, you can select which of the following toolbar groups are available in the toolbar:
+            * **Edit History** - Items: undo, redo.
+            * **Font style** - Items: bold, italic, underline, strikethrough.
+            * **Font script** - Items: superscript, subscript.
+            * **List** - Items: bullist numlist checklist.
+            * **Indentation** - Items: outdent, indent, ltr rtl.
+            * **Embedded media** - Items: link, image, video.
+            * **Alignment** - Items: alignleft aligncenter alignjustify alignright.
+            * **Syntax** - Items: blockquote, code, codeblock, (view/edit)code.
+            * **Font colors** - Items: fontfamily, fontsize, forecolor, backcolor.
+            * **Content type** - Items: header.
+            * **View** - Items: fullscreen.
+            * **Removal** - Items: clear.
+            * **Table** - Items: table.
+            * **Keyboard shortcuts** - Items: a help button that opens a dialog listing the keyboard shortcuts (available in rich text version 5 and above). The button is only shown when all the other toolbar groups are enabled.
+        * **Advanced** – If selected, you can configure buttons for different toolbar groups:
 
             {{% alert color="info" %}}All the toolbar groups that you configure will be available in the toolbar. With vertical bars or separator options ("|"), you can separate different toolbar groups. Each button is shown only once, even if it is added more than once. In Rich Text version 5 and above, the **Lower Alpha List** and **Formula** buttons are not shown; use the list style options of the **Ordered List** button instead of **Lower Alpha List**.{{% /alert %}}
 
@@ -111,52 +111,52 @@ To configure this widget, follow these steps:
 
 ### Dimensions Tab
 
-* **Width unit** – the width of the widget.
-    * **Percentage** (default) – specifies the width in relation to the rest of the elements on the page.
-    * **Pixels** – specifies the width in pixels.
-* **Width** – used as an appropriate CSS value (default: 100).
-* **Height unit** – the height of the widget.
-    * **Auto** – the height adjusts to the content, within the limits of the **Minimum height** and **Maximum height** properties.
-    * **Pixels** (default) – specifies the height in pixels.
-    * **Percentage** – specifies the height as a percentage of the parent's height.
-    * **Viewport** – specifies the height as a percentage of the viewport's height.
-* **Height** – used as an appropriate CSS value (default: 250); not available when **Height unit** is set to **Auto**.
+* **Width unit** – The width of the widget.
+    * **Percentage** (default) – Specifies the width in relation to the rest of the elements on the page.
+    * **Pixels** – Specifies the width in pixels.
+* **Width** – Used as an appropriate CSS value (default: 100).
+* **Height unit** – The height of the widget.
+    * **Auto** – The height adjusts to the content, within the limits of the **Minimum height** and **Maximum height** properties.
+    * **Pixels** (default) – Specifies the height in pixels.
+    * **Percentage** – Specifies the height as a percentage of the parent's height.
+    * **Viewport** – Specifies the height as a percentage of the viewport's height.
+* **Height** – Used as an appropriate CSS value (default: 250); not available when **Height unit** is set to **Auto**.
 
 The following properties are available when **Height unit** is set to **Auto**:
 
-* **Minimum Height unit** – the unit of the **Minimum height** property: **None**, **Pixels** (default), **Percentage**, or **Viewport**.
-* **Minimum height** – the minimum height of the widget (default: 250); not available when **Minimum Height unit** is set to **None**.
-* **Maximum Height unit** – the unit of the **Maximum height** property: **None** (default), **Pixels**, **Percentage**, or **Viewport**.
-* **Maximum height** – the maximum height of the widget (default: 250); not available when **Maximum Height unit** is set to **None**.
-* **Vertical Overflow** – determines what happens when the content is higher than the maximum height: **Auto** (default), **Scroll**, or **Hidden**; not available when **Maximum Height unit** is set to **None**.
+* **Minimum Height unit** – The unit of the **Minimum height** property: **None**, **Pixels** (default), **Percentage**, or **Viewport**.
+* **Minimum height** – The minimum height of the widget (default: 250); not available when **Minimum Height unit** is set to **None**.
+* **Maximum Height unit** – The unit of the **Maximum height** property: **None** (default), **Pixels**, **Percentage**, or **Viewport**.
+* **Maximum height** – The maximum height of the widget (default: 250); not available when **Maximum Height unit** is set to **None**.
+* **Vertical Overflow** – Determines what happens when the content is higher than the maximum height: **Auto** (default), **Scroll**, or **Hidden**; not available when **Maximum Height unit** is set to **None**.
 
 ### Events Tab
 
-* **On change** – specifies an action to execute when the user changes the value of the editor.
-    * **On change type** - specifies which type of event that will trigger the on change action. This property is available when an **On change** action is set.
-        * **When user leaves input field** (default) - if selected, an on change action will be triggered when user moves focus out of the editor.
-        * **While user is entering data** - if selected, an on change action will be triggered each time a data change occurs.
-* **On enter** – specifies an action to execute when the user focuses on the editor.
-* **On leave** – specifies an action to execute when the user move focus out of the editor.
-* **On load** – specifies an action to execute after the editor is fully loaded in the DOM.
+* **On change** – Specifies an action to execute when the user changes the value of the editor.
+    * **On change type** - Specifies which type of event that will trigger the on change action. This property is available when an **On change** action is set.
+        * **When user leaves input field** (default) - If selected, an on change action will be triggered when user moves focus out of the editor.
+        * **While user is entering data** - If selected, an on change action will be triggered each time a data change occurs.
+* **On enter** – Specifies an action to execute when the user focuses on the editor.
+* **On leave** – Specifies an action to execute when the user move focus out of the editor.
+* **On load** – Specifies an action to execute after the editor is fully loaded in the DOM.
 
 ### Advanced Tab
 
-* **Enable spell checking** – configures to use the browser’s native spell checker (default: **No**).
-* **Enable link URL validation** – if enabled, only valid URLs are accepted in links (default: **Yes**). Disable it to allow non-standard URLs in links. Available in Rich Text version 4.12.0 and above.
-* **Custom fonts** – configures extra fonts selection for the font family.
-* **Selectable images** – configures image entity source to allow rich text to use images from entity instead of base64 string.
-* **Enable default upload** – if enabled, the user can upload images from the device, using the upload tab of the image dialog, dragging and dropping image files onto the editor, or pasting images from the clipboard; uploaded images are embedded in the content as base64 strings (default: **Yes**). This property is available when **Selectable images** is set.
-* **Status bar content** - configures counter display on the status bar; available when **Enable status bar** is set to **Yes**:
-    * **Word count** (default) – displays the number of words in the status bar.
-    * **Character count (text only)** – displays the number of characters displayed in the editor.
-    * **Character count (including HTML)** – displays the number of characters saved into the attribute value. This includes the HTML tag inserted for the formatting of rich text.
-* **Style data format** - available from rich text version 5 and above. This allows user to use classnames for the styling of rich text's content.
-    * **Inline** - uses inline styles on styling the HTML content. This is the current and default option. Inline styling is more reliable in styling the content. But using inline styles meant that the data cannot be parsed in [strict-CSP environment](/howto/security/csp/).
-    * **Class** - uses class name to style the HTML content. Use this setting if rich text is deployed in a strict CSP environment.
-* **Dialog style** – determines how the insert image, insert video, and insert link dialogs are presented; available in Rich Text version 5.1.0 and above.
-    * **Inline** (default) – anchors the dialog to the toolbar button it was opened from.
-    * **Focused** – shows the dialog centered on the screen over a dimmed page, and keeps the keyboard focus inside the dialog until it is closed.
+* **Enable spell checking** – Configures to use the browser’s native spell checker (default: **No**).
+* **Enable link URL validation** – If enabled, only valid URLs are accepted in links (default: **Yes**). Disable it to allow non-standard URLs in links. Available in Rich Text version 4.12.0 and above.
+* **Custom fonts** – Configures extra fonts selection for the font family.
+* **Selectable images** – Configures image entity source to allow rich text to use images from entity instead of base64 string.
+* **Enable default upload** – If enabled, the user can upload images from the device, using the upload tab of the image dialog, dragging and dropping image files onto the editor, or pasting images from the clipboard; uploaded images are embedded in the content as base64 strings (default: **Yes**). This property is available when **Selectable images** is set.
+* **Status bar content** - Configures counter display on the status bar; available when **Enable status bar** is set to **Yes**:
+    * **Word count** (default) – Displays the number of words in the status bar.
+    * **Character count (text only)** – Displays the number of characters displayed in the editor.
+    * **Character count (including HTML)** – Displays the number of characters saved into the attribute value. This includes the HTML tag inserted for the formatting of rich text.
+* **Style data format** - Available from rich text version 5 and above. This allows user to use classnames for the styling of rich text's content.
+    * **Inline** - Uses inline styles on styling the HTML content. This is the current and default option. Inline styling is more reliable in styling the content. But using inline styles meant that the data cannot be parsed in [strict-CSP environment](/howto/security/csp/).
+    * **Class** - Uses class name to style the HTML content. Use this setting if rich text is deployed in a strict CSP environment.
+* **Dialog style** – Determines how the insert image, insert video, and insert link dialogs are presented; available in Rich Text version 5.1.0 and above.
+    * **Inline** (default) – Anchors the dialog to the toolbar button it was opened from.
+    * **Focused** – Shows the dialog centered on the screen over a dimmed page, and keeps the keyboard focus inside the dialog until it is closed.
 
 ### Common Tab
 

@@ -15,8 +15,8 @@ You can use the [Timeline](https://marketplace.mendix.com/link/component/115852/
 
 For the sake of simplicity, there are two modes available to create a timeline:
 
-* **Basic** – this is the default mode in which you can select the **Data source**, **Title**, **Description**, and **Time Indication** on the **Data Source** tab and the **Icon** on the **General** tab to quickly implement a timeline in your app
-* **Custom** – enable this mode by setting **Custom Visualization** to **Yes** on the **General** tab to freely model everything that will be shown in the timeline, such as the title, icon, group header/day divider, time indication, and content
+* **Basic** – This is the default mode in which you can select the **Data source**, **Title**, **Description**, and **Time Indication** on the **Data Source** tab and the **Icon** on the **General** tab to quickly implement a timeline in your app.
+* **Custom** – Enable this mode by setting **Custom Visualization** to **Yes** on the **General** tab to freely model everything that will be shown in the timeline, such as the title, icon, group header/day divider, time indication, and content.
 
 ### Selecting a Data Source
 
@@ -42,10 +42,10 @@ Selecting **No** for **Group Events** will make the timeline look like one singl
 
 In the basic mode, configure the following properties:
 
-* **Title** – required
-* **Description**
-* **Time Indication**
-* **Icon** – you can use glyphicons and images; if an **Icon** is not provided, it will be shown as a circle with a background color specified in `.widget-timeline-icon-circle`
+* **Title** – Required
+* **Description** – Sets the description.
+* **Time Indication** – Sets the type of time indication.
+* **Icon** – Uou can use glyphicons and images; if an **Icon** is not provided, it will be shown as a circle with a background color specified in `.widget-timeline-icon-circle`
 
 In the basic mode, you can show a group header in the following formats, set with **Group by** and **Format**:
 

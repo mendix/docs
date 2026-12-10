@@ -23,7 +23,7 @@ The following are the integration activities you can use in your microflow:
 * [Export Mapping](/refguide/export-mapping-action/) – exports data from objects into XML or JSON documents, or a string variable
 * [Query External Database](/refguide/query-external-database/) – uses preconfigured database queries and displays retrieved data 
 * [Send REST Request (beta)](/refguide/send-rest-request/) – sends a REST request 
-* [Get Authentication Data (beta)](/refguide/get-authentication-data/) – uses a preconfigured authentication configuration and returns the resulting authentication data
+* [Get Authentication Data (beta)](/refguide/get-authentication-data/) – uses a preconfigured authentication document and returns the resulting authentication data
 * [Send Email](/refguide/send-email-action/) – sends an email directly from a microflow
 
 ## Read More

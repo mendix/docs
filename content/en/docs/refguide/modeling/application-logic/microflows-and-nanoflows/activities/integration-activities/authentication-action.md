@@ -17,7 +17,7 @@ Use this activity only in microflows.
 
 ## Introduction
 
-The **Get authentication data** activity runs the authentication defined in an [authentication configuration](/refguide/authentication/) and stores the result in a variable.
+The **Get authentication data** activity runs the authentication defined in an [authentication document](/refguide/authentication/) and stores the result in a variable.
 
 ## Properties
 
@@ -34,12 +34,12 @@ Open a dialog box to configure this action by clicking the ellipsis (**…**) ne
 
 The properties dialog box consists of the following sections:
 
-* [Authentication document](#authentication-configuration)
+* [Authentication document](#authentication-document)
 * [Output](#output)
 
 ### Authentication Document {#authentication-document}
 
-The **Authentication document** section contains the **Document** property. Click **Select** to choose the [authentication configuration](/refguide/authentication/) the activity uses. You can clear the selection by choosing **None**, but an authentication configuration must be selected for the activity to work.
+The **Authentication document** section contains the **Document** property. Click **Select** to choose the [authentication document](/refguide/authentication/) the activity uses. You can clear the selection by choosing **None**, but an authentication document must be selected for the activity to work.
 
 ### Output {#output}
 
@@ -47,7 +47,7 @@ The **Output** section configures the result of the activity.
 
 #### Type
 
-This indicates the type of the result. This is `System.AuthenticationData` when an authentication configuration is selected, and `Nothing` when no authentication configuration is selected. This property is read-only.
+This indicates the type of the result. This is `System.AuthenticationData` when an authentication document is selected, and `Nothing` when no authentication document is selected. This property is read-only.
 
 ##### AuthenticationData Entity {#authentication-data}
 
@@ -61,8 +61,8 @@ The `System.AuthenticationData` object has the following attributes:
 
 | Attribute | Type | Description |
 | --- | --- | --- |
-| `AuthenticationType` | String | The authentication method of the authentication configuration: `Basic` or `OAuth20`. |
-| `AuthenticationDocumentName` | String | The fully qualified name of the authentication configuration the activity used, for example, `MyModule.MyAuthentication`. |
+| `AuthenticationType` | String | The authentication method of the authentication document: `Basic` or `OAuth20`. |
+| `AuthenticationDocumentName` | String | The fully qualified name of the authentication document the activity used, for example, `MyModule.MyAuthentication`. |
 | `Expiry` | Date and time | The moment the credentials expire. For OAuth 2.0, this is the expiration time of the access token. For Basic authentication, this is empty because the credentials do not expire. |
 
 {{< /expandable-table >}}
@@ -109,7 +109,7 @@ The values of the associated objects contain credentials, such as passwords and 
 
 The name of the variable that stores the result. The name must be a valid name.
 
-By default, the variable name is `AuthenticationData` when you select an authentication configuration, and `None` when no authentication configuration is selected. The name updates automatically until you edit it manually. After that, it keeps the name you entered.
+By default, the variable name is `AuthenticationData` when you select an authentication document, and `None` when no authentication document is selected. The name updates automatically until you edit it manually. After that, it keeps the name you entered.
 
 When you change the variable name and click **OK**, Studio Pro renames the variable everywhere it is used in the microflow.
 

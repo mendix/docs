@@ -67,10 +67,10 @@ This sets the caption of the button that loads more items. The default value is 
 
 The **Pagination** group also contains the following optional **Integer** attributes:
 
-* **Page size attribute** – sets the page size dynamically; when this attribute is set, it is used as the page size instead of **Page size**
-* **Page attribute** – sets the current page dynamically; the gallery also writes the current page back to this attribute when the user navigates between pages
-* **Total count** – stores the current total number of items
-* **Loaded items** – a read-only attribute that reflects the number of items currently loaded; this property is only shown when **Pagination** is set to **Virtual scrolling** or **Load more**
+* **Page size attribute** – Sets the page size dynamically. When this attribute is set, it is used as the page size instead of **Page size**.
+* **Page attribute** – Sets the current page dynamically. The gallery also writes the current page back to this attribute when the user navigates between pages.
+* **Total count** – Stores the current total number of items.
+* **Loaded items** – A read-only attribute that reflects the number of items currently loaded. This property is only shown when **Pagination** is set to **Virtual scrolling** or **Load more**.
 
 #### Loading Type
 
@@ -116,7 +116,7 @@ Triggers an action when the selection changes. This property is only shown when 
 
 ### Personalization {#personalization}
 
-On the **Personalization** tab, you can store the current filter and sort configuration of the gallery. In this way, if you re-open your page, the filters and sort order remain the same as in the previous state. The following properties are available:
+On the **Personalization** tab, you can store the current filter and sort configuration of the gallery. In this way, if you reopen your page, the filters and sort order remain the same as in the previous state. The following properties are available:
 
 * **Store filters** – When set to **Yes** (default), filter values are stored.
 * **Store sort** – When set to **Yes** (default), the sort order is stored.
@@ -130,10 +130,10 @@ On the **Texts** tab, you can configure the following texts.
 
 The **Aria labels** group contains the texts that assistive technology reads:
 
-* **Filter section** – read upon reaching a filtering or sorting section
-* **Empty message** – read upon reaching an empty message section
-* **Content description** – read upon reaching the gallery
-* **Item description** – read upon reaching each gallery item; this text template can use the attributes of the item
+* **Filter section** – Read upon reaching a filtering or sorting section.
+* **Empty message** – Read upon reaching an empty message section.
+* **Content description** – Read upon reaching the gallery.
+* **Item description** – Read upon reaching each gallery item. This text template can use the attributes of the item.
 
 The **Captions** group contains the texts of the selection count:
 

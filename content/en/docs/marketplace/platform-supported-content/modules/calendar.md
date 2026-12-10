@@ -36,12 +36,12 @@ The calendar module provides default **CalendarEvent** entity in the domain mode
     * **Attribute** – Use the **Title attribute**. This is the default.
     * **Expression** – Use the **Title expression**.
 
-* **Title attribute** – The String attribute containing the calendar event's title. This is available when **Title type** is set to **Attribute**.
+* **Title attribute** – The string attribute containing the calendar event's title. This is available when **Title type** is set to **Attribute**.
 * **Title expression** – An expression that results in the calendar event's title. This is available when **Title type** is set to **Expression**.
 * **All day attribute** – The Boolean attribute indicating if a calendar event takes a full day.
 * **Start attribute** – The DateTime attribute indicating the start of a calendar event.
 * **End attribute** – The DateTime attribute indicating the end of a calendar event.
-* **Color attribute** – The String or Enumeration attribute affecting the background of a calendar event.    
+* **Color attribute** – The string or enumeration attribute affecting the background of a calendar event.    
     All HTML supported color formats are supported, for example "red", "#FF0000", "rgb(250,10,20)" or "rgba(10,10,10, 0.5)".
 
 ### View Tab

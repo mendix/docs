@@ -184,10 +184,10 @@ The builder uses the following default log locations:
 
 The folder contains two types of log files:
 
-* `<timestamp>-main.log` records application startup, shutdown, and update activity.
-* `<timestamp>-native_builder.log` records app configuration and build workflow messages, warnings, and errors.
+* `[TIME_STAMP]-main.log` records application startup, shutdown, and update activity.
+* `[TIME_STAMP]-native_builder.log` records app configuration and build workflow messages, warnings, and errors.
 
-Files with the same timestamp prefix belong to the same Native Mobile Builder session.
+Files with the same time stamp prefix belong to the same Native Mobile Builder session.
 
 The Native Mobile Toolkit has a separate configuration log. When run with `--dump`, it writes `native_mobile_toolkit.log` to the current working directory. Add `--verbose` to include informational messages; otherwise, it records only errors.
 

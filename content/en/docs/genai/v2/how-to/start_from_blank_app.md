@@ -154,13 +154,13 @@ Follow these steps to configure OpenAI for your app. The OpenAI connector suppor
     * Click **Save**. A dialog box opens for adding deployed models.
     * Click **Add new model** and provide the following details (optional for the OpenAI API type):
         * **Display name** – A reference name for the deployed model (for example, "GPT-4 Conversational").
-        * **Deployment Name** – The deployed model (for example, `gpt-4o`).
+        * **Deployment name** – The deployed model (for example, `gpt-4o`).
         * **Output modality** – The type of output. If you select **Text**, also configure the following:
             * **Supports system prompt** – Whether the model supports system prompts.
             * **Supports conversations with history** – Whether the model can use earlier messages in the chat as context.
             * **Supports function calling** – Whether the model can call functions during the conversation based on the user input.
             * **Supports streaming** – Whether the model can return its response in parts as it is generated.
-        * **Input modality** – The type of input
+        * **Input modality** – The type of input.
         * **Azure API Version** – The version of the API you use (for example, `2024-10-21`).
         * **Is active** – Whether the deployed model is active and available in the app.
     * Click **Save** to store your configuration.

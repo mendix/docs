@@ -124,37 +124,34 @@ Follow these steps to configure the Mendix Cloud GenAI Resource Packs for your a
 
 #### OpenAI Configuration
 
-Follow the steps below to configure OpenAI for your application. For more information, see the [Configuration](/agents/agents-kit-1/reference-guide/external-connectors/openai/#configuration) section of the *OpenAI*.
+Follow the steps below to configure OpenAI for your app. For more information, see the [Configuration](/agents/agents-kit-1/reference-guide/external-connectors/openai/#configuration) section of *OpenAI*.
 
-1. Run the application locally.
+1. Run the app locally.
 
-2. Configure OpenAI Settings:
-
+2. Configure the OpenAI settings:
    * In the chatbot-like application interface, go to the **Administration** ({{% icon name="cog" %}}) icon, and find the **OpenAI Configuration**.
-   * Click **New** and provide the following details:
-     * **Display Name**: A reference name to identify this configuration (for example, "My OpenAI Configuration").
-     * **API Type**: Choose between **OpenAI** or **Azure OpenAI**.
-     * **Endpoint**: Enter the endpoint URL for your selected API type.
-     * **API key**: Provide the API key for authentication.
-         * If using Microsoft Foundry, add the **Azure key type** by choosing between **OpenAI** or **Azure OpenAI**.
+    * Click **New** and provide the following details:
+        * **Display name** – A reference name to identify this configuration (for example, "My OpenAI Configuration").
+        * **API type** – Choose **Azure OpenAI** or **OpenAI**.
+        * **Endpoint** – The endpoint URL of your selected API type.
+        * **Authentication type** – The way your API calls are authorized, if the selected API type offers a choice.
+        * **Token / API key** – The credential for your API call.
+    * Click **Save**. A dialog box opens for adding deployed models.
+    * Click **Add new model** and provide the following details (optional for the OpenAI API type):
+        * **Display name** – A reference name for the deployed model (for example, "GPT-4 Conversational").
+        * **Deployment name** – The deployed model (for example, `gpt-4o` or `gpt-3.5-turbo`).
+        * **Output modality** – The type of output (for example, Text, Embeddings, or Image).
+        * **Support system prompt** – Whether the model supports system prompts.
+        * **Support conversations with history** – Whether the model can use earlier messages in the chat as context.
+        * **Support function calling** – Whether the model can call functions during the conversation based on the user input.
+        * **Azure API Version** – The version of the API you use (for example, `2024-06-01` or `2024-10-21`).
+        * **Is active** – Whether the deployed model is active and available in the app.
+    * Click **Save** to store your configuration.
 
-     * After saving the changes, a new pop-up will appear to add the deployment models. Select **Add deployed model** and provide the following details (optional for the OpenAI API Type):
-         * **Display name**: A reference name for the deployed model (for example, "GPT-4 Conversational").
-         * **Deployment Name**: Specify the deployed model (for example, *gpt-4o*, *gpt-3.5-turbo*, etc.)
-         * **Output modality**: Indicate the type of output (for example, Text, Embeddings, Image).
-         * **Support system prompt**: Indicate whether the model supports system prompts.
-         * **Support conversations with history**: Indicate whether the model can remember and use previous interactions in a conversation by referring back to earlier messages in the chat.
-         * **Support function calling**: Indicate whether the model can invoke different functions during the conversation based on the user input.
-         * **Azure API Version**: Provide the version of the API you are using (for example, *2024-06-01*, *2024-10-21*, etc.)
-         * **Is active**: Indicate whether the deployment model should be active to be used in the app.
-
-   * Click **Save** to store your configuration.
-
-3. Test the Configuration:
-
-   * Find the configuration you created, click the three dots on the right side, and select **Test**.
-   * In the **Test configuration**, select the deployed model and press **Test**.
-   * If an error occurs, check the **Mendix Console** for more details on resolving the issue.
+3. Test the configuration:
+    * Find the configuration you created, click **More Options** ({{< icon name="three-dots-menu-horizontal-filled" >}}) on the right side, and select **Test**.
+    * In the **Test configuration** dialog box, select the deployed model and click **Test**.
+    * If an error occurs, check the **Mendix Console** for more details on resolving the issue.
 
 #### Amazon Bedrock Configuration
 

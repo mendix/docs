@@ -8,16 +8,16 @@ beta: true
 ---
 
 {{% alert color="info" %}}
-Use this activity only in microflows.
+This activity is currently in beta. For more information, see [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 
 {{% alert color="info" %}}
-This activity is currently in beta. For more information, see [Release Status](/releasenotes/release-status/).
+Use this activity only in microflows.
 {{% /alert %}}
 
 ## Introduction
 
-The **Get authentication data** activity allows you to run the authentication that is configured in an [authentication configuration](/refguide/authentication/) from a microflow, and to get the result in a variable.
+The **Get authentication data** activity runs the authentication defined in an [authentication configuration](/refguide/authentication/) and stores the result in a variable.
 
 ## Properties
 
@@ -39,7 +39,7 @@ The dialog box consists of the following sections:
 
 ### Authentication Configuration {#authentication-configuration}
 
-The **Authentication configurations** section contains the **Document** property. Click **Select** to choose the [authentication configuration](/refguide/authentication/) that the activity uses. You can clear the selection by choosing **None**, but an authentication configuration must be selected for the activity to work.
+The **Authentication configuration** section contains the **Document** property. Click **Select** to choose the [authentication configuration](/refguide/authentication/) the activity uses. You can clear the selection by choosing **None**, but an authentication configuration must be selected for the activity to work.
 
 ### Output {#output}
 
@@ -62,8 +62,8 @@ The `System.AuthenticationData` object has the following attributes:
 | Attribute | Type | Description |
 | --- | --- | --- |
 | `AuthenticationType` | String | The authentication method of the authentication configuration: `Basic` or `OAuth20`. |
-| `AuthenticationDocumentName` | String | The fully qualified name of the authentication configuration that the activity used, for example, `MyModule.MyAuthentication`. |
-| `Expiry` | Date and time | The moment the credentials expire. For OAuth 2.0, this is the expiration time of the access token. For Basic authentication, this is empty, because the credentials do not expire. |
+| `AuthenticationDocumentName` | String | The fully qualified name of the authentication configuration the activity used, for example, `MyModule.MyAuthentication`. |
+| `Expiry` | Date and time | The moment the credentials expire. For OAuth 2.0, this is the expiration time of the access token. For Basic authentication, this is empty because the credentials do not expire. |
 
 {{< /expandable-table >}}
 
@@ -75,7 +75,7 @@ The `System.AuthenticationData` object has the following associated entities. Ea
 | --- | --- | --- |
 | `System.AuthenticationQueryParameter` | `System.AuthenticationQueryParameter_AuthenticationData` | The query parameters to add to a request to authenticate with the external service. |
 | `System.AuthenticationHeader` | `System.AuthenticationHeader_AuthenticationData` | The HTTP headers to add to a request to authenticate with the external service. |
-| `System.AuthenticationProperty` | `System.AuthenticationProperty_AuthenticationData` | The individual credential values that the authentication produced, for example, to use in a custom integration. |
+| `System.AuthenticationProperty` | `System.AuthenticationProperty_AuthenticationData` | The individual credential values the authentication produced, for example, to use in a custom integration. |
 
 {{< /expandable-table >}}
 

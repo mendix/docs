@@ -164,7 +164,7 @@ The following Toolkit elements do not exist in the `TcConnector` module of versi
 * The `BomWindowPropFlagMap_Create`, `ItemRevisionCompoundCreateInput_SetBoName`, and `ModelObject_AddToExistingOrNewList` microflows.
 * The `JA_CopyModelObjectToNewCreateInput` and `JA_CreateDatasetSpecialization` Java actions.
 
-The pre-configured `CreateBOMWindow_` microflows of the `TeamcenterToolkit` module (for example, `CreateBOMWindow_RevisionRule_VariantRule`) do not work with version 2606, even if you keep the `TeamcenterToolkit` module. They call the `CreateBOMWindows2` Java action, which is excluded in version 2606. They also use the `CreateBomWindowInput` entity, which is now called `_CreateBomWindowInput`. The same applies to the microflows that the **Get Structure** integration of Teamcenter Extension 4.x generated, because they call these microflows. Change these microflows to use `CreateBOMWindow` or `CreateBOMWindow_ByConfigurationContext`, or regenerate the integration in a Teamcenter service document.
+The pre-configured `CreateBOMWindow_` microflows of the `TeamcenterToolkit` module (for example, `CreateBOMWindow_RevisionRule_VariantRule`) do not work with version 2606, even if you keep the `TeamcenterToolkit` module. They call the `CreateBOMWindows2` Java action, which is excluded in version 2606. They also use the `CreateBomWindowInput` entity, which is now called `_CreateBomWindowInput`. The microflows that the **Get Structure** integration of Teamcenter Extension 4.x generated call the pre-configured microflows, so they do not work either. Change these microflows to use `CreateBOMWindow` or `CreateBOMWindow_ByConfigurationContext`, or regenerate the integration in a Teamcenter service document.
 
 ### Migrating to a Teamcenter Service Document {#migrate-to-teamcenter-service-document}
 
@@ -224,7 +224,7 @@ The following table lists the changes that can break an app built on version 251
 | `FileType` / **File Type** | This was renamed to `NamedReference` / **Named Reference** in the microflows that come from the `TeamcenterToolkit` module. | Update all references in microflows and mappings. |
 | `CreateBOMWindow_Generic` | This was moved to `TcConnector`, and was updated to use `CreateOrReConfigureBOMWindows`. The pre-configured variants were removed. The variants in the `TeamcenterToolkit` module and the microflows that the **Get Structure** integration generated do not work with version 2606, even if you keep the `TeamcenterToolkit` module. Since version 2606.1.0, `CreateBOMWindow_Generic` is internal and no longer in the toolbox. | Regenerate BOM microflows with the Teamcenter service document, or update them manually to use `CreateBOMWindow` or `CreateBOMWindow_ByConfigurationContext`. For details, refer to [Teamcenter Toolkit Migration Process](#teamcenter-toolkit-migration-process). |
 | `Login` and `LoginSSO` Java actions | They no longer return a Boolean value. They throw an exception on failure. They moved to the internal folder. `LoginSSO` no longer has the `TcSession` parameter. | Use the `Login` microflow. Remove the Boolean result handling, and add an error handler. |
-| `Logout` Java action | It moved to the internal folder. In version 2512.1.x, it threw an exception when the logout failed, and the Mendix user stayed signed in to Teamcenter. Now it returns `false` when the logout call to Teamcenter fails, and it does not throw an exception. The Mendix user is signed out of Teamcenter in both cases. As a result, error handlers on `Logout` no longer run. | Use the `Logout` microflow. If your app handles a failed logout in an error handler, check the returned Boolean value instead. |
+| `Logout` Java action | It moved to the internal folder. In version 2512.1.x, it threw an exception when the logout failed, and the Mendix user stayed signed in to Teamcenter. In version 2606, it returns `false` when the logout call to Teamcenter fails, and it does not throw an exception. The Mendix user is signed out of Teamcenter in both cases. As a result, error handlers on `Logout` no longer run. | Use the `Logout` microflow. If your app handles a failed logout in an error handler, check the returned Boolean value instead. |
 | Java actions | Several Java actions moved to the internal folder and are no longer in the toolbox. | Use the public microflows that replace them. Refer to [Java Actions Moved to the Internal Folder](#internal-java-actions). |
 | Error messages | The connector no longer shows in-app messages. It throws exceptions instead. | Make sure that the calling microflows have error handlers. |
 | `RULE_TeamcenterConfiguration_IsLoggedIn` | The rule now takes the configuration name (`ConfigurationName`, a String) instead of a `TeamcenterConfiguration` object. Since version 2606.0.1, the parameter is required. | Update every call of the rule. |
@@ -366,19 +366,19 @@ The `LoginSSO` Java action also moved to the internal folder. The connector call
 
 The following entities and association are deprecated. Their names start with an underscore:
 
-* `CreateBomWindowInput`
-* `CreateBomWindowInput_CreateBomWindowResponse`
-* `CreateBomWindowResponse`
-* `ExpandPSOneLevelResponse`
-* `GetItemFromIdInput`
-* `GetItemFromIdResponse`
-* `GetWorkflowTemplatesInput`
-* `ItemRevisionOutput`
-* `RevisionIDs`
-* `SessionUser`
-* `TcServerInfo`
-* `WhereUsedInput`
-* `WhereUsedResponseInfo`
+* `_CreateBomWindowInput`
+* `_CreateBomWindowInput_CreateBomWindowResponse`
+* `_CreateBomWindowResponse`
+* `_ExpandPSOneLevelResponse`
+* `_GetItemFromIdInput`
+* `_GetItemFromIdResponse`
+* `_GetWorkflowTemplatesInput`
+* `_ItemRevisionOutput`
+* `_RevisionIDs`
+* `_SessionUser`
+* `_TcServerInfo`
+* `_WhereUsedInput`
+* `_WhereUsedResponseInfo`
 
 The deprecated Java actions use these entities. The `FileDownloadType` enumeration is deprecated too.
 

@@ -11,7 +11,7 @@ aliases:
 
 This document describes how to upgrade an app from Teamcenter Connector 2506.0.x to Teamcenter Connector 2512.1.x.
 
-Both versions run on Studio Pro 10, so you upgrade the connector and its dependencies in one stage. Teamcenter Connector 2512.1.x needs Studio Pro 10.24.8 or above. Most changes come from version 2512, which reimplemented the login and Single Sign-On (SSO) options:
+Both versions run on Studio Pro 10, so you upgrade the connector and its dependencies in one stage. Teamcenter Connector 2512.1.x requires Studio Pro 10.24.8 or above. Most changes come from version 2512, which reimplemented the login and Single Sign-On (SSO) options:
 
 * Teamcenter SSO and Teamcenter X SSO use one new callback path in your app.
 * Teamcenter X SSO no longer uses the OIDC module. Its settings moved to the Teamcenter configuration of the connector.
@@ -26,7 +26,7 @@ For the changes per version, refer to the [Teamcenter Connector Release Notes](/
 Check these items before you start:
 
 * Check the Teamcenter version. Teamcenter Connector 2512.1.x supports the Teamcenter versions that version 2506.0.x supports. For details, refer to the [Compatibility Matrix](/appstore/industry/teamcenter-connector/compatibility-matrix/).
-* Check the Studio Pro version. Teamcenter Connector 2512.1.x needs Studio Pro 10.24.8 or above. Version 2506.0.0 needed only Studio Pro 10.20.0. If your app uses a Studio Pro version below 10.24.8, upgrade Studio Pro first.
+* Check the Studio Pro version. Teamcenter Connector 2512.1.x requires Studio Pro 10.24.8 or above. Version 2506.0.0 needed only Studio Pro 10.20.0. If your app uses a Studio Pro version below 10.24.8, upgrade Studio Pro first.
 * Make a backup. Commit all changes to version control, or create a full backup of your app.
 * Have one developer do the upgrade. Other developers pull the result from version control.
 * Check whether you changed the `TcConnector` module itself. The import of the new version overwrites these changes. Write down each change so that you can redo it in your own module after the upgrade.
@@ -44,7 +44,7 @@ Follow these steps:
 1. Remove the old JAR files.    
     In the **userlib** folder of your app, delete *teamcenter_sso_applib.jar*, *teamcenter_sso_common.jar*, and their matching *.TcConnector.RequiredLib* files. Teamcenter Connector 2512.1.x no longer uses them, and the import does not delete them.
 
-    {{% alert color="warning" %}}If another module in your app also needs one of these files, keep that file. A file is needed by another module when a *.{ModuleName}.RequiredLib* file with the same name exists.{{% /alert %}}
+    {{% alert color="warning" %}}If another module in your app also requires one of these files, keep that file. A file is needed by another module when a *.{ModuleName}.RequiredLib* file with the same name exists.{{% /alert %}}
 
 2. Update the required Mendix Marketplace modules.    
     Teamcenter Connector 2512.1.x uses more functions of [Community Commons](https://marketplace.mendix.com/link/component/170) and [Encryption](https://marketplace.mendix.com/link/component/1011). Download the latest version of each module that supports your Studio Pro version. Keep the `Encryption.EncryptionKey` constant set in each environment. The connector uses it to store SSO secrets and tokens.
@@ -63,7 +63,7 @@ Follow these steps:
 
 5. Replace the navigation and login microflows:
 
-    * Replace `UserLogin` and `ShowLoginPage` with `NAV_UserLogin` if one configuration is active. If more than one configuration is active, use `NAV_UserLoginMultipleActive`. `NAV_UserLogin` works with one active configuration only. It shows an error when more than one configuration is active.
+    * Replace `UserLogin` and `ShowLoginPage` with `NAV_UserLogin` if one configuration is active. If more configurations are active, use `NAV_UserLoginMultipleActive`. `NAV_UserLogin` works with one active configuration only. It shows an error when more configurations are active.
     * Replace `LoginToMultipleTeamcenters` with `NAV_UserLoginMultipleActive`.
     * Replace the `AdminHomePage` page with `NAV_AdminHomePage`.
     * If you use Teamcenter SSO, remove `SSO_RegisterRequestHandlers` from your after-startup microflow. It is no longer needed.
@@ -104,7 +104,7 @@ Follow these steps:
 
 10. Set up user provisioning (only if you use Teamcenter SSO or Teamcenter X SSO).    
     After the SSO login, the connector calls the `CUSTOM_UserProvisioning` microflow to decide which Mendix user gets the Teamcenter session. Since version 2512.1.4, `CUSTOM_UserProvisioning` calls `EXAMPLE_UserProvisioningAnonymous` by default. This example is for a login from the login page. It creates or reuses a Mendix user. A user who is already signed in to the app gets an error.    
-    Users start the SSO login from `NAV_UserLogin`. Only users with the TcConnector **User** module role can open `NAV_UserLogin`, so the user is always signed in when the SSO login starts. As a result, the default example always gives an error. Change `CUSTOM_UserProvisioning` to call `EXAMPLE_UserProvisioningNamed` or your own logic. `EXAMPLE_UserProvisioningNamed` links the Teamcenter session to the Mendix user who started the login. For each SSO method, this means the following:
+    Users start the SSO login from `NAV_UserLogin`. Only users with the TcConnector **User** module role can open `NAV_UserLogin`, so the user is always signed in when the SSO login starts. As a result, the default example always gives an error. Change `CUSTOM_UserProvisioning` to call `EXAMPLE_UserProvisioningNamed` or your own logic. `EXAMPLE_UserProvisioningNamed` links the Teamcenter session to the Mendix user who started the login. The result depends on the SSO method:
 
     * Teamcenter SSO – This is the same behavior as in version 2506.0.x.
     * Teamcenter X SSO – The user provisioning of the OIDC module is no longer used for the Teamcenter session.
@@ -116,7 +116,7 @@ Follow these steps:
     Widgets that are based on Dojo do not work in the React client. Before you enable the React client, replace these widgets with newer versions or with React-based alternatives. To find them without errors, first use the migration mode, which shows warnings for incompatible widgets. For details, refer to [React Client](/refguide10/mendix-client/react/).
 
 12. (Optional) Remove the Marketplace modules that the connector no longer uses.    
-    Teamcenter Connector 2512.1.x does not use the [OIDC SSO](/appstore/modules/oidc/) module and Nanoflow Commons. The OIDC SSO module needs User Commons. Depending on its version, it also needs Mx Model Reflection (version 4.2.1 and below) and the Events widget (version 4.0.0 and above). If no other part of your app uses these modules and this widget, you can remove them, together with the Teamcenter X client configuration in the OIDC module.
+    Teamcenter Connector 2512.1.x does not use the [OIDC SSO](/appstore/modules/oidc/) module and Nanoflow Commons. The OIDC SSO module requires User Commons. Depending on its version, it also requires Mx Model Reflection (OIDC SSO version 4.2.1 and below) and the Events widget (OIDC SSO version 4.0.0 and above). If no other part of your app uses these modules and this widget, you can remove them, together with the Teamcenter X client configuration in the OIDC module.
 
 13. (Optional) Update the Teamcenter Extension.    
     If you use the [Teamcenter Extension](https://marketplace.mendix.com/link/component/225544), you can update it to the latest version. It works with Teamcenter Connector 2512.1.x.

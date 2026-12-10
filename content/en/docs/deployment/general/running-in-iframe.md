@@ -38,7 +38,7 @@ If your application is deployed outside Mendix Cloud (on premises, for example),
 
 If you run your application locally, it is not served over HTTPS, so the Mendix runtime does not set the `Secure` attribute that browsers require on cookies with `SameSite=None`. To make the runtime set this attribute, see the [Setting Secure Cookies](/developerportal/deploy/reverse-proxy/#local-secure-cookies) section in *Configuring a Reverse Proxy*.
 
-Some browsers block unpartitioned third-party cookies even with `SameSite=None`. In Mendix 11.18.0 and above, set the [ServerResponse.PartitionedCookies](/refguide/custom-settings/#ServerResponsePartitionedCookies) custom runtime setting to `true` to partition the app's HttpOnly cookies when the app is served over HTTPS. The runtime sets `SameSite=None` on these cookies. In browsers that support partitioned cookies (CHIPS), the app can maintain a separate session for each top-level site.
+Some browsers block unpartitioned third-party cookies even with `SameSite=None`. In Mendix 11.18.0 and above, you can set the [ServerResponse.PartitionedCookies](/refguide/custom-settings/#ServerResponsePartitionedCookies) custom runtime setting to `true` to partition the app's HttpOnly cookies when the app is served over HTTPS. The runtime sets `SameSite=None` on these cookies. In browsers that support partitioned cookies (CHIPS), the app can maintain a separate session for each top-level site.
 
 ## Limitations
 

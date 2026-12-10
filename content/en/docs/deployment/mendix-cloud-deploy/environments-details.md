@@ -312,7 +312,7 @@ You can control the value of `SameSite` in your cookies. For Studio Pro 9.0 and 
 
 You can change this value in the `com.mendix.core.SameSiteCookies` [custom runtime setting](#custom-runtime-settings) if you want to change iframe restrictions for your app.
 
-In Mendix 11.18.0 and above, you can set the `ServerResponse.PartitionedCookies` [custom runtime setting](#custom-runtime-settings) to `true`. When the app is served over HTTPS, the runtime partitions its HttpOnly cookies and sets `SameSite=None` on them. In browsers that support partitioned cookies (CHIPS), the app can maintain a separate session for each top-level site even when the browser blocks unpartitioned third-party cookies. For more information, see [ServerResponse.PartitionedCookies](/refguide/custom-settings/#ServerResponsePartitionedCookies) in *Runtime Customization*.
+In Mendix 11.18.0 and above, you can set the `ServerResponse.PartitionedCookies` [custom runtime setting](#custom-runtime-settings) to `true`. When the app is served over HTTPS, the runtime partitions its HttpOnly cookies and sets `SameSite=None` on them. In browsers that support Cookies Having Independent Partitioned State (CHIPS), the app can maintain a separate session for each top-level site even when the browser blocks unpartitioned third-party cookies. For more information, see [ServerResponse.PartitionedCookies](/refguide/custom-settings/#ServerResponsePartitionedCookies) in *Runtime Customization*.
 
 {{% alert color="warning" %}}
 The `SAMESITE_COOKIE_PRE_MX812` setting is implemented the next time your app is deployed after you apply the change.
@@ -329,7 +329,9 @@ Change this to add the required attributes. Here is an example:
 document.cookie = "originURI=/login.html" + (window.location.protocol === "https:" ? ";SameSite=None;Secure" : "")
 ```
 
-`ServerResponse.PartitionedCookies` does not partition `originURI` because it is not an HttpOnly cookie. If the browser blocks unpartitioned third-party cookies, a cross-site iframe cannot use `originURI` for the sign-in redirect, even when the partitioned session cookie works.
+{{% alert color="info" %}}
+If the browser blocks unpartitioned third-party cookies, a cross-site iframe cannot use `originURI` for the sign-in redirect. [Setting `ServerResponse.PartitionedCookies` to `true`](#samesite) does not help as it does not partition `originURI` because it is not an HttpOnly cookie.
+{{% /alert %}}
 
 #### Content Security Policy {#csp}
 

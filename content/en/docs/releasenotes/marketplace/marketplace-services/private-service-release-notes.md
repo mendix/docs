@@ -7,14 +7,31 @@ weight: 20
 numberless_headings: true
 ---
 
-## 2.0.0 (`latest`)
+## 2.0.1 (`latest`)
+
+**Release date: TBD**
+
+{{% alert color="warning" %}}
+This release fixes security vulnerabilities in Chromium and Node.js. Mendix recommends that all customers upgrade to version 2.0.1.
+{{% /alert %}}
+
+### Fixes
+
+#### Security Fixes
+
+* We upgraded Chromium to version 158.0.8127.91 to fix security vulnerabilities.
+* We upgraded Node.js to version 24.22.3, which includes the fixes from the Node.js 24.22.3 security release.
+* We upgraded ws to version 8.23.1 to fix [CVE-2026-140009](https://www.cve.org/CVERecord?id=CVE-2026-140009).
+* We removed the unused `xdg-utils` package from the image.
+
+## 2.0.0
 
 **Release date: December 1, 2026**
 
 {{% alert color="warning" %}}
 This is a major release with breaking changes. If you use version 1.0.5 or below, Mendix recommends that you upgrade to version 2.0.0. Review the changes before you upgrade.
 
-Version 2.0.1 will bring Chromium and Node.js updates that fix security vulnerabilities. Mendix recommends that you upgrade to version 2.0.1 as soon as it is available.
+Version 2.0.1 fixes security vulnerabilities in Chromium and Node.js. Mendix recommends that you upgrade directly to version 2.0.1.
 {{% /alert %}}
 
 ### Fixes
@@ -32,7 +49,7 @@ Version 2.0.1 will bring Chromium and Node.js updates that fix security vulnerab
     | --- | --- | --- |
     | axios | 1.21.1 | [CVE-2026-101898](https://www.cve.org/CVERecord?id=CVE-2026-101898), [CVE-2026-101899](https://www.cve.org/CVERecord?id=CVE-2026-101899), [CVE-2026-101900](https://www.cve.org/CVERecord?id=CVE-2026-101900), [CVE-2026-101901](https://www.cve.org/CVERecord?id=CVE-2026-101901), [CVE-2026-101902](https://www.cve.org/CVERecord?id=CVE-2026-101902), [CVE-2026-101903](https://www.cve.org/CVERecord?id=CVE-2026-101903), [CVE-2026-101904](https://www.cve.org/CVERecord?id=CVE-2026-101904), [CVE-2026-101905](https://www.cve.org/CVERecord?id=CVE-2026-101905), [CVE-2026-101906](https://www.cve.org/CVERecord?id=CVE-2026-101906), [CVE-2026-101907](https://www.cve.org/CVERecord?id=CVE-2026-101907), [CVE-2026-101908](https://www.cve.org/CVERecord?id=CVE-2026-101908), [CVE-2026-101909](https://www.cve.org/CVERecord?id=CVE-2026-101909) |
     | body-parser | 1.20.9 | [CVE-2026-111181](https://www.cve.org/CVERecord?id=CVE-2026-111181) |
-    | follow-redirects | 1.16.3 | [CVE-2026-111755](https://www.cve.org/CVERecord?id=CVE-2026-111755), [CVE-2026-111756](https://www.cve.org/CVERecord?id=CVE-2026-111756), [CVE-2026-116689](https://www.cve.org/CVERecord?id=CVE-2026-111756) |
+    | follow-redirects | 1.16.3 | [CVE-2026-111755](https://www.cve.org/CVERecord?id=CVE-2026-111755), [CVE-2026-111756](https://www.cve.org/CVERecord?id=CVE-2026-111756), [CVE-2026-116689](https://www.cve.org/CVERecord?id=CVE-2026-116689) |
     | proxy-addr | 2.0.8 | [CVE-2026-90711](https://www.cve.org/CVERecord?id=CVE-2026-90711) |
     | qs | 6.16.2 | [CVE-2026-82417](https://www.cve.org/CVERecord?id=CVE-2026-82417), [CVE-2026-82562](https://www.cve.org/CVERecord?id=CVE-2026-82562), [CVE-2026-110816](https://www.cve.org/CVERecord?id=CVE-2026-110816), [CVE-2026-110910](https://www.cve.org/CVERecord?id=CVE-2026-110910) |
 

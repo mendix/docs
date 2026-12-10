@@ -120,7 +120,7 @@ This specifies the method of selection. This property is only shown when **Selec
 
 ##### Auto Select First Row
 
-When set to **Yes**, the first row is selected automatically when the data is first loaded. This is useful for master-detail views. This property is only shown when **Selection** is set to **Single** or **Multi**. The default value is **No**.
+When set to **Yes**, the first row is selected automatically when the data is first loaded. This is useful for overview-detail views. This property is only shown when **Selection** is set to **Single** or **Multi**. The default value is **No**.
 
 ##### Toggle on Click
 

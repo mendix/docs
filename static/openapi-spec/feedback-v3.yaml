@@ -3,22 +3,22 @@ info:
   version: 3.0.0
   title: Feedback API Version 3
   description: |
-    The Mendix Feedback API lets you create, read, update, archive and delete feedback items for your
-    Mendix projects, together with their attachments, comments, statuses, tags and groups.
+    The Mendix Feedback API lets you create, read, update, archive, and delete feedback items for your
+    Mendix projects, together with their attachments, comments, statuses, tags, and groups.
 
     **Authentication.** Every operation accepts either:
     * a Personal Access Token (PAT), sent as `Authorization: MxToken <PAT>`. The PAT must have the scope
-      the operation names: `mx:feedback:read` (read operations), `mx:feedback:write` (create, update
-      and archive operations) or `mx:feedback:delete` (delete operations); or
+      the operation names: `mx:feedback:read` (read operations), `mx:feedback:write` (create, update,
+      and archive operations), or `mx:feedback:delete` (delete operations); or
     * a User Access Token (UAT), sent as `Authorization: Bearer <UAT>`. The UAT must contain the
       `openid` scope.
 
-    Client-credential tokens are not accepted. A missing, malformed, expired or wrongly-scoped token,
+    Client-credential tokens are not accepted. A missing, malformed, expired, or incorrectly scoped token,
     or a client-credential token, results in `401 Unauthorized`.
 
     **Authorization.** The requesting user must be a member of the project that owns the
-    resource **and** must have the story-access permission for that project. When either is not the
-    case, the API responds with `404 Not Found`, so the existence of the resource is not disclosed.
+    resource and must have the story-access permission for that project. When either is not the
+    case, the API responds with `404 Not Found`, so it does not disclose that the resource exists.
 
     **Pagination.** Every operation that returns a list is paginated.
     * Lists that can be filtered with query parameters (`list_feedback_items`) use cursor-based
@@ -28,9 +28,9 @@ info:
       response contains `links` (`self`, `first`, `next`, `last`) and `meta.page` (`totalElements`,
       `offset`, `elements`).
 
-    **Identifiers.** Resources are identified by UUIDs. Statuses, tags and groups belong to one project and live under
-    `/projects/{project-id}`; use `list_statuses`, `list_tags` and `list_groups` to look up the IDs to
-    use in other operations.
+    **Identifiers.** Resources are identified by UUIDs. Statuses, tags, and groups belong to one project and live under
+    `/projects/{project-id}`. To look up the IDs to use in other operations, use `list_statuses`,
+    `list_tags`, and `list_groups`.
   termsOfService: 'https://www.mendix.com/terms-of-use/'
   contact:
     name: Mendix Support
@@ -66,7 +66,7 @@ paths:
         Returns a cursor-paginated list of feedback items that the requesting user can access, newest
         submission first. Without `projectId` it returns items from every project the user is a member
         of; with `projectId` it returns only that project's items. The filters `projectId`, `status`,
-        `assignee`, `submissionDate` and `group` are optional and combine with AND; a filter that takes a
+        `assignee`, `submissionDate`, and `group` are optional and combine with AND; a filter that takes a
         comma-separated list matches any of the values (OR). Use this to search or browse feedback,
         for example "all items in project X with status In progress that are assigned to me". To get the
         next page, call the URL in `links.next`, or call again with its `cursor` value; the filters
@@ -104,7 +104,7 @@ paths:
       description: |
         Creates a new feedback item in the project given by `projectId` and returns it. Only `projectId`
         and `subject` are required. When `submitter` is omitted, the requesting user is recorded as
-        the submitter. A new item always gets the project's `New` status; to give it another status
+        the submitter. A new item always gets the project's `New` status. To give it another status
         afterwards, use `update_feedback_item`. Add files with `add_feedback_item_attachment`.
         Notification: when `assigneeId` is another user than the requesting user, that user is
         notified by email if they watch the project and have notifications turned on.
@@ -193,7 +193,7 @@ paths:
         | `tagIds` | Comma-separated UUIDs of tags of the item's project (see `list_tags`). Replaces the item's current tags. |
 
         `statusId` only accepts statuses of type `Custom`: the `New` status cannot be set again, and
-        archiving is done only with `archive_feedback_item`, because it also sends the submitter a
+        only `archive_feedback_item` archives an item, because it also sends the submitter a
         message. Archived items are read-only: changing an archived item fails with
         `409 FEEDBACK_ITEM_ARCHIVED`. To move the item to another project, use `move_feedback_item`; the
         project cannot be changed here.
@@ -395,8 +395,8 @@ paths:
       description: |
         Sends a message to the person who submitted a feedback item, with the requesting user as
         sender, and returns the message. Use it to ask the submitter a question or tell them about
-        progress. The submitter can read and answer it. HTML is removed from the text. A message
-        cannot be changed or deleted after it is sent.
+        progress. The submitter can read and answer it. The API removes HTML from the text. You cannot
+        change or delete a message after sending it.
         Notification: the submitter is notified by email, unless notifications for the submitter are
         turned off on this item.
         Archived items are read-only: this fails with `409 FEEDBACK_ITEM_ARCHIVED` when the item is archived.
@@ -619,8 +619,8 @@ paths:
       operationId: add_feedback_item_comment
       description: |
         Posts a new comment on a feedback item, with the requesting user as author, and returns the
-        comment. Comments are internal to the project team; the submitter does not see them. Comments
-        cannot be edited after posting; delete and post again to correct one.
+        comment. Comments are internal to the project team, so the submitter does not see them. You
+        cannot edit a comment after posting it. To correct one, delete it and post it again.
         Archived items are read-only: this fails with `409 FEEDBACK_ITEM_ARCHIVED` when the item is archived.
         Requires PAT scope `mx:feedback:write` or a UAT.
       requestBody:
@@ -706,7 +706,7 @@ paths:
     get:
       tags:
         - Statuses
-      summary: List the statuses of an project
+      summary: List the statuses of a project
       operationId: list_statuses
       description: |
         Returns a paginated list of the statuses that feedback items in one project can have, in their
@@ -854,10 +854,10 @@ paths:
     get:
       tags:
         - Tags
-      summary: List the tags of an project
+      summary: List the tags of a project
       operationId: list_tags
       description: |
-        Returns a paginated list of the tags defined in one project, with their label and colour. Use it
+        Returns a paginated list of the tags defined in one project, with their label and color. Use it
         to find the tag IDs to pass to `update_feedback_item`.
         Requires PAT scope `mx:feedback:read` or a UAT.
       parameters:
@@ -942,7 +942,7 @@ paths:
       summary: Update a tag
       operationId: update_tag
       description: |
-        Changes the label or colour of a tag and returns the updated tag. Omitted fields keep their
+        Changes the label or color of a tag and returns the updated tag. Omitted fields keep their
         value. The change shows on every feedback item that has the tag.
         Requires PAT scope `mx:feedback:write` or a UAT.
       requestBody:
@@ -997,7 +997,7 @@ paths:
     get:
       tags:
         - Groups
-      summary: List the groups of an project
+      summary: List the groups of a project
       operationId: list_groups
       description: |
         Returns a paginated list of the groups in one project, with their title, description and the
@@ -1143,21 +1143,21 @@ components:
       name: Authorization
       description: |
         Personal Access Token with scope `mx:feedback:read`, sent as `Authorization: MxToken <PAT>`.
-        See the [documentation](https://docs.mendix.com/portal/user-settings/#pat) for how to create one.
+        Refer to the [Personal Access Tokens](https://docs.mendix.com/portal/user-settings/#pat) section of *User Settings* for details onhow to create a PAT.
     PersonalAccessTokenWrite:
       type: apiKey
       in: header
       name: Authorization
       description: |
         Personal Access Token with scope `mx:feedback:write`, sent as `Authorization: MxToken <PAT>`.
-        See the [documentation](https://docs.mendix.com/portal/user-settings/#pat) for how to create one.
+        Refer to the [Personal Access Tokens](https://docs.mendix.com/portal/user-settings/#pat) section of *User Settings* for details onhow to create a PAT.
     PersonalAccessTokenDelete:
       type: apiKey
       in: header
       name: Authorization
       description: |
         Personal Access Token with scope `mx:feedback:delete`, sent as `Authorization: MxToken <PAT>`.
-        See the [documentation](https://docs.mendix.com/portal/user-settings/#pat) for how to create one.
+        Refer to the [Personal Access Tokens](https://docs.mendix.com/portal/user-settings/#pat) section of *User Settings* for details onhow to create a PAT.
     UserAccessToken:
       type: http
       scheme: bearer
@@ -1219,7 +1219,7 @@ components:
       name: project-id
       in: path
       required: true
-      description: The UUID of the project (project). The requesting user must be a member of it with story access.
+      description: The UUID of the project. The requesting user must be a member of it with story access.
       schema:
         $ref: '#/components/schemas/Uuid'
       example: 988df472-452c-4e7b-aa9c-384e0364960c
@@ -1239,9 +1239,9 @@ components:
       in: query
       required: false
       description: |
-        Comma-separated status UUIDs and/or status types (`New`, `Custom`, `Closed`). Returns items
+        Comma-separated status UUIDs, status types (`New`, `Custom`, `Closed`), or both. Returns items
         that have any of the given statuses or a status of any of the given types. Use the types to
-        filter across apps: `New,Custom` returns all open items and `Closed` all archived items.
+        filter across projects: `New,Custom` returns all open items and `Closed` all archived items.
       style: form
       explode: false
       schema:
@@ -1282,7 +1282,7 @@ components:
       in: query
       required: false
       description: |
-        Comma-separated group UUIDs (see `list_groups`) and/or `none`. Returns items that belong to
+        Comma-separated group UUIDs (see `list_groups`), `none`, or both. Returns items that belong to
         any of the given groups; `none` matches items that are not in a group. For example,
         `none,9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b` returns the items without a group plus the items
         in that group.
@@ -1381,7 +1381,7 @@ components:
       example: Custom
     TagColor:
       type: string
-      description: The colour a tag is shown in.
+      description: The color a tag is shown in.
       enum:
         - blue
         - medium-blue
@@ -2706,8 +2706,8 @@ components:
                     detail: Client-credential tokens are not accepted.
     NotFound:
       description: |
-        The resource does not exist, or the requesting user is not a member of the project it belongs to,
-        or is a member without the story-access permission. Error code `NOT_FOUND`.
+        The resource does not exist, the requesting user is not a member of the project it belongs to,
+        or the user is a member without the story-access permission. Error code `NOT_FOUND`.
       content:
         application/json:
           schema:

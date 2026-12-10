@@ -58,9 +58,9 @@ When you select or clear **Use Authentication Document**, the settings of the ot
 {{% alert color="warning" %}}
 Basic authentication (username and password) is deprecated or disabled by default on several major email providers, including Google Workspace and Microsoft 365, unless the tenant administrator has explicitly re-enabled it. To send emails through these providers, you can:
 
-* Use an authentication document with the **OAuth 2.0 / Entra ID** authentication method, if your provider accepts OAuth 2.0 access tokens obtained with the Client Credentials grant for SMTP, or
-* Re-enable SMTP basic authentication for the account (where your administrator's policy allows it), or
-* Use a provider that supports basic SMTP authentication.
+* Use an authentication document with the OAuth 2.0 / Entra ID authentication method, if your provider accepts OAuth 2.0 access tokens obtained with the Client Credentials grant for SMTP
+* Re-enable SMTP basic authentication for the account (where your administrator's policy allows it)
+* Use a provider that supports basic SMTP authentication
 {{% /alert %}}
 
 #### Use Authentication Document {#authentication-document}
@@ -76,7 +76,7 @@ How the activity authenticates depends on the authentication method of the authe
 | Authentication method | How the activity authenticates |
 | --- | --- |
 | Basic | Uses the username and password of the authentication document. |
-| OAuth 2.0 / Entra ID | Uses the access token that the authentication document obtains (the SMTP `XOAUTH2` mechanism), with the **Email ID (From)** address as the username. |
+| OAuth 2.0 / Entra ID | Uses the access token the authentication document obtains (the SMTP `XOAUTH2` mechanism), with the **Email ID (From)** address as the username. |
 
 {{< /expandable-table >}}
 

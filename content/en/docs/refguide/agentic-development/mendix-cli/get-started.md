@@ -4,7 +4,6 @@ linktitle: "Get Started"
 url: /refguide/mendix-cli/get-started/
 weight: 5
 description: "Describes how to install Mendix CLI, connect an AI agent, and use the agent to explore, check, change, and run a Mendix app."
-beta: true
 ---
 
 {{% alert color="warning" %}}
@@ -27,7 +26,7 @@ Before starting this how-to, make sure you have the following:
 
 * An AI agent that supports MCP servers, installed and signed in, such as Claude Code
 * A Mendix app of Mendix 9 or above, or an empty folder to create an app in
-* To build and run the app, the build tools and a JDK of your app's Java version – for more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*
+* To build and run the app, the build tools and a Java Development Kit (JDK) of your app's Java version – for more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*
 
 {{% alert color="warning" %}}
 Work on a copy or a version control branch of your app. When the agent saves an app of an older Mendix version, Mendix CLI upgrades the app to the Mendix version it writes. After that, you can open the app only in Studio Pro of that version or above.
@@ -37,20 +36,21 @@ Work on a copy or a version control branch of your app. When the agent saves an 
 
 To install Mendix CLI and connect it to your agent, follow these steps:
 
-1. Install Mendix CLI. If you install Studio Pro 11.18 or above on macOS or Windows, keep the **Mendix CLI** option of the installer selected. Otherwise, use an install script. For more information, see [Install Mendix CLI](/refguide/mendix-cli/install/). Then open a new terminal, and check the installation:
+1. Install Mendix CLI. If you install Studio Pro 11.18 or above on macOS or Windows, keep the **Mendix CLI** option of the installer selected. Otherwise, use an install script. For more information, see [Install Mendix CLI](/refguide/mendix-cli/install/).
+2. Open a new terminal, and check the installation:
 
     ```sh
     mendix --version
     ```
 
-2. Register the Mendix CLI MCP server with your agents:
+3. Register the Mendix CLI MCP server with your agents:
 
     ```sh
     mendix agents setup
     ```
 
-3. Restart your agent.
-4. Check that the agent sees the server. In Claude Code, run `/mcp`. The list shows the `mendix` server as connected. If the agent asks you to approve the server, approve it.
+4. Restart your agent.
+5. Check that the agent sees the server. In Claude Code, run `/mcp`. The list shows the `mendix` server as connected. If the agent asks you to approve the server, approve it.
 
 If the server is missing, run `mendix agents doctor`. It checks each registration and names the fix.
 
@@ -87,7 +87,7 @@ Start your agent in the folder of your app, and send the following requests in o
     Mendix CLI builds the saved app and runs it locally. For more information on the database it uses, see the [Checking the Database](/refguide/mendix-cli/install/#database) section of *Install Mendix CLI*.
 
 {{% alert color="info" %}}
-Do not change the same app in Studio Pro and through the agent at the same time. Close the app in Studio Pro, or only review it there, while the agent works on it.
+Do not change the same app in Studio Pro and through the agent at the same time. While the agent works on an app, close it in Studio Pro or use Studio Pro only to review it.
 {{% /alert %}}
 
 ## Trying Larger Tasks {#larger-tasks}

@@ -2,7 +2,7 @@
 title: "Agentic Development"
 url: /refguide/agentic-development/
 weight: 17
-description: "Describes how to work with AI agents in Mendix, in Studio Pro with Maia or an external AI agent, or without Studio Pro with an external AI agent and Mendix CLI."
+description: "Describes how to work with AI agents in Mendix, either in Studio Pro with Maia or an external agent, or without Studio Pro using an external agent and Mendix CLI."
 no_list: false
 description_list: true
 ---

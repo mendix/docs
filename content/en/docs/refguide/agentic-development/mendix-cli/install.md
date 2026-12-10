@@ -3,7 +3,6 @@ title: "Install Mendix CLI"
 url: /refguide/mendix-cli/install/
 weight: 10
 description: "Describes how to install Mendix CLI, keep it up to date, and set up the build tools to build and run Mendix apps."
-beta: true
 ---
 
 {{% alert color="warning" %}}
@@ -23,9 +22,9 @@ This how-to shows you how to do the following:
 
 Before starting this how-to, make sure you have the following:
 
-* To install with Studio Pro, the installer of Studio Pro 11.18 or above for macOS or Windows
-* To install with a script, macOS or Linux with `curl`, or Windows with Windows PowerShell 5.1 or PowerShell 7
-* On Linux, OpenSSL 3 (`libssl.so.3`)
+* To install with Studio Pro: The installer of Studio Pro 11.18 or above for macOS or Windows
+* To install with a script: macOS or Linux with `curl`, or Windows with Windows PowerShell 5.1 or PowerShell 7
+* On Linux: OpenSSL 3 (`libssl.so.3`)
 
 You do not need administrator rights.
 
@@ -42,7 +41,9 @@ Both ways install Mendix CLI in the same place, and you can update it with the i
 
 From Studio Pro 11.18, the Studio Pro installer for macOS and Windows has an option to install Mendix CLI. The option is selected by default. On macOS, it is the **Mendix CLI** package on the **Installation Type** step.
 
-When the option is selected, the installer downloads the latest release of Mendix CLI, installs it for your user account, and adds the `mendix` command to your `PATH`. It needs an internet connection. If Mendix CLI is already installed, the installer leaves it alone. To replace a copy that the installer or the install script installed earlier, also select **Update Mendix CLI**, which is cleared by default.
+When the option is selected, the installer downloads the latest release of Mendix CLI, installs it for your user account, and adds the `mendix` command to your `PATH`. It needs an internet connection.
+
+If Mendix CLI is already installed, the installer leaves it alone. To replace a copy that the installer or the install script installed earlier, also select **Update Mendix CLI**. This option is cleared by default.
 
 If the installer cannot install Mendix CLI, Studio Pro is still installed, and the installer log names the command to install Mendix CLI later.
 
@@ -80,7 +81,11 @@ To install Mendix CLI, follow these steps:
     mendix --version
     ```
 
-To update Mendix CLI, run the install script again. To install a specific release, add `-s -- --version <version>` after `sh`, as in `sh -s -- --version 0.0.4-beta`. To uninstall Mendix CLI, run the script with `sh -s -- --uninstall`. Uninstalling keeps your settings in `~/.local/share/mendix-cli`.
+You can also use the install script for the following tasks:
+
+* To update Mendix CLI, run the install script again.
+* To install a specific release, add `-s -- --version <version>` after `sh`, as in `sh -s -- --version 0.0.4-beta`.
+* To uninstall Mendix CLI, run the script with `sh -s -- --uninstall`. Uninstalling keeps your settings in `~/.local/share/mendix-cli`.
 
 ## Installing Mendix CLI with a Script on Windows {#install-windows}
 
@@ -130,7 +135,7 @@ Install a JDK of your app's Java version. To see the Java version of your app, r
 
 Mendix CLI uses the build tools of the Mendix version it writes. You can get them in the following ways:
 
-* **Download them** – On Linux and Windows, run `mendix toolchain download`. This downloads MxBuild and the Mendix Runtime from the Mendix CDN (about 850 MB), checks them, and saves them for later builds. To download another version, add the version, as in `mendix toolchain download 11.17.0`.
+* **Download them** – On Linux and Windows, run `mendix toolchain download`. This downloads MxBuild and the Mendix Runtime (about 850 MB) from the Mendix content delivery network (CDN), checks the download, and saves it for later builds. To download another version, add the version, as in `mendix toolchain download 11.17.0`.
 * **Use an installed Studio Pro** – On macOS and Windows, install Studio Pro of the version Mendix CLI writes. The first build finds and saves it. After you install another Studio Pro, run `mendix toolchain find` to search again.
 * **Name the build tools yourself** – Run `mendix toolchain set <path>` with the path of a Studio Pro installation.
 
@@ -142,7 +147,9 @@ To see which build tools Mendix CLI uses for each Mendix version, and why, run `
 
 ### Checking the Database {#database}
 
-Mendix CLI runs your app with the database of the app's configuration named Default, or else the first configuration. With the built-in database, Mendix CLI stores the data in the `.mendix-cache/cli/run` folder of your app, and leaves the Studio Pro database as it is. Mendix CLI warns about other databases but does not block them, so use a development or test database, never a production database.
+Mendix CLI runs your app with the database of the configuration named Default, or the first configuration if there is none. With the built-in database, Mendix CLI stores the data in the `.mendix-cache/cli/run` folder of your app and leaves the Studio Pro database as it is.
+
+Mendix CLI warns about other databases but does not block them. Use a development or test database, never a production database.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -151,7 +158,7 @@ Mendix CLI runs your app with the database of the app's configuration named Defa
 | `mendix: command not found` after the install | The terminal was open before the install, or your shell reads another profile than the one the script changed. | Open a new terminal. If that does not help, add the line the script printed to the profile your shell reads. |
 | `mendix --version` shows an older release | Another `mendix` comes first on your `PATH`. | Remove the other folder from your `PATH`. |
 | `403` from `artifacts.rnd.mendix.com` | The download host does not have the release you asked for, or it blocks downloads from your country. | Open `https://artifacts.rnd.mendix.com/mendix-cli/channels/beta.json` in a browser. If it opens, check the version you passed to the script. If it also returns `403`, the host blocks your country. |
-| `mendix --version` takes minutes on Windows | Microsoft Defender scans `mendix.exe` when it starts, because the Windows binaries are not signed yet. | Install Mendix CLI on a [Dev Drive](https://learn.microsoft.com/windows/dev-drive/): uninstall it, set the `MENDIX_HOME` environment variable to a folder on the Dev Drive, and run the install script again in a new terminal. Without a Dev Drive, ask your IT department to exclude the folder from scanning. |
+| `mendix --version` takes minutes on Windows | Microsoft Defender scans `mendix.exe` when it starts, because the Windows binaries are not signed yet. | Move Mendix CLI to a [Dev Drive](https://learn.microsoft.com/windows/dev-drive/): Uninstall it, set the `MENDIX_HOME` environment variable to a folder on the Dev Drive, and run the install script again in a new terminal. If you do not have a Dev Drive, ask your IT department to exclude the Mendix CLI folder from scanning. |
 | A build or run reports missing build tools or Java | Mendix CLI found no build tools of the right version, or no JDK of your app's Java version. | Read the message, which names what is missing. Then follow the steps in [Setting Up Build Tools](#build-tools). |
 
 ## Read More

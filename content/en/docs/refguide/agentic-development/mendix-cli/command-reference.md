@@ -4,7 +4,6 @@ linktitle: "Command Reference"
 url: /refguide/mendix-cli/command-reference/
 weight: 20
 description: "Describes the commands and options of the mendix command of Mendix CLI, and how they relate to the mx command-line tool."
-beta: true
 ---
 
 {{% alert color="warning" %}}
@@ -13,15 +12,24 @@ Mendix CLI is in Public Beta. For more information, see [Release Status](/releas
 
 ## Introduction
 
-This page describes the commands of `mendix`, the command of Mendix CLI. To see the list of commands, run `mendix help`. To see the options and exit codes of a command, run `mendix <command> --help`.
+This page describes the Mendix CLI commands. You run them with the `mendix` command.
 
-## Compatibility with mx {#mx-compatibility}
+To see the list of commands, run `mendix help`. To see the options and exit codes of a command, run `mendix <command> --help`.
+
+## Compatibility with the mx Command-Line Tool{#mx-compatibility}
 
 The `mendix` command accepts the command lines of the Studio Pro [mx command-line tool](/refguide/mx-command-line-tool/) and exits with the same exit codes. It does not need Studio Pro or `mx` on your machine. To use Mendix CLI in a script written for `mx`, replace `mx` with `mendix`.
 
 By default, `mendix` writes a report for people to read, with color in a terminal. To get the output, help, and errors that `mx` writes, add the `--legacy` option or set the `MENDIX_OUTPUT` environment variable to `legacy`.
 
-Mendix CLI supports most `mx` commands. It does not support `git-merge`, and it does not support `dump-stack-trace`, `show-private-values`, and `delete-private-values`, because these commands read Studio Pro rather than the app.
+Mendix CLI supports most `mx` commands. There are a few exceptions; it does not support the following commands`:
+
+* `git-merge`
+* `dump-stack-trace`
+* `show-private-values`
+* `delete-private-values`.
+
+The last three read Studio Pro rather than the app.
 
 ## Project Argument {#project}
 
@@ -29,11 +37,11 @@ Where a command takes a project, you can pass one of the following:
 
 * An *.mpr* file
 * A folder that holds exactly one *.mpr* file
-* An app package (*.mpk*) – Mendix CLI unpacks the package once into a folder beside it, named after the package; use `--unpack-into <folder>` to choose another folder
+* An app package (*.mpk*) – Mendix CLI unpacks the package once into a folder beside it, named after the package. To choose another folder, use `--unpack-into <folder>`
 
-## Commands from mx {#mx-commands}
+## Commands from the mx Command-Line Tool{#mx-commands}
 
-These commands work as the [mx command-line tool](/refguide/mx-command-line-tool/) commands of the same name.
+These commands work the same way as the commands of the same name in the [mx command-line tool](/refguide/mx-command-line-tool/).
 
 | Command | Description |
 | --- | --- |
@@ -67,9 +75,9 @@ These commands are specific to Mendix CLI.
 | `toolchain list` | Shows the build tools Mendix CLI uses for each Mendix version, and why. |
 | `toolchain find` | Searches for an installed Studio Pro of each supported version, and saves it as the build tools of that version. |
 | `toolchain set <path>` | Saves a Studio Pro installation you name as the build tools of its version. |
-| `toolchain download [version]` | Downloads MxBuild and the Mendix Runtime from the Mendix CDN, on Linux and Windows. |
+| `toolchain download [version]` | Downloads MxBuild and the Mendix Runtime from the Mendix content delivery network (CDN), on Linux and Windows. |
 | `agents list` | Shows the AI agents on your machine, and whether the Mendix CLI MCP server is registered with each. |
-| `agents setup` | Registers the MCP server with each AI agent it finds. Use `--agents <names>` to choose agents, and `--dry-run` to see what would change. |
+| `agents setup` | Registers the MCP server with each AI agent it finds. Use `--agents <names>` to choose agents, and `--dry-run` to preview the changes. |
 | `agents remove` | Removes what `agents setup` registered. |
 | `agents doctor` | Checks that each registration runs this `mendix` and that its server answers. |
 | `run-mcp-server [project]` | Runs the MCP server for an AI agent. For more information, see [Use Mendix CLI with External AI Agents](/refguide/mendix-cli/ai-agents/). |
@@ -96,7 +104,7 @@ Errors are always included. Use the following options to include other findings:
 Use the following options to write the findings in another format:
 
 * `-j <file>` – JSON, as `mx check` writes it
-* `--sarif <file>` – SARIF 2.1.0, which GitHub code scanning and many editors read
+* `--sarif <file>` – Static Analysis Results Interchange Format (SARIF) 2.1.0, which GitHub code scanning and many editors read
 * `--gnu` – one finding per line, as compilers write them
 
 Without a suppressions file argument, Mendix CLI takes the suppression rules from the `project-settings.user.json` file of the app, as Studio Pro does.
@@ -123,7 +131,14 @@ The commands that open a project take the following options:
 
 ## Exit Codes {#exit-codes}
 
-The commands from mx exit with the exit codes of `mx`. For example, `mendix check` combines `1` for errors, `2` for warnings, `4` for deprecations, and `8` for Best Practice recommendations. Each code applies only to findings the options include. To exit with `1` when a finding of a level or above is reported, use `--fail-on error`, `warning`, `deprecation`, or `info`.
+The commands that `mendix` shares with `mx` return the same exit codes as `mx`. For example, `mendix check` combines the following codes:
+
+* `1` – errors
+* `2` – warnings
+* `4` – deprecations
+* `8` – Best Practice recommendations
+
+Each code applies only to findings that the options include. To exit with `1` when a finding of a certain level or above is reported, use `--fail-on` with `error`, `warning`, `deprecation`, or `info`.
 
 The Mendix CLI commands use the following exit codes:
 

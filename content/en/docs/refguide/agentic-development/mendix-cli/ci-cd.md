@@ -4,7 +4,6 @@ linktitle: "CI/CD and Automation"
 url: /refguide/mendix-cli/ci-cd/
 weight: 40
 description: "Describes how to use Mendix CLI in CI/CD pipelines and scripts to check, upgrade, and build Mendix apps."
-beta: true
 ---
 
 {{% alert color="warning" %}}
@@ -27,7 +26,7 @@ This how-to shows you how to do the following:
 Before starting this how-to, make sure you have the following:
 
 * A pipeline runner on macOS, Linux, or Windows that can install Mendix CLI – for more information, see [Install Mendix CLI](/refguide/mendix-cli/install/)
-* To build packages, the build tools and a JDK on the runner – for more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*
+* To build packages, the build tools and a Java Development Kit (JDK) on the runner – for more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*
 
 ## Installing Mendix CLI in a Pipeline {#install}
 
@@ -49,11 +48,11 @@ Use `mendix check` to fail a pipeline when the app has errors. The check opens t
 mendix check path/to/App.mpr -w --fail-on error
 ```
 
-The `--fail-on` option makes the command exit with `1` when it reports a finding of that level or above, and `0` otherwise. Without it, `mendix check` exits with the combined exit codes of `mx check`.
+The `--fail-on` option makes the command exit with `1` when it reports a finding of that level or above, and `0` otherwise. Without it, `mendix check` exits with the combined exit codes of `mx check`, as described in the [Exit Codes](/refguide/mendix-cli/command-reference/#exit-codes) section of *Mendix CLI Command Reference*.
 
 To show the findings in your code platform, write them in another format:
 
-* `--sarif <file>` – writes a SARIF 2.1.0 file, which GitHub code scanning and many editors read
+* `--sarif <file>` – writes a Static Analysis Results Interchange Format (SARIF) 2.1.0 file, which GitHub code scanning and many editors read
 * `-j <file>` – writes the JSON that `mx check` writes
 * `--gnu` – writes one finding per line, as compilers write them, which many CI systems recognize
 
@@ -87,7 +86,7 @@ mendix create-portable-package path/to/App.mpr -o build/App.zip
 
 The output file must not exist yet. On a Linux runner, run `mendix toolchain download` first to get MxBuild and the Mendix Runtime.
 
-## Reusing mx Scripts {#mx-scripts}
+## Reusing `mx` Scripts {#mx-scripts}
 
 The `mendix` command accepts the command lines of the [mx command-line tool](/refguide/mx-command-line-tool/) and exits with the same exit codes. To run a script written for `mx`, replace `mx` with `mendix`, and set the `MENDIX_OUTPUT` environment variable to `legacy` so that the script reads the output that `mx` writes:
 

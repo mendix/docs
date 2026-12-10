@@ -63,7 +63,7 @@ The configuration options in the previous section can be combined into four poss
 * When to use: Hosting sensitive applications isolated from public networks.
 * When not to use: Enforcing stringent security policies on network
 
-## Using a Reverse Proxy in Front of Your Apps {#reverse-proxy}
+## Reverse Proxy Configuration {#reverse-proxy}
 
 You can place your own reverse proxy, web application firewall, or load balancer in front of the Mendix on Azure cluster, for example Azure Application Gateway or Azure Front Door. This is common in the Semi Private and Fully Private modes, where your proxy publishes the apps under your own domain.
 
@@ -75,10 +75,8 @@ Apps and modules that build absolute URLs from the incoming request depend on th
 
 Configure your proxy to set the following headers on every request it forwards to the cluster:
 
-| Header | Value |
-| --- | --- |
-| `X-Forwarded-Host` | The host name that the user entered in the browser, for example `myapp.example.com` |
-| `X-Forwarded-Proto` | `https` |
+* `X-Forwarded-Host` - The host name that the user entered in the browser, for example `myapp.example.com`
+* `X-Forwarded-Proto` - `https`
 
 For Azure Application Gateway, create a [rewrite set](https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url) that sets the request header `X-Forwarded-Host` to `{var_host}`, and associate it with the routing rules for your Mendix apps. Application Gateway already adds `X-Forwarded-Proto` by default.
 

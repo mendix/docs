@@ -183,4 +183,5 @@ The pass rate trend is computed over the whole test set, so a run of only a few 
 * A test set can currently be judged by only one evaluator.
 * Judging, suggestions, and prompt optimization use the model of the selected evaluator, or the agent's own model when no evaluator is selected. Test case generation always uses the agent's own model.
 * The judge may see only part of long tool outputs, or only some of the calls when an agent calls many tools. Use a ground truth to check the content of an answer.
+* Tool calls are only available when traces are stored, so set the `StoreTraces` constant in the GenAI Commons module to *true* (see [Traceability](/agents/agents-kit-2/reference-guide/commons/#traceability)). When it is *false*, the **Playground** and **Evaluate** views do not list the tools that the agent called, and the judge does not receive them either, which can lead to wrong verdicts for agents that use tools.
 * A run is only compared with earlier runs of the same agent and test set.

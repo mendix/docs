@@ -7,11 +7,11 @@ description: "Describes the configuration and usage of the Data Grid 2 widget, w
 
 ## Introduction {#introduction}
 
-[Data Grid 2](https://marketplace.mendix.com/link/component/116540) is the successor to the standard data grid widget for displaying content in a tabular form. It comes with many powerful new features and settings like support for widgets, row and cell coloring, responsive layout, accessibility, and paging options like virtual scrolling. The Data Grid 2 widget offers personalization support so that end-users can show, hide, and re-order columns. Personalizations can be persisted in the database for flexibility and control.
+[Data Grid 2](https://marketplace.mendix.com/link/component/116540) is the successor to the standard data grid widget for displaying content in a tabular form. It comes with many powerful new features and settings like support for widgets, row and cell coloring, responsive layout, accessibility, and paging options like virtual scrolling. The data grid 2 widget offers personalization support so that end-users can show, hide, and re-order columns. Personalizations can be persisted in the database for flexibility and control.
 
-This document focuses on explaining module features. For precise details on Data Grid 2 widget properties, see [Data Grid 2 Properties](/appstore/modules/data-grid-2-properties/).
+This document focuses on explaining module features. For precise details on data grid 2 widget properties, see [Data Grid 2 Properties](/appstore/modules/data-grid-2-properties/).
 
-The data source determines which objects will be shown in a Data Grid 2 widget. In v2.3.0 and above, selecting the entity of the data source will automatically fill the contents, create columns with filters, and create buttons. You can also select which columns to use for the content generation.
+The data source determines which objects will be shown in a data grid 2 widget. In v2.3.0 and above, selecting the entity of the data source will automatically fill the contents, create columns with filters, and create buttons. You can also select which columns to use for the content generation.
 
 The widget uses a flexible, modular approach for filtering. You can place dedicated filter widgets (text filter, date filter, number filter, drop-down filter) in the filters placeholder above the grid, or within individual column headers. These specialized filter widgets provide tailored behavior for different data types and use cases. This system is superior to a built-in filtering system in that it allows for a more maintainable and customizable architecture.
 
@@ -128,7 +128,7 @@ When **Show number of rows** is set to **Yes**, the pagination area displays the
 
 ## Columns
 
-In Data Grid you can choose what you want to render into columns. This can be an attribute, dynamic text, or even a combination of widgets (custom content). To choose what you want to render, open a column in the column list and select the appropriate option according to your needs.
+In a data grid you can choose what you want to render into columns. This can be an attribute, dynamic text, or even a combination of widgets (custom content). To choose what you want to render, open a column in the column list and select the appropriate option according to your needs.
 
 Here is an example of column properties:
 
@@ -260,7 +260,7 @@ The **On selection change** property triggers an action (such as a nanoflow, mic
 
 ## Filters {#filters}
 
-Data Grid 2 uses a modular filtering system with dedicated filter widgets that can be placed in two locations:
+Data grid 2 uses a modular filtering system with dedicated filter widgets that can be placed in two locations:
 
 * **Column Headers**: Individual filters can be placed in column headers by enabling **Show column filters**. When this option is selected, a drop zone appears in each column header where you can place the appropriate filter widget.
 * **Filters Placeholder**: Filter widgets can be placed in the [filters placeholder](/appstore/modules/data-grid-2-properties/#filters-placeholder) above the grid. This allows for filtering across multiple attributes and more complex filtering scenarios.
@@ -516,7 +516,7 @@ To export data from the data grid, create a new nanoflow that calls **Export_To_
 The recommended value for **chunkSize** is 200. However, because each data grid has a unique set of columns and varying amounts of data per row, a different chunk size might result in better performance.
 {{% /alert %}}
 
-The action returns a Boolean. It returns `true` when the file is created. It returns `false` when **datagridName**, **fileName**, or **sheetName** is empty, when no data grid with that name is on the page, when there is no data to export, or when the export is canceled.
+The action returns a Boolean value. It returns `true` when the file is created. It returns `false` when **datagridName**, **fileName**, or **sheetName** is empty, when no data grid with that name is on the page, when there is no data to export, or when the export is canceled.
 
 The export includes the columns that are currently visible in the grid, in their current order. Columns with custom content are only included when their **Export value** property is set. To control the cell type and format of each column in Excel, use the **Export type**, **Export number format**, and **Export date format** column properties. For more information, see the [Column Properties](/appstore/modules/data-grid-2-properties/#column-properties) section of *Data Grid 2 Properties*.
 
@@ -526,7 +526,7 @@ To run logic before or after an export, for example to log export operations, us
 
 ## Configuration
 
-You can store the current configuration of the data grid. In this way, if you re-open your page then the current sorted columns, column order, column widths, and hidden columns will remain the same as in the previous state. When **Store filters** is set to **Yes**, filter values are stored as well. Use **Store configuration in** on the data grid **Personalization** tab in Studio Pro to choose where the configuration is stored: **Attribute** or **Browser local storage**. Browser local storage is scoped to the browser profile, not to the Mendix user, and hides the **Attribute** and **On change** properties. When you choose **Attribute**, you need to select a `String` attribute with `Unlimited` as its size in **Attribute**.
+You can store the current configuration of the data grid. In this way, if you reopen your page then the current sorted columns, column order, column widths, and hidden columns will remain the same as in the previous state. When **Store filters** is set to **Yes**, filter values are stored as well. Use **Store configuration in** on the data grid **Personalization** tab in Studio Pro to choose where the configuration is stored: **Attribute** or **Browser local storage**. Browser local storage is scoped to the browser profile, not to the Mendix user, and hides the **Attribute** and **On change** properties. When you choose **Attribute**, you need to select a `String` attribute with `Unlimited` as its size in **Attribute**.
 
 {{% alert color="warning" %}}
 If the desired `String` attribute does not contain `Unlimited` in its size, the Data grid will not be able to save all the configurations as expected.
@@ -574,9 +574,9 @@ By default, **Keep selection** is disabled and the selection is cleared when the
 
 ### Clearing the Selection From a Nanoflow {#clear-selection}
 
-The [Data Widgets](/appstore/modules/data-widgets/) module includes the **Clear Selection** (`Clear_Selection`) JavaScript action, which clears the selection of a Data Grid 2 or Gallery widget. In the nanoflow toolbox, you can find it in the **Data widgets** category.
+The [Data Widgets](/appstore/modules/data-widgets/) module includes the **Clear Selection** (`Clear_Selection`) JavaScript action, which clears the selection of a data grid 2 or gallery widget. In the nanoflow toolbox, you can find it in the **Data widgets** category.
 
-The action has one parameter, **targetName**: the name of the data grid, as a String. You can find the name of a widget in its properties, at **Common** > **Name**. If no widget with the specified name is on the current page, the action does nothing.
+The action has one parameter, **targetName**: the name of the data grid as a string value. You can find the name of a widget in its properties, at **Common** > **Name**. If no widget with the specified name is on the current page, the action does nothing.
 
 ### Selection and Row Click Action
 
@@ -631,7 +631,7 @@ To configure selection, do the following:
 
 ### Design Properties
 
-The [Data Widgets](/appstore/modules/data-widgets/) module adds the following design properties to Data Grid 2. You can find them in the **Design** properties of the data grid in Studio Pro:
+The [Data Widgets](/appstore/modules/data-widgets/) module adds the following design properties to data grid 2. You can find them in the **Design** properties of the data grid in Studio Pro:
 
 | Design property | Type | Options and CSS classes | Description |
 | --- | --- | --- | --- |
@@ -678,7 +678,7 @@ Legend:
 The [Data Widgets](/appstore/modules/data-widgets/) module includes two JavaScript actions that reset filters from a nanoflow:
 
 * **Reset Filter** (`Reset_Filter`) – This resets a single filter widget.
-* **Reset All Filters** (`Reset_All_Filters`) – This resets all filter widgets of a Data Grid 2 or Gallery widget.
+* **Reset All Filters** (`Reset_All_Filters`) – This resets all filter widgets of a data grid 2 or gallery widget.
 
 Both actions are available for web apps only. In the nanoflow toolbox, you can find them in the **Data widgets** category.
 
@@ -686,7 +686,7 @@ Both actions are available for web apps only. In the nanoflow toolbox, you can f
 
 Both actions have the following parameters:
 
-* **targetName** – The name of the widget to reset, as a String. For **Reset Filter**, this is the name of a text, number, date, or drop-down filter. For **Reset All Filters**, this is the name of a Data Grid 2 or Gallery widget. You can find the name of a widget in its properties, at **Common** > **Name**.
+* **targetName** – The name of the widget to reset, as a String. For **Reset Filter**, this is the name of a text, number, date, or drop-down filter. For **Reset All Filters**, this is the name of a data grid 2 or gallery widget. You can find the name of a widget in its properties, at **Common** > **Name**.
 * **setToDefault** – A Boolean that sets how the filters are reset:
     * **true** – The filter returns to its default state. For text, number, and date filters, this is the filter type set in **Default filter** and the value set in **Default value** (or **Default start date** and **Default end date** when the default filter is **Between**). For the drop-down filter, this is the selection set in **Default value**.
     * **false** – The filter is emptied. Text, number, and date filters keep the filter type that is currently selected, and their value is cleared. The drop-down filter clears its selection.
@@ -736,13 +736,13 @@ Leave the parameters that do not apply to the target filter empty.
 * Widget placement is incorrect.
 
 **Solution**:
-Place the widget in the filters placeholder of Gallery or Data Grid 2, or in a Data Grid 2 column.
+Place the widget in the filters placeholder of gallery or data grid 2, or in a data grid 2 column.
 
 **Error**:
 
 > "Unable to get filter store. Check parent widget configuration."
 
-* This error indicates that there is issue with widget settings. Most of the time this error happens when widget is placed in the header of Data Grid 2 or Gallery, but the **Filter attributes** setting (or **Attribute config** for the drop-down filter) is still set to **Auto**.
+* This error indicates that there is issue with widget settings. Most of the time this error happens when widget is placed in the header of data grid 2 or Gallery, but the **Filter attributes** setting (or **Attribute config** for the drop-down filter) is still set to **Auto**.
 
 **Solution**:
 Switch **Filter attributes** (or **Attribute config** for the drop-down filter) to **Custom** and configure the attribute for filtering.
@@ -751,7 +751,7 @@ Switch **Filter attributes** (or **Attribute config** for the drop-down filter) 
 
 > "The [filter] is not compatible with [datatype] data type."
 
-* This error indicates that attribute configured in the Data Grid 2 for column is not compatible with current filter type.
+* This error indicates that attribute configured in the data grid 2 for column is not compatible with current filter type.
 
 **Solution**: Change filter to appropriate filter type. For example for string attributes use text filter.
 

@@ -63,6 +63,6 @@ Jointly maintain ongoing compliance with the customer's IdP and PKI infrastructu
 
 For more information, refer to the following documents:
 
-* [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/reference-guide/admin/system/#identity--access)
+* [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/integrations/#identity)
 * [OIDC SSO](/appstore/modules/oidc/)
 * [SAML](/appstore/modules/saml/)

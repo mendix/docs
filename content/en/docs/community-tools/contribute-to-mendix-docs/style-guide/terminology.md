@@ -391,6 +391,17 @@ Never use just "pop-up" on its own to describe a UI entity.
 
 Capitalize, as this is the name of a product.
 
+## prefixes
+
+Generally, write words with a prefix as one word, without a hyphen (for example, autofill, multiline, predefined, rerun, subfolder), following Merriam-Webster's spelling conventions.
+
+Keep the hyphen in these cases:
+
+* Names and UI labels that use a hyphen
+* The Mendix terms "sub-microflow," "sub-nanoflow," "sub-process," and "sub-workflow"
+* Words whose meaning changes without it, such as "re-sign" and "resign"
+* Before a capitalized proper noun
+
 ## pronouns & gender identity
 
 Use "they" instead of "he," "she," "he/she," or "he or she." You can also use "the user."
@@ -414,6 +425,10 @@ One exception where "project" can be used in explanatory or descriptive text is 
 Spell as two words without a hyphen.
 
 Spelling of this doc type varies in the industry, but the decision to go with two words is based on usage from [Siemens](https://cache.industry.siemens.com/dl/files/923/109739923/att_890063/v1/A5E31805656-06_SIPROCESS_GA700_KBA_en_en-US.pdf), [AWS](https://aws.amazon.com/quickstart/?solutions-all.sort-by=item.additionalFields.sortDate&solutions-all.sort-order=desc&awsf.filter-content-type=content-type%23quick-start&awsf.filter-tech-category=*all&awsf.filter-industry=*all), and [Microsoft](https://support.microsoft.com/en-au/office/microsoft-365-quick-starts-25f909da-3e76-443d-94f4-6cdf7dedc51e).
+
+## read-only
+
+Hyphenate (following the *Microsoft Style Guide*).
 
 ## recommend
 
@@ -497,11 +512,15 @@ Spell as two words unless referencing code where it is one word (like in "`timez
 
 Can use as a noun.
 
-You may notice an **Enable dev mode** toggle on the app home page.
+> You may notice an **Enable dev mode** toggle on the app home page.
 
 Can use as a verb.
 
 > Click this to toggle the protection level for the content.
+
+## tooltip
+
+Write as one word (following the *Microsoft Style Guide*).
 
 ## upper left/upper right {#upperlowercase}
 

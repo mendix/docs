@@ -582,17 +582,17 @@ After setting up the MCP server, you can now create a Mendix AI agent and connec
 
     Give the copied microflow a meaningful name to show that it is used to get Snowflake PAT authentication, for example, **GetCredentials_Snowflake**.
 
-5. Change this microflow so it only adds the PAT as Bearer token to the header by performing the following steps:
+6. Change this microflow so it only adds the PAT as Bearer token to the header by performing the following steps:
 
     1. Remove the first **Config: Create Http Header And Add to List** activity.
     2. Change the **Value** attribute of the second **Config: Create Http Header And Add to List** activity to `'Bearer ' + @General.SnowflakePAT`.
 
-6. Start the app and log in.
-7. On the **Administrator functionalities** page, use the **LLM connections** section to configure your Large Language Model subscription and retrieve the list of available Large Language Models.
+7. Start the app and log in.
+8. On the **Administrator functionalities** page, use the **LLM connections** section to configure your Large Language Model subscription and retrieve the list of available Large Language Models.
 
     You can leverage a LLM (Large Language Model) from your Snowflake account in your Mendix application for GenAI functionality. For more information, see [Bring Your Own Snowflake LLM](/appstore/modules/snowflake/bring-your-own-snowflake-llm/).
 
-8. On the **Consumed MCP Services** page, click **MCP Client** and configure the following properties of your Snowflake MCP server:
+9. On the **Consumed MCP Services** page, click **MCP Client** and configure the following properties of your Snowflake MCP server:
     
     1. Enter a name.
     2. Specify the MCP endpoint in the following format: `https://<snoflake-account-id>.snowflakecomputing.com/api/v2/databases/<database name>/schemas/<schema name>/mcp-servers/<mcpserver name>`.
@@ -607,13 +607,13 @@ After setting up the MCP server, you can now create a Mendix AI agent and connec
     7. Save your changes and verify that the **Server status** is now set to **OK** with a green checkmark.
     8. To inspect the MCP server, click **View MCP tools and prompts**.
 
-9. Create an AI agent and configure the following properties:
+10. Create an AI agent and configure the following properties:
 
     * LLM model
     * System prompt - Make sure to specify the schema and table name to use and provide instructions on how to use the MCP server tools. For an example prompt, see [Example System Prompt](#example-prompt).
     * In **Tools**, select the Snowflake-managed MCP server that you configured.
 
-10. Test your agent by asking questions related to the exposed tools of the Snowflake MCP server, for example, *Do I have a desk reservation for tomorrow?*.
+11. Test your agent by asking questions related to the exposed tools of the Snowflake MCP server, for example, *Do I have a desk reservation for tomorrow?*.
 
 ### Video Walkthrough
 

@@ -89,4 +89,4 @@ Session timeout can be configured.
 
 {{< figure src="/attachments/private-platform/nist-ia/nist-ia-04-3.png" class="no-border" >}}
 
-For more information about connecting to the customer's IdP, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/reference-guide/admin/system/#identity--access).
+For more information about connecting to the customer's IdP, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/integrations/#identity).

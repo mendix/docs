@@ -35,7 +35,11 @@ For more details, see [Online Synchronization Mode](/refguide10/mobile/building-
 
 ## Synchronization
 
-Synchronization is the process of copying data and files from the app's server to the device and updating the server with the changes made on the local device. The local database is populated when the app starts for the first time. After this initial synchronization, data will remain available in the app so that it can work without an internet connection. You can model when and how to perform the subsequent synchronizations. In some cases, the Mendix Client may perform a synchronization automatically. Designing an efficient synchronization strategy is crucial for a high-performance app and a smooth UX. For more information, see the [Synchronization Guide](/refguide10/mobile/building-efficient-mobile-apps/offlinefirst-data/synchronization/).
+Synchronization is the process of copying data and files from the app's server to the device and updating the server with the changes made on the local device. The local database is populated when the app starts for the first time. After this initial synchronization, data will remain available in the app so that it can work without an internet connection. You can model when and how to perform the subsequent synchronizations. In some cases, the Mendix Client may perform a synchronization automatically. Designing an efficient synchronization strategy is crucial for a high-performance app and a smooth UX. 
+
+For more information on synchronization, consult one or both of the following guides:
+* [Offline Synchronization](/refguide10/mobile/building-efficient-mobile-apps/offlinefirst-data/synchronization/)
+* [Online Synchronization Mode](/refguide10/mobile/building-efficient-mobile-apps/offlinefirst-data/online-sync-mode/)
 
 ## Modeling Offline-First Apps
 
@@ -68,5 +72,7 @@ For information on safely updating your offline-first apps, see [Building, Testi
 Typically, when a user visits or logs into a web app, the Mendix Runtime creates a session. The Mendix Runtime keeps the session alive as long as the user works in the app. The session expires after a certain amount of inactivity determined by the time of the last request to the server.
 
 Session management in offline-first apps uses the same system mentioned above, but this introduces some challenges. Offline-first apps perform few requests to Mendix Runtime, because these apps work mostly with the local database. This causes the session on the runtime to expire while the user is still using the app. Mendix has employed solutions that differ per app type (native or PWA) to overcome this situation. 
+
+For more information, see [Session Management](/refguide/session-management/).
 
 ## Documents in This Category

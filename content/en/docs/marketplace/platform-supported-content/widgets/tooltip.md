@@ -19,7 +19,7 @@ To make the tooltip available to keyboard and screen reader users, the trigger m
 
 This widget is affected by the following limitation:
 
-- On Safari, the on-hover tooltip may not work properly when used on a disabled element. If this issue occurs, please use a different web browser.
+* On Safari, the on-hover tooltip may not work properly when used on a disabled element. If this issue occurs, please use a different web browser.
 
 ## Configuration
 
@@ -65,9 +65,9 @@ This option defines how the tooltip will be triggered.
 
 **Open on** options are as follows:
 
-- **Hover,focus** (default) – triggered when the user hovers the mouse over the trigger content, and when a widget in the trigger receives keyboard focus
-- **Hover** – triggered when the user hovers the mouse over the trigger content; keyboard focus does not open the tooltip
-- **Click** – triggered when the user clicks on the trigger content, or presses <kbd>Enter</kbd> or <kbd>Space</kbd> on a button or link in the trigger
+* **Hover,focus** (default) – triggered when the user hovers the mouse over the trigger content, and when a widget in the trigger receives keyboard focus
+* **Hover** – triggered when the user hovers the mouse over the trigger content; keyboard focus does not open the tooltip
+* **Click** – triggered when the user clicks on the trigger content, or presses <kbd>Enter</kbd> or <kbd>Space</kbd> on a button or link in the trigger
 
 From version 1.6.0, new Tooltip widgets use **Hover,focus** by default, so keyboard users can see the tooltip. Existing Tooltip widgets keep their current **Open on** setting when you update the widget. To make an existing tooltip available to keyboard users, change its **Open on** setting to **Hover,focus** or **Click**.
 
@@ -105,5 +105,5 @@ The tooltip content is linked as the description of every focusable widget in th
 
 Keep the following in mind:
 
-- A trigger without a focusable widget gets no description, so screen reader users cannot reach the tooltip. Place a focusable widget, such as a button, in the trigger.
-- When the tooltip has no content, the trigger gets no description.
+* A trigger without a focusable widget gets no description, so screen reader users cannot reach the tooltip. Place a focusable widget, such as a button, in the trigger.
+* When the tooltip has no content, the trigger gets no description.

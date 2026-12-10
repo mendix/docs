@@ -55,7 +55,7 @@ Select the upgrade method based on the original installation method. That is to 
     * **Persist Config** - When enabled, this setting locks the Private Mendix Platform configuration, so that it can no longer be modified from the user interface.
     * **Project Management** - Recommended. Enables you to create and manage your app projects. Enables app projects and related settings across the portal. Must be enabled for CI/CD capabilities.
     * **Marketplace** - Recommended. Enables you to use the Private Platform's Marketplace capabilities to upload, import and manage Marketplace contents. The Marketplace enabled here is hosted entirely within your Private Mendix Platform.
-    * **Marketplace Approvals** - Optional. If enabled, contents that users publish to the private Marketplace require administrator approval before publishing.
+    * **Marketplace Approvals** - Optional. If enabled, contents that users publish to the PMP Marketplace require administrator approval before publishing.
     * **Marketplace Import** - Optional. Enables content import with an external source.
     * **IdP** - Optional. Enable users to login using SSO by configuring your IdP integration.
     * **Webhook** - Optional. Webhooks allow to send information between platform and external systems, and can be triggered by events around Apps, Users, Groups, Marketplace and CI/CD.
@@ -106,6 +106,7 @@ Select the upgrade method based on the original installation method. That is to 
 ```text
 imagePullSecrets:
     - name: private-registry-secret
+```
 
 7. Upgrade the Operator CRDS by running the following command: `kubectl apply -f mx-privatecloud-operator-crd/crds/`.
 8. Upgrade the Operator release by performing the following command: `helm upgrade operator mx-privatecloud-operator-installer-0.2.43.tgz -f <operatorValues file> --namespace <ns-name>`.
@@ -126,7 +127,7 @@ After upgrading your Private Mendix Platform, you may need to perform some addit
 
 ### Pipeline Changes When Upgrading to Version 2.8.1 and Newer
 
-Private Mendix Platform versions older than 2.8.1 used a single, unnamed pipeline for all apps. Version 2.8.1 adds the option to designate multiple draft pipelines, in addition to the main pipeline. For more information, see [Configuring the Pipeline Type](/private-mendix-platform/reference-guide/admin/system/#configuring-pipeline-type).
+Private Mendix Platform versions older than 2.8.1 used a single, unnamed pipeline for all apps. Version 2.8.1 adds the option to designate multiple draft pipelines, in addition to the main pipeline. For more information, see [Configuring the Pipeline Type](/private-mendix-platform/admin-system/integrations/#configuring-pipeline-type).
 
 When upgrading to Private Mendix Platform 2.8.1 or newer, the following changes are made automatically:
 

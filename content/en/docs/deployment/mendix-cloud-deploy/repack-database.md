@@ -14,7 +14,7 @@ The database of a Mendix app in Mendix Cloud usually grows over time. Deleting r
 
 PostgreSQL keeps old versions of updated and deleted rows to support concurrent reads. Over time, these dead rows can accumulate and cause table bloat, which increases disk usage and can reduce query performance. Mendix Cloud runs autovacuum on all PostgreSQL databases, which is sufficient for most apps. For apps with a high number of transactions that create, update, and delete large amounts of data, autovacuum can fail to keep up.
 
-Repack reclaims the disk space used by bloat. It uses the PostgreSQL extension `pg_repack` to rebuild tables and indexes without holding exclusive locks, so your app stays running during the process. After the repack, the database disk usage reflects only live data.
+Repack reclaims the disk space used by bloat. It uses the PostgreSQL extension `pg_repack` to rebuild tables and indexes in the background while your app keeps reading and writing. After the repack, the database disk usage reflects only live data.
 
 ## Prerequisites {#prerequisites}
 
@@ -35,7 +35,7 @@ To repack the database, follow these steps:
 4. Find your target environment.
 5. Click **Details** ({{% icon name="notes-paper-edit" %}}) next to the environment you want to view.
 6. In the **Plan Details** section of the [Environment Details](/developerportal/deploy/environments-details/#plan-details) page, click **Repack**.
-7. In the dialog box that appears, select **Execute now** to run the repack immediately, or select **Schedule for later** to run it at a later time. The expected impact on the running app is minimal, but scheduling lets you choose when the repack happens.
+7. In the dialog box that appears, select **Execute now** to run the repack immediately, or select **Schedule for later** to run it at a later time. The expected impact on the running app is minimal, but scheduling lets you choose when the repack happens. To reduce the impact even further, refer to [Minimizing the Impact of a Repack](#minimizing-impact).
 
     If you select **Schedule for later**, choose a date. The repack is scheduled for the first available maintenance window after that date.
 8. Click **Submit**.
@@ -44,6 +44,16 @@ To repack the database, follow these steps:
 {{% alert color="info" %}}
 Only one repack request can exist for an environment at a time.
 {{% /alert %}}
+
+## Minimizing the Impact of a Repack {#minimizing-impact}
+
+Repack does not lock a table for the whole rebuild. It takes a short exclusive lock on each table at the start and again at the end, when it swaps in the rebuilt table. Each lock must wait for open transactions on the table to finish. While it waits, new queries on that table queue behind the lock, which can cause a short delay on busy tables. Heavy write activity also makes the repack slower.
+
+To reduce the impact on your app, follow these recommendations:
+
+* [Schedule the repack](#scheduling-a-repack) to run during the maintenance window of the environment by selecting **Schedule for later**.
+* Avoid long-running transactions, because they delay the locks and the final swap.
+* Make sure enough free disk space is available. The rebuild needs about the size of [the largest table](/developerportal/operate/metrics/#Trends-dblargesttablesize) until the old copy is dropped.
 
 ## Tracking a Repack Request {#tracking}
 

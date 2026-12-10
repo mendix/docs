@@ -715,13 +715,13 @@ The [Data Widgets](/appstore/modules/data-widgets/) module includes the **Set Fi
 
 The action has the following parameters:
 
-* **targetName** – The name of the filter widget, as a String. You can find the name of a widget in its properties, at **Common** > **Name**.
-* **useDefaultValue** – A Boolean. When `true`, the filter returns to its default state, and the other value parameters are ignored. When `false`, the filter is set to the values below.
-* **operators** – A value of the **DataWidgets.Filter_Operators** enumeration that sets the filter type, for example **Contains**, **Equal**, or **Between**. It applies to text, number, and date filters.
-* **stringValue** – The value for a text filter or a drop-down filter. For a drop-down filter, use the same format as the **Default value** of the [Drop-Down Filter](/appstore/modules/datagrid-dropdown-filter/): to select several options, separate the values with commas; when **Multiselect** is set to **No**, only the first value is used.
-* **numberValue** – The value for a number filter.
-* **dateTimeValue** – The value for a date filter, or the start date when **operators** is **Between**.
-* **dateTimeValue_2** – The end date when **operators** is **Between**.
+* **targetName** – The name of the filter widget, as a string value. You can find the name of a widget in its properties, at **Common** > **Name**.
+* **useDefaultValue** – A Boolean value that, when `true`, returns the filter to its default state, and the other value parameters are ignored. When `false`, the filter is set to the values below.
+* **operators** – The value of the **DataWidgets.Filter_Operators** enumeration that sets the filter type, for example **Contains**, **Equal**, or **Between**. It applies to text, number, and date filters.
+* **stringValue** – Sets the value for a text filter or a drop-down filter. For a drop-down filter, use the same format as the **Default value** of the [Drop-Down Filter](/appstore/modules/datagrid-dropdown-filter/): to select several options, separate the values with commas; when **Multiselect** is set to **No**, only the first value is used.
+* **numberValue** – Sets the value for a number filter.
+* **dateTimeValue** – Sets the value for a date filter, or the start date when **operators** is **Between**.
+* **dateTimeValue_2** – Sets end date when **operators** is **Between**.
 
 Leave the parameters that do not apply to the target filter empty.
 

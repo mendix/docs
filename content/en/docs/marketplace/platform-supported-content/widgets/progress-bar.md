@@ -25,8 +25,8 @@ These values can be provided in three different ways, set with the **Type** prop
 
 Configuring the label on the progress bar can be done on the **Progress Label** tab and has the following options:
 
-* **Show label** – whether to show a label or not (default: **No**)
-* **Label type** – the type of the label:
+* **Show label** – Determines whether to show a label or not (default: **No**).
+* **Label type** – Determines the type of the label:
     * **Text** (default): a custom text, set in **Label text**
     * **Percentage**: the **Current value** converted onto the configured range as a percentage. 
     * **Custom**: a custom widget, placed in **Custom label**
@@ -35,9 +35,9 @@ Configuring the label on the progress bar can be done on the **Progress Label** 
 
 Under the **Appearance** tab, the following styling properties can be adjusted for the progress bar:
 
-* **Striped bar**: whether the bar should be striped or plain
-* **Bar color** based on brand styling: **Primary**, **Success**, **Warning**, or **Danger**
-* **Size** (**Small**, **Medium**, and **Large**)
+* **Striped bar** – Determines whether the bar is striped or plain
+* **Bar color** – Determines bar color based on brand styling: **Primary**, **Success**, **Warning**, or **Danger**.
+* **Size** – Determines size (**Small**, **Medium**, and **Large**),
     * Note that when the size is configured to small no label will be shown due to limited space: text and percentage labels are shown as a tooltip on hover, and custom labels are ignored
 
 ## Widgets Below Version 2.0.0

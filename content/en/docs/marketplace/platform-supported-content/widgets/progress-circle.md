@@ -26,8 +26,8 @@ By default, the widget shows an error when the **Current value** is higher than 
 
 Configuring the label on the progress circle can be done on the **Progress Label** tab and has the following options:
 
-* **Show label** – whether to show a label or not (default: **No**)
-* **Label type** – the type of the label:
+* **Show label** – Determines whether to show a label or not (default: **No**).
+* **Label type** – Determines the type of the label:
     * **Text** (default): a custom text, set in **Label text**
     * **Percentage**: the **Current value** converted onto the configured range as a percentage. 
     * **Custom**: a custom widget, placed in **Custom label**
@@ -36,8 +36,8 @@ Configuring the label on the progress circle can be done on the **Progress Label
 
 Under the **Appearance** tab, the following styling properties can be adjusted for the progress circle:
 
-* **Bar color** based on brand styling: **Primary**, **Success**, **Warning**, or **Danger**
-* **Size**, which sets the thickness of the circle (**Small**, **Medium**, and **Large**)
+* **Bar color** – Determines bar color based on brand styling: **Primary**, **Success**, **Warning**, or **Danger**.
+* **Size** – Determines size (**Small**, **Medium**, and **Large**),
 
 ## Strict CSP Compatibility
 

@@ -39,6 +39,8 @@ There are three types of modules, and the choice of type depends on the purpose 
 
 {{% alert color="warning" %}}
 If you switch from an add-on or solution module to an app module, or from an app module to a solution or an add-on module, the module data is lost once the new version of the app is deployed. Switching from an add-on to a solution module and from a solution to an add-on module is possible without loss of data. 
+
+In Studio Pro 11.18 and above, consumers can replace an add-on or solution module with a new version that is an app module and keep the module data. For more information, see the [Replacing an Add-on or Solution Module with an App Module](/refguide/consume-add-on-modules-and-solutions/#replace-with-app-module) section in *Consuming Add-on Modules and Solutions*.
 {{% /alert %}}
 
 #### App Module {#app-module}

@@ -7,7 +7,7 @@ description: "Describes how to use an authentication configuration to define aut
 beta: true
 ---
 
-{{% alert color="warning" %}}
+{{% alert color="info" %}}
 This feature is currently in beta. For more information, see [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 
@@ -127,7 +127,7 @@ You can use an authentication configuration in the following places:
 
 ### Using an Authentication Configuration in a Java Action {#java-action}
 
-You can pass an authentication configuration into a Java action by using the [Authentication](/refguide/java-actions/#authentication-type) parameter type. In the generated Java action template code, this type is represented as a string that contains the fully qualified name of the authentication configuration, for example, `MyModule.MyAuthentication`.
+You can pass an authentication configuration into a Java action by using the [Authentication](/refguide/java-actions/#authentication-type) parameter type. In the generated Java action template code, this type is represented as a String that contains the fully qualified name of the authentication configuration, for example, `MyModule.MyAuthentication`.
 
 To use an authentication configuration in a Java action, do the following:
 
@@ -162,6 +162,8 @@ Instead of adding the authentication headers yourself, you can pass the fully qu
 
 The method has the following parameters:
 
+{{< expandable-table >}}
+
 | Parameter | Description |
 | --- | --- |
 | `uri` | The URI of the request. |
@@ -169,6 +171,8 @@ The method has the following parameters:
 | `authenticationDocumentName` | The fully qualified name of the authentication configuration, for example, the value of an **Authentication** parameter of a Java action. |
 | `headers` | The other headers of the request, as an array of `HttpHeader` objects. |
 | `content` | The content of the request, or `null` when there is no content. For `GET` and `DELETE` requests, this value is ignored. |
+
+{{< /expandable-table >}}
 
 If the authentication configuration does not exist or the authentication data cannot be obtained, the method throws a `CoreException`. Close the returned `HttpResponse` after you have read its content.
 

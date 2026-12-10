@@ -25,31 +25,31 @@ The **Menu items** property allows you to configure actions and dividers that ar
 
 The **General** tab in the **Edit Menu Items Item** dialog box has the following properties:
 
-* **Item type** – determines if the menu item is an action button or a divider for buttons
+* **Item type** – Determines if the menu item is an action button or a divider for buttons.
     * Default: **Button**
-* **Caption** – the text value to be displayed in the button
+* **Caption** – The text value to be displayed in the button.
     * Configurable when the **Item type** is **Button**
-* **Visible** – a Boolean expression indicating whether the item is visible or not
+* **Visible** – A Boolean expression indicating whether the item is visible or not.
     * Default: **true**
     * Configurable when the **Item type** is **Button**
-* **On click action** – executes an action when the button is activated through mouse or keyboard.
+* **On click action** – Executes an action when the button is activated through mouse or keyboard.
     * Configurable when the **Item type** is **Button**
-* **Style** – sets the button's brand style: **Default**, **Inverse**, **Primary**, **Info**, **Success**, **Warning**, or **Danger**
+* **Style** – Sets the button's brand style: **Default**, **Inverse**, **Primary**, **Info**, **Success**, **Warning**, or **Danger**.
     * Default: **Default**
     * Configurable when the **Item type** is **Button**
     * Any style other than **Default** adds the `popupmenu-basic-item-[style]` class to the item, for example `popupmenu-basic-item-primary`
 
 Other main properties of the widget are as follows:
 
-* **The area to open or close the menu.** – the widgets that toggle the menu (required)
-* **Open on** – determines whether hovering or clicking the trigger widgets displays the menu
+* **The area to open or close the menu.** – The widgets that toggle the menu (required).
+* **Open on** – Determines whether hovering or clicking the trigger widgets displays the menu.
     * Default: **Click**
-* **Close on** – determines when an open menu closes
+* **Close on** – Determines when an open menu closes.
     * When **Open on** is **Click**, the options are **Click anywhere** (default), which closes the menu on a click anywhere on the page, and **Click outside**, which closes the menu only on a click outside the menu
     * When **Open on** is **Hover**, the options are **Hover leave** (default), which closes the menu when the pointer leaves it, and **Click outside**, which keeps the menu open until a click outside the menu
-* **Menu position** – determines the location of a visible menu relative to the trigger area: **Left**, **Right**, **Top**, or **Bottom**
+* **Menu position** – Determines the location of a visible menu relative to the trigger area: **Left**, **Right**, **Top**, or **Bottom**.
     * Default: **Bottom**
-* **Clipping strategy** – determines the relative positioning of floating elements on the page. 
+* **Clipping strategy** – Determines the relative positioning of floating elements on the page. 
     * **Absolute** (default) - positions the floating element relative to its nearest positioned ancestor.
     * **Fixed** - positions the floating element relative to the viewport. It breaks the element out of any clipping ancestor.
 
@@ -57,10 +57,10 @@ Other main properties of the widget are as follows:
 
 If you want to use dynamic content, make sure to wrap the widget in a [data view](/refguide/data-view/) and set **Enable advanced options** to **Yes**. With advanced options enabled, the **Menu items** property contains custom items instead of buttons and dividers. Each custom item has the following properties:
 
-* **Content** – the widgets to show as the menu item
-* **Visible** – a Boolean expression indicating whether the item is visible or not
+* **Content** – The widgets to show as the menu item.
+* **Visible** – A Boolean expression indicating whether the item is visible or not.
     * Default: **true**
-* **On click action** – executes an action when the item is clicked
+* **On click action** – Executes an action when the item is clicked.
 
 {{% alert color="info" %}}
 To make sure the menu closes correctly after a click, do not place clickable widgets inside **Content**. Use the item's **On click action** instead.

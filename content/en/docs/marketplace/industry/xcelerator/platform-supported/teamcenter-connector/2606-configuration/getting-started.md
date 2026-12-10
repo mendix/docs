@@ -21,7 +21,7 @@ Follow these steps to install and set up Teamcenter Connector 2606:
     {{% alert color="info" %}} The **Administrator** role now only has access to `TcConnector.TeamcenterConfiguration`. For all integration work, use the **User** role. {{% /alert %}}  
     2. Click **Update Security** in Studio Pro to refresh entity access rules.
 
-4. Enable the React client from your app settings. This is required for the Teamcenter service document to work properly.
+4. (Optional) Enable the React client from your app settings. New apps in Studio Pro 11 use the React client by default. The Dojo client is deprecated and will be removed in Studio Pro 12, so Mendix recommends that you switch to the React client as soon as possible. For details, refer to [React Client](/refguide/mendix-client/react/).
 
 ## Contents of a Teamcenter Service Document
 

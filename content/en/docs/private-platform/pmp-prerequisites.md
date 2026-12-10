@@ -114,6 +114,8 @@ If deploying to Red Hat OpenShift, you need to specify that specifically when cr
 
 Any Kubernetes version offered by SKE that falls within the [Supported Versions](#supported-versions) range is supported.
 
+Private Mendix Platform on STACKIT is also available as a managed offering from LINKIT. For more information, see [Mendix on STACKIT](https://www.linkit.nl/en/expertises/mendix-on-stackit/) on the LINKIT website.
+
 **Azure Government Cloud**
 
 [Microsoft Azure Government](https://azure.microsoft.com/en-us/explore/global-infrastructure/government/) (also known as Azure US Government Cloud) is a fully supported deployment environment for Private Mendix Platform, using Azure Kubernetes Service (AKS) provisioned in Azure Government regions.

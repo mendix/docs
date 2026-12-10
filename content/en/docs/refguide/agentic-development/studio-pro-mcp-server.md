@@ -1,7 +1,7 @@
 ---
 title: "Studio Pro MCP Server"
 url: /refguide/studio-pro-mcp-server/
-weight: 100
+weight: 30
 description: "Describes the features in Studio Pro MCP Server."
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
 ---
@@ -68,7 +68,7 @@ The following practices help you get reliable results when using an external cli
 * Check the changed documents and the **Errors** pane before you continue with the next request.
 * Commit the changes to version control when you have reviewed and tested them.
 
-For more practices, see the [Working Practices for Agentic Development](/refguide/what-is-agentic-development/#working-practices) section of *Agentic and Model-Driven Development*.
+For more practices, see the [Working Practices for Agentic Development](/refguide/introduction-to-agentic-development/#working-practices) section of *Introduction to Agentic Development*.
 
 ## Limitations
 

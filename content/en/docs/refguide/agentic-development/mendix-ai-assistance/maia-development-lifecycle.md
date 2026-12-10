@@ -12,7 +12,7 @@ Mendix AI Assistance (Maia) supports you at each stage of the application lifecy
 
 The stages do not need to be followed in a specific order. You will often move between them as you develop an app, such as when adding a feature to an existing app. Maia supports you through each stage, including when you revisit earlier work.
 
-This document describes each stage of the application lifecycle. For the principles behind this approach, see [Agentic and Model-Driven Development](/refguide/what-is-agentic-development/).
+This document describes each stage of the application lifecycle. For the principles behind this approach, see [Introduction to Agentic Development](/refguide/introduction-to-agentic-development/).
 
 ## One Conversation for the Whole App Model {#one-conversation}
 
@@ -61,7 +61,7 @@ You have the following options:
 * [Start with Maia](/refguide/start-with-maia/) – In Studio Pro, select **Start with Maia** as your starting point. Describe your app using a text description and an optional image or PDF. Maia uses this input to generate a domain model, data management overview pages, test data, and a homepage. 
 * Maia Make – In an existing app, describe a new module or feature in the **Maia** pane. Maia then generates the necessary documents. 
 
-Review the generated app in the same way as any other change. For more information, see the [Review Every Change](/refguide/what-is-agentic-development/#working-practices) section of *Agentic and Model-Driven Development*.
+Review the generated app in the same way as any other change. For more information, see the [Review Every Change](/refguide/introduction-to-agentic-development/#review-every-change) section of *Introduction to Agentic Development*.
 
 ## Model Data {#model-data}
 
@@ -191,7 +191,7 @@ New stories from feedback bring you back to the [Plan and Design](#plan-and-desi
 ## Read More
 
 * [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/)
-* [Agentic and Model-Driven Development](/refguide/what-is-agentic-development/)
+* [Introduction to Agentic Development](/refguide/introduction-to-agentic-development/)
 * [Maia Make Capabilities](/refguide/maia-make/)
 * [Maia in Mendix Portal](/portal/maia/)
 * [Maia Operate](/developerportal/deploy/maia-operate/)

@@ -1,7 +1,7 @@
 ---
-title: "Agentic and Model-Driven Development"
-linktitle: "Introduction to Agentic Development"
-url: /refguide/what-is-agentic-development/
+title: "Introduction to Agentic Development"
+linktitle: "Introduction"
+url: /refguide/introduction-to-agentic-development/
 weight: 10
 description: "Describes agentic development, how agentic development and model-driven development reinforce each other in Mendix, and how Maia and other agents work with professional developers."
 ---
@@ -144,7 +144,7 @@ Agent instructions and agent skills follow industry standards, so they work with
 
 Agents give faster and more reliable results for focused, well-scoped goals. Split a large feature into smaller requests, for example, first the domain model, then the pages, then the logic. Review the result of each step before you continue.
 
-### Review Every Change
+### Review Every Change {#review-every-change}
 
 After Maia completes a request, review the result:
 

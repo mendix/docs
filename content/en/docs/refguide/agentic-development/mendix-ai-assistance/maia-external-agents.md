@@ -90,5 +90,5 @@ Keep the following points in mind when you connect external AI tools:
 * [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/)
 * [Maia MCP Client](/refguide/maia-mcp/)
 * [Maia Plan as MCP Server](/developerportal/maia-plan-mcp/)
-* [Agentic and Model-Driven Development](/refguide/what-is-agentic-development/)
+* [Introduction to Agentic Development](/refguide/introduction-to-agentic-development/)
 * [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/)

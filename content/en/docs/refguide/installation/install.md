@@ -115,7 +115,7 @@ It is possible to prepare the prerequisite installers beforehand so the setup pr
          * On ARM64, rename *microsoft-jdk-25.0.5.0.2-windows-aarch64.msi* to *microsoftjdk_25_arm64.msi*
    3. Visual C++ Redistributable for Visual Studio 2015-2022 (x64)
       * For Studio Pro versions 11.0.0 through 11.6.2, rename *VC_redist.x64.exe* to *vcredist2019_x64.exe*
-      * For Studio Pro versions 11.6.3 and above, rename *VC_redist.x64.exe* to *vcredist_x64.exe*
+      * For Studio Pro versions 11.7.0 and above and 11.6 MTS patch versions 11.6.3 and above, rename *VC_redist.x64.exe* to *vcredist_x64.exe*
       * On ARM64, use the same x64 package, as it also installs the ARM64 version
    4. Mendix Native Mobile Builder one-click installer
       * Rename the *latest.exe* executable to *mendix_native_mobile_builder.exe*

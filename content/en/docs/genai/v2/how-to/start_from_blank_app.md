@@ -135,7 +135,7 @@ Follow these steps to configure the Mendix Cloud GenAI Resource Packs for your a
     * In the running app, click **Settings** ({{< icon name="cog" >}}) and open **Mendix Cloud Configuration**.
     * Click **Import key** and paste the key from the Mendix Portal. For more information, see [Navigate through the Mendix Cloud GenAI Portal](/agents/mx-cloud-genai/Navigate-MxGenAI/).
 3. Test the configuration:
-    * Find the configuration you created, and click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) > **Test Key** on the right side of the row.
+    * Find the configuration you created, and click **More Options** ({{< icon name="three-dots-menu-horizontal-filled" >}}) > **Test Key** on the right side of the row.
     * If an error occurs, check the **Mendix Console** for details on resolving it.
 
 ### OpenAI Configuration
@@ -146,24 +146,26 @@ Follow these steps to configure OpenAI for your app. The OpenAI connector suppor
 2. Configure the OpenAI settings:
     * In the running app, click **Settings** ({{< icon name="cog" >}}) and open **OpenAI Configuration**.
     * Click **New** and provide the following details:
-        * **Display Name** – A reference name to identify this configuration (for example, "My OpenAI Configuration").
-        * **API Type** – Choose **OpenAI** or **Azure OpenAI**.
+        * **Display name** – A reference name to identify this configuration (for example, "My OpenAI Configuration").
+        * **API type** – Choose **Azure OpenAI** or **OpenAI**.
         * **Endpoint** – The endpoint URL of your selected API type.
-        * **API key** – The API key for authentication.
-        * **Azure key type** – If you use Microsoft Foundry, choose between **OpenAI** and **Azure OpenAI**.
+        * **Authentication type** – The way your API calls are authorized, if the selected API type offers a choice.
+        * **Token / API key** – The credential for your API call.
     * Click **Save**. A dialog box opens for adding deployed models.
-    * Click **Add deployed model** and provide the following details (optional for the OpenAI API type):
+    * Click **Add new model** and provide the following details (optional for the OpenAI API type):
         * **Display name** – A reference name for the deployed model (for example, "GPT-4 Conversational").
         * **Deployment Name** – The deployed model (for example, `gpt-4o`).
-        * **Output modality** – The type of output (for example, Text, Embeddings, or Image).
-        * **Support system prompt** – Whether the model supports system prompts.
-        * **Support conversations with history** – Whether the model can use earlier messages in the chat as context.
-        * **Support function calling** – Whether the model can call functions during the conversation based on the user input.
+        * **Output modality** – The type of output. If you select **Text**, also configure the following:
+            * **Supports system prompt** – Whether the model supports system prompts.
+            * **Supports conversations with history** – Whether the model can use earlier messages in the chat as context.
+            * **Supports function calling** – Whether the model can call functions during the conversation based on the user input.
+            * **Supports streaming** – Whether the model can return its response in parts as it is generated.
+        * **Input modality** – The type of input
         * **Azure API Version** – The version of the API you use (for example, `2024-10-21`).
         * **Is active** – Whether the deployed model is active and available in the app.
     * Click **Save** to store your configuration.
 3. Test the configuration:
-    * Find the configuration you created, click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) on the right side, and select **Test**.
+    * Find the configuration you created, click **More Options** ({{< icon name="three-dots-menu-horizontal-filled" >}}) on the right side, and select **Test**.
     * In the **Test configuration** dialog box, select the deployed model and click **Test**.
     * If an error occurs, check the **Mendix Console** for more details on resolving the issue.
 

@@ -22,10 +22,10 @@ Atlas Core 4.7 requires Studio Pro 11.0.0 or above.
 
 ## Upgrading to Atlas Core 4.6.0 or Above
 
-In Atlas Core 4.6.0, the default theme changed to Atlas Neutral. Theme settings that your app sets in *theme/web/custom-variables.scss* are kept. Everything that your app leaves to Atlas Core changes, for example:
+In Atlas Core 4.6.0, the default theme changes to Atlas Neutral. Theme settings that your app sets in *theme/web/custom-variables.scss* are kept. Everything that your app leaves to Atlas Core changes, for example the following items:
 
-* The brand colors, the page, text, and border colors, and the corner sizes
-* The default font, which is the system font stack instead of Poppins (Poppins is still included)
+* The brand colors, the page, text, and border colors, and the corner sizes.
+* The default font, which is the system font stack instead of Poppins (Poppins is still included).
 * The navigation bars, which no longer follow `--brand-primary`. Each layout has one dark primary bar and at most one light secondary bar, styled with the `--bar-primary-*` and `--bar-secondary-*` variables. For more information, see the [Styling the Navigation Bars](/howto/front-end/customize-styling-new/#navigation-bars) section of *Customize Styling*.
 
 To keep the previous look, paste the "Previous look" block from the Atlas Core 4.6.0 release notes into the `:root` block of *theme/web/custom-variables.scss* before upgrading, and delete the lines for the variables that your app already sets. If you used that block, also add the three lines listed in the Atlas Core 4.7.0 release notes.

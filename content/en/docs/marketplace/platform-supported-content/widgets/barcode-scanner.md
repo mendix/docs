@@ -33,12 +33,12 @@ When the widget is placed on a page, it shows a black canvas with the size confi
 
 The **General** section has the following properties:
 
-* **Scanned result** (required) – the string attribute of the data view object that will store the barcode detection result
-* **Show barcode mask** (enabled by default) – determines whether a mask with a focus square is shown on top of the end-user's camera feed, as a specific target area for the barcode
+* **Scanned result** (required) – The string attribute of the data view object that will store the barcode detection result.
+* **Show barcode mask** (enabled by default) – Determines whether a mask with a focus square is shown on top of the end-user's camera feed, as a specific target area for the barcode.
     * If this property is disabled, the entire widget area shows the end-user's camera feed
-* **Use all barcode formats** (enabled by default) – determines whether the widget scans for all [supported barcode types](#supported-barcode-types)
+* **Use all barcode formats** (enabled by default) – Determines whether the widget scans for all [supported barcode types](#supported-barcode-types).
     * Disable this property to restrict scanning to specific formats and prevent incorrect scanning
-* **Enabled barcode formats** – the list of barcode formats the scanner recognizes; for each item, select a **Barcode format**
+* **Enabled barcode formats** – The list of barcode formats the scanner recognizes; for each item, select a **Barcode format**.
     * Configurable when **Use all barcode formats** is disabled
 
 The **Events** section has the following property, which provides control over situations where the end-user interacts with the widget:
@@ -47,16 +47,16 @@ The **Events** section has the following property, which provides control over s
 
 ### Dimensions Tab {#dimensions}
 
-* **Width unit** – determines the unit of the width: **Percentage** (portion of the parent size, default) or **Pixels** (absolute amount of pixels)
-* **Width** – the width of the widget
+* **Width unit** – Determines the unit of the width: **Percentage** (portion of the parent size, default) or **Pixels** (absolute amount of pixels).
+* **Width** – The width of the widget.
     * Default: **100**
-* **Height unit** – determines the unit of the height: **Percentage of width** (default), **Pixels**, or **Percentage of parent**
-* **Height** – the height of the widget
+* **Height unit** – Determines the unit of the height: **Percentage of width** (default), **Pixels**, or **Percentage of parent**.
+* **Height** – The height of the widget.
     * Default: **75**
 
 ### Advanced Tab
 
-* **Detection logic** – determines the detection logic used for barcode scanning
+* **Detection logic** – Determines the detection logic used for barcode scanning
     * **BarcodeDetector API (experimental fast scan, fallback to ZXing)** (default) – uses the native BarcodeDetector API of the browser when it is available, and the ZXing library otherwise
     * **ZXing** – always uses the ZXing library
 

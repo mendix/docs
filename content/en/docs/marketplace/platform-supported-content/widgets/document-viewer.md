@@ -24,11 +24,11 @@ Supported file types:
 
 The viewer has a toolbar with the following controls:
 
-* **Download** – downloads the file
-* **Zoom in**, **Zoom out**, and **Fit to width** – change the zoom level of the document
+* **Download** – Downloads the file.
+* **Zoom in**, **Zoom out**, and **Fit to width** – Changes the zoom level of the document.
 * For PDF files only:
-    * **Go to previous page** and **Go to next page** – move between pages; you can also type a page number to go to that page
-    * **Search in document** – searches the text of the PDF, highlights the matches, and moves between matches across pages with **Previous match** and **Next match**; the search is not case-sensitive
+    * **Go to previous page** and **Go to next page** – Moves between pages; you can also type a page number to go to that page.
+    * **Search in document** – Searches the text of the PDF, highlights the matches, and moves between matches across pages with **Previous match** and **Next match**; the search is not case-sensitive.
 
 ## Configuration
 
@@ -66,15 +66,15 @@ The **Advanced** tab allows you to configure settings for features beyond the no
 
 For more information, see [Common Section](/refguide/common-widget-properties/#common-properties) in *Properties Common in the Page Editor*.
 
-## Limitation
+## Limitations
 
 This widget is not intended to replace the standalone file viewer application. Instead, it is designed more for quick preview purposes. Thus, some limitations of viewing the file in a browser apply:
 
-* **PDF**
-    * The widget uses [pdf.js](https://github.com/mozilla/pdf.js) to convert pdf files into HTML5 format. Any limitation to pdf.js will apply.
-* **Docx**
-    * The widget will display a simple preview content from a docx file. Failure to display embedded content such as Charts or external link images can occur.
-    * The Word 1997-2003 document format (*.doc) is not supported.
-* **Excel**
-    * The widget is only able to display the first sheet from an xlsx document.
-    * The Excel 1997-2003 document format (*.xls) is not supported.
+* PDF:
+    * The widget uses [pdf.js](https://github.com/mozilla/pdf.js) to convert pdf files into HTML5 format. Any limitations the apply to *pdf.js* will apply.
+* Docx:
+    * The widget will display a simple preview content from a *DOCX* file. Failure to display embedded content such as Charts or external link images can occur.
+    * The Word 1997-2003 document format (*.doc*) is not supported.
+* Excel:
+    * The widget is only able to display the first sheet from an *XLSX* document.
+    * The Excel 1997-2003 document format (*.xls*) is not supported.

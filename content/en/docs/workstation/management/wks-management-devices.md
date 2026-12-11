@@ -48,6 +48,48 @@ From this page you can perform the following actions:
 Renaming or deleting a class that is used to lookup a device in a Workstation app breaks the logic of every app that relies on it, so check the **Devices** count and active **Apps** before you change a class.
 {{% /alert %}}
 
+## Shared Devices {#shared-devices}
+
+You can share a device with other stations in the same workspace. The station that the device is configured on, and whose computer the device is connected to, is the *host station*. On the other stations, the shared device appears and works like a local device, so a Mendix app on those stations can use it as well.
+
+The Workstation Clients of the stations do not need a direct network connection to each other. They connect through an app that is configured as a *bridge*, so a computer on one network can use a device that is connected to a computer on another network. The traffic between the Workstation Clients is end-to-end encrypted, and the bridge app cannot read it.
+
+To share devices, the following prerequisites must be met:
+
+* At least one app in the workspace is configured as a bridge. For more information, see [Managing Apps: Authorizing Apps](/mendix-workstation/management-apps/#authorizing-apps).
+* The bridge app allows stations to use it as a bridge. For more information, see [Installing the Workstation Connector: Using Your App as a Bridge](/mendix-workstation/install-connector/#bridge).
+
+### Adding a Shared Device
+
+To use a device of another station, perform the following steps:
+
+1. On the **Station Detail** page of the station where you want to use the device, click **Add Shared Device**.
+2. In the **Station** field, select the host station of the device.
+3. In the **Device** field, select the device.
+4. Click **Add Shared Device**.
+
+You cannot add a shared device if the station already has a device with the same name. In that case, rename one of the devices first. For the same reason, you cannot add a device with the name of a shared device to the station.
+
+In the device list, a shared device shows **Shared from** and the name of its host station. You can view the configuration of a shared device, but you can only edit it on its host station.
+
+### Managing Shared Devices on the Host Station
+
+On the host station, the device list shows how many stations a device is shared with, for example **Shared with 1 station**. To manage these stations, perform the following steps:
+
+1. Click **More Options** ({{% icon name="three-dots-menu-horizontal-filled" %}}) by the device, and then click **Edit Device**.
+2. In the **Shared With Stations** section, perform any of the following actions:
+
+    * To share the device with another station, click **Add station**, select the station, and then click **Add Station**.
+    * To stop sharing the device with a station, click **Remove** next to the station.
+
+3. Click **Update Device**.
+
+When you update or delete a device that is shared, Workstation Management asks you to confirm the change and lists the stations that use the device.
+
+### Removing a Shared Device
+
+To stop using a shared device on a station, click **More Options** ({{% icon name="three-dots-menu-horizontal-filled" %}}) by the device on that station, click **Remove Device**, and then confirm. The device remains available on its host station.
+
 ## Card Readers {#card-readers}
 
 A card reader device describes a smart card reader that is attached to the computer that runs the Workstation Client and connects using the PC/SC protocol. You can add card readers to a station in the following ways:
@@ -198,7 +240,46 @@ To add a camera device, perform the following steps:
     * **Enable Barcode Detection** - Optional; when enabled, the video feed is processed and an event is sent when a barcode is detected in the frame. The default value is **No**.
     * **Enable Motion Detection** - Optional; when enabled, the video feed is processed and an event is sent when motion is detected in the frame. The default value is **No**.
 
-7. Click **Add Device**.
+7. Click **Next**.
+8. Optional: Define regions of interest for the camera. For more information, see [Defining Regions of Interest](#regions-of-interest).
+9. Click **Add Device**.
+
+### Defining Regions of Interest {#regions-of-interest}
+
+A region of interest (ROI) is an area of the camera image that you want to monitor, for example a door or a conveyor belt. When a camera has regions of interest, the Workstation Client runs continuous barcode and motion detection separately in each region, and reports the label of the region with each event. Areas outside the regions are not analyzed. When a camera has no regions of interest, detection runs on the full image.
+
+You define the regions on a reference image of the camera view, in the **Regions of Interest** step of the camera configuration. To define regions of interest, perform the following steps:
+
+1. Add a reference image in one of the following ways:
+
+    * If the Workstation Client of the station is connected, click **Capture Image** to take a snapshot with the camera.
+    * Click **Upload Image**, select an image file, and then click **Upload**. If the Client is connected, **Upload Image** is available in the menu of the **Capture Image** button.
+
+2. Click **Add Region**. A region with a default label, such as *ROI 1*, is added to the image.
+3. On the image, adjust the four corners of the region so that it covers the area to monitor.
+4. Optional: To change the label or the detection settings of the region, click **Configure**, make your changes, and then click **Save**. For more information, see [Region Settings](#region-settings).
+5. Repeat steps 2–4 for each area to monitor.
+
+To remove a region, click **Delete** next to it.
+
+The regions of interest are saved with the camera device, and are included when you export and import the station.
+
+#### Region Settings {#region-settings}
+
+You can configure the following settings for each region of interest:
+
+* **Label** – Required; the name of the region, which the Workstation Client reports with each event from this region. The label must be unique within the camera, and must not contain `#`.
+* **Scan barcodes in this region** – Select this checkbox to run continuous barcode detection in the region. Only applies when **Enable Barcode Detection** is enabled for the camera.
+* **Try harder** – Select this checkbox to spend more time per frame to find barcodes that are harder to read.
+* **Frames scanned per second** – The number of frames scanned for barcodes per second. The value must be greater than `0`. The default value is `5`.
+* **Maximum barcodes per frame** – The maximum number of barcodes decoded per frame. The value must be a whole number of at least `1`. The default value is `8`.
+* **Detect motion in this region** – Select this checkbox to run motion detection in the region. Only applies when **Enable Motion Detection** is enabled for the camera.
+* **Sensitivity** – The share of changed pixels that starts motion. The value must be greater than `0` and at most `1`. The default value is `0.02`.
+* **Minimum duration (ms)** – How long, in milliseconds, the share of changed pixels must stay past the threshold before the start or end of motion is reported. The value must be at least `0`. The default value is `250`.
+* **Pixel threshold** – The gray-level difference for a pixel to count as changed. The value must be a whole number from `0` to `254`. The default value is `30`.
+* **Frames analyzed per second** – The number of frames analyzed for motion per second. The value must be greater than `0`. The default value is `5`.
+
+Leave a numeric setting empty to use its default value.
 
 ## Keyboard Wedge {#keyboard-wedge}
 

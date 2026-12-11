@@ -72,7 +72,8 @@ This device type requires the following messages and responses. Barcode commands
 * `B#C#T#Type1,Type2,...` - Remove the specified barcode types from continuous scanning.
 * `M#S` - Start motion detection.
 * `M#T` - Stop motion detection.
-* `H` - Show all camera commands. `B#H`, `M#H`, and `W#H` show the barcode, motion, and live preview commands.
+* `I#S` – Capture the next available frame as an image.
+* `H` – Show all camera commands. `B#H`, `M#H`, `I#H`, and `W#H` show the barcode, motion, image, and live preview commands.
 
 ### Response
 
@@ -81,8 +82,20 @@ This device type requires the following messages and responses. Barcode commands
 * `B#C#T#Count#Type1:TextBase64,...` - During continuous scanning, the barcodes that left the frame. A barcode is reported as left when it has not been detected for one second.
 * `M#S#Score` - Motion started. `Score` is the share of changed pixels in the frame, between `0` and `1`.
 * `M#T#Score` - Motion stopped.
+* `I#S#JpegBase64` – The captured image as a JPEG encoded in Base64, at the resolution of the camera feed. The image is not cropped to the regions of interest.
 
-Motion is reported only when it starts or stops for at least about 250 milliseconds, not for every frame.
+By default, motion is reported only when it starts or stops for at least 250 milliseconds, not for every frame.
+
+### Regions of Interest {#regions-of-interest}
+
+When the camera has [regions of interest](/mendix-workstation/management-devices/#regions-of-interest), continuous barcode scanning (`B#C#S`) and motion detection (`M#S`) run separately in each region that has the feature enabled, using the settings of that region. The responses then end with the label of the region, for example `M#S#Score#Label` or `B#C#S#Count#Type1:TextBase64,...#Label`, and `Score` is the share of changed pixels within the region.
+
+Keep the following in mind when you use regions of interest:
+
+* Overlapping regions report the same barcode or motion independently.
+* Only the inside of a region is analyzed, so a barcode that crosses the edge of a region is usually not decoded.
+* The one-time scan (`B#S`), the captured image (`I#S`), and the live preview always use the full frame.
+* If regions of interest are configured but none of them has the feature enabled, `M#S` and `B#C#S` return an error and are ignored.
 
 ### Barcode Types {#barcode-types}
 

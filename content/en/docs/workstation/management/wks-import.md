@@ -55,15 +55,17 @@ To transfer multiple station configurations, along with their associated applica
 
 After the import finishes, your target workspace has the same applications and station configurations as the source workspace, but the stations are not yet registered to computers.
 
-## Importing and Exporting a Single Station
+## Importing and Exporting a Single Station {#single-station}
 
 To transfer the contents of a single station, perform the following steps:
 
-1. On the **Stations** page, click the three-dot menu by the station which you want to copy, and then click **Copy Station to Clipboard**.
+1. On the **Stations** page, click **More Options** ({{% icon name="three-dots-menu-horizontal-filled" %}}) by the station which you want to copy, and then click **Export Station**.
 
-    {{< figure src="/attachments/workstation/wks-import2.png" class="no-border" >}}
+    The **Export Station** page shows the configuration of the station in JSON format. Copy the configuration in one of the following ways:
 
-    Alternatively, you can click **Download Station File** to download the configuration to your computer in JSON format for later use or for sharing it with others.
+    * Click **Copy to Clipboard**.
+    * Click **Download File** to download the configuration to your computer in JSON format for later use or for sharing it with others.
+    * Select the configuration on the page and copy it manually, for example if your browser does not allow copying to the clipboard.
 
 2. Click **Create Station**, and then select **Create station from clipboard**.
 

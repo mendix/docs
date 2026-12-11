@@ -3,10 +3,7 @@
 .td-main main.lp {
     padding: 2rem 2.5rem;
     padding-top: 0 !important; // top clearance handled by lp-mobile-bar (mobile) and lp-hero (desktop)
-
-    @include media-breakpoint-up(md) {
-        padding-top: 0 !important;
-    }
+    border-right: none;
 }
 
 div.lp-container {
@@ -15,12 +12,12 @@ div.lp-container {
     max-width: none;
 }
 
-.lp-row{
+.lp-row {
     margin-bottom: 2rem !important;
 }
 
 .lp-hero {
-    background-color: $dark;
+    background-color: $color-surface-page;
     min-height: 350px;
     margin-left: -2.5rem;
     margin-right: -2.5rem;
@@ -31,8 +28,11 @@ div.lp-container {
     }
 }
 
-.hero-text  {
+.hero-text {
     flex: 0 0 100%;
+    color: $color-text-primary;
+    margin-right: 4rem;
+
     // Stretch out text once image disappears (smaller viewports)
     @include media-breakpoint-up(lg) {
         flex: 0 0 auto;
@@ -41,7 +41,7 @@ div.lp-container {
 }
 
 h1.page-title {
-    font-weight: $font-weight-normal;
+    font-weight: 600;
     font-size: 2rem;
     margin-bottom: 1rem;
 }
@@ -63,24 +63,46 @@ h5.lp-description {
     width: auto;
     max-width: unset;
     flex-shrink: 0;
-
 }
 
-img.card-icon {
+// Show the light or dark hero image based on the theme class on <html>
+.lp-container .hero-image img.hero-image-dark,
+.theme-dark .lp-container .hero-image img.hero-image-light {
+    display: none;
+}
+
+.theme-dark .lp-container .hero-image img.hero-image-dark {
+    display: inline;
+}
+
+// Icons are masks so their fill follows the theme (light #006b80, dark #00cccc)
+span.card-icon {
+    display: block;
     width: 4rem;
     height: 4rem;
     margin-top: 2rem;
     margin-bottom: 2rem;
     margin-left: -0.2rem;
+    background-color: $main-interactive-blue-700;
+    -webkit-mask: var(--card-icon) center / contain no-repeat;
+    mask: var(--card-icon) center / contain no-repeat;
+}
+
+.theme-dark span.card-icon {
+    background-color: $data-interactive-coral-400;
 }
 
 h4.card-title {
-    color: $gray-900;
+    color: $color-text-primary;
     font-weight: 600;
     font-size: 1.25rem;
     border-top: 3px solid;
     padding-top: 1rem;
-    border-color: $green;
+    border-color: $main-interactive-blue-700;
+}
+
+.theme-dark h4.card-title {
+    border-color: $data-interactive-coral-400;
 }
 
 ul.card-text {
@@ -88,21 +110,74 @@ ul.card-text {
     padding-left: 0rem;
     list-style: none;
     font-size: 1rem;
+
     a {
         text-decoration: none;
+
         &::after {
             content: "\00a0→"; // Add a nonbreaking space (\00a0) and arrow to links
         }
+
         &:hover {
-            color: $link-hover-color;
             text-decoration: underline;
         }
-        color: $secondary;
+    }
+}
+
+// Higher specificity than the general link rules in _styles_project.scss
+.lp-container ul.card-text a {
+    color: $main-deep-blue-900;
+}
+
+.theme-dark .lp-container ul.card-text a {
+    color: $main-brand-white;
+}
+
+// Hover on landing page links, except buttons and note links
+.lp-container a:not(.btn):not(.lp-note-link):hover {
+    color: $main-interactive-blue-700;
+}
+
+// Latest Releases, Community Resources, and note links share the same hover color
+.lp-container a.lp-note-link:hover,
+.lp-container li.lp-panel-list a:hover {
+    color: $color-link-hover !important;
+}
+
+.theme-dark .lp-container ul.card-text a:hover {
+    color: $data-interactive-coral-400 !important;
+}
+
+// Widget background matches the left navigation in both themes
+.get-started svg > rect:first-child {
+    fill: $td-sidebar-bg-color;
+}
+
+// Dark mode: white heading text, teal button with navy label, hover like the panel links
+.theme-dark .get-started {
+    svg > path[fill="#000028"] {
+        fill: $main-brand-white;
+    }
+
+    svg > path[stroke="#006b80"] {
+        stroke: $data-interactive-coral-400;
+    }
+
+    svg > rect[fill="#006b80"] {
+        fill: $data-interactive-coral-400;
+    }
+
+    svg > path[fill="white"] {
+        fill: $main-deep-blue-900;
+    }
+
+    &:hover svg > rect[fill="#006b80"] {
+        fill: $color-link-hover;
     }
 }
 
 div.lp-panel {
-    background: #171717;
+    background: $td-sidebar-bg-color;
     box-sizing: border-box;
     border-radius: 8px;
     padding: 1.5rem 1.25rem;
@@ -110,7 +185,7 @@ div.lp-panel {
 }
 
 h4.lp-panel-title {
-    color: #FFFFFFEB;
+    color: $color-text-primary;
     font-weight: 600;
     font-size: 1.125rem;
     margin-bottom: 0.875rem !important;
@@ -121,34 +196,48 @@ li.lp-panel-list {
     font-weight: 600;
     list-style: none;
     margin-bottom: 0.5rem;
-    a {
-        color: #8AC4FF !important;
-        &:hover {
-            color: #99D0FF !important;
-        }
-    }
 
+    a {
+        color: $color-link !important;
+    }
 }
 
 p.rn-date {
-    color: #FFFFFFD4;
+    color: $color-text-muted;
     font-size: 0.75rem;
     font-weight: 400;
     margin-bottom: 0rem;
 }
 
-// Mobile hamburger bar on landing page — matches hero background
+.theme-dark p.rn-date {
+    color: $main-deep-blue-300;
+}
+
+// Mobile hamburger bar on landing page — matches page background in light and dark mode
 .lp-mobile-bar {
-    background-color: $dark;
+    background-color: $color-surface-page;
     margin-left: -2.5rem;
     margin-right: -2.5rem;
     padding: 4rem 2.5rem 0.75rem;
-    color: white;
+    color: $color-text-inverse;
 
     .btn {
-        color: white;
+        color: $main-interactive-blue-700;
         font-size: 0.75rem;
         font-weight: 400;
         margin-bottom: 0rem;
     }
+}
+
+.theme-dark .lp-mobile-bar .btn {
+    color: $main-brand-interactive-coral;
+}
+
+// Mobile sidebar close icon on landing page, matches the hamburger bar
+.td-main:has(main.lp) #td-mobile-sidebar-close .fa-times {
+    color: $main-interactive-blue-700 !important;
+}
+
+.theme-dark .td-main:has(main.lp) #td-mobile-sidebar-close .fa-times {
+    color: $main-brand-interactive-coral !important;
 }

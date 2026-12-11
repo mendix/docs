@@ -23,7 +23,7 @@ Graph Studio Integration has the following features:
 Graph Studio Integration has the following limitations:
 
 * **One graphmart per agent** – The graphmart URI is part of the agent's system prompt, so each agent works with one graphmart.
-* **Read-only access through the prompt only** – The agent's system prompt allows only read operations with SPARQL `SELECT` queries. The Graph Studio MCP server also supports write operations, such as `INSERT`, `UPDATE`, and `DELETE`, so read-only access isn't enforced technically. Use a Graph Studio account with read-only permissions.
+* **Read-only access through the prompt only** – The agent's system prompt allows only SPARQL queries that read data, such as `SELECT` queries. The Graph Studio MCP server also supports write operations, such as `INSERT`, `UPDATE`, and `DELETE`, so read-only access isn't enforced technically. Use a Graph Studio account with read-only permissions.
 * **One MCP tool** – The Graph Studio MCP server exposes one tool, named `tool`, for all graph operations. You can't enable or disable individual Graph Studio capabilities at the MCP level.
 * **Basic authentication only** – The Graph Studio MCP server uses Basic authentication with a username and password.
 
@@ -31,20 +31,20 @@ Graph Studio Integration has the following limitations:
 
 Before using Graph Studio Integration, make sure you have the following:
 
-* Access to a Siemens Graph Studio instance with a graphmart, the URL of its MCP server, and the username and password of an account, preferably with read-only permissions
-* Access to a model on Mendix Cloud GenAI or Azure AI Foundry
+* Access to a Siemens Graph Studio instance with one or more graphmarts that contain data, the URL of its MCP server, and the username and password of an account, preferably with read-only permissions
+* Access to a text generation model (LLM) on Mendix Cloud GenAI or Azure AI Foundry
 
 ### Dependencies {#dependencies}
 
 The Graph Studio Integration module is [compatible with Agents Kit 2](/agents/agents-kit-2/#components), so make sure to use an app running on Studio Pro 11.18 or above.
 
-Graph Studio Integration requires the Agents Kit 2 modules, so make sure they're installed in your app.
+Graph Studio Integration requires the Agents Kit 2 modules, including [Agent Editor](/agents/agents-kit-2/reference-guide/agent-editor/) version 2.8.0 or above, so make sure they're installed in your app.
 
 ## Installation
 
 Follow the instructions in [Using Marketplace Content](/appstore/use-content/) to install the [Graph Studio Integration](https://marketplace.mendix.com/link/component/312366) module, and add any required modules listed under [Dependencies](#dependencies).
 
-The module's templates are excluded from the project and aren't linked to a model or an MCP service. You can copy them into a module of your own, or let the `graph-setup` skill do this for you.
+The module ships the agent (`Agent_Graph_Template`) and the evaluator (`GraphEvaluator`) as templates, so they're excluded from the project and aren't linked to a model or an MCP service. You can copy them into a module of your own, or let the `graph-setup` skill do this for you.
 
 ## Configuration
 
@@ -54,19 +54,20 @@ You can set up the integration with the help of an AI assistant, or manually.
 
 To set up the integration with an AI assistant, do the following:
 
-1. Ask Maia or an external AI assistant to use the `graph-setup` skill.
-2. Follow the guided setup. The assistant checks each step before it continues.
-3. Run the end-to-end test at the end of the setup to validate the integration.
+1. Connect your AI assistant to the Graph Studio MCP server. For Maia, add the server in Maia's MCP settings, with Basic authentication. Without this connection, the assistant can't run queries against the graphmart later in the setup. For more information, see [Connecting AI Assistants to Graph Studio](#assistant-connections).
+2. Ask Maia or an external AI assistant to use the `graph-setup` skill.
+3. Follow the guided setup. The assistant checks each step before it continues.
+4. Run the end-to-end test at the end of the setup to validate the integration.
 
 ### Setting Up Manually {#setup-manual}
 
 To set up the integration manually, do the following:
 
-1. Set the Graph Studio constants: `GraphStudio_Endpoint`, `Username`, and `Password`. Set the values in the app configuration rather than in the constant defaults.
+1. Set the Graph Studio constants: `GraphStudio_Endpoint`, `Username`, and `Password`. Set the values in a configuration or per environment rather than in the constant defaults. For more information, see the [Constants](/refguide/configurations-tab/#constants) section of *Configurations Tab* and the [Constants](/developerportal/deploy/environments-details/#constants) section of *Environment Details*.
 2. Create a consumed MCP service in your module that uses the `GraphStudio_Endpoint` constant and the `GetCredentials_GraphMCP` microflow, and test the connection in its playground. For more information, see [Configuring Consumed MCP Service](/agents/agents-kit-2/reference-guide/agent-editor/#define-mcp).
 3. Configure a model document and its constants for your model provider, and test it.
 4. Create an agent by duplicating `Agent_Graph_Template` into your module, and link it to your model and MCP service.
-5. Run the `graphmart-discovery` skill, or explore the graphmart schema yourself.
+5. Run the `graphmart-discovery` skill to generate a summary of the graphmart schema. If you're experienced with Graph Studio, you can explore the schema yourself in Graph Studio instead.
 6. Fill in the system prompt placeholders with information about your graphmart. For more information, see [Filling In the System Prompt](#system-prompt).
 7. Test the agent in the playground.
 
@@ -82,7 +83,10 @@ The system prompt of `Agent_Graph_Template` has three placeholders. Fill them in
 * `<GRAPH_SUMMARY>` – A schema summary of the graphmart, with all classes and their instance counts, the relationships between classes, and the available properties. The agent uses it to build accurate SPARQL queries. The `graphmart-discovery` skill generates this summary.
 * `<DOMAIN_GUIDANCE>` – Guidance for your domain and use case, such as what the data represents, common SPARQL `PREFIX` declarations, explanations of key classes and properties, how entities are labeled, and definitions of business terms that users refer to.
 
-You can fill in the placeholders yourself or with an AI assistant, such as Maia or Claude Code, using the module's skills.
+Mendix recommends filling in the placeholders with an AI assistant, such as Maia or Claude Code, using the module's skills. For example, you can send prompts like these to the assistant:
+
+* "Set up an agent that connects to my Siemens Graph Studio environment."
+* "I need an agent that has information about my graphmart."
 
 ## AI Assistant Skills {#skills}
 
@@ -100,17 +104,23 @@ The `graph-setup` skill guides you through the whole setup, from the Graph Studi
 * Filling in the system prompt with information about the graph
 * Validating that the integration works
 
+For example, send this prompt to the assistant: "Set up an agent that connects to my Siemens Graph Studio environment."
+
 ### graphmart-discovery {#graphmart-discovery}
 
-The `graphmart-discovery` skill analyzes the graphmart and generates the schema summary for the `<GRAPH_SUMMARY>` placeholder in the agent's system prompt. It's an alternative to exploring the schema manually. The skill runs three SPARQL queries:
+The `graphmart-discovery` skill analyzes the graphmart and generates the schema summary for the `<GRAPH_SUMMARY>` placeholder in the agent's system prompt. It's an alternative to exploring the schema manually. The assistant must be connected to the Graph Studio MCP server to use this skill. For more information, see [Connecting AI Assistants to Graph Studio](#assistant-connections). The skill runs three SPARQL queries:
 
 * Classes and their instance counts
 * Relationships between classes
 * Properties available on each class
 
+For example, send this prompt to the assistant: "Give my agent information about the data in my graphmart."
+
 ### graph-evaluation {#graph-evaluation}
 
-The `graph-evaluation` skill generates test cases for [agent evaluation](/agents/agents-kit-2/reference-guide/agent-editor/experimental-features/#evaluation) in Agent Editor. Through the MCP connection, it retrieves the queries saved in the graphmart and runs them. Each test case pairs a question with a ground truth answer taken from the graph. The skill uses a copy of the `GraphEvaluator` template, linked to a model, in your agent's module.
+The `graph-evaluation` skill generates test cases for [agent evaluation](/agents/agents-kit-2/reference-guide/agent-editor/experimental-features/#evaluation) in Agent Editor. The assistant must be connected to the Graph Studio MCP server to use this skill. Through this connection, it retrieves the queries saved in the graphmart and runs them. Each test case pairs a question with a ground truth answer taken from the graph. The skill uses a copy of the `GraphEvaluator` template, linked to a model, in your agent's module.
+
+For example, send this prompt to the assistant: "Create test cases for my graph agent from the queries in my graphmart."
 
 ### Connecting AI Assistants to Graph Studio {#assistant-connections}
 
@@ -124,10 +134,10 @@ External AI assistants, such as Claude Code, work with Studio Pro through the St
 
 Follow these recommendations to keep the integration secure:
 
-* **Store credentials in constants** – Store the Graph Studio credentials in constants, and set their values in the app configuration.
-* **Use read-only accounts** – If possible, use a Graph Studio account with read-only permissions.
-* **Keep credentials out of prompts** – Never include credentials in agent system prompts. The `GetCredentials_GraphMCP` microflow retrieves them at runtime.
-* **Keep the read-only prompt instructions** – The agent's system prompt tells the agent to only read data. It also describes how to build the payload for the Graph Studio tool so that the agent runs only SPARQL queries and no other action types.
+* **Store credentials in constants** – Store the Graph Studio credentials in the `Username` and `Password` constants. Don't set them as default values in the module. Instead, set them in a configuration when you run the app locally, and per environment when you deploy it. For local configurations, choose **Private** so the values aren't committed to the repository. In Mendix Cloud, set **Mask** to **Yes** to hide the values in the Mendix Portal. For more information, see the [Constants](/refguide/configurations-tab/#constants) section of *Configurations Tab* and the [Constants](/developerportal/deploy/environments-details/#constants) section of *Environment Details*.
+* **Use read-only accounts** – Mendix recommends using a Graph Studio account with read-only permissions.
+* **Keep credentials out of prompts** – Never include credentials in agent system prompts. Consumed MCP services retrieve the credentials at runtime with the credentials microflow configured in the service. For more information, see [Configuring Consumed MCP Service](/agents/agents-kit-2/reference-guide/agent-editor/#define-mcp). The `GetCredentials_GraphMCP` microflow in the Graph Studio Integration module is an example of this microflow.
+* **Keep the read-only prompt instructions** – The agent's system prompt tells the agent to only read data. It also describes how to build the payload for the Graph Studio tool so that the agent runs only SPARQL queries that read data (`SELECT`, `ASK`, `CONSTRUCT`, and `DESCRIBE`) and no other action types.
 
 ## Read More
 

@@ -18,7 +18,7 @@ The **Send Email** activity allows you to send an email directly from a microflo
 
 You can also test the connection and send a test email from Studio Pro while your app is running without having to trigger the microflow.
 
-Each **Send Email** activity holds its own connection and message configuration. Connection settings are not shared automatically between activities. To reuse the same server settings across multiple activities, store them in [Constants](/refguide/constants/) and reference those constants from each activity. See the [Connection](#connection) section below for more information.
+Each **Send Email** activity holds its own connection and message configuration. Connection settings are not shared automatically between activities. To reuse the same server settings across multiple activities, store them in [Constants](/refguide/constants/) and reference those constants from each activity. See the [Connection](#connection) section below for more information. To reuse the same credentials across multiple activities, use an [authentication document](#authentication-document).
 
 {{% alert color="warning" %}}
 Before sending emails from a production app, review the [Before Going to Production](#production) section below for guidance on authentication, credential storage, and email deliverability (SPF, DKIM, and DMARC).
@@ -48,22 +48,51 @@ The **From** address must be an address the configured email server is allowed t
 
 ### Security Method {#security-method}
 
-The **Security method** section determines how the connection authenticates to the email server. The connection uses basic authentication. 
+The **Security method** section determines how the connection authenticates to the email server. You can authenticate in one of the following ways:
+
+* Use an [authentication document](/refguide/authentication/) – select **Use Authentication Document** and choose the document. For more information, see [Use Authentication Document](#authentication-document).
+* Enter the credentials in the activity – leave **Use Authentication Document** cleared and set the [Username](#username) and [Password](#password) properties. The connection uses basic authentication.
+
+When you select or clear **Use Authentication Document**, the settings of the other option are replaced.
 
 {{% alert color="warning" %}}
 Basic authentication (username and password) is deprecated or disabled by default on several major email providers, including Google Workspace and Microsoft 365, unless the tenant administrator has explicitly re-enabled it. To send emails through these providers, you can:
 
-* Re-enable SMTP basic authentication for the account (where your administrator's policy allows it), or
-* Use a provider that supports basic SMTP authentication.
+* Use an authentication document with the OAuth 2.0 / Entra ID authentication method, if your provider accepts OAuth 2.0 access tokens obtained with the Client Credentials grant for SMTP
+* Re-enable SMTP basic authentication for the account (where your administrator's policy allows it)
+* Use a provider that supports basic SMTP authentication
 {{% /alert %}}
 
-#### Username
+#### Use Authentication Document {#authentication-document}
 
-The **Username** property is the username used to authenticate to the email server.
+When you select **Use Authentication Document**, the activity uses an [authentication document](/refguide/authentication/) to authenticate with the email server instead of the **Username** and **Password** properties. Click **Select** to choose the authentication document.
 
-#### Password
+An authentication document lets you define the credentials once, store them in constants, and reuse them in multiple **Send Email** activities and other parts of your app.
 
-The **Password** property is the password used to authenticate to the email server. 
+How the activity authenticates depends on the authentication method of the authentication document:
+
+{{< expandable-table title="Authentication Methods" >}}
+
+| Authentication method | How the activity authenticates |
+| --- | --- |
+| Basic | Uses the username and password of the authentication document. |
+| OAuth 2.0 / Entra ID | Uses the access token the authentication document obtains (the SMTP `XOAUTH2` mechanism), with the **Email ID (From)** address as the username. |
+
+{{< /expandable-table >}}
+
+{{% alert color="info" %}}
+When you use an authentication document, you must set the [Email ID (From)](#senders-details) property. The activity does not fall back to the username as the sender address.
+{{% /alert %}}
+
+If no authentication document is selected, or the authentication data cannot be obtained, the activity raises an error. For more information, see [Error Handling](#error-handling).
+
+#### Username {#username}
+
+The **Username** property is the username used to authenticate to the email server. This property is only shown when **Use Authentication Document** is cleared.
+
+#### Password {#password}
+
+The **Password** property is the password used to authenticate to the email server. This property is only shown when **Use Authentication Document** is cleared.
 
 {{% alert color="warning" %}}
 Avoid hard-coding a password as a literal value in the microflow because it would then be stored in the app model. Instead, provide the credential through a mechanism that keeps it out of the model (for example, a constant whose value is set per environment). Never commit real credentials to version control.
@@ -242,6 +271,7 @@ Sending emails can fail at runtime for reasons outside your app's control, such 
 * The email server is unreachable
 * The connection times out
 * Authentication is rejected
+* The authentication data cannot be obtained from the [authentication document](#authentication-document)
 * A recipient address is invalid
 
 When this happens, the **Send Email** activity raises and logs an error.
@@ -254,8 +284,8 @@ Review the following before you deploy to a production app.
 
 ### Authentication and Credentials
 
-* This version of the activity supports [basic authentication](#security-method) (username and password) only. Confirm your email provider permits SMTP basic authentication (**Google Workspace** and **Microsoft 365** disable it by default) or use a provider that does.
-* Do not hard-code credentials in the microflow model. Supply them through per-environment constants so secrets (the password in particular) are not stored in the app model or version control.
+* If you use [basic authentication](#security-method) (username and password), confirm your email provider permits SMTP basic authentication (**Google Workspace** and **Microsoft 365** disable it by default) or use a provider that does. Alternatively, use an [authentication document](#authentication-document) with the **OAuth 2.0 / Entra ID** authentication method.
+* Do not hard-code credentials in the microflow model. Supply them through per-environment constants, or use an [authentication document](/refguide/authentication/), so secrets (the password in particular) are not stored in the app model or version control.
 
 ### Email Deliverability (SPF, DKIM, and DMARC)
 
@@ -274,6 +304,7 @@ When deploying to Mendix Cloud, refer to [Sending Email](/developerportal/deploy
 ## Read More
 
 * [Sending Email](/developerportal/deploy/sending-email/) – external email providers and SMTP configuration for Mendix Cloud
+* [Authentication](/refguide/authentication/) – define authentication once in an authentication document and reuse it
 * [Error Handling in Microflows](/refguide/error-handling-in-microflows/)
 * [Constants](/refguide/constants/)
 * [Microflow Expressions](/refguide/expressions/)

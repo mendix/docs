@@ -12,17 +12,21 @@ numberless_headings: true
 **Release date: TBD**
 
 {{% alert color="warning" %}}
-This release fixes security vulnerabilities in Chromium and Node.js. Mendix recommends that all customers upgrade to version 2.0.1.
+Mendix recommends that all customers upgrade to version 2.0.1.
 {{% /alert %}}
+
+This is a security patch release. It updates only component versions and has no functional or configuration changes.
 
 ### Fixes
 
 #### Security Fixes
 
-* We upgraded Chromium to version 158.0.8127.91 to fix security vulnerabilities.
-* We upgraded Node.js to version 24.22.3, which includes the fixes from the Node.js 24.22.3 security release.
+* We upgraded Chromium (`chrome-headless-shell`) to version 158.0.8127.91, which fixes several high-severity vulnerabilities.
+* We upgraded Node.js to version 24.22.3 (security release).
 * We upgraded ws to version 8.23.1 to fix [CVE-2026-140009](https://www.cve.org/CVERecord?id=CVE-2026-140009).
-* We removed the unused `xdg-utils` package from the image.
+* We removed the unused `xdg-utils` package, which fixes [CVE-2020-27748](https://www.cve.org/CVERecord?id=CVE-2020-27748), [CVE-2022-4055](https://www.cve.org/CVERecord?id=CVE-2022-4055), and [CVE-2025-52968](https://www.cve.org/CVERecord?id=CVE-2025-52968).
+
+The remaining known vulnerabilities are unchanged from version 2.0.0.
 
 ## 2.0.0
 

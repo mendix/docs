@@ -184,11 +184,13 @@ The embedded Mendix app can still navigate internally. For example, it can open 
 
 ## Cross-Site Cookies
 
-When the Mendix app and the host app are on different sites, the browser must allow the Mendix session cookie in a cross-site context. Different origins, however, can belong to the same site. For example, embedding `https://app.example.com` in `https://portal.example.com` requires CORS configuration but not cross-site cookies.
+When the Mendix app and the host app are on different sites, the browser must allow the Mendix session cookie in a cross-site context. This is not always necessary just because the origins are different. Different origins can still belong to the same site—for example, embedding `https://app.example.com` in `https://portal.example.com` are on the same site and so do not need cross-site cookies to be allowed. However, different origins will still require CORS configuration. See [Configuring CORS in the Mendix Runtime](/refguide/configure-cors/) for more information.
 
-For cross-site embedding, the session cookie needs both `Secure` and `SameSite=None`. For information on how to set `SameSite=None`, see the [Settings to Configure](/refguide/configure-cors/#settings) section in *Configuring CORS in the Mendix Runtime*.
+For cross-site embedding, the session cookie needs both `SameSite=None` and `Secure`.
 
-The Mendix runtime sets the `Secure` attribute on its cookies when the app is served over HTTPS. When you run the Mendix app locally, it is not served over HTTPS. To make the runtime set the attribute anyway, see the [Setting Secure Cookies](/developerportal/deploy/reverse-proxy/#local-secure-cookies) section in *Configuring a Reverse Proxy*.
+For information on how to set `SameSite=None`, see the [Settings to Configure](/refguide/configure-cors/#settings) section in *Configuring CORS in the Mendix Runtime*.
+
+The Mendix runtime automatically sets the `Secure` attribute on its cookies when the app is served over HTTPS. However, when you run the Mendix app locally, it is not served over HTTPS. To make the runtime set the attribute anyway, see the [Setting Secure Cookies](/developerportal/deploy/reverse-proxy/#local-secure-cookies) section in *Configuring a Reverse Proxy*.
 
 ### Partitioned Cookies {#partitioned-cookies}
 

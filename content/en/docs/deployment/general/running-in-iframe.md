@@ -38,7 +38,7 @@ If your application is deployed outside Mendix Cloud (on premises, for example),
 
 If you run your application locally, it is not served over HTTPS, so the Mendix runtime does not set the `Secure` attribute that browsers require on cookies with `SameSite=None`. To make the runtime set this attribute, see the [Setting Secure Cookies](/developerportal/deploy/reverse-proxy/#local-secure-cookies) section in *Configuring a Reverse Proxy*.
 
-Some browsers block unpartitioned third-party cookies even with `SameSite=None`. In Mendix 11.18.0 and above, you can set the [ServerResponse.PartitionedCookies](/refguide/custom-settings/#ServerResponsePartitionedCookies) custom runtime setting to `true` to partition the app's HttpOnly cookies when the app is served over HTTPS. The runtime sets `SameSite=None` on these cookies. In browsers that support partitioned cookies (CHIPS), the app can maintain a separate session for each top-level site.
+Some browsers block unpartitioned third-party cookies even with `SameSite=None`. In Mendix 11.18.0 and above, you can set the [ServerResponse.PartitionedCookies](/refguide/custom-settings/#ServerResponsePartitionedCookies) custom runtime setting to `true` to partition the app's HttpOnly cookies when the app is served over HTTPS. The runtime sets `SameSite=None` on these cookies. In browsers that support Cookies Having Independent Partitioned State (CHIPS), the app can maintain a separate session for each top-level site.
 
 ## Limitations
 
@@ -63,3 +63,13 @@ Iframes are not natively responsive. This means that by default an `<iframe>` do
 Focus management for iframes presents unique accessibility challenges because iframes create a separate document context, and the parent page loses direct control over focus once it enters the iframe.
 
 Iframes need careful handling and thorough testing to ensure accessibility, especially for keyboard and screen reader users.
+
+### Unpartitioned Third-Party Cookies
+
+{{% alert color="info" %}}
+This limitation applies to versions below Mendix 11.18.0.
+{{% /alert %}}
+
+In Mendix versions below 11.18.0, you may find that some browsers block third-party cookies even with `SameSite=None` if the cookies are not partitioned.
+
+This is resolved by using Cookies Having Independent Partitioned State (CHIPS) which is supported in Mendix 11.18.0 and above. 

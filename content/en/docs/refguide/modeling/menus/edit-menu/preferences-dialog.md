@@ -297,6 +297,14 @@ When **Extension Development** mode is enabled, you can start Studio Pro without
 
 Select this option to use the modernized version of the App Explorer. You must restart Studio Pro to use this feature.
 
+### Running Locally
+
+Select this option to restart your app inside the running JVM, instead of restarting the whole JVM. This helps reduce the time to restart. For more information, see the [Restart Inside the Running JVM](/deployment/#restart-in-jvm) section in *Deploying Apps*.
+
+{{% alert color="info" %}}
+This option is available for Studio Pro 11.18.0 and above.
+{{% /alert %}}
+
 ### Console
 
 Select this option to use the modernized (web) Runtime console. You must restart Studio Pro to use this feature.

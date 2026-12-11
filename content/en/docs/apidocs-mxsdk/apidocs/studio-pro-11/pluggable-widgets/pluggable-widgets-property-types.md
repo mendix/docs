@@ -1120,7 +1120,7 @@ When converting from `TextTemplate` to `Expression`, only the text template of t
 
 A widget can replace a [text template](#texttemplate) property with a [system text](#text). This allows translations to be managed centrally in the app. The conversion is performed when the user updates the widget.
 
-The conversion will create [overrides](/refguide/common-widget-properties/#override-system-texts) for text template translations that do not match the property defaults. When no defaults are available for a given language, the conversion may update the system text for the entire app.
+The conversion will create [overrides](/refguide/common-widget-properties/#override-system-texts) for text template translations that do not match the system text translation. The conversion may update the system text if it did not have a translation for that language yet.
 
 To replace a text template property, follow these steps:
 

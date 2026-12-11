@@ -446,10 +446,6 @@ Do not use SBoM.
 
 Capitalize in all instances.
 
-### sub-microflow
-
-Spell with a hyphen.
-
 ### Team Server
 
 Capitalize in all instances. Use "the Team Server" or "Mendix Team Server".

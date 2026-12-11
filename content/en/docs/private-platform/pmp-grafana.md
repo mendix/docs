@@ -55,7 +55,29 @@ Prometheus supports [multiple ways](https://prometheus.io/docs/prometheus/latest
 
 To enable scraping annotations, perform the following steps:
 
-1. If you want to enable scraping for all environments in a namespace, add the following `runtimeDeploymentPodAnnotations` in the [Mendix App Deployment settings](/developerportal/deploy/private-cloud-cluster/#advanced-deployment-settings):
+1. Enable `runtimeMetricsConfiguration` in the [Mendix Operator configuration manifest](/developerportal/deploy/private-cloud-cluster/#advanced-deployment-settings) (for all environments in a namespace), or in the [Mendix app CR](/developerportal/deploy/private-cloud-operator/#edit-cr) (for a specific environment), as in the following example:
+
+    ```yaml
+    apiVersion: privatecloud.mendix.com/v1alpha1
+    kind: OperatorConfiguration
+        # …
+    spec:
+      runtimeMetricsConfiguration:
+        mode: native
+        interval: "PT1M"
+    ```
+
+    You can set the following metrics configuration values:
+
+    * `mode`- Metrics mode, either `native` or `compatibility`. The `native` mode is available for Mendix 9.7 and newer. Compatibility mode is removed in Mendix Operator v2.27.0.
+
+        For Operator versions older than 2.27.0 that were upgraded from older versions, the metrics mode in `OperatorConfiguration` is set to `compatibility` to maintain backward compatibility. For new installations with Operator 2.27.0 and later, the metrics mode in `OperatorConfiguration` is set to `native` by default, and the `m2ee-metrics` sidecar is disabled.
+
+        When you manually select `compatibility` mode for a specific environment (overriding the default mode from OperatorConfiguration), it becomes your responsibility to manually switch the environment back to `native` or `default` mode when needed. This is particularly important when upgrading to Operator version 2.27.0 or newer, as `compatibility` mode is no longer supported.
+
+    * `interval`- Interval between Prometheus scrapes specified in ISO 8601 duration format (for example, 'PT1M' would be an interval of one minute). This should be aligned with your Prometheus configuration. If left empty it defaults to 1 minute (matching the default Prometheus scrape interval). This attribute is only applicable when `mode` is `native`.
+
+2. If you want to enable scraping for all environments in a namespace, add the following `runtimeDeploymentPodAnnotations` in the [Mendix App Deployment settings](/developerportal/deploy/private-cloud-cluster/#advanced-deployment-settings):
 
     ```yaml
     apiVersion: privatecloud.mendix.com/v1alpha1
@@ -72,7 +94,7 @@ To enable scraping annotations, perform the following steps:
         prometheus.io/scrape: 'true'
     ```
 
-2. If you want to enable scraping only for a specific environment, open the environment's `MendixApp` CR [for editing](/developerportal/deploy/private-cloud-operator/#edit-cr) and add the following pod annotations:
+3. If you want to enable scraping only for a specific environment, open the environment's `MendixApp` CR [for editing](/developerportal/deploy/private-cloud-operator/#edit-cr) and add the following pod annotations:
     
     ```yaml
     apiVersion: privatecloud.mendix.com/v1alpha1
@@ -91,9 +113,9 @@ To enable scraping annotations, perform the following steps:
         prometheus.io/scrape: 'true'
     ```
 
-3. Save and apply the changes.
-4. Restart or redeploy the apps for the pod annotations to take effect.
-5. In the `kube-prometheus-stack` values, under `prometheus.prometheusSpec.additionalScrapeConfigs`, add a pod scrape job to Prometheus that keeps annotated pods and sets the namespace and pod labels:
+4. Save and apply the changes.
+5. Restart or redeploy the apps for the pod annotations to take effect.
+6. In the `kube-prometheus-stack` values, under `prometheus.prometheusSpec.additionalScrapeConfigs`, add a pod scrape job to Prometheus that keeps annotated pods and sets the namespace and pod labels:
 
     ```text
     - job_name: kubernetes-pods

@@ -18,10 +18,11 @@ filters:
   - '_'
   - '^[a-z]+([A-Z][a-z0-9]*)+$'
 
-  # Mendix terms
+  # Mendix/Siemens terms
   - '^Mendix(?:''s)?$'
   - '^mendix$'  # Lowercase in com.mendix names and hyphenated repo names
   - '^[Cc]onfigurator$'
+  - '^[Gg]raphmarts?$'
   - '^Interactor$'
   - '^javascriptsource$'
   - '^javasource$'

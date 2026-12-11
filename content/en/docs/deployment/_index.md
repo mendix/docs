@@ -38,17 +38,19 @@ To speed up the development process, most changes you make within Studio Pro use
 
 To put a reverse proxy in front of your locally running app, for example to set secure cookies or to run the app over HTTPS, see the [Using a Reverse Proxy When You Run Your App Locally](/developerportal/deploy/reverse-proxy/#local) section in *Configuring a Reverse Proxy*.
 
-### Restart inside the running JVM
+### Restart Inside the Running JVM {#restart-in-jvm}
 
 When you run your app locally and change something that Studio Pro can't hot reload, such as a domain model change that needs a database sync, Studio Pro normally stops the whole Java virtual machine and starts a new one. Every time, you wait for the JVM to load and warm up again before you can test your change.
 
-Since Studio Pro 11.18 you can restart the runtime inside an already running JVM. The JVM stays warm, so you can get back to testing tour change sooner. Only the app restarts. The admin port, health probes and logging stay up while the runtime starts again with your updated model. A restart still ends user sessions, as before.
+Studio Pro 11.18 introduces an experimental feature which means you can restart the runtime inside an already running JVM. The JVM stays warm, so you can get back to testing your change sooner. Only the app restarts. The admin port, health probes, and logging stay up while the runtime starts again with your updated model. A restart still ends user sessions, as before.
 
-If an in-JVM restart isn't possible, for example because you changed the JDK, heap size or JVM parameters, or if it fails, Studio Pro does a full JVM restart as before.
+If an in-JVM restart isn't possible, for example because you changed the JDK, heap size, or JVM parameters, or if the restart fails, Studio Pro does a full JVM restart as before.
 
 This is an experimental feature that is off by default. To enable it, go to **Preferences** > **New features** > **Running locally** and select **Restart runtime inside the JVM on model changes**.
 
-Note that this feature cannot be used if any of the Java dependencies in the **userlib** directory uses JNI (Java Native Interface), because the JVM is not able to reload these when it reloads the rest of the **userlib** dependencies.
+{{% alert color="info" %}}
+This feature cannot be used if any of the Java dependencies in the **userlib** directory uses JNI (Java Native Interface), because the JVM cannot reload these when it reloads the rest of the **userlib** dependencies.
+{{% /alert %}}
 
 ## Mendix Cloud {#mendix-cloud}
 

@@ -14,6 +14,8 @@ This module is deprecated. Mendix recommends building a native or progressive we
 
 The [Hybrid Mobile Actions](https://marketplace.mendix.com/link/component/112063/) module contains the following nanoflow actions that can be used for hybrid mobile applications:
 
+{{< expandable-table >}}
+
 | Category            | Action                                |
 | :------------------ | :------------------------------------ |
 | Authentication      | Is biometric authentication supported |
@@ -32,6 +34,8 @@ The [Hybrid Mobile Actions](https://marketplace.mendix.com/link/component/112063
 | Network             | Is connected                          |
 |                     | Is cellular connection                |
 |                     | Is Wi-Fi connection                   |
+
+{{< /expandable-table >}}
 
 ## Dependencies
 

@@ -57,10 +57,14 @@ If you release <kbd>Ctrl</kbd>, the widget will remain selected.
 
 The properties shown by the ATS Helper are the following
 
+{{< expandable-table >}}
+
 | Property        | Description                              |
 | --------------- | ---------------------------------------- |
 | MxName          | The name of the widget. Required input for many actions |
 | MxName Selector | The full CSS selector for the widget. Used for advanced test steps or custom actions. |
+
+{{< /expandable-table >}}
 
 ### Moving and Closing
 

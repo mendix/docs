@@ -62,11 +62,15 @@ Level 1 displays all documents that differ between the selected revision and you
 
 The task bar contains the following buttons:
 
+{{< expandable-table >}}
+
 | Button | Action | When Enabled |
 |--------|--------|--------------|
 | **Back** | Returns to the previous level | Always disabled at Level 1 (to prevent layout shift) |
 | **Go to** | Opens the selected document and navigates to Level 2 or 3 | Enabled when a document is selected |
 | **Stop comparison** | Closes the comparison and returns to the blank state | Always enabled during an active comparison |
+
+{{< /expandable-table >}}
 
 #### Search Box
 
@@ -82,21 +86,29 @@ Right-click any cell in the grid to access the **Copy** option, which copies the
 
 The document list grid contains the following columns:
 
+{{< expandable-table >}}
+
 | Column | Description | Elements It Shows |
 |--------|-------------|---------------|
 | **Status** | The type of change | An icon and label indicating whether the document was **Added**, **Modified**, or **Deleted** |
 | **Item** | The document name | The name of the changed document (for example, a page, a microflow, or a domain model) |
 | **Module** | The module location | The module that contains the document |
 
+{{< /expandable-table >}}
+
 #### Status Types
 
 The **Status** column shows one of the following types:
+
+{{< expandable-table >}}
 
 | Status | Icon | Meaning | When It Appears |
 |--------|------|---------|-----------------|
 | **Added** | Green circle | A new document was created | The document exists in the current state but not in the selected revision |
 | **Modified** | Yellow circle | Changes were made to an existing document | The document exists in both revisions but has differences |
 | **Deleted** | Red circle with minus | A document was removed | The document existed in the selected revision but not in the current state |
+
+{{< /expandable-table >}}
 
 ## Level 2 and 3: Element and Property Differences
 
@@ -108,6 +120,8 @@ Double-click a document in Level 1 to navigate to Level 2 and Level 3, which app
 
 The task bar at Level 2 and 3 contains the following buttons:
 
+{{< expandable-table >}}
+
 | Button | Action | When Enabled |
 |--------|--------|--------------|
 | **Back** | Returns to Level 1 | Always enabled |
@@ -115,6 +129,8 @@ The task bar at Level 2 and 3 contains the following buttons:
 | **Expand all** | Expands all collapsed property tree rows in Level 3 | Always enabled when viewing Level 3 |
 | **Collapse all** | Collapses all expanded property tree rows in Level 3 | Always enabled when viewing Level 3 |
 | **Stop comparison** | Closes the comparison and returns to the blank state | Always enabled during an active comparison |
+
+{{< /expandable-table >}}
 
 ### Context Menu
 
@@ -124,10 +140,14 @@ Right-click any cell in either the Level 2 or Level 3 grid to access the **Copy*
 
 The Level 2 grid shows all changed elements within the selected document:
 
+{{< expandable-table >}}
+
 | Column | Description | What It Shows |
 |--------|-------------|---------------|
 | **Status** | The type of change | An icon and label indicating whether the element was added, modified, or deleted |
 | **Item** | The element name | The name of the changed element (for example, a widget, entity, or activity) |
+
+{{< /expandable-table >}}
 
 Hover over any cell to see the full value in a tooltip.
 
@@ -135,11 +155,15 @@ Hover over any cell to see the full value in a tooltip.
 
 The Level 3 grid shows the property-level differences for the element selected in Level 2:
 
+{{< expandable-table >}}
+
 | Column | Description | What It Shows |
 |--------|-------------|---------------|
 | **Property** | The property name | The name of the property that changed, shown as a tree structure |
 | **Older** | The value in the selected revision | The property value as it was in the historical revision |
 | **Newer** | The value in the current state | The property value as it is in your current working state |
+
+{{< /expandable-table >}}
 
 Property paths are consolidated into a tree view. Grey rows represent intermediate path levels that do not have a direct value. The row order reflects the top-to-bottom, left-to-right order that the corresponding components appear in their dialog boxes.
 
@@ -160,19 +184,27 @@ These versions open in a separate tab in read-only mode. You cannot edit the doc
 
 The table below shows which version opens when you click **Go to** or double-click a document:
 
+{{< expandable-table >}}
+
 | Status | Compare to Current State | Compare Revisions |
 |--------|--------------------------|-------------------|
 | **Added** | The current version opens in edit mode | The version from the newer revision opens in read-only mode |
 | **Modified** | The current version opens in edit mode | The version from the newer revision opens in read-only mode |
 | **Deleted** | The version from the selected revision opens in read-only mode | The version from the older revision opens in read-only mode |
 
+{{< /expandable-table >}}
+
 To open a specific version, right-click a document in Level 1, select **View**, and then select one of the following options:
+
+{{< expandable-table >}}
 
 | Option | What Opens | Available For |
 |--------|------------|---------------|
 | **Older** | The version from the older revision, in read-only mode | Modified and deleted documents |
 | **Newer** | The version from the newer revision, in read-only mode | Added and modified documents, when comparing two revisions |
 | **Current** | The document as it is in your app now, in edit mode | Added and modified documents |
+
+{{< /expandable-table >}}
 
 ### Other Document Types
 

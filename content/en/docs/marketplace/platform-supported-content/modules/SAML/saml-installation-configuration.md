@@ -107,6 +107,8 @@ The trade-off is that you configure each deployed application manually. This req
 
 The following table compares the easy, custom, and runtime configuration options.
 
+{{< expandable-table >}}
+
 | | [Easy](#easy-flow) | [Custom](#non-default) | [Manual](#runtime-config) |
 | --- | --- | --- | --- |
 | Configuration approach | Deployment-managed | Deployment-managed | Manually managed |
@@ -119,6 +121,8 @@ The following table compares the easy, custom, and runtime configuration options
 | Design time | Set default values for the [eight configuration constants](#setup-eight-constants) in the app | Define custom configuration microflow | No IdP configuration required at design time |
 | Deploy time | Override the design-time values where environment-specific settings are required | Provide environment-specific settings | No IdP configuration required at deploy time |
 | At application startup | IdP configuration is created from the configured values. | Custom microflow creates one or multiple IdPs configuration. | Existing manually managed configuration is used. |
+
+{{< /expandable-table >}}
 
 ## Configuring the SAML Module{#config}
 

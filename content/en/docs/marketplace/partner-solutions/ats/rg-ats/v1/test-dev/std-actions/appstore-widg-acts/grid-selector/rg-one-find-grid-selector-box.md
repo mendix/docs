@@ -17,14 +17,22 @@ Pass the name of the parent widget, the column caption, and row caption.
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
----- | -------- | -------- | ---------------
-Widget Name | String | Yes | The name of the Grid Selector widget.
-Column Caption | String | Yes | The column caption of the checkbox cell you want to find.
-Row Caption | String | Yes | The row caption of the checkbox cell you want to find.
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Widget Name | String | Yes | The name of the Grid Selector widget. |
+| Column Caption | String | Yes | The column caption of the checkbox cell you want to find. |
+| Row Caption | String | Yes | The row caption of the checkbox cell you want to find. |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
----- | --------- | ---------------
-Box | WebElement | The found checkbox and radio button.
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Box | WebElement | The found checkbox and radio button. |
+
+{{< /expandable-table >}}

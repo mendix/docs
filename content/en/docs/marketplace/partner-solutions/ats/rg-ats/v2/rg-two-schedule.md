@@ -15,6 +15,8 @@ If you want to edit the schedule, click **Edit** ({{% icon name="pencil" %}}) to
 
 The following schedule settings are available:
 
+{{< expandable-table >}}
+
 | Field              | Description                              |
 | ------------------ | ---------------------------------------- |
 | Active             | Activate/deactivate the schedule.         |
@@ -26,6 +28,8 @@ The following schedule settings are available:
 | Browser            | Set the browser in which the test is run (Chrome or Mozilla Firefox). |
 | Send alerts        | Set whether to send email alerts when a schedule run is done. Off by default. |
 | Send alerts when passed | Set whether to send alerts when a schedule run is passed. Off by default. |
+
+{{< /expandable-table >}}
 
 ## Platform
 

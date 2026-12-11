@@ -28,6 +28,8 @@ For information on creating a PAT, refer to [Personal Access Tokens](/portal/use
 
 The Certificate API lets you manage the central certificates owned by your company:
 
+{{< expandable-table >}}
+
 | Capability | Method and Path |
 | --- | --- |
 | List certificates | `GET /v1/certificates` |
@@ -35,6 +37,8 @@ The Certificate API lets you manage the central certificates owned by your compa
 | Update a certificate | `PATCH /v1/certificates/{certificateId}` |
 | Replace a certificate | `PUT /v1/certificates/{certificateId}/replacement` |
 | Delete a certificate | `DELETE /v1/certificates/{certificateId}` |
+
+{{< /expandable-table >}}
 
 All endpoints operate only on central certificates. Private key material, certificate PEM data, and internal identifiers are never returned in any response.
 
@@ -72,6 +76,8 @@ Successful responses return a certificate object with the following structure:
 }
 ```
 
+{{< expandable-table >}}
+
 | Field | Type | Description |
 | --- | --- | --- |
 | `id` | String (UUID) | Unique certificate identifier |
@@ -83,6 +89,8 @@ Successful responses return a certificate object with the following structure:
 | `status` | String enum | One of `UPCOMING`, `VALID`, `EXPIRES SOON`, `EXPIRED`. Computed from validity dates; `EXPIRES SOON` applies within 15 days of expiry |
 | `inUse` | Boolean | `true` if the certificate is linked to one or more custom domains |
 | `linkedFqdnsCount` | Integer | Number of custom domains currently linked to this certificate |
+
+{{< /expandable-table >}}
 
 ## Errors
 
@@ -98,6 +106,8 @@ All errors use a standard envelope:
 }
 ```
 
+{{< expandable-table >}}
+
 | Status | Meaning |
 | --- | --- |
 | 400 | Malformed request – invalid certificate or key, certificate/key mismatch, invalid chain, invalid query parameter, or the certificate has linked domains and cannot be deleted |
@@ -105,6 +115,8 @@ All errors use a standard envelope:
 | 404 | Certificate not found, or not owned by your company |
 | 409 | Conflict – a certificate with the same key material already exists |
 | 500 | Internal server error |
+
+{{< /expandable-table >}}
 
 ## Endpoints
 
@@ -118,12 +130,16 @@ Returns the central certificates owned by your company, most recently updated fi
 
 #### Query Parameters
 
+{{< expandable-table >}}
+
 | Parameter | Type | Default | Notes |
 | :---: | :---: | :---: | --- |
 | `domain` | String | – | Filter to certificates linked to this domain |
 | `status` | String | – | Filter by status: `UPCOMING`, `VALID`, `EXPIRES SOON`, `EXPIRED` |
 | `page` | integer | 1 | 1-based page number |
 | `limit` | integer | 10 | Page size, 1–100 |
+
+{{< /expandable-table >}}
 
 **Response 200:**
 
@@ -153,12 +169,16 @@ POST /v1/certificates
 }
 ```
 
+{{< expandable-table >}}
+
 | Field | Required | Notes |
 | --- | :---: | --- |
 | `certificate` | Yes | PEM-encoded leaf certificate |
 | `privateKey` | Yes | PEM-encoded private key matching the certificate |
 | `intermediateChain` | No | PEM-encoded intermediate chain |
 | `description` | No | Auto-generated from the certificate if omitted |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Certificates generated from a Mendix-issued CSR are not supported by this endpoint.

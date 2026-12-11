@@ -109,6 +109,8 @@ export const ListView = {
 
 The widget's style properties are as follows:
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | All ViewStyle properties |   N/A   |
@@ -117,6 +119,8 @@ The widget's style properties are as follows:
 | `listItem`  | `rippleColor` | This is the color of the ripple on Android, and will be applied only when the item has an on click action set, otherwise it will be ignored (defaults to `rgba(0, 0, 0, 0.2)`). |
 | `listItem`  | `underlayColor` | This is the color while pressing the item on iOS, and will be applied only when the item has an on click action set, otherwise it will be ignored and defaulted to opacity only. |
 | `listItemDisabled`  | Same properties as `listItem` | Overrides `listItem` styles if the item has an on click action and the action cannot be executed or is disabled during action. |
+
+{{< /expandable-table >}}
 
 The default class to style all list views is named `ListView`.
 
@@ -140,11 +144,15 @@ export const Text = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |      N/A    |
 | `text`      | This has all TextStyle properties. |      N/A    |
 | `text`     | `numberOfLines`                     | This is the maximum number of lines to wrap the label text. If the text is any longer, it will be cut off with an ellipsis (defaults to `0`). |
+
+{{< /expandable-table >}}
 
 The default class to style all texts is named `Text`.
 
@@ -164,11 +172,15 @@ export const PageTitle = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |        N/A         |
 | `text`      | This has all TextStyle properties. |         N/A        |
 | `text`      | `numberOfLines`                     | This is the maximum number of lines to wrap the label text. If the text is any longer, it will be cut off with an ellipsis (defaults to `0`). |
+
+{{< /expandable-table >}}
 
 The default class to style all page titles is named `PageTitle`.
 
@@ -207,12 +219,16 @@ export const Container = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |   N/A     |
 | `container` | `rippleColor` | This is the color of the ripple on Android, and will be applied only when the container has an on click action set, otherwise it will be ignored (defaults to `rgba(0, 0, 0, 0.2)`). |
 | `container`  | `underlayColor` | This is the color while pressing the container on iOS, and will be applied only when the container has an on click action set, otherwise it will be ignored and defaulted to opacity only. |
 | `containerDisabled` | Same properties as `container` | This overrides `container` styles if the there is an on click action set and the action cannot be executed or is disabled during action. |
+
+{{< /expandable-table >}}
 
 The default class to style all page titles is named `Container`.
 
@@ -258,6 +274,8 @@ export const TabContainer = {
 
 The widget's style properties are as follows:
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |   N/A  |
@@ -274,6 +292,8 @@ The widget's style properties are as follows:
 | `badgeContainer`  | This has all ViewStyle properties. |   N/A  |
 | `badgeCaption`    | This has all TextStyle properties. |  N/A   |
 
+{{< /expandable-table >}}
+
 The default class to style all tab containers is named `TabContainer`.
 
 ### Scroll Container
@@ -288,9 +308,13 @@ export const ScrollContainer = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |      N/A      |
+
+{{< /expandable-table >}}
 
 The default class to style all scroll containers is named `ScrollContainer`.
 
@@ -345,6 +369,8 @@ export const TextBox = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties.   | N/A  |
@@ -361,6 +387,8 @@ export const TextBox = {
 | `label` | `numberOfLines` | This is the maximum number of lines to wrap the label text. If the text is any longer, it will be cut off with an ellipsis (defaults to `1`). |
 | `labelDisabled` | Same properties as `label` | Overrides `label` styles if the text box is non-editable. |
 | `validationMessage` | This has all TextStyle properties.   |  N/A  |
+
+{{< /expandable-table >}}
 
 The default class to style all text boxes is named `TextBox`.
 
@@ -441,6 +469,8 @@ export const DropDown = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | N/A |
@@ -465,6 +495,8 @@ export const DropDown = {
 | `valueContainerFocused` | Same properties as `valueContainer` | Overrides `valueContainer` styles if the dropdown box is focused.|
 | `valueContainerError` | Same properties as `valueContainer`  | Overrides `valueContainer` styles if the dropdown has a validation error (with Studio Pro v9.19.0).|
 | `valueFocused`  | Same properties as `value` | Overrides `value` styles if the dropdown box is focused.|
+
+{{< /expandable-table >}}
 
 The default class to style all text areas is named `DropDown`.
 
@@ -528,6 +560,8 @@ export const Checkbox = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description | Render mode |
 | --- | --- | --- | --- |
 | `container` | This has all ViewStyle properties.   | N/A  | Both |
@@ -548,6 +582,8 @@ export const Checkbox = {
 | `checkboxInput` | `size` | Custom size for the tick icon. | Checkbox |
 | `checkboxInputDisabled` | This has the same properties as `checkboxInput`. | Overrides `checkboxInput` styles if the checkbox is non-editable. | Checkbox |
 | `checkboxInputError` | This has the same properties as `checkboxInput`. | Overrides `checkboxInput` styles if there are validation errors. | Checkbox |
+
+{{< /expandable-table >}}
 
 The default class to style all checkbox inputs is named `Checkbox`.
 
@@ -607,6 +643,8 @@ export const DatePicker = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | N/A |
@@ -626,6 +664,8 @@ export const DatePicker = {
 | `pickerIOS` | This has all ViewStyle properties | N/A |
 | `pickerIOS` | `color` | N/A |
 | `pickerTopIOS` | This has all ViewStyle properties | N/A |
+
+{{< /expandable-table >}}
 
 The default class to style all date picker inputs is named `DatePicker`.
 
@@ -657,11 +697,15 @@ export const com_mendix_widget_native_image_Image = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element             | Style Properties                    | Description                                                  |
 | ------------------- | ----------------------------------- | ------------------------------------------------------------ |
 | `container`         | This has all ViewStyle properties.  |   N/A       |
 | `image`             | This has all ImageStyle properties. |    N/A      |
 | `backdrop`          | This has all ViewStyle properties.  | Styles for the backdrop of an enlarged image view.   |
+
+{{< /expandable-table >}}
 
 ### Static Image {#image}
 
@@ -686,6 +730,8 @@ export const Image = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element             | Style Properties                    | Description                                                  |
 | ------------------- | ----------------------------------- | ------------------------------------------------------------ |
 | `container`         | This has all ViewStyle properties.  |      N/A        |
@@ -694,6 +740,8 @@ export const Image = {
 | `containerDisabled` | Same properties as `container`      | Overrides `container` styles if the image has an on click action and the action cannot be executed or is disabled during action. |
 | `image`             | This has all ImageStyle properties. |     N/A        |
 | `imageDisabled`     | Same properties as `image`.          | Overrides `image` styles if the image has an on click action and the action cannot be executed or is disabled during action. |
+
+{{< /expandable-table >}}
 
 The default class to style all static image styles is named `Image`. Please note that images loaded from the model are styled with `NativeDynamicImage` as described in the [Dynamic Image](#dynamic-image) section below.
 
@@ -741,6 +789,8 @@ export const ActionButton = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |  N/A  |
@@ -753,6 +803,8 @@ export const ActionButton = {
 | `icon` | `size` | This is the size of the button icon (defaults to `12`). |
 | `icon` | `color` | This is the color of the button icon. |
 | `iconDisabled` | Same properties as `icon` | Overrides `icon` styles if the button has on click action set and it cannot be executed or is set with `Disable during action`. |
+
+{{< /expandable-table >}}
 
 The default class to style all actions buttons is named `ActionButton`. However, an action button in a header has the default class `ActionButtonHeader`.
 
@@ -786,6 +838,8 @@ export const Page = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `statusBar` | `barStyle` | The style of the status bar, which can be either `dark-content` (black text) or `light-content` (white text). |
@@ -795,6 +849,8 @@ export const Page = {
 | `header` | `backButtonText` | This has all TextStyle properties. |
 | `header` | `backButtonIcon` | This has all ImageStyle properties. |
 | `container` | This has all ViewStyle properties. |  N/A  |
+
+{{< /expandable-table >}}
 
 The default classes for layouts and pages are `Layout` and `Page`.
 
@@ -840,6 +896,8 @@ export const navigationStyle = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `bottomBar` | `container` | This has all ViewStyle properties. |
@@ -851,6 +909,8 @@ export const navigationStyle = {
 | `progressOverlay` | `container` | This has all ViewStyle properties. |
 | `progressOverlay` | `activityIndicator` | This is the same as the [activity indicator](#activity-indicator) widget. |
 | `progressOverlay` | `text` | This has all TextStyle properties. |
+
+{{< /expandable-table >}}
 
 The default class to style the navigation is named `navigationStyle`. There is no support for custom class styling on navigation.
 
@@ -906,6 +966,8 @@ export const com_mendix_widget_native_accordion_Accordion = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | Styles the wrapper container around the entire accordion. |
@@ -921,6 +983,8 @@ export const com_mendix_widget_native_accordion_Accordion = {
 | `group` > `header` > `icon` | `size` | The size of the expand/collapse icon. |
 | `group` > `header` > `icon` | `color` | The color of the expand/collapse icon. |
 | `group` > `content` | This has all ViewStyle properties. | Styles the collapsible content area. |
+
+{{< /expandable-table >}}
 
 The default class to style all accordion widgets is named `com_mendix_widget_native_accordion_Accordion`.
 
@@ -942,11 +1006,15 @@ export const com_mendix_widget_native_activityindicator_ActivityIndicator = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |  |
 | `indicator` | `color` | This is the color of the indicator (defaults to `gray`). |
 | `indicator` | `size` | Possible values for indicator are `large` and `small` (defaults to `large`). |
+
+{{< /expandable-table >}}
 
 The default class to style all activity indicators is named `com_mendix_widget_native_activityindicator_ActivityIndicator`.
 
@@ -962,9 +1030,13 @@ export const com_mendix_widget_native_animation_Animation = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |   N/A   |
+
+{{< /expandable-table >}}
 
 The default class to style all animation widgets is named `com_mendix_widget_native_animation_Animation`.
 
@@ -990,12 +1062,16 @@ export const com_mendix_widget_native_backgroundgradient_BackgroundGradient = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `angle` | N/A | Line of direction. Takes a value from `0` to `360`. A value of 0 is equivalent to top; increasing values rotate the design clockwise. |
 | `colorList` | [gradient_color_object](#gradient-color-object) | Passes the colors you want to display in an array. Example: `[{ color: "#fff", offset: 0 }, { color: "#000", offset: 1 }]` |
 | `container` | All [ViewStyle](https://reactnative.dev/docs/view-style-props) properties. | |
 | `opacity` | N/A | Takes a value from `0` to `100`. The lower the value, the more transparent. |
+
+{{< /expandable-table >}}
 
 The default class to style all background gradients is named `com_mendix_widget_native_backgroundgradient_BackgroundGradient`.
 
@@ -1005,10 +1081,14 @@ The default class to style all background gradients is named `com_mendix_widget_
 
 An object `{ color: string, offset: number }` that represents the color and the offset.
 
+{{< expandable-table >}}
+
 | Name | Type | Description |
 | --- | --- | --- |
 | color | `string` | Colors can be passed in different formats. Valid color value formats are `#d0d0d0`, `rgb(115,155,155)`, or `rgba(195,226,226,0.5)` |
 | offset | `number` | A color-stop's value, followed by one or more optional stop positions (should be between `0.0` and `1.0`) |
+
+{{< /expandable-table >}}
 
 ### Background Image {#background-image}
 
@@ -1026,11 +1106,15 @@ export const com_mendix_widget_native_backgroundimage_BackgroundImage = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | N/A |
 | `image` | This has all ImageStyle properties. | N/A |
 | `image` | `svgColor` | Property to set the color of an SVG image (defaults to `black`). |
+
+{{< /expandable-table >}}
 
 The default class to style all background images is named `com_mendix_widget_native_backgroundimage_BackgroundImage`.
 
@@ -1051,10 +1135,14 @@ export const com_mendix_widget_native_badge_Badge = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |   N/A   |
 | `caption` | This has all TextStyle properties. |   N/A   |
+
+{{< /expandable-table >}}
 
 The default class to style all badges is named `com_mendix_widget_native_badge_Badge`.
 
@@ -1145,6 +1233,8 @@ export const com_mendix_widget_native_barchart_BarChart = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties | Description |
 | --- | --- | --- |
 | `container` | All [ViewStyle](https://reactnative.dev/docs/view-style-props) properties. | N/A|
@@ -1190,6 +1280,8 @@ export const com_mendix_widget_native_barchart_BarChart = {
 | `bars` > `customBarStyles` > `any_custom_bar_style_name` > `label` | `fontStyle` | Applies a font style to the bar label (**normal** or **italic**). |
 | `bars` > `customBarStyles` > `any_custom_bar_style_name` > `label` | `fontWeight` | Applies a font weight to the bar label ("normal" or "bold" or "100" or "200" or "300" or "400" or "500" or "600" or "700" or "800" or "900"). |
 
+{{< /expandable-table >}}
+
 The default class to style all bar chart widgets is named `com_mendix_widget_native_barchart_BarChart`.
 
 ### Barcode Scanner {#barcode-scanner}
@@ -1210,6 +1302,8 @@ export const com_mendix_widget_native_barcodescanner_BarcodeScanner = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | N/A |
@@ -1218,6 +1312,8 @@ export const com_mendix_widget_native_barcodescanner_BarcodeScanner = {
 | `mask` | `width` | Property to set the width of the barcode reader. |
 | `mask` | `height` | Property to set the height of the barcode reader. |
 | `mask` | `backgroundColor` | Property to set the background color of the mask (defaults to `rgba(0, 0, 0, 0.6)`). |
+
+{{< /expandable-table >}}
 
 The default class to style all barcode scanner widgets is named `com_mendix_widget_native_barcodescanner_BarcodeScanner`.
 
@@ -1265,6 +1361,8 @@ export const com_mendix_widget_native_bottomsheet_BottomSheet = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | |
@@ -1276,6 +1374,8 @@ export const com_mendix_widget_native_bottomsheet_BottomSheet = {
 | `modalItems` > `primaryStyle` | This has all TextStyle properties. | Available when `Primary` is selected as style for basic items. |
 | `modalItems` > `dangerStyle` | This has all TextStyle properties. | Available when `Danger` is selected as style for basic items. |
 | `modalItems` > `customStyle` | This has all TextStyle properties. | Available when `Custom` is selected as style for basic items. |
+
+{{< /expandable-table >}}
 
 The default class to style all bottom sheet widgets is named `com_mendix_widget_native_bottomsheet_BottomSheet`.
 
@@ -1332,11 +1432,15 @@ export const com_mendix_widget_native_carousel_Carousel = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element  | Style Properties | Description    |
 | --- | --- | --- |
 | container | This has all ViewStyle properties. | Styles the view surrounding the carousel widget. For best results, make sure to give a fixed `height`.                             |
 | cardLayout | LayoutStyle | Styles the carousel when the layout is set to card  |
 | fullWidthLayout | LayoutStyle  | Styles the carousel when the layout is set to full width. |
+
+{{< /expandable-table >}}
 
 ### Color Picker {#color-picker}
 
@@ -1353,10 +1457,14 @@ export const com_mendix_widget_native_colorpicker_ColorPicker = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | Styles the wrapper view around the whole widget. |
 | `preview` | This has all ViewStyle properties. | Styles the color preview swatch (defaults to `borderRadius: 5`, `minHeight: 50`). |
+
+{{< /expandable-table >}}
 
 The default class to style all color picker widgets is named `com_mendix_widget_native_colorpicker_ColorPicker`.
 
@@ -1447,6 +1555,8 @@ export const com_mendix_widget_native_columnchart_ColumnChart = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties | Description |
 | --- | --- | --- |
 | `container` | All [ViewStyle](https://reactnative.dev/docs/view-style-props) properties. | N/A |
@@ -1491,6 +1601,8 @@ export const com_mendix_widget_native_columnchart_ColumnChart = {
 | `columns` > `customColumnStyles` > `any_custom_column_style_name` > `label` | `fontSize` | Applies a size to the column label (number). |
 | `columns` > `customColumnStyles` > `any_custom_column_style_name` > `label` | `fontStyle` | Applies a font style to the column label (**normal** or **italic**). |
 | `columns` > `customColumnStyles` > `any_custom_column_style_name` > `label` | `fontWeight` | Applies a font weight to the column label ("normal" or "bold" or "100" or "200" or "300" or "400" or "500" or "600" or "700" or "800" or "900"). |
+
+{{< /expandable-table >}}
 
 The default class to style all column chart widgets is named `com_mendix_widget_native_columnchart_ColumnChart`.
 
@@ -1542,6 +1654,8 @@ export const com_mendix_widget_native_feedback_Feedback = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `floatingButton` | This has all ViewStyle properties. | N/A  |
@@ -1563,6 +1677,8 @@ export const com_mendix_widget_native_feedback_Feedback = {
 | `button` | `color` | This is the color of dialog button text. |
 | `buttonDisabled` | `color` | This is the color of dialog button text when disabled. |
 | `activityIndicator` | `color` | This is the color of the activity indicator that is shown while feedback is being submitted. |
+
+{{< /expandable-table >}}
 
 The default class to style all feedback widgets is named `com_mendix_widget_native_feedback_Feedback`. 
 
@@ -1602,6 +1718,8 @@ export const com_mendix_widget_native_floatingactionbutton_FloatingActionButton 
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | ---| --- |
 | `container` | This has all ViewStyle properties. | N/A |
@@ -1615,6 +1733,8 @@ export const com_mendix_widget_native_floatingactionbutton_FloatingActionButton 
 | `secondaryButtonIcon` | This has all ImageStyle properties. | N/A |
 | `secondaryButtonCaption` | This has all TextStyle properties.  | N/A |
 | `secondaryButtonCaptionContainer` | This has all ViewStyle properties. | N/A |
+
+{{< /expandable-table >}}
 
 The default class to style all floating actions buttons is named `com_mendix_widget_native_floatingactionbutton_FloatingActionButton`.
 
@@ -1658,6 +1778,8 @@ export const com_mendix_widget_native_gallery_Gallery = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties | Description |
 | --- | --- | --- |
 | `container` | All [ViewStyle](https://reactnative.dev/docs/view-style-props) properties. | N/A |
@@ -1673,6 +1795,8 @@ export const com_mendix_widget_native_gallery_Gallery = {
 | `loadMoreButtonPressableContainer` | radius | Defines the radius of the ripple effect. (number) (Android only) |
 | `loadMoreButtonPressableContainer` | foreground | Set to true to add the ripple effect to the foreground of the view, instead of the background. (Boolean) (Android only) |
 | `loadMoreButtonCaption` | All [TextStyle](https://reactnative.dev/docs/text-style-props) properties. | Applies a text style to the load more button caption. |
+
+{{< /expandable-table >}}
 
 The default class to style all Gallery widgets is named `com_mendix_widget_native_gallery_Gallery`.
 
@@ -1697,12 +1821,16 @@ export const com_mendix_widget_native_gallerytextfilter_GalleryTextFilter = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties | Description |
 | --- | --- | --- |
 | `textInputContainer` | All [ViewStyle](https://reactnative.dev/docs/view-style-props) properties. | Applies a view style to the container of the text input. |
 | `textInputContainerFocused` | All [ViewStyle](https://reactnative.dev/docs/view-style-props) properties. | Applies a view style to the container of the text input when the text box is focused. |
 | `textInput` | All [ViewStyle](https://reactnative.dev/docs/view-style-props) properties. | Applies a view style to the text input. |
 | `textInputClearIcon` | All [ViewStyle](https://reactnative.dev/docs/view-style-props) properties. | Applies style to the text clear button in the text box. |
+
+{{< /expandable-table >}}
 
 The default class to style all gallery text filter widgets is named `com_mendix_widget_native_gallerytextfilter_GalleryTextFilter`.
 
@@ -1776,6 +1904,8 @@ export const com_mendix_widget_native_introscreen_IntroScreen = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties | Description |
 | --- | --- | --- |
 | `fullscreenContainer` | This has all ViewStyle properties. | N/A |
@@ -1796,6 +1926,8 @@ export const com_mendix_widget_native_introscreen_IntroScreen = {
 | `paginationBetween` > `buttonDone` | Same structure as `paginationAbove` > `buttonSkip`. | Styles the done button in the between-pagination layout. |
 | `paginationBetween` > `buttonPrevious` | Same structure as `paginationAbove` > `buttonSkip`. | Styles the previous button in the between-pagination layout. |
 | `paginationBetween` > `buttonNext` | Same structure as `paginationAbove` > `buttonSkip`. | Styles the next button in the between-pagination layout. |
+
+{{< /expandable-table >}}
 
 The default class to style all intro screen widgets is named `com_mendix_widget_native_introscreen_IntroScreen`.
 
@@ -1882,6 +2014,8 @@ export const com_mendix_widget_native_linechart_LineChart = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties | Description |
 | --- | --- | --- |
 | `container` | All [ViewStyle](https://reactnative.dev/docs/view-style-props) properties. | N/A |
@@ -1927,6 +2061,8 @@ export const com_mendix_widget_native_linechart_LineChart = {
 | `lines` > `customLineStyles` > `any_custom_line_style_name` > `markers` | `size` | Applies a size to the markers of the graph line (number). |
 | `lines` > `customLineStyles` > `any_custom_line_style_name` > `markers` | `symbol` | Applies a symbol to the markers of the graph line ("circle" or "diamond" or "plus" or "minus" or "square" or "star" or "triangleDown" or "triangleUp"). |
 
+{{< /expandable-table >}}
+
 The default class to style all line chart widgets is named `com_mendix_widget_native_linechart_LineChart`.
 
 ### List View Swipe {#list-view-swipe}
@@ -1953,6 +2089,8 @@ export const com_mendix_widget_native_listviewswipe_ListViewSwipe = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | |
@@ -1962,6 +2100,8 @@ export const com_mendix_widget_native_listviewswipe_ListViewSwipe = {
 | `rightAction` | This has all ViewStyle properties. | |
 | `rightAction` |`panelSize` | The number of pixels and the combined size of the background buttons. |
 | `rightAction` |`threshold` | The number of pixels to accept the swipe action. |
+
+{{< /expandable-table >}}
 
 The default class to style all animation widgets is named `com_mendix_widget_native_listviewswipe_ListViewSwipe`.
 
@@ -1991,6 +2131,8 @@ export const com_mendix_widget_native_maps_Maps = {
 
 The widget's style properties are as follows:
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | N/A |
@@ -1998,6 +2140,8 @@ The widget's style properties are as follows:
 | `loadingIndicator` | `color` | This is the color of the loading indicator. |
 | `marker` | `color` | This is the color of the location marker. |
 | `marker` | `opacity` | This is the opacity of the location marker. |
+
+{{< /expandable-table >}}
 
 The default class to style all map widgets is named `com_mendix_widget_native_maps_Maps`.
 
@@ -2041,6 +2185,8 @@ export const com_mendix_widget_native_piedoughnutchart_PieDoughnutChart = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties | Description |
 | --- | --- | --- |
 | `container` | All [ViewStyle](https://reactnative.dev/docs/view-style-props) properties. | |
@@ -2058,6 +2204,8 @@ export const com_mendix_widget_native_piedoughnutchart_PieDoughnutChart = {
 | `slices` | `paddingRight` | Applies padding to the right side of the chart (number). |
 | `slices` | `paddingTop` | Applies padding to the top side of the chart (number). |
 | `slices` | `paddingVertical` | Applies padding to the vertical sides of the chart (number). |
+
+{{< /expandable-table >}}
 
 The default class to style all Pie/Doughnut Chart widgets is named `com_mendix_widget_native_piedoughnutchart_PieDoughnutChart`.
 
@@ -2107,16 +2255,22 @@ export const com_mendix_widget_native_popupmenu_PopupMenu = {
 };
 ```
 
-| Element | Style Properties | Description  |
-| ---| --- | ---|
-| `basic`     | BasicItemStyle |Styles basic items.  | N/A |
-| `custom`    | CustomItemStyle |Styles custom items.  | N/A |
+{{< expandable-table >}}
+
+| Element | Style Properties | Description |
+| --- | --- | --- |
+| `basic` | BasicItemStyle | Styles basic items. |
+| `custom` | CustomItemStyle | Styles custom items. |
 | `buttonContainer` | This has all ViewStyle properties. | Styles the wrapper view of triggerer since there could be multiple elements, and it has to be wrapped in a view. |
 | `container` | This has all ViewStyle properties. | Styles the wrapper view around the whole menu. |
+
+{{< /expandable-table >}}
 
 The default class to style all popup menus is named `com_mendix_widget_native_popupmenu_PopupMenu`.
 
 #### BasicItemStyle
+
+{{< expandable-table >}}
 
 | Element    | Style Properties |  Description     |
 | ----| ---- | ------ |
@@ -2124,7 +2278,11 @@ The default class to style all popup menus is named `com_mendix_widget_native_po
 | `itemStyle` | ItemStyle      | Styles the basic items.      |
 | `dividerColor` | `string`      | Styles the divider color.    |
 
+{{< /expandable-table >}}
+
 #### ItemStyle
+
+{{< expandable-table >}}
 
 | Element | Style Properties  | Description  |
 | -------------| ----- | ----- |
@@ -2135,13 +2293,19 @@ The default class to style all popup menus is named `com_mendix_widget_native_po
 | `dangerStyle` |  This has all TextStyle properties. | Styles all basic menu items which have the `danger` style selected.   |
 | `customStyle` |  This has all TextStyle properties.  | Styles all basic menu items which have the `custom` style selected.  |
 
+{{< /expandable-table >}}
+
 #### CustomItemStyle
+
+{{< expandable-table >}}
 
 | Element   | Style Properties |  Description   |
 | ---------| ---- | ------------ |
 | `container` | This has all ViewStyle properties. | Styles the wrapper container around a custom item. |
 | `itemStyle` | `rippleColor: string`   | Styles the color of touch feedback when item is tapped. Works for both iOS and Android platforms. |
 | `dividerColor` | `string`      | Styles the divider color.      |
+
+{{< /expandable-table >}}
 
 ### Progress Bar {#progress-bar}
 
@@ -2166,12 +2330,16 @@ export const com_mendix_widget_native_progressbar_ProgressBar = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | N/A |
 | `bar` | This has all ViewStyle properties. | N/A |
 | `fill` | `backgroundColor` | This is the background color of the filled progress bar portion. |
 | `validationMessage` | This has all TextStyle properties. |  N/A |
+
+{{< /expandable-table >}}
 
 The default class to style all progress bars is named `com_mendix_widget_native_progressbar_ProgressBar`.
 
@@ -2205,6 +2373,8 @@ export const com_mendix_widget_native_progresscircle_ProgressCircle = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | N/A |
@@ -2216,6 +2386,8 @@ export const com_mendix_widget_native_progresscircle_ProgressCircle = {
 | `fill` | `lineCapRounded` | This determines if the rotating line’s front tip is rounded off or not. |
 | `text` | This has all TextStyle properties. | N/A |
 | `validationMessage` | This has all TextStyle properties. | N/A |
+
+{{< /expandable-table >}}
 
 The default class to style all progress circles is named `com_mendix_widget_native_progresscircle_ProgressCircle`.
 
@@ -2238,12 +2410,16 @@ export const com_mendix_widget_native_qrcode_QRCode = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | N/A |
 | `qrcode` | `size` | The size of the QR code. |
 | `qrcode` | `color`| The color of the QR code. |
 | `qrcode` | `backgroundColor` | The background color behind the QR code. |
+
+{{< /expandable-table >}}
 
 The default class to style all QR codes is named `com_mendix_widget_native_qrcode_QRCode`.
 
@@ -2286,6 +2462,8 @@ export const com_mendix_widget_native_radiobuttons_RadioButtons = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | Styles the wrapper container around the entire widget. |
@@ -2298,6 +2476,8 @@ export const com_mendix_widget_native_radiobuttons_RadioButtons = {
 | `activeButtonStyle` | This has all ViewStyle properties. | Styles the inner circle when the radio button is selected. |
 | `radioButtonItemTitleStyle` | This has all TextStyle properties. | Styles the text of each radio button option. |
 | `validationMessage` | This has all TextStyle properties. | Styles the validation error message. |
+
+{{< /expandable-table >}}
 
 The default class to style all radio buttons is named `com_mendix_widget_native_radiobuttons_RadioButtons`.
 
@@ -2339,6 +2519,8 @@ export const com_mendix_widget_native_rangeslider_RangeSlider = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | ---| --- | --- |
 | `container` | This has all ViewStyle properties. |  N/A  |
@@ -2350,6 +2532,8 @@ export const com_mendix_widget_native_rangeslider_RangeSlider = {
 | `markerActive` | This has all ViewStyle properties. |  N/A  |
 | `markerDisabled` | This has all ViewStyle properties. |  N/A |
 | `validationMessage` | This has all TextStyle properties. |  N/A  |
+
+{{< /expandable-table >}}
 
 The default class to style all range slider inputs is named `com_mendix_widget_native_rangeslider_RangeSlider`.
 
@@ -2376,6 +2560,8 @@ export const com_mendix_widget_native_rating_Rating = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | N/A |
@@ -2384,6 +2570,8 @@ export const com_mendix_widget_native_rating_Rating = {
 | `icon` | `size` | The size of the icon. |
 | `icon` | `color` | The color of the icon. |
 | `icon` | `selectedColor` | The color of the icon when selected. |
+
+{{< /expandable-table >}}
 
 The default class to style all rating inputs is named `com_mendix_widget_native_rating_Rating`.
 
@@ -2399,9 +2587,13 @@ export const com_mendix_widget_native_repeater_Repeater = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. | Styles the wrapper container around the entire repeater. |
+
+{{< /expandable-table >}}
 
 The default class to style all repeater widgets is named `com_mendix_widget_native_repeater_Repeater`.
 
@@ -2419,9 +2611,13 @@ export const com_mendix_widget_native_safeareaview_SafeAreaView = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |        |
+
+{{< /expandable-table >}}
 
 The default class to style all safe area views is named `com_mendix_widget_native_safeareaview_SafeAreaView`.
 
@@ -2464,6 +2660,8 @@ export const com_mendix_widget_native_signature_Signature = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties.   | N/A |
@@ -2479,6 +2677,8 @@ export const com_mendix_widget_native_signature_Signature = {
 | `buttonSaveContainer` | `activeOpacity` | This will change the opacity when touch is active on iOS.  |
 | `buttonSaveContainer` | `underlayColor` | This will change the underlay color when touch is active on iOS.  |
 | `buttonSaveCaption` | This has all TextStyle properties. | N/A |
+
+{{< /expandable-table >}}
 
 The default class to style all text boxes is named `com_mendix_widget_native_signature_Signature`.
 
@@ -2532,6 +2732,8 @@ export const com_mendix_widget_native_switch_Switch = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties.   | N/A  |
@@ -2547,6 +2749,8 @@ export const com_mendix_widget_native_switch_Switch = {
 | `label` | `numberOfLines` | The maximum number of lines to wrap the label text. If the text is any longer it will be cut off with an ellipsis. Defaults to `1`. |
 | `labelDisabled` | Same properties as `label` | Overrides `label` styles if the checkbox is non-editable. |
 | `validationMessage` | This has all TextStyle properties.   |  N/A |
+
+{{< /expandable-table >}}
 
 The default class to style all checkbox inputs is named `com_mendix_widget_native_switch_Switch`.
 
@@ -2582,6 +2786,8 @@ export const com_mendix_widget_native_togglebuttons_ToggleButtons = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |  N/A |
@@ -2591,6 +2797,8 @@ export const com_mendix_widget_native_togglebuttons_ToggleButtons = {
 | `activeButton` | This has all ViewStyle properties. | N/A |
 | `activeButtonText` | This has all TextStyle properties. | N/A |
 | `validationMessage` | This has all TextStyle properties. | N/A |
+
+{{< /expandable-table >}}
 
 The default class to style all toggle buttons is named `com_mendix_widget_native_togglebuttons_ToggleButtons`.
 
@@ -2631,6 +2839,8 @@ export const com_mendix_widget_native_videoplayer_VideoPlayer = {
 
 The widget’s style properties are as follows:
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |  N/A |
@@ -2641,6 +2851,8 @@ The widget’s style properties are as follows:
 | `controlBtnContainerStyle` | This has all ViewStyle properties. | Android only |
 | `fullScreenVideoStyle` | This has all ViewStyle properties. | Android only |
 | `fullScreenActivityIndicatorStyle` | This has all ViewStyle properties. | Android only |
+
+{{< /expandable-table >}}
 
 The default class to style all video players is named `com_mendix_widget_native_videoplayer_VideoPlayer`.
 
@@ -2662,15 +2874,21 @@ export const com_mendix_widget_native_webview_WebView = {
 };
 ```
 
+{{< expandable-table >}}
+
 | Element | Style Properties    | Description |
 | --- | --- | --- |
 | `container` | This has all ViewStyle properties. |      |
 | `errorContainer` | This has all ViewStyle properties. |      |
 | `errorText` | This has all TextStyle properties. |     |
 
+{{< /expandable-table >}}
+
 The default class to style all web views is named `com_mendix_widget_native_webview_WebView`. 
 
 #### LayoutStyle
+
+{{< expandable-table >}}
 
 | Element | Style Properties | Description   |
 | --- | --- | --- |
@@ -2679,7 +2897,11 @@ The default class to style all web views is named `com_mendix_widget_native_webv
 | indicator | `color: string`  | Styles the loading indicator which will be shown while the carousel is loading.   |
 | pagination | Pagination  | Styles pagination container, dots, active dots, and text.  |
 
+{{< /expandable-table >}}
+
 #### Pagination
+
+{{< expandable-table >}}
 
 | Element | Style Properties | Description  |
 | ---|--- | --- |
@@ -2688,6 +2910,8 @@ The default class to style all web views is named `com_mendix_widget_native_webv
 | inactiveDotStyle|  All ViewStyle properties + `opacity: number; scale: number; color: string` | Additional styles for inactive dots. Will be merged with `dotStyle`.  |
 | dotContainerStyle | This has all ViewStyle properties. | Styles the view around individual pagination dots.  |
 | text | This has all TextStyle properties.| Will be applied when there are more than five elements in carousel, in which case pagination buttons become text like **1/5**. |
+
+{{< /expandable-table >}}
 
 The default class to style all popup menus is named `com_mendix_widget_native_carousel_Carousel`.
 

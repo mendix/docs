@@ -110,16 +110,22 @@ You can navigate between Studio Pro panes (for example, the domain model editor 
 
 There are alternative ways to navigate between tabs within panes: 
 
+{{< expandable-table >}}
+
 | Key | Description |
 | --- | --- |
 | <kbd>Ctrl</kbd> + <kbd>1</kbd> - <kbd>0</kbd> | Switch to tab at selected tab position in the current window. |
 | <kbd>Ctrl</kbd> + <kbd>Page&nbsp;up</kbd> / <kbd>Page&nbsp;down</kbd> | Switch to next/previous tab in active pane. |
+
+{{< /expandable-table >}}
 
 Most menu items also have shortcut keys assigned to them that can be used in all panes. These are shown in the menus, listed in the [Menu Shortcut Keys](#menu-shortcuts) section, below, and also listed on the documentation page for each menu under [Menus](/refguide9/menus/).
 
 ##### Editors Only {#editors-only}
 
 The following key combinations work in the editors, such as the Domain Model, Pages, Workflows, Microflow, or Navigation editor.
+
+{{< expandable-table >}}
 
 | Key | Description |
 | --- | --- |
@@ -135,17 +141,25 @@ The following key combinations work in the editors, such as the Domain Model, Pa
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> | Copy the inline styles, classes, and design properties of a widget. |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | Paste the widget styling onto another selected widget. |
 
+{{< /expandable-table >}}
+
 ##### Panes Only
 
 The following key combinations work in the panes of Studio Pro:
+
+{{< expandable-table >}}
 
 | Key                                                    | Description                                                  |
 | ------------------------------------------------------ | ------------------------------------------------------------ |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F7</kbd> | Navigate between panes (opens pane navigation dialog where panes are called *active tool windows*). |
 
+{{< /expandable-table >}}
+
 #### Dialog Boxes
 
 In most dialog boxes for editing properties, the following shortcut keys can be used:
+
+{{< expandable-table >}}
 
 | Key | Description |
 | --- | --- |
@@ -153,7 +167,11 @@ In most dialog boxes for editing properties, the following shortcut keys can be 
 | <kbd>Esc</kbd> | Cancels all changes and closes the dialog box. Works as if the **Cancel** button was clicked. |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Tab</kbd> | Switches between tabs in a tabbed dialog box. |
 
+{{< /expandable-table >}}
+
 In most edit grids (such as the list of attributes in the entity properties), the following shortcut keys can be used:
+
+{{< expandable-table >}}
 
 | Key | Description |
 | --- | --- |
@@ -163,9 +181,13 @@ In most edit grids (such as the list of attributes in the entity properties), th
 | <kbd>↑</kbd> / <kbd>↓</kbd> | Selects previous/next item. |
 | <kbd>Ctrl</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> | Moves selected item(s) up/down. |
 
+{{< /expandable-table >}}
+
 ### Domain Model Editor Shortcut Keys
 
 The following shortcut keys are available in the domain model editor:
+
+{{< expandable-table >}}
 
 | Key | Description |
 | --- | --- |
@@ -175,9 +197,13 @@ The following shortcut keys are available in the domain model editor:
 | <kbd>Enter</kbd> | Edits the properties of the currently selected entity, attribute, or association in a dialog box. |
 | <kbd>Esc</kbd> | Clears selection. |
 
+{{< /expandable-table >}}
+
 ### Page Editor Shortcut Keys
 
 The following shortcut keys are available in the page editor:
+
+{{< expandable-table >}}
 
 | Key | Description |
 | --- | --- |
@@ -186,9 +212,13 @@ The following shortcut keys are available in the page editor:
 | <kbd>Enter</kbd> | Edits the properties of the currently selected object in a dialog box. |
 | <kbd>F2</kbd> | Edits the caption of a label or button, or the contents of text, inline on the page. You can also just start typing a letter or a digit and the caption will be replaced by what you type. |
 
+{{< /expandable-table >}}
+
 ### Microflow and Nanoflow Editor Shortcut Keys
 
 The following shortcut keys are available in the microflow and nanoflow editors:
+
+{{< expandable-table >}}
 
 | Key | Description |
 | --- | --- |
@@ -199,9 +229,13 @@ The following shortcut keys are available in the microflow and nanoflow editors:
 | <kbd>Shift</kbd>  | By holding <kbd>Shift</kbd> when resizing an activity, it will stay centered at its current position and expand equally in all directions. |
 | <kbd>Ctrl</kbd>  | When pressing the <kbd>Ctrl</kbd>, you can select additional activities. Clicking a selected component while holding <kbd>Ctrl</kbd> will deselect it. |
 
+{{< /expandable-table >}}
+
 ### Debugger Shortcut Keys {#debugger-shortcuts}
 
 The following shortcut keys are available for the debugger:
+
+{{< expandable-table >}}
 
 | Key | Description |
 | --- | --- |
@@ -210,9 +244,13 @@ The following shortcut keys are available for the debugger:
 | <kbd>Alt</kbd> + <kbd>F7</kbd> | *Step out* – instructs the debugger to leave the sub-microflow/sub-nanoflow or loop. |
 | <kbd>Alt</kbd> + <kbd>F8</kbd> | *Continue* – instructs the debugger to continue until it reaches another breakpoint. |
 
+{{< /expandable-table >}}
+
 ### Menu Shortcut Keys {#menu-shortcuts}
 
 The following shortcut keys are assigned to menu actions that can be used in all panes. These are also shown in the menus and listed on the documentation page for each menu under [Menus](/refguide9/menus/).
+
+{{< expandable-table >}}
 
 | Key | Description |
 | --- | --- |
@@ -246,6 +284,8 @@ The following shortcut keys are assigned to menu actions that can be used in all
 | <kbd>Ctrl</kbd> + <kbd>W</kbd> | Closes the current document. |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> | Closes all document tabs. |
 | <kbd>Delete</kbd> | Deletes the selected element. |
+
+{{< /expandable-table >}}
 
 ## Read More
 

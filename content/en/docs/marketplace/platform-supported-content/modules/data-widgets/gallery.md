@@ -205,12 +205,16 @@ It is not possible to use both selection and onClick actions simultaneously when
 
 #### Supported Combinations
 
+{{< expandable-table >}}
+
 | Selection Mode | On Click Trigger | Selection Method | Click Action                                  | Supported |
 | -------------- | ---------------- | ---------------- | --------------------------------------------- | --------- |
 | None           | Single click     | N/A              | ✓ Click triggers action                       | ✓ Yes     |
 | None           | Double click     | N/A              | ✓ Double-click triggers action                | ✓ Yes     |
 | Single/Multi   | Single click     | Item click       | ✗ Ambiguous interaction                       | ✗ No  |
 | Single/Multi   | Double click     | Item click       | ✓ Click selects, double-click triggers action | ✓ Yes     |
+
+{{< /expandable-table >}}
 
 #### Error Prevention
 

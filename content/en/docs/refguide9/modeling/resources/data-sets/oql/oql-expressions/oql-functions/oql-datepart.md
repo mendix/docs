@@ -33,6 +33,8 @@ The optional `timezone` parameter is available in [Studio Pro 9.22.0](/releaseno
 
 ## Example{#oql-datepart-example}
 
+{{< expandable-table >}}
+
 | datepart | Definition | Example (Friday July 1, 2005, 16:34:20) |
 | --- | --- | --- |
 | `YEAR` |   | 2005 |
@@ -45,3 +47,5 @@ The optional `timezone` parameter is available in [Studio Pro 9.22.0](/releaseno
 | `HOUR` | 0 to 23 | 16 |
 | `MINUTE` | 0 to 59 | 34 |
 | `SECOND` | 0 to 59 | 20 |
+
+{{< /expandable-table >}}

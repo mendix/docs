@@ -63,11 +63,15 @@ File manager properties consist of the following sections:
 
 The **Type** property indicates how the end-user will be able to use the file manager.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Upload | The file manager can only be used to upload a file. |
 | Download | The file manager can only be used to download a file. |
 | Both *(default)*  | The file manager can be used to both upload and download a file. |
+
+{{< /expandable-table >}}
 
 #### Max File Size (MB)
 

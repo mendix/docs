@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-23 (03) control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-23 (03) |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Studio Pro/Runtime |
+
+{{< /expandable-table >}}
 
 ## Control
 

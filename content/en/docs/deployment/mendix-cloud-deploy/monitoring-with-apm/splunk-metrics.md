@@ -36,6 +36,8 @@ To send your runtime information to Splunk Cloud Platform, you need to set it up
 3. Switch to the [**Runtime** tab](/developerportal/deploy/environments-details/#runtime-tab).
 4. Add the following **Custom Environment Variables**.
 
+    {{< expandable-table >}}
+
     | Variable                       | Description                                                                                                                                                                                                                                                                                                                            | Default |
     |--------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
     | `SPLUNK_HOST`                  | The hostname or the IP address of the Splunk Cloud Platform Controller without the scheme (protocol). An example is `test.splunkcloud.com`.                                                                                                                                                                                            |         |
@@ -46,6 +48,8 @@ To send your runtime information to Splunk Cloud Platform, you need to set it up
     | `FLUENTBIT_LOGS_MEM_BUF_LIMIT` | Defines the maximum total memory an input plugin can use for buffering log records before they are processed or flushed to storage/output. Limits memory which can be consumed by the Fluentbit agent.                                                                                                                                 | `50MB`  |
     | `SPLUNK_ENABLE_METRICS`        | Sends application metrics to Splunk when it's set to `true`. Disabled by default. A metrics index is also required, refer to the [metrics index information](#splunk-metrics-info) below.                                                                                                                                                               | `false` |
     | `APM_ENABLE_ACCESS_LOGS`       | Sends access logs to Splunk when it's set to `true`. Disabled by default.                                                                                                                                                                                                                                                              | `false` |
+
+    {{< /expandable-table >}}
 
     <div id="splunk-metrics-info">
     {{% alert color="info" %}}**Splunk supports two types of indexes:** <br/>

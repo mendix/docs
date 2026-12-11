@@ -76,6 +76,8 @@ The event types listed in the tables below correspond to the enumeration values 
 
 ### Workflow Lifecycle Events
 
+{{< expandable-table >}}
+
 | Event Type | Description | Examples |
 | --- | --- |--- |
 | Workflow Completed | Triggered when a workflow completes successfully | |
@@ -92,7 +94,11 @@ The event types listed in the tables below correspond to the enumeration values 
 | Workflow Resolved | Triggered when the workflow is continued after being incompatible | See the [Operation](/refguide/change-workflow-state/#operation) section in *Change Workflow State* |
 | Workflow Jump-To Option Applied | Triggered when a jump-to option is applied on the workflow | See [Jumping to Different Activities in a Workflow](/refguide/jump-to/) |
 
+{{< /expandable-table >}}
+
 ### Activity Events {#activity-event-type}
+
+{{< expandable-table >}}
 
 | Event Type | Description | Examples |
 | --- | --- | --- |
@@ -114,6 +120,8 @@ The event types listed in the tables below correspond to the enumeration values 
 | User Task Started | Triggered in following cases:<br /><ul><li>User targeting is evaluated</li><li>On-created microflow is successfully scheduled | See [User Task](/refguide/user-task/) or [Multi-User Task](/refguide/multi-user-task/) |
 | Multi-User Task Outcome Selected | Triggered when a vote is specified for a multi-user task | |
 | User Task Ended | Triggered in following cases:<br /><ul><li>User task fails</li><li>Workflow suspended on a user task is aborted, restarted, or when jump-to option is applied</li><li>Parallel path containing a user task is removed and workflow is continued | See [User Task](/refguide/user-task/) or [Multi-User Task](/refguide/multi-user-task/)<br><br>User task can fail due to the following reasons:<br /><ul><li>On-created microflow fails</li><li>When number of required users is more than the targeted users in a multi-user task <br><br>{{% alert color="info" %}}**WorkflowActivityRecord** for failure cases will have the **Failed** activity state.<br><br>**WorkflowActivityRecord** will only have one actor in the case of a single-user task.{{% /alert %}} |
+
+{{< /expandable-table >}}
 
 ## Sub-Workflows
 

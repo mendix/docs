@@ -41,10 +41,14 @@ Use the following command pattern for `mx show-app-version`:
 
 These are the `OPTIONS`:
 
+{{< expandable-table >}}
+
 | Option | Shortcut | Result |
 | --- | --- | --- |
 | `--based-on` | `-b` | Shows the `Based on` version. |
 | `--help` | | Shows help for the `mx show-app-version` command and exits. |
+
+{{< /expandable-table >}}
 
 For `MPR-FILE`, enter an *.mpr* file.
 
@@ -63,11 +67,15 @@ This command uses the common format exit codes described above for all app-versi
 
 This table shows the return codes and their description:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | `0` | No errors. |
 | `315` | If `-b` was specified, but the app is not based on a solution.  |
 | `313` | If `-b` was not specified, but distribution as a solution is not enabled for the app. |
+
+{{< /expandable-table >}}
 
 ## mx set-app-version Command {#set-app-version}
 
@@ -81,9 +89,13 @@ Use the following command pattern for `mx set-app-version`:
 
 These are the `OPTIONS`:
 
+{{< expandable-table >}}
+
 | Option | Result |
 | --- | --- |
 | `--help` | Shows help for the `mx set-app-version` command and exits. |
+
+{{< /expandable-table >}}
 
 For `MPR-FILE`, enter an *.mpr* file.
 
@@ -101,8 +113,12 @@ This command uses the common format exit codes described above for all app-versi
 
 This table shows the return codes and their description:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | `0` | No errors. |
 | `124` | The version is not in the SemVer format. |
 | `313` | Distribution as a solution is not enabled for the app. |
+
+{{< /expandable-table >}}

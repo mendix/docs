@@ -29,6 +29,8 @@ For guidance on writing effective prompts for Maia, refer to [Prompt Engineering
 
 Maia Make can generate new documents, modify existing documents, and explain app documents and structures through a unified conversational interface. The following table lists all document types that Maia Make can work with and the Studio Pro version in which support for each document type was introduced:
 
+{{< expandable-table >}}
+
 | Document Type | Available in Maia Make from | Remarks |
 | --- | --- | --- |
 | [Domain model](/refguide/maia-for-domain-model/) | Studio Pro 11.8 | |
@@ -55,9 +57,13 @@ Maia Make can generate new documents, modify existing documents, and explain app
 | External Database Connector | Studio Pro 11.16 | |
 | XML Schemas | Studio Pro 11.17 | |
 
+{{< /expandable-table >}}
+
 ### Maia Make Standalone Capabilities
 
 The following table lists Maia Make Standalone Capabilities and the Studio Pro version in which each capability was introduced:
+
+{{< expandable-table >}}
 
 | Capability | Description | Available in Maia Make from | Remarks |
 | --- | --- | --- | --- |
@@ -72,9 +78,13 @@ The following table lists Maia Make Standalone Capabilities and the Studio Pro v
 | [Tools API](/apidocs-mxsdk/apidocs/web-extensibility-api-11/tools-api/) | Lets a Studio Pro extension register custom tools that Maia can call. | Studio Pro 11.15 | |
 | [Maia Chat API](/apidocs-mxsdk/apidocs/web-extensibility-api-11/maia-chat-api/) | Lets a Studio Pro extension fill in the Maia chat prompt, for the user to review or to send automatically. | Studio Pro 11.16 | |
 
+{{< /expandable-table >}}
+
 ### Maia Make General Capabilities {#general-capabilities}
 
 The following table lists the general capabilities of Maia Make and the Studio Pro version in which support for each capability was introduced:
+
+{{< expandable-table >}}
 
 | Capability | Description | Available in Maia Make from | Remarks |
 | --- | --- | --- | --- |
@@ -93,6 +103,8 @@ The following table lists the general capabilities of Maia Make and the Studio P
 | Automatic saving | Maia saves the documents it changes, so you do not need to save them manually. | Studio Pro 11.15 | |
 | Delete documents | Allows Maia to delete documents in your app. | Studio Pro 11.16 | Maia asks for your permission first. You cannot undo a deletion. |
 | UI testing | Allows Maia to test the running app in the browser. | Studio Pro 11.16 | Testing needs to be done in Edge or Chrome. |
+
+{{< /expandable-table >}}
 
 ## Using Maia Make Capabilities
 

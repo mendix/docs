@@ -63,6 +63,8 @@ Using this channel, any Mendix user who has been given the correct authority can
 
 The table below shows the differences between the capabilities for apps deployed to Mendix Cloud and Mendix on Kubernetes Connected.
 
+{{< expandable-table >}}
+
 | Capability | Mendix Cloud | Mendix on Kubernetes Connected |
 | --- | --- | --- |
 | Environment provisioning | Fully automated | Provisioned with database and blob storage provided by the customer |
@@ -72,6 +74,8 @@ The table below shows the differences between the capabilities for apps deployed
 | Monitoring | Mendix Portal | App metrics sent to a Prometheus-compatible monitoring tool |
 | App logs | Mendix Portal | Prints app logs to `stdout` |
 | Remote debugging | Mendix Portal + Studio Pro | Mendix Portal + Studio Pro |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 ¹ No backup or restore functionality is installed automatically with Mendix on Kubernetes. You will need to choose and deploy your own solution, dependent on your choice of database, file storage, and cloud platform.

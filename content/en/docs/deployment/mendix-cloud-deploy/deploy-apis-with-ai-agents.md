@@ -86,6 +86,8 @@ Once connected, your AI assistant has access to the following capabilities.
 
 ### Apps and Environments
 
+{{< expandable-table >}}
+
 | Action | Example Prompt |
 | --- | --- |
 | List your apps | "Show me all my Mendix apps" |
@@ -99,7 +101,11 @@ Once connected, your AI assistant has access to the following capabilities.
 | Clean an environment | "Clean the test environment" |
 | Create a Free App | "Create a free app for project X" |
 
+{{< /expandable-table >}}
+
 ### Deployments and Packages
+
+{{< expandable-table >}}
 
 | Action | Example Prompt |
 | --- | --- |
@@ -109,7 +115,11 @@ Once connected, your AI assistant has access to the following capabilities.
 | Delete a package | "Delete the oldest unused package" |
 | Check deployment status | "What's the status of the current deployment?" |
 
+{{< /expandable-table >}}
+
 ### Backups
+
+{{< expandable-table >}}
 
 | Action | Example Prompt |
 | --- | --- |
@@ -118,20 +128,30 @@ Once connected, your AI assistant has access to the following capabilities.
 | Download a backup | "Download the latest database backup" |
 | Restore from a snapshot | "Restore acceptance from the last production snapshot" |
 
+{{< /expandable-table >}}
+
 ### Logs
+
+{{< expandable-table >}}
 
 | Action | Example Prompt |
 | --- | --- |
 | Get access logs | "Download access logs for production from yesterday" |
 | Get application logs | "Get the runtime logs for acceptance on 2025-01-15" |
 
+{{< /expandable-table >}}
+
 ### Permissions
+
+{{< expandable-table >}}
 
 | Action | Example Prompt |
 | --- | --- |
 | View permissions | "Who has access to the production environment?" |
 | Update permissions | "Give `user@company.com` deploy access to acceptance" |
 | Update Technical Contact | "Set `jane@company.com` as the Technical Contact" |
+
+{{< /expandable-table >}}
 
 ## Authentication {#authentication}
 
@@ -155,11 +175,15 @@ Clients that only support OAuth 2.0 authentication without custom header support
 
 The following limitations apply:
 
+{{< expandable-table >}}
+
 | Limitation | Details |
 | --- | --- |
 | File uploads not supported | The MCP gateway does not support `application/octet-stream` content types. APIs that require binary file upload, such as uploading a deployment package, are not supported. Use the Mendix Portal or the Mendix CLI instead. |
 | Rate limiting | Requests are limited to 60 per minute. High-volume automated workflows may exceed this limit. |
 | OAuth-only clients | Clients that exclusively use OAuth 2.0 for MCP authentication cannot connect. |
+
+{{< /expandable-table >}}
 
 ## Troubleshooting {#troubleshooting}
 

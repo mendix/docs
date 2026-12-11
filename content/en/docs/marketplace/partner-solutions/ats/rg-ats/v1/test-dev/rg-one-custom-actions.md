@@ -56,14 +56,18 @@ By clicking **New** under **Input Parameters**, you open the **Edit Input Parame
 
 When adding a new input parameter, you have the following options:
 
-Field | Description
---- | ---
-Name | Sets the name of the input parameter.
-Description | The description of your input parameter.
-Datatype | The datatype of the parameter.
-Required/Optional | Sets if the parameter is required or can be left open.
-Show as Password | Sets if the parameter is readable in cleartext or hidden.
-Type | Sets if the parameter is used as an input for a Selenium or internal function (should normally be **Default**).
+{{< expandable-table >}}
+
+| Field | Description |
+| --- | --- |
+| Name | Sets the name of the input parameter. |
+| Description | The description of your input parameter. |
+| Datatype | The datatype of the parameter. |
+| Required/Optional | Sets if the parameter is required or can be left open. |
+| Show as Password | Sets if the parameter is readable in cleartext or hidden. |
+| Type | Sets if the parameter is used as an input for a Selenium or internal function (should normally be **Default**). |
+
+{{< /expandable-table >}}
 
 ### Enumerations
 
@@ -90,12 +94,16 @@ Setting an output parameter, works in a similar way to setting an input paramete
 
 For an output parameter you can set the following:
 
-Field | Description
---- | ---
-Name | The name of the output parameter.
-Description | The description of the output parameter.
-Datatype | The datatype of the output parameter.
-Required/Optional | Sets if the parameter is required to be set.
+{{< expandable-table >}}
+
+| Field | Description |
+| --- | --- |
+| Name | The name of the output parameter. |
+| Description | The description of the output parameter. |
+| Datatype | The datatype of the output parameter. |
+| Required/Optional | Sets if the parameter is required to be set. |
+
+{{< /expandable-table >}}
 
 After an output parameter has been set, this parameter needs to be returned manually by using the *Set Return Value* action.
 

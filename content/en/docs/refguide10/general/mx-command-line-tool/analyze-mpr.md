@@ -26,11 +26,15 @@ The `TARGET-FILE` points to the location of the project file (this file has the 
 
 The `OPTIONS` are described in the table below:
 
+{{< expandable-table >}}
+
 | Option | Result |
 | --- | --- |
 | `--big-string-threshold` | (Default: 1000) The number of bytes from which to consider a String value 'big' (for `Content categories` section) |
 | `--big-blob-threshold` | (Default: 1000) The number of bytes from which to consider a BLOB value 'big' (for `Content categories` section) |
 | `--help` | Displays the help screen. |
+
+{{< /expandable-table >}}
 
 ### Analysis
 

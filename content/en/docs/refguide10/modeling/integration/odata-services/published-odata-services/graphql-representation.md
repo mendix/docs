@@ -12,6 +12,8 @@ A GraphQL service's response content type is `application/json` with character s
 
 ## Attributes {#attributes}
 
+{{< expandable-table >}}
+
 | Mendix Data Type | GraphQL Type |
 | --- | --- |
 | ID (not supported)  |   |
@@ -25,6 +27,8 @@ A GraphQL service's response content type is `application/json` with character s
 | Integer | Int |
 | Long | Long (a scalar defined in the schema) |
 | String | String |
+
+{{< /expandable-table >}}
 
 ## Associations {#associations}
 

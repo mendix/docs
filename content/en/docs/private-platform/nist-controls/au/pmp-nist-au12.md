@@ -10,10 +10,14 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AU-12 control.
 
+{{< expandable-table >}}
+
 | Control ID | AU-12 |
 | --- | --- |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -137,11 +141,15 @@ Private Mendix Platform activity logs are available in the Admin interface at **
 
 Private Mendix Platform records and displays platform-level audit events in real time. The **Recent Logs*** tab shows entries with the following structure:
 
+{{< expandable-table >}}
+
 | Field | Example Value |
 | --- | --- |
 | Category | `Admin` |
 | Event Description | `The user USERNAME login` |
 | Timestamp | `04-29-2026 05:01:27.659 (UTC-04:00)` |
+
+{{< /expandable-table >}}
 
 Example event types include the following:
 
@@ -165,6 +173,8 @@ The following filter capabilities are available:
 
 Private Mendix Platform automatically archives platform audit logs on a daily schedule. The **Archived Logs** tab shows values like in the following example:
 
+{{< expandable-table >}}
+
 | Archived Date | Archived Period | File Size |
 | --- | --- | --- |
 | `04-30-2026, 08:39:42` | `04-29-2026 > 04-30-2026` | `17.056 Kb` |
@@ -172,6 +182,8 @@ Private Mendix Platform automatically archives platform audit logs on a daily sc
 | `04-10-2026, 09:44:56` | `04-09-2026 > 04-10-2026` | `4.091 Kb` |
 | `04-04-2026, 08:16:10` | `04-03-2026 > 04-04-2026` | `6.396 Kb` |
 | `03-31-2026, 08:00:00` | `03-30-2026 > 03-31-2026` | `1.03 Kb` |
+
+{{< /expandable-table >}}
 
 Each archived file can be individually downloaded by a Private Mendix Platform Admin.
 
@@ -181,10 +193,14 @@ Each archived file can be individually downloaded by a Private Mendix Platform A
 
 The **Log Settings** tab exposes two admin-configurable parameters:
 
+{{< expandable-table >}}
+
 | Setting | Options | Example Value |
 | --- | --- | --- |
 | Retention period for backup logs | 1,  30, 90, 180, 365 days | 1 day |
 | Timestamp timezone for display | Any IANA world timezone | (GMT-04:00) Santiago/America |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/private-platform/nist-au/nist-au-12-3.png" class="no-border" >}}
 
@@ -192,11 +208,15 @@ The **Log Settings** tab exposes two admin-configurable parameters:
 
 Private Mendix Platform provides an on-demand custom report export function accessible from the **Recent Logs** tab:
 
+{{< expandable-table >}}
+
 | Setting | Options |
 | --- | --- |
 | Log level | Event; Summary (default); Complete |
 | Export format | PDF (default); Doc2007; JSON; XML |
 | Date range | Configurable start date and end date with time picker |
+
+{{< /expandable-table >}}
 
 This allows a Private Mendix Platform Admin to generate time-bounded audit reports in multiple formats for review, submission to auditors, or integration with external SIEM systems.
 

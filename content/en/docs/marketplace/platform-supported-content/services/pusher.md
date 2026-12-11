@@ -29,6 +29,8 @@ The listening widget only listens while the page is active, so it cannot receive
 
 * External service [Pusher](https://pusher.com/). The service is built around Pusher [Channels](https://pusher.com/channels). Pusher is a paid service and also provides a [free Sandbox plan](https://pusher.com/channels/pricing):
 
+    {{< expandable-table >}}
+
     | Detail | Sandbox |
     | --- | --- |
     | Price | Free |
@@ -37,6 +39,8 @@ The listening widget only listens while the page is active, so it cannot receive
     | Messages | 200k / Day |
     | Support | Limited |
     | Protection | SSL |
+
+    {{< /expandable-table >}}
 
 ### React Client Compatibility
 

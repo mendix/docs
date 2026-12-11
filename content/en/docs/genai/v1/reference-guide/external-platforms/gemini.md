@@ -63,11 +63,15 @@ After you install the Gemini and OpenAI connectors, you can find them in the **M
 
 The following inputs are required for the Gemini configuration: 
 
+{{< expandable-table >}}
+
 | Parameter | Value |
 | ----------- | ------------------------------------------------------------ |
 | Display name | This is the name identifier of a configuration (for example, *MyConfiguration*). |
 | Endpoint | This is the API endpoint (for example, `https://generativelanguage.googleapis.com/v1beta/openai/`) |
 | Token | This is the access token to authorize your API call. <br />To get an API key, follow the steps mentioned in the [Gemini API quickstart](https://ai.google.dev/gemini-api/docs/quickstart). |
+
+{{< /expandable-table >}}
 
 #### Configuring the Gemini Deployed Models
 
@@ -175,11 +179,15 @@ The **Documentation** pane displays the documentation for the currently selected
 
 Gemini supports the following [tool choice types](/agents/agents-kit-1/reference-guide/commons/#enum-toolchoice) of GenAI Commons for the [Tools: Set Tool Choice](/agents/agents-kit-1/reference-guide/commons/#set-toolchoice) action. For API mapping reference, see the table below:
 
+{{< expandable-table >}}
+
 | GenAI Commons (Mendix) | Gemini |
 | ----------------------- | ------- |
 | auto | auto |
 | any | any |
 | none | none |
+
+{{< /expandable-table >}}
 
 ### List Models {#list-models}
 

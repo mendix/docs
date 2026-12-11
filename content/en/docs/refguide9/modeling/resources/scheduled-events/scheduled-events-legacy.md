@@ -45,19 +45,29 @@ The `ScheduledEventInformation` objects are not cleared automatically. If you ha
 
 ## Common Properties {#common-properties}
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Name | The name of the scheduled event. This name is stored in the `ScheduledEventInformation` objects at runtime, so that runs of the scheduled event are recognizable. |
 | Documentation | This field is for documentation purposes in the app model only. Its value is not visible to end-users and doesn't influence the behavior of your application. |
 
+{{< /expandable-table >}}
+
 ## Execution Properties
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
 | Microflow | The microflow that is executed when the scheduled event is executed. It should have no parameters and is run with all rights (see [Microflow](/refguide9/microflow/)). |
 | Enabled | The microflow is only executed if the scheduled event is enabled. This setting only applies when running from Studio Pro or from Eclipse. On production environments, scheduled events are enabled/disabled via the platform tools (for example [Projects](https://projects.home.mendix.com/) or Windows Service Console). |
 
+{{< /expandable-table >}}
+
 ## Timing Properties
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
@@ -65,6 +75,8 @@ The `ScheduledEventInformation` objects are not cleared automatically. If you ha
 | Repeat | The scheduled event is repeated with the indicated interval (for example, every 5 minutes) if repeat is set to **Yes**. |
 | Interval | This number together with the interval type indicates how large the interval is between two events. This number should be greater than zero. |
 | Interval type | The interval type determines the unit of the interval. Together with the interval number it indicates how large the interval between two events is. For example, 1 day or 10 minutes. |
+
+{{< /expandable-table >}}
 
 ## Additional Information
 

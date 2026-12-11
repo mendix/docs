@@ -47,11 +47,15 @@ On the **Portfolio Landscape Overview** page, each card represents a portfolio. 
 
 Currently, the privacy settings of a portfolio can be private, restricted, or open. The table below shows their differences:
 
+{{< expandable-table >}}
+
 | Portfolio type | Visible in the **Company Portfolios** section?         | Can users access the portfolio without joining the portfolio? | Can Portfolio Managers add users to the portfolio? * | Can users apply to join the portfolio? ** | Can Mendix Admins govern the creation of the portfolio? *** |
 |-|-|-|-|-|-|
 | Private        | {{< icon name="remove-circle-filled" color="red" >}}      | {{< icon name="remove-circle-filled" color="red" >}} |{{< icon name="checkmark-circle-filled" color="green" >}}|{{< icon name="remove-circle-filled" color="red" >}}|{{< icon name="remove-circle-filled" color="red" >}}|
 | Restricted     | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} |{{< icon name="checkmark-circle-filled" color="green" >}}|{{< icon name="checkmark-circle-filled" color="green" >}}|{{< icon name="remove-circle-filled" color="green" >}}|
 | Open           | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} |{{< icon name="checkmark-circle-filled" color="green" >}}|{{< icon name="checkmark-circle-filled" color="green" >}}|{{< icon name="remove-circle-filled" color="green" >}}|
+
+{{< /expandable-table >}}
 
 \* A Portfolio Manager can add users to the portfolio on the [Access Management](/developerportal/portfolio-management/access-management/#add-users) page.
 

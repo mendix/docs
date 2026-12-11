@@ -62,12 +62,16 @@ The **Events** section has the following property, which provides control over s
 
 ## Supported Barcode Types {#supported-barcode-types}
 
+{{< expandable-table >}}
+
 | 1D Product | 1D Industrial       | 2D             |
 | ---------- | ------------------- | -------------- |
 | UPC-A      | Code 39             | QR Code        |
 | UPC-E      | Code 128            | Data Matrix    |
 | EAN-8      | ITF                 | Aztec          |
 | EAN-13     | RSS-14              | PDF 417        |
+
+{{< /expandable-table >}}
 
 ## Styling
 

@@ -59,12 +59,16 @@ You can navigate inside ATS using the menu on the left side of the screen.
 
 Using the menu, you can navigate to different pages inside ATS:
 
+{{< expandable-table >}}
+
 | Menu Item             | Explanation                                                                                          |
 | -------------------------- | ----------------------------------------------------------------------------------------------------|
 | **My Apps**             | This button will bring you back to the startpage.|
 | **Dashboard**               | Gives an overview over the selected app.|
 | **Test Cases**              | This page contains the **Repository**, the **Test Data**, and the **Stories**. Here you can create new test cases, test suites, and test data. You can also connect your user stories to your test cases.|
 | **Test Runs**               | This page contains the **Jobs**, **Schedules**, and **CI/CD Templates**. Here you can see the results of your test cases, create new schedules, and create a CI/CD template for your test case/suite. |
+
+{{< /expandable-table >}}
 
 ## Different User Roles {#roles}
 

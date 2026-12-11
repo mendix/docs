@@ -56,12 +56,16 @@ The call fails with a SOAP fault if one of the following situations occurs:
 
 The following settings are available:
 
+{{< expandable-table >}}
+
 | Setting | Description |
 | --- | --- |
 | **Schema import wizard** | Opens the **Schema import wizard** dialog box, which creates the XML schema and the import mapping for the header. For more information, see [Schema Import Wizard](#schema-import-wizard). |
 | **Import mapping** | The [import mapping](/refguide9/import-mappings/) that converts the header element into an object. Select an import mapping that you created yourself or with the wizard. |
 | **If no object was found** | The action to perform when the import mapping cannot obtain a Mendix object, for example, when a database lookup finds no match. This setting is only shown when the selected import mapping has **Decide this at the place where the mapping gets used** selected. For more information, see [If No Object Was Found](/refguide9/import-mappings/#if-no-object-was-found). |
 | **Microflow** | The authentication microflow. It must have a single parameter of the entity type that the import mapping creates, and it must return a `System.User` object. |
+
+{{< /expandable-table >}}
 
 ##### Schema Import Wizard {#schema-import-wizard}
 

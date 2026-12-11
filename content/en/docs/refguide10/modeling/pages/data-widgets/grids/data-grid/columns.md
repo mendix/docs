@@ -40,10 +40,14 @@ The attribute (path) property specifies the attribute's value that is displayed 
 
 Only for Attributes of the Enumeration Type. A column connected to an attribute of type enumeration can show its contexts as text (default) or as image.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Text | Show the caption text of the enumeration. |
 | Image | Show the image of the enumeration value. |
+
+{{< /expandable-table >}}
 
 #### Decimal Precision 
 
@@ -86,6 +90,8 @@ The editable property indicates whether the values of the column will be editabl
 
 The values in a column can be aggregated in several ways. The aggregate function determines the way in which the values are aggregated. The aggregate will be shown at the bottom of the column that precedes by the aggregate caption (see below).
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | None | Do not aggregate the values in the column. |
@@ -94,6 +100,8 @@ The values in a column can be aggregated in several ways. The aggregate function
 | Maximum | Show the largest value. |
 | Sum | Show the sum of the values. |
 | Count | Show the count of the values. |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 Note that all objects will be taken into account, and not just the ones on the current page.

@@ -79,6 +79,8 @@ The number of requests per second is split up by request handlers. These are the
 
 These are the commonly used types:
 
+{{< expandable-table >}}
+
 | Request Type   | Explanation                                               |
 |----------------|-----------------------------------------------------------|
 | **api-doc/**   | A general API doc overview for other doc request handlers |
@@ -93,6 +95,8 @@ These are the commonly used types:
 | **ws/**        | SOAP webservice call request handler                      |
 | **xas/**       | Request handler used by the Mendix Runtime itself         |
 
+{{< /expandable-table >}}
+
 Additional information about request handlers is available on the following pages:
 
 * The [Requests](/refguide/monitoring-mendix-runtime/#request-handlers) section of *Monitoring Mendix Runtime*
@@ -106,11 +110,15 @@ The **User accounts and login sessions** graph shows the number of logged-in use
 
 These are the user types:
 
+{{< expandable-table >}}
+
 | User Type                              | Explanation                                                       |
 |----------------------------------------|-------------------------------------------------------------------|
 | **named users**                        | Total number of user accounts                                     |
 | **concurrent named user sessions**     | Total number of sessions for users using a named login            |
 | **concurrent anonymous user sessions** | Total number of sessions for users who are signing in anonymously |
+
+{{< /expandable-table >}}
 
 ### JVM Object Heap{#Trends-appmxruntimejvmheap}
 
@@ -122,12 +130,16 @@ Note that the JVM does not immediately clean up objects that are no longer in us
 
 These are the types of objects:
 
+{{< expandable-table >}}
+
 | Object Type            | Explanation                                                         |
 |------------------------|---------------------------------------------------------------------|
 | **tenured generation** |  As objects "survive" repeated garbage collections in the eden space, they are migrated to the tenured generation. You can look at this metric as a number of long-living objects in JVM. |
 | **survivor space**     | The Survivor space is the pool containing objects that have survived the garbage collection of the Eden space.  |
 | **eden space**         | The Eden space is the pool from which memory is initially allocated for most objects. |
 | **unused**             | This is the unused JVM heap memory.                                             |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 It is difficult to base conclusions on JVM heap memory graphs. Imagine, for example, a scenario where the tenured generation is shown as 65% of the complete heap size.
@@ -147,6 +159,8 @@ For more information about this graph, see [What's in my JVM memory?](https://ww
 
 These are the types:
 
+{{< expandable-table >}}
+
 | Type                 | Explanation                                                                                           |
 |----------------------|-------------------------------------------------------------------------------------------------------|
 | **code cache**       | JVM includes a code cache, containing memory that is used for compilation and storage of native code. |
@@ -159,6 +173,8 @@ These are the types:
 | **permanent generation** | This is the pool containing all the reflective data of the virtual machine itself, such as class and method objects. With Java VMs that use class data sharing, this generation is divided into read-only and read-write areas. |
 | **other**            | This is virtual or reserved memory space.                                                                     |
 | **thread stacks**    | This is stacks that are reserved for unique threads.                                                          |
+
+{{< /expandable-table >}}
 
 ### Memory Usage{#Trends-appmemory}
 
@@ -181,12 +197,16 @@ Creating a new thread that can concurrently process a request is an expensive op
 
 The values shown by the graph are as follows:
 
+{{< expandable-table >}}
+
 | Value               | Explanation                                                    |
 |---------------------|----------------------------------------------------------------|
 | **min threads**     | Minimum bound of threads to be used by the Jetty threadpool    |
 | **max threads**     | Maximum bound of threads to be used by the Jetty threadpool    |
 | **active threads**  | Active threads that are being used within the Jetty threadpool |
 | **threadpool size** | The current total size of the Jetty threadpool                 |
+
+{{< /expandable-table >}}
 
 ### Total Number of Threads in the JVM Process{#Trends-appmxruntimethreads}
 
@@ -256,6 +276,8 @@ The queries are broken down into queries that modify data (**insert**, **update*
 
 These are the types of queries:
 
+{{< expandable-table >}}
+
 | Type             | Explanation                                                                                                     |
 |------------------|-----------------------------------------------------------------------------------------------------------------|
 | **inserts**      | Number of SQL `INSERT INTO` statements per second. These add new rows of data to a table in the database.       |
@@ -263,6 +285,8 @@ These are the types of queries:
 | **update**       | Number of SQL `UPDATE` statements per second. The SQL `UPDATE` query modifies the existing records in a table.  |
 | **select**       | Number of SQL `SELECT` statements per second. The SQL `SELECT` statement fetches data from a database table that returns this data in the form of a result table. |
 | **delete**       | Number of SQL `DELETE` statements per second. The SQL `DELETE` query deletes the existing records from a table. |
+
+{{< /expandable-table >}}
 
 ### Database Table vs. Index Size{#Trends-dbpgtableindexsizeVERSIONmain}
 
@@ -274,10 +298,14 @@ Remember, indexes actually occupy memory space and disk storage. This is because
 
 These are the values:
 
+{{< expandable-table >}}
+
 | Value       | Explanation                                          |
 |-------------|------------------------------------------------------|
 | **tables**  | Total space taken by the database                    |
 | **indices** | Amount of space taken by the indices in the database |
+
+{{< /expandable-table >}}
 
 ### Database Transactions and Mutations{#Trends-dbpgstatdatabaseVERSIONmain}
 
@@ -289,6 +317,8 @@ For a single database operation that affects more than one object, this graph sh
 
 These are the values:
 
+{{< expandable-table >}}
+
 | Value             | Explanation                                   |
 |-------------------|-----------------------------------------------|
 | **xact commit**   | Number of transactions committed per second   |
@@ -296,6 +326,8 @@ These are the values:
 | **xact inserted** | Number of tuples inserted per second          |
 | **xact updated**  | Number of tuples updated per second           |
 | **xact deleted**  | Number of tuples deleted per second           |
+
+{{< /expandable-table >}}
 
 The most common cause of rollbacks is a (unexpected) reboot of the application.
 
@@ -323,11 +355,15 @@ A lack of freeable memory on a busy application results in continuous re-reads o
 
 These are the types:
 
+{{< expandable-table >}}
+
 | Type                | Explanation                                                                            |
 |---------------------|----------------------------------------------------------------------------------------|
 | **Used memory**     | Total memory size of the database instance minus the freeable memory                   |
 | **Freeable memory** | Memory that is allocated dynamically containing, for example, cached reads and indexes |
 | **Swap usage**      | The amount of swap space used on the database instance                                 |
+
+{{< /expandable-table >}}
 
 ### CPU Utilization of the Database{#Trends-dbcpu}
 
@@ -362,10 +398,14 @@ The **Database IOPS** graph, also called the database input/output operations pe
 
 There are two sets of values:
 
+{{< expandable-table >}}
+
 | Value     | Explanation                                |
 |-----------|--------------------------------------------|
 | **read**  | Read ops on the disk holding the database  |
 | **write** | Write ops on the disk holding the database |
+
+{{< /expandable-table >}}
 
 ### Database IO Latency{#Trends-dbdiskstatslatency}
 
@@ -377,10 +417,14 @@ Interpret the values in this graph in combination with the other disk stats grap
 
 There are two sets of values:
 
+{{< expandable-table >}}
+
 | Value     | Explanation                                |
 |-----------|--------------------------------------------|
 | **read**  | Read ops on the disk holding the database  |
 | **write** | Write ops on the disk holding the database |
+
+{{< /expandable-table >}}
 
 ### Database IOPS Burst Balance {#Trends-dbmxdatabaseburstbalance}
 
@@ -410,11 +454,15 @@ As of [October 25, 2023](/releasenotes/developer-portal/mendix-cloud/2023/#octob
 
 As of [March 26, 2024](/releasenotes/developer-portal/mendix-cloud/2024/#march-26-2024), all existing databases of environments on eligible plans in Mendix Cloud (as specified in the table below) have also been migrated to gp3 storage instances.
 
+{{< expandable-table >}}
+
 | Storage Size           | Storage Instance Type | Baseline Storage Performance | Provisioned IOPS Range | Provisioned Throughput Range |
 |------------------------|-----------------------|------------------------------|------------------------|------------------------------|
 | Less than 20 GiB       | gp2                   | 100 IOPS (3000 burst) /<br>125 MiB/s | 100–1197 IOPS    | 128–250 MiB/s                |
 | Between 20 and 400 GiB | gp3                   | 3000 IOPS /<br>125 MiB/s       | N/A                    | N/A                          |
 | 400 GiB and higher     | gp3                   | 12000 IOPS /<br>500 MiB/s      | 12000–64000 IOPS       | 500–4000 MiB/s               |
+
+{{< /expandable-table >}}
 
 Compared to gp2, gp3 provides higher baseline storage performance and does not require any burst balance. For more information on gp2 and gp3 performance, see the [AWS gp3 storage](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#gp3-storage) page.
 
@@ -438,10 +486,14 @@ If the average bloat ratio remains high for an extended period, the Technical Co
 
 The **Maximum Table Bloat Ratio** graph shows the bloat percentage of the most bloated table in the database over time. The graph is split into two series, allowing Mendix system tables and application tables to be diagnosed independently:
 
+{{< expandable-table >}}
+
 | Series         | Explanation                                                                                                                              |
 |----------------|------------------------------------------------------------------------------------------------------------------------------------------|
 | **system**     | The most bloated Mendix system or platform table (`system_*` or `mendixsystem_*`). These are managed by the Mendix Runtime.              |
 | **non_system** | The most bloated application table. These are the tables that back your domain model entities.                                           |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/db-max-table-bloat-ratio.png" alt="Maximum Table Bloat Ratio graph" >}}
 

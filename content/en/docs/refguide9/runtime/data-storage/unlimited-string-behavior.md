@@ -34,6 +34,8 @@ Sorting by and comparison of unlimited strings is not supported. Uniqueness cons
 
 ## Overview of Unlimited String Behavior
 
+{{< expandable-table >}}
+
 | **Database Type** | **Comparison** | **Sorting**   | **Uniqueness constraint** |
 |------------------:|:--------------:|:-------------:|:-------------------------:|
 | HSQLDB            | **Supported**  | **Supported** | **Supported**             |
@@ -44,3 +46,5 @@ Sorting by and comparison of unlimited strings is not supported. Uniqueness cons
 | ORACLE            | Not supported  | **Supported** | Not supported             |
 | SAP HANA          | Not supported  | Not supported | Not supported             |
 | SQL SERVER        | **Supported**  | **Supported** | Not supported             |
+
+{{< /expandable-table >}}

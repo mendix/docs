@@ -39,10 +39,14 @@ Here is an example:
 
 This table shows the return codes and their description:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | `0` | No errors. |
 | `1` | The specified project file does not exist, the module does not exist, or the module is the System module. |
+
+{{< /expandable-table >}}
 
 The command will output the version of the module to the command line output.
 
@@ -72,10 +76,14 @@ Here is an example:
 
 This table shows the return codes and their description:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | `0` | No errors. |
 | `1` | The specified project file does not exist, the module does not exist, or the module is the System module. |
+
+{{< /expandable-table >}}
 
 ## mx module-import Command {#module-import}
 

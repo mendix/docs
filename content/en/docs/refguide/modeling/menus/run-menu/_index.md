@@ -15,6 +15,8 @@ Use the **Run** menu to deploy and monitor your app:
 
 The following table describes the **Run** menu items:
 
+{{< expandable-table >}}
+
 | Menu Item | Description | Shortcut Key |
 | --- | --- | --- |
 | **Run Locally** | Runs the app locally so you can view it. | <kbd>F5</kbd> |
@@ -29,6 +31,8 @@ The following table describes the **Run** menu items:
 | **Tablet Web** | Opens the tablet mobile client for the currently running app in the browser. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F9</kbd> |
 | **Phone Web** | Opens the mobile client for the currently running app in the browser. | <kbd>Ctrl</kbd> + <kbd>F9</kbd> |
 | **View on your device** | Provides a link to view the app on your device. | |
+
+{{< /expandable-table >}}
 
 ## Read More
 

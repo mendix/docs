@@ -119,7 +119,7 @@ Expand a row at any time to read the following details:
 * Token counts
 * Duration
 
-For each test case, the judge receives the agent's system prompt and user prompt with the test case's values filled in, the agent's response, the tools that the agent called with their input, the test case description, and the ground truth when there is one. For a Chat agent, the test case's user message takes the place of the user prompt. The agent is called with that single message, and the judge receives it as the user prompt.
+For each test case, the judge receives the agent's system prompt and user prompt with the test case's values filled in, the agent's response, the tools that the agent called, the test case description, and the ground truth when there is one. For each tool call, the judge sees its input, its output, and whether the call failed. It checks facts that the response attributes to a tool against that tool's output, and fails a response that contradicts an output or presents a failed call as a success. For a Chat agent, the test case's user message takes the place of the user prompt. The agent is called with that single message, and the judge receives it as the user prompt.
 
 While a run is in progress or is being canceled, the **Evaluation setup** box is locked. You cannot select another test set or evaluator, or add, edit, enable, disable, or delete test cases. You can still expand a test case to read its values.
 
@@ -182,7 +182,8 @@ The pass rate trend is computed over the whole test set, so a run of only a few 
 * **LLM as judge** is the only evaluator type. Ground truth comparison is available per test case. Tool-call assertions and response-property assertions are planned for future releases.
 * A test set can currently be judged by only one evaluator.
 * Judging, suggestions, and prompt optimization use the model of the selected evaluator, or the agent's own model when no evaluator is selected. Test case generation always uses the agent's own model.
-* The judge is told which tools were called and with what input, but not what they returned. Use a ground truth to check the content of an answer.
+* The judge may see only part of long tool outputs, or only some of the calls when an agent calls many tools. Use a ground truth to check the content of an answer.
+* Tool calls are only available when traces are stored, so set the `StoreTraces` constant in the GenAI Commons module to *true* (see [Traceability](/agents/agents-kit-2/reference-guide/commons/#traceability)). When it is *false*, the **Playground** and **Evaluate** views do not list the tools that the agent called, and the judge does not receive them either, which can lead to wrong verdicts for agents that use tools.
 * A run is only compared with earlier runs of the same agent and test set.
 
 ## Exposing Agents {#expose-agents}

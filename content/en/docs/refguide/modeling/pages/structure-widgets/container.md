@@ -38,6 +38,8 @@ Styling:
 
 The **Render mode** determines which HTML5 tag will be used to show the container in the web browser. 
 
+{{< expandable-table >}}
+
 | Value     | HTML Tag    |
 | --------- | ----------- |
 | Div *(default)*      | `div`       |
@@ -50,6 +52,8 @@ The **Render mode** determines which HTML5 tag will be used to show the containe
 | Aside     | `aside`     |
 | Hgroup    | `hgroup`    |
 | Address   | `address`   |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}Render mode is not supported on native mobile pages.{{% /alert %}}
 

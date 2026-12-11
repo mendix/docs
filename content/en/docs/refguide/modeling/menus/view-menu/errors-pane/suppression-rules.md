@@ -160,12 +160,16 @@ Your suppression rules are exported. Another user can [import](#import) that fil
 
 The table below describes the available settings:
 
+{{< expandable-table >}}
+
 | Setting          | Description                                                  |
 | ---------------- | ------------------------------------------------------------ |
 | Module           | Suppresses warnings within the selected module. When **(All)** is selected, the rule applies to all modules. |
 | Document         | Suppresses warnings within the selected document. When **(All)** is selected, the rule applies to all documents in the selected module. **Note**: to select a particular document, you first need to select a **Module**. |
 | Suppress for | Allows you to suppress a warning for a specific *error code* or for *all* warnings. |
 | Value            | Only displayed when the **Error code** option is selected in the **Suppress for** selector above. You can type in a specific error code, for example **CW1234**, to suppress only this specific warning. |
+
+{{< /expandable-table >}}
 
 ## Read More {#read-more}
 

@@ -69,6 +69,8 @@ The domain model is a data model that describes the information in your applicat
 
 The entities in the table below describe all generalizations. These are reused by the different models for the specific microflow activities or for storing connection details.
 
+{{< expandable-table >}}
+
 | Name | Description |
 | --- | --- |
 | **Credentials** | Credential details |
@@ -79,6 +81,8 @@ The entities in the table below describe all generalizations. These are reused b
 | **Queue** | Queue details response |
 | **QueueSubscriptions** | Queue subscription response |
 
+{{< /expandable-table >}}
+
 {{< figure src="/attachments/appstore/platform-supported-content/modules/sap-event-mesh-connector/domain-model.png" class="no-border" >}}
 
 ### Enumerations
@@ -87,24 +91,36 @@ An enumeration is a predefined list of values that can be used as an attribute t
 
 #### `Enum_CredentialType`
 
+{{< expandable-table >}}
+
 | Name | Caption | Description |
 | --- | --- | --- |
 | management | Management | Credentials required for queue management tasks |
 | messaging | Messaging | Credentials required for messaging tasks |
 
+{{< /expandable-table >}}
+
 #### `Enum_DestinationType`
+
+{{< expandable-table >}}
 
 | Name | Caption |
 | --- | --- |
 | queue | Queue |
 | topic | Topic |
 
+{{< /expandable-table >}}
+
 #### `Enum_AccessType`
+
+{{< expandable-table >}}
 
 | Name | Caption |
 | --- | --- |
 | NON_EXCLUSIVE | NON_EXCLUSIVE |
 | EXCLUSIVE | EXCLUSIVE |
+
+{{< /expandable-table >}}
 
 ### Actions {#actions}
 

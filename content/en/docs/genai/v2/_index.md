@@ -20,19 +20,29 @@ The following components are available in Agents Kit 2.
 
 ### Starter Apps {#starter-apps}
 
+{{< expandable-table >}}
+
 | App | Description | Latest Released Version |
 | --- | --- | --- |
 | [Agent Builder Starter App](https://marketplace.mendix.com/link/component/240369) (formerly known as Support Assistant Starter App) | Build agentic apps with this starter app that includes Agent Commons and all its required dependencies. Includes a working conversational support agent that you can customize with prompts, tool calling, knowledge base integration, and human-in-the-loop capabilities. | 2.1.1 |
 | [Blank GenAI App](https://marketplace.mendix.com/link/component/227934) | Start building with Mendix GenAI capabilities using this blank starter app that comes preloaded with connectors for Mendix Cloud GenAI, OpenAI, Amazon Bedrock, Google Gemini, and Mistral, plus Agent Editor and all its required dependencies. | 5.5.0 |
 | [RFP Assistant Starter App / Questionnaire Assistant Starter App](https://marketplace.mendix.com/link/component/235917) | Demonstrates a time-saving GenAI pattern for answering similar-but-different questions. Upload Request for Proposal (RFP) documents, generate responses from a historical knowledge base of question-answer pairs, edit with AI assistance, and keep the model's responses current with continuous knowledge base updates. Requires [Mendix Cloud GenAI](/agents/mx-cloud-genai/). | 4.0.1 |
 
+{{< /expandable-table >}}
+
 ### Showcase Apps {#showcase-apps}
+
+{{< expandable-table >}}
 
 | App | Description | Latest Released Version |
 | --- | --- | --- |
 | [GenAI Showcase App](https://marketplace.mendix.com/link/component/220475) | Explore example use cases for Agents Kit connectors and modules, including multi-agent patterns, exposing and consuming tools via MCP, interactive chatbots, RAG, function calling, image generation, and semantic search. | 10.6.0 |
 
+{{< /expandable-table >}}
+
 ### Core Modules {#core-modules}
+
+{{< expandable-table >}}
 
 | Module | Description | Latest Released Version |
 | --- | --- | --- |
@@ -41,9 +51,13 @@ The following components are available in Agents Kit 2.
 | [Conversational UI](/agents/agents-kit-2/reference-guide/conversational-ui/) | Create chat interfaces for full-screen, sidebar, or modal GenAI conversations. Monitor token consumption and trace interactions with UI features built on GenAI Commons. | 7.4.0 |
 | [GenAI Commons](/agents/agents-kit-2/reference-guide/commons/) | Integrate GenAI connectors with other modules using common capabilities provided by this base module. Required dependency for both core and connector modules. You can also implement your own connector based on this module. | 7.4.0 |
 
+{{< /expandable-table >}}
+
 ### Connector Modules {#connectors}
 
 All connectors depend on GenAI Commons and can be used with the other [core modules](#core-modules) to connect to conversation endpoints.
+
+{{< expandable-table >}}
 
 | Module | Description | Latest Released Version |
 | --- | --- | --- |
@@ -54,18 +68,27 @@ All connectors depend on GenAI Commons and can be used with the other [core modu
 | [OpenAI Connector](/agents/agents-kit-2/reference-guide/external-connectors/openai/) | Connect to OpenAI and Microsoft Foundry. | 9.5.0 |
 | [PgVector Knowledge Base](/agents/agents-kit-2/reference-guide/external-connectors/pgvector/) | Manage and interact with a PostgreSQL PgVector knowledge base. | 7.1.0 |
 
+{{< /expandable-table >}}
+
 ### MCP Modules {#mcp-modules}
+
+{{< expandable-table >}}
 
 | Module | Description | Latest Released Version |
 | --- | --- | --- |
 | [MCP Client](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-client/) | Access tools and prompts available via MCP inside your Mendix app and add them to LLM requests. | 4.4.0 |
 | [MCP Server](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-server/) | Make your Mendix business logic available to any agent in your enterprise landscape. Expose reusable prompts, including the ability to use prompt variables. List and run actions implemented in the application as a tool. | 5.4.0 |
+{{< /expandable-table >}}
 
 ### Integration Modules {#integration-modules}
+
+{{< expandable-table >}}
 
 | Module | Description | Latest Released Version |
 | --- | --- | --- |
 | [Graph Studio Integration](/agents/agents-kit-2/reference-guide/graph-studio-integration/) | Connect agents in your Mendix app to Siemens Graph Studio graphmarts through MCP, so users can chat about graph data. Includes an agent template, an evaluator template, and AI assistant skills for setup, graphmart discovery, and evaluation. | 1.0.0 |
+
+{{< /expandable-table >}}
 
 ## Documents in This Section
 

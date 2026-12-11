@@ -20,10 +20,14 @@ A recent CPU (minimal dual core, minimal 2 GHz), 4 GB of memory, and 20 GB of fr
 
 ### Selenium Server (or Servers)
 
- &#xfeff; | Standalone Server | Grid Hub | Grid Node 
------|----|--------------|--------------
-Minimal    | Recent CPU, 1 GHz 2 GB RAM    | Recent CPU, 1 GHz 2 GB RAM    | Recent CPU, 1 GHz 2 GB RAM
-In addition per browser instance ¹    | 1 Core, 1 GHz 500 MB RAM | 200 MHz 200 MB RAM | 1 Core, 1 GHz 500 MB RAM
+{{< expandable-table >}}
+
+| &#xfeff; | Standalone Server | Grid Hub | Grid Node |
+| --- | --- | --- | --- |
+| Minimal | Recent CPU, 1 GHz 2 GB RAM | Recent CPU, 1 GHz 2 GB RAM | Recent CPU, 1 GHz 2 GB RAM |
+| In addition per browser instance ¹ | 1 Core, 1 GHz 500 MB RAM | 200 MHz 200 MB RAM | 1 Core, 1 GHz 500 MB RAM |
+
+{{< /expandable-table >}}
 
 ¹ This highly depends on a browser and on an application that is tested. The defined resources refer to medium-sized applications.
 
@@ -51,33 +55,49 @@ ATS itself has no requirements regarding the database.
 
 Only the Selenium server version that is delivered as part of the ATS installation is supported.
 
-ATS Version | Supported Selenium version | Download |Required Java version
----|---|---|---
-2.9 | 3.141.59 | [Download here](https://selenium-release.storage.googleapis.com/3.141/selenium-server-standalone-3.141.59.jar) | JRE 8
+{{< expandable-table >}}
+
+| ATS Version | Supported Selenium version | Download | Required Java version |
+| --- | --- | --- | --- |
+| 2.9 | 3.141.59 | [Download here](https://selenium-release.storage.googleapis.com/3.141/selenium-server-standalone-3.141.59.jar) | JRE 8 |
+
+{{< /expandable-table >}}
 
 ### Chrome Driver
 
 Only the Chrome driver version that is delivered as part of the ATS installation is supported.
 
-ATS Version | Supported Chrome driver version | Download 
----|---|---
-2.9 | 75 | [Download here](https://chromedriver.storage.googleapis.com/index.html?path=75.0.3770.140/)
+{{< expandable-table >}}
+
+| ATS Version | Supported Chrome driver version | Download |
+| --- | --- | --- |
+| 2.9 | 75 | [Download here](https://chromedriver.storage.googleapis.com/index.html?path=75.0.3770.140/) |
+
+{{< /expandable-table >}}
 
 ### Firefox (Gecko) Driver
 
 Only the Gecko driver version that is delivered as part of the ATS installation is supported.
 
-ATS Version | Supported Gecko driver version | Download 
----|---|---
-2.9 | 0.24.0 | [Download here](https://github.com/mozilla/geckodriver/releases/tag/v0.24.0)
+{{< expandable-table >}}
+
+| ATS Version | Supported Gecko driver version | Download |
+| --- | --- | --- |
+| 2.9 | 0.24.0 | [Download here](https://github.com/mozilla/geckodriver/releases/tag/v0.24.0) |
+
+{{< /expandable-table >}}
 
 ### Internet Explorer Driver
 
 Only the Internet Explorer driver version that is delivered as part of the ATS installation is supported.
 
-ATS Version | Supported Gecko driver version | Download 
----|---|---
-2.9 | 2.53.1 | [Download here](https://selenium-release.storage.googleapis.com/index.html?path=2.53/)
+{{< expandable-table >}}
+
+| ATS Version | Supported Gecko driver version | Download |
+| --- | --- | --- |
+| 2.9 | 2.53.1 | [Download here](https://selenium-release.storage.googleapis.com/index.html?path=2.53/) |
+
+{{< /expandable-table >}}
 
 ### Browsers
 

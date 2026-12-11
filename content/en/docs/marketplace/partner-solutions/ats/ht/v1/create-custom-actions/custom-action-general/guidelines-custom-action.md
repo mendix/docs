@@ -20,6 +20,8 @@ These are guidelines, not rules. It is possible that you will encounter situatio
 
 Always try to use a Mendix action first. This table explains why you should use a Mendix action:
 
+{{< expandable-table >}}
+
 | Reason | Description |
 | :--- | :--- |
 | Automatic context | A Mendix action will automatically adjust to the Mendix Platform, ensuring that it will work correctly. |
@@ -27,6 +29,8 @@ Always try to use a Mendix action first. This table explains why you should use 
 | Browser support | A Mendix action always works in the supported browser. |
 | Mendix support | A Mendix action always works on the latest version of Mendix. |
 | Waiting for background processes | A Mendix action waits until the Mendix app is finished rendering. This aspect is also covered by the [Mendix Wait](/appstore/partner-solutions/ats/rg-one-mendix-wait/) action.<br> |
+
+{{< /expandable-table >}}
 
 However, there are reasons not to use the Mendix actions. For example, sometimes a custom action can get too complex using a Mendix action, because of the input parameters that are required. For example, when using a Mendix action, you have six input parameters:
 
@@ -101,6 +105,8 @@ In almost every situation, include the **Search Context** input parameter. When 
 
 These are some of the most used action parameters:
 
+{{< expandable-table >}}
+
 | Action parameter | Description | Required, Optional, or Both | Data Type |
 | :--- | :--- | :--- | :--- |
 | Widget Name | The mx-name of the widget. | Required | String |
@@ -110,6 +116,8 @@ These are some of the most used action parameters:
 | Column Name | The name of the column. | Both | String |
 | Row Name | The name of the row. | Both | String |
 | Widget | Returns the widget. | Required | Web Element |
+
+{{< /expandable-table >}}
 
 These are the three most used action parameters:
 
@@ -141,6 +149,8 @@ Set each action parameter to a certain parameter. A Search Context action most l
 
 These are the different data types in ATS:
 
+{{< expandable-table >}}
+
 | Data Type | Description | Examples |
 | :--- | :--- | :--- |
 | String | A piece of text that can contain letters, numbers, spaces and other characters. | "ATS123", "Helloworld!" |
@@ -152,6 +162,8 @@ These are the different data types in ATS:
 | Enumeration | One of the values of the given enumeration. | Red, Green, Blue; Todo, Running, Done |
 | Float | ⚠ The Float type is deprecated and should not be used. | N/A |
 | Currency | ⚠ The Currency type is deprecated and should not be used. | N/A |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/appstore/partner-solutions/ats/ht/v1/create-custom-actions/custom-action-general/guidelines-custom-action/datatype-web-element.png" class="no-border" >}}
 

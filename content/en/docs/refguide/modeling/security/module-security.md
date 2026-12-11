@@ -99,11 +99,15 @@ The **REST Access** tab is visible only when the service has the security set to
 
 **Data Set Access** shows the access which the module role has to each [dataset](/refguide/data-sets/).
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Full access | No constraint applies to the parameters for the data set and all possible range parameters are allowed. |
 | Limited access | At least one constraint applies to the parameters for the data set or at least one range parameter is not allowed. |
 | No access | Users with this module role have no access to the data set. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The constraints are defined in the parameter definitions of the data set. Whether they apply is defined in the **Data Set Access**.

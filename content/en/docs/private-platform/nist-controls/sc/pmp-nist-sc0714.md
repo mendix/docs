@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-07 (14) control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-07 (14) |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | DOD IMPACT LEVEL 6 |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

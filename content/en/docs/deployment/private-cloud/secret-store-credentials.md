@@ -57,6 +57,8 @@ These steps only apply to CSI drivers, and are not necessary when using regular 
 
 The following table lists the properties used as keys for database and storage-related data. Use the following values when configuring the mapping rules in your `SecretProviderClass`, or keys in a regular Kubernetes Secret.
 
+{{< expandable-table >}}
+
 | Data type | Key | Example | Required |
 | --- | --- | --- | --- |
 | Database type (for example, SQLSERVER, PostgreSQL) | `database-type` | `PostgreSQL` | ✓ |
@@ -82,6 +84,8 @@ The following table lists the properties used as keys for database and storage-r
 | Mendix Debugger Password | `mx-debugger-password` | `Welc0me!` |  |
 | App constant `{name}` | `mx-const-{name}` | `mx-const-MyFirstModule.WelcomePageTitle` |  |
 | Runtime custom setting `{name}` | `mx-runtime-{name}` | `mx-runtime-com.mendix.storage.s3.EncryptionKeys` |  |
+
+{{< /expandable-table >}}
 
 `storage-service-name` must specify one of the following supported blob storage providers:
 

@@ -110,9 +110,13 @@ List of objects with the following key-value pairs:
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_APPID | Invalid AppId |
+
+{{< /expandable-table >}}
 
 ##### Example
 
@@ -191,10 +195,14 @@ An object with the following key-value pairs:
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and PackageId parameters. |
 | 404 | PACKAGE_NOT_FOUND | Package or build job not found |
+
+{{< /expandable-table >}}
 
 ##### Example
 
@@ -244,11 +252,15 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and PackageId parameters. |
 | 404 | PACKAGE_NOT_FOUND | Package or build job not found. |
 | 409 | PACKAGE_IN_USE | Package is still in use. |
+
+{{< /expandable-table >}}
 
 ### ⚠ Download Package{#download-package}
 
@@ -282,11 +294,15 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 Error codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and PackageId parameters. |
 | 404 | PACKAGE_NOT_FOUND | Package or build job not found. |
 | 500 | BUILD_NOT_SUCCEEDED | Build not successful finished. |
+
+{{< /expandable-table >}}
 
 ### Start Building Deployment Package {#start-building-deployment-package}
 
@@ -356,6 +372,8 @@ An object with the following key-value pair:
 
 Error codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_APPID | Invalid AppId |
@@ -363,6 +381,8 @@ Error codes
 | 400 | INVALID_VERSION | The Version parameter does not contain a valid version string. Please provide a version with a major, minor and patch number, like '2.3.5'. |
 | 404 | APP_NOT_FOUND | App not found. |
 | 500 | BUILD_FAILED | Build job failed. |
+
+{{< /expandable-table >}}
 
 ##### Example
 

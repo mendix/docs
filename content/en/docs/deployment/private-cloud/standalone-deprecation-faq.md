@@ -46,11 +46,15 @@ Yes. A valid Mendix on Kubernetes subscription and support contract are still re
 
 The table below summarizes the supported alternatives to Mendix on Kubernetes Standalone.
 
+{{< expandable-table >}}
+
 | Alternative | Best Suited For | Uses the Mendix Operator | Requires a Connection to Mendix Portal |
 | --- | --- | --- | --- |
 | [Mendix on Kubernetes Connected](/developerportal/deploy/private-cloud/) | Teams that want to keep using the Mendix Operator and manage environments through Mendix Portal or its APIs | Yes | Yes (outbound only) |
 | [Private Mendix Platform](/private-mendix-platform/) | Organizations that need a fully self-hosted platform, including air-gapped environments | Yes | No |
 | [Mendix Portable Runtime](/developerportal/deploy/portable-app-distribution-deploy/) | Teams that want full control over their own container images and Kubernetes resources | No | No |
+
+{{< /expandable-table >}}
 
 ## I Have Built a CI/CD Pipeline That Applies MendixApp CRs. What Happens to It? {#cicd}
 

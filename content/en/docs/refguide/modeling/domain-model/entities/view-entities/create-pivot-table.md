@@ -22,12 +22,16 @@ In this example, you run a business and this is your shop's domain model. It inc
 
 You want to analyze seasonal sales volumes, which is how much your business makes from sales in each quarter per year. You want your table to resemble the following:
 
+{{< expandable-table >}}
+
 | Year | TotalSales_Q1 | TotalSales_Q2 | TotalSales_Q3 | TotalSales_Q4| 
 |------|---------------|---------------|---------------|---------------|
 | 1996 | $ …           | $ …           |  $ …          |  $ …          |   
 | 1997 | $ …           | $ …           |  $ …          |  $ …          | 
 | 1998 | $ …           | $ …           |  $ …          |  $ …          | 
 | ...  | …             | …             |  …            |  …            |
+
+{{< /expandable-table >}}
 
 ## Create a Pivot Table
 

@@ -35,12 +35,16 @@ To configure Grafana integration for your environment, make sure that you fulfil
 
 Install the monitoring components with Helm, using the official charts. The following components and versions have been tested with Private Mendix Platform:
 
+{{< expandable-table >}}
+
 | Component | Helm Chart | App version |
 | --- | --- | --- |
 | Grafana Alloy | `alloy-1.15.0` | `v1.21.3` |
 | Grafana | `grafana-11.6.1` and `grafana-14.4.0` | `12.4.3` and `13.3.0` |
 | Loki | `loki-21.0.0` | `3.7.9` |
 | Prometheus | `kube-prometheus-stack-92.18.0` | `v0.94.2` |
+
+{{< /expandable-table >}}
 
 ### Prometheus – Scraping Mendix App Pods
 
@@ -285,6 +289,8 @@ glsa_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 Before configuring Private Mendix Platform, collect these details from your Grafana installation:
 
+{{< expandable-table >}}
+
 | Required Setting | Description | How to Find |
 | --- | --- | --- |
 | Grafana Host | URL where Grafana is accessible | Your ingress URL or service endpoint |
@@ -292,14 +298,20 @@ Before configuring Private Mendix Platform, collect these details from your Graf
 | Loki Name | Data source name for Loki | In Grafana, go to **Connections > Data Sources > Loki** |
 | Grafana API Key | Admin API token | Generated in [Generating a Grafana API Key](#grafana-api-key) |
 
+{{< /expandable-table >}}
+
 ### Default Names When Using Loki Stack
 
 If you installed using the Grafana Loki Stack Helm chart, the default data source names are as follows:
+
+{{< expandable-table >}}
 
 | Data Source | Default Name |
 | --- | --- |
 | Prometheus | `prometheus` |
 | Loki | `loki` |
+
+{{< /expandable-table >}}
 
 ## Configuring Private Mendix Platform
 
@@ -366,21 +378,31 @@ The following sections list the metrics and labels used by each graph.
 
 {{< figure src="/attachments/private-platform/pmp-grafana6.png" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Metric Name | Required Labels |
 | --- | --- |
 | `mx_runtime_stats_handler_requests_total` | `namespace`; `pod`; `name(name!="" or name="")` |
+
+{{< /expandable-table >}}
 
 ### User Accounts and Login Sessions
 
 {{< figure src="/attachments/private-platform/pmp-grafana7.png" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Metric Name | Required Labels |
 | --- | --- |
 | `mx_runtime_stats_sessions_named_users`; `mx_runtime_stats_sessions_named_user_sessions`; `mx_runtime_stats_sessions_anonymous_sessions` | `namespace`; `pod` |
 
+{{< /expandable-table >}}
+
 ### JVM Process Memory Usage
 
 {{< figure src="/attachments/private-platform/pmp-grafana8.png" class="no-border" >}}
+
+{{< expandable-table >}}
 
 | Metric Name | Required Labels |
 | --- | --- |
@@ -389,44 +411,66 @@ The following sections list the metrics and labels used by each graph.
 | `kube_pod_container_resource_limits` | `namespace`; `pod`; `container="mendix"`; `resource="memory"`; `unit="byte"` |
 | `container_memory_usage_bytes` | `namespace`; `pod`; `container="mendix"` |
 
+{{< /expandable-table >}}
+
 ### JVM heap contents
 
 {{< figure src="/attachments/private-platform/pmp-grafana9.png" class="no-border" >}}
+
+{{< expandable-table >}}
 
 | Metric Name | Required Labels |
 | --- | --- |
 | `jvm_memory_used_bytes`; `jvm_memory_committed_bytes`; `jvm_memory_max_bytes` | `namespace`; `pod`; `area=”heap”` |
 
+{{< /expandable-table >}}
+
 ### Threadpool for Handling External Requests
 
 {{< figure src="/attachments/private-platform/pmp-grafana10.png" class="no-border" >}}
+
+{{< expandable-table >}}
 
 | Metric Name | Required Labels |
 | --- | --- |
 | `jetty_threads_config_max`; `jetty_threads_config_min`; `jetty_threads_current`; `jetty_threads_idle`; `jetty_threads_busy`; `jetty_threads_jobs` | `namespace`; `pod` |
 
+{{< /expandable-table >}}
+
 ### Total Number of Threads
 
 {{< figure src="/attachments/private-platform/pmp-grafana11.png" class="no-border" >}}
+
+{{< expandable-table >}}
 
 | Metric Name | Required Labels |
 | --- | --- |
 | `container_threads` | `namespace`; `pod`; `container="mendix"` |
 | `jvm_threads_live_threads`; `jvm_threads_daemon_threads` | `namespace`; `pod` |
 
+{{< /expandable-table >}}
+
 ### Container CPU Usage
 
 {{< figure src="/attachments/private-platform/pmp-grafana12.png" class="no-border" >}}
+
+{{< expandable-table >}}
 
 | Metric Name | Required Labels |
 | --- | --- |
 | `container_cpu_usage_seconds_total` | `namespace`; `pod`; `container="mendix"` |
 | `kube_pod_container_resource_requests`; `kube_pod_container_resource_limits` | `namespace`; `pod`; `container="mendix"`; `resource="cpu"`; `unit="core"` |
 
+{{< /expandable-table >}}
+
 ### Network
 
 {{< figure src="/attachments/private-platform/pmp-grafana13.png" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Metric Name | Required Labels |
 | --- | --- |
 | `container_network_transmit_bytes_total`; `container_network_receive_bytes_total`; `jetty_connections_bytes_in_bytes_sum`; `jetty_connections_bytes_out_bytes_sum` | `namespace`; `pod` |
+
+{{< /expandable-table >}}

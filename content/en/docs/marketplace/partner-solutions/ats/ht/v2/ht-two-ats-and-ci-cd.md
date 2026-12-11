@@ -191,12 +191,16 @@ This is only a PowerShell example for Jenkins on Windows, and it can be written 
 * In your Jenkins project, add a build step of type `Execute powershell` and use the following PowerShell script
 * In the script, you will find the parameters displayed here – change the values in the script with your own values:
 
+{{< expandable-table >}}
+
 | Parameter | Value |
 | --- | --- |
 | $url | 'ENTERURL' |
 | $appapitoken | 'APPAPITOKEN' |
 | $appid | 'APPID' |
 | $jobtemplate | 'JOBTEMPLATE' |
+
+{{< /expandable-table >}}
 
 ```powershell
 function Execute-SOAPRequest 

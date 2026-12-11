@@ -48,25 +48,37 @@ The prerequisites are the following:
 
 * Microsoft .NET Desktop Runtime
 
+    {{< expandable-table >}}
+
     | Studio Pro 11.0.0 - 11.6.2 | Studio Pro 11.6.3 and above |
     | --- | --- |
     | [.NET Desktop Runtime 8.0.x (x64 or ARM64)](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) <br/> Mendix recommends using version 8.0.10 or above | [.NET Desktop Runtime 10.0.x (x64 or ARM64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) <br/>Mendix recommends using the latest version to ensure you are up to date with security patches. |
+
+    {{< /expandable-table >}}
 
     {{% alert color="info" %}}If .NET Desktop Runtime is not installed on your machine, Mendix will install a version which was current at the time this version of Studio Pro was released.{{% /alert %}}
 
 * [Eclipse Temurin JDK 25 (x64 or ARM64)](https://adoptium.net/temurin/releases/?version=25)
 
+    {{< expandable-table >}}
+
     | Studio Pro 11.13 and below | Studio Pro 11.14 and above |
     | --- | --- |
     | [JDK 21](https://adoptium.net/temurin/releases/?version=21)| [JDK 25](https://adoptium.net/temurin/releases/?version=25)  |
+
+    {{< /expandable-table >}}
 
 * [Microsoft Visual C++ Redistributable for Visual Studio 2015-2022 (x64)](https://aka.ms/vs/16/release/vc_redist.x64.exe)
 * [Mendix Native Mobile Builder one-click Installer](https://appdev-mx-cdn.s3.amazonaws.com/native-builders/latest.exe)
 * [Git for Windows (x64)](https://git-scm.com/download/win) 
 
+    {{< expandable-table >}}
+
     | Studio Pro 11.16 and below | Studio Pro LTS version 11.12 patch versions 9 and above, and 11.17 and above |
     | --- | --- |
     | Version [2.48.1](https://github.com/git-for-windows/git/releases/download/v2.48.1.windows.1/Git-2.48.1-64-bit.exe)| Version [2.56.0.4](https://github.com/git-for-windows/git/releases/download/v2.56.0.windows.4/Git-2.56.0.4-64-bit.exe) |
+
+    {{< /expandable-table >}}
 
 {{% alert color="warning" %}} 
 Git version 2.56 (for Studio Pro LTS version 11.12 patch versions 9 and above, and 11.17 and above) or version 2.48.1 (for Studio Pro 11.16 and below) is automatically installed during Studio Pro installation. However, for [non-administrative installation](#offline), you must install Git manually.
@@ -76,9 +88,13 @@ Git version 2.56 (for Studio Pro LTS version 11.12 patch versions 9 and above, a
 
 * [Gradle](https://docs.gradle.org/current/userguide/userguide.html)
 
+    {{< expandable-table >}}
+
     | Studio Pro 11.13 and below | Studio Pro 11.14 and above |
     | --- | --- |
     | [Gradle 8.5](https://gradle.org/install/#manually) | [Gradle 9.5.1](https://gradle.org/install/#manually) |
+
+    {{< /expandable-table >}}
 
     {{% alert color="info" %}} Extract Gradle to the parent directory of the folder where Studio Pro is installed (usually `C:\Program Files\Mendix`) instead of `C:\Gradle`.{{% /alert %}}
 

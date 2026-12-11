@@ -264,10 +264,14 @@ In case of version conflicts in models (or pre- / post-processors), try the [ver
 
 The table below presents the compatibility list for your models per Studio Pro version. Each model you create should be compatible with the version you use. Otherwise, you will not be able to import it.
 
+{{< expandable-table >}}
+
 | Studio Pro Version | ONNX Runtime Version |
 | --- | --- |
 | 11.0 | 1.17.3 |
 | 11.1 | 1.22.0 |
+
+{{< /expandable-table >}}
 
  For more information on the required IR/ML opset versions, see [ONNX Runtime Compatibility](https://onnxruntime.ai/docs/reference/compatibility.html).
 
@@ -330,6 +334,8 @@ ONNX values could be in multiple I/O types. The most common type is a Tensor. As
 
 Below are the common types and their support status in *ML Kit*:
 
+{{< expandable-table >}}
+
 | Input / Output Data Types | Support     |
 | ------------------------- | ----------- |
 | sequence                  | unsupported |
@@ -337,17 +343,23 @@ Below are the common types and their support status in *ML Kit*:
 | optional                  | unsupported |
 | tensor                    | supported   |
 
+{{< /expandable-table >}}
+
 The impact of using unsupported data types is different for inputs and outputs. All input features that are defined in the ONNX model are interpreted as mandatory fields and those fields need to be always provided for a successful inference. Therefore, when an unsupported type is used as an input feature in the ONNX model, Studio Pro gives a compilation error, and model loading will fail. On the other side, the output fields are interpreted as optional fields, thus model loading will not fail as long as at least a single supported data type is provided in the output fields.
 
 ### I/O Tensor Types
 
 The following chart displays tensor element types that are currently unsupported:
 
+{{< expandable-table >}}
+
 | Group                  | Types                 |
 | ---------------------- | --------------------- |
 | Floating Point Types   | float16               |
 | Unsigned Integer Types | uint8, uint16         |
 | Complex Types          | complex64, complex128 |
+
+{{< /expandable-table >}}
 
 Similar to the data type restrictions, Studio Pro does not allow usage of the unsupported types in the input fields but having at least a single supported tensor type in the output fields is enough to load and integrate an ONNX model with MLKit. See the [ONNX IR documentation](https://github.com/onnx/onnx/blob/main/docs/IR.md) for all tensor types.
 To integrate a pre-trained model with an unsupported type from model repositories (for example, ONNX Model Zoo), one can use graph editing tools (for example, [onnx.helper](https://onnx.ai/onnx/api/helper.html) and [graphsurgeon](https://github.com/NVIDIA/TensorRT/tree/master/tools/onnx-graphsurgeon)) to convert an unsupported type to a supported type like float16 → float32.

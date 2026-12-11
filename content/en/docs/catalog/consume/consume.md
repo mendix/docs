@@ -84,6 +84,8 @@ When importing metadata in a consumed OData service in Studio Pro, all unsupport
 * Only entities that are published in the service feed can be imported. Entities that only appear in the metadata file and not in the service feed cannot be imported as external entities.
 * Attribute types have to be primitive (not complex, collections, or enumerations). The types of the attributes in your app are based on the types of the attributes in the OData metadata:
 
+    {{< expandable-table >}}
+
     | OData Type | Mendix Type |
     | --- | --- |
     | Binary | Binary (refer also to the [FileDocuments](#filedocs) section below) |
@@ -94,6 +96,8 @@ When importing metadata in a consumed OData service in Studio Pro, all unsupport
     | Int64 | Long |
     | String, Guid | String |
     | (Other) | (Ignored) |
+
+    {{< /expandable-table >}}
 
 The following conditions apply:
 

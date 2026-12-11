@@ -178,6 +178,8 @@ Mendix sets the following [Unified Service Tagging](https://docs.datadoghq.com/g
 
 The following variables are set automatically by Mendix when your app starts. Some can be overridden using [Custom Environment Variables](/developerportal/deploy/environments-details/#custom-environment-variables) if you need different values.
 
+{{< expandable-table >}}
+
 | Variable | Automatically Set To | Can Be Overridden? | Description |
 | --- | --- | --- | --- |
 | `DD_SERVICE` | Defaults to your app's name, derived from its domain. Override via a `service:` tag on the Tags tab. | Yes | Identifies your app as a service in Datadog. Used by APM and Unified Service Tagging. |
@@ -188,6 +190,8 @@ The following variables are set automatically by Mendix when your app starts. So
 | `DD_LOGS_ENABLED` | `true` | No | Enables log forwarding to Datadog. |
 | `DD_JMXFETCH_ENABLED` | `true` | No | Enables JMX metric collection from the Mendix runtime via the Datadog Java trace agent. |
 | `DD_SERVICE_MAPPING` | `<database>:<app>.db` | No | Links your database service to your app in Datadog APM, so database calls appear correlated in traces. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Variables marked **No** in the **Can Be Overridden?** column are fixed by Mendix and cannot be changed via Custom Environment Variables.

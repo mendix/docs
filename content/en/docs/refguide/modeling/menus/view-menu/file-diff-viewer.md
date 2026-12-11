@@ -24,10 +24,14 @@ The File Differences Viewer opens automatically in the following scenarios:
 
 The File Differences Viewer toolbar contains the following buttons:
 
+{{< expandable-table >}}
+
 | Button | Action |
 |--------|--------|
 | **Refresh** | Reloads the file contents from disk. This is useful if you make changes to the file while the dialog box is open. This button is disabled when comparing text values. |
 | **Split/Inline** toggle | Switches between split view (side-by-side) and inline view (unified). |
+
+{{< /expandable-table >}}
 
 ## Reading the Diff
 

@@ -49,15 +49,21 @@ The name of the file document that will contain the generated document. It shoul
 
 The language in which the titles and labels of the document should appear is described in the table below:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | Current user *(default)*  | Use the language of the current user. |
 | Project default | Use the default language that is specified in the [App Settings](/refguide9/app-settings/). |
 | Variable | Use the language stored in the selected object, which must be of type *System.Language*. |
 
+{{< /expandable-table >}}
+
 ### Document Type{#document-type}
 
 The document type specifies the type of the generated document.
+
+{{< expandable-table >}}
 
 | Option | Description |
 | --- | --- |
@@ -67,6 +73,8 @@ The document type specifies the type of the generated document.
 | Word 2003 | Generate a document in Word 2003 format. |
 | Rich-text format | Generate a document in Rich-text format. |
 | ODT | Generate a document in Open Office (ODT) format. |
+
+{{< /expandable-table >}}
 
 ### Override Margins
 

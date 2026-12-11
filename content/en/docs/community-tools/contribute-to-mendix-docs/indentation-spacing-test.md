@@ -273,23 +273,36 @@ Key Combination
 ### Indent Tables
 
 1. some bullet point 
+
+    {{< expandable-table >}}
+
     | Element | Displays | 
     | --- | --- | 
     | Annotation | A comment explaining an aspect of the domain model | 
     | Entity Name | How the [entity](/refguide/entities/) will be referred to in the database | 
     | Event Handler (or Handlers) | An indication that one or more [event handlers](/refguide/event-handlers/) have been set up for this entity | 
 
+    {{< /expandable-table >}}
+
 A table with list items:
+
+{{< expandable-table >}}
 
 | Numbered list | Bullet point list |
 | --- | --- |
 | <ol><li>numbered item</li><li>numbered item</li><li>numbered item</li></ol> | <ul><li>bullet point</li><li>bullet point</li><li>bullet point</li></ul> |
 
+{{< /expandable-table >}}
+
 ### Anchors in Tables
+
+{{< expandable-table >}}
 
 | Table Heading 1 | Table Heading 2 <a id="myanchor" href="#myanchor">My anchor here!</a> |
 | --- | --- |
 | table cell 1 | table cell 2 <a id="myanchor2" href="#myanchor2">My anchor 2 here!</a>  |
+
+{{< /expandable-table >}}
 
 ## Section Spacing Tests<br />==================={#spacing}
 

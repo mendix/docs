@@ -54,6 +54,8 @@ The **Language** menu allows you to manage additional languages and translations
 
 The **Language** menu items are described in the table below:
 
+{{< expandable-table >}}
+
 | Menu Item | Description | Shortcut Key |
 | --- | --- | --- |
 | **Current Language** | Choose the current language from one of the languages set up in **Language Settings…**. | *None* |
@@ -63,6 +65,8 @@ The **Language** menu items are described in the table below:
 | [Batch Replace…](/refguide9/batch-replace/) | Change all occurrences of chosen translatable texts in the current language where they are identical. | *None* |
 | [Batch Translate…](/refguide9/batch-translate/) | Add and edit translations from a selected source language to a selected target language | *None* |
 | [Language Operations…](/refguide9/language-operations/) | Manipulate (for example, copy) translations between languages. | *None* |
+
+{{< /expandable-table >}}
 
 ## Setting the End-User's Language
 

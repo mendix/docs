@@ -39,10 +39,14 @@ You can also open the dialog box by double-clicking the activity in the microflo
 
 The **Source** defines the way the objects are retrieved:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | By association | Retrieve the object(s) associated to an object by following an association. Note that when objects and/or their associations are changed and not committed, the data is not yet available in the database. By retrieving **By association**, the data that is not committed can be retrieved. For more information, see the [Retrieve by Association Properties](#association) section below.  |
 | From database | Retrieve objects from the database. This can only be used for [persistable objects](/refguide9/persistability/). For more information, see the [Retrieve from Database Properties](#from-database) section below. 
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 If you have changes in the memory, this action retrieves objects from the database and also applies the changes in the client.
@@ -70,11 +74,15 @@ This property specifies the entity from which to retrieve instances (objects).
 
 This property specifies the range that determines how many objects are retrieved:
 
+{{< expandable-table >}}
+
 | Range | Meaning |
 | --- | --- |
 | All | Retrieve all objects at once. |
 | First | Retrieve only the first object. The result of the retrieve action will be a single object instead of a list. Note that when you know you have only one object or you only want to use the first object in a list, use **First** to get a result of the object type (as opposed to a list). |
 | Custom | Retrieve a given number of objects (**Amount**) starting at a given index (**Offset**). The amount and offset are expressions that should result in a number. Note that the first object has an offset of 0. An amount of 0 means that all objects are retrieved. |
+
+{{< /expandable-table >}}
 
 #### XPath Constraint
 

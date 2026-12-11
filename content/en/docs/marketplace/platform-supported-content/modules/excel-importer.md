@@ -232,6 +232,8 @@ This depends on how they are represented in you Excel file. If each element of y
 
 This is an example of this situation for `(User N – 0 Group)`:
 
+{{< expandable-table >}}
+
 | Person (Key for Person Object) | Group (Key for Group Reference) |
 | ---- | ---- |
 | John | Users |
@@ -240,14 +242,20 @@ This is an example of this situation for `(User N – 0 Group)`:
 | Jack | Users |
 | Jack | Manager |
 
+{{< /expandable-table >}}
+
 If the reference set is represented by multiple column groups (object entries) on each Excel row, you can select the above mapping for each of the column groups. So, you should have multiple columns mapped to the same object reference and attributes. In this case, you should make sure that the key attributes are in the first columns for each reference; otherwise, the import will not be correct. 
 
 This is an example of this situation for `(User N – 0 Group)`:
+
+{{< expandable-table >}}
 
 | Person | Group1 (Key for Group) | Group2 (Key for Group) | Group3 (Key for Group)     |
 | ---- | ---- | ---- | ---- |
 | John | Users | Admin | Manager |
 | Jack | Users |  Manager |      |
+
+{{< /expandable-table >}}
 
 ### I Have Some Data at the Bottom of My Sheet That Is a Summary, and the Importer Does Not Accept This. Can I Tell It to Stop at a Certain Row?
 

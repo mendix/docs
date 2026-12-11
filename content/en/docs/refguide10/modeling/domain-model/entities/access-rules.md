@@ -256,11 +256,15 @@ The set of objects that can be deleted can be limited by using an [XPath constra
 
 **Member read and write rights** define the access rights for every member ([attribute](/refguide10/attributes/) or [association](/refguide10/associations/)) of the entity. These access rights indicate whether end-users are allowed to view and/or edit the member's value. The set of objects to which these rights apply can be limited by using an [XPath constraint](#xpath-constraint).
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | - | End-users are not allowed to view or edit the value of the member. |
 | Read | End-users are allowed to view the value of this member, but cannot edit it. |
 | Read, Write | End-users are allowed to view and edit the value of this member. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 You cannot set *Write* access to attributes which are calculated. This includes both attributes where the attribute value is set to **Calculated** and attributes of type *Autonumber*.

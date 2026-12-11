@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the CM-05 (06) control.
 
+{{< expandable-table >}}
+
 | Control ID | CM-05 (06) |
 | --- | --- |
 | Control category | CM - Configuration Management |
 | Requirement baseline | IL5 |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

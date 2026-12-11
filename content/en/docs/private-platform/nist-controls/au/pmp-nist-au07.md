@@ -10,10 +10,14 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AU-07 control.
 
+{{< expandable-table >}}
+
 | Control ID | AU-07 |
 | --- | --- |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 

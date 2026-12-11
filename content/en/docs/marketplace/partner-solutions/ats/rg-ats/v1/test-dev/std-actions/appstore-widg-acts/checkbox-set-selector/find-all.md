@@ -17,12 +17,20 @@ Pass the name of the widget you want to get the select all checkbox from.
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
----- | -------- | -------- | ---------------
-Widget Name | String | Yes | The name of the widget.
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Widget Name | String | Yes | The name of the widget. |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
----- | --------- | ---------------
-Widget | WebElement | The found checkbox.
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Widget | WebElement | The found checkbox. |
+
+{{< /expandable-table >}}

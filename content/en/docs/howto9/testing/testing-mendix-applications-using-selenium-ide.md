@@ -23,10 +23,14 @@ This how-to teaches you how to do the following:
 
 These are the software versions used in this how-to:
 
+{{< expandable-table >}}
+
 | Software | Version Used in This How-To |
 | --- | --- |
 | Firefox | 67.0.1 |
 | Selenium IDE | 3.8.1 |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 All images, names, and steps in this how-to are based on these versions. When using other versions, the images and/or names on your screen may be different than what is used in this how-to.

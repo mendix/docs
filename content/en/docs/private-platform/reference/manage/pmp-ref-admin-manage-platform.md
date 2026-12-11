@@ -146,12 +146,16 @@ With Azure Blob (AZWI), Private Mendix Platform writes the logs to an external b
 
 Before you save the Azure Blob (AZWI) settings, assign the following role:
 
+{{< expandable-table >}}
+
 | Property | Value |
 | --- | --- |
 | Role | Storage Blob Data Contributor |
 | Principal | Managed identity of the Private Mendix Platform pod |
 | Scope | The container selected for Azure Blob (AZWI) |
 | Granted by | Your infrastructure team |
+
+{{< /expandable-table >}}
 
 To find the Managed identity of the Private Mendix Platform pod, perform the following steps:
 

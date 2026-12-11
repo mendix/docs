@@ -26,6 +26,8 @@ To add a resource document, do the following:
 
 The **Resources** category contain various document types that can be used in different editors of Studio Pro:
 
+{{< expandable-table >}}
+
 | Element            | Is used in                      | Description                                                  |
 | ------------------ | -------------------------------------- | ------------------------------------------------------------ |
 | [Java action](/refguide10/java-actions/) | Microflows                             | Java actions can extend the functionality of your application. They can be called from microflows. |
@@ -37,6 +39,8 @@ The **Resources** category contain various document types that can be used in di
 | [Regular expression](/refguide10/regular-expressions/) | Domain model                           | Regular expressions are used in validation rules to define criteria that a string should match to pass the validation. They cannot be used in other places which require regular expressions (for example, the *isMatch()* function). |
 | [Scheduled event](/refguide10/scheduled-events/) | Microflows                     | Scheduled events let the runtime execute a microflow at a specific moment in time. |
 | [Document template](/refguide10/document-templates/) | Microflows                             | Document template is used to format the document in a client and to download or print it. |
+
+{{< /expandable-table >}}
 
 ## Read More
 

@@ -54,6 +54,8 @@ The values for the **Platform** property are:
 
 The **Layout type**, determines the purpose of the page and how it is opened.
 
+{{< expandable-table >}}
+
 | Layout Type         | Description                                                  |
 | ------------------- | ------------------------------------------------------------ |
 | **Responsive**      | Pages that will work fine on all types of devices.           |
@@ -61,6 +63,8 @@ The **Layout type**, determines the purpose of the page and how it is opened.
 | **Phone specific**  | Pages to be displayed on a phone because the responsive option does not provide a good user interface on a phone. |
 | **Modal pop-up**    | Pages that appear as [modal pop-up windows](https://www.wikiwand.com/en/Modal_window). |
 | **Pop-up**          | Pages that appear as *modeless* pop-up windows.              |
+
+{{< /expandable-table >}}
 
 #### Layout
 

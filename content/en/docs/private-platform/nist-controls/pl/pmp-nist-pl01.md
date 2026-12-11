@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the PL-01 control.
 
+{{< expandable-table >}}
+
 | Control ID | PL-01 |
 | --- | --- |
 | Control category | PL - Planning |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

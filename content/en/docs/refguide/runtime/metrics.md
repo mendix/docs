@@ -53,6 +53,8 @@ The details of each settings are listed below.
 
 The following settings can be used, depending on the type of metrics being generated:
 
+{{< expandable-table >}}
+
 | Setting                   | DataType       | Manda-tory | Type            | Description                                                                                  | Default Value                      | Examples |
 |---------------------------|----------------| --- |----------------|----------------------------------------------------------------------------------------------|------------------------------------| --- |
 | `db`                      | *String*       | No | influx          | the database to which to send the metrics                                                    | mydb                               | customDb, metricDb |
@@ -71,6 +73,8 @@ The following settings can be used, depending on the type of metrics being gener
 | `aggregationTemporality`  | *String*       | No | opentelemetry   | Determines how the additive quantities are expressed, in relation to time                    | `cumulative`                       | `cumulative` or `delta`
 | `headers`                 | *String*       | No | opentelemetry   | Additional headers to send with exported metrics, this can be used for authorization headers | -                                  | "header1=value1,header2=value2"
 | `resourceAttributes`      | *String*       | No | opentelemetry   | List of attributes which can be used for including information about the environment         | -                                  | "attribute1=value1,attribute2=value2"
+
+{{< /expandable-table >}}
 
 #### Prometheus{#prometheus}
 
@@ -429,6 +433,8 @@ Other metrics are produced by Micrometer, the library that is used for metrics. 
 
 The Runtime Server produces the following metrics out-of-the-box:
 
+{{< expandable-table >}}
+
 | Name | Type | Tags | Description |
 | --- | --- | --- | --- |
 | **mx.<wbr>runtime.<wbr>stats.<wbr>handler_requests** | counter | `XASId`, `name` | The total number of requests on a request handler (`name`) that were received by a node (`XASId`) since it was started. |
@@ -449,6 +455,8 @@ The Runtime Server produces the following metrics out-of-the-box:
 | **mx.<wbr>odata.<wbr>publish.<wbr>deleted** | counter | `entity` | The total number of objects of a certain entity type (`entity`) that were deleted due to client requests to a [published OData service](/refguide/published-odata-services/). |
 | **mx.<wbr>odata.<wbr>retrieve** | counter | `entity` | The total number of objects of a certain entity type (`entity`) that were retrieved from an [OData service](/refguide/consumed-odata-service/). |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 Note that the actual name may vary slightly depending on the back end (for example, Prometheus replaces dots by underscores).
 Additionally, a suffix may be added for the unit of the metric (for example, `_bytes`).
@@ -462,6 +470,8 @@ The gauges report values for the producer as a whole, not for individual topics 
 
 The batch-size gauges measure [Kafka record batches](/refguide/kafka-concepts/#kafka-record-batch), not the total size of a produce request. A request can contain batches for multiple partitions.
 
+{{< expandable-table >}}
+
 | Mendix Gauge | Kafka Metric | Unit | Description |
 | --- | --- | --- | --- |
 | `mx.cdc.producer.kafka.batch_size_avg` | `batch-size-avg` | Bytes | Average number of bytes sent per partition per request. |
@@ -471,6 +481,8 @@ The batch-size gauges measure [Kafka record batches](/refguide/kafka-concepts/#k
 | `mx.cdc.producer.kafka.record_send_rate` | `record-send-rate` | Records per second | Average number of records sent per second. |
 | `mx.cdc.producer.kafka.request_latency_avg` | `request-latency-avg` | Milliseconds | Average time from sending a produce request to receiving its response. |
 | `mx.cdc.producer.kafka.buffer_available_bytes` | `buffer-available-bytes` | Bytes | Total amount of buffer memory not in use. |
+
+{{< /expandable-table >}}
 
 If the Runtime replaces the producer, the same gauges read values from the replacement. A gauge can report `NaN` when its value is unavailable or cannot be read.
 
@@ -482,6 +494,8 @@ The additional Micrometer metrics are not under our control and might change una
 
 #### System and Process Metrics 
 
+{{< expandable-table >}}
+
 | Name | Type | Description |
 | --- | --- | --- |
 | `system.cpu.count` | gauge | The number of processors available to the Java Virtual Machine. |
@@ -489,7 +503,11 @@ The additional Micrometer metrics are not under our control and might change una
 | `system.load.average.1m` | gauge | The average number of runnable (queued and running) threads on the available processors. |
 | `process.cpu.usage` | gauge | The recent CPU usage for the Java Virtual Machine process (in the range [0…1]). |
 
+{{< /expandable-table >}}
+
 #### Java Virtual Machine Metrics 
+
+{{< expandable-table >}}
 
 | Name | Type | Tags | Description |
 | --- | --- | --- | --- |
@@ -515,9 +533,13 @@ The additional Micrometer metrics are not under our control and might change una
 | `jvm.gc.concurrent.phase.time` | timer | `action`, `cause` | The time spent in the concurrent GC phase. |
 | `jvm.gc.overhead` | gauge | | An approximation of the percent of CPU time used by GC activities over the last lookback period or since monitoring began, whichever is shorter (in the range [0…1]). |
 
+{{< /expandable-table >}}
+
 Refer to the [Java Virtual Machine documentation](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ManagementFactory.html) for more details.
 
 #### Jetty HTTP Server Metrics
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -534,7 +556,11 @@ Refer to the [Java Virtual Machine documentation](https://docs.oracle.com/en/jav
 | `jetty.threads.config.min` | gauge | The minimum number of threads in the Jetty pool. |
 | `jetty.threads.config.max` | gauge | The maximum number of threads in the Jetty pool. |
 
+{{< /expandable-table >}}
+
 #### Database Connection Pool Metrics
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -551,6 +577,8 @@ Refer to the [Java Virtual Machine documentation](https://docs.oracle.com/en/jav
 | `commons.pool2.destroyed` | counter | The total number of connections destroyed by the pool over its lifetime. |
 | `commons.pool2.destroyed.by.evictor` | counter | The total number of connections destroyed by the evictor associated with the pool over its lifetime. |
 | `commons.pool2.destroyed.by.borrow.validation` | counter | The total number of connections destroyed by the pool over its lifetime as a result of failing validation during borrowing. |
+
+{{< /expandable-table >}}
 
 ## Read More
 

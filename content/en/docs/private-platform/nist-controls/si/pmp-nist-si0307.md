@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SI-03 (07) control.
 
+{{< expandable-table >}}
+
 | Control ID | SI-03 (07) |
 | --- | --- |
 | Control category | SI - System and Information Integrity |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 

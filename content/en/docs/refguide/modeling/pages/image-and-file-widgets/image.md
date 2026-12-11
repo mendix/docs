@@ -61,11 +61,15 @@ The file name that this widget shows. For more information on when to use images
 
 The width of an image. Possible values of this property are described in the table below:
 
+{{< expandable-table >}}
+
 | Value      | Definition                                                   |
 | ---------- | ------------------------------------------------------------ |
 | Auto  *(default)*       | The width of the given image is used.                        |
 | Pixels     | The width is specified in a number of pixels. If you specify both width and height, the image will be scaled automatically: the proportions will be kept, the picture will not be stretched. |
 | Percentage | The width is specified in a percentage of the original width. It can be larger than its original width in which case the image is stretched |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}This property is not supported on native mobile pages.{{% /alert %}}
 
@@ -79,11 +83,15 @@ Default: *not applicable*
 
 The height of an image. Possible values of this property are described in the table below: 
 
+{{< expandable-table >}}
+
 | Value      | Definition                                                   |
 | ---------- | ------------------------------------------------------------ |
 | Auto  *(default)*       | The height of the given image is used.                       |
 | Pixels     | The height is specified in a number of pixels. If you specify both width and height, the image will be scaled automatically: the proportions will be kept, the picture will not be stretched. |
 | Percentage | The height is specified in a percentage of the original height. It can be larger than its original height in which case the image is stretched. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}This property is not supported on native mobile pages.{{% /alert %}}
 

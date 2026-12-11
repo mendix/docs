@@ -15,6 +15,8 @@ The **File** menu allows you to manage documents and apps, for example, to creat
 
 The **File** menu items are described in the table below:
 
+{{< expandable-table >}}
+
 | Menu Item                  | Description                                                  | Shortcut Key                                      |
 | -------------------------- | ------------------------------------------------------------ | ------------------------------------------------- |
 | **New Document**           | Creates a new document within the app currently open. You can choose the name, location, and type of document. For more information on types of documents, see [Modules](/refguide9/modules/). | <kbd>Ctrl</kbd> + <kbd>N</kbd>                    |
@@ -30,6 +32,8 @@ The **File** menu items are described in the table below:
 | **Export App Package** | Exports the current app to a package (*.mpk*) file. This is useful for example when you want to give someone the entire app, or when you need to provide a test app when submitting a ticket. For more information, see [Export App Package](/refguide9/export-app-package-dialog/). |                                                   |
 | **Import App Package** | Imports a package that was created with the **Export App Package** menu item. For more information, see [Import App Package](/refguide9/import-app-package-dialog/). |                                                   |
 | **Exit**                   | Closes Studio Pro                                            |                                                   |
+
+{{< /expandable-table >}}
 
 ## Read More
 

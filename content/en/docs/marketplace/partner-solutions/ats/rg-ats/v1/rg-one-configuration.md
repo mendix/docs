@@ -21,13 +21,17 @@ To add a new Selenium hub, click the **New** in the top bar:
 
 In the **Selenium hub** dialog box, you can set the following parameters:
 
-Field | Description
---- | ---
-Name | The name of the Selenium hub.
-URL | The URL of the Selenium server.
-Parallel Sessions | The number of tests that can run in parallel on the Selenium hub.
-Proxy URL | The URL of an optional proxy server. Normally there should be no need to use a proxy server
-Custom Capabilities | Set the Selenium DesiredCapabilities (for more information, see the Selenium documentation).
+{{< expandable-table >}}
+
+| Field | Description |
+| --- | --- |
+| Name | The name of the Selenium hub. |
+| URL | The URL of the Selenium server. |
+| Parallel Sessions | The number of tests that can run in parallel on the Selenium hub. |
+| Proxy URL | The URL of an optional proxy server. Normally there should be no need to use a proxy server |
+| Custom Capabilities | Set the Selenium DesiredCapabilities (for more information, see the Selenium documentation). |
+
+{{< /expandable-table >}}
 
 ## Configure Test Applications {#configure-test-applications}
 
@@ -41,10 +45,14 @@ You can edit, create, and delete applications by pressing the buttons in the top
 
 When creating a new application, you can set the following parameters:
 
-Field | Description
---- | ---
-Name | The name of the application.
-URL | The URL under which the Mendix application to test is running.
-Details | The description of the application.
-Mendix Version | The Mendix version of the application.
-Use Proxy | Check if a proxy should be used (should be off in most cases).
+{{< expandable-table >}}
+
+| Field | Description |
+| --- | --- |
+| Name | The name of the application. |
+| URL | The URL under which the Mendix application to test is running. |
+| Details | The description of the application. |
+| Mendix Version | The Mendix version of the application. |
+| Use Proxy | Check if a proxy should be used (should be off in most cases). |
+
+{{< /expandable-table >}}

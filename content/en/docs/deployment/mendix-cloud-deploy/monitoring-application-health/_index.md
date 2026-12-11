@@ -86,125 +86,173 @@ Any check type that does not display as *OK* needs to be investigated. Some aler
 
 ### Application Status {#app-status}
 
-Application Status | |
-:---|:---|
-Description | The application runtime sends a heartbeat signal every few minutes to show it is still alive. If no heartbeat timeout has been received for some time, the system generates an alert.|
-Example message | No runtime heartbeat received for 8m45s.
-Warning Threshold | Not used.                                              |
-Critical Threshold | If the runtime heartbeat of the application has not been received for 5 minutes, a critical alert will be generated.
-First actions to take | Check the application logs for issues. Also check [Mendix Platform Status](https://status.mendix.com/) for any planned maintenance.                         |
+{{< expandable-table >}}
+
+| Application Status | |
+| --- | --- |
+| Description | The application runtime sends a heartbeat signal every few minutes to show it is still alive. If no heartbeat timeout has been received for some time, the system generates an alert. |
+| Example message | No runtime heartbeat received for 8m45s. |
+| Warning Threshold | Not used. |
+| Critical Threshold | If the runtime heartbeat of the application has not been received for 5 minutes, a critical alert will be generated. |
+| First actions to take | Check the application logs for issues. Also check [Mendix Platform Status](https://status.mendix.com/) for any planned maintenance. |
+
+{{< /expandable-table >}}
 
 ### Application Container Disk Percentage {#app-container-disk-pct}
 
-Application Container Disk Percentage | |
-:---|:---|
-Also called | Container disk overload |
-Description | Track the disk utilization of the application container |
-Example message | Application container 34234543-6543-6543-6543-153d247b6543 - Instance Index: 0 has high disk usage: 90.5
-Warning Threshold | Disk utilization is between 75% and 85%. |
-Critical Threshold | Disk utilization is higher than 85%.
-First actions to take | Inspect the metrics for **Disk usage** combined with all **Application Statistics** for anomalies and correlate those with application behavior. |
+{{< expandable-table >}}
+
+| Application Container Disk Percentage | |
+| --- | --- |
+| Also called | Container disk overload |
+| Description | Track the disk utilization of the application container |
+| Example message | Application container 34234543-6543-6543-6543-153d247b6543 - Instance Index: 0 has high disk usage: 90.5 |
+| Warning Threshold | Disk utilization is between 75% and 85%. |
+| Critical Threshold | Disk utilization is higher than 85%. |
+| First actions to take | Inspect the metrics for **Disk usage** combined with all **Application Statistics** for anomalies and correlate those with application behavior. |
+
+{{< /expandable-table >}}
 
 ### Application Container Memory Percentage {#app-container-memory-pct}
 
-Application Container Memory Percentage | |
-:---|:---|
-Also called | Container memory overload |
-Description | Track the memory utilization of the application container |
-Example message | Application container 34234543-6543-6543-6543-153d247b6543 - Instance Index: 0 has high memory usage: 90.5
-Warning Threshold | Memory utilization is between 90% and 95%. |
-Critical Threshold | Memory utilization is higher than 95%.
-First actions to take | Inspect the metrics for **Memory usage** combined with all **Application Statistics** for anomalies and correlate those with application behavior. |
+{{< expandable-table >}}
+
+| Application Container Memory Percentage | |
+| --- | --- |
+| Also called | Container memory overload |
+| Description | Track the memory utilization of the application container |
+| Example message | Application container 34234543-6543-6543-6543-153d247b6543 - Instance Index: 0 has high memory usage: 90.5 |
+| Warning Threshold | Memory utilization is between 90% and 95%. |
+| Critical Threshold | Memory utilization is higher than 95%. |
+| First actions to take | Inspect the metrics for **Memory usage** combined with all **Application Statistics** for anomalies and correlate those with application behavior. |
+
+{{< /expandable-table >}}
 
 ### Critical Logs {#critical-logs}
 
-Critical Logs | |
-:---|:---|
-Description | The CRITICAL log level is reserved for issuing messages in rare cases where the application may not be able to function reliably anymore. For example, there is a chance of data corruption when the application continues to be running. Internal JVM errors are logged to this level. Out of memory errors (which are JVM errors) must be treated as harmful to the stability and integrity of your Mendix application process.
-Example message | Critical errors count is 2.
-Warning Threshold | Not used.
-Critical Threshold | If any logging is done on the CRITICAL level, the alerts status always directly switches to Critical. The critical log message counter will only be reset when restarting the application process.
-First actions to take | Inspect the application log file and look up the CRITICAL error messages. Restart the application as soon as possible in case of stability issues.
+{{< expandable-table >}}
+
+| Critical Logs | |
+| --- | --- |
+| Description | The CRITICAL log level is reserved for issuing messages in rare cases where the application may not be able to function reliably anymore. For example, there is a chance of data corruption when the application continues to be running. Internal JVM errors are logged to this level. Out of memory errors (which are JVM errors) must be treated as harmful to the stability and integrity of your Mendix application process. |
+| Example message | Critical errors count is 2. |
+| Warning Threshold | Not used. |
+| Critical Threshold | If any logging is done on the CRITICAL level, the alerts status always directly switches to Critical. The critical log message counter will only be reset when restarting the application process. |
+| First actions to take | Inspect the application log file and look up the CRITICAL error messages. Restart the application as soon as possible in case of stability issues. |
+
+{{< /expandable-table >}}
 
 ### Database CPU Utilization {#dbase-cpu-pct}
 
-Database CPU Utilization | |
-:---|:---|
-Description | Track the CPU utilization for the database belonging to the application
-Example message | Database has 95% CPU utilization.
-Warning Threshold | Not used.
-Critical Threshold | CPU utilization is higher than 90%. 
-First actions to take | Inspect the metrics for **CPU utilization of the database** combined with **Database throughput** for anomalies, and correlate those with application behavior.
+{{< expandable-table >}}
+
+| Database CPU Utilization | |
+| --- | --- |
+| Description | Track the CPU utilization for the database belonging to the application |
+| Example message | Database has 95% CPU utilization. |
+| Warning Threshold | Not used. |
+| Critical Threshold | CPU utilization is higher than 90%. |
+| First actions to take | Inspect the metrics for **CPU utilization of the database** combined with **Database throughput** for anomalies, and correlate those with application behavior. |
+
+{{< /expandable-table >}}
 
 ### Database Free Space {#dbase-free-space}
 
-Database Free Space | |
-:---|:---|
-Description | Track the amount of disk space used for the database belonging to the application.
-Example message | Database has less than 5% free space.
-Warning Threshold | Database has less than 25% and more than 10% free space available. 
-Critical Threshold | Database has less than 10% free space available.
-First actions to take | Check if there is a sudden increase or a slow increase over time. Resolve by either stopping a runaway process, removing old data, or upgrading the cloud resource pack (for example, by ordering more storage).
+{{< expandable-table >}}
+
+| Database Free Space | |
+| --- | --- |
+| Description | Track the amount of disk space used for the database belonging to the application. |
+| Example message | Database has less than 5% free space. |
+| Warning Threshold | Database has less than 25% and more than 10% free space available. |
+| Critical Threshold | Database has less than 10% free space available. |
+| First actions to take | Check if there is a sudden increase or a slow increase over time. Resolve by either stopping a runaway process, removing old data, or upgrading the cloud resource pack (for example, by ordering more storage). |
+
+{{< /expandable-table >}}
 
 ### Database Freeable Memory {#dbase-freeable-memory}
 
-Database Freeable Memory | |
-:---|:---|
-Description | Track the amount of freeable memory for the database belonging to the application.
-Example message | Database has 35% freeable memory.
-Warning Threshold | Not used.
-Critical Threshold | Database has 5% freeable memory for XS21 Standard, XS20, S, and Strato [cloud resource packs](/developerportal/deploy/mendix-cloud-deploy/#resource-pack). Database has 10% freeable memory for all other cloud resource packs.
-First actions to take | Inspect the metrics graph **Database memory** for anomalies and correlate those with application behavior. Resolve by identifying and optimizing long-running database queries, or upgrading the cloud resource pack (for example, by ordering more memory).
+{{< expandable-table >}}
+
+| Database Freeable Memory | |
+| --- | --- |
+| Description | Track the amount of freeable memory for the database belonging to the application. |
+| Example message | Database has 35% freeable memory. |
+| Warning Threshold | Not used. |
+| Critical Threshold | Database has 5% freeable memory for XS21 Standard, XS20, S, and Strato [cloud resource packs](/developerportal/deploy/mendix-cloud-deploy/#resource-pack). Database has 10% freeable memory for all other cloud resource packs. |
+| First actions to take | Inspect the metrics graph **Database memory** for anomalies and correlate those with application behavior. Resolve by identifying and optimizing long-running database queries, or upgrading the cloud resource pack (for example, by ordering more memory). |
+
+{{< /expandable-table >}}
 
 ### Database IOPS Burst Balance {#dbase-iops}
 
-Database IOPS Burst Balance | |
-:---|:---|
-Description | Track the available IOPS burst balance credit for the database belonging to the application.
-Example message | Database has 10% IOPS burst balance.
-Warning Threshold | Not used.
-Critical Threshold | Database has 20% IOPS burst balance.
-First actions to take | Inspect the metrics graph **Database IOPS Burst Balance** for anomalies and correlate those with application behavior.
+{{< expandable-table >}}
+
+| Database IOPS Burst Balance | |
+| --- | --- |
+| Description | Track the available IOPS burst balance credit for the database belonging to the application. |
+| Example message | Database has 10% IOPS burst balance. |
+| Warning Threshold | Not used. |
+| Critical Threshold | Database has 20% IOPS burst balance. |
+| First actions to take | Inspect the metrics graph **Database IOPS Burst Balance** for anomalies and correlate those with application behavior. |
+
+{{< /expandable-table >}}
 
 ### Health Check {#health-check}
 
-Health Check | |
-:---|:---|
-Description | Each application can define a health check microflow. This microflow is called every 10 seconds by the Mendix Runtime to determine if the application is still healthy. This can be used to check for application-specific health indicators.
-Example message | Health: the nightly import job took more than an hour to complete!
-Warning Threshold | If the health check microflow returns a non-empty string value, this means the application is not healthy and a WARNING alert is generated.
-Critical Threshold | If the health check microflow itself experiences an error, a CRITICAL alert is generated. This will also happen when no database connection can be established.
-First actions to take | Because the health check microflow is specific to your application, Mendix cannot generically advise actions to take.
+{{< expandable-table >}}
+
+| Health Check | |
+| --- | --- |
+| Description | Each application can define a health check microflow. This microflow is called every 10 seconds by the Mendix Runtime to determine if the application is still healthy. This can be used to check for application-specific health indicators. |
+| Example message | Health: the nightly import job took more than an hour to complete! |
+| Warning Threshold | If the health check microflow returns a non-empty string value, this means the application is not healthy and a WARNING alert is generated. |
+| Critical Threshold | If the health check microflow itself experiences an error, a CRITICAL alert is generated. This will also happen when no database connection can be established. |
+| First actions to take | Because the health check microflow is specific to your application, Mendix cannot generically advise actions to take. |
+
+{{< /expandable-table >}}
 
 ### Jetty Thread Pool Usage {#jetty-thread-pool-usage}
 
-Jetty Thread Pool Usage | |
-:---|:---|
-Description | Track how much of the application's Jetty thread pool is in use. When the pool is close to full, the application can no longer accept new requests and end users may experience timeouts or degraded performance.
-Example message | Jetty thread pool at 92.0% (thread pool exhaustion), it may cause the application to stop processing requests.
-Warning Threshold | Not used.
-Critical Threshold | Active threads reach 90% or more of the maximum thread pool size.
-First actions to take | Inspect the metrics graph **Threadpool for handling external requests** for anomalies and correlate those with application behavior.
+{{< expandable-table >}}
+
+| Jetty Thread Pool Usage | |
+| --- | --- |
+| Description | Track how much of the application's Jetty thread pool is in use. When the pool is close to full, the application can no longer accept new requests and end users may experience timeouts or degraded performance. |
+| Example message | Jetty thread pool at 92.0% (thread pool exhaustion), it may cause the application to stop processing requests. |
+| Warning Threshold | Not used. |
+| Critical Threshold | Active threads reach 90% or more of the maximum thread pool size. |
+| First actions to take | Inspect the metrics graph **Threadpool for handling external requests** for anomalies and correlate those with application behavior. |
+
+{{< /expandable-table >}}
 
 ### Virtual Machine Error {#virtual-machine-error}
 
-Virtual Machine Error | |
-:---|:---|
-Description | Show the state of the application's virtual machine (JVM), or an error state if there is an issue with JVM.
-Example message | Your application's virtual machine died because of non-recoverable error in the last 5 minutes.
-Warning Threshold | Not used.
-Critical Threshold | If the JVM process has experienced a fatal (non-recoverable) error and the application's JVM crashed.
-First actions to take | Check the log files and application metrics for a possible cause of the error.
+{{< expandable-table >}}
+
+| Virtual Machine Error | |
+| --- | --- |
+| Description | Show the state of the application's virtual machine (JVM), or an error state if there is an issue with JVM. |
+| Example message | Your application's virtual machine died because of non-recoverable error in the last 5 minutes. |
+| Warning Threshold | Not used. |
+| Critical Threshold | If the JVM process has experienced a fatal (non-recoverable) error and the application's JVM crashed. |
+| First actions to take | Check the log files and application metrics for a possible cause of the error. |
+
+{{< /expandable-table >}}
 
 ### Virtual Machine Out Of Memory {#virtual-machine-memory}
 
-Virtual Machine Out Of Memory | |
-:---|:---|
-Description | Show the state of the application's virtual machine (JVM), or an error state when the issue occurs with a JVM.
-Example message | Your application's virtual machine ran out of memory and died in the last 5 minutes.
-Warning Threshold | Not used.
-Critical Threshold | If the JVM process has run out of memory and the application's JVM crashed.
-First actions to take | Check the log files and application metrics for a possible cause of the crash.
+{{< expandable-table >}}
+
+| Virtual Machine Out Of Memory | |
+| --- | --- |
+| Description | Show the state of the application's virtual machine (JVM), or an error state when the issue occurs with a JVM. |
+| Example message | Your application's virtual machine ran out of memory and died in the last 5 minutes. |
+| Warning Threshold | Not used. |
+| Critical Threshold | If the JVM process has run out of memory and the application's JVM crashed. |
+| First actions to take | Check the log files and application metrics for a possible cause of the crash. |
+
+{{< /expandable-table >}}
 
 ## Read More
 

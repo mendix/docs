@@ -21,12 +21,16 @@ Use this page as a reference while completing [Build PWA Wrapper Apps](/refguide
 
 PWA Wrapper includes signing as part of the platform build flow. The following signing scenarios are supported:
 
+{{< expandable-table >}}
+
 | Target Platform | Host Platform | Result |
 | --- | --- | --- |
 | Android | Windows or macOS | Create a local signing configuration and generate a signed APK |
 | iOS | macOS | Create an iOS signing configuration and generate a signed IPA |
 | iOS | Windows, with **Build without a Mac** (experimental) | Create an iOS signing configuration and generate a signed IPA |
 | iOS | Windows, with the portable signing bundle | Prepare the iOS package and portable signing bundle, then complete signing on macOS |
+
+{{< /expandable-table >}}
 
 Keep the following constraints in mind:
 

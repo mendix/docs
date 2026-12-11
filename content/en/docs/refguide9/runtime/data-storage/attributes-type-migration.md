@@ -20,11 +20,15 @@ If data should NOT be converted to the new type, you must remove the attribute i
 
 The table below shows, for each data type change, whether Mendix will convert the values.
 
-Key | Means
---- | ---
-**&#x2713;** | Conversion always possible.
-**\*<sup><small>note</small></sup>** | Conversion is not always possible, or data will be changed during conversion. See related note for more information. If conversion is not possible, the behavior is the same as for "**X**", below.
-**X** | Conversion not possible. The original column will be removed and a new column will be created with default values for the existing rows.
+{{< expandable-table >}}
+
+| Key | Means |
+| --- | --- |
+| **&#x2713;** | Conversion always possible. |
+| **\*<sup><small>note</small></sup>** | Conversion is not always possible, or data will be changed during conversion. See related note for more information. If conversion is not possible, the behavior is the same as for "**X**", below. |
+| **X** | Conversion not possible. The original column will be removed and a new column will be created with default values for the existing rows. |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/refguide9/runtime/data-storage/attributes-type-migration/conversion-table.png" alt="Table of conversions - click to enlarge" class="no-border" >}}
 (*Click the image to enlarge*)

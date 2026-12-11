@@ -30,6 +30,8 @@ The **Label** property specifies the text that is displayed beside the date rang
 
 **Type** determines the sort of range which the end-user can select.
 
+{{< expandable-table >}}
+
 | Type | Behavior | Example | Range |
 | --- | --- | --- | --- |
 | Year | Allows the end-user to select a calendar year.¹ | 2019 | 1 January 2019 to 31 December 2019 |
@@ -38,7 +40,13 @@ The **Label** property specifies the text that is displayed beside the date rang
 | Week² | Allows the end-user to select a week of the year. | 2019 > Week 19 | 5 May 2019 to 12 May 2019 |
 | Period² | *The Period date range field is being deprecated. It is recommended that you use one of the other types of date range field.*  | | |
 
+{{< /expandable-table >}}
+
+{{< expandable-table >}}
+
 | **Notes** |
 | --- |
 | ¹ The year will be between the **Min. year** and **Max. year** (inclusive) specified in the [report date parameter](/refguide9/report-date-parameter/) widget. |
 | ² You also need to add a **Year** date range field if you use a date range field of this type.<br />– The end-user will need to choose the year before they can choose a date range field of this type.<br />– The end-user can only choose one of these types, plus the year. |
+
+{{< /expandable-table >}}

@@ -34,6 +34,8 @@ The **Members** tab lists all the users that have portfolio access. You can sear
 
 The table below shows the permissions of Portfolio Managers, Contributors, and Viewers:
 
+{{< expandable-table >}}
+
 | Action                                   | Portfolio Manager                                         | Contributor                                               | Viewer\*                                                  |
 | ---------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
 | Invite users                             | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}}      | {{< icon name="remove-circle-filled" color="red" >}}      |
@@ -57,6 +59,8 @@ The table below shows the permissions of Portfolio Managers, Contributors, and V
 | Export and import initiatives            | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}}      |
 | Link and unlink epics                    | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}}      |
 | View linked epics                        | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} |
+
+{{< /expandable-table >}}
 
 \* For open portfolios, all company members (other than the portfolio members) have the same rights as the Viewer of the portfolio.
 

@@ -29,12 +29,16 @@ During cluster initialization, Mendix on Azure automatically deploys into a new 
 
 The table below compares the possibilities and constraints of both supported methods. More details are available in the Microsoft documentation linked above.
 
+{{< expandable-table >}}
+
 | Aspect | Azure VNet Peering | Azure Private Link with Azure Private Endpoints |
 | --- | --- | --- |
 | Primary Use | Connect entire virtual networks | Secure access to specific services |
 | Security Level | High (exposes entire vNet) | Highest (exposes only a single endpoint) |
 | Overlapping IP space | Not supported | Supported (exposes one endpoint using NAT)  |
 | Supported use-cases | All use-cases | All except direct database access |
+
+{{< /expandable-table >}}
 
 ## Implementing Supported Private Connectivity Methods
 

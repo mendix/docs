@@ -69,6 +69,8 @@ To prepare the data structure, GUI, and example data, follow these steps:
 
 9. Add the following customer data to your app:
 
+    {{< expandable-table >}}
+
     | CustomerID | Address | Zip code | City |
     | --- | --- | --- | --- |
     | Olav | Gedempte Zalmhaven 34 | 3050 TE | Rotterdam |
@@ -76,9 +78,13 @@ To prepare the data structure, GUI, and example data, follow these steps:
     | Peter | Meloenstraat 123 | 2565 PE | Den Haag |
     | Harry | Emmerreklaan 25 | 1458 PE | Utrecht |
 
+    {{< /expandable-table >}}
+
 10. Add the following order data to your app:
 
-    | Number | CustomerID | Date | Total price | Order status
+    {{< expandable-table >}}
+
+    | Number | CustomerID | Date | Total price | Order status |
     | --- | --- | --- | --- | --- |
     | 1 | Harry | 01/28/2025 | 345.00 | Open |
     | 2 | Olav | 12/30/2024 | 1234.60 | Processing |
@@ -86,6 +92,8 @@ To prepare the data structure, GUI, and example data, follow these steps:
     | 4 | Tim | 01/04/2025 | 586.90 | Complete |
     | 5 | Olav | 01/21/2025 | 25.60 | Open |
     | 6 | Peter | 01/16/2025 | 154.00 | Complete |
+
+    {{< /expandable-table >}}
 
 ## Defining the Access Rules on the Order Entity Using XPath
 

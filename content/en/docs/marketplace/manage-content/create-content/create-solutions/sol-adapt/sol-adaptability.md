@@ -22,12 +22,16 @@ You can also use specializations. Mendix recommends considering this as an alter
 
 This table outlines the main differences between composition patterns and specializations:
 
+{{< expandable-table >}}
+
 | Feature | Composition | Specializations |
 | --- | --- | --- |
 | **Easy to apply without data changes** | Yes, new extension objects can be created and linked to already existing core objects. | No, objects need to be re-created in order to change the entity/specialization type. |
 | **Flexibility on security** | Core and extension have their own security rules. Core rules cannot be overridden. | Specialization allows for redefining security rules, even for entities that are defined inside solution modules. |
 | **Multiple extension versions** (for example, `Vehicle` becomes both `Car` and `Train`) | Setup can be complex. | More suitable. |
 | **Offline synchronization** | Fully supported. | Restrictions apply. For details, see [Offline Best Practices](/refguide/mobile/building-efficient-mobile-apps/offlinefirst-data/best-practices/#inheritance). |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -46,6 +50,8 @@ In this example, the following details apply:
 
 You can make logic, that is microflows, nanoflows, and workflows, adaptable by placing documents into the open application modules. By using sub-flows, you can decide whether the entire flow can be adapted, or only specific parts of it.
 
+{{< expandable-table >}}
+
 | Purpose | Calling Flow | Called (Sub-)Flow |
 | --- | --- | --- |
 | Split (re-)usable core logic into (reusable) microflows | Solution module (usable) | Open application module |
@@ -53,6 +59,8 @@ You can make logic, that is microflows, nanoflows, and workflows, adaptable by p
 | Make part of the (re-)usable core adaptable | Solution module (usable) | Open application module |
 | Reuse core logic in an adaptable microflow | Open application module  | Solution module (usable) |
 | Split adaptable microflow | Open application module  | Open application module (newly created flow) |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 All document types can be part of the solution module, but only nanoflows, microflows, and Java actions can be made usable.
@@ -62,6 +70,8 @@ All document types can be part of the solution module, but only nanoflows, micro
 
 The same patterns that can be used for microflows can be used for making pages adaptable or partially adaptable. For this, you can use a combination of pages, editable layouts, and snippets, which can also be hidden.
 
+{{< expandable-table >}}
+
 | Object | Open App Module/UI Resource Module | Solution Module |
 | --- | --- | --- | 
 | **Page** | Adaptable pages. | Core pages can be hidden and called through microflows and nanoflows. |
@@ -69,6 +79,8 @@ The same patterns that can be used for microflows can be used for making pages a
 | **Layout** | Main layout for the application. Use a solution-specific [master layout](/refguide/layout/#master-layout) to enable changing the layout of all (adaptable and hidden) pages by the customer. | Core layouts can be hidden and use an adaptable master layout. |
 | **Building block** | Building blocks that are supposed to be used during adaptation need to reside in an open module. | Building blocks that are used during development of the core solution can be hidden. |
 | **SASS files** | Define the theme and look and feel of your app. | No SASS definition support. Usage of existing theme and design properties as well as additional styling can be done through inline styling only. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The app title, favicon, and login pages are always adaptable, since they live at the app level.
@@ -82,6 +94,8 @@ For more information, see the [Brand Your Adaptable Solution](https://academy.me
 
 An ISV that maintains multiple adaptable solutions can structure their theme modules in the following way:
 
+{{< expandable-table >}}
+
 | Module | Implemented by | Shared by | Purpose |
 | --- | --- | --- | --- |
 | Atlas Core | Mendix | All ISV solution and customer implementations | Base for all Mendix Apps |
@@ -89,6 +103,8 @@ An ISV that maintains multiple adaptable solutions can structure their theme mod
 | ISV solution specific | ISV (solution R&D team) | All customer implementations of this particular ISV solution | Additional styling for an individual solution |
 | Customer theme | Customer implementation team | All customer implementations of any solution of the ISV | Overriding ISV-specific logic for a customer (for example, color palette and typography) |
 | Customer app- specific | Customer implementation team | Customer implementation of a specific solution of the ISV | Overriding the styling for a specific customer instance |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 For an ISV with a single solution, this can be reduced to three modules: 

@@ -48,6 +48,8 @@ The Workflow Versioning Conflict Detection system detects different types of con
 
 Conflicts with the possible mitigations listed above can be summarized in the following matrix (you can see details for each conflict in the sections below):
 
+{{< expandable-table >}}
+
 | **Conflict Type/Mitigation**                        | **Abort**                                                    | **Restart**                                                  | **Mark-As-Resolved**                                         | **Jump To Different Activities**                             |
 | --------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | *Non-resolvable:*                                   |                                                              |                                                              |                                                              |                                                              |
@@ -64,6 +66,8 @@ Conflicts with the possible mitigations listed above can be summarized in the fo
 | Selected Outcome Replaced                           | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} |
 | Activities Introduced in Executed Path              | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} |
 | Executed Activities Moved to Re-executable Position | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} |
+
+{{< /expandable-table >}}
 
 #### Context Entity Replaced
 

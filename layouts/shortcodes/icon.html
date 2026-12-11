@@ -23,5 +23,4 @@
     {{- end -}}
 
     {{- $content := replace $content "<path" $fill | safeHTML -}}
-    {{- $content | safeHTML -}}
-</span>
+    {{- $content | strings.TrimSpace | safeHTML -}}</span>{{- "" -}}

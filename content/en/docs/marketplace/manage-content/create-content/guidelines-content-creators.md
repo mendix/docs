@@ -149,7 +149,7 @@ In the context of export control, sanctioned countries are the ones that you are
 
 An embargo is a government order that restricts or limits commerce or the exchange of specific goods with a specified country. An embargo is usually created as a result of unfavorable political or economic circumstances between nations.  
 
-Country-specific embargoes, which dictate the prohibition of any economic activity, are currently in place for Cuba, North Korea, Iran, Syria, and the Crimea region of Ukraine. Russia and Belarus are not embargoed, but are very critical at the moment. 
+Country-specific embargoes, which dictate the prohibition of any economic activity, are currently in place for Cuba, North Korea, Iran, and the Crimea region of Ukraine. Russia and Belarus are not embargoed, but are very critical at the moment. 
 
 ##### Sanctioned Parties 
 

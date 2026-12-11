@@ -183,7 +183,7 @@ The pass rate trend is computed over the whole test set, so a run of only a few 
 * A test set can currently be judged by only one evaluator.
 * Judging, suggestions, and prompt optimization use the model of the selected evaluator, or the agent's own model when no evaluator is selected. Test case generation always uses the agent's own model.
 * The judge may see only part of long tool outputs, or only some of the calls when an agent calls many tools. Use a ground truth to check the content of an answer.
-* Tool calls are only available when traces are stored, so set the `StoreTraces` constant in the GenAI Commons module to *true* (see [Traceability](/agents/agents-kit-2/reference-guide/commons/#traceability)). When it is *false*, the **Playground** and **Evaluate** views do not list the tools that the agent called, and the judge does not receive them either, which can lead to wrong verdicts for agents that use tools.
+* Tool calls are only available when traces are stored, so set the `StoreTraces` constant in the GenAI Commons module to `true` (see [Traceability](/agents/agents-kit-2/reference-guide/commons/#traceability)). When it is `false`, the **Playground** and **Evaluate** views do not list the tools that the agent called, and the judge does not receive them either, which can lead to wrong verdicts for agents that use tools.
 * A run is only compared with earlier runs of the same agent and test set.
 
 ## Exposing Agents {#expose-agents}
@@ -199,8 +199,7 @@ Install the [MCP Server](https://marketplace.mendix.com/link/component/240380) m
 To expose an agent, do the following:
 
 1. Open the Agent document and, on the **Build** tab, click **Expose agent via MCP** in the header bar. Alternatively, right-click the Agent document in the **App Explorer** and select **Expose agent via MCP**.
-2. Select an existing published MCP service document or create a new one.
-    The document opens in a new tab with the **Add agent** dialog open and the agent and its send message tool name prefilled.
+2. Select an existing published MCP service document or create a new one. The document opens in a new tab with the **Add agent** dialog open and the agent and its send message tool name prefilled.
 3. Add a description, which explains what the agent does, so MCP clients can decide when to call it.
 4. Click **OK**. The agent is added to the **Agents** table of the published MCP service document.
 

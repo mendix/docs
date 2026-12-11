@@ -184,6 +184,7 @@ filters:
   - '^[Nn]illable$'
   - '^OData(''s)?$'
   - '^[Oo]ffboard(ed)?$'
+  - '^[Oo]ntologies$'
   - '^outdent$'
   - '^[Oo]vercommit(ted|ment)?$'
   - '^[Oo]verconsumption$'

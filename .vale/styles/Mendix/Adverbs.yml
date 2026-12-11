@@ -1,0 +1,24 @@
+# Mendix custom rule: Filler adverbs
+# Replaces Microsoft.Adverbs, which flags too many meaningful adverbs
+# Flags only adverbs that add little or sound like marketing
+extends: existence
+message: "Remove '%s' if it is not important to the meaning of the statement."
+link: https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences
+level: suggestion
+ignorecase: true
+scope:
+  - paragraph
+  - heading
+  - list
+  - table
+  - blockquote
+action:
+  name: remove
+tokens:
+  - '\beasily\b'
+  - '\beffectively\b'
+  - '\bgreatly\b'
+  - '\bquickly\b'
+  - '\bquite\b'
+  - '\breally\b'
+  - '\bvery\b'

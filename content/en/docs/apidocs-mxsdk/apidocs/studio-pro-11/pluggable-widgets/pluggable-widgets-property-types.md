@@ -985,6 +985,7 @@ A `<text>` element represents a single translatable string. Each text is identif
 | Attribute      | Required | Attribute Type  | Description                   |
 |----------------|----------|---------------------|------------------------------|
 | `key`          | Yes      | String              | Identifier of the text.         |
+| `replaces`     | No       | String              | Key of a removed `textTemplate` property that [this text replaces](#replacing-text-templates). |
 
 ###### Caption
 
@@ -1037,6 +1038,7 @@ A `<text>` element represents a single translatable string that belongs to the n
 | Attribute      | Required | Attribute Type      | Description |
 |----------------|----------|--------|-----------|
 | `key`          | Yes      | String              | Identifier of the text. |
+| `replaces`     | No       | String              | Key of a removed `textTemplate` property that [this text replaces](#replacing-text-templates). |
 
 #### Studio Pro UI
 
@@ -1112,6 +1114,64 @@ When a pluggable widget's property type changes, the Mendix Platform will automa
 When converting from `decimal` to `integer`, the value will be rounded to the closest integer.
 
 When converting from `TextTemplate` to `Expression`, only the text template of the active language is migrated; fallback texts are not included.
+{{% /alert %}}
+
+### Replacing Text Template Properties with System Texts {#replacing-text-templates}
+
+A widget can replace a [text template](#texttemplate) property with a [system text](#text). This allows translations to be managed centrally in the app. The conversion is performed when the user updates the widget.
+
+The conversion will create [overrides](/refguide/common-widget-properties/#override-system-texts) for text template translations that do not match the system text translation. The conversion may update the system text if it did not have a translation for that language yet.
+
+To replace a text template property, follow these steps:
+
+1. Add a system text to the widget definition.
+2. Set the `replaces` attribute of the `text` element to the key of the text template property it is replacing.
+3. Remove the text template property from the widget definition.
+4. Update your widget code to use the new system text instead of the removed property.
+
+In the example below, version 1 of the widget defines a `pageLabel` text template property:
+
+```xml
+<property key="pageLabel" type="textTemplate">
+    <caption>Page label</caption>
+    <description>Label of the current page</description>
+    <translations>
+        <translation lang="en_US">Page %d</translation>
+        <translation lang="nl_NL">Pagina %d</translation>
+    </translations>
+</property>
+```
+
+Version 2 of the widget removes the property and replaces it with the `page_label` system text:
+
+```xml
+<systemProperty key="Text">
+    <text key="page_label" replaces="pageLabel">
+        <caption>Page label</caption>
+        <translations>
+            <translation lang="en_US">Page {1}</translation>
+            <translation lang="nl_NL">Pagina {1}</translation>
+        </translations>
+        <parameters>
+            <parameter caption="Page number" />
+        </parameters>
+    </text>
+</systemProperty>
+```
+
+Update the widget's code to use the new system text instead of the text template property:
+
+```diff
+- <span>{props.pageLabel.value?.replace("%d", pageNumber) ?? ""}</span>
++ <span>{props.texts.translate("page_label", [ pageNumber.toString() ])}</span>
+```
+
+{{% alert color="warning" %}}
+When the system text has parameters, `%d` placeholders are mapped to the first system text parameter.
+{{% /alert %}}
+
+{{% alert color="info" %}}
+Replacing text template properties with system texts was introduced in Mendix 11.18.
 {{% /alert %}}
 
 ## Read More

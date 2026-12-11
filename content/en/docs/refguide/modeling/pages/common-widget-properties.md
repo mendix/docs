@@ -116,6 +116,8 @@ The parameter values of an override can use the parameters of the system text, a
 
 To remove an override in the current language, select the text and click **Clear override**.
 
+Studio Pro 11.18 and above shows warning CW7291 when an override is identical to the system text. Right-click the warning to remove the override, or to remove all redundant overrides in the app.
+
 {{% alert color="info" %}}
 Overrides for system texts per widget were introduced in Studio Pro 11.17.
 {{% /alert %}}

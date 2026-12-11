@@ -26,8 +26,8 @@ The following frameworks are required. They will be installed automatically by t
     | --- | --- | --- |
     | .NET 6 Desktop Runtime | .NET 8 Desktop Runtime | .NET 10 Desktop Runtime |
     
-* Microsoft Visual C++ 2015 Redistributable Package (x64)
-* Microsoft Visual C++ 2019 Redistributable Package (x64)
+* Microsoft Visual C++ 2015-2022 Redistributable (x64) for Studio Pro 9.24.47 and above
+    * For Studio Pro 9.24.46 and below, Microsoft Visual C++ 2015 Redistributable Package (x64) and Microsoft Visual C++ 2019 Redistributable Package (x64) are required
 * A Java Developer Kit (JDK) version 11, 17, or 21 - the flavor which will be installed if the correct version of Java is not already installed on your machine; this depends on which version of Studio Pro you are installing:
     * Eclipse Temurin JDK 11, 17, or 21 (x64) – for Mendix 9.24.23 and above
     * Eclipse Temurin JDK 11 or 17 (x64) – for Mendix between 9.24.19 and 9.24.22

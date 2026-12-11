@@ -174,7 +174,7 @@ Maia changes regular documents in your app. You stay in control of these changes
 * Version control – Maia changes are part of your local changes, so you decide when to commit them. In Studio Pro 11.16 and above, the **Changes** pane shows what Maia changed inside each document. For more information, see [Version Control](/refguide/version-control/).
 * Settings – You can disable Maia Make capabilities in Studio Pro [Preferences](/refguide/preferences-dialog/#ai-tab) on the **AI** tab.
 
-For practices that help you review and control AI-generated changes, see the [Working Practices for Agentic Development](/refguide/agentic-development/#working-practices) section of *Agentic and Model-Driven Development*.
+For practices that help you review and control AI-generated changes, see the [Working Practices for Agentic Development](/refguide/introduction-to-agentic-development/#working-practices) section of *Introduction to Agentic Development*.
 
 ## Save a Maia Session {#save-maia-session}
 
@@ -321,6 +321,6 @@ You can provide a BPMN image representing employee onboarding alongside your tex
 ## Read More
 
 * [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/)
-* [Agentic and Model-Driven Development](/refguide/agentic-development/)
+* [Introduction to Agentic Development](/refguide/introduction-to-agentic-development/)
 * [Maia Across the Development Lifecycle](/refguide/maia-development-lifecycle/)
 * [Using Maia with External AI Agents](/refguide/maia-external-agents/)

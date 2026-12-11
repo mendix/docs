@@ -1,8 +1,7 @@
 ---
 title: "Studio Pro MCP Server"
-linktitle: "MCP Server"
 url: /refguide/studio-pro-mcp-server/
-weight: 85
+weight: 30
 description: "Describes the features in Studio Pro MCP Server."
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
 ---
@@ -57,8 +56,8 @@ Once enabled, you can connect external MCP clients to the MCP Server. You can us
 
 To connect an external client, in the settings of your tool, set the following properties:
 
-* Connection type - **HTTP** (streamable HTTP)
-* Server URL - `http://localhost:<port>/mcp`, where `<port>` is the port shown in **Preferences > AI > MCP Server**
+* Connection type – **HTTP** (streamable HTTP)
+* Server URL – `http://localhost:<port>/mcp`, where `<port>` is the port shown in **Preferences > AI > MCP Server**
 
 ## Working Practices {#working-practices}
 
@@ -69,7 +68,7 @@ The following practices help you get reliable results when using an external cli
 * Check the changed documents and the **Errors** pane before you continue with the next request.
 * Commit the changes to version control when you have reviewed and tested them.
 
-For more practices, see the [Working Practices for Agentic Development](/refguide/agentic-development/#working-practices) section of *Agentic and Model-Driven Development*.
+For more practices, see the [Working Practices for Agentic Development](/refguide/introduction-to-agentic-development/#working-practices) section of *Introduction to Agentic Development*.
 
 ## Limitations
 

@@ -1,14 +1,14 @@
 ---
-title: "Agentic and Model-Driven Development"
-linktitle: "Agentic Development"
-url: /refguide/agentic-development/
-weight: 1
+title: "Introduction to Agentic Development"
+linktitle: "Introduction"
+url: /refguide/introduction-to-agentic-development/
+weight: 10
 description: "Describes agentic development, how agentic development and model-driven development reinforce each other in Mendix, and how Maia and other agents work with professional developers."
 ---
 
 ## Introduction
 
-AI changes how teams build software. AI agents can now take a development goal, decide which steps are necessary, use tools, and change several parts of an application in one task. This way of working is called agentic development. It creates new questions for development teams, such as:
+AI changes how teams build software. AI agents can now take a development goal, decide which steps are necessary, use tools, and change several parts of an app in one task. This way of working is called agentic development. It creates new questions for development teams, such as:
 
 * How do you direct an agent? 
 * How do you keep the quality of its output high? 
@@ -31,16 +31,28 @@ The developer directs the agent, provides context, and reviews the results, whil
 
 In Mendix, Maia is the agent built into the platform. In Studio Pro, [Maia Make](/refguide/maia-make/) works as an agent: it uses your app model as context, considers its built-in capabilities and your enabled MCP tools, and creates and changes regular Mendix documents. You can also use your own agent with Studio Pro through the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/).
 
+## Choosing Your Approach {#choosing-your-approach}
+
+Your first choice is whether you work in Studio Pro or without it. The following table describes the options:
+
+| Where You Work | Agent | How the Agent Works on Your App | Read More |
+| --- | --- | --- | --- |
+| In Studio Pro | Maia | Maia is built into Studio Pro and changes your app in the Studio Pro editors. | [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) |
+| In Studio Pro | External AI agent | The agent, such as Claude Code or GitHub Copilot, connects to Studio Pro through the Studio Pro MCP server. | [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) |
+| Without Studio Pro | External AI agent | The agent connects to Mendix CLI through the Mendix CLI MCP server, and works on your app files. You can also use Mendix CLI in scripts and CI/CD pipelines. | [Agentic Development with Mendix CLI](/refguide/mendix-cli/) |
+
+Work in Studio Pro when you want to see and review each change in the Studio Pro editors as the agent makes it. Work without Studio Pro when you want to use an external AI agent in your usual development environment, on any operating system, or in an automated pipeline. You can open an app that the agent changed with Mendix CLI in Studio Pro to review it.
+
 ## How Agentic Development Changes Software Delivery {#agentic-changes-delivery}
 
-In traditional software delivery, a large part of the effort goes into producing the application, such as writing code and modeling each element by hand. Agentic development changes where the effort goes:
+In traditional software delivery, a large part of the effort goes into producing the app, such as writing code and modeling each element by hand. Agentic development changes where the effort goes:
 
 * From producing to specifying – The quality of an agent's output depends on how clearly you describe the intended behavior. Provide clear requirements, user stories, and acceptance criteria to help the agent implement the feature as expected.
-* From producing to reviewing – Agent output can contain mistakes. Review every change to verify they meet the requirements and work correctly within the application.
+* From producing to reviewing – Agent output can contain mistakes. Review every change to verify that it meets the requirements and works correctly within the app.
 * From single steps to complete tasks – An agent can apply changes to several parts of an app in one task. Define the scope of the task clearly and provide sufficient context and constraints to guide the changes.
-* From individual knowledge to shared context – An agent rely on the context provided to it. Document team conventions, architecture decisions, and domain knowledge to get more consistent results.
+* From individual knowledge to shared context – An agent relies on the context provided to it. Document team conventions, architecture decisions, and domain knowledge to get more consistent results.
 
-These shifts apply to all forms of software development. The way a platform represents an application determines how well a team can work with agents within these shifts.
+These shifts apply to all forms of software development. The way a platform represents an app determines how well a team can work with agents within these shifts.
 
 ## Why Model-Driven Development Matters for Agents {#model-driven-for-agents}
 
@@ -62,7 +74,7 @@ Agents create standard model documents that you can review in the same editors y
 
 ### Platform-Provided Foundations
 
-The Mendix Platform provides many foundations of an app, such as the runtime, data persistence, and the [security](/refguide/security/) model. An agent creates the parts that are specific to your app, such as entities, pages, and logic. These parts build on the same platform foundations as documents that you model yourself. These platform foundations help reduce the time it takes to build [trusted compliant applications](http://mendix.com/trust).
+The Mendix Platform provides many foundations of an app, such as the runtime, data persistence, and the [security](/refguide/security/) model. An agent creates the parts that are specific to your app, such as entities, pages, and logic. These parts build on the same platform foundations as documents that you model yourself. These platform foundations reduce the time it takes to build [trusted, compliant applications](https://mendix.com/trust).
 
 ### One Shared Language for People and Agents
 
@@ -81,9 +93,9 @@ Agents also make model-driven development stronger. Maia helps in the following 
 
 ## The Role of the Developer {#role-of-developer}
 
-Agents complement professional developers; they do not replace them. An agent can create documents and carry out tasks, but it relies on the context developers provide to understand business requirements, users, and quality standards. In agentic development, the developer directs the work, and the development team remains responsible for the application.
+Agents complement professional developers; they do not replace them. An agent can create documents and carry out tasks, but it relies on the context developers provide to understand business requirements, users, and quality standards. In agentic development, the developer directs the work, and the development team remains responsible for the app.
 
-The table below shows how the work is divided:
+The following table shows how the work is divided:
 
 | Activity | Developer | Maia |
 | --- | --- | --- |
@@ -100,10 +112,10 @@ Maia offers a range of capabilities, from assistance with single steps to agenti
 
 | Level | What Maia Does | Examples |
 | --- | --- | --- |
-| Guidance | Answers questions and explains concepts or existing documents. Maia does not change your app. | <ul><li>[Chat with Maia](/refguide/maia-chat/)</li><li>[Maia Learn](/refguide/maia-learn/)</li><li>[Maia Explain](/refguide/maia-explain/)</li> |
-| Recommendation | Suggests the next step in the editor that you have open, or detects issues in your app model. You decide which suggestion to apply. | <ul><li>[Logic Recommender](/refguide/logic-recommender/)</li><li>[UI Recommender](/refguide/ui-recommender/)</li><li>[Workflow Recommender](/refguide/workflow-recommender/)</li><li>[Best Practice Recommender](/refguide/best-practice-recommender/)</li> |
-| Generation | Creates or changes one or more documents based on your request. | <ul><li>[Start with Maia](/refguide/start-with-maia/)</li><li>[Maia Make](/refguide/maia-make/)</li> |
-| Agentic development | Carries out a goal that involves several steps or documents. It can ask clarifying questions and use tools, such as external MCP servers or web content. | <ul><li>[Maia Make](/refguide/maia-make/) with [Maia MCP Client](/refguide/maia-mcp/) and [Maia Web Fetch](/refguide/maia-web-fetch/)</li><li>External agents through the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/)</li> |
+| Guidance | Answers questions and explains concepts or existing documents. Maia does not change your app. | <ul><li>[Chat with Maia](/refguide/maia-chat/)</li><li>[Maia Learn](/refguide/maia-learn/)</li><li>[Maia Explain](/refguide/maia-explain/)</li></ul> |
+| Recommendation | Suggests the next step in the editor that you have open, or detects issues in your app model. You decide which suggestion to apply. | <ul><li>[Logic Recommender](/refguide/logic-recommender/)</li><li>[UI Recommender](/refguide/ui-recommender/)</li><li>[Workflow Recommender](/refguide/workflow-recommender/)</li><li>[Best Practice Recommender](/refguide/best-practice-recommender/)</li></ul> |
+| Generation | Creates or changes one or more documents based on your request. | <ul><li>[Start with Maia](/refguide/start-with-maia/)</li><li>[Maia Make](/refguide/maia-make/)</li></ul> |
+| Agentic development | Carries out a goal that involves several steps or documents. It can ask clarifying questions and use tools, such as external MCP servers or web content. | <ul><li>[Maia Make](/refguide/maia-make/) with [Maia MCP Client](/refguide/maia-mcp/) and [Maia Web Fetch](/refguide/maia-web-fetch/)</li><li>External agents through the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/)</li></ul> |
 
 Choose the level that fits the task. For a small change in a microflow, a recommendation is often faster than a conversation. For a new feature that affects several documents, give the goal to Maia Make or to your own agent.
 
@@ -132,7 +144,7 @@ Agent instructions and agent skills follow industry standards, so they work with
 
 Agents give faster and more reliable results for focused, well-scoped goals. Split a large feature into smaller requests, for example, first the domain model, then the pages, then the logic. Review the result of each step before you continue.
 
-### Review Every Change
+### Review Every Change {#review-every-change}
 
 After Maia completes a request, review the result:
 

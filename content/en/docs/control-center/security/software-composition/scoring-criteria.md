@@ -3,7 +3,7 @@ title: "Scoring Criteria Tab"
 linktitle: "Scoring Criteria Tab"
 url: /control-center/scoring-criteria-tab/
 description: "Describes the Scoring Criteria tab on the Software Composition page of the Mendix Control Center."
-weight: 4
+weight: 5
 ---
 
 ## Introduction
@@ -24,9 +24,11 @@ The types of findings that you can adjust for are **Outdated** and **Deprecated*
 
 ### Vulnerable
 
-A finding is generated when a component is published on the [Security Advisories](/releasenotes/security-advisories/) page, and is assigned a specific CVSS score. CVSS scores are based on the [NVD Vulnerability Metrics](https://nvd.nist.gov/vuln-metrics) framework, and cannot be orverriden.
+A finding is generated when a Marketplace component that is supported by Mendix is labeled as vulnerable on the [Security Advisories](/releasenotes/security-advisories/) page. The vulnerability is classified according to the scoring criteria, based on its CVSS base score. CVSS scores are based on the [NVD Vulnerability Metrics](https://nvd.nist.gov/vuln-metrics) framework, and cannot be overridden.
 
 You can choose the combination of CVSS range and severity for which you want a component to be marked as vulnerable.
+
+The finding details include a link to the specific security advisory, a link to the impacted apps, and Mendix guidance.
 
 ### Outdated
 
@@ -55,6 +57,8 @@ These are the severity levels of a finding:
 * **Low**
 
 They are color-coded for easy identification throughout **Software Composition** pages.
+
+The severity settings determine what constitutes a **Critical** finding. When a new critical finding is identified, notifications are sent as described in [Notifications on New Critical Findings](/control-center/findings-tab/#notifications).
 
 For outdated components, you can adjust all severity levels.    
 For deprecated components, you can choose which severity level to assign.

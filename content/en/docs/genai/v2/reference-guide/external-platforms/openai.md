@@ -153,7 +153,7 @@ Because the microflow runs before every request, keep its logic fast. If you req
 
 A [deployed model](/agents/agents-kit-2/reference-guide/commons/#deployed-model) represents a GenAI model instance that the app can use to generate text, embeddings, or images. For each model you want to invoke from your app, create an `OpenAIDeployedModel` record (a specialization of `DeployedModel`). In addition to the model display name and a technical name or identifier, an OpenAI deployed model contains a reference to the connection details configured in the previous step. For OpenAI, a set of common models can be created automatically using the designated button. To use additional models made available by OpenAI, configure additional OpenAI deployed models in your Mendix app. For Microsoft Foundry, the model names can be different. The technical model names depend on the deployment names chosen while deploying the models in the [Microsoft Foundry portal](https://ai.azure.com/). In this case, always configure the deployed models manually in your Mendix app.
 
-1. If needed, click the three dots ({{% icon name="three-dots-menu-horizontal" %}}) icon for an OpenAI configuration to open the **Manage Deployed Models** dialog box.
+1. If needed, click **More Options** ({{% icon name="three-dots-menu-horizontal-filled" %}}) on an OpenAI configuration to open the **Manage Deployed Models** dialog box.
 2. For each additional model, add a record. The following fields are required:
 
     {{< expandable-table >}}

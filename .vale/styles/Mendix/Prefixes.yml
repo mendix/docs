@@ -1,0 +1,25 @@
+# Mendix custom rule: Prefixes
+# Reference: content/en/docs/community-tools/contribute-to-mendix-docs/style-guide/terminology.md#prefixes
+# Keep in sync with Spelling.yml: if the one-word form isn't in the dictionary, add it to the Spelling filters. If you remove a word, remove it there too.
+# Known issue: Doesn't flag title-case forms such as "Pre-Built" in headings. The patterns match lowercase words, and a replacement can't change the case of the letter after the hyphen.
+extends: substitution
+message: "Use '%s' instead of '%s'"
+link: https://docs.mendix.com/community-tools/contribute-to-mendix-docs/style-guide/terminology/#prefixes
+level: warning
+ignorecase: false
+scope:
+  - paragraph
+  - heading
+  - list
+  - table
+  - blockquote
+action:
+  name: replace
+swap:
+  '\b([Aa])uto-(commit(ted)?|correct(ed)?|fill(ed)?|generated?|select(ed)?)\b': '$1uto$2'
+  '\b([Pp])re-(built|configured?|defined?|select(ed)?|train(ed)?)\b': '$1re$2'
+  '\b([Rr])e-(authenticat(?:e[ds]?|ion)|deploy(?:ing)?|download(?:s|ed|ing)?|generat(?:e|ing)|install|open(?:ed|ing)?|render(?:s|ed|ing)?|run(?:ning)?|scan(?:s|ned|ning)?|us(?:e[ds]?|able))': '$1e$2'
+  '\b([Ss])ub-(accounts?|directory|directories|items?|menus?|objects?|sections?|strings?)\b': '$1ub$2'
+
+  # This entry goes the other way: it flags the Mendix sub- terms written without a hyphen
+  '([Ss])ub ?(microflow|nanoflow|process|workflow)(e?s)?': '$1ub-$2$3'

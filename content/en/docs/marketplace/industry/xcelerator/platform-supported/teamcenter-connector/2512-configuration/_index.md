@@ -269,3 +269,10 @@ The SSO setup of the Teamcenter Connector uses deep links to access the Mendix a
 If the URL prefix is changed from `/p`, make sure `CONST_Deeplink_Url_Prefix` matches this URL prefix.
 
 The hosted environment needs to allow these incoming connections. This is done via reverse proxy rules. To see how this can be set up, refer to the [Reverse Proxy Inbound Rules](/developerportal/deploy/deploy-mendix-on-microsoft-windows/#reverse-proxy-rules) section in *Microsoft Windows*.
+
+## Upgrading to Teamcenter Connector 2512.0.0 and Above
+
+Follow the steps in these sections, depending on which version you are starting from:
+
+* [Upgrading from Teamcenter Connector 3.7.x to 2512.1.x](/appstore/industry/teamcenter-connector/upgrade-teamcenter-connector-3.7-to-2512/)
+* [Upgrading from Teamcenter Connector 2506.0.x to 2512.1.x](/appstore/industry/teamcenter-connector/upgrade-teamcenter-connector-2506-to-2512/)

@@ -116,12 +116,6 @@ Select the check box.
 Select the `check box`.
 
 <!-- flagged -->
-Re-use your password.
-
-<!-- not flagged: the rule fixes only specific re- words -->
-Re-enter your password.
-
-<!-- flagged -->
 Double click to open the page.
 
 <!-- known gap: to avoid false positives for nouns, the rule matches "double click" only before any, in, it, on, the, or to. Other next words, such as a UI label, aren't matched. -->
@@ -352,6 +346,21 @@ This sentence starts a new line.
 This sentence runs on
 and continues on the next line.
 
+## Mendix.Prefixes
+
+Flags common hyphenated words with the prefixes auto-, multi-, pre-, re-, and sub-. The rule checks a list of words, not every prefix word.
+
+<!-- flagged -->
+Select the pre-built template.
+
+<!-- flagged -->
+Re-use your password.
+
+<!-- not flagged: the Mendix sub- terms keep the hyphen -->
+Add a sub-nanoflow to the page.
+
+### Select Pre-Built Templates
+
 ## Mendix.ProductNames
 
 Flags deprecated product names.
@@ -408,7 +417,10 @@ Another rule flags the incorrect form of each of these words, so Mendix.Spelling
 Mendix.Capitalization flags hashicorp, idp, ios, javascript, JQuery, macos, maia, oauth, openshift, postgres, postgresql, powershell, sql, and yaml.
 
 <!-- covered by other rules -->
-Mendix.CompoundWords flags airgapped, dropzone, dropzones, submicroflow, and submicroflows.
+Mendix.CompoundWords flags airgapped, dropzone, and dropzones.
+
+<!-- covered by other rules -->
+Mendix.Prefixes flags submicroflow and submicroflows.
 
 <!-- covered by other rules -->
 Mendix.AmericanSpelling flags onwards.
@@ -442,6 +454,12 @@ Click the top right corner of the page.
 
 <!-- flagged: without "corner", the rule keeps the writer's separator -->
 Select the top right of the page.
+
+<!-- flagged: Mendix products take no "v" before the version number -->
+Use Studio Pro v10.1 to open the app.
+
+<!-- not flagged: other products and APIs keep their own version spelling -->
+Use OData v4 or Mendix Cloud v4.
 
 ## Mendix.Uppercase
 

@@ -248,6 +248,18 @@ If the tab pane contains code with an asterisk (`*`) in it, the linter rule for 
 
 [//]: # (<!-- markdownlint-enable no-space-in-emphasis -->)
 
+### Todo
+
+Use the `todo` shortcode to leave a reminder in a page, such as something to confirm, update, or add. In a development build, it shows the text in an alert and writes a warning to the build log. A production build ignores it. Resolve every `todo` before you merge to the development branch, because otherwise the warning appears in everyone's local build log.
+
+The following example is escaped so that it doesn't run on this page:
+
+```markdown
+{{%/* todo */%}}
+Reminder about something to confirm, update, or add
+{{%/* /todo */%}}
+```
+
 ### Videos
 
 Mendix videos are hosted on Vidyard. For more information, see [the Videos section of the Style Guide](https://mendix.atlassian.net/wiki/spaces/RNDHB/pages/2510061889/Images+Icons+and+Videos#Videos).

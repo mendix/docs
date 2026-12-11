@@ -5,6 +5,7 @@ This directory contains custom Vale rules specific to Mendix documentation.
 ## Current Rules
 
 * **Acronyms.yml**: Validates acronym definitions and usage
+* **Adverbs.yml**: Flags a short list of filler adverbs; replaces Microsoft.Adverbs
 * **AmericanSpelling.yml**: Enforces American English spelling
 * **Capitalization.yml**: Enforces proper capitalization for Mendix terms
 * **CompoundWords.yml**: Enforces proper compound word formatting

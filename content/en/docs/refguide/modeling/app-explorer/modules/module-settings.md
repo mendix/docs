@@ -169,16 +169,16 @@ If you try to import a module package that was created with a newer version of S
 ### Imported Module {#location}
 
 {{% alert color="info" %}}
-This setting is available for Studio Pro 11.18 and above. From 11.13 up to 11.17 this was called the *Location* setting.
+This setting is available for Studio Pro 11.18 and above. In Studio Pro 11.13 through 11.17, it was called the **Location** setting.
 {{% /alert %}}
 
 The **Imported module** setting determines where the module appears in the App Explorer.
 
-If the toggle is off, the module appears in the regular module list at the bottom of the App Explorer. If the toggle is on, the module appears under the **Imported modules** node in the **App** node within the App Explorer. 
+If the toggle is off, the module appears in the regular module list at the bottom of the App Explorer. If the toggle is on, the module appears under the **Imported modules** node in the **App** node.
 
-{{< figure src="/attachments/refguide/modeling/app-explorer/modules/module-settings/imported-module.png" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/app-explorer/modules/module-settings/imported-module.png" alt="" class="no-border" >}}
 
-Modules imported from the Marketplace are automatically set to **Imported modules**. These modules are **read-only** by default. You can change this setting at any time to organize your modules based on your preferences.
+Modules imported from the Marketplace are automatically set as imported modules. These modules are read-only by default. You can change this setting at any time to organize your modules based on your preferences.
 
 ## Read More
 

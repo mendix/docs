@@ -36,24 +36,24 @@ There are the following type of modules:
 ## Imported Modules {#imported-modules}
 
 {{% alert color="info" %}}
-This is available for Studio Pro 11.18 and above.
+This feature is available for Studio Pro 11.18 and above.
 {{% /alert %}}
 
-When you import a module, it will be read-only (locked) by default. All imported modules will be placed in *Imported modules* section (formerly *Marketplace modules* section) of the App Explorer. To make changes to your locked module you need to unlock it first in the [Module Settings](/refguide/module-settings/), after which it will move out of the *Imported modules* section, to indicate to your team there may be changes in there.
+When you import a module, it is read-only (locked) by default. Studio Pro places all imported modules in the **Imported modules** section (formerly **Marketplace modules**) of the App Explorer. To make changes to a locked module, first unlock it in the [Module Settings](/refguide/module-settings/). The module then moves out of the **Imported modules** section, which shows your team that the module may contain changes.
 
 {{% alert color="info" %}}
 You may lose the publisher's support when you make changes to the module.
 {{% /alert %}}
 
-All Marketplace modules are Imported modules by default. Users can download the latest versions of imported modules from the Marketplace while the modules are in the Imported state.
+All Marketplace modules are imported modules by default. While a module is in the imported state, you can download its latest version from the Marketplace.
 
-Imported Add-on and Solution modules will not be in the Imported modules section. They will be displayed as they are currently.
+Imported add-on modules and solution modules are not placed in the **Imported modules** section. They are displayed as before.
 
-All documents within an imported module will be read-only and a banner will be displayed for them as shown. 
+All documents within an imported module are read-only, and a banner is displayed for them, as shown in the following figure.
 
-{{< figure src="/attachments/refguide/modeling/app-explorer/modules/read-only-banner.png" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/app-explorer/modules/read-only-banner.png" alt="" class="no-border" >}}
 
-Version Control operations can be performed on locked modules - unlocking is required only to make customisations within the app; users can accept customisations from other branches without unlocking the module.
+You can perform version control operations on locked modules. You only need to unlock a module to make customizations in your app. You can accept customizations from other branches without unlocking the module.
 
 ## Common
 

@@ -1,9 +1,9 @@
 ---
-title: "Private Mendix Platform Administrator Guide"
+title: "Private Mendix Platform Administration"
 linktitle: "Administrator Guide"
 url: /private-mendix-platform/reference-guide/admin/
 description: "Provides details on the features and functionality of the Private Mendix Platform that are available to administrators."
-weight: 10
+weight: 40
 no_list: false 
 description_list: true
 aliases:

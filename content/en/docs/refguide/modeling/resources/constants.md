@@ -30,20 +30,18 @@ Constants can be used in the following:
 
 The name of the constant. This name is used to refer to it.
 
-### Export Level 
+### Import Visibility {#export-level}
 
-{{% alert color="info" %}}
-
-This property is only available for add-on and solution modules. For more information on types of modules, see the [Module Types](/refguide/modules/#module-types) section in *Modules*. 
-
-{{% /alert %}}
-
-**Export level** allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution. 
+**Import visibility** defines whether the constant is meant to be used outside its module. For more information, see [Import Visibility](/refguide/import-visibility/).
 
 | Value              | Description                                             |
 | ------------------ | ------------------------------------------------------- |
-| Hidden *(default)* | The document/element content is hidden from a consumer. |
-| Usable             | Consumers can see the constant and use it in their app. |
+| Public *(default)* | Other modules can use the constant. In an add-on or solution module, consumers can see the constant and use it in their app. |
+| Private            | The constant is internal to its module. It is hidden from consumers of an add-on or solution module. |
+
+{{% alert color="info" %}}
+In add-on and solution modules, this property is shown in the properties. In other modules, right-click the constant in the App Explorer and select **Set to private** or **Set to public**. In Studio Pro 11.17 and below, this property is called **Export level**, and its values are **Hidden** (the default) and **Usable**.
+{{% /alert %}}
 
 ### Documentation
 

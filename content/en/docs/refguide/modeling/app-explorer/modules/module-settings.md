@@ -51,7 +51,7 @@ An app module is exported as a package file (*.mpk* ) that includes the full sou
 
 An add-on module is a standalone module that is not dependent on other modules. It is used as a separate element (for example, as a connector). 
 
-An add-on module is exported as a module file (*.mxmodule*) that only exposes the elements with the **Usable** export level. For more information on export levels, see [Configuring Add-on and Solution Modules for Publishing](/refguide/configure-add-on-and-solution-modules/). Its source cannot be inspected by the consumer of the module.
+An add-on module is exported as a module file (*.mxmodule*) that only exposes the elements whose [import visibility](/refguide/import-visibility/) is **Public**. For more information, see [Configuring Add-on and Solution Modules for Publishing](/refguide/configure-add-on-and-solution-modules/). Its source cannot be inspected by the consumer of the module.
 
 If you are creating functionality that can be exported and used by other users separately and independently of the rest of the app, you can set your module to an add-on type.
 
@@ -62,6 +62,10 @@ When the module is set as the add-on module, it gets the letter **A** as an icon
 Solution modules are only used for developing a solution and are an inseparable part of it. The set of solution modules used for the solution form the solution core. Solution modules are exported as a solution package and distributed as a solution to multiple consumers. For more information, see [Creationg Solutions](/appstore/creating-content/sol-solutions-guide/) in the *Marketplace Guide*.
 
 When the module is set as the solution module, it gets the letter **S** as an icon.
+
+{{% alert color="info" %}}
+In Studio Pro 11.18 and above, solution modules of the same solution can use each other's [private](/refguide/import-visibility/) entities, attributes, and associations.
+{{% /alert %}}
 
 ### Module Version {#module-version}
 

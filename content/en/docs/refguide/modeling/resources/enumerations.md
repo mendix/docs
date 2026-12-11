@@ -21,14 +21,14 @@ An enumeration has the following properties:
 
 * **Name** – the name of the enumeration
 * **Documentation** - can be used to share information about the enumeration to other developers; end-users cannot see this documentation
-* **Export level** – allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution
+* **Import visibility** – defines whether the enumeration is meant to be used outside its module; for more information, see [Import Visibility](/refguide/import-visibility/)
 
-    {{% alert color="info" %}}This property is only available for add-on and solution modules. For more information on types of modules, see the [Module Types](/refguide/modules/#module-types) section in *Modules*.{{% /alert %}}
+    **Import visibility** has the following values:
 
-    **Export level** has the following values:   
+    * **Public** *(default)* – other modules can use the enumeration; in an add-on or solution module, consumers can use the enumeration in their apps
+    * **Private** – the enumeration is internal to its module and is hidden from consumers of an add-on or solution module
 
-    * **Hidden** *(default)* – the document/element content is hidden from a consumer
-    * **Usable** – consumers can use the enumeration in their apps
+    {{% alert color="info" %}}In add-on and solution modules, this property is shown in the properties. In other modules, right-click the enumeration in the App Explorer and select **Set to private** or **Set to public**. In Studio Pro 11.17 and below, this property is called **Export level**, and its values are **Hidden** (the default) and **Usable**.{{% /alert %}}
 
 * **Enumeration values** – An enumeration has one or more enumeration values. Each value represents one of the options. For more information on enumeration values and their properties, see the [Enumeration Value Properties](#enum-value-properties) section.
 

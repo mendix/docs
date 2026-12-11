@@ -62,18 +62,18 @@ Page and microflow URL patterns must be unambiguous. If two patterns match the s
 
 **Name** is the internal name of the microflow. You use this name to refer to the microflow in the app. It must be unique within the module, but you can have two microflows with the same name in different modules. When referring to the microflow, you normally prepend the name of the module to ensure uniqueness and allow you to use microflows in other modules.
 
-#### Export Level 
+#### Import Visibility {#export-level}
 
-{{% alert color="info" %}}
-This property is only available for add-on and solution modules. For more information on types of modules, see the [Module Types](/refguide/modules/#module-types) section in *Modules*. 
-{{% /alert %}}
-
-**Export level** allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution. 
+**Import visibility** defines whether the microflow is meant to be used outside its module. For more information, see [Import Visibility](/refguide/import-visibility/).
 
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
-| Hidden *(default)* | The document/element content is hidden from a consumer.      |
-| Usable             | Consumers can see the API and use the microflow in their app. They will not be able to see the contents of the microflow and how it is built. |
+| Public *(default)* | Other modules can use the microflow. In an add-on or solution module, consumers can see the API and use the microflow in their app. They cannot see the contents of the microflow and how it is built. |
+| Private            | The microflow is internal to its module. It is hidden from consumers of an add-on or solution module. |
+
+{{% alert color="info" %}}
+In add-on and solution modules, this property is shown in the properties. In other modules, right-click the microflow in the App Explorer and select **Set to private** or **Set to public**. In Studio Pro 11.17 and below, this property is called **Export level**, and its values are **Hidden** (the default) and **Usable**.
+{{% /alert %}}
 
 #### Documentation
 

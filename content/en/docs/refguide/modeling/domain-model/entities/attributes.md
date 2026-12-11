@@ -53,22 +53,20 @@ The **Name** property specifies the name of the attribute. This name is used to 
 If you delete an attribute in your entity and then create a new attribute with the same name, Mendix will consider it a new and different attribute. This means that upon deployment the old database column will be dropped, including its data. Then a new, empty, column with the same name will be created.
 {{% /alert %}}
 
-#### Export Level 
+#### Import Visibility {#export-level}
 
-{{% alert color="info" %}}
-
-This property is only available for add-on and solution modules. For more information on types of modules, see the [Module Types](/refguide/modules/#module-types) section in *Modules*. 
-
-This property will not be shown for attributes if the entity is set to **Hidden**, all attributes will be hidden automatically and cannot be set to **Usable**.
-
-{{% /alert %}}
-
-**Export level** allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution. 
+**Import visibility** defines whether the attribute is meant to be used outside its module. For more information, see [Import Visibility](/refguide/import-visibility/).
 
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
-| Hidden *(default)* | The document/element content is hidden from a consumer.      |
-| Usable             | Consumers can see the attribute in the domain model and use it in their app. |
+| Public *(default)* | Other modules can use the attribute. In an add-on or solution module, consumers can see the attribute in the domain model and use it in their app. |
+| Private            | The attribute is internal to its module. It is not suggested in other modules, and it is hidden from consumers of an add-on or solution module. |
+
+This property is not shown if the entity is set to **Private**. In that case, all attributes of the entity are private.
+
+{{% alert color="info" %}}
+In Studio Pro 11.17 and below, this property is called **Export level** and is only available for add-on and solution modules. Its values are **Hidden** (the default) and **Usable**.
+{{% /alert %}}
 
 #### Documentation
 

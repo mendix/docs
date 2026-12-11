@@ -33,6 +33,28 @@ There are the following type of modules:
 * [Add-on modules](/refguide/module-settings/#add-on-module) 
 * [Solution modules](/refguide/module-settings/#solution-module)
 
+## Imported Modules {#imported-modules}
+
+{{% alert color="info" %}}
+This feature is available for Studio Pro 11.18 and above.
+{{% /alert %}}
+
+When you import a module, it is read-only (locked) by default. Studio Pro places all imported modules in the **Imported modules** section (formerly **Marketplace modules**) of the App Explorer. To make changes to a locked module, first unlock it in the [Module Settings](/refguide/module-settings/). The module then moves out of the **Imported modules** section, which shows your team that the module may contain changes.
+
+{{% alert color="info" %}}
+You may lose the publisher's support when you make changes to the module.
+{{% /alert %}}
+
+All Marketplace modules are imported modules by default. While a module is in the imported state, you can download its latest version from the Marketplace.
+
+Imported add-on modules and solution modules are not placed in the **Imported modules** section. They are displayed as before.
+
+All documents within an imported module are read-only, and a banner is displayed for them, as shown in the following figure.
+
+{{< figure src="/attachments/refguide/modeling/app-explorer/modules/read-only-banner.png" alt="" >}}
+
+You can perform version control operations on locked modules. You only need to unlock a module to make customizations in your app. You can accept customizations from other branches without unlocking the module.
+
 ## Common
 
 | Document type | Typical elements | Description |

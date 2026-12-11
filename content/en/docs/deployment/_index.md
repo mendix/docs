@@ -49,7 +49,7 @@ If an in-JVM restart isn't possible, for example because you changed the JDK, he
 This is an experimental feature that is off by default. To enable it, go to **Preferences** > **New features** > **Running locally** and select **Restart runtime inside the JVM on model changes**.
 
 {{% alert color="info" %}}
-This feature cannot be used if any of the Java dependencies in the **userlib** directory uses JNI (Java Native Interface), because the JVM cannot reload these when it reloads the rest of the **userlib** dependencies.
+Do not use this feature if any of the Java dependencies in the **userlib** directory uses JNI (Java Native Interface), because the JVM cannot reload these when it reloads the rest of the **userlib** dependencies.
 {{% /alert %}}
 
 ## Mendix Cloud {#mendix-cloud}

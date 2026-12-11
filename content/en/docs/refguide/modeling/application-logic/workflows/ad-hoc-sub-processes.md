@@ -106,15 +106,9 @@ Studio Pro prevents changes that break the following rules, or shows a consisten
 * A flow cannot end with a **Jump** activity or with an activity that has multiple outcomes.
 * An outcome can end with a **Jump** activity, as long as at least one other outcome continues to another activity.
 
-{{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/consistency-errors.png" alt="Errors pane showing a consistency error for an ad-hoc sub-process flow that ends with a Decision activity" >}}
-
 The following example is supported: two of the three outcomes of the user task end with a **Jump** activity, and the third outcome continues to the next activity, which has a single outcome:
 
 {{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/jump-supported.png" alt="Supported: a user task with three outcomes, where two outcomes end with a Jump activity and the Complete outcome continues to a Call microflow activity" >}}
-
-The following example is not supported: all outcomes of the user task end with a **Jump** activity, so the workflow never continues past the user task, and Studio Pro reports a consistency error:
-
-{{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/jump-not-supported.png" alt="Not supported: a user task with three outcomes that all end with a Jump activity, each marked with a consistency error" >}}
 
 ### Configuring the Completion Condition {#completion-condition}
 
@@ -141,11 +135,15 @@ At least one activity must be activated and its flow must finish before the ad-h
 
 ### Activating Activities {#activate-activities}
 
+{{% alert color="warning" %}}
+Make sure that end users can always activate activities while the ad-hoc sub-process is in progress, for example from an overview page that is available in the navigation menu. Activation buttons on a user task page are only available while that task is open. If all flows finish and the completion condition is `false`, no task page is left to activate the next activity from, and the workflow keeps waiting.
+{{% /alert %}}
+
 While the ad-hoc sub-process is in progress, activities can be activated at any time by using the [Activate ad-hoc sub-process activity](/refguide/activate-ad-hoc-sub-process-activity/) microflow activity. If activities are connected, only the first one can be selected. The others are activated automatically when the workflow reaches them.
 
 Note the following:
 
-* An activity can be activated again only after its flow finishes.
+* An activity can be activated again only after its flow finishes. You can activate different flows in parallel.
 * If a flow starts with a timer event, a notification event, or a [Wait for notification](/refguide/wait-for-notification/) activity, the timer does not start, and no notifications are received until it is activated.
 
 If an activity cannot be activated, for example because its flow is still running, the microflow activity returns `false`. The end user is not notified. To show a message, add a [Show message](/refguide/show-message/) activity for the `false` result. For all results, see the [Execution Behavior](/refguide/activate-ad-hoc-sub-process-activity/#execution-behavior) section in *Activate Ad-Hoc Sub-Process Activity*.
@@ -182,7 +180,7 @@ An ad-hoc sub-process is bound to the lifecycle of its parent workflow instance.
 | --- | --- | --- |
 | Completion Condition Is `true` | Completed | The activities that are still running in other flows are aborted, and the workflow moves to the next element. Activating an activity returns `false`. |
 | Completion Condition Is `false` | In Progress | The sub-process waits for the next flow to end. Activities can still be activated. |
-| Completion Condition Error | Failed | If the completion condition evaluates to an empty value or cannot be evaluated, the ad-hoc sub-process activity and the workflow enter the **Failed** state. Activating an activity returns `false`. When the workflow is retried, the completion condition is evaluated again. |
+| Completion Condition Error | Failed | If the completion condition evaluates to an empty value or cannot be evaluated, the ad-hoc sub-process activity and the workflow enter the **Failed** state. Activating an activity returns `false`. When the workflow is retried, the completion condition is evaluated again. Alternatively, use **Jump to** to jump from the ad-hoc sub-process to itself, which resets the **Failed** state without evaluating the condition again. For more information, see [Jump Rules](#jump-rules). |
 | Error Inside a Flow | Failed | The failed activity and the workflow enter the **Failed** state. The ad-hoc sub-process activity keeps waiting, and the other flows keep their current activities. When the workflow is retried, the flow continues from the failed activity. Activating the first activity of a flow that is not running returns `true`; the activity starts after **Retry**. |
 | Error Outside the Ad-Hoc Sub-Process | Execution Halted | If an activity outside the ad-hoc sub-process fails, the workflow enters the **Failed** state. Activating an activity returns `true`, and the activity starts when the workflow is retried. |
 | Abort Workflow | Aborted | The activities in all running flows are aborted. Activating an activity fails with an error. |
@@ -202,7 +200,8 @@ Ad-hoc sub-processes have specific restrictions regarding the [Jump activity](/r
 
 The following rules apply to the **Jump** activity in the workflow editor:
 
-* A **Jump** activity inside a flow can only target activities in the same flow. You cannot jump into, out of, or between flows. For a jump between flows, Studio Pro reports: "It is not possible to jump between the flows of an 'Ad-hoc sub-process' activity." For a jump into or out of a flow, Studio Pro reports: "It is not possible to jump into or out of a Ad-hoc sub-process path."
+* A **Jump** activity inside a flow can only target activities in the same flow. It cannot target an activity in another flow or outside the ad-hoc sub-process.
+* A **Jump** activity outside the ad-hoc sub-process cannot target an activity inside one of its flows.
 * The ad-hoc sub-process itself is a valid jump target, like any other activity on its path.
 * For where a **Jump** activity can be placed inside a flow, see [Restrictions](#restrictions).
 
@@ -211,16 +210,14 @@ The following rules apply when you use **Jump to** on a running workflow instanc
 * For an activity inside a flow, you can jump to another activity in the same flow, or to **End of flow in {caption}**, where {caption} is the caption of the ad-hoc sub-process. Jumping to **End of flow in {caption}** ends that flow without evaluating the completion condition. The ad-hoc sub-process continues: other flows keep running, and activities can still be activated.
 * You can jump away from the ad-hoc sub-process only when none of its flows has a running activity. This aborts the ad-hoc sub-process instance.
 * You can jump to the ad-hoc sub-process from its path.
-* If the completion condition failed, you can jump from the ad-hoc sub-process to itself, but only when none of its flows has a running activity. Unlike **Retry**, this does not evaluate the condition again. Instead, it resets the **Failed** state, and the ad-hoc sub-process continues.
-
-{{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/jump-to-options.png" alt="Jump to page showing an activity inside a flow with the other activities of the flow and End of flow as jump targets" >}}
+* If the completion condition failed, you can jump from the ad-hoc sub-process to itself, but only when none of its flows has a running activity. This resets the **Failed** state, and the ad-hoc sub-process continues. The completion condition is not evaluated again.
 
 ## Versioning {#versioning}
 
 Ad-hoc sub-processes follow the rules in [Workflow Versioning and Conflict Mitigation](/refguide/workflow-versioning/). The following behavior is specific to ad-hoc sub-processes:
 
-* **New activities** – If a new activity is the first activity of a flow, it can be activated right away in running workflow instances that are already at the ad-hoc sub-process.
-* **Resolving conflicts** – If a workflow instance becomes **Incompatible** because of a change inside a flow, you can also use [Jump to](/refguide/jump-to/) to move the activity to **End of flow in {caption}**, where {caption} is the caption of the ad-hoc sub-process.
+* **New activities** – New activities can be activated in running workflow instances.
+* **Resolving conflicts** – If a workflow instance becomes **Incompatible**, you can use [Jump to](/refguide/jump-to/) to jump to the end of the flow.
 * **Changed completion condition** – The new condition is used the next time a flow finishes.
 
 ## Domain Model Structure {#domain-model}

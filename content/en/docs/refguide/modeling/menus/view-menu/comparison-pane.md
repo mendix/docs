@@ -163,7 +163,7 @@ The table below shows which version opens when you click **Go to** or double-cli
 | Status | Compare to Current State | Compare Revisions |
 |--------|--------------------------|-------------------|
 | **Added** | The current version opens in edit mode | The version from the newer revision opens in read-only mode |
-| **Modified** | The current version opens in edit mode | The version from the newer revision opens in read-only mode |
+| **Modified** | The current version opens in edit mode when you click **Go to**.<br>When you double-click a microflow, nanoflow, or workflow, both versions open in the [split view](#split-view). | The version from the newer revision opens in read-only mode when you click **Go to**.<br>When you double-click a microflow, nanoflow, or workflow, both versions open in the [split view](#split-view). |
 | **Deleted** | The version from the selected revision opens in read-only mode | The version from the older revision opens in read-only mode |
 
 To open a specific version, right-click a document in Level 1, select **View**, and then select one of the following options:
@@ -173,6 +173,35 @@ To open a specific version, right-click a document in Level 1, select **View**, 
 | **Older** | The version from the older revision, in read-only mode | Modified and deleted documents |
 | **Newer** | The version from the newer revision, in read-only mode | Added and modified documents, when comparing two revisions |
 | **Current** | The document as it is in your app now, in edit mode | Added and modified documents |
+
+### Split View for Modified Documents {#split-view}
+
+{{% alert color="info" %}}
+The split view is available in Studio Pro 11.18 and above.
+{{% /alert %}}
+
+When you double-click a modified document of one of the following types in Level 1, both versions of the document open side by side in a single tab:
+
+* Microflows
+* Nanoflows
+* Workflows
+
+The tab title is the document name followed by **(Diff)**.
+
+The older version is on the left and the newer version is on the right. Each side has a header that shows the version name, the date of the revision, and the short revision hash. When you compare a revision to your current state, the right side is labeled **Current**. Drag the divider between the sides to resize them.
+
+Both sides are read-only. When you compare a revision to your current state, the right side shows the document as it was last saved, so it does not include changes you have not saved yet. It is also separate from the editor of the same document, so selecting or editing in one does not affect the other.
+
+If you double-click the same document again, Studio Pro activates the open tab instead of opening a second one. The split view tabs close when you stop the comparison.
+
+The split view applies only to double-clicking a document in Level 1:
+
+* Clicking **Go to** opens a single version, as described in the table above.
+* The **View** context menu options open a single version.
+* Added and deleted documents have only one version, so they open a single version.
+* Other document types open a single version.
+
+If Studio Pro cannot load one of the versions, it opens a single version instead.
 
 ### Other Document Types
 
@@ -188,7 +217,7 @@ When you are comparing a revision to your current state and save changes to your
 
 ## Stopping a Comparison
 
-Click **Stop comparison** to close the comparison. This action closes the **Comparison** pane and returns it to a blank state. Documents that were open in their current version remain open in the editor. The pane closes read-only versions.
+Click **Stop comparison** to close the comparison. This action closes the **Comparison** pane and returns it to a blank state. Documents that were open in their current version remain open in the editor. The pane closes read-only versions and split view tabs.
 
 In the blank state, the **Comparison** pane displays a message with a link to start a new comparison. The **Go to** and **Stop comparison** buttons are disabled until a new comparison is started.
 

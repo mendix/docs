@@ -12,6 +12,26 @@ These release notes cover changes made to the [Mendix Cloud GenAI Resource Packs
 
 ## 2026
 
+### December 10, 2026
+
+#### Improvements
+
+* You can now view the logs from the GenAI Resource Portal in the **Audit Logs** tab of Control Center. 
+
+### December 3, 2026
+
+#### Improvements
+
+* We improved the visual design of the consumption graph.
+* The **Guardrails** tab now also shows the message for blocked responses, in addition to the message for blocked prompts. For more information, see [Guardrails for Mendix Cloud GenAI Resources](/agents/mx-cloud-genai/guardrails/).
+
+### November 26, 2026
+
+#### New Features
+
+* We introduced support for guardrails for text generation resources. For more information, see [Guardrails for Mendix Cloud GenAI Resources](/agents/mx-cloud-genai/guardrails/).
+* Resource members can now turn on notifications to receive important emails about their resources. For more information, see [Consumption Limit Notifications](/agents/mx-cloud-genai/Navigate-MxGenAI/#consumption-limit-notifications).
+
 ### November 19, 2026
 
 #### Improvements

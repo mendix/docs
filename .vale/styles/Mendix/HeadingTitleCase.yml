@@ -1,6 +1,6 @@
 # Reference: content/en/docs/community-tools/contribute-to-mendix-docs/style-guide/grammar-formatting.md (Headings and Titles)
 extends: capitalization
-message: "Use title case for '%s': Capitalize the main words. Lowercase articles, short prepositions, and conjunctions."
+message: "Use title case for the '%s' heading: Capitalize the main words. Lowercase articles, short prepositions, and conjunctions."
 link: https://docs.mendix.com/community-tools/contribute-to-mendix-docs/style-guide/grammar-formatting/#capitalization
 level: error
 scope: heading
@@ -13,11 +13,22 @@ exceptions:
   - macOS
   - iOS
   - IdP
+  - npm
   # Don't force lowercase for these words
+  - About
+  - Above
+  - Across
+  - After
   - Against
+  - Around
+  - Below
   - Between
   - During
   - Through
+  - Within
   - Without
   # Exclude filenames with extensions (but consider if these should get code font instead)
   - '[\w-]+\.(?:html|json|js|scss|gz)'
+  # Exclude lowerCamelCase and snake_case identifiers (but consider if these should get code font instead)
+  - '[a-z]+(?:[A-Z][a-z0-9]*)+'
+  - '[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+'

@@ -13,8 +13,24 @@ These release notes cover changes to deployment to [Mendix Cloud](/developerport
 Mendix Cloud deployments are also dependent on the latest version of the [Mendix Cloud Foundry Buildpack](https://github.com/mendix/cf-mendix-buildpack). The [Mendix Cloud Foundry Buildpack release notes](https://github.com/mendix/cf-mendix-buildpack/releases) are published separately, as other deployment targets are also dependent on the buildpack.
 
 For information on the current status of deployment to Mendix Cloud and any planned releases, refer to [Mendix Status](https://status.mendix.com/).
-  
+
 ## November 2026
+
+### November 29, 2026
+
+#### New Features
+
+* [Custom domains](/developerportal/deploy/custom-domains/) now support Elliptic Curve Digital Signature Algorithm (ECDSA) certificates, which allow you to use the `TLS_ECDHE_ECDSA_*` cipher suites in the Mendix Cloud Transport Layer Security (TLS) configuration (#169326, #288664).
+
+### November 25, 2026
+
+#### New Features
+
+* Maia Operate Status Summary and Root Cause Analysis is now available in Public Beta on the **Environments** page. It extends AI Log Summary with additional data sources, such as metrics, alerts, and platform events. You can ask the Maia Operate assistant for a plain-language summary of an environment's health, or run a root cause analysis on your environment. For more information, refer to [Status Summary and Root Cause Analysis](/developerportal/maia-operate/status-summary-root-cause-analysis/).
+
+#### Improvements
+
+* AI Log Summary has been extended to Maia Operate Status Summary and Root Cause Analysis.
 
 ### November 19, 2026
 
@@ -253,6 +269,10 @@ For information on the current status of deployment to Mendix Cloud and any plan
 #### General Availability Release
 
 * [Version Pinning](/developerportal/deploy/version-pinning/) is now in general availability (GA) and enabled by default for all Mendix Cloud (Kubernetes) users. Company-level enablement is no longer required.
+
+#### Security
+
+* We removed support for the `TLS_DHE_RSA_WITH_AES_128_GCM_SHA256` and `TLS_DHE_RSA_WITH_AES_256_GCM_SHA384` cipher suites for HTTPS connections to applications in Mendix Cloud, as announced in the [October 1, 2025 release notes](/releasenotes/developer-portal/mendix-cloud/2025/#announcement--deprecation-of-https-ssltls-weak-ciphers-from-february-1-2026). For the cipher suites that Mendix Cloud supports, refer to [Which Certificates and TLS Cipher Suites Does Mendix Cloud Support?](/developerportal/deploy/custom-domains/#supported-certificates) in *Custom Domains*.
 
 #### New Features
 

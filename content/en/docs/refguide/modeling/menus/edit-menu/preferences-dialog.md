@@ -299,10 +299,10 @@ Select this option to use the modernized version of the App Explorer. You must r
 
 ### Running Locally
 
-Select this option to restart your app inside the running JVM, instead of restarting the whole JVM. This will reduce the time to restart. For more information, see [Restart inside the running JVM](/deployment/#restart-in-jvm) in *Deploying Apps*.
+Select this option to restart your app inside the running JVM, instead of restarting the whole JVM. This helps reduce the time to restart. For more information, see the [Restart Inside the Running JVM](/deployment/#restart-in-jvm) section in *Deploying Apps*.
 
 {{% alert color="info" %}}
-This option was added in Studio Pro version 11.18.0.
+This option is available for Studio Pro 11.18.0 and above.
 {{% /alert %}}
 
 ### Console

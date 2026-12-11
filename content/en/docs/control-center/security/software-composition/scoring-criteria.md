@@ -58,7 +58,7 @@ These are the severity levels of a finding:
 
 They are color-coded for easy identification throughout **Software Composition** pages.
 
-The severity settings determine what constitutes a **Critical** finding. When a new critical finding is identified, notifications are sent as described in [Notifications on New Critical Findings](/control-center/findings-tab/#notifications).
+The severity settings determine what constitutes a **Critical** finding. When a new critical finding is identified, notifications are sent as described in [Notifications on New Critical Findings](/control-center/software-composition/#notifications).
 
 For outdated components, you can adjust all severity levels.    
 For deprecated components, you can choose which severity level to assign.

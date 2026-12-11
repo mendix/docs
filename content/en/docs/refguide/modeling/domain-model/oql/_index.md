@@ -46,8 +46,11 @@ OQL is under constant development so some expressions and features are not avail
 | --- | --- |
 | DATEADD | 11.9.0 |
 | DATEFORMAT | 11.12.0 |
+| DATEFORMAT in View Entities and Datasets | 11.18.0 |
 | DATEPARSE | 11.10.0 |
+| DATEPARSE in View Entities and Datasets | 11.18.0 |
 | DATETRUNC | 11.9.0 |
+| DATETRUNC in View Entities and Datasets | 11.17.0 |
 | LOCATE | 11.9.0 |
 | LPAD | 11.12.0 |
 | LTRIM | 11.11.0 |

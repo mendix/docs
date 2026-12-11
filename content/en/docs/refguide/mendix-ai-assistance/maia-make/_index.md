@@ -54,6 +54,9 @@ Maia Make can generate new documents, modify existing documents, and explain app
 | Export Mappings | Studio Pro 11.16 | Maia can create export mappings with a JSON structure as the source and map them automatically to new entities. Changing existing export mappings is not supported. |
 | External Database Connector | Studio Pro 11.16 | |
 | XML Schemas | Studio Pro 11.17 | |
+| Nanoflows | Studio Pro 11.18 | |
+| Rules | Studio Pro 11.18 | |
+| Consumed OData services | Studio Pro 11.18 | Maia can create, read, and update consumed OData services. It supports metadata from a metadata URL or a file. It can also create external entities based on the entities in the metadata. Consuming an OData service from the Catalog is not supported. |
 
 ### Maia Make Standalone Capabilities
 
@@ -306,13 +309,13 @@ The image size is limited to 512 KB. Make sure to select a clear image to help M
 
 Keep in mind that Maia analyzes only the structure of the image. Maia does not change the theming of your app, such as the color scheme. This can cause some differences between the provided image and the generated page.
 
-### Microflows {#microflows-best-practices}
+### Microflows, Nanoflows, and Rules {#logic-best-practices}
 
-When generating microflows, consider the following additional guidelines:
+When generating microflows, nanoflows, or rules, consider the following additional guidelines:
 
 * **Be specific:** Clearly describe the desired outcome and the steps involved. For example, instead of using *Create a user*, use *Create a new user object, set its name attribute to 'John Doe', and commit it*.
-* **Use keywords:** Incorporate terms relevant to microflow activities, such as *create object*, *retrieve*, *change object*, *show message*, *loop*, or *decision*. This can help with correct microflow generation.
-* **Provide context:** If your microflow interacts with existing entities or attributes, mention them in your text input.
+* **Use keywords:** Incorporate terms relevant to activities, such as *create object*, *retrieve*, *change object*, *show message*, *loop*, or *decision*. This can help with correct generation.
+* **Provide context:** If your logic interacts with existing entities or attributes, mention them in your text input.
 
 ### Workflows {#workflows-best-practices}
 

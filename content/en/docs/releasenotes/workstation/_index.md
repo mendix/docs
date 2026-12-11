@@ -10,6 +10,50 @@ cascade:
 
 These release notes cover changes made to the [Mendix Workstation](/mendix-workstation/).
 
+## 4.5.0
+
+### Release date: December 17, 2026
+
+### Workstation Management
+
+#### New Features
+
+* Shared devices – We added the option to share a device with other stations in the same workspace. Stations on separate networks can use the same device through an app that acts as a bridge. Camera feeds can also be shared within local networks. For more information, see [Configuring Devices: Shared Devices](/mendix-workstation/management-devices/#shared-devices).
+* Regions of interest – We added *regions of interest* for camera devices, so that barcode and motion detection run only in the areas of the camera image that you define, each with its own detection settings. For more information, see [Configuring Devices: Defining Regions of Interest](/mendix-workstation/management-devices/#regions-of-interest).
+* Camera snapshots – We added the option to capture the reference image for regions of interest with the camera, when the Workstation Client of the station is connected. For more information, see [Configuring Devices: Defining Regions of Interest](/mendix-workstation/management-devices/#regions-of-interest).
+
+#### Improvements
+
+* Siemens design – We updated Workstation Management to the Siemens design language.
+
+#### Bug Fixes
+
+* We fixed an issue where copying a station configuration to the clipboard did not work in Safari. Stations are now exported on the new **Export Station** page, where you can copy the configuration to the clipboard, download it as a file, or copy it manually. For more information, see [Managing and Sharing Workspace and Station Data: Importing and Exporting a Single Station](/mendix-workstation/import-export/#single-station).
+* We fixed an error that occurred when enabling or disabling an app on a station.
+* We removed station names from the error logs that are written when a computer is deregistered.
+
+### Workstation Client
+
+#### New Features
+
+* Shared devices – The Workstation Client can now use devices of other stations through an app that acts as a bridge. The traffic between the Clients is end-to-end encrypted. The new **Apps** and **Peers** sections show the connection status of the apps and of the other stations. For more information, see [Using the Workstation Client: Peers](/mendix-workstation/use-client/#peers).
+* Regions of interest – The Workstation Client now runs continuous barcode and motion detection separately in each region of interest of a camera, using the settings of that region, and reports the label of the region with each event. For more information, see [Device Message Syntax: Regions of Interest](/mendix-workstation/device-syntax/#regions-of-interest).
+* Camera snapshots – We added the `I#S` camera command and the **Take snapshot** test button to capture an image with a camera. For more information, see [Device Message Syntax: Camera](/mendix-workstation/device-syntax/#camera).
+
+#### Improvements
+
+* Motion detection – We adjusted the default motion detection settings so that they work better for both small and large areas.
+
+### Workstation Connector
+
+#### New Features
+
+* Shared devices – We added the option to use your app as a bridge for devices that are shared between stations. For more information, see [Installing the Workstation Connector: Using Your App as a Bridge](/mendix-workstation/install-connector/#bridge).
+
+### Workstation Starter App
+
+* Updated dependency version – We updated the Starter App to use the Workstation Connector 4.5.0.
+
 ## 4.4.0
 
 ### Release date: November 19, 2026

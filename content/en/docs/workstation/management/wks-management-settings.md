@@ -43,6 +43,12 @@ The **Check Interval** setting is only available when the auto-refresh mode is e
 
 When enabled, this allows local device communication between the Workstation Client and Workstation Management to use the **Test Your Station** page. You can use this option to test your devices.
 
+## Workspace Key {#workspace-key}
+
+Each workspace has a key that Workstation Management uses to issue a certificate to every station in the workspace. The Workstation Clients use these certificates to verify each other when they connect to use [shared devices](/mendix-workstation/management-devices/#shared-devices).
+
+To replace the key, click **Rotate Key**, and then confirm. Rotating the key regenerates every station certificate in the workspace. Existing connections between Workstation Clients are closed, and the Clients reconnect after their configuration is refreshed.
+
 ## Delete Workspace
 
 The option to delete a workspace is available only to the workspace [Owner](/mendix-workstation/management-team/#user-roles).

@@ -41,3 +41,13 @@ To install and configure the Workstation Connector, perform the following steps:
     For more information, see [Registering Workstation Clients](/mendix-workstation/register/).
 
 4. Configure your application. For more information, see [Authenticating your App with Mendix Studio Pro](/mendix-workstation/configure-connector/).
+
+## Using Your App as a Bridge {#bridge}
+
+Stations can share devices with each other through an app that uses the Workstation Connector. The app acts as a *bridge*: the Workstation Clients connect to it, and it forwards the encrypted traffic between them without being able to read it. For more information, see [Configuring Devices: Shared Devices](/mendix-workstation/management-devices/#shared-devices).
+
+To use your app as a bridge, perform the following steps:
+
+1. In Studio Pro, call the `ASU_StationConnector_Init` microflow of the Workstation Connector from the after-startup microflow of your app.
+2. Deploy the app.
+3. In Workstation Management, set a **Bridge Priority** for the app. For more information, see [Managing Apps: Authorizing Apps](/mendix-workstation/management-apps/#authorizing-apps).

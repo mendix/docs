@@ -166,7 +166,7 @@ The legacy `package.xml` metadata file is not mentioned in `manifest.json` but i
 
 If you try to import a module package that was created with a newer version of Studio Pro than the one you are using, Studio Pro shows an error and cancels the import. Upgrade to a compatible version of Studio Pro before importing the package.
 
-### Imported Module {#location}
+### Imported Module {#imported-module}
 
 {{% alert color="info" %}}
 This setting is available for Studio Pro 11.18 and above. In Studio Pro 11.13 through 11.17, it was called the **Location** setting.
@@ -176,7 +176,7 @@ The **Imported module** setting determines where the module appears in the App E
 
 If the toggle is off, the module appears in the regular module list at the bottom of the App Explorer. If the toggle is on, the module appears under the **Imported modules** node in the **App** node.
 
-{{< figure src="/attachments/refguide/modeling/app-explorer/modules/module-settings/imported-module.png" alt="" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/app-explorer/modules/module-settings/imported-module.png" alt="" >}}
 
 Modules imported from the Marketplace are automatically set as imported modules. These modules are read-only by default. You can change this setting at any time to organize your modules based on your preferences.
 

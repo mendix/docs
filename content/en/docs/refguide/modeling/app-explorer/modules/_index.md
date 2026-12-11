@@ -51,7 +51,7 @@ Imported add-on modules and solution modules are not placed in the **Imported mo
 
 All documents within an imported module are read-only, and a banner is displayed for them, as shown in the following figure.
 
-{{< figure src="/attachments/refguide/modeling/app-explorer/modules/read-only-banner.png" alt="" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/app-explorer/modules/read-only-banner.png" alt="" >}}
 
 You can perform version control operations on locked modules. You only need to unlock a module to make customizations in your app. You can accept customizations from other branches without unlocking the module.
 

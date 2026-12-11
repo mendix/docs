@@ -42,7 +42,8 @@ swap:
   '([Rr]ight)-hand': '$1'
 
   # Marketplace (not "the Marketplace" or "the Mendix Marketplace")
-  '[Tt]he (Mendix )?Marketplace': '$1Marketplace'
+  # Skips "Marketplace" used as a modifier, such as "the Marketplace content", where the article belongs to the specified noun
+  '[Tt]he (Mendix )?Marketplace(?! (?:components?|modules?|content|icon|homepage|home|team|enabled|connectors?|widgets?))': '$1Marketplace'
 
   # on-premises (not "on-premise", "on prem", "on-prem")
   '([Oo]n)[- ]?prem(?:ise)?': '$1-premises'

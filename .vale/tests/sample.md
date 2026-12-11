@@ -356,6 +356,16 @@ This sentence starts a new line.
 This sentence runs on
 and continues on the next line.
 
+## Mendix.Plurals
+
+Flags an optional plural in parentheses.
+
+<!-- flagged -->
+Select the file(s) to import.
+
+<!-- not flagged: "object(s)" is an exception because it appears in Studio Pro activity and option names -->
+Add a **Retrieve object(s)** activity to the microflow.
+
 ## Mendix.Prefixes
 
 Flags common hyphenated words with the prefixes auto-, multi-, pre-, re-, and sub-. The rule checks a list of words, not every prefix word.

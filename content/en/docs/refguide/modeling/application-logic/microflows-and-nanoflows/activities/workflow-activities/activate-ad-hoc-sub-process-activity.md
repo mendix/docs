@@ -6,7 +6,7 @@ weight: 3
 description: "Describes the Activate ad-hoc sub-process activity in Mendix microflows, including its execution behavior, properties, and consistency errors."
 ---
 
-{{% alert color="warning" %}}
+{{% alert color="info" %}}
 Ad-hoc sub-processes are in public beta, available in Studio Pro 11.18 and above. For more information, see [Release Status](/releasenotes/release-status/).
 
 To use this activity, enable the **Enable the ad-hoc sub-process in the workflow editor (public Beta)** option in the **Preferences** dialog box, as described in [Enabling Ad-Hoc Sub-Processes](/refguide/workflow-ad-hoc-sub-processes/#enable).

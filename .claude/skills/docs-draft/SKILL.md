@@ -1,6 +1,6 @@
 ---
 name: docs-draft
-description: Drafts new documentation content, as one or more new pages from the matching templates in `templates/`, as additions to existing pages, or both. Use when the user asks to create, write, draft, add to, or start new documentation pages, files, or content.
+description: Drafts new documentation pages, or new content for existing pages, from source material. Presents a plan first and flags gaps instead of guessing. Use when asked to write, draft, create, or add documentation for a feature or change. Don't use it to edit or review existing text.
 user-invocable: true
 disable-model-invocation: true
 ---

@@ -213,7 +213,7 @@ For details on setting up your own Kafka cluster (BYOK) with the Mendix Event Br
 
 ## Delivery Guarantees {#delivery-guarantees}
 
-CDC provides at-least-once delivery: consumers can receive the same event more than once, so design them to handle duplicates. For the meaning of at-least-once and the other delivery guarantees, see [Message Delivery Semantics](https://kafka.apache.org/44/design/design/#message-delivery-semantics) in the Kafka documentation. A repeated event has the same record key (the object ID) and the same `sequence` value in its `source` block. For example, skip an event when you have already processed that combination. For more information, see the [Message Format](#message-format) section above.
+CDC provides at-least-once delivery: consumers can receive the same event more than once, so design them to handle duplicates. For more information on at-least-once and the other delivery guarantees, see [Message Delivery Semantics](https://kafka.apache.org/44/design/design/#message-delivery-semantics) in the Kafka documentation. A repeated event has the same record key (the object ID) and the same `sequence` value in its `source` block. For example, skip an event when you have already processed that combination. For more information, see the [Message Format](#message-format) section above.
 
 The Runtime stores CDC events in the app database until it marks them as processed. It marks them only after Kafka accepts them. If an instance stops before it marks the events, the Runtime publishes them again after a restart, or after another instance becomes the active producer.
 
@@ -236,7 +236,7 @@ As of Studio Pro 11.16.0, CDC supports OpenTelemetry tracing. The Runtime genera
 
 | Span | Description | Count Attribute |
 | --- | --- | --- |
-| `CDC publish change events` | Processes fetched event IDs in groups. The count is the number of event IDs that the Runtime fetched when it checked for new events. | `mx.cdc.producer.change_events.count` |
+| `CDC publish change events` | Processes fetched event IDs in groups. The count is the number of event IDs the Runtime fetched when it checked for new events. | `mx.cdc.producer.change_events.count` |
 | `CDC process change events` | Processes one group of loaded change events. The count is the number of events in the group. | `mx.cdc.producer.change_events.count` |
 | `CDC create producer records` | Creates Kafka records for a group of CDC events. The record count is set after successful creation. | `mx.cdc.producer.records.count` |
 | `CDC publish Kafka records` | Submits the records from a group of CDC events to the Kafka producer if there are records to send. The count is the number of records to publish, measured before submission. | `mx.cdc.producer.records.count` |

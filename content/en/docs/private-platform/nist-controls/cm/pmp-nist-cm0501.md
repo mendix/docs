@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the CM-05 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | CM-05 (01) |
 | --- | --- |
 | Control category | CM - Configuration Management |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

@@ -38,11 +38,15 @@ Multi-user task properties consist of the following sections:
 
 The **Due date** section properties are described in the table below:
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | None | No due date is set. |
 | Duration | You can set the deadline for the multi-user task with the **Due in** option, which indicates the number of hours, days, or weeks the task is due in. Possible values of the property are the following ones:<br /><ul><li>Hours</li><li>Days</li><li>Weeks</li> </ul> |
 | Expression | You can set a due date for the multi-user task writing an expression. For example, to set a due date to tomorrow, you can use `addDays([%CurrentDateTime%], 1)`. |
+
+{{< /expandable-table >}}
 
 ### Targeted Users Section {#users}
 
@@ -52,11 +56,15 @@ The **Due date** section properties are described in the table below:
 
 Possible options of this property are described in the table below:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | XPath | Allows you to filter users who should be assigned to the multi-user task. For example, you can assign a certain task only to users with the Manager user role. You can use attributes of the **User Entity** set in [App Settings](/refguide10/app-settings/#workflows). |
 | Microflow | Allows you to assign the multi-user task to certain users. Using microflow you can check, for example, which users have the right to approve multi-user tasks and are currently not on vacation and assign the task only to users who passed the check.<br><br>The return type of the microflow should be the **User Entity** set in [App Settings](/refguide10/app-settings/#workflows). |
 | No assignment | Allows you to not assign the multi-user task to certain users immediately. This can be useful when you, for example, want the multi-user task to be created but have an administrator assign it to certain users later. |
+
+{{< /expandable-table >}}
 
 In case **Target users using** (an XPath or a microflow) results in an empty list of users (0 users), the workflow fails. For more information on how to handle this kind of issues, see the [Operation](/refguide10/change-workflow-state/#operation) section in *Change Workflow State*.
 
@@ -82,11 +90,15 @@ This property determines the maximum number of targeted users that are required 
 
 Possible options of participant input are described in the table below:
 
+{{< expandable-table >}}
+
 | Participant Input | Description |
 | --- | --- |
 | All target users | All targeted users should select an outcome to complete the multi-user task. |
 | Absolute number | The specified amount of targeted users who should select an outcome to complete the multi-user task.<br><br>**Amount**: The property that defines the absolute number. |
 | Percentage | The specified percentage of targeted users who should select an outcome to complete the multi-user task. The result of applying the percentage will be rounded upwards to the nearest mathematical integer value.<br><br>For example, when there are 19 targeted users and the **Percentage** is set to `50%`, then 10 targeted users need to select an outcome to complete the multi-user task. |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 If the number of [targeted users](#users) is less than the absolute number specified in the [Participant input](#participant-input) section, it is impossible to complete the multi-user task and the workflow will fail.
@@ -98,6 +110,8 @@ With this property, you specify how the outcomes of the individual participants 
 
 The table below briefly describes the available decision methods:
 
+{{< expandable-table >}}
+
 | Decision Method | Description |
 | ---| --- |
 | [Consensus](#consensus) | Select this decision method when all participants should be in agreement with one provided outcome. |
@@ -105,6 +119,8 @@ The table below briefly describes the available decision methods:
 | [Majority](#majority) | Select this decision method when the multi-user task should result in an outcome based on an absolute or relative majority number of votes. |
 | [Threshold](#threshold) | Select this decision method when the multi-user task should complete with an outcome when the number of votes for this outcome reaches the amount of votes set as the threshold value. |
 | [Microflow](#microflow) | Select this decision method when the multi-user task should complete in a customized way, by providing your own microflow. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 A fallback outcome can be both a selectable outcome and a fallback outcome at the same time.
@@ -181,10 +197,14 @@ Select this decision method when a task should result in an outcome based on an 
 
 **Majority type**: This property determines the majority type that will be applied when using the majority decision method. Possible options of majority type are described in the table below:
 
+{{< expandable-table >}}
+
 | Majority Type | Description |
 | --- | --- |
 | More than half | The outcome that reaches more than 50% of all possible votes (absolute majority) will be set as the final outcome of the multi-user task. |
 | Most chosen | The outcome that gets most of the votes (relative majority) will be set as the final outcome of the multi-user task. |
+
+{{< /expandable-table >}}
 
 **Fallback outcome**: This outcome will be the final outcome of the multi-user task if no majority was reached.
 
@@ -202,9 +222,13 @@ The following example shows how it works when the decision method is **Majority*
 
 There are 50 targeted users and 10 of them are required to participate in the task. The possible outcomes are A, B and C. 5 participants have voted for outcome A, 4 participants have voted for outcome B, and 0 participants voted for outcome C. This means that the task has 9 completed votes, and 1 vote is left to determine the final outcome of the multi-user task.
 
+{{< expandable-table >}}
+
 | Outcomes | A   | B   | C   |
 |----------|-----|-----|-----|
 | Votes    | 5   | 4   | 0   |
+
+{{< /expandable-table >}}
 
 * In case the majority type is **More than half**, there is no absolute majority yet, as this would require more than half (6 votes) of the participants to select the same outcome. In this example, if the next participant votes for outcome A, the task will be completed with outcome A, as this is the first outcome to receive the absolute majority of the available votes. In case the last participant selects outcome B or C, the task will be completed with the fallback outcome, as there is no absolute majority possible.
 * In case the majority type is **Most chosen**, if the last participant selects outcome A or C, the task will be completed with outcome A, since it has most votes of all outcomes. If the participant selects outcome B, the task will complete with the fallback outcome because both A and B have 5 votes.
@@ -225,10 +249,14 @@ Select this decision method when a task should complete with an outcome when the
 
 **Threshold Type**: This property determines the threshold type that is applied when using the threshold decision method. Possible options of threshold type are described in the table below:
 
+{{< expandable-table >}}
+
 | Threshold Type | Description |
 | --- | --- |
 | Percentage | Of the specified participants defined in the participant input section, a task will be completed with an outcome if it reaches the specified percentage of votes. The result of applying the percentage will be rounded upwards to the nearest mathematical integer value.<br><br>**Percentage**: The property that defines the percentage of the threshold.<br><br>For example, when the [participant input](#participant-input) results in 10 participants and the threshold value is set to `50%`, the multi-user task will complete with the outcome that gets 5 votes. |
 | Absolute number | Of the specified participants defined in the participant input section, a task will be completed with an outcome if it reaches the specified amount of votes.<br><br>**Amount**: The property that defines the absolute number of the threshold.<br><br>For example, when the [participant input](#participant-input) results in 10 participants and the threshold value is set to `5`, the multi-user task will complete with the outcome that gets 5 votes. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 A threshold of `51%` is the same as using **Majority** as the decision method with **More than half** as the majority type.
@@ -246,9 +274,13 @@ The following example shows how it works when the decision method is **Threshold
 
 There are 50 targeted users and 10 of them are required to participate in the task. The possible outcomes are A, B and C. The threshold value is `60%`. 3 participants voted for outcome A, 4 participants voted for outcome B, and 1 participant voted for outcome C. This means that in total, 8 participants have voted and there are a maximum of 2 votes to go to complete the task.
 
+{{< expandable-table >}}
+
 | Outcomes | A   | B   | C   |
 |----------|-----|-----|-----|
 | Votes    | 3   | 5   | 1   |
+
+{{< /expandable-table >}}
 
 * In case the next participant votes outcome A or C, the remaining votes will never reach the threshold of `60%`. As a result, the task will complete with the fallback outcome.
 * In case the last two participants vote for outcome B, the task will be completed with outcome B, as it is the first outcome that reaches the threshold of `60%`.
@@ -270,6 +302,8 @@ Select this decision method when none of the other decision methods does what yo
 
 Through the **Decision microflow** setting, you can provide your own microflow. The provided microflow can have any or all of the following parameters, all of which are optional:
 
+{{< expandable-table >}}
+
 | Type                                     | Description |
 |------------------------------------------|-------------|
 | `Integer/Long`                           | The number of participants that is required to select an outcome. Its value is determined by the [Completion condition](#completion-condition) settings. |
@@ -277,6 +311,8 @@ Through the **Decision microflow** setting, you can provide your own microflow. 
 | `System.WorkflowUserTask`                | The multi-user task for which the decision must be made. |
 | `System.Workflow`                        | The workflow instance that contains the multi-user task. |
 | workflow context                         | The [workflow parameter](/refguide10/workflow-parameters/) variable. |
+
+{{< /expandable-table >}}
 
 The provided microflow should return a value of type **String**, containing the final outcome of the multi-user task. 
 If no decision can be taken yet based on the selected outcomes, the microflow should return `empty` (or an empty string).
@@ -312,10 +348,14 @@ This property determines when the multi-user task is marked as completed. That c
 
 Possible options are described in the table below:
 
+{{< expandable-table >}}
+
 | Completion Moment | Description |
 | --- | --- |
 | When outcome is known <br><br>(*Default*)<br><br>| The completion condition is evaluated after each participant selects an outcome. When a participant selects an outcome and this already determines the final outcome, the multi-user task will be completed and will be removed from the inbox of the remaining participants (if there are any), as their votes will not change the final outcome of the multi-user task. |
 | When all participants completed their task | The completion condition is evaluated after all participants have selected an outcome. This means that only after **all** participants have completed their task, the final outcome of the multi-user task will be set. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The option **When outcome is known** is selected by default because this is the most efficient choice. With this option selected, the multi-user task completes with the minimum number of participants that have completed their task.

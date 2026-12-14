@@ -129,10 +129,14 @@ To enable Mendix SSO in your app, follow these steps:
 
     9. Optionally, you can configure the following **User Roles**: 
 
+       {{< expandable-table >}}
+
        | User Role | Mendix SSO Module Role |
        | --- | --- |
        | AnonymousUser | MendixSSO.AnonymousUser |
        | UserManager | MendixSSO.UserManager |
+
+       {{< /expandable-table >}}
    
        If you do not link any of the module roles to your **User Roles**, they will not affect the security of the module.
 

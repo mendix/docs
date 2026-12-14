@@ -27,7 +27,11 @@ url: /refguide/module-overview/
 
   The module list shows every module in your app with the following columns:
 
+  {{< expandable-table >}}
+
   | Column | Description |
   | --- | --- |
   | **Local name** | The name displayed for the module in the App Explorer. |                                                          
   | **Local version** | The version of the module that is currently in the app. |
+
+  {{< /expandable-table >}}

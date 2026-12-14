@@ -17,13 +17,21 @@ You have to pass a DataGrid row as WebElement and the column name to determine w
 
 ## Input Parameters
 
-Name | Datatype | Required| Description
---- | --- | --- | ---
-DataGrid Row | WebElement |yes| The DataGrid row of the cell
-Column Name | String | yes |The column name of the cell
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| DataGrid Row | WebElement | yes | The DataGrid row of the cell |
+| Column Name | String | yes | The column name of the cell |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
---- | --- | ---
-Value | String | Value of the cell for the specified column in the supplied Row.
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Value | String | Value of the cell for the specified column in the supplied Row. |
+
+{{< /expandable-table >}}

@@ -21,14 +21,22 @@ Optionally you can provide a WebElement as search context, to narrow down the se
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
---- | --- | --- | ---
-Widget Name | String | yes | The name of the DataGrid, TemplateGrid or Listview
-Index | Integer |yes | The index of the Item/Row to find
-Search Context | WebElement | no |Limit the search to the given WebElement
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Widget Name | String | yes | The name of the DataGrid, TemplateGrid or Listview |
+| Index | Integer | yes | The index of the Item/Row to find |
+| Search Context | WebElement | no | Limit the search to the given WebElement |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
----- | --------- | ---------------
-Item/Row | WebElement | The DataGrid Row or TemplateGrid/ListView Item.
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Item/Row | WebElement | The DataGrid Row or TemplateGrid/ListView Item. |
+
+{{< /expandable-table >}}

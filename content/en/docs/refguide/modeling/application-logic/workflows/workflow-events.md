@@ -76,6 +76,8 @@ The event types listed in the tables below correspond to the enumeration values 
 
 ### Workflow Lifecycle Events
 
+{{< expandable-table >}}
+
 | Event Type | Description | Examples |
 | --- | --- |--- |
 | Workflow Completed | Triggered when a workflow completes successfully | |
@@ -92,7 +94,11 @@ The event types listed in the tables below correspond to the enumeration values 
 | Workflow Resolved | Triggered when the workflow is continued after being incompatible | See the [Operation](/refguide/change-workflow-state/#operation) section in *Change Workflow State* |
 | Workflow Jump-To Option Applied | Triggered when a jump-to option is applied on the workflow | See [Jumping to Different Activities in a Workflow](/refguide/jump-to/) |
 
+{{< /expandable-table >}}
+
 ### Activity Events {#activity-event-type}
+
+{{< expandable-table >}}
 
 | Event Type | Description | Examples |
 | --- | --- | --- |
@@ -117,6 +123,8 @@ The event types listed in the tables below correspond to the enumeration values 
 | Ad-hoc Sub-Process Started | Triggered when the workflow reaches the ad-hoc sub-process | See [Ad-Hoc Sub-Processes](/refguide/workflow-ad-hoc-sub-processes/) |
 | Ad-hoc Sub-Process Ended | Triggered when the ad-hoc sub-process completes, is aborted, or fails because its completion condition cannot be evaluated | See [Ad-Hoc Sub-Processes](/refguide/workflow-ad-hoc-sub-processes/) |
 | Ad-hoc Sub-Process Completion Condition Evaluated | Triggered when the completion condition evaluates to `false` after a flow ends | See [Ad-Hoc Sub-Processes](/refguide/workflow-ad-hoc-sub-processes/) |
+
+{{< /expandable-table >}}
 
 ## Sub-Workflows
 

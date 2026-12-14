@@ -13,12 +13,20 @@ Pass the WebElement you want to get the text value from.
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
----- | -------- | ------- |---------------
-Web Element | WebElement | yes | The WebElement you want to get the text value from.
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Web Element | WebElement | yes | The WebElement you want to get the text value from. |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
----- | --------- | ---------------
-Value | String | The current value of the WebElement.
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Value | String | The current value of the WebElement. |
+
+{{< /expandable-table >}}

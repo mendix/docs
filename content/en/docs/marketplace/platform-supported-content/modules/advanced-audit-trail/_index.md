@@ -188,11 +188,15 @@ Use **Configure Username mapping** from the **Toolbox** (the **JA_ConfigureUsern
 
 Use the formatter microflows to control how externally stored values are displayed in your app.
 
+{{< expandable-table >}}
+
 | Microflow | Formatter | Description |
 | --------- | -------- | --- |
 | **GetAttributes_ConvertDate** | Date formatter | Date formatting is determined inside JA_ConfigureFormatters in the after startup flow. By default, the date follows the US format (month/day/year). |
 | **GetAttributes_ConvertDecimal** | Decimal formatter | Decimal formatting is determined inside JA_ConfigureFormatters in the after startup flow. By default, the decimal formatting follows the US format (period—".") to separate an integer from its partial fractional part. |
 | **GetAttributes_ConvertMxIdentifier** | Mendix object identifier formatter | Mendix object formatting is determined inside JA_ConfigureFormatters in the after startup flow. By default, a reference displays as `[ModuleName].[EntityName] (ObjectGUID)`. You can configure it to display an attribute (or combination of attributes) of the referenced object instead. |
+
+{{< /expandable-table >}}
 
 ### Getting Microflow Stack Trace (Optional)
 
@@ -216,6 +220,8 @@ With OAuth authentication, the app connects to an external identity provider (ty
 
 The table below provides a detailed comparison between the Advanced Audit Trail and the standard Audit Trail modules.
 
+{{< expandable-table >}}
+
 | Feature | Advanced Audit Trail | Audit Trail |
 | --- | --- | --- |
 | Storage of audit trail events | Separate Backend | Mendix Database |
@@ -229,6 +235,8 @@ The table below provides a detailed comparison between the Advanced Audit Trail 
 | Guaranteed completeness of audit trail in case of disaster | Yes | No |
 | Additional custom data can be added to an audit trail snapshot (for example, "on behalf of" in case of REST service) | Yes | No |
 | Built-in features for username and hash (for example, password) scrambling | Yes | No |
+
+{{< /expandable-table >}}
 
 ## Search Criteria and Advanced Filtering
 

@@ -63,6 +63,8 @@ To apply a filter, append a `$filter=...` parameter to the request, like this: `
 
 This table describes how to pass values for different attribute types:
 
+{{< expandable-table >}}
+
 | Attribute Type | How to Pass                                                 |
 | -------------- | ----------------------------------------------------------- |
 | String         | Enclose the value in single quotes (for example, `'John'`). |
@@ -70,9 +72,13 @@ This table describes how to pass values for different attribute types:
 | Datetime       | For OData v4, use a plain value (for example, `2021-12-31`). For OData v3 (⚠ deprecated), enclose the value in single quotes and prefix `datetime` (for example, `datetime'2021-12-31'` or `datetime'<epoch value here>'`). |
 | Other          | Use a plain value (for example, `15`).                            |
 
+{{< /expandable-table >}}
+
 ##### Comparison Operators
 
 Mendix supports the following comparison operators:
+
+{{< expandable-table >}}
 
 | Operator | Meaning                  | Example                             |
 | -------- | ------------------------ | ----------------------------------- |
@@ -83,7 +89,11 @@ Mendix supports the following comparison operators:
 | `ge`     | Greater than or equal to | `/Employees?$filter=Age ge 15`      |
 | `le`     | Less than or equal to    | `/Employees?$filter=Age le 15`      |
 
+{{< /expandable-table >}}
+
 ##### Functions
+
+{{< expandable-table >}}
 
 | Function               | Example                                         | Returns                                                               |
 | ---------------------- | ----------------------------------------------- | --------------------------------------------------------------------- |
@@ -98,11 +108,15 @@ Mendix supports the following comparison operators:
 | `minute`               | `/Employees?$filter=minute(Registration) eq 55` | All employees registered on the 55th minute of any hour               |
 | `second`               | `/Employees?$filter=second(Registration) eq 55` | All employees registered on the 55th second of any minute of any hour |
 
+{{< /expandable-table >}}
+
 <small>¹ In OData v3 (⚠ deprecated), the `contains` function is called `substringof`, and its arguments are reversed. Here is an example: `/Employees?$filter=substringof('f', Name)`.</small>
 
 ##### Combining Filters
 
 Filters can be combined with `and`, `or`, `not`, and `()` (for example, `?$filter=Name eq 'John' and (Age gt 65 or Age lt 11)`).
+
+{{< expandable-table >}}
 
 | Combination | Example                                                          |
 | ----------- | ---------------------------------------------------------------- |
@@ -111,14 +125,20 @@ Filters can be combined with `and`, `or`, `not`, and `()` (for example, `?$filte
 | `not`       | `/Employees?$filter=not(Name eq 'John')`                         |
 | `()`        | `/Employees?$filter=Name eq 'John' and (Age gt 65 or Age lt 11)` |
 
+{{< /expandable-table >}}
+
 ##### Filtering by Association
 
 You can filter on the attributes of an associated entity. The syntax depends on whether the association exposes one object or a list of objects:
+
+{{< expandable-table >}}
 
 | Type                           | Example                                               |
 | ------------------------------ | ----------------------------------------------------- |
 | Filter on an associated object | `People?$filter=BirthPlace/CityName eq 'Rotterdam'`   |
 | Filter on an associated list   | `City?$filter=BornIn/any(person:person/Year le 1919)` |
+
+{{< /expandable-table >}}
 
 Filtering on an associated object or list in this way is possible only when you [expose associations as a link](/refguide/odata-representation/#associations). It is not possible when you expose associations as an associated object ID.
 

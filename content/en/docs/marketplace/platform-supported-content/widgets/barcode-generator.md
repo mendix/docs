@@ -114,6 +114,8 @@ The **Display** tab configures the size and appearance of the rendered code.
 
 The widget supports the following formats:
 
+{{< expandable-table >}}
+
 | Linear     | 2D          |
 | ---------- | ----------- |
 | CODE128    | QR Code     |
@@ -127,7 +129,11 @@ The widget supports the following formats:
 | Codabar    |             |
 | CODE93     |             |
 
+{{< /expandable-table >}}
+
 Each format accepts a specific set of values:
+
+{{< expandable-table >}}
 
 | Format     | Accepted input                                              |
 | ---------- | ----------------------------------------------------------- |
@@ -143,6 +149,8 @@ Each format accepts a specific set of values:
 | CODE93     | Up to 47 characters                                         |
 | QR Code    | Up to 1200 characters                                       |
 | Data Matrix | Any text; with **GS1 Data Matrix** enabled, Application Identifier syntax |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 When a value does not match the requirements of the selected format, the widget does not render a code. Set the **Log Level** property to **Info** or **Debug** to surface the reason.

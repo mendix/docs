@@ -9,6 +9,8 @@ description: "Describes the configuration and usage of the Web Actions module, w
 
 The [Web Actions](https://marketplace.mendix.com/link/component/114337/) module contains the following actions:
 
+{{< expandable-table >}}
+
 | Action | Description |
 | --- | --- |
 | Focus next | Moves the keyboard focus to the next element that can be focused. |
@@ -19,6 +21,8 @@ The [Web Actions](https://marketplace.mendix.com/link/component/114337/) module 
 | Set cookie | Sets a browser cookie. For this action, you need to provide a key (the cookie name) and a value. |
 | Read cookie | Returns the value of the browser cookie with the given key as a String. If the cookie does not exist, the action returns an empty String. |
 | Set favicon | Replaces the favicons of the app with the icons at the given URLs. For this action, you need to provide the URLs of a 16x16 icon, a 32x32 icon, and an Apple touch icon. |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 When using Studio Pro on Mac, the **Take picture** action sometimes makes your device's screen turn black due to a bug. Fix this bug by upgrading to an iOS version above 17.3.1.

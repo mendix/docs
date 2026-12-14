@@ -21,12 +21,16 @@ Use the following command pattern:
 
 These are the `OPTIONS`:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | `-s, --include-snapshot` | Includes a snapshot in the app package. |
 | `-d, --package-dir` | Exports the package to the directory. |
 | `-k, --skip-managed-dependency-sync` | Does not synchronize managed dependencies; uses existing files in `vendorlib` instead. |
 | `--help` | Displays the help screen. |
+
+{{< /expandable-table >}}
 
 For `TARGET-FILE`, specify the *.mpr* app you want to export.
 
@@ -38,12 +42,16 @@ For `TARGET-FILE`, specify the *.mpr* app you want to export.
 
 This table shows the return codes and their descriptions:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | `0` | OK. |
 | `1` | Incorrect app file provided. |
 | `2` | Output folder not determined. |
 | `4` | Unknown package export error. |
+
+{{< /expandable-table >}}
 
 ## mx create-module-package Command {#create-module-package}
 
@@ -57,6 +65,8 @@ Use the following command pattern:
 
 These are the `OPTIONS`:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | `-l, --filter-required-libs` | Includes all files except the userlibs that do not have an accompanying `[ModuleName].RequiredLib` file. | 
@@ -64,6 +74,8 @@ These are the `OPTIONS`:
 | `-d, --package-dir` | Exports the module package to the directory. |
 | `-m, --exclude-managed-dependencies` | Excludes managed dependencies from synchronization and the exported module package. This prevents the module from being used if Gradle synchronization is disabled in Studio Pro. |
 | `--help` | Displays the help screen. |
+
+{{< /expandable-table >}}
 
 For `TARGET-FILE`, specify the *.mpr* app you want to export.
 
@@ -77,6 +89,8 @@ For `MODULE-NAME`, specify the name of the module you want to export.
 
 This table shows the return codes and their descriptions:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | `0` | OK. |
@@ -84,6 +98,8 @@ This table shows the return codes and their descriptions:
 | `2` | Output folder not determined. |
 | `3` | Invalid module name specified. |
 | `4` | Unknown package export error. |
+
+{{< /expandable-table >}}
 
 ## mx create-solution-package Command {#create-solution-package}
 
@@ -97,12 +113,16 @@ Use the following command pattern:
 
 These are the `OPTIONS`:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | `-s, --include-snapshot` | Includes a snapshot in the app package. |
 | `-d, --package-dir` | Exports the package to the directory. |
 | `-k, --skip-managed-dependency-sync` | Does not synchronize managed dependencies; uses existing files in `vendorlib` instead. |
 | `--help` | Displays the help screen. |
+
+{{< /expandable-table >}}
 
 For `TARGET-FILE`, specify the *.mpr* app you want to export.
 
@@ -114,9 +134,13 @@ For `TARGET-FILE`, specify the *.mpr* app you want to export.
 
 This table shows the return codes and their descriptions:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | `0` | OK. |
 | `1` | Incorrect app file provided. |
 | `2` | Output folder not determined. |
 | `4` | Unknown package export error. |
+
+{{< /expandable-table >}}

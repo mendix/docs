@@ -92,6 +92,8 @@ How you invoke the Client depends on the operating system:
 
 The following options are available:
 
+{{< expandable-table >}}
+
 | Option | Environment variable | Description |
 | --- | --- | --- |
 | `--help` | | Print the available options and exit. |
@@ -101,6 +103,8 @@ The following options are available:
 | `--log-level` | `LOG_LEVEL` | The level of detail that the Client logs. Use one of `error`, `warn`, `info`, or `debug`. Use `silent` to disable logging. The default value is `debug`. |
 | `--user-data-dir` | `USER_DATA_DIR` | The directory in which the Client stores its configuration, logs, session data, and crash dumps. |
 | `--background` | | Start the Client without showing its window. The Client uses this option when it starts automatically after system startup. For more information, see [Autostart Configuration for the Workstation Client](/mendix-workstation/autostart-configuration/). |
+
+{{< /expandable-table >}}
 
 Options that accept an environment variable can be set either way. A value passed on the command line takes precedence over the environment variable.
 

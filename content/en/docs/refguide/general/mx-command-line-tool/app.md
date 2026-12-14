@@ -226,7 +226,7 @@ These are the return codes:
 
 ## mx check Command {#check}
 
-The `mx check` command checks the app *.mpr* file for errors, warnings, deprecations, and performance recommendations.
+The `mx check` command checks the app *.mpr* file for errors, warnings, deprecations, and [Best Practice Recommender](/refguide/best-practice-recommender/) recommendations.
 
 {{% alert color="info" %}}
 The *.mpr* file must be the same version as the mx tool.
@@ -247,13 +247,16 @@ These are the `OPTIONS`:
 | `--help`| | Shows help for the `mx check` command and exits. |
 | `--warnings` | `-w` | Includes warnings in the output. |
 | `--deprecations` | `-d` | Includes deprecations in the output. |
-| `--performance` | `-p` | Includes performance checks in the output. Performance recommendations are only included if there are no errors. |
+| `--best-practice` | `-b` | Includes all Best Practice Recommender checks in the output. |
+| `--best-practice-codes` | `-c` | Includes only the Best Practice Recommender checks with the given comma-separated codes in the output, for example `MXP002,MXS004`. The checks and suppressions that you disabled in Studio Pro do not apply to this analysis. This option is available in Studio Pro 11.18 and above. |
 
 {{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Errors in the *.mpr* are always reported.
 {{% /alert %}}
+
+The Best Practice Recommender checks run only if the app has no errors. You can use only one of the `--best-practice` and `--best-practice-codes` options. If you use both options, give no codes, or give a code that does not exist, `mx check` shows an error message and the usage information before it loads the app.
 
 For `INPUT`, enter a single *.mpr* file.
 
@@ -269,10 +272,11 @@ These are example commands:
 | --- | --- |
 | `mx check --help` | Displays the help text for the check command. |
 | `mx check C:\MxProjects\App-main\App-main.mpr` | Checks the app at *C:\MxProjects\App-main\App-main.mpr* for errors. |
-| `mx check C:\MxProjects\App-main\App-main.mpr -p` | Checks the app at *C:\MxProjects\App-main\App-main.mpr* for errors and performance recommendations. |
+| `mx check C:\MxProjects\App-main\App-main.mpr -b` | Checks the app at *C:\MxProjects\App-main\App-main.mpr* for errors and all Best Practice Recommender recommendations. |
+| `mx check C:\MxProjects\App-main\App-main.mpr -c MXP002,MXS004` | Checks the app at *C:\MxProjects\App-main\App-main.mpr* for errors and only the Best Practice Recommender recommendations with the codes MXP002 and MXS004. |
 | `mx check C:\MxProjects\App-main\App-main.mpr --warnings --deprecations` | Checks the app at *C:\MxProjects\App-main\App-main.mpr* for errors, warnings, and deprecations. Suppressed warnings are read from the *project-settings.user.json* file in the app directory. |
 | `mx check C:\MxProjects\App-main\App-main.mpr c:\MxFiles\my-exported-suppressed-warnings.json --warnings` | Checks the app at *C:\MxProjects\App-main\App-main.mpr* for errors and warnings. Suppressed warnings are read from the JSON file *my-exported-suppressed-warnings.json*. |
-| `mx check C:\MxProjects\App-main\App-main.mpr -w -d -p` | Checks the app at *C:\MxProjects\App-main\App-main.mpr* for errors, warnings, deprecations, and performance recommendations. |
+| `mx check C:\MxProjects\App-main\App-main.mpr -w -d -b` | Checks the app at *C:\MxProjects\App-main\App-main.mpr* for errors, warnings, deprecations, and all Best Practice Recommender recommendations. |
 
 {{< /expandable-table >}}
 
@@ -288,7 +292,8 @@ These are the return codes:
 | `1` | Errors were found. |
 | `2` | Warnings were found. |
 | `4` | Deprecations were found. |
-| `8` | Performance recommendations were found. |
+| `8` | Best Practice Recommender recommendations were found. |
+| `16` | The options are not valid. This return code is available in Studio Pro 11.18 and above. |
 
 {{< /expandable-table >}}
 

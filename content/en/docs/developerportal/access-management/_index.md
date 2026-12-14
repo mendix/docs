@@ -37,8 +37,8 @@ Anyone with invitation permissions in their role can invite new collaborators. W
 To invite new collaborators, follow these steps:
 
 1. Click **Invite Collaborator** in the top right of the **People with Access** table.
-2. Enter the email address for the Mendix users you want to invite to the team.
-3. Select an **Access Role** for the new collaborator.
+2. In the **Email addresses** field, enter the email addresses of the Mendix users you want to invite to the project.
+3. Select a **Project role** for the new collaborators.
 4. Click **Send Invites**.
 
 {{% alert color="info" %}}If you invite a Mendix user from your company to an app owned by your company, the invited user is added directly to the project's team.{{% /alert %}}

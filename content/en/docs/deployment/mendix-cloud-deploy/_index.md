@@ -101,7 +101,7 @@ You can prevent this clean up by performing one of the following actions:
 
 * Make changes and commit them to the Team Server
 * [Pin your app](/developerportal/#project-tiles)
-* [Invite someone](/developerportal/access-management#inviting) to collaborate with you on your app
+* [Invite someone](/developerportal/access-management/#inviting) to collaborate with you on your app
 
 Pinning a project that has been marked for deletion unmarks it immediately. Changes to the other criteria do not affect the mark-for-deletion immediately, but are verified before the actual deletion.
 

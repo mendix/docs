@@ -22,6 +22,8 @@ Before you continue, you should first set up a test app, and populate it with te
 1. Create a [domain model](/refguide10/configuring-a-domain-model/) with the following entities:
     * **Customer**
 
+        {{< expandable-table >}}
+
         | Attribute name | Attribute type |
         | --- | --- |
         | *CustomerID* | String |
@@ -30,7 +32,11 @@ Before you continue, you should first set up a test app, and populate it with te
         | *ZipCode* | String |
         | *City* | String |
 
+        {{< /expandable-table >}}
+
     * **Order**
+
+       {{< expandable-table >}}
 
        | Attribute name | Attribute type |
        | --- | --- |
@@ -38,6 +44,8 @@ Before you continue, you should first set up a test app, and populate it with te
        | *Date* | Date and time |
        | *TotalPrice* | Decimal |
        | *OrderStatus* | Enumeration |
+
+       {{< /expandable-table >}}
 
     One **Customer** entity can be associated with many **Orders**, so set the association between the entities accordingly.
 
@@ -47,6 +55,8 @@ Before you continue, you should first set up a test app, and populate it with te
 3. Create [menu items](/refguide10/setting-up-the-navigation-structure/#menu-items) to access the **Customer** and **Order** overview pages.
 4. Add the following **Customer** data to your app:
 
+    {{< expandable-table >}}
+
     | Name | Address | Zip code | City |
     | --- | --- | --- | --- |
     | Olav | Gedempte Zalmhaven 34 | 3050 TE | Rotterdam |
@@ -54,7 +64,11 @@ Before you continue, you should first set up a test app, and populate it with te
     | Peter | Meloenstraat 123 | 2565 PE | Den Haag |
     | Harry | Emmerreklaan 25 | 1458 PE | Utrecht |
 
+    {{< /expandable-table >}}
+
 5. Add the following **Order** data to your app:
+
+    {{< expandable-table >}}
 
     | Number | Customer | Date | Total price | Order status |
     | --- | --- | --- | --- | --- |
@@ -64,6 +78,8 @@ Before you continue, you should first set up a test app, and populate it with te
     | 4 | Tim | 1/4/2022 | 586.90 | Complete |
     | 5 | Olav | 1/21/2022 | 25.60 | Open |
     | 6 | Peter | 1/16/2022 | 154.00 | Complete |
+
+    {{< /expandable-table >}}
 
 ## Retrieving and Filtering a List of Objects from the Database
 

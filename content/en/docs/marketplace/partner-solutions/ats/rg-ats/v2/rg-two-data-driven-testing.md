@@ -17,10 +17,14 @@ Datasets consist of one or more fields and records. You can think of fields as c
 
 Fields can have following data types: text or number.
 
+{{< expandable-table >}}
+
 | Name   | Description                              |
 | ------ | ---------------------------------------- |
 | Field  | A column of a table for specific data (for example, *username*. |
 | Record | A row in a data table containing a text or number value. |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-data-driven-testing/test-data.PNG" class="no-border" >}}
 

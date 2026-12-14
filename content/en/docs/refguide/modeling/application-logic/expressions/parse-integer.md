@@ -17,10 +17,14 @@ Takes a string and parses it to an Integer/Long.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                        | Type         |
 | ---------------------------- | ------------ |
 | The string to parse          | String       |
 | Default value **(optional)** | Integer/Long |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 A default value can be specified to handle parsing errors. If no default value is provided, an error will occur if the string is not a number or if the parsed value is not within the range of valid values for an Integer/Long. The range of valid values for an Integer/Long can be found in this [table of supported data types](/refguide/data-types/#supported-data-types).
@@ -30,9 +34,13 @@ A default value can be specified to handle parsing errors. If no default value i
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type    |
 | ------------------------------------------------------------ | ------- |
 | An Integer/Long if it is possible to parse it from the string. If the string cannot be parsed to an Integer/Long, the default value will be returned. If no default value is provided, an error will occur. | Integer/Long |
+
+{{< /expandable-table >}}
 
 ### Examples
 

@@ -56,17 +56,25 @@ The following examples demonstrate the integration pattern. For production use, 
 
 The examples in this article use a Mendix MCP tool named *RetrieveNumberOfTicketsInStatus*. This tool is exposed by a Mendix microflow and accepts the following input:
 
+{{< expandable-table >}}
+
 | Parameter | Type | Description |
 | --- | --- | --- |
 | Status | String | The ticket status to query |
 
+{{< /expandable-table >}}
+
 The microflow returns the number of tickets for the given status. In this example, the supported values and their results are the following:
+
+{{< expandable-table >}}
 
 | Status value | Returned count |
 | --- | --- |
 | Open | 42 |
 | Closed | 128 |
 | In Progress | 19 |
+
+{{< /expandable-table >}}
 
 A user interacting with the Cortex Agent can ask a question such as, *How many tickets are open?*
 

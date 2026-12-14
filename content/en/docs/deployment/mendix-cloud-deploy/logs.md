@@ -52,6 +52,8 @@ The dashboard covers at most the last seven days. To investigate older activity,
 
 The dashboard contains the following sections:
 
+{{< expandable-table >}}
+
 | Section | Description |
 | --- | --- |
 | **Summary** | Shows the **Total Errors**, **Total Warnings**, **Failed Dependencies** (the number of grouped failure types), and **Security Markers** (the number of grouped pattern types) in the selected time interval. |
@@ -61,6 +63,8 @@ The dashboard contains the following sections:
 | **Top Endpoints by Error Rate** | Lists the endpoints of your app with the highest error rate. For each endpoint, it shows the HTTP **Method**, the **Path**, the total number of requests (**Count**), the number of failed requests (**Errors**), the **Error Rate %**, and when the endpoint was last called (**Last Seen**). |
 | **Dependency Failures** | Lists log messages that show your app had trouble reaching a service or database it depends on. Examples are refused or timed-out connections, DNS or TLS certificate errors, unavailable upstream services, and an exhausted database connection pool. Messages are grouped by failure type. |
 | **Security Markers** | Lists requests to your app that match patterns used by automated attacks and vulnerability scanners. Examples are SQL injection attempts, requests for configuration files or admin pages, and requests from known scanning tools. Requests are grouped by pattern type. |
+
+{{< /expandable-table >}}
 
 In the **Dependency Failures** and **Security Markers** sections, each group is a collapsible section. Use **Expand All Sections** or **Collapse All Sections** to show or hide the details of all groups at once.
 

@@ -2,7 +2,7 @@
 title: "PWA Wrapper: Push Notification Setup"
 linktitle: "PWA Wrapper Push Setup"
 url: /refguide/mobile/using-mobile-capabilities/push-notifications/notif-pwa-wrapper/
-weight: 75
+weight: 95
 description: "How to configure push notification prerequisites when your progressive web app is packaged with PWA Wrapper."
 ---
 

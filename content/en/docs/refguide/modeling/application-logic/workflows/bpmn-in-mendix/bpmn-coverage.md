@@ -18,6 +18,8 @@ Each BPMN element is marked with a support level indicator:
 
 ## Gateways {#gateways}
 
+{{< expandable-table >}}
+
 | Element | Support Level | How |
 |---|---|---|
 | Exclusive Gateway (XOR) | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Decision](/refguide/decision-in-workflows/) |
@@ -26,7 +28,11 @@ Each BPMN element is marked with a support level indicator:
 | Event-Based Gateway | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
 | Complex Gateway | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
 
+{{< /expandable-table >}}
+
 ## Tasks {#tasks}
+
+{{< expandable-table >}}
 
 | Element | Support Level | How |
 |---|---|---|
@@ -39,7 +45,11 @@ Each BPMN element is marked with a support level indicator:
 | Receive Task | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Wait for Notification](/refguide/wait-for-notification/) |
 | Manual Task | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use [Call Microflow](/refguide/call-microflow/) with no logic inside. It acts as a pass-through and continues automatically when the workflow instance arrives. |
 
+{{< /expandable-table >}}
+
 ## Subprocesses {#subprocesses}
+
+{{< expandable-table >}}
 
 | Element | Support Level | How |
 |---|---|---|
@@ -49,25 +59,39 @@ Each BPMN element is marked with a support level indicator:
 | Transaction Subprocess | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
 | Ad-hoc Subprocess | {{< icon name="controls-stop-filled" color="blue" >}} Planned | Planned. |
 
+{{< /expandable-table >}}
+
 ## Swimlanes {#swimlanes}
+
+{{< expandable-table >}}
 
 | Element | Support Level | How |
 |---|---|---|
 | Pool | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | The workflow itself acts as the process boundary – one workflow equals one pool. It is not visible as a canvas element, but the construct is supported. |
 | Lane | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use [User Task](/refguide/user-task/) assignments with Roles and [Workflow Groups](/refguide/workflow-groups/) to define who is responsible for each step. It is not visible as a canvas element, but the construct is supported. |
 
+{{< /expandable-table >}}
+
 ## Data {#data}
+
+{{< expandable-table >}}
 
 | Element | Support Level | How |
 |---|---|---|
 | Data Object, Data Input, Data Output, Data Store | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Mendix does not have visual equivalents for these concepts on the Workflow canvas. You manage all data through entities defined in the [domain model](/refguide/domain-model/). Pass one entity into the workflow via the [workflow parameter](/refguide/workflow-parameters/) to create `$WorkflowContext`, which gives you access to business data throughout the entire workflow. `$WorkflowInstance` is always available alongside it for Workflow Engine data (`System.Workflow`). Because the context entity is always persistable, there is no distinction between temporary and persistent data. You do not need separate Data Object, Data Input, Data Output, or Data Store constructs in Mendix. |
 
+{{< /expandable-table >}}
+
 ## Artifacts {#artifacts}
+
+{{< expandable-table >}}
 
 | Element | Support Level | How |
 |---|---|---|
 | Text Annotation | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | Use the **Annotation** element on the Workflow canvas to add descriptive notes. |
 | Group | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
+
+{{< /expandable-table >}}
 
 ## Events {#events}
 
@@ -75,13 +99,19 @@ Mendix supports a broad range of BPMN event types. Some are available directly a
 
 ### None Events {#none-events}
 
+{{< expandable-table >}}
+
 | Variant | Support Level | How |
 |---|---|---|
 | Start | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | Every workflow has one start event. Start a workflow by providing an object of the entity type that the workflow expects. Use the [Call Workflow](/refguide/on-click-event/#call-workflow) page action (for example, on a button with a data view) or the [Call Workflow](/refguide/workflow-call/) activity in a [microflow](/refguide/microflows/) where you pass the [context object](/refguide/workflow-call/#context-object). |
 | Intermediate Throw | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
 | End | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [End Event](/refguide/end-event/) |
 
+{{< /expandable-table >}}
+
 ### Message Events {#message-events}
+
+{{< expandable-table >}}
 
 | Variant | Support Level | How                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |---|---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -94,7 +124,11 @@ Mendix supports a broad range of BPMN event types. Some are available directly a
 | Intermediate Throw | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use a [Call Microflow](/refguide/call-microflow/) activity as the throw event. Within the microflow, include a [Notify Workflow](/refguide/notify-workflow/) activity to send the message and continue the flow.                                                                                                                                                                                                                    |
 | End | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use a [Call Microflow](/refguide/call-microflow/) activity as the throw event. Within the microflow, include a [Notify Workflow](/refguide/notify-workflow/) activity to send the message before the process completes.                                                                                                                                                                                                             |
 
+{{< /expandable-table >}}
+
 ### Timer Events {#timer-events}
+
+{{< expandable-table >}}
 
 | Variant | Support Level | How |
 |---|---|---|
@@ -105,7 +139,11 @@ Mendix supports a broad range of BPMN event types. Some are available directly a
 | Intermediate Boundary (Interrupting) | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Interrupting Timer Event](/refguide/timer/) |
 | Intermediate Boundary (Non-Interrupting) | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Non-Interrupting Timer Event](/refguide/timer/) |
 
+{{< /expandable-table >}}
+
 ### Error Events {#error-events}
+
+{{< expandable-table >}}
 
 | Variant | Support Level | How                                                                                                                                                                                                                                                                                                 |
 |---|---|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -113,7 +151,11 @@ Mendix supports a broad range of BPMN event types. Some are available directly a
 | Intermediate Boundary (Interrupting) | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use an [Interrupting Notification Event](/refguide/notification/) to catch the event, and use a microflow to handle the error logic and send a notification using a [Notify Workflow](/refguide/notify-workflow/) activity when an error occurs.                                                    |
 | End | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use a [Call Microflow](/refguide/call-microflow/) activity as the throw event. Within the microflow, include a [Notify Workflow](/refguide/notify-workflow/) activity to throw the error before the process completes.                                                                              |
 
+{{< /expandable-table >}}
+
 ### Signal Events {#signal-events}
+
+{{< expandable-table >}}
 
 | Variant | Support Level | How                                                                                                                                                                                                                                                                                   |
 |---|---|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -126,7 +168,11 @@ Mendix supports a broad range of BPMN event types. Some are available directly a
 | Intermediate Throw | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use a [Call Microflow](/refguide/call-microflow/) activity as the throw event. Within the microflow, include multiple [Notify Workflow](/refguide/notify-workflow/) activities to deliver the signal to all waiting instances.                                                        |
 | End | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use a [Call Microflow](/refguide/call-microflow/) activity as the throw event. Within the microflow, include multiple [Notify Workflow](/refguide/notify-workflow/) activities to deliver the signal to all waiting instances before the process completes.                           |
 
+{{< /expandable-table >}}
+
 ### Conditional Events {#conditional-events}
+
+{{< expandable-table >}}
 
 | Variant | Support Level | How |
 |---|---|---|
@@ -137,7 +183,11 @@ Mendix supports a broad range of BPMN event types. Some are available directly a
 | Intermediate Boundary (Interrupting) | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use an [Interrupting Notification Event](/refguide/notification/) to catch the event, and use a microflow to evaluate or create the condition and send a notification using a [Notify Workflow](/refguide/notify-workflow/) activity when the condition is met. |
 | Intermediate Boundary (Non-Interrupting) | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use a [Non-Interrupting Notification Event](/refguide/notification/) to catch the event, and use a microflow to evaluate or create the condition and send a notification using a [Notify Workflow](/refguide/notify-workflow/) activity when the condition is met. |
 
+{{< /expandable-table >}}
+
 ### Escalation Events {#escalation-events}
+
+{{< expandable-table >}}
 
 | Variant | Support Level | How                                                                                                                                                                                                                                                                                                                              |
 |---|---|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -148,7 +198,11 @@ Mendix supports a broad range of BPMN event types. Some are available directly a
 | Intermediate Throw | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use a [Call Microflow](/refguide/call-microflow/) activity as the throw event. Within the microflow, include a [Notify Workflow](/refguide/notify-workflow/) activity to throw the escalation and continue the flow.                                                                                                             |
 | End | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use a [Call Microflow](/refguide/call-microflow/) activity as the throw event. Within the microflow, include a [Notify Workflow](/refguide/notify-workflow/) activity to throw the escalation before the process completes.                                                                                                      |
 
+{{< /expandable-table >}}
+
 ### Compensation Events {#compensation-events}
+
+{{< expandable-table >}}
 
 | Variant | Support Level | How                                                                                                                                                                                                                                                                                                                               |
 |---|---|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -157,27 +211,43 @@ Mendix supports a broad range of BPMN event types. Some are available directly a
 | Intermediate Throw | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use a [Call Microflow](/refguide/call-microflow/) activity as the throw event. Within the microflow, include a [Notify Workflow](/refguide/notify-workflow/) activity to throw the compensation and redirect the flow to the compensating activity.                                                                               |
 | End | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use a [Call Microflow](/refguide/call-microflow/) activity as the throw event. Within the microflow, include a [Notify Workflow](/refguide/notify-workflow/) activity to throw the compensation before the process completes.                                                                                                     |
 
+{{< /expandable-table >}}
+
 ### Cancel Events {#cancel-events}
+
+{{< expandable-table >}}
 
 | Variant | Support Level | How                                                                                                                                                                                                                          |
 |---|---|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Intermediate Boundary (Interrupting) | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use an [Interrupting Notification Event](/refguide/notification/) to catch the event, and use a microflow to send a notification using a [Notify Workflow](/refguide/notify-workflow/) activity when the cancellation occurs.                |
 | End | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use a [Call Microflow](/refguide/call-microflow/) activity as the throw event. Within the microflow, include a [Notify Workflow](/refguide/notify-workflow/) activity to throw the cancellation before the process completes. |
 
+{{< /expandable-table >}}
+
 ### Terminate Events {#terminate-events}
+
+{{< expandable-table >}}
 
 | Variant | Support Level | How |
 |---|---|---|
 | End | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not Supported. |
 
+{{< /expandable-table >}}
+
 ### Link Events {#link-events}
+
+{{< expandable-table >}}
 
 | Variant | Support Level | How |
 |---|---|---|
 | Intermediate Catch | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Jump Activity](/refguide/jump-activity/) |
 | Intermediate Throw | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Jump Activity](/refguide/jump-activity/) |
 
+{{< /expandable-table >}}
+
 ### Multiple Events {#multiple-events}
+
+{{< expandable-table >}}
 
 | Variant | Support Level | How |
 |---|---|---|
@@ -190,7 +260,11 @@ Mendix supports a broad range of BPMN event types. Some are available directly a
 | Intermediate Throw | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
 | End | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
 
+{{< /expandable-table >}}
+
 ### Multiple Parallel Events {#multiple-parallel-events}
+
+{{< expandable-table >}}
 
 | Variant | Support Level | How |
 |---|---|---|
@@ -200,3 +274,5 @@ Mendix supports a broad range of BPMN event types. Some are available directly a
 | Intermediate Catch | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
 | Intermediate Boundary (Interrupting) | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
 | Intermediate Boundary (Non-Interrupting) | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
+
+{{< /expandable-table >}}

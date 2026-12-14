@@ -248,6 +248,18 @@ If the tab pane contains code with an asterisk (`*`) in it, the linter rule for 
 
 [//]: # (<!-- markdownlint-enable no-space-in-emphasis -->)
 
+### Todo
+
+Use the `todo` shortcode to leave a reminder in a page, such as something to confirm, update, or add. In a development build, it shows the text in an alert and writes a warning to the build log. A production build ignores it. Resolve every `todo` before you merge to the development branch, because otherwise the warning appears in everyone's local build log.
+
+The following example is escaped so that it doesn't run on this page:
+
+```markdown
+{{%/* todo */%}}
+Reminder about something to confirm, update, or add
+{{%/* /todo */%}}
+```
+
 ### Videos
 
 Mendix videos are hosted on Vidyard. For more information, see [the Videos section of the Style Guide](https://mendix.atlassian.net/wiki/spaces/RNDHB/pages/2510061889/Images+Icons+and+Videos#Videos).
@@ -347,6 +359,8 @@ For collapsible content, use the HTML `<details>` and `<summary>` tags:
 
 For footnotes, use Unicode superscript characters (¹²³ etc.) and `<small>` tags:
 
+{{< expandable-table >}}
+
 | Mendix Data Type | Edm Type | Attribute Value | Atom XML Representation |
 | --- | --- | --- | --- |
 | ID ¹| Edm.Int64 | 3940649673954387 | 3940649673954387 |
@@ -360,6 +374,8 @@ For footnotes, use Unicode superscript characters (¹²³ etc.) and `<small>` ta
 | Integer  | Edm.Int64 | 50 | 50 |
 | Long ¹ | Edm.Int64 | 3940649673954387 | 3940649673954387 |
 | String | Edm.String | John | John |
+
+{{< /expandable-table >}}
 
 <small>¹ When using Excel to import an OData source, long numbers may seem cut off. This is due to a restriction in the data type Microsoft uses. For more information, see [Last digits are changed to zeroes when you type long numbers in cells of Excel](https://support.microsoft.com/en-us/kb/269370).</small>
 
@@ -434,13 +450,19 @@ You do not have to increment numbers for ordered list items (Markdown takes care
 
 If you need to show status information in a table, icons might be clearer than words: 
 
+{{< expandable-table >}}
+
 | Action | Portfolio Manager | Contributor | Viewer |
 | --- | --- | --- | --- |
 | Invite users | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="alert-triangle-filled" color="yellow" >}} | {{< icon name="remove-circle-filled" color="red" >}} |
 
+{{< /expandable-table >}}
+
 #### Lists in Tables
 
 To include lists in tables, use `<ol><li>...</li></ol>` or `<ul><li>...</li></ul>` (depending on whether you want an ordered list or an unordered list). You can nest as many list items (`<li>...</li>`) as needed within the `<ol>` or `<ul>` tags. To start another row within a table cell, use the `<br/>` tag.
+
+{{< expandable-table >}}
 
 | Parameter   | Value                                                        |
 | ----------- | ------------------------------------------------------------ |
@@ -448,3 +470,5 @@ To include lists in tables, use `<ol><li>...</li></ol>` or `<ul><li>...</li></ul
 | API type    | Select `OpenAI`.<br/>For more information, see the ENUM_ApiType section. |
 | Endpoint    | This is the API endpoint (for example, `https://api.openai.com/v1`)   |
 | API key     | This is the access token to authorize your API call. <br />To get an API, follow these steps:<ol><li>Create an account and log in at [OpenAI](https://platform.openai.com/).</li><li> Go to the [API key page](https://platform.openai.com/account/api-keys) to create a new secret key. </li><li>Copy the API key and save this somewhere safe.</li></ol> |
+
+{{< /expandable-table >}}

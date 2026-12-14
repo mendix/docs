@@ -60,11 +60,15 @@ These steps describe how Teamcenter Connector 2606 works in a nutshell:
 
 Before working with Teamcenter Connector 2606, make sure your environment meets these requirements:
 
+{{< expandable-table >}}
+
 | Requirement | Supported versions |
 | --- | --- |
 | Mendix Studio Pro | 11.12.1 and above |
 | Teamcenter (self-hosted) | 2606, 2512, 2506, 2412 |
 | Teamcenter X | 2606, 2512, 2506 |
+
+{{< /expandable-table >}}
 
 ### Required Marketplace Modules
 

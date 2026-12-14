@@ -295,12 +295,16 @@ The **Documentation** pane displays the documentation for the currently selected
 
 All [tool choice types](/agents/agents-kit-1/reference-guide/commons/#enum-toolchoice) of GenAI Commons for the [Tools: Set Tool Choice](/agents/agents-kit-1/reference-guide/commons/#set-toolchoice) action are supported. For API mapping reference, see the table below:
 
+{{< expandable-table >}}
+
 | GenAI Commons (Mendix) | Amazon Bedrock                |
 | -----------------------| ----------------------------- |
 | auto                   | auto                          |                     
 | any                    | any                           |
 | none                   | tools removed from request    |
 | tool                   | tool                          |
+
+{{< /expandable-table >}}
 
 ## Implementing GenAI with the Showcase App
 

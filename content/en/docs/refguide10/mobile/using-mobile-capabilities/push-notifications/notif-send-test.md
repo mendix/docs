@@ -38,6 +38,8 @@ If you did not receive the message, check the application's logs to see if the m
 
 ## Troubleshooting Notification Issues {#troubleshoot}
 
+{{< expandable-table >}}
+
 | Issue | Cause | Solution |
 |-----|----|-----|
 | Sending a message causes a **SenderId mismatch** error or **403: Forbidden**. | Your native mobile app registered the device within your Mendix applications, but not with Firebase. | Follow the [Build Native App](/refguide10/mobile/using-mobile-capabilities/push-notifications/notif-implement-native/#build-native-app) section, and make sure you add the *google-services.json* file. |
@@ -48,3 +50,5 @@ If you did not receive the message, check the application's logs to see if the m
 | Registration fails on a PWA on iOS | To receive push notifications on iOS the app must be served over https and added to the home page | Deploy your app and add it to the home page via the Share button in Safari and try again |
 | Clicking on a push notification does not open the PWA | Push notifications for PWAs require a Web link to be set. | Make sure the Web link is set to a valid path of your application (for example "/") |
 | Application no longer starts after changing index.html | Firebase is not found | Ensure that the script tags that load Firebase are placed above the script tag that loads mxui.js |
+
+{{< /expandable-table >}}

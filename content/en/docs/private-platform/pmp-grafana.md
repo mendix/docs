@@ -35,12 +35,16 @@ To configure Grafana integration for your environment, make sure that you fulfil
 
 Install the monitoring components with Helm, using the official charts. The following components and versions have been tested with Private Mendix Platform:
 
+{{< expandable-table >}}
+
 | Component | Helm Chart | App version |
 | --- | --- | --- |
 | Grafana Alloy | `alloy-1.15.0` | `v1.21.3` |
 | Grafana | `grafana-11.6.1` and `grafana-14.4.0` | `12.4.3` and `13.3.0` |
 | Loki | `loki-21.0.0` | `3.7.9` |
 | Prometheus | `kube-prometheus-stack-92.18.0` | `v0.94.2` |
+
+{{< /expandable-table >}}
 
 ### Prometheus – Scraping Mendix App Pods
 
@@ -55,7 +59,29 @@ Prometheus supports [multiple ways](https://prometheus.io/docs/prometheus/latest
 
 To enable scraping annotations, perform the following steps:
 
-1. If you want to enable scraping for all environments in a namespace, add the following `runtimeDeploymentPodAnnotations` in the [Mendix App Deployment settings](/developerportal/deploy/private-cloud-cluster/#advanced-deployment-settings):
+1. Enable `runtimeMetricsConfiguration` in the [Mendix Operator configuration manifest](/developerportal/deploy/private-cloud-cluster/#advanced-deployment-settings) (for all environments in a namespace), or in the [Mendix app CR](/developerportal/deploy/private-cloud-operator/#edit-cr) (for a specific environment), as in the following example:
+
+    ```yaml
+    apiVersion: privatecloud.mendix.com/v1alpha1
+    kind: OperatorConfiguration
+        # …
+    spec:
+      runtimeMetricsConfiguration:
+        mode: native
+        interval: "PT1M"
+    ```
+
+    You can set the following metrics configuration values:
+
+    * `mode`- Metrics mode, either `native` or `compatibility`. The `native` mode is available for Mendix 9.7 and newer. Compatibility mode is removed in Mendix Operator v2.27.0.
+
+        For Operator versions older than 2.27.0 that were upgraded from older versions, the metrics mode in `OperatorConfiguration` is set to `compatibility` to maintain backward compatibility. For new installations with Operator 2.27.0 and later, the metrics mode in `OperatorConfiguration` is set to `native` by default, and the `m2ee-metrics` sidecar is disabled.
+
+        When you manually select `compatibility` mode for a specific environment (overriding the default mode from OperatorConfiguration), it becomes your responsibility to manually switch the environment back to `native` or `default` mode when needed. This is particularly important when upgrading to Operator version 2.27.0 or newer, as `compatibility` mode is no longer supported.
+
+    * `interval`- Interval between Prometheus scrapes specified in ISO 8601 duration format (for example, 'PT1M' would be an interval of one minute). This should be aligned with your Prometheus configuration. If left empty it defaults to 1 minute (matching the default Prometheus scrape interval). This attribute is only applicable when `mode` is `native`.
+
+2. If you want to enable scraping for all environments in a namespace, add the following `runtimeDeploymentPodAnnotations` in the [Mendix App Deployment settings](/developerportal/deploy/private-cloud-cluster/#advanced-deployment-settings):
 
     ```yaml
     apiVersion: privatecloud.mendix.com/v1alpha1
@@ -72,7 +98,7 @@ To enable scraping annotations, perform the following steps:
         prometheus.io/scrape: 'true'
     ```
 
-2. If you want to enable scraping only for a specific environment, open the environment's `MendixApp` CR [for editing](/developerportal/deploy/private-cloud-operator/#edit-cr) and add the following pod annotations:
+3. If you want to enable scraping only for a specific environment, open the environment's `MendixApp` CR [for editing](/developerportal/deploy/private-cloud-operator/#edit-cr) and add the following pod annotations:
     
     ```yaml
     apiVersion: privatecloud.mendix.com/v1alpha1
@@ -91,9 +117,9 @@ To enable scraping annotations, perform the following steps:
         prometheus.io/scrape: 'true'
     ```
 
-3. Save and apply the changes.
-4. Restart or redeploy the apps for the pod annotations to take effect.
-5. In the `kube-prometheus-stack` values, under `prometheus.prometheusSpec.additionalScrapeConfigs`, add a pod scrape job to Prometheus that keeps annotated pods and sets the namespace and pod labels:
+4. Save and apply the changes.
+5. Restart or redeploy the apps for the pod annotations to take effect.
+6. In the `kube-prometheus-stack` values, under `prometheus.prometheusSpec.additionalScrapeConfigs`, add a pod scrape job to Prometheus that keeps annotated pods and sets the namespace and pod labels:
 
     ```text
     - job_name: kubernetes-pods
@@ -263,6 +289,8 @@ glsa_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 Before configuring Private Mendix Platform, collect these details from your Grafana installation:
 
+{{< expandable-table >}}
+
 | Required Setting | Description | How to Find |
 | --- | --- | --- |
 | Grafana Host | URL where Grafana is accessible | Your ingress URL or service endpoint |
@@ -270,14 +298,20 @@ Before configuring Private Mendix Platform, collect these details from your Graf
 | Loki Name | Data source name for Loki | In Grafana, go to **Connections > Data Sources > Loki** |
 | Grafana API Key | Admin API token | Generated in [Generating a Grafana API Key](#grafana-api-key) |
 
+{{< /expandable-table >}}
+
 ### Default Names When Using Loki Stack
 
 If you installed using the Grafana Loki Stack Helm chart, the default data source names are as follows:
+
+{{< expandable-table >}}
 
 | Data Source | Default Name |
 | --- | --- |
 | Prometheus | `prometheus` |
 | Loki | `loki` |
+
+{{< /expandable-table >}}
 
 ## Configuring Private Mendix Platform
 
@@ -344,21 +378,31 @@ The following sections list the metrics and labels used by each graph.
 
 {{< figure src="/attachments/private-platform/pmp-grafana6.png" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Metric Name | Required Labels |
 | --- | --- |
 | `mx_runtime_stats_handler_requests_total` | `namespace`; `pod`; `name(name!="" or name="")` |
+
+{{< /expandable-table >}}
 
 ### User Accounts and Login Sessions
 
 {{< figure src="/attachments/private-platform/pmp-grafana7.png" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Metric Name | Required Labels |
 | --- | --- |
 | `mx_runtime_stats_sessions_named_users`; `mx_runtime_stats_sessions_named_user_sessions`; `mx_runtime_stats_sessions_anonymous_sessions` | `namespace`; `pod` |
 
+{{< /expandable-table >}}
+
 ### JVM Process Memory Usage
 
 {{< figure src="/attachments/private-platform/pmp-grafana8.png" class="no-border" >}}
+
+{{< expandable-table >}}
 
 | Metric Name | Required Labels |
 | --- | --- |
@@ -367,44 +411,66 @@ The following sections list the metrics and labels used by each graph.
 | `kube_pod_container_resource_limits` | `namespace`; `pod`; `container="mendix"`; `resource="memory"`; `unit="byte"` |
 | `container_memory_usage_bytes` | `namespace`; `pod`; `container="mendix"` |
 
+{{< /expandable-table >}}
+
 ### JVM heap contents
 
 {{< figure src="/attachments/private-platform/pmp-grafana9.png" class="no-border" >}}
+
+{{< expandable-table >}}
 
 | Metric Name | Required Labels |
 | --- | --- |
 | `jvm_memory_used_bytes`; `jvm_memory_committed_bytes`; `jvm_memory_max_bytes` | `namespace`; `pod`; `area=”heap”` |
 
+{{< /expandable-table >}}
+
 ### Threadpool for Handling External Requests
 
 {{< figure src="/attachments/private-platform/pmp-grafana10.png" class="no-border" >}}
+
+{{< expandable-table >}}
 
 | Metric Name | Required Labels |
 | --- | --- |
 | `jetty_threads_config_max`; `jetty_threads_config_min`; `jetty_threads_current`; `jetty_threads_idle`; `jetty_threads_busy`; `jetty_threads_jobs` | `namespace`; `pod` |
 
+{{< /expandable-table >}}
+
 ### Total Number of Threads
 
 {{< figure src="/attachments/private-platform/pmp-grafana11.png" class="no-border" >}}
+
+{{< expandable-table >}}
 
 | Metric Name | Required Labels |
 | --- | --- |
 | `container_threads` | `namespace`; `pod`; `container="mendix"` |
 | `jvm_threads_live_threads`; `jvm_threads_daemon_threads` | `namespace`; `pod` |
 
+{{< /expandable-table >}}
+
 ### Container CPU Usage
 
 {{< figure src="/attachments/private-platform/pmp-grafana12.png" class="no-border" >}}
+
+{{< expandable-table >}}
 
 | Metric Name | Required Labels |
 | --- | --- |
 | `container_cpu_usage_seconds_total` | `namespace`; `pod`; `container="mendix"` |
 | `kube_pod_container_resource_requests`; `kube_pod_container_resource_limits` | `namespace`; `pod`; `container="mendix"`; `resource="cpu"`; `unit="core"` |
 
+{{< /expandable-table >}}
+
 ### Network
 
 {{< figure src="/attachments/private-platform/pmp-grafana13.png" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Metric Name | Required Labels |
 | --- | --- |
 | `container_network_transmit_bytes_total`; `container_network_receive_bytes_total`; `jetty_connections_bytes_in_bytes_sum`; `jetty_connections_bytes_out_bytes_sum` | `namespace`; `pod` |
+
+{{< /expandable-table >}}

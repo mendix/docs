@@ -74,6 +74,8 @@ The data source determines which object will be shown in the data view. For more
 
 The data view supports the following types of data source: context, microflow, nanoflow, and listen to widget. 
 
+{{< expandable-table >}}
+
 | Data Source Type | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 |------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Context          | A data source that uses a context object which is already available, such as a page parameter, snippet parameter or the object of a surrounding data container. Page parameters are passed to the page from another document, such as an [Show Page action](/refguide/on-click-event/#show-page) in another page or a [Show Page activity](/refguide/show-page/) in a microflow or nanoflow. In the case of a snippet parameter the data will come from a [Snippet Call](/refguide/snippet-call/) in a [page](/refguide/page/), [layout](/refguide/layout/), or another [snippet](/refguide/snippet/). If the context object comes from a data container, you must specify an entity path that starts in the context object and follows one or more associations. For more information on the context source, see [Context Source](/refguide/context-source/). |
@@ -81,11 +83,15 @@ The data view supports the following types of data source: context, microflow, n
 | Nanoflow         | A data source that runs a selected nanoflow and displays a return value. For more information on the nanoflow source, see [Nanoflow Source](/refguide/nanoflow-source/).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Listen to widget | A data source that allows a data view to display detailed information on an object in the list widget on the same page. For more information on listen to widget source, see [Listen To Widget Source](/refguide/listen-to-grid-source/).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
+{{< /expandable-table >}}
+
 ### Editability Section {#editability}
 
 #### Editable {#editable}
 
 The editable property indicates whether the data view as a whole is editable or not.
+
+{{< expandable-table >}}
 
 | Value                       | Description                                                                                                                                                                 |
 |-----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -93,6 +99,8 @@ The editable property indicates whether the data view as a whole is editable or 
 | Inherited from snippet call | The editability of the data view is the same as the editability of the containing data container of the snippet call (the default value for data views inside a snippet).   |
 | Never                       | The data view is not editable; no widget inside the data view will be editable.                                                                                             |
 | Conditionally               | The value is editable if the specified condition satisfies the specified criteria (see below). It will be combined with the conditions of the containing data containers.   |
+
+{{< /expandable-table >}}
 
 ### Condition
 
@@ -112,10 +120,14 @@ The expression provided is evaluated in the browser. Currently it does not suppo
 
 This property determines how input elements are rendered if they are read-only. 
 
+{{< expandable-table >}}
+
 | Value               | Description                                                            |
 |---------------------|------------------------------------------------------------------------|
 | Control *(default)* | The widget is displayed but disabled, so the value cannot be modified. |
 | Text                | The widget is replaced by a textual representation of the value.       |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}Read-only style is not supported on native mobile pages.{{% /alert %}}
 

@@ -87,6 +87,8 @@ The name of the input parameter is case sensitive and can not be changed.
 
 The Register Deep Link nanoflow action will create a new Mendix object, split a URL, and set all the object attributes with their values. For example, the URL https://john.doe:secret@www.example.com:123/forum/questions/?tag=networking&order=newest#top has the following attributes and values:
 
+{{< expandable-table >}}
+
 | Attribute                                                   | Value                                                                                        |
 | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | href                                                        | https://john.doe:secret@www.example.com:123/forum/questions/?tag=networking&order=newest#top |
@@ -107,6 +109,8 @@ The Register Deep Link nanoflow action will create a new Mendix object, split a 
 | **Dynamically based on the number of query keys**           | |
 | tag                                                         | networking                                                                                   |
 | order                                                       | newest                                                                                       |
+
+{{< /expandable-table >}}
 
 ### Using Utilities in Your App
 

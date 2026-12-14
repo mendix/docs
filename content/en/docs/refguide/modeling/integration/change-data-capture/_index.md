@@ -70,7 +70,7 @@ The following runtime settings control connections to the Kafka broker:
 | `Kafka.Metadata.Cluster.Check.Enable` | Controls whether the Kafka client sends the cluster ID and node ID to the broker when it connects. Use this setting only with your own Kafka cluster (BYOK), and do not set it for Mendix Event Broker. Set it to `false` if your BYOK broker closes the connections that the app opens, for example, when you use Azure Event Hubs. | `true` | Studio Pro 11.18.0 |
 | `EventBroker.Space` | The Event Broker space in which the app is placed. This defines which other applications can exchange events with this app. | `local` | |
 
-{{% /expandable-table %}}
+{{< /expandable-table >}}
 
 In Mendix Cloud environments with Mendix Event Broker enabled, the platform manages broker connection credentials. For BYOK deployments, configure the settings above through [custom runtime settings](/refguide/custom-settings/) in your environment.
 
@@ -100,11 +100,15 @@ For local runs, keep the broker addresses in the **Kafka** tab and add the authe
 
 For example, for a broker configured for SASL/PLAIN over TLS, use the following authentication settings by replacing the example credentials with your broker credentials:
 
+{{< expandable-table >}}
+
 | Name | Example Value |
 | --- | --- |
 | `Kafka.Security.Protocol` | `SASL_SSL` |
 | `Kafka.Sasl.Mechanism` | `PLAIN` |
 | `Kafka.Sasl.Jaas.Config` | `org.apache.kafka.common.security.plain.PlainLoginModule required username="your-username" password="your-password";` |
+
+{{< /expandable-table >}}
 
 JAAS configuration can contain credentials. Do not share real credentials in screenshots or commit them to version control.
 
@@ -170,6 +174,8 @@ Because the forced snapshot runs at every startup, remove an entity from `EventB
 
 CDC events follow the [Debezium](https://debezium.io/) envelope format. Each event includes the following fields:
 
+{{< expandable-table >}}
+
 | Field | Description |
 |---|---|
 | `op` | The operation type: `c` for create, `u` for update, `d` for delete, and `r` for read/snapshot. |
@@ -178,8 +184,12 @@ CDC events follow the [Debezium](https://debezium.io/) envelope format. Each eve
 | `ts_ms`, `ts_us`, `ts_ns` | The time the event was produced, in milliseconds, microseconds, and nanoseconds since the Unix epoch. |
 | `source` | A block containing metadata about the origin of the change, such as the timestamp and Mendix version. See the `source` table below for more information. |
 
+{{< /expandable-table >}}
+
 The `source` block contains the following fields:
  
+{{< expandable-table >}}
+
 | Field | Description |
 |---|---|
 | `version` | The Mendix version that produced the event. |
@@ -194,6 +204,8 @@ The `source` block contains the following fields:
 | `userName` | *(Optional)* The user who made the change. This feature was introduced in Studio Pro 11.17.0. |
 | `userRoles` | *(Optional)* The roles of the user who made the change. This feature was introduced in Studio Pro 11.17.0. |
 
+{{< /expandable-table >}}
+
 Because the format is Debezium-compatible, BYOK consumers that already support Debezium (such as Kafka Connect sink connectors for databases or data warehouses) can consume CDC events without any message transformation.
 
 To parse CDC events, use the schema for the tracked entity in its AsyncAPI document, which describes each topic as an [AsyncAPI channel](/refguide/kafka-concepts/#asyncapi-channel). You can download the AsyncAPI document from the CDC service details page in the [Event Broker Manager](https://broker.mendix.com/).
@@ -204,6 +216,8 @@ For details on setting up a BYOK cluster with the Mendix Event Broker, see [Mend
 
 As of Studio Pro 11.16.0, CDC supports OpenTelemetry tracing. The runtime generates the following spans during CDC publishing and snapshot updates:
 
+{{< expandable-table >}}
+
 | Span | Description | Count Attribute |
 | --- | --- | --- |
 | `CDC publish change events` | Processes fetched event IDs in groups. The count is the number of IDs fetched for the poll. | `mx.cdc.producer.change_events.count` |
@@ -212,8 +226,9 @@ As of Studio Pro 11.16.0, CDC supports OpenTelemetry tracing. The runtime genera
 | `CDC publish Kafka records` | Submits the records from a group of CDC events to the Kafka producer if there are records to send. The count is the number of records to publish, measured before submission. | `mx.cdc.producer.records.count` |
 | `CDC update snapshot state` | Plans snapshots and updates snapshot state. The count is the number of entities planned for a snapshot. | `mx.cdc.producer.snapshot.entities.count` |
 
-Record creation and Kafka publishing are nested within the span for processing a group of CDC events. These spans are not generated for individual change events.
-Snapshot updating is a separate operation. Its entity count does not indicate how many snapshots completed.
+{{< /expandable-table >}}
+  
+Record creation and Kafka publishing are nested within the span for processing a group of CDC events. These spans are not generated for individual change events. Snapshot updating is a separate operation. Its entity count does not indicate how many snapshots completed.
 
 These spans are excluded when [Minimal Tracing Mode](/refguide/opentelemetry-in-runtime/#minimal-tracing-mode) is enabled.
 

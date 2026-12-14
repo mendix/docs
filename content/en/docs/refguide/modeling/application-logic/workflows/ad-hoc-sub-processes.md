@@ -29,7 +29,7 @@ Ad-hoc sub-processes are particularly useful in the following scenarios:
 
 * **All steps must always run** – If every branch must execute automatically and in parallel, use a parallel split instead.
 * **Work starts from an event at any point in the workflow** – If activities must be triggered by an event, such as a notification or a timer, for as long as the workflow runs, use an [event sub-process](/refguide/workflow-event-sub-processes/) instead.
-* **The workflow Engine selects the path** – If the workflow should follow one path based on a data condition, use a decision instead.
+* **The Workflow Engine selects the path** – If the workflow should follow one path based on a data condition, use a decision instead.
 * **Steps run in a fixed order** – If the order of execution is predetermined, a standard sequence flow is simpler and clearer.
 
 ### How Ad-Hoc Sub-Processes Work {#how-it-works}

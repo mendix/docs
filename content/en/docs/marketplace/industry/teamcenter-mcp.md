@@ -9,8 +9,10 @@ description_list: true
 
 ## Introduction
 
+Teamcenter is a virtual gateway to your company’s product information, connecting all who need to collaborate with product and process knowledge. Teamcenter enables you to digitally manage your product and manufacturing data in the context of the product life cycle. 
 
+Teamcenter exposes several of its tools via MCP. You can consume them using the Agents Kit's [MCP Client]().
 
 ## Read More
 
-For more information about Teamcenter, see [Teamcenter](/teamcenter/).
+Instead of MCP, you can also use the [Teamcenter Connector](/teamcenter-connector/).

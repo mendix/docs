@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the IR-03 control.
 
+{{< expandable-table >}}
+
 | Control ID | IR-03 |
 | --- | --- |
 | Control category | IR - Incident Response |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Operator, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 

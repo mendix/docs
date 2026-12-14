@@ -14,6 +14,8 @@ An XML schema is defined in an XML Schema Definition (XSD) file and can be impor
 
 Mendix derives the input/output formats for XML import/export and calling SOAP/XML web services by interpreting XML Schema Definition (XSD) files. When you import an XML schema (*.xsd*) or web service definition (*.wsdl*) using Mendix Studio Pro, you may get a dialog that contains warning messages about unsupported constructs. This is because at this time, Mendix does not support the entire XSD standard. The mapping in Mendix is based on entities and attributes, and some XSD constructs do not lend themselves easily for this format. The following table shows which XSD constructs are currently supported.
 
+{{< expandable-table >}}
+
 | XSD Construct | Is Supported |
 | --- | --- |
 | group | Yes |
@@ -26,6 +28,8 @@ Mendix derives the input/output formats for XML import/export and calling SOAP/X
 | any | No |
 | anyAttribute | No |
 | list | No |
+
+{{< /expandable-table >}}
 
 There are two kinds of XML mappings: import mapping, which translates XML data to Mendix objects, and export mapping, which does the opposite. Import mappings are used when importing XML files using the **Import XML** activity in microflows and for processing the response of a web service call. Export mappings are used for exporting XML files in microflows and for generating the XML for the request of a web service call.
 

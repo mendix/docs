@@ -51,10 +51,14 @@ Depending on your use case, your deployment environment, and the type of app tha
 
 Before you can use the AWS Authentication connector, you must first configure the required setting in AWS. Depending on the authentication type that you plan to use, you may need to prepare the following items:
 
+{{< expandable-table >}}
+
 | Item | Required for | Notes |
 | --- | --- | --- |
 | [IAM access key ID, secret access key](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey) | Static credentials, signature version 4 headers | |
 | [IAM Roles Anywhere](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html) | Temporary credentials, signature version 4 headers | When configuring IAM Roles Anywhere, you must provide a certificate that acts as a trust anchor. The same certificate is later used as the client certificate in the Mendix Portal. The certificate must use either RSA or EC as the algorithm. The type of the certificate must be PKCS12. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 To configure the above prerequisites, you must have an IAM user with specific permissions. Those permissions may vary depending on the connector with which you want to use AWS Authentication. In general, the user should have the minimum access required to perform the functions of the connector.
@@ -119,6 +123,8 @@ The client certificate that you added now shows as **Currently enabled**.
 2. Click **Environments**, and then click **Details** by the specific environment to open the [Environment Details](/developerportal/deploy/environments-details/#network-tab) page.
 3. In the **Model Options** tab, in the **Constants** section, select the constant from the table below and click **Edit**.
    
+   {{< expandable-table >}}
+
    | Parameter | Value |
    | --- | --- |
    | **AWSAuthentication.ClientCertificateID** | The **Client Certificate Pin** visible in the **Outgoing Certificates** section on the **Network** tab in the Mendix Cloud environment |
@@ -127,6 +133,8 @@ The client certificate that you added now shows as **Currently enabled**.
    | **AWSAuthentication.RoleARN** | [ARN](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS role that the connector should assume |
    | **AWSAuthentication.SessionName** | An identifier for the session |
    | **AWSAuthentication.TrustAnchorARN** | ARN of the trust anchor [created in IAM Roles Anywhere](#prerequisites) |
+
+   {{< /expandable-table >}}
 
    The image below shows an example:
 
@@ -224,6 +232,8 @@ You can view the domain model in the **App Explorer** in the **AWS Authenticatio
 
 * `SigV4Builder` - This entity contains the parameters required to sign the request. It has a one-to-one association with the `Credentials` entity, which contains the parameters corresponding to the [access key ID and secret access key](#prerequisites).
     
+    {{< expandable-table >}}
+
     | Name | Description |
     | --- | --- |
     | `ServiceName` | The service that you want to connect to, for example, S3 |
@@ -234,6 +244,8 @@ You can view the domain model in the **App Explorer** in the **AWS Authenticatio
     | `RequestBody` | The body of your request; signature version 4 headers require that the request body as part of the signing process, before you make the actual call. |
     | `EndpointURL` | The URL of the top-level domain. For many services that would be amazonaws.com. For Lambda this can also be `on.aws`. If not specified will default to `amazonaws.com`. |
     | `SubDomain` | Services use a sub-domain in their host. The sub-domain name varies by service; for example, for Amazon S3, it is the same as the service name, while for Lambda it is `lambda-url`. Leave empty if it is the same as the **ServiceName**. |
+
+    {{< /expandable-table >}}
     
 * `SigV4Parameter` - This entity contains the key-value pairs which you can use as REST headers, or as `QueryParameters`. The key-value pairs can be used to create the headers, for example, `Content-JSON`, or to define the contents of the query, for example, the `Action` parameter in EC2 calls.
 * `SigV4Headers` - This entity is the output of the GetSigV4Headers Java action. It is used to create request headers in the custom HTTP REST call which you make towards AWS.

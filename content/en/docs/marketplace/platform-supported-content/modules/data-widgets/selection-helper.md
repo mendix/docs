@@ -63,11 +63,15 @@ Here is an example of a **Selection Helper** widget with a custom style configur
 
 The Selection Helper automatically manages three distinct selection states:
 
+{{< expandable-table >}}
+
 | State | Checkbox Appearance  | Click Behavior            | Use Case                                  |
 | ----- | -------------------- | ------------------------- | ----------------------------------------- |
 | None  | Unchecked            | Selects all items on the current page | Starting state, no selections made        |
 | Some  | Indeterminate (dash) | Selects all items on the current page | Partial selection, complete the selection |
 | All   | Checked              | Deselects all items on the current page | Full selection, allow deselection         |
+
+{{< /expandable-table >}}
 
 ### Check Box Caption
 

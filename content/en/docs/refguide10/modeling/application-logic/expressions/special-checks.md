@@ -17,17 +17,25 @@ Checks if an object is empty.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value     | Type               |
 | --------- | ------------------ |
 | An object | Any type of object |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value    | Type    |
 | ---------- | ------- |
 | Returns whether the object is empty | Boolean |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -49,17 +57,25 @@ The same holds for when $object1 is a variable (such as Integer, String, etc).
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                            | Type               |
 | ------------------------------------------------ | ------------------ |
 | A member (attribute or association) of an object | Any type of member |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                   | Type    |
 | --------------------------------------- | ------- |
 | Returns whether the attribute is empty | Boolean |
+
+{{< /expandable-table >}}
 
 ### Examples
 
@@ -71,10 +87,14 @@ $object1/member1 = empty
 
 Assuming $object1 is a domain entity that has a member called 'member1', the table below shows the output:
 
+{{< expandable-table >}}
+
 |   | member1 has a value | member1 does not have a value |
 | --- | --- | --- |
 | $object1 has a value | false | true |
 | $object1 has no value | N/A | true |
+
+{{< /expandable-table >}}
 
 ## Checking Whether an Object Is New {#new}
 
@@ -84,17 +104,25 @@ Checks whether an object is new.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value     | Type               |
 | --------- | ------------------ |
 | An object | Any type of object |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type    |
 | ------------------------------------------------------------ | ------- |
 | The output depends on whether the object is new (created but not yet committed). Note this only holds when this function is called on a created object. When the object is retrieved from the database `isNew` will always be `false`. | Boolean |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -112,17 +140,25 @@ This function is available only in expressions for [conditional visibility or ed
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value     | Type               |
 | --------- | ------------------ |
 | An object | Any type of object |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type    |
 | ------------------------------------------------------------ | ------- |
 | Returns whether the changes done to the object [offline](/refguide10/offline-first/) have been synchronized to the runtime database. In web profiles without offline support, this always returns `true`. | Boolean |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -144,9 +180,13 @@ No input parameter is required for this check.
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type    |
 | ------------------------------------------------------------ | ------- |
 | Returns `true` when there is a [synchronization](/refguide10/synchronize/) process running, otherwise it returns `false`.| Boolean |
+
+{{< /expandable-table >}}
 
 ### Example
 

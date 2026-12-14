@@ -35,12 +35,16 @@ Double-click the demo user to open its properties:
 
 Demo user properties are described in the table below:
 
+{{< expandable-table >}}
+
 | Property   | Description                                                  |
 | ---------- | ------------------------------------------------------------ |
 | User name  | The name of the demo user. This name must be unique, and cannot be the same as the name of the [administrator user](/refguide9/administrator/). |
 | Password   | The password of the demo user is created automatically when the demo user is created. It cannot be changed, but you can click **Copy password to clipboard**, for example, to share the credentials of a demo user with someone else. |
 | Entity     | The entity of the demo user. This entity must be the System.User entity or a specialization of it. |
 | User roles | A user role of the demo user. Each demo user must have one or more roles. |
+
+{{< /expandable-table >}}
 
 ## Testing Your App via Demo Users {#test-your-app}
 

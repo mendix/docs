@@ -15,11 +15,15 @@ You can also deploy apps without a license to another public or private cloud of
 
 Unlicensed apps, running outside Mendix Cloud, have some restrictions. These restrictions are listed in the table below.
 
+{{< expandable-table >}}
+
 | Feature | Unlicensed App | Licensed App |
 | --- | --- | --- |
 | **Number of Concurrent Users** | 6 | Depends on your pricing plan.¹ ² |
 | **Time limitation** | Runtime stops after 2-4 hours (randomly chosen) regardless of user activity.³ | Does not have a time limitation. |
 | **Number of Named Users** | No limit | Depends on your pricing plan.¹ |
+
+{{< /expandable-table >}}
 
 ¹ More information on the capabilities of different license options is available on [Mendix Platform Pricing](https://www.mendix.com/pricing).
 

@@ -305,6 +305,8 @@ For compliance or audit requirements, you can configure the following:
 
 Be aware of the following Azure platform limits when configuring Data Export Rules.
 
+{{< expandable-table >}}
+
 | Limit | Value | Description |
 | --- | --- | --- |
 | Maximum rules per workspace | 10 | You can create up to 10 active Data Export Rules on a single Log Analytics Workspace |
@@ -314,6 +316,8 @@ Be aware of the following Azure platform limits when configuring Data Export Rul
 | Provisioning delay | approx. 30 minutes | Allow approximately 30 minutes after creating a rule before logs begin flowing |
 | Export scope | Full table | Data Export Rules export the entire table (no filtering). Use Azure Monitor query-time filtering if needed |
 | Cross-tenant support | Not supported (v1) | Exporting to Event Hubs in a different Azure tenant is not supported in this version |
+
+{{< /expandable-table >}}
 
 ## Troubleshooting
 

@@ -25,17 +25,25 @@ The following changes in behavior have been noticed when migrating from Java ver
 
 #### Dutch, Belgium (nl_BE)
 
+{{< expandable-table >}}
+
 | Microflow expression                            | Output under Java 11 | Output under Java 17 |
 | ----------------------------------------------- | -------------------- | -------------------- |
 | `formatDate(dateTime(2006, 5, 4))`              | 4/05/06              | 4/05/2006            |
 | `formatDateTime(dateTime(2006, 5, 4, 3, 2, 1))` | 4/05/06 03:02        | 4/05/2006 03:02      |
 
+{{< /expandable-table >}}
+
 #### Dutch, Netherlands (nl_NL)
+
+{{< expandable-table >}}
 
 | Microflow expression                            | Output under Java 11 | Output under Java 17 |
 | ----------------------------------------------- | -------------------- | -------------------- |
 | `formatDate(dateTime(2006, 5, 4))`              | 04-05-06             | 04-05-2006           |
 | `formatDateTime(dateTime(2006, 5, 4, 3, 2, 1))` | 04-05-06 03:02       | 04-05-2006 03:02     |
+
+{{< /expandable-table >}}
 
 ## From Java 11 or 17 to 21
 
@@ -61,18 +69,26 @@ Java version 25 uses version 47 of the [Unicode CLDR](https://cldr.unicode.org/)
 
 A comma is now included between the date and the time for these locales.
 
+{{< expandable-table >}}
+
 | Locale | Output under Java 21 | Output under Java 25 |
 | ------ | -------------------- | -------------------- |
 | nl_BE  | 29/02/2020 00:00     | 29/02/2020, 00:00    |
 | nl_NL  | 15-10-2005 11:22     | 15-10-2005, 11:22    |
 
+{{< /expandable-table >}}
+
 #### Thai, Thailand (th_TH)
 
 The comma between the date and the time, and the `น.` suffix after the time, are no longer present for this locale.
 
+{{< expandable-table >}}
+
 | Output under Java 21 | Output under Java 25 |
 | -------------------- | -------------------- |
 | 29/2/2543, 13:40 น.  | 29/2/2543 13:40      |
+
+{{< /expandable-table >}}
 
 ### Changes in First Day of the Week {#first-day-of-week-25}
 

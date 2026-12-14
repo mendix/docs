@@ -179,6 +179,8 @@ Every end-user that is known in **Admin** module also needs to be known in the O
 1. Add the **OpenIDConnectProvider.ASU_Start_All** microflow as an [After Startup](/refguide/runtime-tab/#after-startup) microflow.
 1. Finally, ensure that your app has the following Administration navigation items:
 
+    {{< expandable-table >}}
+
     | Caption | Action | User Roles |
     | --- | --- | --- |
     | Accounts | Open page 'OpenIDConnectProvider.AccountDetail_Overview' | Administrator |
@@ -188,6 +190,8 @@ Every end-user that is known in **Admin** module also needs to be known in the O
     | My Account | Call microflow 'Administration.ManageMyAccount' | User |
     | OpenID Connect | Open page 'OpenIDConnectProvider.OpenIDConnect_Dashboard' | Administrator |
     | Mx Objects | Open page 'MxModelReflection.MxObjects_Overview' | Administrator |
+
+    {{< /expandable-table >}}
 
 ### Configure OIDC Provider
 
@@ -442,9 +446,13 @@ However, if you want the Provider app to act as an IAM broker, you need to redir
 2. When you use the OIDC SSO as local SSO module in the provider application, set the **LoginLocation** value as `oauth/v2/login?cont=`.
 3. When you deployed your application on Mendix Cloud and linked to a licensed node, set the below values in the **Custom Runtime Settings**.
 
+{{< expandable-table >}}
+
 | Setting type | Current value | New value |
 | --- | --- | --- |
 | com.mendix.core.SameSiteCookies | LAX | LAX |
+
+{{< /expandable-table >}}
 
 ## Configuring an OIDC Client
 
@@ -577,9 +585,13 @@ To ensure the cookie is properly set, the runtime setting `com.mendix.core.SameS
 
 When the OIDC Provider app is acting as an IAM broker, set the below values in the **Custom Runtime Settings** once you have deployed your application on Mendix Cloud and linked it to a licensed node.
 
+{{< expandable-table >}}
+
 | Setting type | Current value | New value |
 | --- | --- | --- |
 | com.mendix.core.SameSiteCookies | LAX | LAX |
+
+{{< /expandable-table >}}
 
 ### On-premise Deployment and IIS
 

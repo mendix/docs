@@ -167,7 +167,9 @@ body {
     // Highlighted code.
     .highlight {
         @extend .card;
+        background-color: $color-surface-panel;
         border: 1px solid $color-border-default;
+        border-radius: .25rem;
 
         display: block;
         pre {
@@ -190,8 +192,11 @@ body {
     pre {
         line-height: 1.25; // NK - added to match code text
         font-size: $font-size-base; // NK - added to match code text
-        border: 1px solid $color-border-default;
+        background-color: light-dark($main-brand-white, $main-deep-blue-800);
+        border: 1px solid light-dark($main-deep-blue-400, $main-deep-blue-600);
+        border-radius: .25rem;
         > code {
+            color: light-dark($main-deep-blue-900, $main-brand-white);
             padding: .0rem;
         }
     }
@@ -384,13 +389,13 @@ div.date-format{
     }
   }
 
-// Dark mode: lighter gray for the last modified date and the current breadcrumb item
-.theme-dark .date-format.text-muted {
-    color: $main-deep-blue-300 !important; // Overrides Bootstrap's .text-muted utility, which uses !important
+// Last modified date and current breadcrumb item
+.date-format.text-muted {
+    color: $color-text-secondary !important; // Overrides Bootstrap's .text-muted utility, which uses !important
 }
 
-.theme-dark .td-breadcrumbs .breadcrumb-item.active {
-    color: $main-deep-blue-300;
+.td-breadcrumbs .breadcrumb-item.active {
+    color: $color-text-secondary;
 }
 
 // Images
@@ -722,6 +727,18 @@ img {
 }
 
 //tabbed-pane.scss
+.td-content .nav-tabs {
+    --bs-nav-link-disabled-color: #{$color-text-secondary};
+}
+
+.theme-dark .td-content .nav-tabs {
+    --bs-nav-link-color: #{$color-link};
+    --bs-nav-link-hover-color: #{$color-link};
+    --bs-nav-tabs-link-active-color: #{$main-brand-white};
+    --bs-nav-tabs-link-active-bg: #{$main-deep-blue-800};
+    --bs-nav-tabs-link-active-border-color: #{$color-link} #{$color-link} var(--bs-nav-tabs-link-active-bg);
+}
+
 .tab-content {
     .tab-pane {
         .highlight{
@@ -789,12 +806,6 @@ img {
 
    .footer .container {
     text-align: center;
-}
-
-
-
-.badge-restapi {
-    background-color: $color-link;
 }
 
 // Swagger styling
@@ -1002,6 +1013,12 @@ body.expandable-table-open {
             align-items: center;
             gap: 0.4rem;
             font-size: 0.875rem;
+            color: $color-link;
+
+            &:hover {
+                background: $color-surface-subtle;
+                border-color: $color-link;
+            }
 
             &:focus {
                 outline: 2px solid $color-link;

@@ -29,7 +29,7 @@
 }
 
 .badge-mts {
-    background-color: light-dark($info-8, $main-interactive-blue-600);
+    background-color: light-dark($data-purple-700, $data-purple-500);
     color: light-dark($main-brand-white, $main-deep-blue-900);
 
 }
@@ -63,4 +63,8 @@
 
 .badge-11-12 {
     background-color: $info-8;
+}
+
+.badge-restapi {
+    background-color:light-dark($color-link, $info-8);
 }

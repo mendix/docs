@@ -68,7 +68,7 @@ $color-theme-light: (
   "surface-panel": $white,
   "surface-feedback": $main-brand-interactive-coral,
   "surface-feedback-hover": $data-turquoise-400,
-  "surface-inline-code": rgba($info-7, 0.09),
+  "surface-inline-code": rgba($info-7, 0.1),
   "text-primary": $primary,
   "text-secondary": $main-deep-blue-650,
   "text-inverse": $white,
@@ -78,7 +78,7 @@ $color-theme-light: (
   "accent": $main-brand-light-petrol,
   "link": $info-7,
   "link-hover": $info-9,
-  "link-visited": $main-deep-blue-900,
+  "link-visited": $main-interactive-blue-800,
 );
 
 $color-theme-dark: (

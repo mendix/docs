@@ -9,20 +9,29 @@
 }
 
 .badge-draft {
-    background-color: $warning-9;
-  }
+    background-color: light-dark($main-sand-500, $main-deep-blue-600);
+    color: light-dark($main-deep-blue-900, $main-brand-white);
+}
 
 .badge-beta {
-    color: $color-text-primary;
-    background-color: $color-surface-subtle;
+    color: $main-brand-white;
+    background-color: $main-deep-blue-650;
+}
+
+.theme-dark .badge-beta {
+    color: $main-deep-blue-900;
+    background-color: $main-deep-blue-500;
 }
 
 .badge-lts {
-    background-color: $success-9;
+    background-color: light-dark($main-brand-petrol, $main-brand-light-petrol);
+    color: light-dark($main-brand-white, $main-deep-blue-900);
 }
 
 .badge-mts {
-    background-color: $info-8;
+    background-color: light-dark($info-8, $main-interactive-blue-600);
+    color: light-dark($main-brand-white, $main-deep-blue-900);
+
 }
 
 .badge-deprecated {

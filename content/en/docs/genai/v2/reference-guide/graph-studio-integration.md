@@ -147,3 +147,4 @@ Follow these recommendations to keep the integration secure:
 * [Agent Editor](/agents/agents-kit-2/reference-guide/agent-editor/)
 * [MCP Client](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-client/)
 * [Maia Agent Skills](/refguide/maia-agent-skills/)
+* [Integrating Mendix with RapidMiner Graph Studio](/refguide/graph-studio/) – Use graph data in your app without agents

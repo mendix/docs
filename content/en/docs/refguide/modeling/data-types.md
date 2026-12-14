@@ -35,6 +35,12 @@ If you want to change data from one type to another (for example, to display a n
 
 An exception is converting an Integer/Long to a Decimal, where conversion is done implicitly if you provide an Integer/Long where a Decimal is expected.
 
+### Empty Boolean Values {#empty-boolean}
+
+A Boolean is normally `true` or `false`. However, when you read a Boolean attribute of an empty object, the result is empty. For example, `$Customer/Membership` is empty when `$Customer` is empty.
+
+Comparisons with an empty Boolean still work: `$Customer/Membership = true` and `$Customer/Membership = false` both result in `false`. If you use the empty value directly, for example as the expression of a [decision](/refguide/decision/#boolean-result), the microflow fails with an error. To avoid this, check that the object is not empty before you read the attribute.
+
 ## Configurable Decimal Scale {#configurable-decimal-scale}
 
 {{% alert color="info" %}}

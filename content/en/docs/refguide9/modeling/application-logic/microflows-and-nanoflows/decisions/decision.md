@@ -53,9 +53,13 @@ The **Expression** section is shown in the decision properties pane if the [Deci
 
 The expression should result in a Boolean or an [enumeration](/refguide9/enumerations/). 
 
-### Boolean Result
+### Boolean Result {#boolean-result}
 
 For an expression resulting in a Boolean, two flows are possible: **true** and **false**. For example, you can use an expression resulting in a Boolean to decide if a customer can get a discount by checking their membership status. The expression in this example is `$Customer/Membership`.
+
+{{% alert color="warning" %}}
+If `$Customer` is empty, `$Customer/Membership` is also empty instead of `true` or `false`. A decision has no flow for an empty Boolean, so the microflow fails with an error. To avoid this, check that the object is not empty before the decision, for example with a decision that has the expression `$Customer != empty`. For more information, see [Empty Boolean Values](/refguide9/data-types/#empty-boolean) in *Data Types*.
+{{% /alert %}}
 
 {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/decisions/decision/decision-boolean.png" width="500" class="no-border" >}}
 

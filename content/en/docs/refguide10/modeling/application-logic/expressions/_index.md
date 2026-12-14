@@ -36,24 +36,24 @@ if $package/weight < 1.00 then 0.00 else 5.00
 ```
 
 {{% alert color="warning" %}}
-When an object is empty, accessing an attribute is considered invalid. If part of an expression is invalid, it will cause an exception and the result will return `false`. The object's attribute cannot be accessed and the expression cannot be evaluated. This can be crucial when evaluating multiple statements within an expression. See the examples below for more information.
+In a microflow, when an object is empty, reading one of its attributes results in empty. You can compare an empty value with `=` and `!=`, for example `$emptyObject/attribute = empty` results in `true`. Most other uses of an empty value cause an error, for example comparing it with `<` or `>`, using it in arithmetic, or using it as a condition in `and`, `or`, or `if`. This can be crucial when evaluating multiple statements within an expression. See the examples below for more information.
 {{% /alert %}}
 
 Evaluating the expression:
 
 ```java
-$emptyObject/attribute != $validObject/attribute or $emptyObject = empty
+$emptyObject/attribute > $validObject/attribute or $emptyObject = empty
 ```
 
-will always return `false`, as long as `emptyObject` is empty. The second part of the statement never gets evaluated.
+fails with an error as long as `emptyObject` is empty, because an empty value cannot be compared with `>`. The second part of the statement never gets evaluated.
 
-To have both checks evaluated, the order of statements needs to be reversed:
+To avoid the error, the order of statements needs to be reversed:
 
 ```java
-$emptyObject = empty or $emptyObject/attribute != $validObject/attribute
+$emptyObject = empty or $emptyObject/attribute > $validObject/attribute
 ```
 
-This way the first statement gets evaluated.
+This way the first statement gets evaluated, and the second statement is only evaluated when `emptyObject` is not empty.
 
 ### Regular Expressions
 

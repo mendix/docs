@@ -1,13 +1,251 @@
 ---
 title: "Agent Registry"
 url: /agents/agent-registry/
-description: "[description]"
+description: "Presents an overview of the Mendix Agent Registry, where you can register, discover, and assign ownership to AI agents and MCP servers across your company."
 weight: 70
 beta: true
 ---
 
 {{% alert color="info" %}}
-This feature is in Private Beta. For more information, refer to [Release Status](/releasenotes/release-status/).
+The Agent Registry is currently in private beta for a limited group of customers, and is available for customers on Mendix Public Cloud. If you want early access, tell us about your use case on the [Agent Registry interest page](https://agent-registry.home.mendix.com/index.html).
 {{% /alert %}}
 
 ## Introduction
+The Agent Registry gives you one place to see every agent and MCP server across your company, and who is accountable for each. Agents built with Mendix are registered automatically when they are deployed. Agents and MCP servers built on other platforms can be registered manually, so that they can be discovered and reused later.
+
+Visibility is the first step toward governing, securing, and monitoring agents at scale. With the Agent Registry you can do the following:
+
+* See which agents and MCP servers exist in your company, where they run, and what they are for
+* Know who is accountable for each asset, and spot assets that have no owner yet
+* Discover registered MCP servers in Studio Pro and add them to your app without looking up connection details
+
+This document describes how to set up the Agent Registry, how to register assets, how ownership works, and what each role can do.
+
+## Prerequisites {#prerequisites}
+
+Before you start, make sure you have the following:
+
+* Studio Pro 11.12.5 or higher
+* The [Agent Editor extension](https://marketplace.mendix.com/) version 2.7.0 or higher, and all its dependencies in a compatible version. To verify this, in Studio Pro, go to **Extensions** > **Agent Editor** > **Compatibility**.
+* Access to the Agent Registry for your company
+
+    Companies without access to the registry only see a questionnaire to request access.
+
+* A personal access token (PAT) with the following scopes, which you can generate in your Mendix developer settings:
+
+    * `mx:agent-registry:write` – Used to register assets in the Agent Registry. You need this token when you deploy to the cloud and want assets to be registered automatically.
+    * `mx:agent-registry:read` – Used to fetch the registered agents and MCP servers and display them in Studio Pro.
+
+If you have not used the Agent Editor before, follow the first-time setup steps and create your first agent or published MCP service document. The **Onboarding** tab in **Extensions** > **Agent Editor** > **Onboarding** links to relevant documentation and Academy content.
+
+## Key Concepts {#key-concepts}
+
+| Term | Description |
+| --- | --- |
+| Agent | An agent reasons, plans, and takes actions to complete a task. |
+| MCP Server | A service that exposes tools and data that agents can discover and call. |
+| Technical Owner | The person accountable for how the agent is built and maintained. |
+| Business Owner | The person accountable for what the agent does and the outcomes it drives. |
+| Unassigned | An asset that is registered without a Business Owner. It is not yet eligible for company-wide use. |
+| Assigned | An asset for which the Business Owner has accepted the ownership and provided the business context. |
+| Archived | An asset that is no longer in use. Archived assets are shown on the **Archived** tab. |
+
+## Registering Assets {#registering}
+
+You can register assets automatically or manually. When you register an asset manually, you become its Technical Owner. When an asset is registered automatically, the technical contact of the app becomes its Technical Owner. In both cases, the asset appears in the registry with the status **Unassigned**.
+
+### Registering Agents Built in Studio Pro {#automatic}
+
+Agents and published MCP services that you build in Studio Pro as documents can be registered automatically when the app starts.
+
+To register them, perform the following steps:
+
+1. Build your agent or published MCP service in Studio Pro as documents.
+2. Deploy the app to a cloud node.
+3. On the **Configure Environment** tab, set the following constants:
+
+    * `AgentRegistry.PAT_Write` – Enter the PAT with the `mx:agent-registry:write` scope.
+    * `AgentRegistry.EnableRegistration` – Set this to `true` to register the assets on app startup.
+    * `AgentRegistry.Endpoint` – Keep the default value. Do not change it.
+
+4. Start the app. The agents and published MCP services in the app are registered automatically.
+5. Open the Agent Registry. Your assets appear in the overview with the status **Unassigned**.
+
+The following details are captured automatically:
+
+| Field | Example |
+| --- | --- |
+| Asset Name | `ModuleName.AgentName` |
+| Asset Type | Agent or MCP |
+| Agent Type | Chat or Task |
+| Application | The Mendix app the asset belongs to |
+| Environment | The environment the asset was deployed to, such as Production |
+| Endpoint | The endpoint URL (only for MCP servers) |
+| Platform | Mendix |
+| Integration Type | MCP |
+| Technical Owner | The technical contact of the app |
+
+You need to fill in the following details manually:
+
+| Field | Who fills it in |
+| --- | --- |
+| Business Owner | The Technical Owner nominates a Business Owner, and the Business Owner accepts. |
+| Business Context | The Business Owner |
+
+{{% alert color="info" %}}
+To be selected as a Business Owner, a person must have signed in to the app at least once.
+{{% /alert %}}
+
+### Registering External Agents and MCP Servers {#manual}
+
+You can register agents and MCP servers that are built outside of Mendix, for example on AWS, Snowflake, or other platforms.
+
+To register an external asset, perform the following steps:
+
+1. Open the Agent Registry and click **Register Asset** in the top right.
+2. Select the asset type: **Agent** or **MCP Server**.
+3. Fill in the required fields and confirm.
+
+The asset appears in the overview. If you did not nominate a Business Owner, the status is **Unassigned**. If you did, the Business Owner receives a task to review and approve the asset. 
+
+## Assigning Ownership {#ownership}
+
+Agents that run without a declared owner create invisible risk. Nobody knows what they do, who to contact when something goes wrong, or whether they should still be running. Assigning ownership turns an anonymous piece of software into an accountable asset.
+
+* The **Technical Owner** makes sure the agent is built and maintained correctly.
+* The **Business Owner** makes sure the agent continues to serve a real purpose, and is responsible for the outcomes it drives.
+
+### Technical Owner {#technical-owner}
+
+The Technical Owner is set automatically at registration. For assets registered from a Mendix app, this is the technical contact of the app. For manually registered assets, this is the person who registers the asset.
+
+### Business Owner {#business-owner}
+
+A Business Owner is nominated and then claims the asset. The nomination can be done in the following ways:
+
+* The Technical Owner nominates a Business Owner during registration.
+* The Technical Owner opens the asset, goes to **Business Details**, and clicks **Assign Owner** next to **Business Owner**. This is possible as long as the asset has no Business Owner and no pending nomination.
+* A Mendix Admin assigns a Business Owner to any asset of the company, using the same option or in Control Center.
+
+You can nominate yourself.
+
+After the nomination, the nominee receives a notification and a task on the **My Tasks** page. To claim the asset, the nominee performs the following steps:
+
+1. Open the asset and click **Review and Approve**.
+2. Write the **Business Context**, which explains what the asset is used for.
+3. Approve the asset.
+
+The asset now has the status **Assigned**, and the Technical Owner is notified.
+
+{{% alert color="info" %}}
+Only the nominee can claim an asset. A Technical Owner can claim an asset only if they nominated themselves.
+{{% /alert %}}
+
+Assets without a Business Owner are flagged as needing attention, so gaps are easy to spot and close.
+
+### Reassigning Ownership {#reassign}
+
+The Business Owner can nominate someone else. A Technical Owner can reassign the owner only while nobody has claimed the asset. A Mendix Admin can reassign the owner of any asset in the company.
+
+## Exploring the Registry {#explore}
+
+Every user in your company can find the Agent Registry item in the platform navigation. If your company has access to the registry, clicking it opens the registry. If not, you land on the interest page, where you can tell us about your use case to request access.
+
+### Overview {#overview}
+
+The overview shows the non-archived assets of your company as cards. You can refine the list using the following options:
+
+* **Type** – Show agents, MCP servers, or both.
+* **Assigned to me** – Show only the assets that you own.
+* **Search** – Search by free text.
+
+The **Archived** tab shows the assets that have been archived.
+
+### Asset Details {#details}
+
+Click an asset to open its details page. The following details are displayed:
+
+* **Name** and **Description**
+* **Type** and **Status**
+* **Location** and **Environment**
+* **Technical Contact**
+* **Platform**
+* **Endpoint** (only for MCP servers)
+* **Business Owner** and **Business Context**
+
+An asset that has not been claimed yet can be opened by its link.
+
+### My Tasks {#my-tasks}
+
+The **My Tasks** page shows the tasks that are waiting for you:
+
+* As a Technical Owner, you see your assets that have not been claimed yet.
+* As a nominated Business Owner, you see the assets that were nominated to you.
+
+### Editing and Archiving Assets {#edit-archive}
+
+From the details page, you can edit and archive assets:
+
+* **Edit** – Technical Owners and Mendix Admins can edit the metadata of manually registered assets. Business Owners and Mendix Admins can edit the Business Context.
+* **Archive** – Technical Owners, Business Owners, and Mendix Admins can archive an asset that is no longer used. The asset moves to the **Archived** tab.
+
+{{% alert color="info" %}}
+Metadata of assets that were registered automatically from a Mendix app is captured at registration, and cannot be edited manually.
+{{% /alert %}}
+
+## Roles and Permissions {#roles}
+
+This table breaks down what each role can do in the Agent Registry:
+
+{{< expandable-table >}}
+
+| Action | User | Technical Owner | Business Owner | Mendix Admin |
+| --- | --- | --- | --- | --- |
+| Browse the overview and open asset details of your company | ✔ | ✔ | ✔ | ✔ |
+| Register an agent or MCP server | ✔ | ✔ | ✘ | ✘ |
+| Nominate a Business Owner | ✘ | ✔ (only while the asset has no owner and no nomination) | ✘ | ✔ (any asset of the company) |
+| Claim an asset | ✘ | Only if nominated | ✔ (as nominee) | Only if nominated |
+| Edit asset metadata (manually registered assets) | ✘ | ✔ | ✘ | ✔ |
+| Edit Business Context | ✘ | ✘ | ✔ | ✔ |
+| Reassign the owner | ✘ | Only while nobody has claimed the asset | ✔ (nominate someone else) | ✔ (any asset of the company) |
+| Archive an asset | ✘ | ✔ | ✔ | ✔ |
+| Receive a notification | ✘ | When the nominee approves | When nominated or reassigned | ✘ |
+
+{{< /expandable-table >}}
+
+{{% alert color="info" %}}
+A user becomes the Technical Owner of an asset by registering it, or by being the technical contact the asset was registered under.
+{{% /alert %}}
+
+Mendix Admins only see and manage the assets of their own company. Platform administrators manage companies and users, and are not covered by this table.
+
+## Discovering Assets in Studio Pro {#studio-pro}
+
+You can see the agents and MCP servers that are registered in your company directly in Studio Pro.
+
+To enable and use this, perform the following steps:
+
+1. In Studio Pro, go to **App** > **Show App Directory in Explorer**.
+2. If it does not exist yet, create a folder called `agenteditor`.
+3. In that folder, create a text file called `featureFlags.env`.
+4. Open the file in a text editor, add `enableAgentRegistry = true`, and save the file.
+5. Restart Studio Pro.
+6. Make sure that the constant `AgentRegistry.PAT_Read` has a value. Enter the PAT with the `mx:agent-registry:read` scope that you generated in [Prerequisites](#prerequisites).
+7. Go to **Extensions** > **Agent Editor** > **Agent Registry**.
+
+A side pane opens with the registered agents and MCP servers of your company. When you find the MCP server that you need, add it to your app directly, without looking up connection details.
+
+{{% alert color="info" %}}
+Only MCP servers can be added to a project from the side pane. Agents are view-only.
+{{% /alert %}}
+
+## Limitations {#limitations}
+
+* Only agents and published MCP services that were created as documents with the Agent Editor extension are registered automatically. Agents that are created at runtime, and MCP servers that are created with toolbox actions, are not captured automatically. Register these manually.
+* Only MCP servers can be added to a project from the Agent Registry side pane in Studio Pro. Agents are view-only.
+* The Agent Registry is available for customers on Mendix Public Cloud only.
+
+
+## Feedback {#feedback}
+
+To share feedback, use the feedback widget in the Agent Registry app.

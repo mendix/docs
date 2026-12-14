@@ -64,8 +64,8 @@ Ad-hoc sub-processes are disabled by default. To enable them, do the following:
 
 When the option is disabled and your model already contains ad-hoc sub-process elements, Studio Pro reports consistency errors:
 
-* On an ad-hoc sub-process element: "The ad-hoc sub-process is a beta feature that is disabled. Enable it in Preferences > New features, or remove this ad-hoc sub-process."
-* On an **Activate ad-hoc sub-process activity** action: "The ad-hoc sub-process is a beta feature that is disabled. Enable it in Preferences > New features, or remove this 'Activate ad-hoc sub-process activity' action."
+* On an ad-hoc sub-process element: *The ad-hoc sub-process is a beta feature that is disabled. Enable it in Preferences > New features, or remove this ad-hoc sub-process.*
+* On an **Activate ad-hoc sub-process activity** action: *The ad-hoc sub-process is a beta feature that is disabled. Enable it in Preferences > New features, or remove this 'Activate ad-hoc sub-process activity' action.*
 
 ### Adding an Ad-Hoc Sub-Process {#add-ad-hoc-sub-process}
 
@@ -74,11 +74,11 @@ To add an ad-hoc sub-process to a workflow, do one of the following:
 * Select **Ad-hoc sub-process** from the **Sub-processes** section in the workflow **Toolbox** and drag it onto the canvas.
 * Click the **+** button on the canvas and select **Ad-hoc sub-process** from the context menu.
 
-The **Ad-hoc sub-process** element appears in the **Toolbox** and the **+** menu only when the beta feature is [enabled](#enable).
+{{% alert color="info" %}}
+The **Ad-hoc sub-process** element in the **Toolbox** and the **+** button in the context menu only appear when the beta feature is [enabled](#enable).
+{{% /alert %}}
 
-{{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/toolbox-drag-and-drop.png" alt="Toolbox showing the Ad-hoc sub-process element in the Sub-processes section" >}}
-
-You can place an ad-hoc sub-process anywhere in a workflow, except inside another ad-hoc sub-process. For example:
+You can place an ad-hoc sub-process anywhere in a workflow, except inside another ad-hoc sub-process. For example, you can put an ad-hoc sub-process on the following paths:
 
 * The main process path
 * An event sub-process path
@@ -96,17 +96,17 @@ A flow is removed automatically when it no longer contains any activities, or wh
 #### Restrictions {#restrictions}
 
 {{% alert color="warning" %}}
-In this beta release, boundary events are not supported on the ad-hoc sub-process or on activities inside it.
+Boundary events are currently not supported on the ad-hoc sub-process or on activities inside it.
 {{% /alert %}}
 
-Studio Pro prevents changes that break the following rules, or shows a consistency error:
+Studio Pro either prevents changes that break the following rules or shows a consistency error:
 
 * An ad-hoc sub-process cannot contain another ad-hoc sub-process, an [event sub-process](/refguide/workflow-event-sub-processes/), or an [end event](/refguide/end-event-in-workflows/).
 * A flow cannot start with a **Jump** activity.
 * A flow cannot end with a **Jump** activity or with an activity that has multiple outcomes.
 * An outcome can end with a **Jump** activity, as long as at least one other outcome continues to another activity.
 
-The following example is supported: two of the three outcomes of the user task end with a **Jump** activity, and the third outcome continues to the next activity, which has a single outcome:
+The following example is supported. Two of the three outcomes of the user task end with a **Jump** activity. The third outcome continues to the next activity, which has a single outcome:
 
 {{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/jump-supported.png" alt="Supported: a user task with three outcomes, where two outcomes end with a Jump activity and the Complete outcome continues to a Call microflow activity" >}}
 
@@ -118,7 +118,9 @@ The **Completion condition** is a required property of the ad-hoc sub-process. I
 
 Inside the expression, you can reference `$WorkflowContext` and `$Workflow`. For example, in a Change request review workflow, the following expression completes the sub-process when the review is closed:
 
-`$WorkflowContext/IsReviewClosed`
+```text
+$WorkflowContext/IsReviewClosed
+```
 
 #### How the Condition Is Evaluated {#condition-evaluated}
 

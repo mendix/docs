@@ -8,8 +8,10 @@ disable-model-invocation: true
 Draft new content by following these steps:
 
 1. Check whether the user has provided source material for the content. If material is missing, ask for it in a single prompt before continuing:
-    * Links, such as Jira tickets, Confluence pages or Figma
+    * Links, such as Jira tickets, Confluence pages, GitLab files, or Figma
     * Pasted content, such as specs, notes, a Slack thread, a transcript, a draft, a README, code or config snippets, or screenshots
+
+    Sources are all you need to start. Optionally, the user can also share the target release, or specific ideas about where the content belongs and how to structure it.
 
     Read each link you have a tool for, and treat pasted or typed content as a source too. Also follow the links inside those sources that belong to the same feature, because the detail is often there. Go one level deep, and skip items about other features. If a source is too broad to read in full, such as a Figma board, a long thread, or a whole space, ask for the part that covers this change, and which parts are final. If you can't access a link, say so in your first message.
 2. Check that the sources give the facts the page needs, not only a rationale or roadmap. Leave out anything marked "possible," "to be confirmed," or "out of scope." Ask before planning only if the draft is blocked. Then correlate the sources. When they conflict, don't treat any one as definitive, and note the conflict in the plan. A merged pull request isn't proof that a change shipped, so confirm the change is in the specified release version. If the sources lack the facts the content is built on, or the details aren't final, don't draft yet. Say in the plan what you need to proceed, and let the user decide whether to send it or accept placeholders.

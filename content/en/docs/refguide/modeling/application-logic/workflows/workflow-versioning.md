@@ -65,6 +65,7 @@ Conflicts with the possible mitigations listed above can be summarized in the fo
 | *Partially resolvable*: |  |  |  |  |
 | Current Activity Removed | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | N/A | {{< icon name="checkmark-circle-filled" color="green" >}} |
 | Current Parallel Split Removed | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | N/A | N/A |
+| Current Ad-Hoc Sub-Process Removed | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | N/A | N/A |
 | Current Activity Moved out of Path | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | N/A | N/A |
 | Parallel Split Introduced in Executed Path | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | N/A | N/A |
 | *Resolvable*: |  |  |  |  |
@@ -150,12 +151,27 @@ You can do one of the following:
 * The workflow can be restarted, for example, by using the **DefaultWorkflowAdmin** page in the Workflow Commons.
 * The app developer can revert the change (which adds the activities back) and deploy this version.
 
+#### Current Ad-Hoc Sub-Process Removed
+
+When an app developer removes a whole [ad-hoc sub-process](/refguide/workflow-ad-hoc-sub-processes/) from a workflow and deploys that change, workflow instances that were executing an activity in one of the ad-hoc sub-process flows can no longer continue executing the workflow as the Workflow Engine cannot determine what activity to continue with.
+
+This conflict is reported only when both of the following are true:
+
+* The whole ad-hoc sub-process is removed, not just one of its flows. Removing a single flow is reported as [Concurrent Path Removed](#concurrent-path-removed) instead.
+* At least one activity is running inside the ad-hoc sub-process. If the ad-hoc sub-process is removed while none of its flows has a running activity, only the [Current Activity Removed](#current-activity-removed) conflict is reported.
+
+You can do one of the following:
+
+* The workflow can be aborted, for example, by using the **DefaultWorkflowAdmin** page in the Workflow Commons.
+* The workflow can be restarted, for example, by using the **DefaultWorkflowAdmin** page in the Workflow Commons.
+* The app developer can revert the change (which adds the ad-hoc sub-process back) and deploy this version.
+
 #### Current Activity Moved out of Path
 
-A conflict occurs when an activity is moved outside of its original execution scope. This applies to activities moved between the main path, parallel split paths, boundary event paths, or sub-processes.
+A conflict occurs when an activity is moved outside its original execution scope. This applies to activities moved between the main path, parallel split paths, boundary event paths, sub-processes, or the flows of an [ad-hoc sub-process](/refguide/workflow-ad-hoc-sub-processes/).
 If a currently running workflow instance is executing an activity that is moved out of its scope, it may lose its connection to necessary synchronization points. For example, the instance may not be able to merge a Parallel Split, complete a non-interrupting boundary event, or finish a sub-process execution.
 
-Conversely, moving an activity from a parent path into a nested scope, such as a boundary event path or a sub-process, can also prevent the workflow from progressing. In these scenarios, the Workflow Engine cannot guarantee the integrity of the execution flow. This can result in the workflow instance remaining stuck in the **In Progress** state indefinitely, preventing it from ever reaching a completed state.
+Conversely, moving an activity from a parent path into a nested scope, such as a boundary event path, a sub-process, or a flow of an ad-hoc sub-process, can also prevent the workflow from progressing. In these scenarios, the Workflow Engine cannot guarantee the integrity of the execution flow. This can result in the workflow instance remaining stuck in the **In Progress** state indefinitely, preventing it from ever reaching a completed state.
 
 In Studio Pro 11.16 and below, this conflict can also occur when you change the type of an ongoing non-interrupting boundary event. For more information, see [Changing Boundary Event Type](/refguide/workflow-boundary-events/#changing-boundary-event-type).
 
@@ -239,13 +255,14 @@ When an app developer removes a concurrent path and deploys this change, the cur
 * An ongoing path of a **Parallel Split**
 * An ongoing **Non-interrupting boundary event** path
 * An ongoing **Event sub-process**
+* An ongoing flow of an **Ad-hoc sub-process**
 
 You can do one of the following:
 
 * The workflow can be aborted, for example, by using the **DefaultWorkflowAdmin** page in the Workflow Commons.
 * The workflow can be restarted, for example, by using the **DefaultWorkflowAdmin** page in the Workflow Commons.
 * The Administrator can use **Mark-as-Resolved** to fix this issue (the currently running activity within the removed path will be aborted).
-* The Administrator can apply [jumping](/refguide/jump-to/) to the **End** event of the removed path, which will also abort the currently running activity within the removed path.
+* The Administrator can apply [jumping](/refguide/jump-to/) to the **End** of the removed path or ad-hoc sub-process flow, which will also abort the currently running activity within the removed path.
 * The app developer can revert the change (which adds the path back) and deploy it.
 
 ### Workaround for Non-resolvable and Partially Resolvable Conflicts {#workaround-for-non-resolvable-and-partially-resolvable-conflicts}

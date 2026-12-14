@@ -83,6 +83,13 @@ paths:
       responses:
         '204':
           description: ''
+          headers:
+            Deprecation:
+              $ref: '#/components/headers/Deprecation'
+            Sunset:
+              $ref: '#/components/headers/Sunset'
+            Link:
+              $ref: '#/components/headers/Link'
         '400':
           $ref: '#/components/responses/400-Change-Status'
         '401':
@@ -132,6 +139,13 @@ paths:
       responses:
         '204':
           description: ''
+          headers:
+            Deprecation:
+              $ref: '#/components/headers/Deprecation'
+            Sunset:
+              $ref: '#/components/headers/Sunset'
+            Link:
+              $ref: '#/components/headers/Link'
         '400':
           $ref: '#/components/responses/400-Feedback-Item-UUID'
         '401':
@@ -163,6 +177,13 @@ paths:
       responses:
         '200':
           description: <binary content of the file>
+          headers:
+            Deprecation:
+              $ref: '#/components/headers/Deprecation'
+            Sunset:
+              $ref: '#/components/headers/Sunset'
+            Link:
+              $ref: '#/components/headers/Link'
           content:
             application/octet-stream:
               schema:
@@ -193,6 +214,13 @@ paths:
       responses:
         '200':
           description: <binary content of the file>
+          headers:
+            Deprecation:
+              $ref: '#/components/headers/Deprecation'
+            Sunset:
+              $ref: '#/components/headers/Sunset'
+            Link:
+              $ref: '#/components/headers/Link'
           content:
             application/octet-stream:
               schema:
@@ -361,12 +389,42 @@ components:
   securitySchemes:
     Personal Access Token:
       type: apiKey
-      description: 'For more information about requesting and using a token see the [documentation](https://docs.mendix.com/developerportal/portal/user-settings/#pat).<br/> The header must be set to `MxToken <Your PAT>`.'
+      description: 'For more information about requesting and using a token see the [documentation](https://docs.mendix.com/developerportal/mendix-profile/user-settings/#pat).<br/> The header must be set to `MxToken <Your PAT>`.'
       name: Authorization
       in: header
+  headers:
+    Deprecation:
+      description: |
+        The API is deprecated. The value is the moment it was deprecated, as a Unix timestamp in
+        seconds prefixed with `@` (RFC 9745).
+      schema:
+        type: string
+        pattern: '^@-?[0-9]+$'
+      example: '@1796860800'
+    Sunset:
+      description: |
+        The moment after which the API stops responding, as an HTTP-date in UTC (RFC 8594, using the
+        IMF-fixdate format of RFC 9110).
+      schema:
+        type: string
+      example: 'Thu, 31 Dec 2026 23:59:59 GMT'
+    Link:
+      description: |
+        A link to the documentation about the deprecation and how to migrate, with relation type
+        `deprecation` (RFC 9745, RFC 8288).
+      schema:
+        type: string
+      example: '<https://docs.mendix.com/apidocs-mxsdk/apidocs/feedback-api-v2/>; rel="deprecation"; type="text/html"'
   responses:
     404-Not-Found:
       description: Not Found
+      headers:
+        Deprecation:
+          $ref: '#/components/headers/Deprecation'
+        Sunset:
+          $ref: '#/components/headers/Sunset'
+        Link:
+          $ref: '#/components/headers/Link'
       content:
         application/json:
           schema:
@@ -392,6 +450,13 @@ components:
                   instance: 'urn:uuid:b2d4afb0-6262-4b9e-8e22-8863cadb91de'
     500-Something-went-wrong:
       description: Something went wrong
+      headers:
+        Deprecation:
+          $ref: '#/components/headers/Deprecation'
+        Sunset:
+          $ref: '#/components/headers/Sunset'
+        Link:
+          $ref: '#/components/headers/Link'
       content:
         application/json:
           schema:
@@ -418,6 +483,13 @@ components:
                   instance: 'urn:uuid:b2d4afb0-6262-4b9e-8e22-8863cadb91de'
     200-Feedback-Items:
       description: 200 response for Get Feedback Items
+      headers:
+        Deprecation:
+          $ref: '#/components/headers/Deprecation'
+        Sunset:
+          $ref: '#/components/headers/Sunset'
+        Link:
+          $ref: '#/components/headers/Link'
       content:
         application/json:
           schema:
@@ -520,6 +592,13 @@ components:
                       label: Urgent
     200-Feedback-Item:
       description: 200 response for Get Feedback Item
+      headers:
+        Deprecation:
+          $ref: '#/components/headers/Deprecation'
+        Sunset:
+          $ref: '#/components/headers/Sunset'
+        Link:
+          $ref: '#/components/headers/Link'
       content:
         application/json:
           schema:
@@ -616,6 +695,13 @@ components:
                   label: Urgent
     201-Feedback-Item-Created:
       description: Feedback Item created.
+      headers:
+        Deprecation:
+          $ref: '#/components/headers/Deprecation'
+        Sunset:
+          $ref: '#/components/headers/Sunset'
+        Link:
+          $ref: '#/components/headers/Link'
       content:
         application/json:
           schema:
@@ -632,6 +718,13 @@ components:
                 UUID: 00000000-0000-0000-0000-000000000000
     400-Bad-Request-Post:
       description: Bad Request
+      headers:
+        Deprecation:
+          $ref: '#/components/headers/Deprecation'
+        Sunset:
+          $ref: '#/components/headers/Sunset'
+        Link:
+          $ref: '#/components/headers/Link'
       content:
         application/json:
           schema:
@@ -700,6 +793,13 @@ components:
                       reason: Subject is required
     400-Feedback-Items-ProjectId:
       description: Bad Request
+      headers:
+        Deprecation:
+          $ref: '#/components/headers/Deprecation'
+        Sunset:
+          $ref: '#/components/headers/Sunset'
+        Link:
+          $ref: '#/components/headers/Link'
       content:
         application/json:
           schema:
@@ -749,6 +849,13 @@ components:
                   instance: 'urn:uuid:b2d4afb0-6262-4b9e-8e22-8863cadb91de'
     401-Unauthorized:
       description: Unauthorized
+      headers:
+        Deprecation:
+          $ref: '#/components/headers/Deprecation'
+        Sunset:
+          $ref: '#/components/headers/Sunset'
+        Link:
+          $ref: '#/components/headers/Link'
       content:
         application/json:
           schema:
@@ -796,6 +903,13 @@ components:
                   instance: 'urn:uuid:b2d4afb0-6262-4b9e-8e22-8863cadb91de'
     400-Feedback-Item-UUID:
       description: Bad Request
+      headers:
+        Deprecation:
+          $ref: '#/components/headers/Deprecation'
+        Sunset:
+          $ref: '#/components/headers/Sunset'
+        Link:
+          $ref: '#/components/headers/Link'
       content:
         application/json:
           schema:
@@ -845,6 +959,13 @@ components:
                   instance: 'urn:uuid:b2d4afb0-6262-4b9e-8e22-8863cadb91de'
     400-File-Attachment:
       description: Bad Request
+      headers:
+        Deprecation:
+          $ref: '#/components/headers/Deprecation'
+        Sunset:
+          $ref: '#/components/headers/Sunset'
+        Link:
+          $ref: '#/components/headers/Link'
       content:
         application/json:
           schema:
@@ -900,6 +1021,13 @@ components:
                   instance: 'urn:uuid:b2d4afb0-6262-4b9e-8e22-8863cadb91de'
     400-Change-Status:
       description: Bad Request
+      headers:
+        Deprecation:
+          $ref: '#/components/headers/Deprecation'
+        Sunset:
+          $ref: '#/components/headers/Sunset'
+        Link:
+          $ref: '#/components/headers/Link'
       content:
         application/json:
           schema:

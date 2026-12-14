@@ -248,7 +248,7 @@ These are the `OPTIONS`:
 | `--warnings` | `-w` | Includes warnings in the output. |
 | `--deprecations` | `-d` | Includes deprecations in the output. |
 | `--best-practice` | `-b` | Includes all Best Practice Recommender checks in the output. |
-| `--best-practice-codes` | `-c` | Includes only the Best Practice Recommender checks with the given comma-separated codes in the output, for example `MXP002,MXS004`. The checks and suppressions that you disabled in Studio Pro do not apply to this analysis. This option is available in Studio Pro 11.18 and above. |
+| `--best-practice-codes` | `-c` | Includes only the Best Practice Recommender checks with the given comma-separated codes in the output, for example, `MXP002,MXS004`. The checks and suppressions you disabled in Studio Pro do not apply to this analysis. This option is available in Studio Pro 11.18 and above. |
 
 {{< /expandable-table >}}
 
@@ -256,7 +256,7 @@ These are the `OPTIONS`:
 Errors in the *.mpr* are always reported.
 {{% /alert %}}
 
-The Best Practice Recommender checks run only if the app has no errors. You can use only one of the `--best-practice` and `--best-practice-codes` options. If you use both options, give no codes, or give a code that does not exist, `mx check` shows an error message and the usage information before it loads the app.
+The Best Practice Recommender checks only run if the app has no errors. You can use only one of the `--best-practice` and `--best-practice-codes` options. If you use both options, give no codes, or give a code that does not exist, `mx check` shows an error message and the usage information before it loads the app.
 
 For `INPUT`, enter a single *.mpr* file.
 
@@ -293,7 +293,7 @@ These are the return codes:
 | `2` | Warnings were found. |
 | `4` | Deprecations were found. |
 | `8` | Best Practice Recommender recommendations were found. |
-| `16` | The options are not valid. This return code is available in Studio Pro 11.18 and above. |
+| `16` | The options are not valid. This return code can occur in Studio Pro 11.18 and above. |
 
 {{< /expandable-table >}}
 

@@ -8,8 +8,8 @@ disable-model-invocation: true
 Draft new content by following these steps:
 
 1. Check whether the user has provided source material for the content. If material is missing, ask for it in a single prompt before continuing:
-    * Links, such as Jira tickets, Confluence pages, GitLab files, or Figma
-    * Pasted content, such as specs, notes, a Slack thread, a transcript, a draft, a README, code or config snippets, or screenshots
+    * Links, such as Jira tickets, Confluence pages, Slack threads, GitLab files, or Figma
+    * Pasted content, such as specs, notes, a transcript, a draft, a README, code or config snippets, or screenshots
 
     Sources are all you need to start. Optionally, the user can also share the target release, or specific ideas about where the content belongs and how to structure it.
 
@@ -22,7 +22,7 @@ Draft new content by following these steps:
     1. **Request summary** – The request in one or two sentences, and the target release if there is one, with its source.
     2. **Readiness** – What the sources give, what is missing, and anything that makes the sources less reliable, such as unconfirmed or unfinished content, open design questions, a conflict between sources, or a flag saying documentation isn't required.
     3. **Sources** – What you read, including the links you followed, and the terms and folders you searched.
-    4. **Planned changes** – What you will create or change. For several pages, use a table with one row for each page: the page, new or existing, the change size, and what you will add and where. For a single page, list its sections or changes instead. For each new page, add its template, location, file name, sections, and the sibling pages it follows. For each placeholder, say who can fill it. Then state low-stakes choices, such as placement, links to and from existing pages, and whether a release note is needed, as defaults the user can overrule.
+    4. **Planned changes** – What you will create or change. For several pages, use a table with one row for each page: the page, new or existing, the change size, and what you will add and where. For a single page, list its sections or changes instead. For each new page, add its template, location, file name, sections, and the sibling pages it follows. For each placeholder, say who can fill it. Then state low-stakes choices as defaults the user can overrule, such as placement, links to and from existing pages, and whether a release note is needed. For a renamed page or feature, include URL changes, `aliases` entries, and references to update.
     5. **Needed from you** – What the user must provide to proceed, grouped by kind, such as screens or labels, release and scope, and permissions or rules. Ask only for what the draft needs, in one prompt and ordered by what blocks it, and never for more than five items. If nothing is needed, say so. Include optional sections that several nearby pages have but the sources don't cover, and ask whether the user has content for them. Then list the links you couldn't open, with what to export or paste for each.
 
     Don't fill in missing or ambiguous information. Ask for it, or plan a placeholder for gaps the user can't fill yet. If the sources lack the facts the content is built on, stop after the plan and don't create files until the user replies. If the user's reply changes the scope (adds or removes pages or content areas, includes material the plan excluded, or changes the placement), present a revised plan and wait for confirmation before drafting.
@@ -31,7 +31,7 @@ Draft new content by following these steps:
 9. Complete the introduction and the remaining sections of each new page. Mark each placeholder with the `todo` shortcode on its own line. Add images only if the user provides them. Where an image is needed and none is available, leave out the `figure` shortcode.
 10. Verify that any linked pages exist in the repo. Add only links that help the reader, such as a prerequisite or a next step. Link from the new pages to the related pages found in step 3, and to each other. Link from an existing page if the plan lists it.
 11. Run the `docs-copyedit` skill on each new page and on the content you added to existing pages. If the content includes images, also run `docs-alt-text`.
-12. Compare the files you created or changed with the input the user provided. Search sibling pages for anything the new pages make outdated (such as labels or dates) or conflict with. Prioritize technical accuracy, and if it isn't clear which source to trust, ask the user. Then give the user a short summary with these parts:
+12. Compare the files you created or changed with the input the user provided. Search sibling pages for anything the new pages make outdated (such as labels or dates) or conflict with. Prioritize technical accuracy, and if it isn't clear which source to trust, ask the user. Check that terms are used consistently across everything you changed. Then give the user a short summary with these parts:
     1. **Changes** – What you created or changed, and any input you left out and why.
     2. **Placeholders** – Each `todo` placeholder and each location where an image is needed, as one list.
     3. **Needs your attention** – Source conflicts, outdated or conflicting content in other files, and for release notes, changes whose release inclusion couldn't be verified and missing customer impact or compatibility information.

@@ -192,7 +192,7 @@ You can expose an agent through a published MCP service, so external MCP clients
 
 ### Prerequisites {#expose-prerequisites}
 
-Install the [MCP Server](https://marketplace.mendix.com/link/component/240380) module. Configure the endpoint, version, and authentication of the published MCP service as described in [Configuring Published MCP Services](/agents/agents-kit-2/reference-guide/agent-editor/#published-mcp-service). These settings apply to all agents on the document.
+Install version 5.5.0 or above of the [MCP Server](https://marketplace.mendix.com/link/component/240380) module. Configure the endpoint, version, and authentication of the published MCP service as described in [Configuring Published MCP Services](/agents/agents-kit-2/reference-guide/agent-editor/#published-mcp-service). These settings apply to all agents on the document.
 
 ### Exposing an Agent {#expose-agent}
 

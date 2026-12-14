@@ -88,7 +88,7 @@ The elements of this category are described in the table below:
 
 {{< /expandable-table >}}
 
-## Sub-processes {#sub-processes}
+## Sub-Processes {#sub-processes}
 
 The elements of this category are described in the table below:
 

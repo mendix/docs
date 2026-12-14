@@ -29,7 +29,7 @@ Ad-hoc sub-processes are particularly useful in the following scenarios:
 
 * **All steps must always run** – If every branch must execute automatically and in parallel, use a parallel split instead.
 * **Work starts from an event at any point in the workflow** – If activities must be triggered by an event, such as a notification or a timer, for as long as the workflow runs, use an [event sub-process](/refguide/workflow-event-sub-processes/) instead.
-* **The workflow engine selects the path** – If the workflow should follow one path based on a data condition, use a decision instead.
+* **The workflow Engine selects the path** – If the workflow should follow one path based on a data condition, use a decision instead.
 * **Steps run in a fixed order** – If the order of execution is predetermined, a standard sequence flow is simpler and clearer.
 
 ### How Ad-Hoc Sub-Processes Work {#how-it-works}
@@ -138,7 +138,7 @@ At least one activity must be activated and its flow must finish before the ad-h
 ### Activating Activities {#activate-activities}
 
 {{% alert color="warning" %}}
-Make sure that end users can always activate activities while the ad-hoc sub-process is in progress, for example from an overview page that is available in the navigation menu. Activation buttons on a user task page are only available while that task is open. If all flows finish and the completion condition is `false`, no task page is left to activate the next activity from, and the workflow keeps waiting.
+Make sure that end-users can always activate activities while the ad-hoc sub-process is in progress, for example from an overview page that is available in the navigation menu. Activation buttons on a user task page are only available while that task is open. If all flows finish and the completion condition is `false`, no task page is left to activate the next activity from, and the workflow keeps waiting.
 {{% /alert %}}
 
 While the ad-hoc sub-process is in progress, activities can be activated at any time by using the [Activate ad-hoc sub-process activity](/refguide/activate-ad-hoc-sub-process-activity/) microflow activity. If activities are connected, only the first one can be selected. The others are activated automatically when the workflow reaches them.
@@ -148,7 +148,7 @@ Note the following:
 * An activity can be activated again only after its flow finishes. You can activate different flows in parallel.
 * If a flow starts with a timer event, a notification event, or a [Wait for notification](/refguide/wait-for-notification/) activity, the timer does not start, and no notifications are received until it is activated.
 
-If an activity cannot be activated, for example because its flow is still running, the microflow activity returns `false`. The end user is not notified. To show a message, add a [Show message](/refguide/show-message/) activity for the `false` result. For all results, see the [Execution Behavior](/refguide/activate-ad-hoc-sub-process-activity/#execution-behavior) section in *Activate Ad-Hoc Sub-Process Activity*.
+If an activity cannot be activated, for example because its flow is still running, the microflow activity returns `false`. The end-user is not notified. To show a message, add a [Show message](/refguide/show-message/) activity for the `false` result. For all results, see the [Execution Behavior](/refguide/activate-ad-hoc-sub-process-activity/#execution-behavior) section in *Activate Ad-Hoc Sub-Process Activity*.
 
 #### Creating a Microflow That Activates an Activity {#create-activation-microflow}
 
@@ -166,7 +166,7 @@ The following steps describe how to build a microflow that activates the first a
 
 You can call the activation microflow from anywhere in your app, such as a button on a page, an event handler, or a scheduled event.
 
-A common practice is an overview page, such as a change request overview page, with a button for each activity that can be activated. Each button calls an activation microflow and passes the change request as a parameter. Because the **Target** is set in the microflow, you need one microflow for each activity. These activities do not appear in a task inbox, so make sure that end users can find the overview page, for example from the navigation menu.
+A common practice is an overview page, such as a change request overview page, with a button for each activity that can be activated. Each button calls an activation microflow and passes the change request as a parameter. Because the **Target** is set in the microflow, you need one microflow for each activity. These activities do not appear in a task inbox, so make sure that end-users can find the overview page, for example from the navigation menu.
 
 {{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/app-page-pattern.png" alt="Change request overview page with buttons that each call a microflow to activate an activity of the ad-hoc sub-process" >}}
 

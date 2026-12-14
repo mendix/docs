@@ -76,6 +76,8 @@ The following log nodes are used by Mendix when writing log messages:
 * Enabling the `trace` log level may cause too many logs to be sent to the [Mendix Runtime](/refguide10/runtime/), so it should not be kept enabled for long periods of time.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Log Node | Description |
 | --- | --- |
 | Client_Auth | Logs messages related to the different authentication states and user actions.|
@@ -90,6 +92,8 @@ The following log nodes are used by Mendix when writing log messages:
 | Client_SelectiveSync | Logs messages related to selective synchronization, like the different synchronization phases, the count of objects which have been synchronized, sync duration, and more. |
 | Client_Startup | Logs messages related to client startup phase. |
 | Client_Synchronization | Logs messages related to the full synchronization action and its phases. |
+
+{{< /expandable-table >}}
 
 ## Sending Log Messages to Runtime {#sending-client-log-nodes-to-runtime}
 

@@ -52,6 +52,8 @@ The name of the list to aggregate.
 
 Defines which type of aggregation is applied.
 
+{{< expandable-table >}}
+
 | Value   | Description                                                             |
 | ------- | ------------------------------------------------------------------------|
 | Sum     | The sum of all values of an attribute from the list of objects.         |
@@ -62,6 +64,8 @@ Defines which type of aggregation is applied.
 | All     | If an expression is true for all objects in the list of objects.        |
 | Any     | If an expression is true for any of the objects in the list of objects. |
 | Reduce  | Allows for a custom aggregation to be defined.                          |
+
+{{< /expandable-table >}}
 
 ### Return Type
 

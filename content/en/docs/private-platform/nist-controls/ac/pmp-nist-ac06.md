@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-06 control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-06 |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

@@ -19,6 +19,8 @@ PWA Wrapper capabilities are documented for Android and iOS.
 
 Verify the final packaged app on representative physical devices before release.
 
+{{< expandable-table >}}
+
 | Capability | Description | Physical device required | [Secure context required](#secure-context) |
 | --- | --- | --- | --- |
 | Scan barcode and QR code | Opens the camera to scan supported barcode and QR formats from a nanoflow. | Yes | No |
@@ -34,6 +36,8 @@ Verify the final packaged app on representative physical devices before release.
 | Push notification (remote) | Receives remote push notifications sent from a server via Firebase Cloud Messaging (FCM). | No | Yes |
 | Permissions | Checks or requests supported runtime permissions from the app flow. | No | Yes |
 | Biometric authentication | Checks biometric availability and prompts the user for biometric authentication. This depends on device hardware and biometric enrollment. | Yes | No |
+
+{{< /expandable-table >}}
 
 ### Secure Context Required{#secure-context}
 
@@ -54,6 +58,8 @@ Use the following table as a practical guide when deciding which permissions to 
 This mapping is guidance, not a fixed contract. Exact permission prompts can vary by platform, operating system version, browser engine, and whether the capability is implemented through a native bridge or a Web API.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Capability | Android builder permissions | iOS builder permissions |
 | --- | --- | --- |
 | Scan barcode and QR code | `Camera` | `Camera Usage` |
@@ -62,6 +68,8 @@ This mapping is guidance, not a fixed contract. Exact permission prompts can var
 | Geolocation | `Fine Location`, `Coarse Location` | `Location - When In Use Usage` |
 | Local notification | `Notifications` | No explicit builder permission message required |
 | Push notification (remote) | `Notifications` | No explicit builder permission message required |
+
+{{< /expandable-table >}}
 
 When a capability relies on camera, location, or notifications, align the configured builder permissions with the JavaScript actions your app actually calls. For video capture flows, also verify whether the target platform requires microphone permission.
 

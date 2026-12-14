@@ -10,10 +10,14 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AU-09 (02) control.
 
+{{< expandable-table >}}
+
 | Control ID | AU-09 (02) |
 | --- | --- |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Org, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 

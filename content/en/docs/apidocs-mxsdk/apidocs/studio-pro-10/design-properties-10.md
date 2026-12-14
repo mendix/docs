@@ -132,9 +132,13 @@ If you want to rename a design property which is already being used in an app, s
 
 Design properties of type **Toggle** have the following additional field:
 
+{{< expandable-table >}}
+
 | Field   | Required   | Type   | Description                                                          |
 | ------- | ---------- | ------ | -------------------------------------------------------------------- |
 | `class` | Yes        | String | A class name to be applied if the option is toggled on for a widget. |
+
+{{< /expandable-table >}}
 
 Here is a full example of a **Toggle** design property:
 
@@ -155,17 +159,25 @@ This is how the **Toggle** design property appears:
 
 Design properties of type **Dropdown** have the following additional fields:
 
+{{< expandable-table >}}
+
 | Field      | Required                          | Type                                  | Description                 |
 | ---------- | --------------------------------- | ------------------------------------- | --------------------------- |
 | `options`  | Yes                               | Array of Dropdown options (see below) | A list of possible options. |
 | `property` | If any option uses a CSS variable | String | A CSS property.                                            |
 
+{{< /expandable-table >}}
+
 Dropdown options have the following fields:
+
+{{< expandable-table >}}
 
 | Field                 | Required                 | Type   | Description                                                                                                                 |
 | --------------------- | ------------------------ | ------ | --------------------------------------------------------------------------------------------------------------------------- |
 | `name`                | Yes                      | String | The name is shown to the user when selecting an option.                                                                     |
 | `class` or `variable` | One of these is required | String | A valid CSS class or CSS variable, respectively. See [CSS classes and CSS variables](#class-variable) for more information. |
+
+{{< /expandable-table >}}
 
 When the selected option defines a class, that class will be applied to the widget. When the selected option defines a variable, it will be applied to the specified `property`.
 
@@ -226,18 +238,26 @@ This is how the **Dropdown** design property appears:
 
 Design properties of type **Colorpicker** have the following additional fields:
 
+{{< expandable-table >}}
+
 | Field      | Required                                  | Type                                      | Description                 |
 | ---------- | ----------------------------------------- | ----------------------------------------- | --------------------------- |
 | `options`  | Yes                                       |  Array of Colorpicker options (see below) | A list of possible options. |
 | `property` | If any of the options uses a CSS variable | String                                    | A CSS property.             |
 
+{{< /expandable-table >}}
+
 Colorpicker options have the following fields:
+
+{{< expandable-table >}}
 
 | Field                 | Required                 | Type   | Description                                                                                                                                                                                                                          |
 | --------------------- | ------------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `name`                | Yes                      | String | Shown to the user when selecting a color.                                                                                                                                                                                            |
 | `class` or `variable` | One of these is required | String | A valid CSS class or CSS variable, respectively.                                                                                                                                                                                     |
 | `preview`             | No                      | String | A CSS variable (such as `--brand-primary`), a hexadecimal color definition (such as `#00FF00`) or the name of a HTML color (such as `green`). You can use a CSS variable for the preview even if the option is based on a CSS class. |
+
+{{< /expandable-table >}}
 
 When the selected option defines a class, that class will be applied to the widget. When the selected option defines a variable, it will be applied to the specified `property`.
 
@@ -302,19 +322,27 @@ This is how the **Colorpicker** design property appears:
 
 Design properties of type **ToggleButtonGroup** have the following additional fields:
 
+{{< expandable-table >}}
+
 | Field         | Required                                  | Type                                           | Description                                                                                                                                                                                                                                                                                         |
 | ------------- | ----------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `multiSelect` | No                                        | Boolean                                        | When `false` or if the field is not present, only a single option can be selected. When `true`, the user can set multiple options at the same time, meaning the CSS classes of all selected options will be applied to the widget. This cannot be `true` if any of the options uses a CSS variable. |
 | `options`     | Yes                                       | Array of ToggleButtonGroup options (see below )| A list of possible options.                                                                                                                                                                                                                                                                         |
 | `property`    | If any of the options uses a CSS variable | String                                         | A CSS property.                                                                                                                                                                                                                                                                                     |
 
+{{< /expandable-table >}}
+
 ToggleButtonGroup options have the following fields:
+
+{{< expandable-table >}}
 
 | Field                 | Required                 | Type   | Description                                                                                                                                                             |
 | --------------------- | ------------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`                | Yes                      | String | Shown to the user when not using any icons.                                                                                                                             |
 | `class` or `variable` | One of these is required | String | A valid CSS class or CSS variable, respectively. When `multiSelect` is `true`, the options must be defined using `class`.                                               |
 | `icon`                | No                       | String | A reference to an Icon from an Icon Collection: `[Module name].[IconCollection name].[Icon name]`. If you want to use an `icon`, all options must have an `icon` field. |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 Be careful when adding, removing or changing the value of the `multiSelect` field. This results in a consistency error for any Widget that previously had multiple values selected.
@@ -378,12 +406,18 @@ This is how the **ToggleButtonGroup** design property appears when using icons f
 
 For design properties of type **Spacing**, in addition to the common fields, it has the following fields:
 
+{{< expandable-table >}}
+
 | Field      | Required   | Type                                 | Description                 |
 | ---------- | ---------- | ------------------------------------ | --------------------------- |
 | `margin`   | Yes        | Array of Spacing options (see below) | A list of possible options. |
 | `padding`  | Yes        | Array of Spacing options (see below) | A list of possible options. |
 
+{{< /expandable-table >}}
+
 Spacing options have the following fields:
+
+{{< expandable-table >}}
 
 | Field      | Required   | Type                        | Description                                                                                                                                                                                                                                |
 | ---------- | ---------- | -------------------------   | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -394,11 +428,17 @@ Spacing options have the following fields:
 | `left`     | No         | A Spacing value (see below) |                                                                                                                                                                                                                                            |
 | `variable` | No         | String                      | A CSS variable. When using a variable, the option will automatically be available for all four directions. Therefore, a CSS variable can not be used if any of the four directions (`top`, `right`, `bottom` or `left`) specifies a class. |
 
+{{< /expandable-table >}}
+
 Spacing values have the following fields:
+
+{{< expandable-table >}}
 
 | Field      | Required   | Type                      | Description                                                                                                         |
 | ---------- | ---------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `class`    | No         | String                    | A specific CSS class to apply to the sizing (margin or padding) for the given direction (top, left, right, bottom.) |
+
+{{< /expandable-table >}}
 
 Both margin and padding allow up to 12 options to be defined. If you define more options than that, some of them will not be able to be selected.
 

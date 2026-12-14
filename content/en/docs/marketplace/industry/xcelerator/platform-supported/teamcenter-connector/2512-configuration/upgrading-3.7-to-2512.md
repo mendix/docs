@@ -1,7 +1,7 @@
 ---
-title: "Upgrading Teamcenter Connector 3.7.x to 2512.1.x"
+title: "Upgrading from Teamcenter Connector 3.7.x to 2512.1.x"
 url: /appstore/industry/teamcenter-connector/upgrade-teamcenter-connector-3.7-to-2512/
-weight: 5
+weight: 4
 description: "Describes how to upgrade an app from Teamcenter Connector 3.7.x (Mendix 9) to Teamcenter Connector 2512.1.x (Mendix 10), including prerequisites, breaking changes, data migration, and behavior changes."
 ---
 
@@ -317,4 +317,4 @@ With Teamcenter SSO, the Teamcenter session always uses the `en_US` locale. In v
 
 ## Next Steps
 
-After you finish the upgrade to 2512.1.x, you can move to Teamcenter Connector 2606. For details, refer to [Migrating to Teamcenter Connector 2606](/appstore/industry/teamcenter-connector/migrating-to-unified-teamcenter-connector/).
+After you finish the upgrade to 2512.1.x, you can move to Teamcenter Connector 2606. For details, refer to [Upgrading from Teamcenter Connector 2512.1.x to 2606.1.x](/appstore/industry/teamcenter-connector/upgrading-to-unified-teamcenter-connector/).

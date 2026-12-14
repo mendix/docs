@@ -18,6 +18,8 @@ Siemens publishes their common vulnerabilities and exposures (CVE) as soon as a 
 
 ## Security Advisory Details {#details}
 
+{{< expandable-table >}}
+
 | CVE ID | CVSS v3.1 Base Score | Siemens Security Advisory (SSA) Description | Notes |
 | --- | --- | ---  | --- |
 | <a id="135278">CVE-2026-135278 | 5.4 | [Insufficient Session Expiration Vulnerability in Mendix Runtime](https://cert-portal.siemens.com/productcert/html/ssa-579716.html) | See the SSA description for remediation details. |
@@ -68,6 +70,8 @@ Siemens publishes their common vulnerabilities and exposures (CVE) as soon as a 
 | CVE-2021-31341 | 4.3 | [Information Disclosure Vulnerability in Mendix Database Replication Module](https://cert-portal.siemens.com/productcert/pdf/ssa-919955.pdf) | See the SSA description for remediation details. |
 | CVE-2021-27394 | 8.1 | [Privilege Escalation Vulnerability in Mendix](https://cert-portal.siemens.com/productcert/pdf/ssa-875726.pdf) | See the SSA description for remediation details. |
 | CVE-2021-25672 | 6.8 | [Mendix Forgot Password App Store Module](https://cert-portal.siemens.com/productcert/pdf/ssa-917115.pdf) | See the SSA description for remediation details. |
+
+{{< /expandable-table >}}
 
 ## More Information
 

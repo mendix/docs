@@ -17,13 +17,21 @@ Pass the name of the widget and the value connected to the checkbox.
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
----- | -------- | -------- | ---------------
-Widget Name | String | Yes | The name of the Simple Checkbox Set Selector widget.
-Value | String | yes | The value connected to the checkbox.
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Widget Name | String | Yes | The name of the Simple Checkbox Set Selector widget. |
+| Value | String | yes | The value connected to the checkbox. |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
----- | --------- | ---------------
-Checked | Boolean | The current value of the checkbox.
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Checked | Boolean | The current value of the checkbox. |
+
+{{< /expandable-table >}}

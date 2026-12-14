@@ -42,6 +42,8 @@ An entity in your app domain model (or models) on which to base the message defi
 
 The structure tree shows the attributes and some of the associations of the entity. Use **Search** to find specific attributes.
 
+{{< expandable-table >}}
+
 | Column | Description | Can edit? | Notes |
 | --- | --- | :---: | --- |
 | Checkbox | Check if the attribute or association is part of the message. | y | |
@@ -52,6 +54,8 @@ The structure tree shows the attributes and some of the associations of the enti
 | External Single Item Name | The XML node that represents a single item. | y | Only relevant for XML when the occurrence is `0..*`<br /> By default, the entity name. |
 | Example Value | A typical value for an attribute. | y | For a published REST service, this value shows up in the [interactive documentation](/refguide/published-rest-services/#interactive-documentation).<br />A date/time value is specified in the format `year-month-day` or `year-month-day hour:minute:second`. |
 | Public Documentation | Additional information to be displayed in the [interactive documentation](/refguide/published-rest-services/#interactive-documentation). | y | |
+
+{{< /expandable-table >}}
 
 #### Generate Mapping(s)
 

@@ -33,9 +33,12 @@ The **Entities to track** table lists the entities whose object changes are publ
 
 Use the toolbar to manage tracked entities:
 
+* {{% icon name="arrow-square-right" %}} **Expand all** – expand all tracked entities
+* {{% icon name="arrow-square-left" %}} **Collapse all** – collapse all tracked entities
 * {{% icon name="add-filled" %}} **Add** – add an entity from the domain model
 * {{% icon name="subtract-circle" %}} **Remove** – stop tracking a selected entity
 * {{% icon name="refresh" %}} **Accept changes** – lock in the current [Revision](#revisions) numbers after reviewing modifications 
+* {{% icon name="search" %}} **Search** – search tracked entities
 
 {{< figure src="/attachments/refguide/modeling/integration/change-data-capture/published-cdc-service.png" alt="Published CDC Service document showing the Entities to track table with columns for Exposed name, Modification, Revision, and Topic" >}}
 

@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AU-03 control.
 
+{{< expandable-table >}}
+
 | Control ID | AU-03 |
 | --- | --- |
 | Control category | AU - Audit and Accountability |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 

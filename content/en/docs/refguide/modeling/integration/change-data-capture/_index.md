@@ -57,6 +57,8 @@ If your app does not have a [CDC service document](/refguide/published-cdc-servi
 
 The following runtime settings control connections to the Kafka cluster:
 
+{{< expandable-table >}}
+
 | Name | Description | Default Value |
 | --- | --- | --- |
 | `Kafka.BootstrapServers` | One or more Kafka broker addresses. Supply a comma-separated list of `host:port` pairs, such as `broker1:9092,broker2:9092`. | Not set |
@@ -95,11 +97,15 @@ For local runs, keep the broker addresses in the **Kafka** tab and add the authe
 
 For example, for a Kafka cluster configured for SASL/PLAIN over TLS, use the following authentication settings by replacing the example credentials with your Kafka cluster credentials:
 
+{{< expandable-table >}}
+
 | Name | Example Value |
 | --- | --- |
 | `Kafka.Security.Protocol` | `SASL_SSL` |
 | `Kafka.Sasl.Mechanism` | `PLAIN` |
 | `Kafka.Sasl.Jaas.Config` | `org.apache.kafka.common.security.plain.PlainLoginModule required username="your-username" password="your-password";` |
+
+{{< /expandable-table >}}
 
 JAAS configuration can contain credentials. Do not share real credentials in screenshots or commit them to version control.
 
@@ -165,6 +171,8 @@ Because the forced snapshot runs at every startup, remove an entity from `EventB
 
 CDC events follow the [Debezium](https://debezium.io/) envelope format. Each event includes the following fields:
 
+{{< expandable-table >}}
+
 | Field | Description |
 |---|---|
 | `op` | The operation type: `c` for create, `u` for update, `d` for delete, and `r` for read/snapshot. |
@@ -173,8 +181,12 @@ CDC events follow the [Debezium](https://debezium.io/) envelope format. Each eve
 | `ts_ms`, `ts_us`, `ts_ns` | The time the event was produced, in milliseconds, microseconds, and nanoseconds since the Unix epoch. |
 | `source` | A block containing metadata about the origin of the change, such as the timestamp and Mendix version. See the `source` table below for more information. |
 
+{{< /expandable-table >}}
+
 The `source` block contains the following fields:
  
+{{< expandable-table >}}
+
 | Field | Description |
 |---|---|
 | `version` | The Mendix version that produced the event. |
@@ -216,6 +228,8 @@ Active-producer election is not available on the Azure Event Hubs Standard tier.
 
 As of Studio Pro 11.16.0, CDC supports OpenTelemetry tracing. The Runtime generates the following spans during CDC publishing and snapshot updates:
 
+{{< expandable-table >}}
+
 | Span | Description | Count Attribute |
 | --- | --- | --- |
 | `CDC publish change events` | Processes fetched event IDs in groups. The count is the number of event IDs that the Runtime fetched when it checked for new events. | `mx.cdc.producer.change_events.count` |
@@ -224,8 +238,9 @@ As of Studio Pro 11.16.0, CDC supports OpenTelemetry tracing. The Runtime genera
 | `CDC publish Kafka records` | Submits the records from a group of CDC events to the Kafka producer if there are records to send. The count is the number of records to publish, measured before submission. | `mx.cdc.producer.records.count` |
 | `CDC update snapshot state` | Plans snapshots and updates snapshot state. The count is the number of entities planned for a snapshot. | `mx.cdc.producer.snapshot.entities.count` |
 
-Record creation and Kafka publishing are nested within the span for processing a group of CDC events. These spans are not generated for individual change events.
-Snapshot updating is a separate operation. Its entity count does not indicate how many snapshots completed.
+{{< /expandable-table >}}
+  
+Record creation and Kafka publishing are nested within the span for processing a group of CDC events. These spans are not generated for individual change events. Snapshot updating is a separate operation. Its entity count does not indicate how many snapshots completed.
 
 These spans are excluded when [Minimal Tracing Mode](/refguide/opentelemetry-in-runtime/#minimal-tracing-mode) is enabled.
 

@@ -44,12 +44,18 @@ Our removal of float has the following advantages:
 
 Consult the table below for a summary of the changes to existing design properties.
 
+{{< expandable-table >}}
+
 | Spacing options - <br>added spacing-inner, spacing-inner-medium, spacing-inner-large | Introduction of options for inner spacing to all components. Align design properties with that of native. Design in the two mediums of native and web should be the same experience. |
 | --- | --- |
 | Spacing outer options                                        | Previous spacing options are renamed to outer to be more explicit and to refer to “margin”, while inner refers to “padding”. Aligning design implementation between native and web. |
 | Streamlined style options                                    | Across a number of widgets we have streamlined the options available for style to primary, secondary, success, warning and danger. The options of “brand-inverse” and “brand-info” are still actionable classes in the sass framework. |
 
+{{< /expandable-table >}}
+
 Consult the table below for a summary of additional design properties.
+
+{{< expandable-table >}}
 
 | Tab Container                    | Addition of design properties for tab styling and positioning. |
 | --- | --- |
@@ -60,6 +66,8 @@ Consult the table below for a summary of additional design properties.
 | Progress Bar                     | Addition of design properties for the styling the new updated progress bar. Properties including bar color and bar thickness. |
 | Additional background variants   | Dark and light variations can be added to your background colors via design properties. |
 | Responsive images with image-fit | Options can now be added for images to be resized to fit its container. Options include fill, contain, cover and scale-down. |
+
+{{< /expandable-table >}}
 
 ### Web Environment Changes
 
@@ -106,6 +114,8 @@ For the native platform, download the [Atlas Native Mobile Content](https://mark
 
 These are the design property changes for Atlas 3 web:
 
+{{< expandable-table >}}
+
 | Parent   | Property   | Removed  | Added  | Renamed   |
 | --- | --- | --- | --- | --- |
 | Widget  | Spacing Top  |   | {"name": "Inner none","class": "spacing-inner-top-none"},{"name": "Inner small","class": "spacing-inner-top"},{"name": "Inner medium","class": "spacing-inner-top-medium"},{"name": "Inner large","class": "spacing-inner-top-large"} | “None” => "Outer none”“Small” => “Outer small”“Medium” => “Outer medium”“Large” => “Outer large” |
@@ -128,9 +138,13 @@ These are the design property changes for Atlas 3 web:
 | com.mendix.widget.custom.badgebutton.BadgeButton (new)       |   |    |   |   |
 | com.mendix.widget.custom.progresscircle.ProgressCircle (new) |   |    |   |   |
 
+{{< /expandable-table >}}
+
 ## Design Properties for Native Mobile
 
 These are the design property changes for Atlas 3 native mobile:
+
+{{< expandable-table >}}
 
 | Parent  | Property  | Removed  | Added  |
 | --- | --- | --- | --- |
@@ -157,6 +171,8 @@ These are the design property changes for Atlas 3 native mobile:
 | com.mendix.widget.native.animation.Animation                 | Background color          | {<br>    "name": "Secondary",<br>    "class": "backgroundSecondary"<br>}, | {<br>    "name": "Gray",<br>    "class": "backgroundGray"<br>},<br>{<br>    "name": "Brand Info",<br>    "class": "backgroundBrandInfo"<br>} |
 | com.mendix.widget.native.floatingactionbutton.FloatingActionButton | Style                     |                                                              | {<br>    "name": "Secondary",<br>    "class": "floatingActionButtonSecondary"<br>}, |
 | com.mendix.widget.native.safeareaview.SafeAreaView           | Background color          | {<br>    "name": "Secondary",<br>    "class": "backgroundSecondary"<br>}, | {<br>    "name": "Gray",<br>    "class": "backgroundGray"<br>},<br>{<br>    "name": "Brand Info",<br>    "class": "backgroundBrandInfo"<br>} |
+
+{{< /expandable-table >}}
 
 ## Read More
 

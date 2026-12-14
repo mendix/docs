@@ -65,6 +65,8 @@ The string property type is represented as a simple text input in Studio Pro. It
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                                                           |
 |----------------|----------|----------------|-----------------------------------------------------------------------|
 | `type`         | Yes      | String         | Must be `string`                                                      |
@@ -72,6 +74,8 @@ The string property type is represented as a simple text input in Studio Pro. It
 | `defaultValue` | No       | String         | Default value for the property                                        |
 | `multiline`    | No       | Boolean        | `true` to enable multiline input, `false` otherwise          |
 | `required`     | No       | Boolean        | Whether the property must be specified by the user, `true` by default |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -107,11 +111,15 @@ Properties of type Boolean are represented as a toggle in Studio Pro. They are p
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute | Required | Attribute Type | Description |
 | - | - | - | - |
 | `type` | Yes | String | Must be `boolean` |
 | `key` | Yes | String | See [key](#key) |
 | `defaultValue` | Yes | Boolean | Default value for the property, `true` or `false` |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -134,11 +142,15 @@ Integer is represented as a number input in Studio Pro. It is passed as a `numbe
 
 #### XML Attributes 
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                    |
 |----------------|----------|----------------|--------------------------------|
 | `type`         | Yes      | String         | Must be `integer`              |
 | `key`          | Yes      | String         | See [key](#key)                |
 | `defaultValue` | Yes      | Integer        | Default value for the property |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -161,11 +173,15 @@ Properties of type decimal are represented as a number input in Studio Pro. They
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                    |
 |----------------|----------|----------------|--------------------------------|
 | `type`         | Yes      | String         | Must be `decimal`              |
 | `key`          | Yes      | String         | See [key](#key)                |
 | `defaultValue` | Yes      | Integer        | Default value for the property |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -188,11 +204,15 @@ The enumeration property type allows a user to select one out of multiple option
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                    |
 |----------------|----------|----------------|--------------------------------|
 | `type`         | Yes      | String         | Must be `enumeration`          |
 | `key`          | Yes      | String         | See [key](#key)                |
 | `defaultValue` | Yes      | Integer        | Default value for the property |
+
+{{< /expandable-table >}}
 
 #### XML Elements
 
@@ -232,11 +252,15 @@ Properties of type icon allows a user to configure an icon similar to one used b
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute  | Required | Attribute Type | Description                                                           |
 |------------|----------|----------------|-----------------------------------------------------------------------|
 | `type`     | Yes      | String         | Must be `icon`                                                        |
 | `key`      | Yes      | String         | See [key](#key)                                                       |
 | `required` | No       | Boolean        | Whether the property must be specified by the user, `true` by default |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -263,11 +287,15 @@ GIF images are not supported in native mobile apps on Android devices.
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute  | Required | Attribute Type | Description                                                           |
 |------------|----------|----------------|-----------------------------------------------------------------------|
 | `type`     | Yes      | String         | Must be `image`                                                       |
 | `key`      | Yes      | String         | See [key](#key)                                                       |
 | `required` | No       | Boolean        | Whether the property must be specified by the user, `true` by default |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -294,12 +322,16 @@ Some widgets are not yet supported inside pluggable widgets. Placing unsupported
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute    | Required | Attribute Type | Description                                                                                    |
 |--------------|----------|----------------|------------------------------------------------------------------------------------------------|
 | `type`       | Yes      | String         | Must be `widgets`                                                                              |
 | `key`        | Yes      | String         | See [key](#key)                                                                                |
 | `dataSource` | No       | Property Path  | Specifies the path to a [`datasource`](#datasource) property linked to this `widgets` property |
 | `required`   | No       | Boolean        | Whether a user must provide at least one widget, `true` by default                             |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -343,6 +375,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type      | Description                                                                                     |
 |----------------|----------|---------------------|-------------------------------------------------------------------------------------------------|
 | `type`         | Yes      | String              | Must be `expression`                                                                            |
@@ -351,20 +385,28 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 | `required`     | No       | Boolean             | Whether the property must be specified by the user, `true` by default                           |
 | `dataSource`   | No       | Property Path       | Specifies the path to a [`datasource`](#datasource) property linked to this expression property |
 
+{{< /expandable-table >}}
+
 #### XML Elements
 
 `<returnType>` (required) – An expression property must contain a `<returnType>` element in order to define the return type of the expression. The Mendix Platform will ensure the that configured expression returns the correct data type.
 
 The return type of the expression must be defined using either the `type` or the `assignableTo` attribute. It is not allowed to specify both.
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                                                                                                      |
 |----------------|----------|----------------|------------------------------------------------------------------------------------------------------------------|
 | `type`         | No       | String         | A fixed return type, which must be one of the supported fixed return types                                       |
 | `assignableTo` | No       | Property Path  | Specifies the path to an [`attribute`](#attribute) property which will determine the return type when configured |
 
+{{< /expandable-table >}}
+
 ##### Fixed Return Type
 
 You can set a fixed return type for your expression property with one of the supported types from below.
+
+{{< expandable-table >}}
 
 | Supported Return Types | Corresponding Types Client Components Receive                                           |
 |------------------------|-----------------------------------------------------------------------------------------|
@@ -373,6 +415,8 @@ You can set a fixed return type for your expression property with one of the sup
 | `Decimal`              | `DynamicValue<BigJS>`                                                                   |
 | `Integer`              | `DynamicValue<BigJS>`                                                                   |
 | `String`               | `DynamicValue<string>`                                                                  |
+
+{{< /expandable-table >}}
 
 ##### Return Type Assignable to an Attribute
 
@@ -431,6 +475,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute    | Required | Attribute Type | Description                                                                                        |
 |--------------|----------|----------------|----------------------------------------------------------------------------------------------------|
 | `type`       | Yes      | String         | Must be `textTemplate`                                                                             |
@@ -438,6 +484,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 | `multiline`  | No       | Boolean        | `true` to enable multiline input, `false` otherwise                                      |
 | `required`   | No       | Boolean        | Whether the property must be specified by the user, `true` by default                              |
 | `dataSource` | No       | Property Path  | Specifies the path to a [`datasource`](#datasource) property linked to this text template property |
+
+{{< /expandable-table >}}
 
 #### XML Elements
 
@@ -477,6 +525,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 
 #### XML Attributes {#xml-attributes}
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                                                                                             |
 |----------------|----------|----------------|---------------------------------------------------------------------------------------------------------|
 | `type`         | Yes      | String         | Must be `action`                                                                                        |
@@ -484,6 +534,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 | `dataSource`   | No       | Property Path  | Specifies path to a [`datasource`](#datasource) property linked to this action property                 |
 | `defaultValue` | No       | String         | Default value for the property, the format should be `<ModuleId>.<DocumentId>`                          |
 | `defaultType`  | No       | String         | Default type for the property, supported values are `None`, `OpenPage`, `CallNanoflow`, `CallMicroflow` |
+
+{{< /expandable-table >}}
 
 #### XML Elements {#action-xml-elements}
 
@@ -499,6 +551,8 @@ Action variables were introduced in Mendix [10.21](/releasenotes/studio-pro/10.2
 * `type` (required) – The type of the value that the variable represents. Supported types and their corresponding Typescript type are listed in the table below.
 * `caption` (required) – A short description of the variable that is displayed in Studio Pro.
 
+{{< expandable-table >}}
+
 | Action Variable Type | Client Type  |
 | -------------------- | --------- |
 | `String`             | `string`  |
@@ -506,6 +560,8 @@ Action variables were introduced in Mendix [10.21](/releasenotes/studio-pro/10.2
 | `Decimal`            | `Big`  |
 | `DateTime`           | `Date`    |
 | `Boolean`            | `boolean` |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -548,6 +604,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute    | Required | Attribute Type | Description                                                                                                                      |
 |--------------|----------|----------------|----------------------------------------------------------------------------------------------------------------------------------|
 | `type`       | Yes      | String         | Must be `attribute`                                                                                                              |
@@ -557,11 +615,15 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 | `dataSource` | No       | Property Path  | Specifies the path to a [`datasource`](#datasource) property linked to this attribute property                                   |
 | `setLabel`   | No       | Boolean        | `true` to enable setting [`Label`](#setLabel) value automatically with configured attribute, false `otherwise`                   |
 
+{{< /expandable-table >}}
+
 #### XML Elements
 
 `<attributeTypes>` (required) – This element encapsulates `<attributeType>` elements which declare supported attribute types available while configuring the attribute property in Studio Pro.
 
 `<attributeType>` (required one or more) – This element defines the allowed attribute type in the `name` attribute.
+
+{{< expandable-table >}}
 
 | Supported Attribute Types | Corresponding Types Client Components Receive |
 |---------------------------|-----------------------------------------------|
@@ -575,6 +637,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 | `Long`                    | `EditableValue<BigJS>`                        |
 | `String`                  | `EditableValue<string>`                       |
 | `Decimal`                 | `EditableValue<BigJS>`                        |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -610,6 +674,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 
 #### XML Attributes {#xml-attributes}
 
+{{< expandable-table >}}
+
 | Attribute           | Required | Attribute Type | Description                                                                                                                      |
 |---------------------|----------|----------------|----------------------------------------------------------------------------------------------------------------------------------|
 | `type`              | Yes      | String         | Must be `association`                                                                                                            |
@@ -620,16 +686,22 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 | `dataSource`        | No       | Property Path  | Specifies the path to a [`datasource`](#datasource) property linked to this association property                                 |
 | `setLabel`          | No       | Boolean        | `true` to enable setting [`Label`](#setLabel) value automatically with configured entity, false `otherwise`                      |
 
+{{< /expandable-table >}}
+
 #### XML Elements
 
 `<associationTypes>` (required) – This element encapsulates `<associationType>` elements which declare supported association types available while configuring the association property in Studio Pro.
 
 `<associationType>` (required one or more) – This element defines the allowed association type in the `name` attribute.
 
+{{< expandable-table >}}
+
 | Supported Attribute Types | Corresponding Types Client Components Receive |
 |---------------------------|-----------------------------------------------|
 | `Reference`               | `ReferenceValue`                              |
 | `ReferenceSet`            | `ReferenceSetValue`                           |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -661,12 +733,16 @@ The object property type allows to create an arbitrary list of properties.
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute  | Required | Attribute Type | Description                                                                          |
 |------------|----------|----------------|--------------------------------------------------------------------------------------|
 | `type`     | Yes      | String         | Must be `object`                                                                     |
 | `key`      | Yes      | String         | See [key](#key)                                                                      |
 | `isList`   | Yes      | Boolean        | Must be `true`                                                                       |
 | `required` | No       | Boolean        | This decides if the user is required to specify items in the list, `true` by default |
+
+{{< /expandable-table >}}
 
 #### XML Elements
 
@@ -705,10 +781,14 @@ The file property type allows a user to configure a file from an object that is 
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute | Required | Attribute Type | Description     |
 |-----------|----------|----------------|-----------------|
 | `type`    | Yes      | String         | Must be `file`  |
 | `key`     | Yes      | String         | See [key](#key) |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -738,6 +818,8 @@ Only list datasources are supported, therefore specifying `isList="true"` is req
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                                                                                                |
 |----------------|----------|----------------|------------------------------------------------------------------------------------------------------------|
 | `type`         | Yes      | String         | Must be `datasource`                                                                                       |
@@ -746,6 +828,8 @@ Only list datasources are supported, therefore specifying `isList="true"` is req
 | `required`     | No       | Boolean        | This decides if the user is required to specify a datasource, `true` by default                            |
 | `defaultType`  | No       | String         | Default type for the property, supported values are `Database`, `Microflow`, `Nanoflow`, and `Association` |
 | `defaultValue` | No       | String         | Default value for the property, see [Default Data Sources](#data-source-defaults)                          |
+
+{{< /expandable-table >}}
 
 ##### Data Source Defaults {#data-source-defaults}
 
@@ -757,10 +841,14 @@ You can use the `defaultType` and `defaultValue` attributes to configure default
 
 The format of `defaultValue` depends on the chosen `defaultType`:
 
+{{< expandable-table >}}
+
 | Data source type         | Format      | Example                                                               |
 |--------------------------|-------------|-----------------------------------------------------------------------|
 | `Database` `Association` | Entity Path | `ModuleName.EntityName` or `ModuleName.A/ModuleName.A_B/ModuleName.B` |
 | `Microflow` `Nanoflow`   | Document ID | `ModuleName.DocumentName`                                             |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -787,6 +875,8 @@ The selection property allows a widget to read and set a selection that can be u
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type      | Description                                                                                                                     |
 |----------------|----------|---------------------|---------------------------------------------------------------------------------------------------------------------------------|
 | `type`         | Yes      | String              | Must be `selection`                                                                                                             |
@@ -795,17 +885,23 @@ The selection property allows a widget to read and set a selection that can be u
 | `defaultValue` | No       | String (Expression) | Default value for the property                                                                                                  |
 | `onChange`     | No       | Property Path       | The path to an [`action`](#action) property that will be run by the Mendix Platform when the selection is changed by the widget |
 
+{{< /expandable-table >}}
+
 #### XML Elements
 
 `<selectionTypes>` (required) – This element encapsulates `<selectionType>` elements which declare supported selection types available while configuring the selection property in Studio Pro.
 
 `<selectionType>` (required one or more) – This element defines the selection type in the `name` attribute.
 
+{{< expandable-table >}}
+
 | Supported Selection Types | Corresponding Types Client Components Receive |
 |---------------------------|-----------------------------------------------|
 | `None`                    | `undefined`                                   |
 | `Single`                  | `SelectionSingleValue`                        |
 | `Multi`                   | `SelectionMultiValue`                         |
+
+{{< /expandable-table >}}
 
 For more information, see the [SelectionValue](/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis-10/#selection-value) section of *Client APIs Available to Pluggable Widgets*.
 
@@ -922,6 +1018,8 @@ The editability property allows a pluggable widget to have an editable configura
 
 When a pluggable widget's property type changes, the Mendix Platform will automatically migrate the value of the property to the new type. The following table lists the property type changes that are supported:
 
+{{< expandable-table >}}
+
 | From           | To             |
 |----------------|----------------|
 | `TextTemplate` | `Expression`   |
@@ -938,6 +1036,8 @@ When a pluggable widget's property type changes, the Mendix Platform will automa
 | `Integer`      | `Decimal`      |
 | `Attribute`    | `Expression`   |
 | `Attribute`    | `TextTemplate` |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 When converting from `decimal` to `integer`, the value will be rounded to the closest integer.

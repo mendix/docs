@@ -22,6 +22,8 @@ There are several options for deployment with Mendix Cloud:
 
 Free Apps make it possible to start creating and deploying apps with Mendix for free. Free Apps have several limitations compared to licensed apps. The main limitations are summarized in the table below:
 
+{{< expandable-table >}}
+
 | Feature | Free App | Licensed App |
 | ------- | -------- | ------------ |
 | Number of users | Unlimited users for regular Free Apps; six concurrent users for an unlicensed app running on another cloud platform (such as SAP BTP) | Depends on your [pricing plan](#plans) |
@@ -42,6 +44,8 @@ Free Apps make it possible to start creating and deploying apps with Mendix for 
 | Historic app logs | Not available; only live logs are available | Available |
 | Backups | Performed daily and cannot be triggered manually; stored for up to two weeks | Performed daily and can also be created manually; kept for up to one year, depending on your plan |
 | Support | No support | Depends on your license option |
+
+{{< /expandable-table >}}
 
 #### Sleep Mode
 
@@ -123,11 +127,15 @@ If you need to use a different database, consider deploying your app to a differ
 
 Apps that run on Mendix Cloud are automatically assigned their own URLs. The format of the URL depends on the license and environment type, and can be one of the following:
 
+{{< expandable-table >}}
+
 | License Type | Environment | URL Format | Example URL |
 | ------------ | ----------- | ---------- | ----------- |
 | Licensed app | Production  | Depends on the region:<br /> `{app-name}.mendixcloud.com`<br />or<br />`{app-name}.apps.{region}.mendixcloud.com` | `myappname.mendixcloud.com`, <br /> `myappname.apps.ap-3a.mendixcloud.com` |
 | Licensed app | Test, acceptance, flexible environments | Depends on the region:<br /> `{app-name}-{environment-type}.mendixcloud.com`<br />or<br />`{app-name}-{environment-type}.apps.{region}.mendixcloud.com` | `myappname-accp.mendixcloud.com`, <br /> `myappname-accp.apps.ap-3a.mendixcloud.com` |
 | Free App     | N/A         | `{app-name}-sandbox.mxapps.io`<br />or<br />`{app-name}.mxapps.io` | `myfreeappname.mxapps.io` |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}Licensed apps run in clusters deployed on AWS. You can select the region for your app, but not for the cluster. Note that there can be multiple clusters in a region, and the URL of an app on some clusters in a region contains `apps.{region}`.{{% /alert %}}
 
@@ -170,6 +178,8 @@ If you have a Standard, Premium, or Premium Plus plan, you can redeem virtual cr
 
 The technical details for the cloud resource packs are listed below.
 
+{{< expandable-table >}}
+
 | Pack                                                                   | App RAM | App vCPU | DB RAM  | DB vCPU | DB Storage | File Storage |
 | ---------------------------------------------------------------------- | ------- | -------- | ------- | ------- | ---------- | ------------ |
 | XS21 Standard                                                                   | 1 GiB   | 0.25     | 1 GiB   | 2       | 5 GiB      | 10 GiB       |
@@ -182,9 +192,13 @@ The technical details for the cloud resource packs are listed below.
 | XXXXL21 Standard,<br>XXXXL21 Premium,<br>XXXXL21 Premium Plus                   | 128 GiB | 32       | 128 GiB | 16      | 640 GiB    | 1280 GiB     |
 | XXXXL21-5XLDB Standard,<br>XXXXL21-5XLDB Premium,<br>XXXXL21-5XLDB Premium Plus | 128 GiB | 32       | 256 GiB | 32      | 1280 GiB   | 1280 GiB     |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}Premium plans provide multi-AZ fallback, and Premium Plus plans provide multi-region fallback. For more details, see [Additional Resources](#additional-resources), below.{{% /alert %}}
 
 The legacy cloud resource packs listed below are still being used but are not available to new customers. 
+
+{{< expandable-table >}}
 
 | Legacy Pack | App RAM | App vCPU | DB RAM | DB vCPU | DB Storage | File Storage |
 | ----------- | ------- | -------- | ------ | ------- | ---------- | ------------ |
@@ -203,6 +217,8 @@ The legacy cloud resource packs listed below are still being used but are not av
 | L           | 4 GiB   | 1        | 4 GiB  | 2       | 20 GiB     | 20 GiB       |
 | XL          | 8 GiB   | 2        | 8 GiB  | 2       | 40 GiB     | 40 GiB       |
 | XXL         | 16 GiB  | 4        | 16 GiB | 4       | 80 GiB     | 80 GiB       |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 You can have a pack using a fraction of a vCPU. This is because several environments can run, completely isolated from each other, on a single virtual machine.

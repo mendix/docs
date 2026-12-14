@@ -93,12 +93,16 @@ The main entities are shown for reference in the diagram below. For technical do
 
 Make sure that the module role `User` is part of the user roles that are intended to chat with the model. Optionally, you can grant the `_addOn_ReadAll` role to Admins, so that users with that role can read all messages. Roles for usage monitoring and traceability are related to the respective monitoring snippets and pages.
 
+{{< expandable-table >}}
+
 | Module role | Description |
 | --- | --- |
 | `User` | Role needed for every user that should be able to interact with the chat components. Users can only read their messages (and related data). |
 | `_addOn_ReadAll` | Role can be granted additionally. Users with both roles can read all chat data. |
 | `UsageMonitoring` | Can view and export all token usage data. This is related to a module role with the same name in the GenAI Commons module. |
 | `TraceMonitoring` | Can view and access traceability data for monitoring and debugging purposes. This is related to the traceability functionality introduced with the GenAI Commons module. |
+
+{{< /expandable-table >}}
 
 ### Creating the Chat UI {#ui-components} 
 
@@ -246,6 +250,8 @@ The ConversationalUI module comes with stylesheets that are intended to work on 
 
 The following variables have a default value defined in the Conversational UI module. You can override the values by setting a custom value in the _custom-variables.scss file or your styling module. 
 
+{{< expandable-table >}}
+
 | Variable name | Description |
 | --- | --- |
 | `chat-width` | the max-width of the chat UI in a full-page setup |
@@ -259,11 +265,15 @@ The following variables have a default value defined in the Conversational UI mo
 | `chat-bubble-user-background` | the background color of a user message in the pop-up and sidebar chat | 
 | `chat-bubble-assistant-background` | the background color of an assistant message in the pop-up and sidebar chat |
 
+{{< /expandable-table >}}
+
 You can find the default values of these variables in the `_chat-variables.scss` file that is shipped with this module.
 
 #### Creating Custom SCSS {#customize-styling-classes}
 
 You can use the following classes in your custom stylesheets to create SCSS selectors, override the default Conversational UI styling, and modify the behavior of chat elements in your app. 
+
+{{< expandable-table >}}
 
 | Class name | Target element |
 | --- | --- | 
@@ -279,9 +289,13 @@ You can use the following classes in your custom stylesheets to create SCSS sele
 | `message--user` | a user message in the conversation |  
 | `chat-bubble-wrapper--user` | a user message in the pop-up and sidebar chat |  
 
+{{< /expandable-table >}}
+
 #### Creating a Custom Page {#custom-page}
 
 You may need to use the following classes when building a more complex custom page that includes Conversational UI components.
+
+{{< expandable-table >}}
 
 | Class name | Description |
 | --- | --- | 
@@ -292,6 +306,8 @@ You may need to use the following classes when building a more complex custom pa
 | `chat-dataview--display-contents` | To be added to any data view around chat components and its direct child `div` containers to prevent them from breaking the flex-flow on the page | 
 | `chat-page--fullheight` | To be added to the container of a full-screen chat to ensure it fills available space and maintains proper flex layout with wrapping and padding | 
 | `chat-page--fullheight-centered` | To be added to a full-screen chat container to center it on the page with a maximum width, while preserving the full-height flex layout and wrapping | 
+
+{{< /expandable-table >}}
 
 #### Markdown Rendering
 

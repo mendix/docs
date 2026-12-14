@@ -22,11 +22,15 @@ The customer implementation is a separate upgradable model instance (fork). It s
 
 ### Summary
 
+{{< expandable-table >}}
+
 | Options | Dedicated App | Cloud Node per Customer | Customer Access to Mendix Portal¹ | Model Access for Customer¹ |
 | --- | --- | --- | --- | --- |
 | ISV builds, no design-time adaptation needed | No | Optional | No | No |
 | ISV builds and adapts for customer as managed service | Yes | Yes | Optional for collaboration with [Feedback](/developerportal/app-insights/feedback/) and [Epics](/developerportal/project-management/epics/) | No |
 | Customized by customer or implementation partner | Yes | Yes | Yes, including access to the customer model | Yes |
+
+{{< /expandable-table >}}
 
 ¹Including the partner that implements on behalf of the customer.
 
@@ -82,12 +86,16 @@ Make sure to test this scenario before applying any customizations, since this o
 
 An adaptable solution can include multiple core and adaptable modules. When creating a solution, it is important to make a distinction between the different module types and their purpose in the application model:
 
+{{< expandable-table >}}
+
 | Type | Contains | Implementation | Responsibility |
 | --- | --- | --- | --- |
 | [Solution modules](/refguide/module-settings/#solution-module) | Immutable common core with intellectual property and core logic | Hidden | Build team |
 | [(Open) application modules](/refguide/module-settings/#app-module) | Adaptable parts of the app | Visible, can be changed | Shared between build and implementation teams | 
 | [UI modules](/refguide/ui-resources-package/) | Theming | Shown, can be changed | Shared between build and implementation teams |
 | Customer-specific modules | Customer-specific additions | Visible | Implementation team |
+
+{{< /expandable-table >}}
 
 You cannot see or alter the implementation details of solution models. For example, you cannot view the logic inside a microflow, change the parameters, or edit the data model. Implementation details act as a system module for your solution.
 

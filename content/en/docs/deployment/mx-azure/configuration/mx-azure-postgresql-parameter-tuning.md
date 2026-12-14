@@ -114,6 +114,8 @@ Only parameters with the `USERSET` context can be set with SQL. Parameters with 
 
 The following parameters are validated for use on Mendix on Azure. The context of a parameter determines how you can change it and whether a restart is needed.
 
+{{< expandable-table >}}
+
 | Parameter | Context | How to Change | Restart Required |
 | --- | --- | --- | --- |
 | `work_mem` | `USERSET` | SQL, Azure Portal, or Azure CLI | No |
@@ -123,6 +125,8 @@ The following parameters are validated for use on Mendix on Azure. The context o
 | `max_worker_processes` | `POSTMASTER` | Azure Portal or Azure CLI only, not SQL | Yes, always |
 | `random_page_cost` | `USERSET` | SQL, Azure Portal, or Azure CLI | No |
 
+{{< /expandable-table >}}
+
 {{% alert color="warning" %}}
 The `max_worker_processes` parameter is a postmaster-context parameter. It cannot be set from a SQL session, and a new value only takes effect after a full restart of the PostgreSQL server, which drops the database connections of every app environment in the cluster. Raise it only when you have first confirmed that `max_parallel_workers` cannot be raised far enough without it, and only during a maintenance window.
 {{% /alert %}}
@@ -130,6 +134,8 @@ The `max_worker_processes` parameter is a postmaster-context parameter. It canno
 ### Recommended Values by Workload
 
 The following values are starting points, not targets. Measure the effect on your own queries before you keep a value.
+
+{{< expandable-table >}}
 
 | Parameter | Transactional Apps | Reporting and Analytical Queries | Purpose |
 | --- | --- | --- | --- |
@@ -139,6 +145,8 @@ The following values are starting points, not targets. Measure the effect on you
 | `max_parallel_workers` | 4 | 8-16 | Parallel workers available across all queries, capped by `max_worker_processes` |
 | `max_worker_processes` | 8 (default) | 16 | Total background worker slots on the server, raise only to make room for a higher `max_parallel_workers` |
 | `random_page_cost` | 1.1 | 1.1 | Cost estimate for random reads, lowered because the server uses SSD storage |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 The `work_mem` parameter is allocated per sort or hash operation, not per connection, so a single query can consume several multiples of it and each parallel worker adds its own allocation. Keep `work_mem` multiplied by the expected number of concurrent connections and parallel workers per query well below half of the server memory. Setting `work_mem` too high is the most common cause of out-of-memory conditions on the shared server, which affects all app environments in the cluster.
@@ -150,6 +158,8 @@ The `work_mem` parameter is allocated per sort or hash operation, not per connec
 Changing any of the parameters below can crash the shared PostgreSQL server, cause permanent data loss, break the automated nightly backups and the read replica, or weaken the security posture of the server. Mendix cannot restore data lost this way, and support requests caused by these changes fall outside the [Mendix support coverage](/developerportal/deploy/mendix-on-azure/support/#example-unsupported-scenarios) for Mendix on Azure.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Parameter | Impact of Changing It |
 | --- | --- |
 | `shared_buffers` | Out-of-memory conditions and server crashes. The value is sized to the compute tier of the server. |
@@ -158,6 +168,8 @@ Changing any of the parameters below can crash the shared PostgreSQL server, cau
 | `fsync`, `synchronous_commit` | Permanent and unrecoverable data loss if the server or the underlying host fails. |
 | `wal_level` | Breaks the read replica and the automated backup and point-in-time restore capability of the server. |
 | `max_wal_size`, `checkpoint_timeout` | Long recovery times after a failure, and unpredictable restart behavior. |
+
+{{< /expandable-table >}}
 
 To change the compute tier or the storage performance tier of the server instead, use the **Edit Cluster** flow in the Mendix on Azure Portal, as described in [Configuring Mendix on Azure](/developerportal/deploy/mendix-on-azure/configuration/).
 

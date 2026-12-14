@@ -51,6 +51,8 @@ Filters are applied by appending a `$filter=...` parameter to the request. For e
 
 This table describes how to pass values for different attribute types:
 
+{{< expandable-table >}}
+
 | Type | How to Pass |
 | --- | --- |
 | String | Enclosed in single quotes (for example, `'John'`) |
@@ -58,9 +60,13 @@ This table describes how to pass values for different attribute types:
 | Datetime | For **OData 4**: a plain value (for example, `2021-12-31`). For **OData 3**: Preceded with `datetime` and enclosed in single quotes (for example, `datetime'2021-12-31'` or `datetime'<epoch value here>'`) |
 | Other | Plain value (for example, 15) |
 
+{{< /expandable-table >}}
+
 ### Comparison Operators
 
 We support the following comparison operators:
+
+{{< expandable-table >}}
 
 | Operator | Meaning | Example |
 | --- | --- | --- |
@@ -71,7 +77,11 @@ We support the following comparison operators:
 | ge | greater than or equal to | `/Employees?$filter=Age ge 15` |
 | le | less than or equal to | `/Employees?$filter=Age le 15` |
 
+{{< /expandable-table >}}
+
 ### Functions
+
+{{< expandable-table >}}
 
 | Function     | Example                                 | Returns |
 | ---          | ---                                     | ---     |
@@ -86,11 +96,15 @@ We support the following comparison operators:
 | minute       | `/Employees?$filter=minute(Registration) eq 55` | All employees registered on the 55th minute of any hour |
 | second       | `/Employees?$filter=second(Registration) eq 55` | All employees registered on the 55th second of any minute of any hour |
 
+{{< /expandable-table >}}
+
 <small>¹ In OData 3, the `contains` function is called `substringof`, and its arguments are reversed For example, `/Employees?$filter=substringof('f', Name)`</small>
 
 ### Combining Filters
 
 Filters can be combined with `and`, `or`, `not`, and `()`. For example: `?$filter=Name eq 'John' and (Age gt 65 or Age lt 11)`.
+
+{{< expandable-table >}}
 
 | Combination | Example |
 | --- | --- |
@@ -99,14 +113,20 @@ Filters can be combined with `and`, `or`, `not`, and `()`. For example: `?$filte
 | not | `/Employees?$filter=not(Name eq 'John')` |
 | ( ) | `/Employees?$filter=Name eq 'John' and (Age gt 65 or Age lt 11)` |
 
+{{< /expandable-table >}}
+
 ### Filtering by Association
 
 You can filter on attributes of an associated entity. The way you do this depends on whether the association exposes one object or a list of objects. You only need to include the associated entity’s name in the filter, not the association name.
+
+{{< expandable-table >}}
 
 | Type | Example |
 | --- | --- |
 | Filter on an associated object | `People?$filter=BirthPlace/CityName eq 'Rotterdam'` |
 | Filter on an associated list  | `City?$filter=BornIn/any(person:person/Year le 1919)` |
+
+{{< /expandable-table >}}
 
 Filtering on an associated object or list in this way is possible when you [expose associations as a link](/refguide9/odata-representation/#associations). It is not possible when you [expose associations as an associated object ID](/refguide9/odata-representation/#associations).
 

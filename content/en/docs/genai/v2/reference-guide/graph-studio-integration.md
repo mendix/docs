@@ -33,14 +33,12 @@ Graph Studio Integration has the following limitations:
 
 Before using Graph Studio Integration, make sure you have the following:
 
-* Access to a Siemens Graph Studio instance with one or more graphmarts that contain data, the URL of its MCP server, and the username and password of an account, preferably with read-only permissions
+* Access to a Siemens Graph Studio instance with at least one graphmart that contains data, the URL of its MCP server, and the username and password of an account, preferably with read-only permissions
 * Access to a text generation model (LLM) on Mendix Cloud GenAI or Azure AI Foundry
 
 ### Dependencies {#dependencies}
 
-The Graph Studio Integration module is [compatible with Agents Kit 2](/agents/agents-kit-2/#components), so make sure to use an app running on Studio Pro 11.18 or above.
-
-Graph Studio Integration requires the Agents Kit 2 modules, including [Agent Editor](/agents/agents-kit-2/reference-guide/agent-editor/) version 2.8.0 or above. Make sure they are installed in your app.
+Graph Studio Integration requires Studio Pro 11.12.5 or above. Make sure you also have Agent Editor and [its dependencies](/agents/agents-kit-2/reference-guide/agent-editor/#dependencies) installed in your app.
 
 ## Installation
 
@@ -88,7 +86,7 @@ The system prompt of `Agent_Graph_Template` has three placeholders. Fill them in
 * `<DOMAIN_GUIDANCE>` – Guidance for your domain and use case, such as what the data represents, common SPARQL `PREFIX` declarations, explanations of key classes and properties, how entities are labeled, and definitions of business terms that users refer to.
 
 {{% alert color="info" %}}
-Mendix recommends using an AI assistant with the module's skills to fill in these placeholders. For more information, see [AI Assistant Skills](#skills).
+Mendix recommends that you fill in these placeholders by asking an AI assistant to run the [`graph-setup`](#graph-setup) skill.
 {{% /alert %}}
 
 ## AI Assistant Skills {#skills}

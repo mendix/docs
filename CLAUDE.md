@@ -17,7 +17,7 @@ When instructions conflict, follow this order of precedence:
 
 ### Critical Constraints
 
-* Edit existing files in place using the Edit tool. Do not create new files unless explicitly requested. When a new file is requested, use the `docs-new-page` skill.
+* Edit existing files in place using the Edit tool. Do not create new files unless explicitly requested. When a new file is requested, suggest that the user run `/docs-draft`.
 * Preserve meaning and intent. Make the smallest set of edits that fully resolves the request.
 * Never add product claims, technical behavior, ticket numbers, or release facts unless explicitly requested and sourced from provided content.
 
@@ -91,7 +91,7 @@ Project‑specific preferences are also documented in the templates; consult the
 
 ### Front Matter
 
-All Markdown files begin with YAML metadata.
+All Markdown files begin with YAML metadata. For all pages, the required sections are front matter and the introduction; other sections vary by content type.
 
 * `title` – Human‑readable page title. (Required)
 * `url` – Page URL. Start and end with `/`, use only lowercase letters, numbers, and hyphens. Doesn't need to match the file path. Must be unique. (Required)
@@ -136,17 +136,6 @@ Less common shortcodes (`button`, `expandable-table`, `youtube`, `vidyard`, `swa
 2. **Check front matter** - Confirm the required fields (`title`, `url`, `description`) are present and follow the Front Matter rules above.
 3. **Proofread and edit** - Apply style, clarity, terminology, accessibility (alt text, `figure` shortcode), and structure fixes. Keep the meaning unless the user asks otherwise. Stop and ask before any change listed under "Ask for confirmation".
 4. **Verify links** - Link by page `url`, not file path, and confirm each target exists. If you changed or removed a `url` or anchor ID, search all docs for the old value and update every reference.
-
-## Content Creation Workflow
-
-If asked to create new content:
-
-1. Read `templates/README.md` to choose the template that matches the content type, then read that template.
-2. Use Write tool to create the new file based on the template.
-3. Remove the guidance comments from the template: `#` comments and inline comments in the front matter, and `[//]: #` comments in the body. Complete `title`, `url`, and `description`.
-4. Follow the editorial workflow above.
-
-For all pages, required sections are front matter and the introduction; other sections vary by content type.
 
 ## Safety Rules
 

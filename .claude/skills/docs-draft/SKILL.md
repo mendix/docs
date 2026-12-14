@@ -2,6 +2,7 @@
 name: docs-draft
 description: Drafts new documentation content, as one or more new pages from the matching templates in `templates/`, as additions to existing pages, or both. Use when the user asks to create, write, draft, add to, or start new documentation pages, files, or content.
 user-invocable: true
+disable-model-invocation: true
 ---
 
 Draft new content by following these steps:
@@ -24,7 +25,7 @@ Draft new content by following these steps:
 
     Don't fill in missing or ambiguous information. Ask for it, or plan a placeholder for gaps the user can't fill yet. If the sources lack the facts the content is built on, stop after the plan and don't create files until the user replies. If the user's reply changes the scope (adds or removes pages or content areas, includes material the plan excluded, or changes the placement), present a revised plan and wait for confirmation before drafting.
 7. Create each new file based on its template. Add the planned content to existing pages in place. For release notes, add the new section to the existing file, using the template's structure, and create the file only if none exists.
-8. Clean up each new page as the template's comments and the Content Creation Workflow in CLAUDE.md describe. Complete the required front matter, and keep an optional section only if most of the nearby pages from step 3 have it. If nearby pages have a section that the source material doesn't cover, don't fill it in. Ask the user for the information in a single question, and delete the section if they have none.
+8. Clean up each new page. Remove the template's guidance comments (`#` comments and inline comments in the front matter, and `[//]: #` comments in the body). Complete the required front matter (`title`, `url`, and `description`), and keep an optional section only if most of the nearby pages from step 3 have it. If nearby pages have a section that the source material doesn't cover, don't fill it in. Ask the user for the information in a single question, and delete the section if they have none.
 9. Complete the introduction and the remaining sections of each new page. Mark each placeholder with the `todo` shortcode on its own line, and list them in the final summary. Add images only if the user provides them. Where an image is needed and none is available, leave out the `figure` shortcode and list the location in your final summary.
 10. Compare the files you created or changed with the input the user provided, and give the user a summary of what you did. Flag any input you left out and why. Search sibling pages and flag anything in other files that the new pages make outdated (such as labels or dates) and any conflicts with the new pages. Note any pages that need a link to the new pages. Prioritize technical accuracy. If it isn't clear which source to trust, ask the user. For release notes, flag changes whose release inclusion couldn't be verified, missing customer impact or compatibility information.
 11. Verify that any linked pages exist in the repo. Link to the related pages found in step 3, and link the new pages to each other where relevant.

@@ -22,7 +22,11 @@ Before starting this how-to, complete the following prerequisites:
 * `componentName` – The name of the extension prefixed with `extension/`. For example, `extension/myextension`.
 * `uiEntrypoint` – The name mapped from the `manifest.json` file.
 * `componentInput` (optional) – An object with the data to pass to your web content. This property is available in Studio Pro 11.18 and above. For more information, see [Passing Data with `componentInput`](#component-input).
-* `queryParams` (optional) – A key-value pair object with string values for passing data to your web content. This property will be deprecated. Use `componentInput` instead. For more information, see the [Replacing `queryParams`](#replacing-queryparams) section below.
+* `queryParams` (optional) – A key-value pair object with string values for passing data to your web content. 
+
+{{% alert type="info" %}}
+The `queryParams` property will be deprecated in an upcoming release. Use `componentInput` instead. For more information, see the [Replacing `queryParams`](#replacing-queryparams) section below.
+{{% /alert %}}
 
 ## Passing Data with `componentInput` {#component-input}
 
@@ -165,7 +169,7 @@ export const component: IComponent = {
 ## Passing Data with `queryParams` {#query-params}
 
 {{% alert color="warning" %}}
-The `queryParams` property will be deprecated. At this time, it works in all Studio Pro versions, but use `componentInput` in new extensions if you do not need to support Studio Pro 11.17 and below. For more information, see [Replacing `queryParams`](#replacing-queryparams).
+The `queryParams` property will be deprecated in an upcoming release. At this time, it works in all Studio Pro versions, but use `componentInput` in new extensions if you do not need to support Studio Pro 11.17 and below. For more information, see [Replacing `queryParams`](#replacing-queryparams).
 {{% /alert %}}
 
 `queryParams` accepts an object with string values. It works for tabs, panes, and dialogs.
@@ -242,7 +246,7 @@ export const component: IComponent = {
 ## Replacing `queryParams` {#replacing-queryparams}
 
 {{% alert color="warning" %}}
-The `queryParams` property of `UISpec` will be deprecated. Use `componentInput` instead, which is available from Studio Pro 11.18.
+The `queryParams` property of `UISpec` will be deprecated in an upcoming release. Use `componentInput` instead, which is available from Studio Pro 11.18.
 {{% /alert %}}
 
 Before `componentInput` existed, extensions used `queryParams` to pass data to web content. It only supported a flat object of string values, which were sent to the web content as part of its URL. This had the following drawbacks:

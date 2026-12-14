@@ -48,6 +48,8 @@ The name of the list to aggregate.
 
 Defines which type of aggregation is applied.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Average | The average of all values of an attribute from the list of objects. |
@@ -55,6 +57,8 @@ Defines which type of aggregation is applied.
 | Minimum | The minimum of all values of an attribute from the list of objects. |
 | Maximum | The maximum of all values of an attribute from the list of objects. |
 | Sum | The sum of all values of an attribute from the list of objects. |
+
+{{< /expandable-table >}}
 
 ### Attribute
 

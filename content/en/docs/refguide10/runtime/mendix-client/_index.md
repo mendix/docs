@@ -251,6 +251,8 @@ When the app is deployed, the static resources are placed in a separate structur
 
 When the Mendix client is running, it sets a number of technical cookies to record information about the session. These can include:
 
+{{< expandable-table >}}
+
 | Name  | Source | Purpose | Path | Duration | HttpOnly | 
 | --- | --- | --- | --- | --- | --- |
 | **mx-cookie-test** | Client | Tests whether the browser supports cookies | `/` | deleted immediately after setting it | `false` |
@@ -265,6 +267,8 @@ When the Mendix client is running, it sets a number of technical cookies to reco
 | **useAuthToken** | Runtime | Lets the runtime know whether to generate an authtoken or not—*introduced for apps created in Mendix version 10.9.0 and above* | `/` | until the end-user closes their browser (session cookie) |  `true` | 
 | **authtoken** | Runtime | Used to hold the authentication token—*introduced for apps created in Mendix version 10.9.0 and above* | `/` | until the authentication token expires |  `true` | 
 | **clear_cache** | Runtime | Instructs the client to clear the cached session data whenever a new end-user signs in to an offline application. If the client is not directly used for the sign-in functionality, you can use the newly added Java API, [addSessionCookies](https://apidocs.rnd.mendix.com/10/runtime/com/mendix/m2ee/api/IMxRuntimeResponse.html#addSessionCookies), which sets all necessary cookies related to the session.—*introduced for apps created in Mendix version 10.13.0 and above* | `/` | until client starts or end-user closes their browser | `false`³ | 
+
+{{< /expandable-table >}}
 
 ¹*Offline sessions* are sessions created for users using an offline or native mobile [navigation profile](/refguide10/navigation/#profiles).
 

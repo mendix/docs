@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-17 (09) control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-17 (09) |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

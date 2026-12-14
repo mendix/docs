@@ -126,6 +126,8 @@ You can instead enter a plan. The Operator then creates that resource, and the s
 
 ### Database Plan Keys
 
+{{< expandable-table >}}
+
 | Data Type | Key | Example Value |
 | --- | --- | --- |
 | Database type (for example, PostgreSQL) | **database-type** | `PostgreSQL` |
@@ -135,9 +137,13 @@ You can instead enter a plan. The Operator then creates that resource, and the s
 | Database user name | **database-username** | `my-app-user-1` |
 | Database password | **database-password** | |
 
+{{< /expandable-table >}}
+
 Leave `database-password` out when the database authenticates the app by its identity. See [What the Secret Store Does Not Provision](#secret-store-no-provisioner).
 
 ### Storage Plan Keys
+
+{{< expandable-table >}}
 
 | Data Type | Key | Example Value |
 | --- | --- | --- |
@@ -147,17 +153,23 @@ Leave `database-password` out when the database authenticates the app by its ide
 | S3 Storage secret access key | **storage-secret-access-key** | `A###################################` |
 | S3 subdirectory (or bucket name for S3-like storage systems) | **storage-bucket-name** | `subdirectory` |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 Currently, only AWS S3 or S3-compatible providers are supported.  
 {{% /alert %}}
 
 ### Administrator Passwords
 
+{{< expandable-table >}}
+
 | Data Type | Key |
 | --- | --- |
 | PCLM admin password | **pclm-admin-password** |
 | Private Mendix Platform admin password | **mx-admin-password** |
 | PCLM admin username | **pclm-admin-username** |
+
+{{< /expandable-table >}}
 
 ## Optional: Configuring Azure Key Vault {#azure-key-vault}
 
@@ -166,6 +178,8 @@ Currently, only AWS S3 or S3-compatible providers are supported.
 You can instead enter a plan name for **DatabasePlan** or **Storageplan**. The Operator then creates that resource, and you do not store that resource's keys in the vault. The secret store supplies the other settings, such as the MxAdmin password and the license-manager credentials. For more information, see [What the Secret Store Does Not Provision](#secret-store-no-provisioner).
 
 ### Database Plan Keys
+
+{{< expandable-table >}}
 
 | Data Type | Key | Example Value |
 | --- | --- | --- |
@@ -176,9 +190,13 @@ You can instead enter a plan name for **DatabasePlan** or **Storageplan**. The O
 | Database user name | **database-username** | `pxx` |
 | Database password | **database-password**    | `passxx` |
 
+{{< /expandable-table >}}
+
 Leave `database-password` out when the database authenticates the app by its identity. Key Vault rejects an empty value, and a stored value is used instead of an Entra token. For more information, see [What the Secret Store Does Not Provision](#secret-store-no-provisioner).
 
 ### Storage Plan Keys
+
+{{< expandable-table >}}
 
 | Data Type | Key | Example Value | Notes |
 | --- | --- | --- | --- |
@@ -192,13 +210,19 @@ Leave `database-password` out when the database authenticates the app by its ide
 | Use managed identity authentication for Azure Blob Storage | **storage-azure-use-default-azure-credential** | `false` | Set to `true` to use managed identity authentication for Azure Blob Storage. |
 | Azure Blob Storage endpoint | **storage-azure-blob-endpoint** | `https://example.blob.core.windows.net/` | |
 
+{{< /expandable-table >}}
+
 ### Administrator Passwords
+
+{{< expandable-table >}}
 
 | Data Type | Key |
 | --- | --- |
 | PCLM admin password | **pclm-admin-password** |
 | Private Mendix Platform admin password | **mx-admin-password** |
 | PCLM admin username | **pclm-admin-username** |
+
+{{< /expandable-table >}}
 
 The chart mounts `pclm-admin-username` and `pclm-admin-password` as the constants `Common.PCLM_USERNAME` and `Common.PCLM_PASSWORD`.
 

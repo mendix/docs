@@ -37,19 +37,27 @@ For data-driven tests, the dataset is displayed in the **test data** column. The
 
 The results of your test cases are displayed as the following labels:
 
+{{< expandable-table >}}
+
 | Label| Meaning |
 | ---- | ------- |
 | Passed | The test was completed successfully. |
 | Failed | The test has failed. |
 | Not Executed| The execution of this test was skipped or it has not been run yet. |
 
+{{< /expandable-table >}}
+
 The following three icons exist for test cases, test suites, and data-driven test cases:
+
+{{< expandable-table >}}
 
 | Icon                                     | Meaning    |
 | ---------------------------------------- | ---------- |
 |{{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-app/test-case-icon.png" class="no-border" >}} | Test case  |
 |{{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-app/test-suite-icon.png" class="no-border" >}} | Test suite |
 |{{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-app/ddt-icon.png" class="no-border" >}}| Data-driven test case |
+
+{{< /expandable-table >}}
 
 To open the latest execution log, click **Show Log**. When you click the **name of a test case/test suite**, the edit page opens.
 
@@ -87,10 +95,14 @@ You edit, create, and delete the applications by clicking the buttons in the top
 
 When you create a new application, set the following parameters:
 
+{{< expandable-table >}}
+
 | Field | Description                              |
 | ----- | ---------------------------------------- |
 | Name  | The name of the application.             |
 | URL   | The URL under which the Mendix application to test is running. |
+
+{{< /expandable-table >}}
 
 ### Selenium Hubs
 
@@ -100,11 +112,15 @@ Under **Selenium Hubs**, you add the different Selenium hubs that you use for th
 
 In the **Edit Selenium Hub** dialog box, set the following parameters:
 
+{{< expandable-table >}}
+
 | Field               | Description                              |
 | ------------------- | ---------------------------------------- |
 | Name                | The name of the Selenium hub.            |
 | URL                 | The URL of the Selenium server.          |
 | Custom Capabilities¹ | Sets the Selenium DesiredCapabilities (for more information, see [Class DesiredCapabilities](https://seleniumhq.github.io/selenium/docs/api/java/org/openqa/selenium/remote/DesiredCapabilities.html)). |
+
+{{< /expandable-table >}}
 
 ATS automatically retrieves the parallel test session limit from the Selenium hub. This limit is updated every 15 minutes. If ATS is not able to get the limit from the Selenium hub, it is set to one single test execution at a time.
 

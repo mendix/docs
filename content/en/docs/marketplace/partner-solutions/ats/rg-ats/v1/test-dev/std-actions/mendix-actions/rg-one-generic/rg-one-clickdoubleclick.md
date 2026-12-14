@@ -18,7 +18,11 @@ Optionally you can specify if a doubleclick should be performed or not.
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
---- | --- | --- | ---
-Element | WebElement | yes | The WebElement you want to click/doubleclick
-Doubleclick | Boolean |no | Perform a doubleclick
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Element | WebElement | yes | The WebElement you want to click/doubleclick |
+| Doubleclick | Boolean | no | Perform a doubleclick |
+
+{{< /expandable-table >}}

@@ -46,12 +46,16 @@ The user role properties are split into two sections:
 
 General properties of user roles are described in the table below:
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Name | The name of the user role. This name is shown to end-users who can create or edit user accounts in the application. Blank apps usually start with the **User** and **Administrator** user roles. |
 | Documentation | Additional information about the user role. This information helps you to assign the correct module roles to each user role. |
 | Module roles | A list of module roles whose access rights are added to this user role. An end-user that is assigned this user role gets all access rights of the module roles of that user role. |
 | Check security | Specifies whether Studio Pro checks during development that security settings for this user role are consistent.<br/>You can choose to not check security for a user role. For example, user roles that are used only for web service end-users do not need to be checked because they never sign in to the client. For more information on the security check, see the [Check Security](/refguide/app-security/#check-security) section of *App Security*. |
+
+{{< /expandable-table >}}
 
 ### User Management Properties {#user-management}
 
@@ -65,11 +69,15 @@ Take for example an app with three defined user roles: `User`, `Administrator`, 
 
 The following table shows which end-users the `SubAdministrator` user role can manage:
 
+{{< expandable-table >}}
+
 | End-User Name | Has User Roles | SubAdministrator can manage |
 | --- | --- | --- |
 | User1 | `User` | Yes¹ |
 | User2 | `SubAdministrator` | No |
 | User3 | `User` and `SubAdministrator` | No² |
+
+{{< /expandable-table >}}
 
 ¹ The SubAdministrator can only grant or remove the `User` user role.
 ² Although `User` is a manageable role, User3 also has the `SubAdministrator` user role which is not a manageable role for a SubAdministrator.

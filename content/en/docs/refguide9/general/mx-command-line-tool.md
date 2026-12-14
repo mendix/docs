@@ -35,11 +35,15 @@ Use the following command pattern for `mx convert`:
 
 The `OPTIONS` are described in the table below:
 
+{{< expandable-table >}}
+
 | Option | Shortcut | Result |
 | --- | --- | --- |
 | `--help` | `-h` | Displays the help text and exits. |
 | `--in-place` | `-p` | Converts the current app directory. Use this option to convert a folder containing a Mendix app. Otherwise, `mx convert` will convert *.mpk* files. | 
 | `--skip-error-check` | `-s` | Does not check for errors. Use this option to disable app error-checking during the conversion. When omitted, the tool will report on the number of errors, warnings, and deprecations in the app and do the conversion. |
+
+{{< /expandable-table >}}
 
 For `INPUT...`, enter one or more *.mpk* files or one directory that needs to be converted.
 
@@ -52,15 +56,21 @@ For `OUTPUT`, enter the output location for the converted results. Mind the foll
 
 Examples of commands are described in the table below:
 
+{{< expandable-table >}}
+
 | Example | Result |
 | --- | --- |
 | `mx convert --in-place C:\MxProjects\App-main` | Converts the app in folder `C:\MxProjects\App-main` to the specific Studio Pro version which the mx tool is bundled with. |
 | `mx convert C:\Mendix\App1.mpk C:\Mendix\App2.mpk C:\Mendix\ConvertedProjects\` | Converts the *App1.mpk* and *App2.mpk* app packages that are in the *C:\Mendix\* folder and puts the results in the `C:\Mendix\ConvertedProjects\` folder. |
 | `mx convert --skip-error-check C:\Mendix\Packages\ C:\Mendix\ConvertedPackages\` | Converts all app packages in the `C:\Mendix\Packages\` folder to the `C:\Mendix\ConvertedPackages\` folder without checking for errors. |
 
+{{< /expandable-table >}}
+
 #### Return Codes
 
 Return codes are described in the table below:
+
+{{< expandable-table >}}
 
 | Return Code | Description |
 | --- | --- |
@@ -68,6 +78,8 @@ Return codes are described in the table below:
 | 1 | An internal error occurred. |
 | 2 | There is something wrong with the command-line options. |
 | 3 | Converting failed. |
+
+{{< /expandable-table >}}
 
 ### mx create-project Command
 
@@ -79,6 +91,8 @@ Use the following command pattern: `mx create-project [OPTIONS] [TEMPLATE-MPK-FI
 
 The `OPTIONS` are described in the table below:
 
+{{< expandable-table >}}
+
 | Option | Default Value | Result |
 | --- | --- | --- |
 | `app-name` | App | Assigns the specified app name to the app. |
@@ -86,11 +100,15 @@ The `OPTIONS` are described in the table below:
 | `language-code` | en_US | The default language of the app. | 
 | `sprintr-app-id` | Optional | Associates the app [feedback features](/developerportal/app-insights/feedback/) with the provided [app](/developerportal/#my-projects) in **Projects**. The value is a GUID. When accessing the app in [Projects](https://projects.home.mendix.com/), this ID can be found in the browser's URL (for example, `1a428ea7-b00e-4166-9b23-20b7be88a40e`). |
 
+{{< /expandable-table >}}
+
 `TEMPLATE-MPK-FILE` is an optional path to a Mendix app package (*.mpk*) file. If this argument is omitted, the app is created with a default empty project template.
 
 #### Examples
 
 Examples of commands are described in the table below:
+
+{{< expandable-table >}}
 
 | Example | Result |
 | --- | --- |
@@ -98,15 +116,21 @@ Examples of commands are described in the table below:
 | `mx create-project --app-name MyFirstApp --output-dir C:\Projects\MyFirstApp` | Creates an app named `MyFirstApp` in the *C:\Projects\MyFirstApp* folder using all the default parameters. |
 | `mx create-project C:\Templates\ExpenseReportTemplate.mpk` | Creates an app with the default parameters from a template located at *C:\Templates\ExpenseReportTemplate.mpk*. |
 
+{{< /expandable-table >}}
+
 #### Return Codes
 
 Return codes are described in the table below:
+
+{{< expandable-table >}}
 
 | Return Code | Description |
 | --- | --- |
 | 0 | The app creation was successful. |
 | 1 | An internal error occurred. |
 | 2 | There is something wrong with the command-line options. |
+
+{{< /expandable-table >}}
 
 ### mx check Command [version 9.10+] {#check}
 
@@ -124,12 +148,16 @@ Use the following command pattern for `mx check`:
 
 The `OPTIONS` are described in the table below:
 
+{{< expandable-table >}}
+
 | Option           | Shortcut | Result                                                       |
 | ---------------- | -------- | ------------------------------------------------------------ |
 | `--help`         | `-h`     | Displays the help text and exits.                            |
 | `--warnings`     | `-w`     | Include warnings in the output                               |
 | `--deprecations` | `-d`     | Include deprecations in the output                           |
 | `--performance`  | `-p`     | [version 9.16+] Include performance checks in the output (performance recommendations are only output if there are no errors) |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Errors in the MPR are always reported.
@@ -143,6 +171,8 @@ From Studio Pro 9.17, you can optionally specify the path to an exported Suppres
 
 Examples of commands are described in the table below:
 
+{{< expandable-table >}}
+
 | Example                                                      | Result                                                       |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | `mx check --help`                                            | Displays the help text for the check command.                |
@@ -152,9 +182,13 @@ Examples of commands are described in the table below:
 | `mx check C:\MxProjects\App-main\App-main.mpr c:\MxFiles\my-exported-suppressed-warnings.json --warnings` | Checks the app at `C:\MxProjects\App-main\App-main.mpr` for errors and warnings. Suppressed warnings will be read from the JSON file *my-exported-suppressed-warnings.json*. |
 | `mx check C:\MxProjects\App-main\App-main.mpr -w -d -p`      | Checks the app at `C:\MxProjects\App-main\App-main.mpr` for errors, warnings, deprecations, and performance recommendations. |
 
+{{< /expandable-table >}}
+
 #### Return Codes
 
 Return codes are described in the table below:
+
+{{< expandable-table >}}
 
 | Return Code | Description                             |
 | ----------- | --------------------------------------- |
@@ -163,6 +197,8 @@ Return codes are described in the table below:
 | 2           | Warnings were found.                    |
 | 4           | Deprecations were found.                |
 | 8           | Performance recommendations were found. |
+
+{{< /expandable-table >}}
 
 Those values are logically OR combined to indicate when there are a mix of errors, warnings, deprecations, or performance recommendations.
 
@@ -189,9 +225,13 @@ Use the following command pattern for `mx show-version`:
 
 The `OPTIONS` are described in the table below:
 
+{{< expandable-table >}}
+
 | Option | Shortcut | Result |
 | --- | --- | --- |
 | `--help` | `-h` | Displays the help text and exits. |
+
+{{< /expandable-table >}}
 
 For `INPUT`, enter an *.mpr* file.
 
@@ -199,18 +239,26 @@ For `INPUT`, enter an *.mpr* file.
 
 Examples of commands are described in the table below:
 
+{{< expandable-table >}}
+
 | Example | Result |
 | --- | --- |
 | `mx show-version --help` | Displays the help text for the `show-version` command. |
 | `mx show-version C:\Mendix\App1\App1.mpr` | Displays the version of Studio Pro that was last used to open the app. |
 
+{{< /expandable-table >}}
+
 #### Return Codes
 
 Return codes are described in the table below:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | 0 | The command ran successfully. |
+
+{{< /expandable-table >}}
 
 ### mx show-java-version Command [version 9.24.26+]{#show-java-version}
 
@@ -234,18 +282,26 @@ For `INPUT`, enter a *.mpr* file.
 
 Examples of commands are described in the table below:
 
+{{< expandable-table >}}
+
 | Example | Result |
 | --- | --- |
 | `mx show-java-version C:\Mendix\App1\App1.mpr` | Displays the configured Java version of the app. |
+
+{{< /expandable-table >}}
 
 #### Return Codes
 
 Return codes are described in the table below:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | 0 | The command ran successfully. |
 | 1 | The command failed. For example because the *.mpr* file could not be found. |
+
+{{< /expandable-table >}}
 
 ### mx merge Command [version 9.17+]
 
@@ -261,9 +317,13 @@ Use the following command pattern for `mx merge`:
 
 The `OPTIONS` are described in the table below:
 
+{{< expandable-table >}}
+
 | Option   | Shortcut | Result                            |
 | -------- | -------- | --------------------------------- |
 | `--help` | `-h`     | Displays the help text and exits. |
+
+{{< /expandable-table >}}
 
 `BASE` is common base commit.
 
@@ -281,6 +341,8 @@ If there are conflicts during the merge, you have to resolve those by opening th
 
 #### Return Codes
 
+{{< expandable-table >}}
+
 | Return Code | Description                                                  |
 | ----------- | ------------------------------------------------------------ |
 | 0           | Merge is successful, there are no conflicts. *MINE.mpr* contains the result of the merge. |
@@ -288,6 +350,8 @@ If there are conflicts during the merge, you have to resolve those by opening th
 | 2           | Conflicts are detected. Open *MINE.mpr* in Studio Pro to resolve them. |
 | 3           | This code means an exception – an error occurred during the merge. Error details are printed to the command line output. |
 | 4           | The version is unsupported.                                  |
+
+{{< /expandable-table >}}
 
 ### mx show-app-version Command [version 9.24.2+]
 
@@ -301,10 +365,14 @@ Use the following command pattern for `mx show-app-version`:
 
 The `OPTIONS` are described in the table below:
 
+{{< expandable-table >}}
+
 | Option       | Shortcut | Result                            |
 | ------------ | -------- | --------------------------------- |
 | `--based-on` | `-b`     | Show `Based on` version.          |
 | `--help`     | `-h`     | Displays the help text and exits. |
+
+{{< /expandable-table >}}
 
 For MPR-FILE, enter an *.mpr* file.
 
@@ -348,11 +416,15 @@ In case of errors the exit code consists of 3 digits XYZ:
 
  The table below shows return codes and their meaning:
 
+{{< expandable-table >}}
+
 | Return Code | Description                                                  |
 | ----------- | ------------------------------------------------------------ |
 | 0           | No errors                                                    |
 | 315         | if -b was specified but the app is not based on a solution.  |
 | 313         | if -b was not specified but distribution as a solution is not enabled for the app. |
+
+{{< /expandable-table >}}
 
 ### mx set-app-version Command [version 9.24.2+]
 
@@ -366,9 +438,13 @@ Use the following command pattern for `mx set-app-version`:
 
 The `OPTIONS` are described in the table below:
 
+{{< expandable-table >}}
+
 | Option   | Shortcut | Result                            |
 | -------- | -------- | --------------------------------- |
 | `--help` | `-h`     | Displays the help text and exits. |
+
+{{< /expandable-table >}}
 
 For MPR-FILE, enter an *.mpr* file.
 
@@ -410,11 +486,15 @@ In case of errors, the exit code consists of three digits XYZ:
 
  The table below shows return codes and their meaning:
 
+{{< expandable-table >}}
+
 | Return Code | Description                                              |
 | ----------- | -------------------------------------------------------- |
 | 0           | No errors                                                |
 | 124         | if Version is not in SemVer format                       |
 | 313         | if Distribution as a solution is not enabled for the app |
+
+{{< /expandable-table >}}
 
 ### Undocumented Options
 

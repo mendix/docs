@@ -70,6 +70,8 @@ After installing the OpenAI connector, you can find it in the **Marketplace Modu
 
 OpenAI configuration requires the following inputs: 
 
+{{< expandable-table >}}
+
 | Parameter   | Value                                                        |
 | ----------- | ------------------------------------------------------------ |
 | Display name | The name identifier of a configuration (for example, *MyConfiguration*). |
@@ -77,9 +79,13 @@ OpenAI configuration requires the following inputs:
 | Endpoint    | The API endpoint (for example, `https://api.openai.com/v1`). |
 | Token     | The access token to authorize your API call. <br />To get an API key, follow these steps:<ol><li>Create an account and sign in at [OpenAI](https://platform.openai.com/).</li><li> Go to the [API key page](https://platform.openai.com/account/api-keys) to create a new secret key. </li><li>Copy the API key and save this somewhere safe.</li></ol> |
 
+{{< /expandable-table >}}
+
 #### Microsoft Foundry Configuration {#azure-openai-configuration}
 
 Microsoft Foundry configuration requires the following inputs: 
+
+{{< expandable-table >}}
 
 | Parameter | Value |
 | -------------- | ------------------------------------------------------------ |
@@ -88,6 +94,8 @@ Microsoft Foundry configuration requires the following inputs:
 | Endpoint | The API endpoint (for example, `https://your-resource-name.openai.azure.com/openai/deployments/`).<br />For details on how to obtain `your-resource-name`, see the [Obtaining Resource Name](#azure-resource-name) section below. |
 | Azure key type | The type of token entered in the API key field. For Azure OpenAI, two types of keys are currently supported: Microsoft Entra token and API key. <br />For details on generating a Microsoft Entra access token, see [How to Configure Azure OpenAI Service with Managed Identities](https://learn.microsoft.com/en-gb/azure/ai-services/openai/how-to/managed-identity). Alternatively, if your organization allows it, you can use the Azure `api-key` authentication mechanism. For details on obtaining an API key, see the [Obtaining API Keys](#azure-api-keys) section below. For more information, see the [Technical Reference](#technical-reference) section. |
 | Token / API key | The access token to authorize your API call. |
+
+{{< /expandable-table >}}
 
 ##### Obtaining the Resource Name {#azure-resource-name}
 
@@ -103,12 +111,16 @@ Microsoft Foundry configuration requires the following inputs:
 
 ##### Adding Azure AI Search Resources {#azure-ai-search}  
 
+{{< expandable-table >}}
+
 | Parameter | Value |
 | -------------- | ------------------------------------------------------------ |
 | Display name | The name identifier of an Azure AI Search Resource (for example, *MySearchResource*). |
 | Endpoint URL | The API endpoint (for example, `https://your-resource-name.search.windows.net`).<br />For details on how to obtain `your-resource-name`, see [Azure AI Search service in the Azure portal](https://learn.microsoft.com/en-us/azure/search/search-create-service-portal). |
 | API version | The version of the REST API. |
 | API key | The access token to authorize your API call. |
+
+{{< /expandable-table >}}
 
 After saving, the indexes in this resource are automatically synced and displayed in the configuration page. All indexes can be added to the request when using Chat completions.
 
@@ -123,6 +135,8 @@ A [deployed model](/agents/agents-kit-1/reference-guide/commons/#deployed-model)
 1. If needed, click the three dots ({{% icon name="three-dots-menu-horizontal" %}}) icon for an OpenAI configuration to open the **Manage Deployed Models** dialog box.
 2. For each additional model, add a record. The following fields are required:
 
+    {{< expandable-table >}}
+
     | Field | Description |
     | -------------- | ------------------------------------------------------------ |
     | Display name | The reference for app users when selecting the model. |
@@ -130,6 +144,8 @@ A [deployed model](/agents/agents-kit-1/reference-guide/commons/#deployed-model)
     | Output modality | The output of the model. This connector currently supports text, embeddings, and images.
     | Input modality | The input modalities accepted by the model. This connector currently supports text and images.
     | Azure API version | Azure OpenAI only. The API version to use for this operation. It follows the `yyyy-MM-dd` format. For supported versions, see [Azure OpenAI documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/reference). The supported versions can vary depending on the type of model, so make sure to look for the right section (such as Chat Completions, Image Generation, or Embeddings) on that page. |
+
+    {{< /expandable-table >}}
 
 3. Close the dialog box and test the configuration with the newly created deployed models.
 
@@ -282,12 +298,16 @@ The **Documentation** pane displays the documentation for the currently selected
 
 All [tool choice types](/agents/agents-kit-1/reference-guide/commons/#enum-toolchoice) from GenAI Commons for the [Tools: Set Tool Choice](/agents/agents-kit-1/reference-guide/commons/#set-toolchoice) action are supported. For API mapping reference, see the table below:
 
+{{< expandable-table >}}
+
 | GenAI Commons (Mendix) | OpenAI  |
 | -----------------------| ------- |
 | auto                   | auto    |
 | any                    | required|
 | none                   | none    |
 | tool                   | tool    |
+
+{{< /expandable-table >}}
 
 ### Knowledge Base Retrieval
 

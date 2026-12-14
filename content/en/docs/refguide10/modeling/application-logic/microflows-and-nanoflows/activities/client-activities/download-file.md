@@ -51,10 +51,14 @@ File document specifies the file to be downloaded. The file data is stored in an
 
 **Show file in browser** defines whether the file is downloaded to a location specified by the end-user or shown directly in the browser.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | True | File is downloaded to the location for temporary internet files and shown on a new page in the browser. |
 | False | File is downloaded to the location specified by the end-user. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 On mobile devices files are always shown in a browser window.

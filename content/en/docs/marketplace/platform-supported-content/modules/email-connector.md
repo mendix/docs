@@ -107,6 +107,8 @@ The domain model in Mendix is a data model that describes the information in you
 
 The **EmailAccount** entity manages email account configurations, authentication methods, and security settings for both incoming and outgoing email operations.
 
+{{< expandable-table >}}
+
 | Attribute                    | Description                                                    |
 |------------------------------|----------------------------------------------------------------|
 | Username                     | Account login credentials for email server authentication      |
@@ -124,9 +126,13 @@ The **EmailAccount** entity manages email account configurations, authentication
 | isOAuthUsed                  | Indicates OAuth 2.0 authentication method is enabled           |
 | isEmailConfigAutoDetect      | Enables automatic server configuration discovery               |
 
+{{< /expandable-table >}}
+
 ##### IncomingEmailConfiguration {#incoming-email-configuration}
 
 The **IncomingEmailConfiguration** entity manages email retrieval settings, processing options, and server connection parameters for incoming messages.
+
+{{< expandable-table >}}
 
 | Attribute          | Description                                          |
 |--------------------|------------------------------------------------------|
@@ -142,9 +148,13 @@ The **IncomingEmailConfiguration** entity manages email retrieval settings, proc
 | ServerHost         | Incoming mail server hostname or IP address          |
 | ServerPort         | Incoming mail server port                            |
 
+{{< /expandable-table >}}
+
 ##### OutgoingEmailConfiguration {#outgoing-email-configuration}
 
 The **OutgoingEmailConfiguration** entity manages Send Protocol settings, security protocols, and reliability options for sending emails.
+
+{{< expandable-table >}}
 
 | Attribute        | Description                                          |
 |------------------|------------------------------------------------------|
@@ -155,9 +165,13 @@ The **OutgoingEmailConfiguration** entity manages Send Protocol settings, securi
 | ServerHost       | Send email hostname or IP address                    |
 | ServerPort       | Send email server port                               |
 
+{{< /expandable-table >}}
+
 ##### EmailMessage {#email-message}
 
 The **EmailMessage** entity represent individual email messages with complete metadata, content, and processing status tracking. This entity is used for both sending and receiving emails.
+
+{{< expandable-table >}}
 
 | Attribute         | Description                                                       |
 |-------------------|-------------------------------------------------------------------|
@@ -183,9 +197,13 @@ The **EmailMessage** entity represent individual email messages with complete me
 | isSigned          | Enables digital signature for email                               |
 | isEncrypted       | Enables encryption for email                                      |
 
+{{< /expandable-table >}}
+
 ##### EmailTemplate {#email-template}
 
 The **EmailTemplate** enables reusable email designs with dynamic content placeholders for consistent and efficient messaging.
+
+{{< expandable-table >}}
 
 | Attribute        | Description                                   |
 |------------------|-----------------------------------------------|
@@ -205,6 +223,8 @@ The **EmailTemplate** enables reusable email designs with dynamic content placeh
 | FromDisplayName  | Default sender display name                   |
 | Signed           | Enables digital signature for email template  |
 | Encrypted        | Enables encryption for email template         |
+
+{{< /expandable-table >}}
 
 ##### Attachment {#attachment}
 
@@ -552,6 +572,8 @@ Depending on your use case, modify the **azure_defaultConfig** constant to speci
 
 ###### Send Emails 
 
+{{< expandable-table >}}
+
 | Permission Name | Description                                                               |
 |-----------------|---------------------------------------------------------------------------|
 | SMTP.Send       | Send emails from mailboxes using SMTP AUTH.                               |
@@ -561,7 +583,11 @@ Depending on your use case, modify the **azure_defaultConfig** constant to speci
 | profile         | View users' basic profile (often used during sign-in).                    |
 | email           | View users' email address (optional but helpful).                         |
 
+{{< /expandable-table >}}
+
 ###### Receive Emails 
+
+{{< expandable-table >}}
 
 | Permission Name       | Description                                                               |
 |-----------------------|---------------------------------------------------------------------------|
@@ -572,6 +598,8 @@ Depending on your use case, modify the **azure_defaultConfig** constant to speci
 | offline_access        | Maintain access to data you have given it access to (for refresh tokens). |
 | profile               | View users' basic profile (often used during sign-in).                    |
 | email                 | View users' email address (optional but helpful).                         |
+
+{{< /expandable-table >}}
 
 ### Client Credential Grant Flow{#client-credentials-flow}
 
@@ -595,16 +623,24 @@ On the [Microsoft Entra ID](https://portal.azure.com/), ensure you have the foll
 
 ##### Send Emails (Application Permissions)
 
+{{< expandable-table >}}
+
 | Permission Name | Type        | Description                                     |
 |-----------------|-------------|-------------------------------------------------|
 | SMTP.SendAsApp  | Application | Sending email via SMTP AUTH.                    |
 
+{{< /expandable-table >}}
+
 ##### Receive Emails (Application Permissions)
+
+{{< expandable-table >}}
 
 | Permission Name  | Type        | Description                                      |
 |------------------|-------------|--------------------------------------------------|
 | IMAP.AccessAsApp | Application | Read and write access to all mailboxes via IMAP. |
 | POP.AccessAsApp  | Application | Read and write access to all mailboxes via POP.  |
+
+{{< /expandable-table >}}
 
 Admin status is given on the added API permissions. The tenant admin must register the Microsoft Entra ID application's service principal in Exchange via Exchange Online PowerShell, as described in [Register service principals in Exchange](https://learn.microsoft.com/en-us/exchange/client-developer/legacy-protocols/how-to-authenticate-an-imap-pop-smtp-application-by-using-oauth#register-service-principals-in-exchange).
 

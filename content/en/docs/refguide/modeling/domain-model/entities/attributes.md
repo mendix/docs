@@ -15,10 +15,14 @@ A **Customer**, for example, typically has attributes for the name of the custom
 
 The domain model editor uses the following symbols to help visualize attribute properties:
 
+{{< expandable-table >}}
+
 | Symbol | Description |
 | --- | --- |
 | {{< figure src="/attachments/refguide/modeling/domain-model/entities/attributes/917593.png" class="no-border" >}} | This attribute has one or more validation rules. |
 | {{< figure src="/attachments/refguide/modeling/domain-model/entities/attributes/917592.png" class="no-border" >}} | This attribute has a microflow that calculates the value of the attribute. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Attributes for external entities are specified in the **External Entity Properties**. These attributes are defined in the originating app and the only local changes that can be applied to these entities is a local name and description. For further information see the [Attributes](/refguide/external-entities/#attributes) section of *External Entities*.
@@ -65,10 +69,14 @@ This property will not be shown for attributes if the entity is set to **Hidden*
 
 **Export level** allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution. 
 
-| Value              | Description                                                  |
-| ------------------ | ------------------------------------------------------------ |
-| Hidden *(default)* | The document/element content is hidden from a consumer.      |
-| Usable             | Consumers can see the attribute in the domain model and use it in their app. |
+{{< expandable-table >}}
+
+| Value | Description |
+| ----- | ----------- |
+| Hidden *(default)* | The document/element content is hidden from a consumer. |
+| Usable | Consumers can see the attribute in the domain model and use it in their app. |
+
+{{< /expandable-table >}}
 
 #### Documentation
 
@@ -86,24 +94,32 @@ Mendix allows you to change attribute and association types on existing domain m
 
 An attribute has one of the following types:
 
-Type | Possible values | Maps to Mendix data type |
---- | --- | --- |
-AutoNumber | A positive or negative whole number.<br/>AutoNumber attributes are automatically generated numbers. The default value of the attribute determines the first number that will be generated. Each created object will have an AutoNumber that is greater than the previous one. AutoNumbers can only be used for persistable entities as the AutoNumber value is computed in the database. | Integer/Long |
-Binary¹ | Binary data. Can only be used for persistable entities as the data is stored in the database. For example an entire file. In most cases you want to use an association to a FileDocument or Image to store file contents. | Binary |
-Boolean | True or false. | Boolean | 
-Date and time | A point in time consisting of a date and a time component accurate up to milliseconds. | Date and time |
-Decimal | A positive or negative number that can have digits after the decimal point. The Decimal type can be used for high-precision calculations. Use this type to represent amounts of money for example. When a Decimal type attribute is persisted in the database its value is validated against 2 conditions. In case the number of digits of the integral part (before the decimal separator) is more than 20, an exception is thrown. In case the number of digits of the fractional part (after the decimal separator) is more than 8, the fractional value is automatically rounded according to [the round half to even rule (also known as bankers' rounding)](https://en.wikipedia.org/wiki/Rounding#Round_half_to_even). Therefore, the maximum allowable value for the Decimal type is 99999999999999999999.99999999. | Decimal |
-Enumeration | A list of predefined attributes. For more information, see [Enumerations](/refguide/enumerations/). | Enumeration |
-Hashed string | A string which is hashed using the algorithm specified in the [app settings](/refguide/runtime-tab/#hash-algorithm). This can be used to store password hashes, for example, so that the original password is not recorded in the database.  | String |
-Integer | A whole number that can be positive (maximum 2³¹-1, thus 2147483647), negative (minimum -2³¹, thus -2147483648), or zero. | Integer/Long² |
-Long | A whole number that can be positive (maximum 2⁶³-1), negative (minimum -2⁶³), or zero. | Integer/Long |
-String *(default)* | A text containing letters, spaces, numbers and other characters. | String |
+{{< expandable-table >}}
+
+| Type | Possible values | Maps to Mendix data type |
+| --- | --- | --- |
+| AutoNumber | A positive or negative whole number.<br/>AutoNumber attributes are automatically generated numbers. The default value of the attribute determines the first number that will be generated. Each created object will have an AutoNumber that is greater than the previous one. AutoNumbers can only be used for persistable entities as the AutoNumber value is computed in the database. | Integer/Long |
+| Binary¹ | Binary data. Can only be used for persistable entities as the data is stored in the database. For example an entire file. In most cases you want to use an association to a FileDocument or Image to store file contents. | Binary |
+| Boolean | True or false. | Boolean | 
+| Date and time | A point in time consisting of a date and a time component accurate up to milliseconds. | Date and time |
+| Decimal | A positive or negative number that can have digits after the decimal point. The Decimal type can be used for high-precision calculations. Use this type to represent amounts of money for example. When a Decimal type attribute is persisted in the database its value is validated against 2 conditions. In case the number of digits of the integral part (before the decimal separator) is more than 20, an exception is thrown. In case the number of digits of the fractional part (after the decimal separator) is more than 8, the fractional value is automatically rounded according to [the round half to even rule (also known as bankers' rounding)](https://en.wikipedia.org/wiki/Rounding#Round_half_to_even). Therefore, the maximum allowable value for the Decimal type is 99999999999999999999.99999999. | Decimal |
+| Enumeration | A list of predefined attributes. For more information, see [Enumerations](/refguide/enumerations/). | Enumeration |
+| Hashed string | A string which is hashed using the algorithm specified in the [app settings](/refguide/runtime-tab/#hash-algorithm). This can be used to store password hashes, for example, so that the original password is not recorded in the database. | String |
+| Integer | A whole number that can be positive (maximum 2³¹-1, thus 2147483647), negative (minimum -2³¹, thus -2147483648), or zero. | Integer/Long² |
+| Long | A whole number that can be positive (maximum 2⁶³-1), negative (minimum -2⁶³), or zero. | Integer/Long |
+| String *(default)* | A text containing letters, spaces, numbers and other characters. | String |
+
+{{< /expandable-table >}}
 
 ¹ The approximate maximum size that can be stored in an attribute of type binary depends on the database:
+
+{{< expandable-table >}}
 
 | HSQLDB | PostgreSQL | SQL Server | Oracle |
 | --- | --- | --- | --- |
 | 1 MB | 1 GB | 2 GB | 128 TB or limited by hard disk of server |
+
+{{< /expandable-table >}}
 
 ² You will get an error if you assign a value outside the permitted values for an integer to an integer attribute.
 
@@ -200,6 +216,8 @@ The **Default value** property defines the value of this attribute when an objec
 Default value property is not supported for offline-first apps created in Mendix 9.7 and below. For such an attribute the value specified under the "Default Value When Not Specified" column will be used.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Type of Attribute | Default Value When Not Specified | Additional Comments |
 | --- | --- | --- |
 | AutoNumber | 1 | Starting value of this attribute. If there are already objects of this entity, the AutoNumber values will be based on the right 32 bits of the id column value. This can cause gaps in the AutoNumber ranges with jumps of 100, because id values are reserved by the Runtime in blocks of 100. |
@@ -212,6 +230,8 @@ Default value property is not supported for offline-first apps created in Mendix
 | Integer | 0 |   |
 | Long | 0 |   |
 | String | (empty) |   |
+
+{{< /expandable-table >}}
 
 ### Limitations {#limitations}
 

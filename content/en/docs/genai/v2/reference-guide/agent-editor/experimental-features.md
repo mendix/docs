@@ -2,6 +2,8 @@
 title: "Agent Editor Experimental Features"
 url: /agents/agents-kit-2/reference-guide/agent-editor/experimental-features/
 linktitle: "Experimental Features"
+aliases:
+    - /agents/reference-guide/agent-editor/experimental-features/
 description: "Agents Kit 2: Reference documentation for experimental features of the Agent Editor module."
 ---
 

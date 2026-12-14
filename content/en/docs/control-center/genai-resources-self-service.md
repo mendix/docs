@@ -50,7 +50,7 @@ When provisioning a new resource, enter the following information:
 * **Cloud Tokens** – The number of Mendix Cloud Tokens to allocate per month (minimum one). Each Cloud Token provides 100 [GenAI Units](/agents/mx-cloud-genai/Navigate-MxGenAI/#what-are-tokens-and-genai-units). **Resource Specification** shows the resulting monthly GenAI Unit allocation.
 * **User** – In the **Technical Contact** section, select the user for whom the resource is created. The list shows each user's name and email address. This user is automatically assigned as the Technical Contact for the resource; they receive notifications about the resource, such as model deprecations, new models, planned maintenance, and overage alerts. You can change the **Technical Contact** later. For more information, see the [Technical Contact](/agents/mx-cloud-genai/Navigate-MxGenAI/#technical-contact) section of *Navigate Through the Mendix Cloud GenAI Portal*.
 
-{{< figure src="/attachments/control-center/genai-resources/provisioning.jpg" alt="Provision Text Generation Resource form with the Resource Name and Environment, Resource Specification, Guardrails, Resource capacity, and Technical Contact sections, and the Cloud Tokens Consumption summary" >}}
+{{< figure src="/attachments/control-center/genai-resources/provisioning.png" alt="Provision Text Generation Resource form with the Resource Name and Environment, Resource Specification, Guardrails, Resource capacity, and Technical Contact sections, and the Cloud Tokens Consumption summary" >}}
 
 After filling in the required fields, review all the entered details in **Resource Specification**. If the entered Cloud Token amount exceeds your available balance, **Cloud Tokens Consumption** turns red and the **Provision Resource** button is disabled. To learn more about GenAI Unit allocation, see [GenAI Units and Model Exchange](/agents/mx-cloud-genai/resource-packs/#genai-units-and-model-exchange).
 
@@ -83,7 +83,7 @@ After a resource is provisioned, you can edit it through the self-service capabi
 4. Review the updated **Cloud Tokens Consumption**.
 5. Click **Edit** to save the changes.
 
-{{< figure src="/attachments/control-center/genai-resources/edit-resource.jpg" alt="Edit Text Generation Resource form with the Name, Environment, Default model, Enable Guardrails Usage switch, and Cloud Tokens fields, and the Cloud Tokens Consumption summary" >}}
+{{< figure src="/attachments/control-center/genai-resources/edit-resource.png" alt="Edit Text Generation Resource form with the Name, Environment, Default model, Enable Guardrails Usage switch, and Cloud Tokens fields, and the Cloud Tokens Consumption summary" >}}
 
 ### Adjusting Resource GenAI Unit Capacity {#adjusting-resource-genai-unit-capacity}
 

@@ -36,8 +36,14 @@ if $package/weight < 1.00 then 0.00 else 5.00`
 ```
 
 {{% alert color="warning" %}}
-In a microflow, when an object is empty, reading one of its attributes results in empty. You can compare an empty value with `=` and `!=`, for example `$emptyObject/attribute = empty` results in `true`. Most other uses of an empty value cause an error, for example comparing it with `<` or `>`, using it in arithmetic, or using it as a condition in `and`, `or`, or `if`. This can be crucial when evaluating multiple statements within an expression. See the examples below for more information.
+In a microflow, when an object is empty, reading one of its attributes results in empty. You can compare an empty value with `=` and `!=`. Most other uses of an empty value cause an error, for example comparing it with `<` or `>`, using it in arithmetic, or using it as a condition in `and`, `or`, or `if`. This can be crucial when evaluating multiple statements within an expression. See the examples below for more information.
 {{% /alert %}}
+
+For example, if `emptyObject` is empty, the following expression results in `true`:
+
+```java
+$emptyObject/attribute = empty
+```
 
 Evaluating the expression:
 

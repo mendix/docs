@@ -228,7 +228,7 @@ Ad-hoc sub-processes use the same system entities as event sub-processes. For a 
 
 A `WorkflowSubProcess` object for an ad-hoc sub-process is created when the workflow reaches the ad-hoc sub-process, before any activity is activated. The activities in its flows are linked to this object.
 
-{{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/domain-model/workflow-sub-process.png" alt="System module domain model showing the WorkflowSubProcess entity with the SubProcessType attribute" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/application-logic/workflows/ad-hoc-sub-processes/domain-model/workflow-sub-process.png" alt="System module domain model showing the WorkflowSubProcess entity with the SubProcessType attribute" >}}
 
 The following System module elements support ad-hoc sub-processes:
 

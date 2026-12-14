@@ -39,15 +39,15 @@ Each BPMN element is marked with a support level indicator:
 | Receive Task | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Wait for Notification](/refguide/wait-for-notification/) |
 | Manual Task | {{< icon name="controls-stop-filled" color="green" >}} Platform Native | Use [Call Microflow](/refguide/call-microflow/) with no logic inside. It acts as a pass-through and continues automatically when the workflow instance arrives. |
 
-## Subprocesses {#subprocesses}
+## Sub-processes {#subprocesses}
 
 | Element | Support Level | How |
-|---|---|---|
-| Embedded Subprocess | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
-| Call Activity (Reusable Subprocess) | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Call Workflow](/refguide/call-workflow/) |
-| Event Subprocess | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Event Subprocess](/refguide/workflow-event-sub-processes/) |
-| Transaction Subprocess | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
-| Ad-hoc Subprocess | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Ad-Hoc Sub-Process](/refguide/workflow-ad-hoc-sub-processes/) (beta in Studio Pro 11.18 and above). Activities are selected by calling the [Activate ad-hoc sub-process activity](/refguide/activate-ad-hoc-sub-process-activity/) from a microflow. Multi-instance parallel execution is not supported. |
+| --- | --- | --- |
+| Embedded Sub-process | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
+| Call Activity (Reusable Sub-process) | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Call Workflow](/refguide/call-workflow/) |
+| Event Sub-process | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Event Sub-process](/refguide/workflow-event-sub-processes/) |
+| Transaction Sub-process | {{< icon name="remove-circle-filled" color="red" >}} Not Supported | Not supported. |
+| Ad-hoc Sub-process | {{< icon name="checkmark-circle-filled" color="green" >}} Workflow Native | [Ad-Hoc Sub-Process](/refguide/workflow-ad-hoc-sub-processes/) (beta in Studio Pro 11.18 and above). Activities are selected by calling the [Activate ad-hoc sub-process activity](/refguide/activate-ad-hoc-sub-process-activity/) from a microflow. Multi-instance parallel execution is not supported. |
 
 ## Swimlanes {#swimlanes}
 

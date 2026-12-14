@@ -66,7 +66,7 @@ The workflow instance that contains the ad-hoc sub-process with the activity to 
 
 The activity to activate. The target must be the first activity of a flow in an ad-hoc sub-process in the same workflow as the **Workflow object**. The activities connected after the target are activated automatically when the workflow reaches them.
 
-{{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/workflow-activities/activate-ad-hoc-sub-process-activity/activate-target-tree.png" alt="Target activity dialog showing a tree organized by module, workflow, ad-hoc sub-process, and the first activities of its flows" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/workflow-activities/activate-ad-hoc-sub-process-activity/activate-target-tree.png" alt="Target activity dialog showing a tree organized by module, workflow, ad-hoc sub-process, and the first activities of its flows" max-width= 70% class="no-border" >}}
 
 The dialog shows a tree organized by module and workflow. Under each workflow, expand an ad-hoc sub-process to see the first activities of its flows. Only the first activity of each flow can be selected.
 
@@ -80,11 +80,11 @@ For the full list of return values, see [Execution Behavior](#execution-behavior
 
 The following consistency errors can occur when you configure this activity:
 
-* "The 'Workflow' property is required." – The **Workflow object** field is empty. Select the `System.Workflow` instance for the workflow that contains the ad-hoc sub-process.
-* "Workflow variable should be of type 'System.Workflow'." – The selected **Workflow object** is not of type `System.Workflow`. Use the [Retrieve workflows](/refguide/retrieve-workflows/) activity to obtain the correct object.
-* "A target activity must be selected." – The **Target** field is empty. Select the first activity of a flow in an ad-hoc sub-process.
-* "The target must be inside an ad-hoc sub-process." – The selected target activity is not inside an ad-hoc sub-process. Select an activity that is the first activity of a flow in an ad-hoc sub-process.
-* "The target must be the first activity of an ad-hoc sub-process." – The selected target activity is not the first activity of a flow. Select the first activity of the flow you want to activate.
+* *The 'Workflow' property is required.* – The **Workflow object** field is empty. Select the `System.Workflow` instance for the workflow that contains the ad-hoc sub-process.
+* *Workflow variable should be of type 'System.Workflow'.* – The selected **Workflow object** is not of type `System.Workflow`. Use the [Retrieve workflows](/refguide/retrieve-workflows/) activity to obtain the correct object.
+* *A target activity must be selected.* – The **Target** field is empty. Select the first activity of a flow in an ad-hoc sub-process.
+* *The target must be inside an ad-hoc sub-process.* – The selected target activity is not inside an ad-hoc sub-process. Select an activity that is the first activity of a flow in an ad-hoc sub-process.
+* *The target must be the first activity of an ad-hoc sub-process.* – The selected target activity is not the first activity of a flow. Select the first activity of the flow you want to activate.
 
 ## Common Section {#common}
 

@@ -6,12 +6,12 @@ description: "Describes how to collect support information from Studio Pro, incl
 
 ## Introduction
 
-When you report an issue to Mendix Support, it helps to share details about your environment. **Collect Support Information** gathers information about your computer, Studio Pro, your app, and the Studio Pro log files all in one place.
+When you report an issue to Mendix Support, it helps to share details about your environment. The **Collect Support Information** feature gathers information about your computer, Studio Pro, your app, and the Studio Pro log files all in one place.
 
 If your app has a native mobile profile, Studio Pro can also include device-specific information from the Make It Native app running on your phone or tablet. This information includes the device model, the operating system, network status, and the recent client logs of your app. It helps Support reproduce problems that only occur on a specific device or only at runtime. 
 
 {{% alert type="info" %}}
-Including device information is available in Studio Pro 11.17 and above.
+Including device information is available for Studio Pro 11.17 and above.
 {{% /alert %}}
 
 To start collecting support information, click **Help** > **Support Tools** > **Collect Support Information**.

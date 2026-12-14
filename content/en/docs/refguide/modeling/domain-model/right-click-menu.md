@@ -13,6 +13,8 @@ The right-click menu in the domain model allows you to manage an entity, as well
 
 The entity right-click menu items are described in the table below.
 
+{{< expandable-table >}}
+
 | Menu item        | Description                     | Shortcut key |
 |------------------|---------------------------------|--------------|
 | Go to generalization | Go to the [generalization](/refguide/entities/#generalization) entity of the chosen entity. | |
@@ -33,9 +35,13 @@ The entity right-click menu items are described in the table below.
 | Delete   | Delete the entity.        | <kbd>Del</kbd> |
 | Properties | Open the [entity's properties](/refguide/entities/#properties).   | <kbd>Alt</kbd>+<kbd>6 </kbd>  |
 
+{{< /expandable-table >}}
+
 ## Attribute Menu Overview
               
 The attribute right-click menu items are described in the table below.
+
+{{< expandable-table >}}
 
 | Menu item        | Description                     | Shortcut key |
 |------------------|---------------------------------|--------------|
@@ -49,9 +55,13 @@ The attribute right-click menu items are described in the table below.
 | Delete  | Delete the entity.         | <kbd>Del</kbd> |
 | Properties | Open the [attribute’s properties](/refguide/attributes/#properties).   | <kbd>Alt</kbd>+<kbd>6 </kbd>  |
 
+{{< /expandable-table >}}
+
 ## Association Menu Overview
 
 The association right-click menu items are described in the table below.
+
+{{< expandable-table >}}
 
 | Menu item        | Description                     | Shortcut key |
 |------------------|---------------------------------|--------------|
@@ -63,3 +73,5 @@ The association right-click menu items are described in the table below.
 | Paste | Paste a duplicate of the association into the domain model.  | <kbd>Ctrl</kbd> + <kbd>V</kbd> | 
 | Delete  | Delete the association.    | <kbd>Del</kbd> |
 | Properties | Open the [association's properties](/refguide/association-properties/).   | <kbd>Alt</kbd>+<kbd>6 </kbd>  |
+
+{{< /expandable-table >}}

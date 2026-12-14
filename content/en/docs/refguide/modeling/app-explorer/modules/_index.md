@@ -35,13 +35,19 @@ There are the following type of modules:
 
 ## Common
 
+{{< expandable-table >}}
+
 | Document type | Typical elements | Description |
 | --- | --- | --- |
 | [Pages](/refguide/pages/) | [Data view](/refguide/data-view/), [data grid](/refguide/data-grid/), [table](/refguide/table/), [text box](/refguide/text-box/) | Forms are used to create a user interface for the end-user. They are composed of components that are called [widgets](/appstore/widgets/). |
 | [Microflows](/refguide/microflows/) | [Activities](/refguide/activities/), [sequence Flow](/refguide/sequence-flow/) | Microflows describe the logic of your app. They are composed of activities that manipulate objects and interact with the client. |
 | [Enumerations](/refguide/enumerations/) |   | An enumeration is a set of predefined values (for example, in a web shop, an enumeration called MemberType could have the values Gold and Silver). |
 
+{{< /expandable-table >}}
+
 ## Page Resources
+
+{{< expandable-table >}}
 
 | Document type | Description |
 | --- | --- |
@@ -50,7 +56,11 @@ There are the following type of modules:
 | [Menus](/refguide/menu/) | A menu document defines a navigation menu that can be used by a [menu widget](/refguide/menu-widgets/). |
 | [Snippets](/refguide/snippet/) | Snippets define reusable interface parts. They can be used on [pages](/refguide/page/) and [layouts](/refguide/layout/). |
 
+{{< /expandable-table >}}
+
 ## Resources
+
+{{< expandable-table >}}
 
 | Document type | Description |
 | --- | --- |
@@ -63,7 +73,11 @@ There are the following type of modules:
 | [Task Queue](/refguide/task-queue/) | A task queue runs continuously to check if any microflow tasks have been added to it and executes the tasks in the background. |
 | [Scheduled Events](/refguide/scheduled-events/) | A scheduled event is used to execute a microflow at a certain point in time. You can also schedule it to repeat after a given time. For example, a scheduled event can run every morning at 6 AM. |
 
+{{< /expandable-table >}}
+
 ## Consumed Services
+
+{{< expandable-table >}}
 
 | Document type | Description |
 | --- | --- |
@@ -72,10 +86,16 @@ There are the following type of modules:
 |  | An XML-to-domain mapping defines a translation from XML objects to domain model objects. |
 | [XML Schemas](/refguide/xml-schemas/) | An XML schema is defined in an XML schema definition (XSD) file and can be imported in your model. It describes what a certain XML document should look like. |
 
+{{< /expandable-table >}}
+
 ## Published Services
+
+{{< expandable-table >}}
 
 | Document type | Description |
 | --- | --- |
 | [Published REST Services](/refguide/published-rest-services/) | A microflow can be published as a REST service operation so that it can be consumed by other Mendix apps. |
 | [Published OData/GraphQL Services](/refguide/published-odata-services/) | Persistable entities can be exposed in an OData service so  they can be imported by third-party applications such as Excel. |
 | [Published Web Services](/refguide/published-web-services/) | A microflow can be published as a web service operation so it can be called by third-party applications. |
+
+{{< /expandable-table >}}

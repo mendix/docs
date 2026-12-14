@@ -153,11 +153,15 @@ The SCIM module does not support UserCommons V3.0.0. If you use the SCIM module,
 When upgrading to version 4.0.0 of the SCIM module, ensure you are also using version 2.0.0 of the UserCommons module.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Mendix Version | SCIM Module Version | UserCommons Version | SCIM Information |
 | --- | --- | --- | --- |
 | 10.24 LTS and above | 4.1.0 | 2.2.1 | Adds support for single-value attributes, multi-value/extension attributes, and role assignment via SCIM provisioning. |
 | 10.24 LTS and above | 4.0.1 | 2.2.0 | Compatible with 11.6 MTS. SCIM module is ready for the React client. |
 | 9.24 LTS and above | 3.0.0 | 1.0.2 | – |
+
+{{< /expandable-table >}}
 
 ## Configuration
 
@@ -171,9 +175,13 @@ Configure the **Administrator** module role to create/delete and read/write the 
 
 The following is a typical example of how you may want to include the SCIM module’s **Module Roles** to the **User roles** of your app.
 
+{{< expandable-table >}}
+
 | **User Role** | **SCIM Module Role** |
 | --- | --- |
 | Administrator | SCIM.Administrator |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/appstore/platform-supported-content/modules/scim/user_roles.png" class="no-border" >}}
 
@@ -210,6 +218,8 @@ If you wish to deviate from this default attribute mapping, you can create your 
 
 For reference, the table below gives an overview of attribute mapping when using the defaults in both Entra ID and the default microflow in the SCIM module. This information may be helpful to see where a custom user provisioning flow differs from the defaults.
 
+{{< expandable-table >}}
+
 | **SCIM payload** (IdP Attribute) | **Configured Entity Attribute** | **Typical value with Okta** (IdP Attribute) | **Typical value with EntraID** (IdP Attribute) |
 | --- | --- | --- | --- |
 | externalID | Name | 00ctc4pufr85d7 | ObjectID (configured, non-default) For example, `550e8400-e29b-41d4-a716-446655440000` |
@@ -230,6 +240,8 @@ For reference, the table below gives an overview of attribute mapping when using
 | userType | UserType | External | External |
 | locale | Locale | en-US | en-US |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 The SCIM module only supports the IdP attributes (claims) listed in the table above by default. Starting from version 4.1.0, you can handle additional attributes using single-value mapping or custom provisioning for multi-value/extension attributes. For more information, see [Advanced Attribute Mapping](#advanced-attribute-mapping) below.
 {{% /alert %}}
@@ -246,12 +258,16 @@ You can configure the `objectId` in SCIM using the steps below:
 
 The table below compares the primary user-identifying attribute used by SCIM (i.e., the External ID) with the identifying claims used by SSO modules.
 
+{{< expandable-table >}}
+
 | **IdP** | **SSO Module** | **Remark** |
 | --- | --- | --- |
 | Okta | OIDC SSO | SCIM.externalID and OIDC.sub contain the same value. |
 | EntraID | OIDC SSO | SCIM.externalID and OIDC.oid contain the same value. |
 | Okta | SAML | SCIM.externalID and SAML.Use Name ID contain the same value. <br> Note: Configure Application username to Custom with user.getInternalProperty("id"). |
 | EntraID | SAML | SCIM.externalID and SAML.Use Name ID contain the same value. <br> Note: Map Unique User Identifier as user.objectid in SSO Configuration. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 To ensure the SCIM module functions correctly, configure your Identity Provider (IdP) to:
@@ -406,6 +422,8 @@ In this configuration, you have several options to customize the Identity Provid
 
 The table below lists all supported constants. Mandatory constants must be set at deploy-time, while optional constants can typically be set at design time but, if necessary, can be overridden at deploy-time.
 
+{{< expandable-table >}}
+
 | Constants | Description | Mandatory/Optional | Default Value |
 | --- | --- | --- | --- |
 | `Default_APIKey_Value` | **API Key** (token) for the authentication | Mandatory | No default value |
@@ -425,6 +443,8 @@ The table below lists all supported constants. Mandatory constants must be set a
 | `DisableMxAdmin` | deactivates Mx admin | Optional | `True` |
 | `RefreshCustomModule` | synchronizes the specified module | Optional | |
 | `Default_NamedUserIdentifier` | a user identifier added to the IdP configuration so the Mendix platform can identify multi-app users | Optional | Email |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 You may have a requirement that users log in to your application only via SSO. However, when you deploy your app on the Mendix Cloud, the platform may still create an MxAdmin user with a local password. From version 2.1.0 of the UserCommons module, if the flag for the `DisableMxAdmin` constant is set to `True`, the MxAdmin user will be deactivated via the startup microflow `ASU_UserCommons_StartUp`.

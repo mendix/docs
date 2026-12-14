@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the PE-03 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | PE-03 (01) |
 | --- | --- |
 | Control category | PE - Physical And Environmental Protection |
 | Requirement baseline | IL4 |
 | Responsibility and ownership | Mendix - Studio Pro/Runtime, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

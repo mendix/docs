@@ -18,6 +18,8 @@ The entities can also relate to each other through generalizations. Finally, you
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/domain-model-metamodel/16842837.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API Docs |
 | --- | --- |
 | [Domain Model](/refguide/domain-model/) | TypeScript module [domainmodels](https://apidocs.rnd.mendix.com/modelsdk/latest/modules/domainmodels.html)  |
@@ -25,6 +27,8 @@ The entities can also relate to each other through generalizations. Finally, you
 | [Attributes](/refguide/attributes/) | [Entity](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.Entity.html) |
 | [Associations](/refguide/associations/) | [Association](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.Association.html) |
 | | [Attribute](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.Attribute.html) |
+
+{{< /expandable-table >}}
 
 ## Attributes
 
@@ -38,11 +42,15 @@ Entities can have multiple attributes. Each attribute has a specific type.
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/domain-model-metamodel/16842841.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Attributes](/refguide/attributes/) | Property [`attributes`](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.Entity.html#attributes) of entity  |
 | | [Attribute](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.Attribute.html) |
 | | [AttributeType](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.AttributeType.html) |
+
+{{< /expandable-table >}}
 
 ## Generalization Relationships
 
@@ -54,12 +62,16 @@ An `Entity` instance has a `generalization` property with which to define this r
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/domain-model-metamodel/16842839.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Entities](/refguide/entities/) | Property [`generalization`](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.Entity.html#generalization) of Entity |
 | | [GeneralizationBase](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.GeneralizationBase.html) |
 | | [Generalization](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.Generalization.html) |
 | | [NoGeneralization](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.NoGeneralization.html) |
+
+{{< /expandable-table >}}
 
 ## Access Rules
 
@@ -69,12 +81,16 @@ To secure access to the data in a Mendix app, you can define access rules for en
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/domain-model-metamodel/16842835.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Access rules](/refguide/access-rules/) | Property [`accessRules`](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.entity.html#accessrules) of Entity |
 | | [AccessRule](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.AccessRule.html) |
 | | Property [`xpathConstraint`](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.AccessRule.html#xPathConstraint) of AccessRule |
 | | [ModuleRole](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/security.ModuleRole.html) |
+
+{{< /expandable-table >}}
 
 ## Validation Rules
 
@@ -84,11 +100,15 @@ For each attribute of an entity, it is possible to define a validation rule. The
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/domain-model-metamodel/16842834.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Validation Rules](/refguide/validation-rules/) | Property [`validationRules`](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.Entity.html#validationRules) of Entity |
 | | [ValidationRule](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.ValidationRule.html) |
 | | [RuleInfo](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.RuleInfo.html) |
+
+{{< /expandable-table >}}
 
 ## Indexes
 
@@ -98,8 +118,12 @@ An entity can have multiple indexes. Each index consists of a set of indexed att
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/domain-model-metamodel/16842836.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Indexes](/refguide/indexes/) | Property [`indexes`](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.Entity.html#indexes) of Entity |
 | | [Index](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.Index.html) |
 | | [IndexedAttribute](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/domainmodels.IndexedAttribute.html) |
+
+{{< /expandable-table >}}

@@ -18,13 +18,21 @@ Optionally you can provide a WebElement as search context, to narrow down the se
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
---- | --- | --- | ---
-Widget Name | String | yes | The name of the tab widget
-Search Context | WebElement | no | Limit the search for the DataGrid row to the given WebElement
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Widget Name | String | yes | The name of the tab widget |
+| Search Context | WebElement | no | Limit the search for the DataGrid row to the given WebElement |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
---- | --- | ---
-Active Tab Caption | String | Caption of the currently active tab.
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Active Tab Caption | String | Caption of the currently active tab. |
+
+{{< /expandable-table >}}

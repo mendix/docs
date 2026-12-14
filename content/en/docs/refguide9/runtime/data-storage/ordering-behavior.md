@@ -42,9 +42,13 @@ If you specify the `ORDER BY` clause, `NULL` values by default are ordered as mo
 
 This table presents the `NULLs` default sort ordering provided by different database types:
 
+{{< expandable-table >}}
+
 | NULL Ordering Behavior/Database Types  | DB2 | HSQLDB | MARIADB/ MYSQL | ORACLE | POSTGRESQL | SAP HANA | SQL SERVER |
 |---------------------:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **ASC NULLS FIRST** |  | ✔ | ✔ |  |   | ✔ | ✔ |
 | **ASC NULLS LAST**| ✔ |  |  |  ✔ |  ✔| | |
 | **DESC NULLS FIRST**| ✔ | ✔ |   | ✔  | ✔| | |
 | **DESC NULLS LAST**|  |  | ✔ |   |  | ✔ | ✔ |
+
+{{< /expandable-table >}}

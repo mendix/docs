@@ -20,14 +20,22 @@ Optionally you can provide a WebElement as search context, to narrow down the se
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
---- | --- | --- | ---
-Widget Name | String | yes | The name of the widget
-Value | String | yes | The value you want to check
-Search Context | WebElement | no | Limit the search to the given WebElement
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Widget Name | String | yes | The name of the widget |
+| Value | String | yes | The value you want to check |
+| Search Context | WebElement | no | Limit the search to the given WebElement |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
---- | --- | ---
-Has Option | Boolean | True if option with specified value is available in drop-down otherwise false.
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Has Option | Boolean | True if option with specified value is available in drop-down otherwise false. |
+
+{{< /expandable-table >}}

@@ -37,8 +37,18 @@ See [LTS, MTS, and Monthly Releases](/releasenotes/studio-pro/lts-mts/) for deta
 <!-- flagged: the link above doesn't define the acronym, so the first plain use is flagged -->
 Pick an LTS version for your app.
 
-<!-- not flagged: the spelled-out name is inside the link, and the parenthesized acronym after it counts as the definition -->
+<!-- not flagged: the spelled-out name is inside the link, and the parenthesized acronym after is accepted as the definition -->
 Open the [widget cache manager](/refguide/) (WCM) and share the WCM settings.
+
+## Mendix.Adverbs
+
+Flags a short list of filler adverbs.
+
+<!-- flagged -->
+You can easily add the widget.
+
+<!-- not flagged: adverbs that carry meaning aren't on the list -->
+The server must be properly configured.
 
 ## Mendix.AmericanSpelling
 
@@ -114,12 +124,6 @@ Select the check box.
 
 <!-- not flagged -->
 Select the `check box`.
-
-<!-- flagged -->
-Re-use your password.
-
-<!-- not flagged: the rule fixes only specific re- words -->
-Re-enter your password.
 
 <!-- flagged -->
 Double click to open the page.
@@ -352,6 +356,31 @@ This sentence starts a new line.
 This sentence runs on
 and continues on the next line.
 
+## Mendix.Plurals
+
+Flags an optional plural in parentheses.
+
+<!-- flagged -->
+Select the file(s) to import.
+
+<!-- not flagged: "object(s)" is an exception because it appears in Studio Pro activity and option names -->
+Add a **Retrieve object(s)** activity to the microflow.
+
+## Mendix.Prefixes
+
+Flags common hyphenated words with the prefixes auto-, multi-, pre-, re-, and sub-. The rule checks a list of words, not every prefix word.
+
+<!-- flagged -->
+Select the pre-built template.
+
+<!-- flagged -->
+Re-use your password.
+
+<!-- not flagged: the Mendix sub- terms keep the hyphen -->
+Add a sub-nanoflow to the page.
+
+### Select Pre-Built Templates
+
 ## Mendix.ProductNames
 
 Flags deprecated product names.
@@ -370,20 +399,19 @@ Open **Sprintr** to see your apps.
 
 ## Mendix.Repetition
 
-Flags a repeated function word.
+Flags a repeated word.
 
 <!-- flagged -->
 She had a a long day.
 
-<!-- not flagged: the rule checks only a predefined list of function words -->
-She had had a long day.
+<!-- flagged -->
+Save the file file.
 
-<!-- not flagged: a bold label followed by the same word -->
-Use the **Name** name field.
+<!-- flagged: the repeated word is the last word of the link text and the word after the link -->
+Install the [Editor module](/link/) module.
 
-<!-- not flagged: version placeholders -->
-Mendix 10.x x.x versions share this behavior.
-
+<!-- not flagged: "to" is on the rule's exception list, so a label ending in "to" doesn't trigger it -->
+Click **Go to** to open the file.
 ## Mendix.Spelling
 
 Flags words that aren't in the dictionary or the accepted-word list.
@@ -391,7 +419,7 @@ Flags words that aren't in the dictionary or the accepted-word list.
 <!-- flagged -->
 Select recieve in the list.
 
-<!-- not flagged: bold and italic text isn't checked -->
+<!-- known gap: bold and italic text isn't checked, to avoid excessive false positives -->
 Select **recieve** in the list.
 
 <!-- flagged -->
@@ -405,10 +433,13 @@ Set the atribute_value value.
 Another rule flags the incorrect form of each of these words, so Mendix.Spelling must not flag them too. Each line must produce an alert from the rule named in its first sentence and no alert from Mendix.Spelling. Keep these lines in sync with the "Terms covered by other rules" filter in Spelling.yml.
 
 <!-- covered by other rules -->
-Mendix.Capitalization flags hashicorp, idp, ios, javascript, JQuery, macos, maia, oauth, openshift, postgres, postgresql, powershell, sql, and yaml.
+Mendix.Capitalization flags cocoapods, hashicorp, idp, ios, javascript, JQuery, macos, maia, oauth, openshift, postgres, postgresql, powershell, sql, and yaml.
 
 <!-- covered by other rules -->
-Mendix.CompoundWords flags airgapped, dropzone, dropzones, submicroflow, and submicroflows.
+Mendix.CompoundWords flags airgapped, dropzone, and dropzones.
+
+<!-- covered by other rules -->
+Mendix.Prefixes flags submicroflow, submicroflows, subnanoflow, subnanoflows, subworkflow, and subworkflows.
 
 <!-- covered by other rules -->
 Mendix.AmericanSpelling flags onwards.
@@ -442,6 +473,12 @@ Click the top right corner of the page.
 
 <!-- flagged: without "corner", the rule keeps the writer's separator -->
 Select the top right of the page.
+
+<!-- flagged: Mendix products take no "v" before the version number -->
+Use Studio Pro v10.1 to open the app.
+
+<!-- not flagged: other products and APIs keep their own version spelling -->
+Use OData v4 or Mendix Cloud v4.
 
 ## Mendix.Uppercase
 

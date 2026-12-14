@@ -84,6 +84,8 @@ This section details common functionalities for managing apps, including filteri
 
 This glossary describes all the fields that appear across all the tables in the **Mendix Cloud**, **Private Cloud**, **Mendix Free Cloud**, **Other Apps**, and **Deactivated Apps** tabs.
 
+{{< expandable-table >}}
+
 | **Field**               | **Description**                                                                                                                                                                      | **Appears In**                                  |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
 | **Action**              | The action menu ({{<icon name="three-dots-menu-horizontal">}}) which provides options to **Activate App** and **Delete App**. Refer to the [Deactivating and Deleting Apps](#deactivate-delete-apps) section | Mendix Free Cloud, Other Apps, Deactivated Apps |
@@ -114,6 +116,8 @@ This glossary describes all the fields that appear across all the tables in the 
 | **Storage Name**        | Name of the storage                                                                                                                                                         |  Private Cloud                          |
 | **Technical Contact**   | Technical contact of the app. To edit, click **Edit** ({{<icon name="pencil">}}) next to the current Technical Contact’s name                                                    |  Mendix Cloud, Mendix Free Cloud, Private Cloud (Connected) |
 
+{{< /expandable-table >}}
+
 ### Filtering Apps in a Table {#filter-apps}
 
 On each tab with a table of apps, you can find filters on the top, which allows you to view apps based on different criteria.
@@ -138,6 +142,8 @@ You can delete or deactivate a single free app, or deactivate (or activate) mult
 
 The consequences of deactivating and deleting a free app are as follows:
 
+{{< expandable-table >}}
+
 |                                                             | Deactivating an App                                          | Deleting an App                                              |
 | ----------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | App code repository stays persistent                        | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} |
@@ -145,6 +151,8 @@ The consequences of deactivating and deleting a free app are as follows:
 | App stays persistent                                        | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} |
 | App team members can access the app in [Projects](https://projects.home.mendix.com/) | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="remove-circle-filled" color="red" >}} |
 | Cloud environment stays persistent                          | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="remove-circle-filled" color="red" >}} |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Deleting and deactivating apps is only supported in free apps. It is currently not supported for licensed apps or apps that are not running on Mendix Cloud.

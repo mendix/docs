@@ -17,6 +17,8 @@ Versions of the Forgot Password module below 5.1.0 (for Mendix 9 and above) have
 
 There are below versions of the Forgot Password module, depending on whether you are using Mendix Studio Pro 9 and above. These all work in the same way, and require the dependencies specified below.
 
+{{< expandable-table >}}
+
 | Mendix Version | Forgot Password Version |
 | --- | --- |
 | 10.21.01 and above | 6.4.0 |
@@ -24,6 +26,8 @@ There are below versions of the Forgot Password module, depending on whether you
 | 10.6.0 and above | 6.0.0 |
 | 9.20.0 and above | 5.1.0 |
 | 9.12.7 and above | 5.x.x |
+
+{{< /expandable-table >}}
 
 If you already use the Forgot Password module in your Mendix 8 app, you can find instructions on how to upgrade in [Upgrading from Mendix 8 to Mendix 9](#upgrade8-9) section below.
 

@@ -36,6 +36,8 @@ A microflow is composed of elements. Below is a categorized overview of all elem
 
 Events represent start and endpoints of a microflow and special operations in a loop.
 
+{{< expandable-table >}}
+
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/start-event.png" link="/refguide9/start-event/" class="no-border" >}} | [Start Event](/refguide9/start-event/) | A start event is the starting point of the microflow. A microflow can only have one start event. |
@@ -44,24 +46,34 @@ Events represent start and endpoints of a microflow and special operations in a 
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/continue-event.png" link="/refguide9/continue-event/" class="no-border" >}} | [Continue Event](/refguide9/continue-event/) | A continue event is used to stop the current iteration of a loop and continue with the next iteration. Continue events can only be used inside a [Loop](/refguide9/loop/). |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/break-event.png" link="/refguide9/break-event/" class="no-border" >}} | [Break Event](/refguide9/break-event/) | A break event is used to stop iterating over the list of objects and continue with the rest of the flow after the loop. Break events can only be used inside a [Loop](/refguide9/loop/). |
 
+{{< /expandable-table >}}
+
 ### Flows{#flows}
 
 Flows form the connection between elements.
+
+{{< expandable-table >}}
 
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/sequence-flow.png" link="/refguide9/sequence-flow/" class="no-border" >}} | [Sequence Flow](/refguide9/sequence-flow/) | A sequence flow is an arrow that links events, activities, decisions, and merges with each other. Together they define the order of execution within a microflow. |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/annotation-flow.png" link="/refguide9/annotation/#annotation-flow" class="no-border" >}} | [Annotation flow](/refguide9/annotation/#annotation-flow) | An association is a connection that can be used to connect an annotation to another element. |
 
+{{< /expandable-table >}}
+
 ### Decisions {#decisions}
 
 Decisions deal with making choices and merging different paths again.
+
+{{< expandable-table >}}
 
 | Graphic                                                      | Name                                         | Description                                                  |
 | ------------------------------------------------------------ | -------------------------------------------- | ------------------------------------------------------------ |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/decision.png" link="/refguide9/decision/" class="no-border" >}} | [Decision](/refguide9/decision/)                         | A decision makes a decision based on a condition and follows one and only one of the outgoing flows. There is no parallel execution in microflows. |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/object-type-decision.png" link="/refguide9/object-type-decision/" class="no-border" >}} | [Object Type Decision](/refguide9/object-type-decision/) | An object type decision is an element that makes a choice based on the [specialization](/refguide9/entities/) of the selected object. You can give the specialized object a name using a [cast object](/refguide9/cast-object/) action. |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/merge.png" link="/refguide9/merge/" class="no-border" >}} | [Merge](/refguide9/merge/)                               | A merge can be used to combine multiple sequence flows into one. If a choice is made in a microflow and afterwards some common work needs to be done, you can combine the two (or more) paths using a merge. |
+
+{{< /expandable-table >}}
 
 ### Activities{#activities}
 
@@ -103,6 +115,8 @@ In the example below, the parameter **AccountPasswordData** is highlighted becau
 
 The microflow editor offers keyboard support for navigating and manipulating microflows. The following table shows the keys that can be used.
 
+{{< expandable-table >}}
+
 | Key | Effect |
 | --- | --- |
 | Arrow Keys | Select nearby element (activity, event, loop or parameter) in the direction of the arrow. |
@@ -115,6 +129,8 @@ The microflow editor offers keyboard support for navigating and manipulating mic
 | <kbd>Home</kbd> | Select the start event. |
 | <kbd>End</kbd> | Cycle through the end events. |
 | Context-menu key or <kbd>Shift</kbd> + <kbd>F10</kbd> | Open the context-menu for the currently selected element. |
+
+{{< /expandable-table >}}
 
 ## Microflow Debugging
 

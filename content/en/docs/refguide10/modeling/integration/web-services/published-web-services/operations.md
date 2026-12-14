@@ -67,6 +67,8 @@ The microflow attached to the `CountCarsAndHp` operation. It takes a list of obj
 
 If you click **Select** in the **Parameter** tab, you can select individual members of the entity that is being passed as a parameter. The toolbar buttons are available to help you quickly perform operations that would otherwise be difficult.
 
+{{< expandable-table >}}
+
 | Collapse all | Collapses the entire tree, so that only the root node remains visible. |
 | --- | --- |
 | Check all | Checks the box next to every expanded node and visible leaf node. Collapsed nodes and their children are not affected. |
@@ -75,6 +77,8 @@ If you click **Select** in the **Parameter** tab, you can select individual memb
 | All non-optional | Unchecks the Optional box on every expanded node and visible leaf node. |
 | All nillable | Checks the Nillable box on every expanded node and visible leaf node. |
 | All non-nillable | Unchecks the Nillable box on every expanded node and visible leaf node. |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/refguide10/modeling/integration/web-services/operations/16843878.png" class="no-border" >}}
 

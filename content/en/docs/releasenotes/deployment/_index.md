@@ -13,6 +13,8 @@ The deployment release notes are split by the target of the deployment so that n
 
 Follow the links in the table below to see the release notes you want:
 
+{{< expandable-table >}}
+
 | Type of Deployment | Last Updated |
 | --- | --- |
 | [Mendix Cloud](/releasenotes/developer-portal/mendix-cloud/) | November 29, 2026 |
@@ -20,6 +22,8 @@ Follow the links in the table below to see the release notes you want:
 | [Mendix on Azure](/releasenotes/developer-portal/mendix-on-azure/) | July 2, 2026 |
 | [SAP Business Technology Platform (SAP BTP)](/releasenotes/developer-portal/sap-cloud-platform/) | September 28, 2025 |
 | [Other Deployment Options](/releasenotes/developer-portal/on-premises/) | September 15, 2023 |
+
+{{< /expandable-table >}}
 
 The release notes for the buildpacks are held in their respective GitHub repos:
 

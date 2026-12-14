@@ -1,6 +1,6 @@
 ---
 title: "Teamcenter MCP"
-url: /appstore/industry/platform-supported/teamcenter-mcp/
+url: /appstore/industry/teamcenter-mcp/
 description: "Presents information about consuming MCP tools from Teamcenter via MCP."
 weight: 2
 no_list: false 

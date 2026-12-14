@@ -35,7 +35,7 @@ If you meet the above conditions, you can find the graphs by following these ste
 
 1. Use the drop-down menu in the upper-right corner to select the environment you want to monitor.
 
-1. Use the **Period** and **Group** drop-down menus to choose the time period (day, week, month, or quarter) and the group (application, database, or all) for the graphs that you want to view.
+1. Use the button **Filters** to access filters. Use the **Period** and **Group** drop-down menus to choose the time period (last 1 hour, last 6 hours, last 12 hours, last 24 hours, last week, last month, or last quarter) and the group (application, database, or all) for the graphs that you want to view. Choose "Specific Date/Time" of **Period** drop-down menu to enter precise **From** and **To** date and time.
 
 1. To view more information about any of the metrics, click **Metric Documentation** ({{% icon name="book-open" %}}) next to the relevant graph. To quickly scroll to the top of the page, click **Scroll to top** ({{% icon name="arrow-circle-up" %}}).
 

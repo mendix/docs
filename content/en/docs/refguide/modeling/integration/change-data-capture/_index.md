@@ -57,7 +57,7 @@ If your app does not have a [CDC service document](/refguide/published-cdc-servi
 
 The following runtime settings control connections to the Kafka broker:
 
-{{% expandable-table title="Title of the table" %}}
+{{% expandable-table title="Runtime settings" %}}
 
 | Name | Description | Default Value | Introduced in |
 | --- | --- | --- | --- |

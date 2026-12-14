@@ -41,19 +41,19 @@ To invite new collaborators, follow these steps:
 3. Select a **Project role** for the new collaborators.
 4. Click **Send Invites**.
 
-{{% alert color="info" %}}If you invite a Mendix user from your company to an app owned by your company, the invited user is added directly to the project's team.{{% /alert %}}
-
-#### External Invitations
-
-You can invite users with email addresses outside of your [company domains](/control-center/company-settings/#company-email-domains), provided your company administrator has allowed this setting. If permitted, the user will receive an email invitation to join the project.    
-For more information, see [Allowing External User Invites to Projects](/control-center/security-settings/#allow-external-users).
-
 ## Pending Invites
 
-The **Pending Invites** tab displays all of the collaborator invites you have sent that have not yet been accepted. The following details are available for each of them:
+The **Pending Invites** tab displays all of the invites that you have sent to external collaborators and that have not yet been accepted.     
+External collaborators are users with email addresses outside of your [company domains](/control-center/company-settings/#company-email-domains). You can invite such external users if your company admin has allowed this setting. For more information, refer to [Allowing External User Invites to Projects](/control-center/security-settings/#allow-external-users).
 
-* **Invitee** – The email address of the collaborator you invited.
+{{% alert color="info" %}}
+If you invite a collaborator from your company, they do not need to accept the invite. As such, there will be no corresponding entry on the **Pending Invites** tab.
+{{% /alert %}}
+
+The following details are available for each pending invite:
+
+* **Invitee** – The email address of the external collaborator you invited. The invited collaborator receives an email to accept the invitation.
 * **Invited by** – The user who sent the invite.
 * **Date** – The date when the invite was sent.
 * **Expires in** – The number of days for which the invite is still available. Invites expire within 14 days.
-* **Retract** – Cancel the invitation you sent to that email address. This option is only displayed for you if you are the user who sent the invitation.
+* **Retract** – Cancel the invitation you sent to that email address. 

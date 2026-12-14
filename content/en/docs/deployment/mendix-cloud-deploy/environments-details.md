@@ -108,7 +108,7 @@ In the **Application Status** section of the **General** tab, you can find the f
 Renaming an environment's subdomain suffix or display name is only applicable to flexible applications.
 {{% /alert %}}
 
-If you are the app's [Technical Contact](/developerportal/general/app-roles/#technical-contact), you can rename the environment’s **Subdomain Suffix** or **Display Name** by clicking **Change** next to either of the options.
+If you are the app's [Technical Contact](/developerportal/access-management/app-roles/#technical-contact), you can rename the environment’s **Subdomain Suffix** or **Display Name** by clicking **Change** next to either of the options.
 
 * **Display Name requirements**:
     * Must start and end with an alphanumeric or non-latin character
@@ -610,7 +610,7 @@ If you want to add, edit, or delete a tag, make the change on the **Tags** tab a
 
 ## The Services Tab {#services}
 
-In the **Services** tab, the [Technical Contact](/developerportal/general/app-roles/#technical-contact) decides the custom services for each environment. The Technical Contact must first enable a service for the app, after which you can then activate or deactivate these services for individual environments as needed. For more information, see [Services](/developerportal/deploy/environments/#services). 
+In the **Services** tab, the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) decides the custom services for each environment. The Technical Contact must first enable a service for the app, after which you can then activate or deactivate these services for individual environments as needed. For more information, see [Services](/developerportal/deploy/environments/#services). 
 
 ### Available Services
 

@@ -35,7 +35,7 @@ To install APD 3, follow these steps:
     1. In the **Mendix PAT** field, enter the Mendix Personal Access Token that you created in the [Prerequisites](#prerequisites) section.
     2. Click **Confirm signup**. 
 4. Select your app in the dashboard.
-5. In the **Environments** dashboard, select the **New Environment** tile. If you are a [Scrum Master](/developerportal/general/app-roles/) of the Mendix app, you can add test, acceptance, and production environments. If you are not, you can only add Mendix Studio Pro environments. For more details, see [Environments](/appstore/partner-solutions/apd/rg-three-environments/).
+5. In the **Environments** dashboard, select the **New Environment** tile. If you are a [Scrum Master](/developerportal/access-management/app-roles/) of the Mendix app, you can add test, acceptance, and production environments. If you are not, you can only add Mendix Studio Pro environments. For more details, see [Environments](/appstore/partner-solutions/apd/rg-three-environments/).
 6. Choose an environment name.
 7. Click **Save and generate API key**. This key will be used as the value for the **APDAgent.APIKey** constant in step 11 below.
 8. In Studio Pro with your app, import the [Mendix Application Performance Monitor](https://marketplace.mendix.com/link/component/6127/) module from the Mendix Marketplace.

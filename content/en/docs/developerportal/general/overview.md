@@ -25,7 +25,7 @@ On the right side of the page, you can find the following information about your
 
 Click **Invite someone to your team** ({{% icon name="add-circle" %}}) to invite new members to your team directly. 
 
-Click **View All Members** to go to the application's [Team](/developerportal/general/team/) page.
+Click **View All Members** to go to the app's [Access Management](/developerportal/access-management/) page.
 
 ## Project Management
 
@@ -43,4 +43,4 @@ This section displays a list of relevant events in your project, each logged wit
 
 ## Read More
 
-* [Team](/developerportal/general/team/)
+* [Access Management](/developerportal/access-management/)

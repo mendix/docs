@@ -69,6 +69,8 @@ The following runtime settings control connections to the Kafka cluster:
 | `Kafka.Sasl.Jaas.Config` | The [Kafka JAAS configuration](https://kafka.apache.org/44/configuration/producer-configs/#producerconfigs_sasl.jaas.config)(introduced in Studio Pro 11.16.0.). It contains the client login module and options for your SASL mechanism. Requires `Kafka.Security.Protocol`. | Not set |
 | `EventBroker.Space` | The Event Broker space in which the app is placed. This defines which other applications can exchange events with this app. | `local` |
 
+{{< /expandable-table >}}
+
 In Mendix Cloud environments with Mendix Event Broker enabled, the platform manages the Kafka connection credentials. With your own Kafka cluster (BYOK), configure the settings above through [custom runtime settings](/refguide/custom-settings/) in your environment.
 
 ### Running Locally {#local-configuration}
@@ -200,6 +202,8 @@ The `source` block contains the following fields:
 | `app_url` | The URL of the app that produced the event. |
 | `userName` | *(Optional)* The user who made the change. This feature was introduced in Studio Pro 11.17.0. |
 | `userRoles` | *(Optional)* The roles of the user who made the change. This feature was introduced in Studio Pro 11.17.0. |
+
+{{< /expandable-table >}}
 
 Because the format is Debezium-compatible, consumers that already support Debezium (such as Kafka Connect sink connectors for databases or data warehouses) can consume CDC events from your own Kafka cluster (BYOK) without any message transformation.
 

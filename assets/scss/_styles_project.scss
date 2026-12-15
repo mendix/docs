@@ -34,13 +34,13 @@ body {
     @each $color, $value in $theme-colors {
         &-#{$color} {
             @if $color == "info" {
-                background-color: $main-blue-100;
+                background-color: $info;
                 border: 1px solid $main-blue-500;
             } @else if $color == "warning" {
-                background-color: $main-orange-100;
+                background-color: $warning;
                 border: 1px solid $warning-5;
             } @else if $color == "danger" {
-                background-color: $main-red-100;
+                background-color: $danger;
                 border: 1px solid $danger-5;
             } @else {
                 background-color: map-get($custom-theme-colors, '#{$color}-1'); //Add background color from _variables_project.scss
@@ -98,23 +98,6 @@ body {
 
 .feedback-container {
     margin-right: 2rem;
-}
-
-.feedback--answer {
-    display: inline-block;
-    background-color: $color-surface-feedback !important;
-    border-color: $color-surface-feedback !important;
-    border-radius: 0 !important;
-    color: $primary !important;
-}
-
-.feedback--answer:hover,
-.feedback--answer:focus,
-.feedback--answer:active {
-    background-color: $color-surface-feedback-hover !important;
-    border-color: $color-surface-feedback-hover !important;
-    border-radius: 0 !important;
-    color: $primary !important;
 }
 
 .feedback--answer-no {
@@ -284,6 +267,33 @@ main a[href*="https://"]:hover::after {
 // Content link hover uses the same theme token as the landing page panels
 .td-content a:not(.btn):hover {
     color: $color-link-hover;
+}
+
+.btn.btn-accent {
+    color: $text-on-accent;
+    background-color: $background-accent;
+    border-color: $background-accent;
+
+    &:hover,
+    &:focus-visible {
+        color: $text-on-accent;
+        background-color: $background-accent-hover;
+        border-color: $background-accent-hover;
+    }
+
+    &:is(:active, .active, .show),
+    .btn-check:checked + & {
+        color: $text-on-accent;
+        background-color: $background-accent-active;
+        border-color: $background-accent-active;
+    }
+
+    &:is(:disabled, .disabled),
+    fieldset:disabled & {
+        color: $text-on-accent;
+        background-color: $background-accent;
+        border-color: $background-accent;
+    }
 }
 
 button,

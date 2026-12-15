@@ -8,7 +8,7 @@ aliases:
     - /howto10/general/install/
 ---
 
-{{% button color="info" href="https://marketplace.mendix.com/link/studiopro/" text="Go to Marketplace" title="Download Studio Pro from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/studiopro/" text="Go to Marketplace" title="Download Studio Pro from the Marketplace" %}}
 
 ## Introduction
 

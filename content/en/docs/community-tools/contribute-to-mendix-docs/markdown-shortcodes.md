@@ -48,7 +48,9 @@ This alert is indented to match the sub-list item.
 
 ### Buttons
 
-{{% button color="info" href="https://marketplace.mendix.com/link/studiopro/" text="Go to Marketplace" title="Download Studio Pro from the Marketplace" %}}
+Use `color="accent"` for a button that follows the theme's accent colors.
+
+{{% button color="accent" href="https://marketplace.mendix.com/link/studiopro/" text="Go to Marketplace" title="Download Studio Pro from the Marketplace" %}}
 
 ### Code Blocks {#code-blocks}
 

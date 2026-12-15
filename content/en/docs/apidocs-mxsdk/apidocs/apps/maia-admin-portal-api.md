@@ -44,3 +44,4 @@ Authorization: MxToken 7LJE…vk
 
 ## API Reference
 
+{{< swaggerui src="/openapi-spec/maia-admin-portal-api-v1.yaml"  >}}

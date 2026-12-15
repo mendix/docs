@@ -62,7 +62,9 @@ To adopt the new feature, no action is required. When consumers import a regular
 
 Previously, an add-on module hid all documents that were not marked as **Usable**. For a small set of document types (like microflows), the publisher could mark them as **Usable**. The consumer then saw only the signature (parameters and return type), while the implementation stayed hidden.
 
-In Mendix 11.18 and above, publishers can mark documents as **Private**. Private documents are hidden by default, like hidden files on your operating system. You can unhide and inspect them. The counterpart to private documents is the **Setup** node, where a publisher can indicate the public API of their module. This covers a wider range of document types than the **Usable** concept supported.
+In Mendix 11.18 and above, publishers can mark documents as **Private**. Private documents are hidden by default, like hidden files on your operating system. You can unhide and inspect them. The counterpart to private documents is public documents when consumers are able to use the document or element in their apps (for example, you can mark some entities and their attributes as public). For more information on private and public documents and elements, see [Import Visibility](/refguide/import-visibility/).
+
+With the  **Setup** node a publisher can indicate the public API of their module. This covers a wider range of document types than the **Usable** concept supported. For more information, see [Setup](/refguide/setup/).
 
 To adopt the new feature, change the module type from **Add-on** to **App module**. Studio Pro then automatically marks all documents that were not specifically marked as **Usable** as **Private**. For the other documents, Mendix recommends adding shortcuts in the **Setup** node for the entry points of your module. 
 

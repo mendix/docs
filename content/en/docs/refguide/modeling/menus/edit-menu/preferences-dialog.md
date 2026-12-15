@@ -109,7 +109,6 @@ You can specify which repositories to use for Gradle. The content of this field 
 #### Generative AI
 
 * **Enable web tools** (in Studio Pro 11.11 and above) - When enabled, you can use the [Maia Web Fetch](/refguide/maia-web-fetch/) feature to fetch and read content from public websites and APIs. It is enabled by default. Restart Studio Pro for the change to take effect. For Studio Pro 11.12 and above, the changes take effect immediately and do not require restart. 
-* **Enable playwright** - TODO needs to be filled
 * **Show a Maia button to edit the hovered or selected widget in the page editor** – this allows you to enable and disable the Maia button that lets you change a widget with Maia directly from the page editor. For more information, see [Editing Elements with Maia](/refguide/page/#edit-with-maia). This feature is enabled by default.
 
 In Studio Pro 11.7 and below, the **Generative AI** section contains the following settings:

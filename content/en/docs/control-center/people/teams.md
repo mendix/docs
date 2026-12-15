@@ -68,7 +68,7 @@ To create a team, follow these steps:
 5. Under **Projects**, assign projects to the team. For more information, refer to [Assigning Projects to a Team](#assign-projects).
 6. Click **Save**.
 
-<!-- CHECK IF THIS IS TRUE: If the team has members and projects, a Warning: Creating this team will update member roles dialog box opens. The roles assigned to team members overwrite any existing project-specific roles in all apps linked to the team. Click Create Team to confirm, or click Cancel to go back.
+<!-- If the team has members and projects, a Warning: Creating this team will update member roles dialog box opens. The roles assigned to team members overwrite any existing project-specific roles in all apps linked to the team. Click Create Team to confirm, or click Cancel to go back.
 
 If you leave the page with unsaved changes, an Unsaved Changes dialog box asks whether to save them. Click Save Changes, Discard Changes, or Cancel. -->
 

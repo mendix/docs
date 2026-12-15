@@ -236,15 +236,12 @@ The images, charts, and custom artifacts table contains the following columns:
 
 ### Searching and Filtering the Images Table
 
-To search for a specific image, enter an image name or part of a component name into the **Search by [something]** field.
+To search for a specific image or charts, enter an image/chart name , Artifact type or Category into the **Search by [ ArtiFact Type OR Category OR Name]** field.
 
-You can also filter the table by clicking the **Category** and **Artifact Type** buttons next to the **Search by [something]** field, and selecting one or more filters. The table updates to show only images matching your criteria.
+You can also filter the table by clicking the **Filters** and filter by Category name or Artifact type. Its also possible to filter out internal components using **Internal Component Type**.
+When you select the **Category** filter, additional dropdown fields appear for sub-type selection, for example
 
-When you select the **Category** filter, additional dropdown fields appear for sub-type selection, for example:
-
-* Selecting **Internal Component** reveals a dropdown for component types (such as operator, image builder, or storage provisioner)
-* Selecting **External Dependency** reveals a dropdown for dependency types
-* Selecting **Mendix Backbone** reveals a dropdown for backbone types
+* Selecting **Internal Component Type** reveals a dropdown for component types (such as operator, image builder, or storage provisioner)
 
 This hierarchical filtering allows for the precise selection of image categories.
 

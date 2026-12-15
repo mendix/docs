@@ -32,24 +32,48 @@ This image provides a domain model representation of the concepts discussed belo
 
 ## Authentication{#authentication}
 
-The Deploy API v1 requires authentication via API keys that are bound to your Mendix account.
+The Deploy API v1 supports authentication via a personal access token (PAT) or an API key. Mendix recommends using a PAT.
 
-### Obtaining an API Key
+{{% alert color="warning" %}}
+{{% snippet file="/static/_includes/apidocs-mxsdk/api-key-deprecation-warning.md" %}}
+{{% /alert %}}
 
-To obtain a Mendix API key, follow the instructions in the [API Keys](/community-tools/mendix-profile/user-settings/#profile-api-keys) section of *Mendix Profile*.
+### Authenticating with a PAT{#authenticating-with-pat}
 
-### Using Authentication Headers
+For details on how to generate a PAT, see the [Personal Access Tokens](/portal/user-settings/#pat) section of *Mendix Profile*.
+
+Select at least the following scopes:
+
+* `mx:deployment:read` – to perform `GET` operations
+* `mx:deployment:write` – to perform all operations (`GET`, `POST`, `PUT`, and `DELETE`)
+* `mx:build:read` – to read build information
+* `mx:build:write` – to trigger and manage builds
+
+Each request must contain an `Authorization` header with the value `MxToken {GENERATED_PAT}`. Here is an example:
+
+```http
+GET /api/1/apps HTTP/1.1
+Authorization: MxToken 7LJE…vk
+```
+
+### Authenticating with an API Key{#authenticating-with-api-key}
+
+To obtain a Mendix API key, follow the instructions in the [API Keys](/portal/user-settings/#profile-api-keys) section of *Mendix Profile*.
 
 Use the following request headers to authenticate an API call:
 
 * `Mendix-Username` – the login name of the requesting user with the required privileges in the Mendix Platform
 * `Mendix-ApiKey` – the API key of this user
 
+### Migrating from an API Key to a PAT{#migrate-to-pat}
+
+{{% snippet file="/static/_includes/apidocs-mxsdk/migrate-api-key-to-pat.md" %}}
+
 ### Configuring Permissions
 
 Because APIs are designed for automated systems, the Deploy API does not require two-factor authentication, which is normally required to make changes to production environments. This is a potential security risk. Therefore, API access must be explicitly allowed for team members who want to use the Deploy API.
 
-To perform an action via the Deploy API, such as transporting a new deployment package, you need **API Rights** and **Transport Rights** permissions. This can be configured from the [Permissions tab](/developerportal/deploy/node-permissions/#permissions-tab) of your app's **Environments** page.
+To perform an action via the Deploy API, such as transporting a new deployment package, you need **API Access** and **Transport Rights** permissions. This can be configured from the [Permissions tab](/developerportal/deploy/node-permissions/#permissions-tab) of your app's **Environments** page.
 
 ## API Calls
 
@@ -64,13 +88,13 @@ Only *Retrieve apps*, *Create Free App environment*, and *Retrieve app* API call
 Retrieves all apps to which the authenticated user has access as a regular user that have environments created on Mendix Cloud. This includes all licensed apps and any Free Apps that have been deployed.
 
 {{% alert color="info" %}}
-This API call does not return the same results as you can see within the Mendix Portal. It includes all licensed and free apps on Mendix Cloud. Free apps include all apps that have been created or edited in Studio Pro, even if they have then been deployed to a different cloud, such as Mendix for Private Cloud.
+This API call does not return the same results as you can see within the Mendix Portal. It includes all licensed and free apps on Mendix Cloud. Free apps include all apps that have been created or edited in Studio Pro, even if they have then been deployed to a different cloud, such as Mendix on Kubernetes.
 
 In the Mendix Portal:
 
 * The [Nodes](/developerportal/deploy/node-permissions/#nodes) screen in the Mendix Portal shows all the licensed apps which are returned by this request, but does not show any Free Apps.
 
-* The [My Apps](/developerportal/#my-apps) screen shows both licensed apps and Free Apps, but also includes apps that are deployed to other platforms (such as Mendix for Private Cloud or SAP BTP) and Free Apps that have not yet been deployed and therefore have no environments set up for them.
+* The [My Projects](/developerportal/#my-projects) screen shows both licensed apps and Free Apps, but also includes apps that are deployed to other platforms (such as Mendix on Kubernetes or SAP BTP) and Free Apps that have not yet been deployed and therefore have no environments set up for them.
 {{% /alert %}}
 
 ```bash
@@ -159,10 +183,14 @@ Response object with the following fields:
 
 **Error Codes**
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PROJECTID | Invalid ProjectId |
 | 400 | APPLICATION_ALREADY_EXISTS | Application already exists |
+
+{{< /expandable-table >}}
 
 **Example Output**
 
@@ -213,10 +241,14 @@ Object with the following key-value pairs:
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_APPID | Invalid AppId |
 | 404 | APP_NOT_FOUND | App not found |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -337,11 +369,15 @@ An object with the following key-value pairs:
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
 | 400 | INVALID_ENVIRONMENT | Could not parse environment mode 'mode'. Valid options are Test, Acceptance, Production or the name of a [flexible environment](/developerportal/deploy/mendix-cloud-deploy/#flexible-environments). |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -397,6 +433,8 @@ An object with the following key-value pairs:
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 200 | ALREADY_STARTED | Cannot start app. App is already running. |
@@ -404,6 +442,8 @@ An object with the following key-value pairs:
 | 404 | APP_NOT_FOUND | App not found |
 | 500 | NO_MDA_HAS_BEEN_DEPLOYED | Cannot start app. There is no MDA deployed. |
 | 500 | APP_ALREADY_HAS_A_STARTING_JOB | Cannot start app. There is already a starting job id found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -445,6 +485,8 @@ An object with the following key-value pair:
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
@@ -460,6 +502,8 @@ An object with the following key-value pair:
 | 500 | INSECURE_ADMIN_PASSWORD | Cannot start app. There is a user with administrator role with password '1'. This is not allowed. |
 | 500 | STARTUP_ACTION_FAILED | Cannot start app. Startup action failed. |
 | 500 | START_FAILED | Cannot start app: result (detail status) |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -497,12 +541,16 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
 | 400 | INVALID_ENVIRONMENT | Could not parse environment mode 'mode'. Valid options are Test, Acceptance, Production or the name of a [flexible environment](/developerportal/deploy/mendix-cloud-deploy/#flexible-environments). |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found |
 | 500 | STOP_FAILED | Cannot stop app: reason |
+
+{{< /expandable-table >}}
 
 ### Retrieve Environment Package {#retrieve-environment-package}
 
@@ -554,11 +602,15 @@ An object with the following key-value pairs:
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
 | 400 | INVALID_ENVIRONMENT | Could not parse environment mode 'mode'. Valid options are Test, Acceptance, Production or the name of a [flexible environment](/developerportal/deploy/mendix-cloud-deploy/#flexible-environments). |
 | 404 | PACKAGE_NOT_FOUND | No package found for this environment |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -632,12 +684,16 @@ curl -v -F "file=@%USERPROFILE%/Documents/Mendix/calc-main/releases/calc_1.0.0.4
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_APPID | Invalid AppId. |
 | 404 | APP_NOT_FOUND | App not found. |
 | 500 | UPLOAD_COPY_FAILED | Failed to store the deployment package. |
 | 500 | INVALID_PACKAGE | Failed to process the deployment package. |
+
+{{< /expandable-table >}}
 
 ### Transport a Deployment Package to an Environment {#transport-deployment-package}
 
@@ -679,6 +735,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
@@ -692,6 +750,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 | 404 | PACKAGE_NOT_FOUND | Package not found. |
 | 500 | PACKAGE_PARSE_FAILED | Failed to parse deployment package file. |
 | 503 | SERVICE UNAVAILABLE | Cannot transport - MDA is still being processed, retry later |
+
+{{< /expandable-table >}}
 
 ### Clean environment
 
@@ -726,6 +786,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
@@ -734,6 +796,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
 | 422 | ENVIRONMENT_NOT_DEPLOYED | No app deployed to the environment. |
 | 500 | ENVIRONMENT_CLEAN_FAILED | Unable to clean the environment. Please contact Support. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -780,11 +844,15 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
 | 400 | INVALID_ENVIRONMENT | Could not parse environment mode 'mode'. Valid options are Test, Acceptance, Production or the name of a [flexible environment](/developerportal/deploy/mendix-cloud-deploy/#flexible-environments). |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -868,6 +936,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set AppId and Mode parameters. |
@@ -877,6 +947,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 | 400 | SCHEDULED_EVENT_NOT_FOUND | Scheduled Event not found: scheduled event name. |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
 | 500 | INVALID_SCHEDULED_EVENT_PARAMETER | Scheduled Event parameter should be Enabled or Disabled. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -940,6 +1012,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_REQUEST | You have allocated more memory than is available under your plan. Please contact Support to upgrade your plan. |
@@ -947,6 +1021,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 | 400 | NOT_ALLOWED| Horizontal scaling (to multiple instances) is only available for apps built with Mendix 7.0 or above. Please upgrade to activate this functionality. |
 | 400 | NOT_ALLOWED| Scaling is only available for licensed apps using a supported version of Mendix. |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -1004,9 +1080,13 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description                         |
 | ----------- | ---------- | ----------------------------------- |
 | 404         | NOT_FOUND  | An App or Environment is not found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -1050,9 +1130,13 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description                         |
 | ----------- | ---------- | ----------------------------------- |
 | 404         | NOT FOUND  | An App or Environment is not found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -1098,15 +1182,23 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Response Code
 
-| HTTP Status | Error code | Description                                                  |
+{{< expandable-table >}}
+
+| HTTP Status | Error code | Description |
 | ----------- | ---------- | ------------------------------------------------------------ |
-| 204         | No Content | The tag has been removed or the response is empty or Tag not found |
+| 204 | No Content | The tag has been removed or the response is empty or Tag not found |
+
+{{< /expandable-table >}}
 
 ##### Error Code
+
+{{< expandable-table >}}
 
 | HTTP Status | Error code | Description                         |
 | ----------- | ---------- | ----------------------------------- |
 | 404         | NOT FOUND  | An App or Environment is not found. |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -1148,10 +1240,14 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
-| HTTP Status | Error code | Description                         |
+{{< expandable-table >}}
+
+| HTTP Status | Error code | Description |
 | ----------- | ---------- | ----------------------------------- |
-| 404         | NOT FOUND  | An App or Environment is not found. |
+| 404 | NOT FOUND | An App or Environment is not found. |
 | 403 | FORBIDDEN | You do not have access |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 
@@ -1197,10 +1293,14 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 ##### Error Codes
 
-| HTTP Status | Error code | Description                         |
+{{< expandable-table >}}
+
+| HTTP Status | Error code | Description |
 | ----------- | ---------- | ----------------------------------- |
-| 404         | NOT FOUND  | An App or Environment is not found. |
+| 404 | NOT FOUND | An App or Environment is not found. |
 | 403 | FORBIDDEN | You do not have access |
+
+{{< /expandable-table >}}
 
 ##### Example Output
 

@@ -32,10 +32,14 @@ The syntax of XPath queries differs between Studio Pro and Java environments. In
 
 A common Mendix XPath query consists of several elements.
 
+{{< expandable-table >}}
+
 | A | B | C | D |
 | --- | --- | --- | --- |
 | Aggregate function (optional) | Entity to retrieve (required) | Constraint (optional) | Attribute to retrieve (optional) |
 | `avg` | `//Sales.Order` | `[IsPaid = true()]` | `/TotalPrice` |
+
+{{< /expandable-table >}}
 
 Element B describes the core of each query and consists of a description of the object being retrieved. This segment always starts with two forward slashes `//` and includes the name of the entity you wish to access preceded by the module containing the entity separated by a period. For example, `//Sales.Order` would return all objects of entity `Order` in the module `Sales`.
 
@@ -87,7 +91,7 @@ See below some frequently used XPath functions:
 **How to find the right path to XPath**
 
 {{% alert color="info" %}}
-This video was done with [Studio Pro 8](/refguide8/), but the concepts remain applicable.
+This video was done with Studio Pro 8, but the concepts remain applicable. 
 {{% /alert %}}
 
 {{< youtube sdabUY-w4ZU >}}

@@ -74,6 +74,8 @@ This option is enabled by default.
 
 In the table below you can see all workflow state transitions upon lock and unlock the workflow.
 
+{{< expandable-table >}}
+
 | State | State After Pausing Instances Upon Lock | State After Reverting Instances Upon Unlock |
 | :----: | :----: | :----: |
 | InProgress | Paused | InProgress |
@@ -82,6 +84,8 @@ In the table below you can see all workflow state transitions upon lock and unlo
 | Failed | Failed | Failed |
 | Aborted | Aborted | Aborted |
 | Completed | Completed | Completed |
+
+{{< /expandable-table >}}
 
 ## Common Section {#common}
 

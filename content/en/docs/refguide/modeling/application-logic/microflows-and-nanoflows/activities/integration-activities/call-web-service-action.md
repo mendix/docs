@@ -126,7 +126,7 @@ The options are:
 When you select **Override**, you can configure which client certificate will be used. Click **Edit** to specify the **Client certificate identifier**. This identifier can be set in different places, depending on where you deploy the app:
 
 * When you deploy the app in Mendix Cloud, set the **Client certificate identifier** in the app and the  **Web Service Call name** [in Mendix Cloud](/developerportal/deploy/certificates/#outgoing-client-certificates) to the same value to use a specific client certificate for this web service.
-* When you deploy the app elsewhere, the identifier is set in the custom setting [ClientCertificateUsages](/refguide/custom-settings/#CACertificates). For testing locally, this can be set as a custom server setting in a [Configuration](/refguide/configuration/#custom).
+* When you deploy the app elsewhere, the identifier is set in the custom setting [ClientCertificateUsages](/refguide/custom-settings/#CACertificates). For testing locally, this can be set as a custom server setting in a [Configuration](/refguide/configurations-tab/#custom).
 
 When this identifier is not set for the environment where your app is deployed (either not pinned or not present in *ClientCertificateUsages*), the default settings will be used (as if **Use app settings** were selected).
 
@@ -218,21 +218,29 @@ If the selected mapping requires a parameter, you can choose it here.
 
 Indicates whether the resulting objects should be committed to the database, and whether event handlers should be triggered.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | Yes | The objects are saved in the database and the [event handlers](/refguide/event-handlers/) are triggered. |
 | Yes without events | The objects are saved in the database, but the [event handlers](/refguide/event-handlers/) are not triggered (default). |
 | No | The objects are created without being saved in the database. You will need a [commit action](/refguide/committing-objects/) to save them. |
 
+{{< /expandable-table >}}
+
 ### Range (If the Mapping Returns a List)
 
 The range determines how many objects are mapped and returned.
+
+{{< expandable-table >}}
 
 | Range | Meaning |
 | --- | --- |
 | All | Map and return all objects. |
 | First | Map and return only the first object. The result of the action will be a single object instead of a list. |
 | Custom | Map and return a given number of objects (limit). The limit is a microflow expression that must result in a number. |
+
+{{< /expandable-table >}}
 
 ### Store in Variable
 

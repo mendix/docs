@@ -12,7 +12,7 @@ For an introduction to export mappings, refer to [Mapping Documents](/refguide10
 
 Figure 1 shows an example of an Export Mapping document in which two elements from a schema have been selected using the [Select Elements](/refguide10/select--elements/) dialog. The entity Cheesecake (on the left) was dragged into the mapping to map to the Cheesecake element (on the right). The entity Topping was mapped to the Topping element.
 
-{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/export-mappings/16843939.png" class="no-border" >}}
+{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/export-mappings/example-mapping-document.png" width="400" class="no-border" >}}
 
 **Figure 1**
 
@@ -28,7 +28,7 @@ When the top element in the mapping is [optional](#optional), you can specify a 
 
 For child objects, it is possible to get the objects via an association with the parent object, as shown in Figure 1. In the example, the **Topping** objects that need to be exported will be fetched at runtime using the **Topping_Cheesecake** association. It is possible to edit the mapping element by double-clicking the **Topping** entity (left) or the **Topping** schema element (right). This window will be shown:
 
-{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/export-mappings/16843938.png" class="no-border" >}}
+{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/export-mappings/topping-object.png" width="400" class="no-border" >}}
 
 **Figure 2**
 
@@ -36,13 +36,13 @@ For child objects, it is possible to get the objects via an association with the
 
 In this window, you can choose to either get the object by association with the parent (Figure 3) or by microflow (for details, see [Mapping Attributes in Export Mappings](#mapping-attributes)). If you choose to get the object by microflow, you can pass any of the parent objects to that microflow as arguments to help determine what object you should return. This is the window in which this is configured:
 
-{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/export-mappings/16843937.png" class="no-border" >}}
+{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/export-mappings/object-by-microflow.png" width="400" class="no-border" >}}
 
 **Figure 3**
 
 When you choose to get an object by microflow, this is shown in the Export Mapping document:
 
-{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/export-mappings/16843936.png" class="no-border" >}}
+{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/export-mappings/object-by-microflow-example.png" width="400" class="no-border" >}}
 
 **Figure 4**
 
@@ -52,11 +52,13 @@ The user can also define what should be done when the chosen method to get the M
 
 For each value element that the complex schema element encompasses, an attribute needs to be mapped from the entity. These properties are not applicable for choice or inheritance elements because they do not contain value elements. Configuring how to map the attributes is done in the window depicted in Figure 5, which is shown after double-clicking a specific mapping element.
 
-{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/export-mappings/16843935.png" class="no-border" >}}
+{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/export-mappings/mapping-attributes.png" width="400" class="no-border" >}}
 
 **Figure 5**
 
 ### Entity Mapping Properties
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
@@ -65,6 +67,8 @@ For each value element that the complex schema element encompasses, an attribute
 | Occurrence | Displays how often the element may occur. This can be "0..1" or "1", depending on if it is required or not. If the value is empty and the minimum required occurrence of the element is 0 (as specified by the schema) the creation of the element will be skipped. In the case you want to never map a value to an optional element, disable it in the "Select elements..." dialog. |
 | Convert Using (optional) | A microflow to convert the value before performing export. |
 | Map attributes by name | When this button is clicked, an effort is made to match attributes by name. A dialog appears reporting what has been changed. |
+
+{{< /expandable-table >}}
 
 ## Optional Mapping Elements {#optional}
 
@@ -77,7 +81,7 @@ For some selected schemas, elements defining an entity is optional. This is the 
 
 An example of this is shown in Figure 6.
 
-{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/export-mappings/16843934.png" class="no-border" >}} 
+{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/export-mappings/optional-mapping.png" width="400" class="no-border" >}} 
 
 **Figure 6**
 

@@ -63,7 +63,7 @@ Using a terminal or command line, navigate to your new Mendix app's folder, crea
 ```shell
 mkdir myPluggableWidgets
 cd myPluggableWidgets
-npx @mendix/generator-widget TextBox
+npx @mendix/generator-widget@10.24-latest TextBox
 ```
 
 The generator will ask you a few questions during setup. Answer the questions by specifying the following information:
@@ -82,6 +82,12 @@ The generator will ask you a few questions during setup. Answer the questions by
 * Widget template: **Empty widget (recommended for more experienced developers)**
 * Unit tests: **No**
 * End-to-end tests: **No**
+
+{{% alert color="warning" %}}
+Currently, **Organization Name** cannot include a dash "-" character. Dashes in the organization name will result in an error when running your app, asking to check if the widgets "were  generated with the latest version of the pluggable-widgets-tools and are ES6 modules."
+
+To fix this in an existing widget, modify the `packagePath` property of its **package.json** file and rebuild the widget.
+{{% /alert %}}
 
 {{< figure src="/attachments/howto10/extensibility/pluggable-widgets/create-a-pluggable-widget-one/generatorblack-new.png" alt="The Mendix Widget generator with the prompts answered according to the list above." class="no-border" >}}
 
@@ -358,6 +364,7 @@ Continue with the next tutorial to learn how to add validation feedback, custom 
 ## Read More
 
 * [Build a Pluggable Web Widget: Part 2 (Advanced)](/howto10/extensibility/create-a-pluggable-widget-two/)
+* [Build a Pluggable Widget (Release Version)](/howto10/extensibility/build-a-release-version-of-a-pluggable-widget/)
 * [Pluggable Widgets API](/apidocs-mxsdk/apidocs/pluggable-widgets/)
 * [Client APIs Available to Pluggable Widgets](/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis/)
 * [Pluggable Widget Property Types](/apidocs-mxsdk/apidocs/pluggable-widgets-property-types/)

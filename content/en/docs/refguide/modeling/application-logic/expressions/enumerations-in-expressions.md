@@ -34,7 +34,7 @@ else
   false
 ```
 
-## getCaption {#getCaption}
+## `getCaption` {#getCaption}
 
 The `getCaption` function takes an enumeration value and returns the caption of this value. The *caption* is a translatable string and the result of this function depends on the current language.
 
@@ -46,9 +46,13 @@ As an input parameter you can use an enumeration value of any enumeration.
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | The caption of the enumeration value in the current language. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -64,7 +68,7 @@ The output can be:
 Gouden
 ```
 
-## getKey {#getKey}
+## `getKey` {#getKey}
 
 The `getKey` function takes an enumeration value and returns the key (called *Name* in Studio Pro) of this value. The key is the technical name for the enumeration value and is language independent. For more information, see [Enumerations](/refguide/enumerations/).
 
@@ -76,9 +80,13 @@ As an input parameter you can use an enumeration value of any enumeration.
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | The key (name) of the enumeration value in the current language. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 

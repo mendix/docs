@@ -54,6 +54,8 @@ The status of your app is a summary of all the changes in your working copy when
 
 The **App Explorer** shows an icon in front of items (documents, folders, and modules) that are changed in some way. The different icons indicate the different kinds of changes which have been made.
 
+{{< expandable-table >}}
+
 | Icon | Meaning |
 | --- | --- |
 | {{< figure src="/attachments/refguide9/version-control/using-version-control-in-studio-pro/no-changes.png" class="no-border" >}} | Nothing happened to this item. It is unchanged with the respect to the original. |
@@ -62,6 +64,8 @@ The **App Explorer** shows an icon in front of items (documents, folders, and mo
 | {{< figure src="/attachments/refguide9/version-control/using-version-control-in-studio-pro/item-moved.png" class="no-border" >}} | You moved this item to another position in the app tree. |
 | {{< figure src="/attachments/refguide9/version-control/using-version-control-in-studio-pro/item-deleted.png" class="no-border" >}} | You deleted this item. |
 | {{< figure src="/attachments/refguide9/version-control/using-version-control-in-studio-pro/item-conflicting.png" class="no-border" >}} | You and somebody else made conflicting changes to this item. For more information, see the [Dealing With Conflicts](#conflicts) section below. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 There is only room for one icon and if a document is both modified and moved it is shown as modified.
@@ -402,7 +406,7 @@ Studio Pro automatically performs the necessary post-processing steps when you d
 
 When using external tools, you might be asked to authenticate separately to Team Server.
 
-Connecting to Git is done via a personal access token (PAT). For information on how to create a PAT, see [Mendix Profile: Personal Access Tokens](/community-tools/mendix-profile/user-settings/#pat).
+Connecting to Git is done via a personal access token (PAT). For information on how to create a PAT, see [Mendix Profile: Personal Access Tokens](/portal/user-settings/#pat).
 
 You must use the following credentials:
 

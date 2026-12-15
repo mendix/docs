@@ -49,10 +49,14 @@ Scroll container properties consist of the following sections:
 
 This property determines in which mode the scroll container operates.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Headline  *(default)* | The top and bottom regions extend the entire width of the container and the remaining regions are placed in the middle. |
 | Sidebar | The side panels extend the full height of the container. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}This property is not supported on native mobile pages.{{% /alert %}}
 
@@ -60,10 +64,14 @@ This property determines in which mode the scroll container operates.
 
 This property determines what happens when the content of a region does not fit in the region.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Per region *(default)*  | Every region will show its own scroll bar in case its content does not fit. |
 | Full widget | The scroll container will grow to fit its contents and will leave scrolling to its parent. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}This property is not supported on native mobile pages.{{% /alert %}}
 
@@ -135,6 +143,8 @@ You can add and remove all the regions listed above except the center one.
 
 A scroll container region has the following properties in the **General** section:
 
+{{< expandable-table >}}
+
 | Property     | Property is available for: | Description                                                  |
 | ------------ | -------------------------- | ------------------------------------------------------------ |
 | Width        | Left and right regions     | Defines whether the **Width value** (described below) of the region is specified in pixels or in percentage. |
@@ -142,9 +152,13 @@ A scroll container region has the following properties in the **General** sectio
 | Height       | Top and bottom regions     | Defines whether the **Height value** (described below) of the region is specified in pixels or in percentage. |
 | Height Value | Top and bottom regions     | Allows you to specify the value of the height, either in pixels or in percentage. |
 
+{{< /expandable-table >}}
+
 ##### Toggle Mode (Layouts Only)
 
 One (left or right) scroll container region within a layout can be set to toggle using a [sidebar toggle button](/refguide9/sidebar-toggle-button/). This setting determines which region (here called a sidebar) will be toggled, and how the toggling is implemented.
+
+{{< expandable-table >}}
 
 | Mode | Effect |
 | --- | --- |
@@ -153,6 +167,8 @@ One (left or right) scroll container region within a layout can be set to toggle
 | Slide over content | The sidebar moves over the content. |
 | Shrink content (initially open) | The content is initially shrunk and the sidebar is displayed. The content expands when the sidebar is toggled. |
 | Shrink content (initially closed) | The sidebar is initially hidden and the content shrinks to make space for it when it is toggled. |
+
+{{< /expandable-table >}}
 
 ## Read More
 

@@ -118,11 +118,15 @@ When an error occurs inside a microflow, a Java exception is raised that contain
 
 In a custom error handler that is executed after an error occurs, `$latestError` is set to an object of entity **System.Error** containing information about the error that occurred. It contains the following attributes:
 
+{{< expandable-table >}}
+
 | Attribute | Type | Description |
 | --- | --- | --- |
 | ErrorType | String | The Java exception type of the error that occurred. |
 | Message | String | The message of the Java exception. |
 | Stacktrace | String | The stack trace of the Java exception. |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 In microflows that apply entity access, you may not be able to inspect the attributes of error objects for security reasons. You can pass the error object to a sub-microflow that does not apply entity access and inspect the attributes there.
@@ -150,6 +154,8 @@ You can determine whether an error was a SOAP fault by checking `$latestSoapFaul
 
 The attributes of the **System.SoapFault** entity are shown below:
 
+{{< expandable-table >}}
+
 | Attribute | Type | Description |
 | --- | --- | --- |
 | Code | String | The code element of the SOAP fault. |
@@ -157,6 +163,8 @@ The attributes of the **System.SoapFault** entity are shown below:
 | Node | String | The node element of the SOAP fault. |
 | Role | String | The role element of the SOAP fault. |
 | Detail | String | The detail element of the SOAP fault. |
+
+{{< /expandable-table >}}
 
 For more information, see [SOAP Fault](https://www.w3.org/TR/soap12-part1/#soapfault).
 

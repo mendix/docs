@@ -37,7 +37,7 @@ For each combination you can indicate whether or not the page is visible for the
 
 A page that is not visible for a specific role will not show up in navigation structures, and **Open Page** buttons leading to that page will not be rendered by default.
 
-Page access settings do not restrict users from navigating to a page through other means, for example through a deeplink or through a button that is forced to be visible (for more information, see [Common Widget Properties](/refguide/common-widget-properties/)). If you want to ensure that specific roles cannot access parts of your data or logic, than this must be expressed through **entity access** and **microflow access** constraints.
+Page access settings do not restrict users from navigating to a page through other means, for example through a deeplink or through a button that is forced to be visible (for more information, see [Properties Common in the Page Editor](/refguide/common-widget-properties/)). If you want to ensure that specific roles cannot access parts of your data or logic, than this must be expressed through **entity access** and **microflow access** constraints.
 
 ## Microflow Access
 
@@ -99,11 +99,15 @@ The **REST Access** tab is visible only when the service has the security set to
 
 **Data Set Access** shows the access which the module role has to each [dataset](/refguide/data-sets/).
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Full access | No constraint applies to the parameters for the data set and all possible range parameters are allowed. |
 | Limited access | At least one constraint applies to the parameters for the data set or at least one range parameter is not allowed. |
 | No access | Users with this module role have no access to the data set. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The constraints are defined in the parameter definitions of the data set. Whether they apply is defined in the **Data Set Access**.

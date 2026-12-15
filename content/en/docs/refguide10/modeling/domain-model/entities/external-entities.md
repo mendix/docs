@@ -3,7 +3,7 @@ title: "External Entities"
 url: /refguide10/external-entities/
 weight: 15
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
-# SB: The images on this page are created using the Lato-LandscapeDemoApp (https://sprintr.home.mendix.com/link/project/1b515494-d818-4358-8c91-6c3d54e9cae5)
+# SB: The images on this page are created using the Lato-LandscapeDemoApp (https://projects.home.mendix.com/link/project/1b515494-d818-4358-8c91-6c3d54e9cae5)
 ---
 ## Introduction
 
@@ -193,5 +193,6 @@ Furthermore, external entities cannot be committed. Use the [Send External Objec
 * The **Commit** activity does not work. Use **Send External Object** instead.
 * On pages, the [Save button](/refguide10/button-widgets/) and the [Save Changes event](/refguide10/on-click-event/#save-changes) do not work when the page contains widgets that update external entities. Call a microflow that persists the changes using **Send External Object** instead.
 * When synchronizing remote entities to an offline-first client while the remote service is offline, the synchronization will fail and users will see an error.
+* Mendix tracks external entities it has processed by mapping their OData keys to local Mendix identifiers. This prevents duplicating objects and ensures correct association resolution. However, services that delete and recreate objects with the same OData key can cause inconsistencies, as Mendix assumes these keys remain unique. For better compatibility, use services that implement soft deletes, marking objects as inactive instead of removing them.
 
 For more details on consuming services and published entities, including operations that can be performed on external entities, see [Consume Services](/catalog/consume/).

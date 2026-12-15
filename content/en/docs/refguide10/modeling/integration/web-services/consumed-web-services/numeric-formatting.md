@@ -20,6 +20,8 @@ This means if a number is encountered that does not match the required output fo
 
 Mendix does not enforce compliance to these restrictions unless **Validate against WSDL** is enabled in web service calls or **Validate against schema** is enabled in XML export actions.
 
+{{< expandable-table >}}
+
 | Original Value | Total Digits | Fraction Digits | Formatted Value | Comment |
 | --- | --- | --- | --- | --- |
 | 20.0055 | 3 | Undefined | 20 |   |
@@ -32,3 +34,5 @@ Mendix does not enforce compliance to these restrictions unless **Validate again
 | 99.99 | 2 | Undefined | 99.99 | Not possible to format correctly, so left untouched |
 | 999.99 | 2 | 1 | 999.99 | Not possible to format correctly, so left untouched |
 | 1.19E-17 | Undefined | Undefined | 0.0000000000000000119 |   |
+
+{{< /expandable-table >}}

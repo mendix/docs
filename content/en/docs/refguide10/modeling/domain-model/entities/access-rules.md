@@ -25,13 +25,25 @@ Access rules are not inherited from an entity's [generalization](/refguide10/ent
 {{% /alert %}}
 
 {{% alert color="warning" %}}
-The **System.User** entity has inbuilt access rules where access is given to its attributes if the end-user can manage the role of that User object. Specializations of **System.User** (such as **Administration.Account**) cannot change this access with their own access rules.
+The **System.User** entity is a special case when considering access rules. It has the following features:
+
+* **System.User** has built-in platform-enforced access rules.
+
+    These rules grant access to its attributes when the requesting user's role is configured to manage the role assigned to that User object.
+    
+* **System.User** built-in access rules apply to specializations of **System.User**.
+
+    Unlike regular access rules, which are defined per entity and are not inherited from generalizations, these built-in rules operate at the platform level and cannot be overridden or restricted by access rules defined on a specialization.
+
+    This means that if you create a specialization of **System.User** (for example, **Administration.Account**), any user with a role which manages the role assigned to that User object can always read the **System.User** attributes of objects of your specialization. This is the case, even if you add XPath constraints on the specialization entity to prevent this.
+
+For example, suppose you want to limit managers to only see users in their own department. Using only XPath constraints on the specialization cannot enforce this restriction because the [User management](/refguide10/user-roles/#user-management) setting in **App Security** can grant access to **System.User** attributes for any role configured to manage that User object's role. To enforce the department restriction, configure each user role in **App Security** to manage only the roles it strictly needs—avoid granting broad "manage all roles" permissions unless your use case requires it.
 {{% /alert %}}
 
 ## Defining Access Rules {#new-editor}
 
 {{% alert color="warning" %}}
-The modernized access rule editor was made generally available in Studio Pro version 10.21.0, replacing the old editor. It was also available from Studio Pro version 10.6.0, as a [beta](/releasenotes/beta-features/). The old editor is deprecated and will be removed in Studio Pro version 11.0.0, but you can revert to the old editor in the [Preferences Dialog](/refguide10/preferences-dialog/#new-features)
+The modernized access rule editor was made generally available in Studio Pro version 10.21.0, replacing the old editor. It was also available from Studio Pro version 10.6.0, as a [beta](/releasenotes/release-status/). The old editor is deprecated and will be removed in Studio Pro version 11.0.0, but you can revert to the old editor in the [Preferences Dialog](/refguide10/preferences-dialog/#new-features)
 
 For guidance on using the old editor, see [Defining Access Rules Using the Old Editor](#old-editor), below.
 {{% /alert %}}
@@ -244,11 +256,15 @@ The set of objects that can be deleted can be limited by using an [XPath constra
 
 **Member read and write rights** define the access rights for every member ([attribute](/refguide10/attributes/) or [association](/refguide10/associations/)) of the entity. These access rights indicate whether end-users are allowed to view and/or edit the member's value. The set of objects to which these rights apply can be limited by using an [XPath constraint](#xpath-constraint).
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | - | End-users are not allowed to view or edit the value of the member. |
 | Read | End-users are allowed to view the value of this member, but cannot edit it. |
 | Read, Write | End-users are allowed to view and edit the value of this member. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 You cannot set *Write* access to attributes which are calculated. This includes both attributes where the attribute value is set to **Calculated** and attributes of type *Autonumber*.

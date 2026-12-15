@@ -35,10 +35,6 @@ This is the app model as created by Studio Pro. It cannot be directly interprete
 
 This converts an app in mpk format to the mda format which can be interpreted by the Mendix Runtime.
 
-### Cloud Foundry
-
-This is the command line interpreter which allows Cloud Foundry environments to be created, and code to be pushed into the environments to be executed.
-
 ### Buildpack
 
 The buildpack is the Mendix script which controls the deployment of Mendix models to a cloud environment. It performs the following tasks:
@@ -58,7 +54,7 @@ This data repository stores components of the deployment process such as version
 
 ### Java RE
 
-This is the Java Runtime Environment (JRE) used to run the Runtime Server. The version of the JRE depends on the version of the Runtime Server. For example, Mendix 8.18.29 runs on JRE version 17.
+This is the Java Runtime Environment (JRE) used to run the Runtime Server. The version of the JRE depends on the version of the Runtime Server.  For example, Mendix 9.24.19 runs on JRE version 17.
 
 ### M2ee
 

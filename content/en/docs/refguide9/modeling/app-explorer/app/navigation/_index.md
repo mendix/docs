@@ -37,7 +37,7 @@ Every app always has one profile of a Responsive type which cannot be deleted. T
 
 ### Hybrid Profiles {#hybrid-profiles}
 
-A Mendix app can be installed on a tablet or phone as an app by creating a [local build](/howto8/mobile/build-hybrid-locally/) hybrid package. Hybrid profiles can be accessed from such a locally built app. Hybrid app profiles are determined by device type (phone or tablet) and by the offline accessibility feature enabled (online or offline). If no profile exists with the requested combination, an error will be displayed in the app.
+A Mendix app can be installed on a tablet or phone as an app by creating a local build hybrid package. Hybrid profiles can be accessed from such a locally built app. Hybrid app profiles are determined by device type (phone or tablet) and by the offline accessibility feature enabled (online or offline). If no profile exists with the requested combination, an error will be displayed in the app.
 
 Hybrid offline apps are designed to allow users to continue using their Mendix app even when they have no internet connection. However, certain restrictions apply. For an overview of the ramifications of running an offline device profile, see [Offline First](/refguide9/offline-first/).
 
@@ -66,11 +66,15 @@ You are required to enable anonymous users in your app's security settings and i
 
 Mendix Runtime automatically redirects users to the home page of the appropriate device type based on the device they are using. This happens by examining the `User-Agent` string that is sent by the device. The default configuration for this redirection is as follows:
 
+{{< expandable-table >}}
+
 | User-Agent String Regular Expression | Device Type |
 | --- | --- |
 | Android.*Mobile&#124;iPhone&#124;iPod&#124;BlackBerry | Phone |
 | Android&#124;iPad | Tablet |
 | *(other)* | Responsive |
+
+{{< /expandable-table >}}
 
 To configure the regular expressions used to match phone or tablet users, see [Runtime Customization](/refguide9/custom-settings/).
 

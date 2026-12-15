@@ -20,10 +20,6 @@ A domain model consists of [entities](/refguide/entities/) with their relationsh
 * External (purple) – entities, described in the [Mendix Catalog](/catalog/), which contain data which belongs to another app or service and is needed while the end-user is using the app but isn't stored in the database of the app
 * View (green) – entities which are the result of a stored OQL query on persistable entities or other view entities (this feature is in beta)
 
-{{% alert color="info" %}}
-[View entities](/refguide/view-entities/) is currently in beta. To enable this feature in your app, set the OQL version to version 2 by clicking **App** > **Settings** > **Runtime**.
-{{% /alert %}}
-
 You can also add [annotations](/refguide/annotations/) to your domain model to remind yourself, and other team members, how it is to be used.
 
 See [Configuring a Domain Model](/refguide/configuring-a-domain-model/) for information on how to create persistable and non-persistable entities in the domain model of your app modules. See [External Entities](/refguide/external-entities/) for how to add an external entity to your app.
@@ -33,6 +29,8 @@ See [Configuring a Domain Model](/refguide/configuring-a-domain-model/) for info
 Below is a domain model that describes customers and orders. The names of the entities are `Customer` and `Order`. The line between them is an association. `Order_Customer`. One customer can have many orders, but each order is for one customer. Within the boxes representing the entities you can see the [attributes](/refguide/attributes/) of the entities together with the [type](/refguide/attributes/#type) of data they hold. There is also a [non-persistable](/refguide/persistability/) entity, `ProductQueryResults`, which is used to record product information which is retrieved from a separate product system, and an [external entity](/refguide/external-entities/), `Products`, which holds a list of products stored in a separate system.
 
 {{< figure src="/attachments/refguide/modeling/domain-model/annotated-domain-model.png" alt="Domain Model annotated with structure" >}}
+
+{{< expandable-table >}}
 
 | Element | Displays |
 | --- | --- |
@@ -54,6 +52,8 @@ Below is a domain model that describes customers and orders. The names of the en
 | Non-persistable Entity | This is an entity which is not stored in a database but only stored temporarily within the app |
 | View Entity | This is an entity which is the result set of a stored OQL query |
 | External Entity | This is an entity which represents a link to an external data source |
+
+{{< /expandable-table >}}
 
 ## Implementation of Persistable Entities {#implementation}
 
@@ -79,28 +79,40 @@ Take a look at the following domain model.
 
 Objects of the entity `Customer` are stored in the table `module$customer` which is shown below. The `system$owner` and `system$changedby` columns are added to tables when indicated in the entity definition and contain the IDs of objects from the `System.User` entity (the `User` entity in the `System` module domain model). This indicates the end-user who owns, and the one which last changed, each object. The `NameLength` attribute is calculated and is not stored in the table.
 
+{{< expandable-table >}}
+
 | id | createddate | changeddate | system$owner | system$changedby | fullname |
 | --: | --- | --- | --: | --: | --- |
 | 1 | 2006-10-24 08:10:45.053 | 2009-11-27 09:56:45.099 | 66 | 29 | Steve Jobs |
 | 3 | 2007-09-30 09:56:45.099 | 2008-04-01 08:10:45.053 | 66 | 34 | Bill Gates |
 
+{{< /expandable-table >}}
+
 #### Order_Customer Association
 
 The association `Order_Customer` is implemented through an association table and is stored in the table `module$order_customer` which is shown below. Both columns contain IDs of the associated objects.
+
+{{< expandable-table >}}
 
 | module$orderid | module$customerid |
 | --: | --: |
 | 8 | 1 |
 | 5 | 3 |
 
+{{< /expandable-table >}}
+
 #### Order Entity
 
 The entity `Order` is stored in the table `module$order` which is shown below. It is similar to the table of the entity `Customer`. However no system attributes have been defined in the domain model and so they are not stored in the table.
+
+{{< expandable-table >}}
 
 | id | number | date |
 | --: | --: | --- |
 | 5 | 5 | 2009-11-27 09:56:45.099 |
 | 8 | 8 | 2008-04-01 08:10:45.053 |
+
+{{< /expandable-table >}}
 
 #### OrderLine Entity
 
@@ -110,6 +122,8 @@ The description of the `OrderLine` includes direct associations. See [Associatio
 
 The entity `OrderLine` is stored in the table `module$orderline` which is shown below. It is similar to the table of the entity `Order`. `Orderline` also has an association, `OrderLine_Order` associating each order line with the order it belongs to. This is implemented as a direct association, so the information is stored in the `module$orderline` table, as shown below.
 
+{{< expandable-table >}}
+
 | id | module$orderline_order | productid | quantity |
 | --: | --: | --- | --: |
 | 22 | 5 | X23592 | 1 |
@@ -117,7 +131,9 @@ The entity `OrderLine` is stored in the table `module$orderline` which is shown 
 | 55 | 8 | Z97D22 | 2 |
 | 57 | 8 | A49TS3 | 2 |
 
+{{< /expandable-table >}}
+
 ## Read More
 
 * [Configuring a Domain Model](/refguide/configuring-a-domain-model/)
-* [Maia for Domain Model](/refguide/maia-for-domain-model/)
+* [Domain Models in Maia Make](/refguide/maia-for-domain-model/)

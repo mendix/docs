@@ -54,6 +54,8 @@ The values for the **Platform** property are:
 
 The **Layout type**, determines the purpose of the page and how it is opened.
 
+{{< expandable-table >}}
+
 | Layout Type         | Description                                                  |
 | ------------------- | ------------------------------------------------------------ |
 | **Responsive**      | Pages that will work fine on all types of devices.           |
@@ -61,6 +63,8 @@ The **Layout type**, determines the purpose of the page and how it is opened.
 | **Phone specific**  | Pages to be displayed on a phone because the responsive option does not provide a good user interface on a phone. |
 | **Modal pop-up**    | Pages that appear as [modal pop-up windows](https://www.wikiwand.com/en/Modal_window). |
 | **Pop-up**          | Pages that appear as *modeless* pop-up windows.              |
+
+{{< /expandable-table >}}
 
 #### Layout
 
@@ -87,6 +91,10 @@ In simple e-commerce applications, the URLs can be configured as follows:
 * */orders/* – the URL for a page with a data grid for `Orders` (in a browser, the URL will look like `http://example.mendixcloud.com/p/orders/`)
 
 * */order/{Id}* – the URL for a page with data from a particular `Order` (in a browser, the URL will look like `http://example.mendixcloud.com/p/order/3212449487634321`, wherein `3212449487634321` is the unique identifier of the `Order`)
+
+{{% alert color="warning" %}}
+Mendix does not recommend configuring page URLs for pages that are displayed as a pop-up. Navigating to such a URL will result in layout issues.
+{{%/alert %}}
 
 ### Navigation Section {#navigation}
 

@@ -18,23 +18,35 @@ Scheduled events can be tested locally, but they will not be run if your app is 
 
 ## Common Properties
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Name | The name of the scheduled event. This name is recorded in the `System.ProcessedQueueTask` objects at runtime, so that you can identify when this scheduled event has been processed. See [Task Queues](/refguide10/task-queue/) for additional information about this object. ⚠ For compatibility with legacy scheduled events, it is also stored in the `ScheduledEventInformation` objects but this is deprecated and will be removed in Mendix 11. |
 | Documentation | This field is for documentation purposes in the app model only. Its value is not visible to end-users and doesn't influence the behavior of your application. |
 
-## Execution Properties
+{{< /expandable-table >}}
+
+## Execution Properties{#execution-properties}
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
 | Microflow | The microflow that is executed when the scheduled event is executed. It should have no parameters and is run with all rights (see [Microflow](/refguide10/microflow/)). |
 | Enabled | The microflow is only executed if the scheduled event is enabled. This setting only applies when running from Studio Pro or from Eclipse. On production environments, scheduled events are enabled/disabled via the platform tools (for example the Mendix Portal or Windows Service Console). |
 
+{{< /expandable-table >}}
+
 ## Timing Properties
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
 | Interval type | The type of scheduled that should be executed. Valid values are [Yearly](#yearly), [Monthly](#monthly), [Weekly](#weekly), [Daily](#daily), [Hourly](#hourly) or [Minutes](#minutes). |
+
+{{< /expandable-table >}}
 
 ### Yearly Properties {#yearly}
 
@@ -47,12 +59,16 @@ Yearly events come in 2 flavors:
 
 This allows you to run the event on the same date every year (for example, April 5th).
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Date | The month and day on which to execute the event. |
 | Time | The time at which to execute the event. |
 | UTC/Server | Whether to use UTC or a local time set on the server. See [Server Time](#server-time), below, for more information. |
 | On overlap | See explanation of options in [Long-Running Events](#long-events). |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 It is possible to select the leap day (February 29). In non-leap years the event will then be executed on February 28th.
@@ -62,6 +78,8 @@ It is possible to select the leap day (February 29). In non-leap years the event
 
 This allows you to run the event on a certain day of the week every year. For example, the first Monday in April.
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Month | The month in which to execute the event. |
@@ -69,6 +87,8 @@ This allows you to run the event on a certain day of the week every year. For ex
 | Time | The time at which to execute the event. |
 | UTC/Server | Whether to use UTC or a local time set on the server. See [Server Time](#server-time), below, for more information. |
 | On overlap | See explanation of options in [Long-Running Events](#long-events). |
+
+{{< /expandable-table >}}
 
 ### Monthly Properties {#monthly}
 
@@ -81,6 +101,8 @@ Monthly events also come in 2 flavors:
 
 This allows you to run the event on the same date every month, or number of months (for example, the 5th of each month).
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Interval | The number of months in between executions of the event. This must be a divisor of 12. |
@@ -90,6 +112,8 @@ This allows you to run the event on the same date every month, or number of mont
 | UTC/Server | Whether to use UTC or a local time set on the server. See [Server Time](#server-time), below, for more information. |
 | On overlap | See explanation of options in [Long-Running Events](#long-events). |
 
+{{< /expandable-table >}}
+
 {{% alert color="warning" %}}
 The selected day might not exist in all selected months. In those months the event will be executed on the last day of the month.
 {{% /alert %}}
@@ -97,6 +121,8 @@ The selected day might not exist in all selected months. In those months the eve
 #### Weekday
 
 This allows you to run the event on a certain day of the week every month, or number of months. For example, the first Monday of each month.
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
@@ -106,9 +132,13 @@ This allows you to run the event on a certain day of the week every month, or nu
 | UTC/Server | Whether to use UTC or a local time set on the server. See [Server Time](#server-time), below, for more information. |
 | On overlap | See explanation of options in [Long-Running Events](#long-events). |
 
+{{< /expandable-table >}}
+
 #### Weekly Properties {#weekly}
 
 This allows you to run the event on certain days every week. For example every Monday, Wednesday, and Friday.
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
@@ -117,9 +147,13 @@ This allows you to run the event on certain days every week. For example every M
 | UTC/Server | Whether to use UTC or a local time set on the server. See [Server Time](#server-time), below, for more information. |
 | On overlap | See explanation of options in [Long-Running Events](#long-events). |
 
+{{< /expandable-table >}}
+
 ### Daily Properties {#daily}
 
 This allows you to run the event every day.
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
@@ -127,9 +161,13 @@ This allows you to run the event every day.
 | UTC/Server | Whether to use UTC or a local time set on the server. See [Server Time](#server-time), below, for more information. |
 | On overlap | See explanation of options in [Long-Running Events](#long-events). |
 
+{{< /expandable-table >}}
+
 ### Hourly Properties {#hourly}
 
 This allows you to run the event every hour, or number of hours. It also allows you to set an offset, so the first event is not run at midnight. For example, every three hours starting at 01:30.
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
@@ -137,6 +175,8 @@ This allows you to run the event every hour, or number of hours. It also allows 
 | Offset (minutes) | The offset in minutes from the start time of an event period. For instance, set to 90 in order to execute halfway during a 3 hour interval. The offset must be shorter than the specified interval. |
 | UTC/Server | Whether to use UTC or a local time set on the server. See [Server Time](#server-time), below, for more information. |
 | On overlap | See explanation of options in [Long-Running Events](#long-events). |
+
+{{< /expandable-table >}}
 
 Example times will be shown in the dialog to illustrate the effects of the offset.
 
@@ -146,10 +186,14 @@ Example times will be shown in the dialog to illustrate the effects of the offse
 
 This allows you to run the event every minute, or number of minutes.
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Interval | The number of minutes in between executions of the event. This must be a divisor of 60. |
 | On overlap | See explanation of options in [Long-Running Events](#long-events). |
+
+{{< /expandable-table >}}
 
 ### Long-Running Events {#long-events}
 
@@ -199,3 +243,18 @@ Every time a scheduled event is run it produces an entry in the `System.Processe
 ### One Session for All Scheduled Events
 
 Each runtime node has one specific session in memory which is used for all scheduled events. Changes to this session are visible for all scheduled events on that node. Things like changing the time zone via a Java action in one scheduled event can lead to unexpected behavior in other scheduled events. You are therefore strongly discouraged from changing the session object for scheduled events.
+
+### Renaming Scheduled Events and Deployment Behavior
+
+When a scheduled event is deployed to an environment, its [enabled/disabled state](#execution-properties) is tracked by using the name of the scheduled event, not by a unique identifier.
+
+This means that if you rename a scheduled event in your model (for example, from `SE_Current` to `SE_Old`) and then create a new scheduled event with the original name (`SE_Current`), the deployment platform will treat the new scheduled event as if it is the old one because the name matches.
+
+This means that:
+
+* The new scheduled event (`SE_Current`) will inherit the enabled state of the previously deployed scheduled event that carried the same name.
+* The renamed scheduled event (`SE_Old`) will be treated as a new, previously unseen, event and will default to disabled.
+
+{{% alert color="info" %}}
+Be mindful of this behavior when renaming scheduled events and reusing names within the same application. If you rename a scheduled event and introduce a new one with the original name, verify the enabled/disabled states of all affected scheduled events after deployment to ensure they match your intentions.
+{{% /alert %}}

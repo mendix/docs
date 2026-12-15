@@ -23,7 +23,7 @@ info:
     name: Mendix
     url: https://www.mendix.com/legal/
 servers:
-  - url: https://maia-resources.mendix.com/rest/maia-resources/v1
+  - url: https://maia-resources.home.mendix.com/rest/maia-resources/v1
     description: Production environment.
 security:
   - bearerAuth: []
@@ -42,7 +42,7 @@ paths:
 
         ```
         curl -H "Authorization: MxToken $PAT" \
-          https://maia-resources.mendix.com/rest/maia-resources/v1/user-policies/<user-uuid>
+          https://maia-resources.home.mendix.com/rest/maia-resources/v1/user-policies/<user-uuid>
         ```
       parameters:
         - name: uuid
@@ -137,7 +137,7 @@ paths:
           -H "Authorization: MxToken $PAT" \
           -H "Content-Type: application/json" \
           -d '{"limitType": "custom", "limit": 500}' \
-          https://maia-resources.mendix.com/rest/maia-resources/v1/user-policies/<user-uuid>
+          https://maia-resources.home.mendix.com/rest/maia-resources/v1/user-policies/<user-uuid>
         ```
       parameters:
         - name: uuid

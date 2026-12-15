@@ -40,6 +40,14 @@ The **Stations** page now shows your station's status as **Computer Registered**
 
     {{< figure src="/attachments/workstation/wks-install10.png" class="no-border" >}}
 
+## Remote Device Access After Registration {#remote-access}
+
+When you register the Workstation Client from the command line, the Client allows all remote access to its devices without asking the user. When you register in another way, the user of the station must allow each remote connection to a local device by default, unless you select the **Allow unattended remote device access** option. You can only change this setting later while developer mode is enabled. For more information, see [Sharing Devices Between Stations: Remote Access Approval](/mendix-workstation/management-device-sharing/#remote-access-approval).
+
+{{% todo %}}
+Confirm where the Allow unattended remote device access option appears during registration.
+{{% /todo %}}
+
 ## Bulk-Registering Workstation Clients
 
 In a production environment, you can register multiple Workstation clients and their host computers in a single rollout. This enables large-scale deployments on production floors (for example, factory shop floors) where dozens to hundreds of machines require setup.

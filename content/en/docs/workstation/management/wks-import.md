@@ -65,6 +65,14 @@ To transfer the contents of a single station, perform the following steps:
 
     Alternatively, you can click **Download Station File** to download the configuration to your computer in JSON format for later use or for sharing it with others.
 
+    A central page for exporting a station offers three ways to export it: copy the text manually, click the **Copy to Clipboard** button, or click the **Download File** button.
+
+    {{% todo %}}
+    Confirm the name and location of the central export page, and add a screenshot.
+    {{% /todo %}}
+
+    The export includes the regions of interest (ROIs) of camera devices. For more information, see [Configuring Devices: Regions of Interest](/mendix-workstation/management-devices/#regions-of-interest).
+
 2. Click **Create Station**, and then select **Create station from clipboard**.
 
     Alternatively, if you downloaded a file in step 1, click **Create station from file**.

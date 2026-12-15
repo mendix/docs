@@ -10,6 +10,58 @@ cascade:
 
 These release notes cover changes made to the [Mendix Workstation](/mendix-workstation/).
 
+## 4.5.0
+
+### Release date: December 17, 2026
+
+### Workstation Management
+
+#### New Features
+
+* Device sharing – A station can now use a device that is hosted by another station in the same workspace. Use **Add Shared Device** on a station page to add a shared device. Both stations need Workstation Client 4.5.0 and an app that is configured as a bridge. For more information, see [Sharing Devices Between Stations](/mendix-workstation/management-device-sharing/).
+* Bridge Priority – You can now set a **Bridge Priority** for an app. A positive value lets stations connect through that app, and lower values are preferred. This requires Workstation Connector 4.5.0. For more information, see [Managing Apps: Bridge Priority](/mendix-workstation/management-apps/#bridge-priority).
+* Workspace key – Each workspace now has a key that signs station certificates. Use **Rotate Key** in the workspace settings to replace it, which regenerates every station certificate. For more information, see [Configuring Workspaces: Rotating the Workspace Key](/mendix-workstation/management-workspaces/#rotate-key).
+* Regions of interest – Camera devices now support regions of interest (ROIs). After you upload a camera image, you can add, rename, and delete ROIs. ROIs are saved with the camera device and are included in station export and import. For more information, see [Configuring Devices: Regions of Interest](/mendix-workstation/management-devices/#regions-of-interest).
+* Region-specific camera settings – You can now configure settings for each region of interest of a camera device.
+* Camera snapshots – You can now retrieve a camera snapshot from the Workstation Client to make it easier to define regions of interest.
+* Station export – A central page for exporting a station now offers copying the text manually, a **Copy to Clipboard** button, and a **Download File** button.
+
+#### Improvements
+
+* Siemens Design Language – We updated Workstation Management to the Siemens Design Language.
+
+#### Bug Fixes
+
+* We fixed an error that occurred when enabling or disabling an app on a station.
+* We removed station names from deregistration error logs.
+
+### Workstation Client
+
+#### New Features
+
+* Device sharing – A station can now use devices that are hosted on another station in the same workspace, as set up in Workstation Management. Shared devices appear next to local devices and work with the same Workstation Connector API. Stations do not need a direct network connection to each other. Shared device traffic goes through an app that acts as a bridge, and it is end-to-end encrypted between the stations, so the bridge app cannot read it. Barcode and motion detection of a shared camera work over the bridge, but its live feed only works when both stations are on the same local network. For more information, see [Sharing Devices Between Stations](/mendix-workstation/management-device-sharing/).
+* Apps and Peers views – The Client now shows each configured app and peer station, and whether it is connected. The device list shows who a device is shared with and where it is connected from. For more information, see [Using the Workstation Client: Apps and Peers](/mendix-workstation/use-client/#apps-and-peers).
+* Remote access approval – By default, the user of the hosting station must now allow each remote connection to a local device. Registering from the command line, or selecting the new **Allow unattended remote device access** option, allows all remote access without asking. You can only change this setting later while developer mode is enabled. For more information, see [Sharing Devices Between Stations: Remote Access Approval](/mendix-workstation/management-device-sharing/#remote-access-approval).
+* Regions of interest – The Client now supports regions of interest and region-bound camera settings, and runs change detection based on the configured regions of interest.
+
+#### Improvements
+
+* Device state updates and connection recovery are more reliable.
+* Dependency updates – We updated the dependencies of the Workstation Client.
+* Diagnostics privacy – The Client now anonymizes potential personally identifiable information (PII) in print and card reader diagnostics before it sends them to Workstation Management at the request of a workspace admin.
+
+### Workstation Connector
+
+#### New Features
+
+* Bridge – Your app can now act as a bridge that relays shared-device connections between Workstation Clients in the same workspace. Relayed traffic is end-to-end encrypted between stations, and the app cannot read it. To enable bridging, call `StationConnector._USE_ME.ASU_StationConnector_Initialize` from your app's after-startup microflow, and then set a **Bridge Priority** for the app in Workstation Management. Apps that do not do this keep working as before. For more information, see [Developing an App with the Workstation Connector: Acting as a Bridge](/mendix-workstation/develop-app/#bridge).
+
+#### Improvements
+
+* Bridge connections – Workstation Clients connect outbound to the app at `/ws/workstationClient`, so stations need no inbound ports. Built-in limits on connections, sessions, message size, and throughput protect the app runtime.
+* App key pair – Generating a new app key pair now also updates the bridge key, and connected Clients reauthenticate.
+* Jackson dependency – StationConnector now depends on Jackson 2.21. It is included in `userlib` on Mendix 9 and declared as a managed dependency on Mendix 10 and later.
+
 ## 4.4.0
 
 ### Release date: November 19, 2026

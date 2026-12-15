@@ -215,6 +215,25 @@ Use `Unsubscribe` instead, and keep track of the subscription IDs that the subsc
 
 `CreateStation`, `CommitStation`, `CreateDevice`, and `CommitDevice` are private nanoflows, required to be compatible with [strict mode](/refguide/strict-mode/).
 
+## Acting as a Bridge {#bridge}
+
+Your app can act as a bridge that relays shared-device connections between Workstation Clients in the same workspace. Relayed traffic is end-to-end encrypted between stations, and the app cannot read it. For more information about device sharing, see [Sharing Devices Between Stations](/mendix-workstation/management-device-sharing/).
+
+Bridging requires Workstation Connector 4.5.0. Apps that do not enable bridging keep working as before.
+
+To enable bridging, perform the following steps:
+
+1. Call `StationConnector._USE_ME.ASU_StationConnector_Initialize` from your app's after-startup microflow.
+2. In Workstation Management, set a **Bridge Priority** for the app. For more information, see [Managing Apps: Bridge Priority](/mendix-workstation/management-apps/#bridge-priority).
+
+Workstation Clients connect outbound to the app at `/ws/workstationClient`, so stations need no inbound ports. Built-in limits on connections, sessions, message size, and throughput protect the app runtime.
+
+Generating a new app key pair also updates the bridge key, and connected Clients reauthenticate.
+
+### Jackson Dependency
+
+StationConnector depends on Jackson 2.21. It is included in `userlib` on Mendix 9 and declared as a managed dependency on Mendix 10 and later.
+
 ## Widgets {#widgets}
 
 The following widgets allow you to specify when to execute an action:

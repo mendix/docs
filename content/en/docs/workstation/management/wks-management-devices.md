@@ -200,6 +200,36 @@ To add a camera device, perform the following steps:
 
 7. Click **Add Device**.
 
+### Regions of Interest {#regions-of-interest}
+
+A region of interest (ROI) is an area of the camera image that you define so that vision processing focuses on that area.
+
+To define ROIs, you need an image from the camera. You can upload an image, or retrieve a snapshot from the Workstation Client. You cannot add an ROI until an image is available.
+
+After an image is available, you can add, rename, and delete ROIs. ROIs are saved with the camera device and are included in station export and import. For more information, see [Managing and Sharing Workspace and Station Data](/mendix-workstation/import-export/).
+
+The label of an ROI follows these rules:
+
+* The label is required.
+* The label must be unique within the camera.
+* The label must not contain `#`.
+
+A label change only takes effect when it is saved successfully.
+
+You can also configure settings for each region. The Workstation Client uses the region-bound settings and runs change detection based on the configured regions of interest.
+
+{{% todo %}}
+Describe the ROI editor (how to draw an ROI, where default labels come from, how to retrieve a snapshot from the Client), the region-specific settings and their values, and add screenshots.
+{{% /todo %}}
+
+## Shared Devices {#shared-devices}
+
+A shared device is a device that is hosted by another station in the same workspace. You add a shared device with **Add Shared Device** in the **Devices** section of the **Station Detail** page. A shared device is read-only on the stations that use it, and you edit it on its host station.
+
+The live feed of a shared camera only works when both stations are on the same local network. Barcode and motion detection work over the bridge.
+
+For more information, see [Sharing Devices Between Stations](/mendix-workstation/management-device-sharing/).
+
 ## Keyboard Wedge {#keyboard-wedge}
 
 You can configure Workstation to connect with devices that emulate a keyboard by sending data as key strokes, such as barcode scanners, RFID readers, or measurement devices. Because these devices present themselves to the operating system as a standard keyboard, keyboard events are captured wherever the current focus is, for example in the web app or in an input field. The operator does not have to place the cursor in a specific input field first.

@@ -9,8 +9,8 @@
 }
 
 .badge-draft {
-    background-color: light-dark($main-sand-500, $main-deep-blue-600);
-    color: light-dark($main-deep-blue-900, $main-brand-white);
+    background-color: $main-orange-400;
+    color: light-dark($main-brand-white, $main-deep-blue-900);
 }
 
 .badge-beta {

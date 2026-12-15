@@ -35,6 +35,15 @@ Setting up stations involves a variety of options, some of which have important 
     * File devices are powerful and can pose security risks if misconfigured.
     * Restrict the allowed folder and permissions as much as possible. The Workstation Client enforces these restrictions within the allowed folder and its subfolders.
 
+## Device Sharing {#device-sharing}
+
+When stations share devices, the following security measures apply:
+
+* Traffic between the stations is end-to-end encrypted. The app that acts as a bridge relays the traffic and cannot read it.
+* Each workspace has a key that signs station certificates. Rotating the key regenerates every station certificate. For more information, see [Configuring Workspaces: Rotating the Workspace Key](/mendix-workstation/management-workspaces/#rotate-key).
+* By default, the user of the host station must allow each remote connection to a local device. Allowing unattended remote device access removes this check, so enable it only on stations where it is acceptable. For more information, see [Sharing Devices Between Stations: Remote Access Approval](/mendix-workstation/management-device-sharing/#remote-access-approval).
+* Workstation Clients connect outbound to the bridge app, so stations need no inbound ports.
+
 ## Access Restrictions for the Configuration Folder on Microsoft Windows {#config-access}
 
 By default, the Windows global installer for the Workstation Client grants the **BUILTIN\Users** Windows user group read and write access to the *ProgramData/Mendix Workstation* folder. This configuration is safe in most cases. However, for highly sensitive environments, you may want to restrict write access for the built-in Users group, and instead delegate permissions to a different group.

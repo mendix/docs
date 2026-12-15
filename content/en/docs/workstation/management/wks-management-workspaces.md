@@ -39,6 +39,20 @@ To rename a workspace, follow these steps:
 2. Click **Rename Workspace**.
 3. Enter the new name, then click **Update Workspace**.
 
+## Rotating the Workspace Key {#rotate-key}
+
+Each workspace has a key that signs the certificates of its stations. Stations use these certificates to verify each other when they share devices. For more information, see [Sharing Devices Between Stations](/mendix-workstation/management-device-sharing/).
+
+To replace the workspace key, click **Rotate Key** in the workspace settings.
+
+{{% alert color="warning" %}}
+Rotating the key regenerates every station certificate in the workspace.
+{{% /alert %}}
+
+{{% todo %}}
+Confirm the location of Rotate Key in Workspace Settings, and describe whether stations need action after rotation.
+{{% /todo %}}
+
 ## Deleting a Workspace
 
 Deleting a workspace permanently removes the workspace and all its stations, devices, station and device groups, team members, and settings. This action cannot be undone.

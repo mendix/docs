@@ -42,6 +42,20 @@ The **Devices** section shows a list of all devices currently associated with th
 
 You can also expand each device to see more information about its connection parameters (for example, the host or port of a TCP/IP server).
 
+The device list also shows who a device is shared with and where it is connected from. For more information, see [Sharing Devices Between Stations](/mendix-workstation/management-device-sharing/).
+
+### Apps and Peers {#apps-and-peers}
+
+The **Apps** and **Peers** views show each configured app and each peer station, and whether it is connected. Apps that are configured as a bridge relay the connections between peer stations.
+
+{{% todo %}}
+Describe how to open the Apps and Peers views, what each column shows, and add a screenshot.
+{{% /todo %}}
+
+### Remote Access Approval
+
+By default, the user of the station must allow each remote connection to a local device. For more information, including how to allow all remote access without asking, see [Sharing Devices Between Stations: Remote Access Approval](/mendix-workstation/management-device-sharing/#remote-access-approval).
+
 ### Testing Devices {#testing-devices}
 
 When [Developer Mode](/mendix-workstation/management-stations/#developer-mode) is enabled, you can test a device directly in the Workstation Client, without a Mendix app. This works like the **Test Your Station** page in Workstation Management. To test a device, click the **Test** icon ({{% icon name="flask-conical" %}}) next to the device in the **Devices** section.
@@ -70,6 +84,8 @@ For camera devices, the test view also shows the following preconfigured test bu
 * **Help** - Show the available camera commands.
 
 If a detection capability is not enabled, its buttons are disabled. To enable barcode or motion detection, edit the camera device in Workstation Management. For more information, see [Configuring Devices: Camera](/mendix-workstation/management-devices/#camera).
+
+The Client supports regions of interest and region-bound camera settings, and runs change detection based on the configured regions of interest. For more information, see [Configuring Devices: Regions of Interest](/mendix-workstation/management-devices/#regions-of-interest).
 
 ## Additional Actions
 
@@ -127,6 +143,8 @@ The result is printed as a JSON object keyed by diagnostic name:
 ```
 
 The same information is available in the Client through the **Diagnostics** option, which requires Developer Mode.
+
+When a workspace admin requests diagnostics from Workstation Management, the Client anonymizes potential personally identifiable information (PII) in the print and card reader diagnostics before it sends them.
 
 ### Log Level and the Workspace Setting
 

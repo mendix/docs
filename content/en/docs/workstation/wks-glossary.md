@@ -32,6 +32,22 @@ The Mendix Workstation Client acts as a bridge between the Mendix app and local 
 
 A device represents a physical device on the shop floor. This can include printers, barcode scanners, smart card readers, industrial scales, and others.
 
+### Shared Device
+
+A device that is hosted by one station and used by other stations in the same workspace. For more information, see [Sharing Devices Between Stations](/mendix-workstation/management-device-sharing/).
+
+### Bridge
+
+A Mendix app that relays shared-device connections between stations in the same workspace. The traffic is end-to-end encrypted, so the app cannot read it. For more information, see [Developing an App with the Workstation Connector: Acting as a Bridge](/mendix-workstation/develop-app/#bridge).
+
+### Peer
+
+A station that is connected to another station in the same workspace to share devices.
+
+### Region of Interest (ROI)
+
+An area of a camera image that you define so that vision processing focuses on that area. For more information, see [Configuring Devices: Regions of Interest](/mendix-workstation/management-devices/#regions-of-interest).
+
 ### Registration Token
 
 A registration token is used to register a computer in Workstation Management.

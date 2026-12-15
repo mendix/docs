@@ -33,6 +33,20 @@ You can edit the basic settings for an existing app by performing the following 
 2. Click **Edit App**.
 3. Modify the app name, URL, or Public Key.
 
+## Bridge Priority {#bridge-priority}
+
+An app can act as a bridge that relays shared-device connections between stations in the same workspace. For more information, see [Sharing Devices Between Stations](/mendix-workstation/management-device-sharing/).
+
+To let stations connect through an app, set a **Bridge Priority** for the app. A positive value lets stations connect through that app. If several apps are configured as bridges, stations prefer the app with the lowest value. Apps without a positive value are not used as a bridge.
+
+{{% alert color="info" %}}
+Bridge Priority requires Workstation Connector 4.5.0. The app must also call `StationConnector._USE_ME.ASU_StationConnector_Initialize` from its after-startup microflow. For more information, see [Developing an App with the Workstation Connector](/mendix-workstation/develop-app/#bridge).
+{{% /alert %}}
+
+{{% todo %}}
+Describe where to set Bridge Priority in the app dialogs.
+{{% /todo %}}
+
 ## Managing Apps
 
 You can manage your apps by changing their group assignments.

@@ -65,10 +65,14 @@ With parameters you can customize your message with data specific to the situati
 
 The **Blocking** property defines whether the message shown to the end-user is blocking or not. A non-blocking message lets users continue their work in the app with the pop-up window open, while a blocking message does not let the user continue work until the pop-up window is closed.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | Yes *(default)* | The message appears in a pop-up in the center of the screen and does not let the user continue work until the pop-up window is closed. |
 | No | The message appears in a pop-up in the center of the screen but does not block the rest of the screen, allowing the end-user to continue their work with the pop-up open. |
+
+{{< /expandable-table >}}
 
 ## Common Section {#common}
 

@@ -25,11 +25,11 @@ If your app is deployed to SAP Business Technology Platform (SAP BTP) instead, t
 
 ## Accessing the Metrics Graphs
 
-To access the graphs on the **Metrics** page, you must have **Access to Monitoring** permissions enabled. For more information, see [Node Permissions](/developerportal/deploy/node-permissions/).
+To access the graphs on the **Metrics** page, you must have **Monitoring Access** permissions enabled. For more information, see [Node Permissions](/developerportal/deploy/node-permissions/).
 
 If you meet the above conditions, you can find the graphs by following these steps:
 
-1. Open your app in [Apps](https://sprintr.home.mendix.com).
+1. Open your app in [Projects](https://projects.home.mendix.com).
 
 1. In the navigation pane, click **Metrics**.
 
@@ -37,9 +37,7 @@ If you meet the above conditions, you can find the graphs by following these ste
 
 1. Use the **Period** and **Group** drop-down menus to choose the time period (day, week, month, or quarter) and the group (application, database, or all) for the graphs that you want to view.
 
-    {{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/metrics-selection.png" >}}
-
-1. To view more information about any of the metrics, click **Documentation** ({{% icon name="info-circle" %}}) next to the relevant graph. To quickly scroll to the top of the page, click **Scroll to top** ({{% icon name="arrow-circle-up" %}}).
+1. To view more information about any of the metrics, click **Metric Documentation** ({{% icon name="book-open" %}}) next to the relevant graph. To quickly scroll to the top of the page, click **Scroll to top** ({{% icon name="arrow-circle-up" %}}).
 
 {{% alert color="info" %}}
 The **Metrics** page does not support multi-instance metrics. If you [horizontally scale](/developerportal/deploy/scale-environment/) your environment to multiple instances, you will be able to see metrics for only one of those instances. If you need data on multiple instances, consider using an [APM integration](/developerportal/operate/monitoring-with-apm/).
@@ -81,6 +79,8 @@ The number of requests per second is split up by request handlers. These are the
 
 These are the commonly used types:
 
+{{< expandable-table >}}
+
 | Request Type   | Explanation                                               |
 |----------------|-----------------------------------------------------------|
 | **api-doc/**   | A general API doc overview for other doc request handlers |
@@ -95,6 +95,8 @@ These are the commonly used types:
 | **ws/**        | SOAP webservice call request handler                      |
 | **xas/**       | Request handler used by the Mendix Runtime itself         |
 
+{{< /expandable-table >}}
+
 Additional information about request handlers is available on the following pages:
 
 * The [Requests](/refguide/monitoring-mendix-runtime/#request-handlers) section of *Monitoring Mendix Runtime*
@@ -108,11 +110,15 @@ The **User accounts and login sessions** graph shows the number of logged-in use
 
 These are the user types:
 
+{{< expandable-table >}}
+
 | User Type                              | Explanation                                                       |
 |----------------------------------------|-------------------------------------------------------------------|
 | **named users**                        | Total number of user accounts                                     |
 | **concurrent named user sessions**     | Total number of sessions for users using a named login            |
 | **concurrent anonymous user sessions** | Total number of sessions for users who are signing in anonymously |
+
+{{< /expandable-table >}}
 
 ### JVM Object Heap{#Trends-appmxruntimejvmheap}
 
@@ -120,9 +126,11 @@ The **JVM Object Heap** graph shows the internal distribution of allocated memor
 
 {{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/app-jvm-heap.png" >}}
 
-Note that the JVM does not immediately clean up objects that are no longer in use. This graph shows unused memory as still in use until the garbage collector—which analyzes the memory to free up space—is run. So, before a garbage collection, you cannot see how much of the JVM memory will be available after the garbage collection cycle. This is because the garbage collection process only finds that out when it actually runs.
+Note that the JVM does not immediately clean up objects that are no longer in use. This graph shows unused memory as still in use until the garbage collector, which analyzes the memory to free up space is run. So, before a garbage collection, you cannot see how much of the JVM memory will be available after the garbage collection cycle. This is because the garbage collection process only finds that out when it actually runs.
 
 These are the types of objects:
+
+{{< expandable-table >}}
 
 | Object Type            | Explanation                                                         |
 |------------------------|---------------------------------------------------------------------|
@@ -130,6 +138,8 @@ These are the types of objects:
 | **survivor space**     | The Survivor space is the pool containing objects that have survived the garbage collection of the Eden space.  |
 | **eden space**         | The Eden space is the pool from which memory is initially allocated for most objects. |
 | **unused**             | This is the unused JVM heap memory.                                             |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 It is difficult to base conclusions on JVM heap memory graphs. Imagine, for example, a scenario where the tenured generation is shown as 65% of the complete heap size.
@@ -149,6 +159,8 @@ For more information about this graph, see [What's in my JVM memory?](https://ww
 
 These are the types:
 
+{{< expandable-table >}}
+
 | Type                 | Explanation                                                                                           |
 |----------------------|-------------------------------------------------------------------------------------------------------|
 | **code cache**       | JVM includes a code cache, containing memory that is used for compilation and storage of native code. |
@@ -161,6 +173,8 @@ These are the types:
 | **permanent generation** | This is the pool containing all the reflective data of the virtual machine itself, such as class and method objects. With Java VMs that use class data sharing, this generation is divided into read-only and read-write areas. |
 | **other**            | This is virtual or reserved memory space.                                                                     |
 | **thread stacks**    | This is stacks that are reserved for unique threads.                                                          |
+
+{{< /expandable-table >}}
 
 ### Memory Usage{#Trends-appmemory}
 
@@ -183,12 +197,16 @@ Creating a new thread that can concurrently process a request is an expensive op
 
 The values shown by the graph are as follows:
 
+{{< expandable-table >}}
+
 | Value               | Explanation                                                    |
 |---------------------|----------------------------------------------------------------|
 | **min threads**     | Minimum bound of threads to be used by the Jetty threadpool    |
 | **max threads**     | Maximum bound of threads to be used by the Jetty threadpool    |
 | **active threads**  | Active threads that are being used within the Jetty threadpool |
 | **threadpool size** | The current total size of the Jetty threadpool                 |
+
+{{< /expandable-table >}}
 
 ### Total Number of Threads in the JVM Process{#Trends-appmxruntimethreads}
 
@@ -248,10 +266,6 @@ The **Storage – Size of Files** graph shows the size of files (in bytes) that 
 
 In this section, you will find the statistics about the database that the application uses.
 
-{{% alert color="warning" %}}
-If you are using the [Basic License](/developerportal/deploy/basic-package/), you will only see the first three graphs described in this section. These are the graphs that show information specific to your app.
-{{% /alert %}}
-
 ### Number of Database Queries Being Executed{#Trends-dbmxruntimeconnectionbus}
 
 The **Number of database queries being executed** graph shows the number of database queries per second that are executed by your Mendix application.
@@ -262,6 +276,8 @@ The queries are broken down into queries that modify data (**insert**, **update*
 
 These are the types of queries:
 
+{{< expandable-table >}}
+
 | Type             | Explanation                                                                                                     |
 |------------------|-----------------------------------------------------------------------------------------------------------------|
 | **inserts**      | Number of SQL `INSERT INTO` statements per second. These add new rows of data to a table in the database.       |
@@ -269,6 +285,8 @@ These are the types of queries:
 | **update**       | Number of SQL `UPDATE` statements per second. The SQL `UPDATE` query modifies the existing records in a table.  |
 | **select**       | Number of SQL `SELECT` statements per second. The SQL `SELECT` statement fetches data from a database table that returns this data in the form of a result table. |
 | **delete**       | Number of SQL `DELETE` statements per second. The SQL `DELETE` query deletes the existing records from a table. |
+
+{{< /expandable-table >}}
 
 ### Database Table vs. Index Size{#Trends-dbpgtableindexsizeVERSIONmain}
 
@@ -280,10 +298,14 @@ Remember, indexes actually occupy memory space and disk storage. This is because
 
 These are the values:
 
+{{< expandable-table >}}
+
 | Value       | Explanation                                          |
 |-------------|------------------------------------------------------|
 | **tables**  | Total space taken by the database                    |
 | **indices** | Amount of space taken by the indices in the database |
+
+{{< /expandable-table >}}
 
 ### Database Transactions and Mutations{#Trends-dbpgstatdatabaseVERSIONmain}
 
@@ -295,6 +317,8 @@ For a single database operation that affects more than one object, this graph sh
 
 These are the values:
 
+{{< expandable-table >}}
+
 | Value             | Explanation                                   |
 |-------------------|-----------------------------------------------|
 | **xact commit**   | Number of transactions committed per second   |
@@ -303,6 +327,8 @@ These are the values:
 | **xact updated**  | Number of tuples updated per second           |
 | **xact deleted**  | Number of tuples deleted per second           |
 
+{{< /expandable-table >}}
+
 The most common cause of rollbacks is a (unexpected) reboot of the application.
 
 Rollbacks appearing during normal operation indicate a problem and should be investigated. A common cause is that two or more processes are attempting a mutation of the same object. If you have more than one instance, remember that these processes might be running on different instances.
@@ -310,10 +336,6 @@ Rollbacks appearing during normal operation indicate a problem and should be inv
 ### Connections to the Database{#Trends-dbmxruntimepgstatactivity}
 
 The **Connections to the database** graph shows the number of connections to the PostgreSQL server.
-
-{{% alert color="info" %}}
-You will not see this if you are using the [Basic License](/developerportal/deploy/basic-package/) because you are using a private schema on a shared database server.
-{{% /alert %}}
 
 {{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/db-connections-no.png" >}}
 
@@ -325,10 +347,6 @@ The standard configuration sets a maximum of 50 connections per instance. You ca
 
 The **Database memory** graph shows the distribution of operating system memory, in gibibytes, that is available for this server.
 
-{{% alert color="info" %}}
-You will not see this if you are using the [Basic License](/developerportal/deploy/basic-package/) because you are using a private schema on a shared database server.
-{{% /alert %}}
-
 {{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/db-memory.png" >}}
 
 Parts of the database data and indexes that are referenced frequently must always be available in the working memory of the server. This is crucial for application performance.
@@ -337,11 +355,15 @@ A lack of freeable memory on a busy application results in continuous re-reads o
 
 These are the types:
 
+{{< expandable-table >}}
+
 | Type                | Explanation                                                                            |
 |---------------------|----------------------------------------------------------------------------------------|
 | **Used memory**     | Total memory size of the database instance minus the freeable memory                   |
 | **Freeable memory** | Memory that is allocated dynamically containing, for example, cached reads and indexes |
 | **Swap usage**      | The amount of swap space used on the database instance                                 |
+
+{{< /expandable-table >}}
 
 ### CPU Utilization of the Database{#Trends-dbcpu}
 
@@ -349,19 +371,11 @@ The **CPU Utilization of the database** graph shows the amount of CPU usage over
 
 This graph is normalized so that 100% is the full capacity of the database node. This is the figure reported by the database node itself. So, however many CPUs the database node has, the graph will peak at 100%.
 
-{{% alert color="info" %}}
-You will not see this if you are using the [Basic License](/developerportal/deploy/basic-package/) because you are using a private schema on a shared database server.
-{{% /alert %}}
-
 {{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/db-cpu-usage.png" >}}
 
 ### Database Throughput{#Trends-dbdiskstatsthroughput}
 
 The **Database throughput** graph shows the amount of data that is being read from and written to disk.
-
-{{% alert color="info" %}}
-You will not see this if you are using the [Basic License](/developerportal/deploy/basic-package/) because you are using a private schema on a shared database server.
-{{% /alert %}}
 
 {{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/db-throughput.png" >}}
 
@@ -374,36 +388,28 @@ The **Database disk usage** graph displays used storage (the absolute amount of 
 
 The value for used storage also includes space that is used to store transaction logs. These are required to maintain the integrity of the database. Although limits are set to keep the transaction logs to a minimum, storage used by the transaction logs can sometimes exceed 2 gibibytes.
 
-{{% alert color="info" %}}
-You will not see this if you are using the [Basic License](/developerportal/deploy/basic-package/) because you are using a private schema on a shared database server.
-{{% /alert %}}
-
 {{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/db-disk-usage.png" >}}
 
 ### Database IOPS {#Trends-dbdiskstatsiops}
 
 The **Database IOPS** graph, also called the database input/output operations per second graph, shows the number of disk read and write operations that are done from and to the disk storage. It does not show the amount of data that was transferred.
 
-{{% alert color="info" %}}
-You will not see this if you are using the [Basic License](/developerportal/deploy/basic-package/) because you are using a private schema on a shared database server.
-{{% /alert %}}
-
 {{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/db-iops.png" >}}
 
 There are two sets of values:
+
+{{< expandable-table >}}
 
 | Value     | Explanation                                |
 |-----------|--------------------------------------------|
 | **read**  | Read ops on the disk holding the database  |
 | **write** | Write ops on the disk holding the database |
 
+{{< /expandable-table >}}
+
 ### Database IO Latency{#Trends-dbdiskstatslatency}
 
 The **Database IO latency** graph shows the average waiting times, in seconds, for disk operations to complete.
-
-{{% alert color="info" %}}
-You will not see this if you are using the [Basic License](/developerportal/deploy/basic-package/) because you are using a private schema on a shared database server.
-{{% /alert %}}
 
 {{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/db-io-latency.png" >}}
 
@@ -411,19 +417,19 @@ Interpret the values in this graph in combination with the other disk stats grap
 
 There are two sets of values:
 
+{{< expandable-table >}}
+
 | Value     | Explanation                                |
 |-----------|--------------------------------------------|
 | **read**  | Read ops on the disk holding the database  |
 | **write** | Write ops on the disk holding the database |
 
+{{< /expandable-table >}}
+
 ### Database IOPS Burst Balance {#Trends-dbmxdatabaseburstbalance}
 
 {{% alert color="info" %}}
 Burst balance metrics are not available for databases with the gp3 storage instance type. This applies to any database with a storage size of 20 GiB or more. For details, see [Migration to gp3 Storage Instances](#gp3-migration), below.
-{{% /alert %}}
-
-{{% alert color="info" %}}
-You will not see this graph if you are using the [Basic License](/developerportal/deploy/basic-package/) because you are using a private schema on a shared database server.
 {{% /alert %}}
 
 The **Database IOPS burst balance** graph shows the number of IOPS credits accrued to support burstable performance. The metric is expressed as a percentage; 100% means that the volume has accumulated the maximum number of credits.
@@ -444,9 +450,11 @@ For more information, see the AWS Database blog [Understanding Burst vs. Baselin
 
 Burst balance metrics are not available for databases with the gp3 storage instance type.
 
-As of [October 25, 2023](/releasenotes/developer-portal/mendix-cloud/#october-25-2023), whenever you create a new DB instance, it will be provisioned with a gp3 storage instance if it meets the eligibility criteria defined in the table below. This also occurs if your database is recreated.
+As of [October 25, 2023](/releasenotes/developer-portal/mendix-cloud/2023/#october-25-2023), whenever you create a new DB instance, it will be provisioned with a gp3 storage instance if it meets the eligibility criteria defined in the table below. This also occurs if your database is recreated.
 
-As of [March 26, 2024](/releasenotes/developer-portal/mendix-cloud/#march-26-2024), all existing databases of environments on eligible plans in Mendix Cloud (as specified in the table below) have also been migrated to gp3 storage instances.
+As of [March 26, 2024](/releasenotes/developer-portal/mendix-cloud/2024/#march-26-2024), all existing databases of environments on eligible plans in Mendix Cloud (as specified in the table below) have also been migrated to gp3 storage instances.
+
+{{< expandable-table >}}
 
 | Storage Size           | Storage Instance Type | Baseline Storage Performance | Provisioned IOPS Range | Provisioned Throughput Range |
 |------------------------|-----------------------|------------------------------|------------------------|------------------------------|
@@ -454,11 +462,58 @@ As of [March 26, 2024](/releasenotes/developer-portal/mendix-cloud/#march-26-202
 | Between 20 and 400 GiB | gp3                   | 3000 IOPS /<br>125 MiB/s       | N/A                    | N/A                          |
 | 400 GiB and higher     | gp3                   | 12000 IOPS /<br>500 MiB/s      | 12000–64000 IOPS       | 500–4000 MiB/s               |
 
+{{< /expandable-table >}}
+
 Compared to gp2, gp3 provides higher baseline storage performance and does not require any burst balance. For more information on gp2 and gp3 performance, see the [AWS gp3 storage](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#gp3-storage) page.
 
 {{% alert color="info" %}}
 For details on DB storage size for various plans, see [Cloud Resource Packs](/developerportal/deploy/mendix-cloud-deploy/#resource-pack).
 {{% /alert %}}
+
+### Average Database Bloat Ratio{#Trends-dbavgbloatratio}
+
+The **Average Database Bloat Ratio** graph shows the percentage of database rows across all user tables that are dead but not yet reclaimed by autovacuum. Dead rows accumulate when PostgreSQL updates or deletes data, because the previous version of each affected row is retained until autovacuum removes it.
+
+{{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/db-avg-bloat-ratio.png" alt="Average Database Bloat Ratio graph" >}}
+
+The value is calculated by dividing the sum of dead rows by the sum of live and dead rows across all user tables, expressed as a percentage. A small amount of bloat is normal in an active database, but consistently high values indicate that autovacuum is not keeping up with the mutation load.
+
+Interpret this graph together with the [Database Transactions and Mutations](#Trends-dbpgstatdatabaseVERSIONmain) and [Database Disk Usage](#Trends-dbdfabs) graphs. Heavy update or delete traffic combined with rising bloat is a strong indicator that reclaim is falling behind.
+
+If the average bloat ratio remains high for an extended period, the Technical Contact of the app can [repack the database](/developerportal/deploy/repack-database/). Before starting the repack, check the [Largest Table Size](#Trends-dblargesttablesize) graph to verify that the disk space precondition is met.
+
+### Maximum Table Bloat Ratio{#Trends-dbmaxtablebloatratio}
+
+The **Maximum Table Bloat Ratio** graph shows the bloat percentage of the most bloated table in the database over time. The graph is split into two series, allowing Mendix system tables and application tables to be diagnosed independently:
+
+{{< expandable-table >}}
+
+| Series         | Explanation                                                                                                                              |
+|----------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| **system**     | The most bloated Mendix system or platform table (`system_*` or `mendixsystem_*`). These are managed by the Mendix Runtime.              |
+| **non_system** | The most bloated application table. These are the tables that back your domain model entities.                                           |
+
+{{< /expandable-table >}}
+
+{{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/db-max-table-bloat-ratio.png" alt="Maximum Table Bloat Ratio graph" >}}
+
+Only tables larger than 16 MiB are included. This excludes trivially small tables, whose bloat ratios can appear disproportionately high. Each data point is labeled with the name of the table that had the maximum bloat ratio during that time window. Hover over a data point to see the table name.
+
+A consistently high value in the **non_system** series typically indicates an application table with a heavy update or delete workload. A consistently high value in the **system** series is unusual and usually indicates that Mendix Runtime background tasks (such as session or scheduled events) are generating changes faster than autovacuum can reclaim them.
+
+As with the [Average Database Bloat Ratio](#Trends-dbavgbloatratio), if a series remains high for an extended period, the Technical Contact of the app can [repack the database](/developerportal/deploy/repack-database/).
+
+### Largest Table Size{#Trends-dblargesttablesize}
+
+The **Largest Table Size** graph shows the size of the single largest table in the database at each point in time.
+
+{{< figure src="/attachments/deployment/mendix-cloud-deploy/metrics/db-largest-table-size.png" alt="Largest Table Size graph" >}}
+
+The size includes the table's data, indexes, and TOAST storage. Each data point is labeled with the name of the table that was largest during that time window. Hover over a data point to see the table name.
+
+If the largest table changes over the period being viewed, the graph remains a single continuous line, but the tooltip for each data point identifies which table was the largest at that moment. A steadily growing largest-table value, combined with rising [Database Disk Usage](#Trends-dbdfabs) is a common indicator that a table may benefit from archiving, partitioning, or a review of its data retention policy.
+
+This graph is also relevant when repacking the database (see [Average Database Bloat Ratio](#Trends-dbavgbloatratio) above). The repack temporarily requires additional free database disk space approximately equal to the size of the largest table. Compare this graph with [Database Disk Usage](#Trends-dbdfabs) to verify that sufficient free space is available before starting the repack. If there is not enough free space, the database storage must be resized first.
 
 ## Read More
 

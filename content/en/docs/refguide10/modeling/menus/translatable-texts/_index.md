@@ -54,6 +54,8 @@ The **Language** menu allows you to manage additional languages and translations
 
 The **Language** menu items are described in the table below:
 
+{{< expandable-table >}}
+
 | Menu Item | Description | Shortcut Key |
 | --- | --- | --- |
 | <a id="current-language"></a>**Current Language** | Choose the current language from one of the languages set up in **Language Settings…**. | *None* |
@@ -63,6 +65,8 @@ The **Language** menu items are described in the table below:
 | [Batch Replace…](/refguide10/batch-replace/) | Change all occurrences of chosen translatable texts in the current language where they are identical. | *None* |
 | [Batch Translate…](/refguide10/batch-translate/) | Add and edit translations from a selected source language to a selected target language | *None* |
 | [Language Operations…](/refguide10/language-operations/) | Manipulate (for example, copy) translations between languages. | *None* |
+
+{{< /expandable-table >}}
 
 ## Setting the End-User's Language
 
@@ -88,7 +92,7 @@ There are two options to ensure that the language is changed:
     1. Add the platform supported widget [HTML / JavaScript Snippet](https://marketplace.mendix.com/link/component/56/) to your app.
     2. Create a pop-up page.
     3. Place the HTMLSnippet widget on the pop-up page.
-    4. Add the **JavaScript** content `mx.reloadWithState();` to the widget.
+    4. Add the **JavaScript** content `window.reload();` to the widget.
     5. Open your new pop-up page from a microflow when you want to switch the user's language.
 
     {{< figure src="/attachments/refguide10/modeling/menus/translatable-texts/reload-with-state.png" alt="System Domain Model for User and Language" class="no-border" width="600" >}}

@@ -8,11 +8,13 @@ weight: 15
 
 An XML schema is defined in an XML Schema Definition (XSD) file and can be imported in your model. It describes what a certain XML document should look like. The schema can then be used in [Import Mappings](/refguide10/import-mappings/) and [Export Mappings](/refguide10/export-mappings/).
 
-{{< figure src="/attachments/refguide10/modeling/integration/xml-schemas/18582294.png" alt="Figure 1" class="no-border" >}}
+{{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/xml-schemas/schema.png" alt="Figure 1" class="no-border" >}}
 
 ## XSD File Support
 
 Mendix derives the input/output formats for XML import/export and calling SOAP/XML web services by interpreting XML Schema Definition (XSD) files. When you import an XML schema (*.xsd*) or web service definition (*.wsdl*) using Mendix Studio Pro, you may get a dialog that contains warning messages about unsupported constructs. This is because at this time, Mendix does not support the entire XSD standard. The mapping in Mendix is based on entities and attributes, and some XSD constructs do not lend themselves easily for this format. The following table shows which XSD constructs are currently supported.
+
+{{< expandable-table >}}
 
 | XSD Construct | Is Supported |
 | --- | --- |
@@ -27,13 +29,15 @@ Mendix derives the input/output formats for XML import/export and calling SOAP/X
 | anyAttribute | No |
 | list | No |
 
+{{< /expandable-table >}}
+
 There are two kinds of XML mappings: import mapping, which translates XML data to Mendix objects, and export mapping, which does the opposite. Import mappings are used when importing XML files using the **Import XML** activity in microflows and for processing the response of a web service call. Export mappings are used for exporting XML files in microflows and for generating the XML for the request of a web service call.
 
 In the mapping editor for import mappings, you can check elements that can occur in the XML according to the XSD, then define a mapping to Mendix objects for those elements. It does not matter how often or in which order elements occur; whenever an element occurs, the corresponding mapping for that element is applied.
 
 ### XSD Constraints
 
-* If the XSD contains any of the unsupported constructs, they will be highlighted in the mapping editor with this warning icon: {{< figure src="/attachments/refguide10/modeling/integration/xml-schemas/xml-schema-support/16843903.png" class="no-border" >}}
+* If the XSD contains any of the unsupported constructs, they will be highlighted in the mapping editor with this warning icon: {{< figure src="/attachments/refguide10/modeling/integration/mapping-documents/xml-schemas/warning.png" class="no-border" >}}
 
 * This will be next to each unsupported element or attribute. Checking any of such elements or attributes will result in consistency errors. 
 

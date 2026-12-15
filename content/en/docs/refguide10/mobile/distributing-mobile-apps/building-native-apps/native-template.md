@@ -34,9 +34,9 @@ To determine which version of the Native Template you should use, do the followi
 
 The keys represent the Mendix Studio Pro version. The `min` and `max` values are the minimum and maximum Native Template versions supported: 
 
-{{< figure src="/attachments/refguide10/mobile/native-mobile/native-template/mendix-version.png" alt="Mendix Versions"   width="200"  class="no-border" >}}
+{{< figure src="/attachments/refguide10/mobile/native-mobile/native-template/nt-sp-10-example.png" alt="Mendix Versions"   width="200"  class="no-border" >}}
 
-So like in the example shown above, in the case of Mendix Studio Pro 8.9.x you could choose any Native Template version from 4.0.0 to the latest. Ideally, you should choose the most recent supported version.
+So like in the example picture shown above, in the case of Mendix Studio Pro 10.24.0, you could choose any Native Template version from 14.1.3 to the latest 14. Ideally you should choose the most recent supported version. 
 
 ## Auto-Linking Dependencies
 
@@ -550,10 +550,14 @@ the toolkit will look in the *assets/firebase* folder for the appropriate config
 
 The files are looked up by name. The expected names per platform are the following: 
 
+{{< expandable-table >}}
+
 | Platform | Expected Name            |
 | -------- | ------------------------ |
 | Android  | *google-services.json*     |
 | iOS      | *GoogleService-Info.plist* |
+
+{{< /expandable-table >}}
 
 The Native Mobile Toolkit does not verify the validity of the provided configuration files. It only moves them to the correct 
 location when configuring the app. 

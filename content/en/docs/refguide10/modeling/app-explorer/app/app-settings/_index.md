@@ -10,6 +10,10 @@ aliases:
 
 ## Introduction
 
+View your App Settings by clicking **App Explorer** > **App** > **Settings**:
+
+{{< figure src="/attachments/refguide10/modeling/app-explorer/app/app-settings/app-settings-location.png" width="200px"  >}}
+
 In the **App Settings** dialog box, you can alter the settings that are applicable to the whole app:
 
 {{< figure src="/attachments/refguide10/modeling/app-explorer/app/app-settings/app-settings-configuration.png" width="300px" class="no-border" >}}
@@ -34,11 +38,20 @@ This setting enables the new React version of the Mendix Client. This React clie
 * **Yes**: Use the React client. In this mode, you will get consistency errors for incompatible widgets.
 * **Migration mode**: Use the React client and ignore incompatible widgets. Placeholders are displayed in the case of incompatible widgets. Recommended when trying out the new client.
 
-### Static Resources from Disk
+### App Bundler {#app-bundler}
 
-If this option is enabled, the static resources for your mobile application are downloaded as soon as you open your application rather than bit by bit as you navigate through the app. This can drastically cut down the number of network requests, as the files can be retrieved from the disk rather than from the server.
+{{% alert type="info" %}}
+This setting is only for applications using [Mendix React Client](/refguide10/mendix-client/react/).
 
-The resources are downloaded to the device once for each deployment and are reused for subsequent runs of your app. This affects a number of files, including your theme, the JavaScript client, CSS files, and pages.
+This setting was introduced in [Mendix 10.24.21](/releasenotes/studio-pro/10.24/#102421).
+{{% /alert %}}
+
+The available options are listed below:
+
+* **Rspack**: Use the Rspack application bundler for faster build times and lower memory usage.
+* **Rollup**: Use Rollup application bundler (default).
+
+For more information about Rspack, see the [official documentation](https://www.rspack.dev/).
 
 ### Optimize Network Calls {#optimize-network-calls}
 
@@ -114,6 +127,8 @@ The health check microflow is specific to the [Mendix Cloud](/developerportal/de
 
 The **First day of the week** setting determines the first day of the week in the date picker widget.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | **Default (based on locale)**  *(default)* | The first day of the week in date picker widgets is based on the locale of the user. |
@@ -124,6 +139,8 @@ The **First day of the week** setting determines the first day of the week in th
 | **Thursday** | Use Thursday as first day of the week in date picker widgets. |
 | **Friday** | Use Friday as first day of the week in date picker widgets. |
 | **Saturday** | Use Saturday as first day of the week in date picker widgets. |
+
+{{< /expandable-table >}}
 
 ### Default Time Zone
 
@@ -141,10 +158,14 @@ If you run on-premises, then you can select the time zone to which the server is
 
 The **Hash algorithm** is used to generate hash values for attributes of the hashed string type, such as the password of a user. Mendix offers two recommended hashing algorithms:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | **BCrypt** (default, recommended) | Resistant to brute-force search attacks. |
 | **SSHA256** | Salted Secure Hash Algorithm 2, digest length 256 bits. |
+
+{{< /expandable-table >}}
 
 Mendix believes both algorithms are secure enough to store passwords within Mendix. The main difference between **BCrypt** and **SSHA256** is that the BCrypt algorithm has been configured so that it is relatively slow on purpose, since it was designed specifically to stop brute force attacks. That's why this results in a slight performance difference with the SSHA256 algorithm.
 
@@ -152,22 +173,28 @@ Mendix believes both algorithms are secure enough to store passwords within Mend
 
 **BCrypt cost** is used to specify the cost of the BCrypt algorithm. The default value is 12, and can go up to 30. The higher the value is, the slower the process of hashing values. For more information, see the subsections below.
 
-#### Performance
+##### Performance
 
 If the BCrypt cost is low, the performance difference is hardly noticeable to a single user when signing in (meaning, the password you enter when signing in is hashed using the selected algorithm). This means performance alone is not a reason to choose **SSHA256** over **BCrypt**. The situation can change when dealing with high concurrency of hashing operations, for example, published web services exposing operations that compute quickly, like short-running microflows.
 
-#### Performance Tests
+##### Performance Tests
 
 A (web service) user will sign in to execute a web service operation, wait for the operation to finish, and finally get the result back (if any).
 
 Imagine an empty microflow that returns nothing at all exposed as a published web service. We ask one user to execute this operation as many times as they can in one minute (simulated with SoapUI). First we set the hashing algorithm to **BCrypt** (with cost value 10), then we set it to **SSHA256**. Any extra overhead here (on top of establishing the connection, building the XML message and so forth) is basically the hashing algorithm, as the operation should take near zero milliseconds and there is no result. So that leaves only the login, or, more precisely, the hashing of the password.
+
+{{< expandable-table >}}
 
 | Hashing Algorithm | Total Operations Executed | Operation per Second | Overhead in Milliseconds |
 | --- | --- | --- | --- |
 | BCrypt | 654 | 10.88 | 91.9 |
 | SSHA256 | 7163 | 119.36 | 8.4 |
 
+{{< /expandable-table >}}
+
 So 80 milliseconds per operation is not that much, right? Well, that depends on how long the operation itself takes.
+
+{{< expandable-table >}}
 
 | Operation Duration in Seconds | Operations per Hour (BCrypt) | Operations per Hour (SSHA256) | Difference % |
 | --- | --- | --- | --- |
@@ -176,6 +203,8 @@ So 80 milliseconds per operation is not that much, right? Well, that depends on 
 | 1 | 3297 | 3570 | +8% |
 | 5 | 707 | 719 | +1.67% |
 | 15 | 239 | 240 | +0.5% |
+
+{{< /expandable-table >}}
 
 The difference is noticeable when the operation takes less time. So if you expect a very high amount of concurrency in operations where hashing takes place (most commonly any place where login operations are involved), you might want to consider changing your hashing algorithm.
 
@@ -191,6 +220,8 @@ The rounding methods **Half away from zero** and **Half to the nearest even numb
 
 This table presents the results of rounding the input to one digit with the given method of rounding numbers:
 
+{{< expandable-table >}}
+
 | Input Number | Half Away from Zero  *(default)* | Half to the Nearest Even Number |
 | --- | --- | --- |
 | 5.5 | 6 | 6 |
@@ -204,13 +235,7 @@ This table presents the results of rounding the input to one digit with the give
 | -2.5 | -3 | -2 |
 | -5.5 | -6 | -6 |
 
-### OQL version 2 {#oql-version-2}
-
-If this option is set to **Yes**, your app will use version 2 of the OQL syntax. This setting must be enabled to use [view entities](/refguide10/view-entities/). Make sure your app is ready to use the new syntax before making the switch. 
-
-For more information about the differences, see [OQL Version 2 Features](/refguide10/oql-v2/).
-
-Default: *No*
+{{< /expandable-table >}}
 
 ### Multiple Sessions per User {#multiple-sessions}
 
@@ -227,6 +252,14 @@ To force a query to the runtime, use microflows. For example, create a microflow
 {{% /alert %}}
 
 Default: *Yes*
+
+### OQL version 2 {#oql-version-2}
+
+If this option is set to **Yes**, your app will use version 2 of the OQL syntax. This setting must be enabled to use [view entities](/refguide10/view-entities/). Make sure your app is ready to use the new syntax before making the switch. 
+
+For more information about the differences, see [OQL Version 2 Features](/refguide10/oql-v2/).
+
+Default: *No*
 
 ### Foreign Key Constraints {#database-fkc}
 
@@ -478,4 +511,3 @@ When enabled, the names that Studio Pro suggests in microflows will start with a
 ### Activity Default Colors
 
 This table allows you to select a default color for each microflow activity type that is available in your app. The selected color will be used as the background color for all microflow activities of that type in your app. It is possible to override this default value for individual activities in the microflow editor. If you change the default color for an activity type, and there are activities of that type present in the app that have an individual background color specified, a dialog will be shown that allows you to apply the new default color to these activities as well.
-

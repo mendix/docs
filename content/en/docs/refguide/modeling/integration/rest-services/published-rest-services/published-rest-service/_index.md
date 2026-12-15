@@ -55,11 +55,13 @@ To save a service's [OpenAPI (Swagger) documentation](/refguide/open-api/) on yo
 
 When the app is running, these files are available under */rest-doc/{location}/openapi.json* and */rest-doc/{location}/swagger.json*, where *{location}* is the location of the REST service (for instance, *rest/myservice/v1*).
 
+## Enable CORS
+
+Check this box when your service needs to be available on websites other than your own.
+
+Click [Settings](/refguide/cors-settings/) to specify this access in more detail (for example, which websites are allowed to access the service).
+
 ## Security
-
-### Requires Authentication {#authentication}
-
-Select if clients need to authenticate or not.
 
 ### Authentication Methods
 
@@ -69,20 +71,22 @@ If authentication is required, you can select which authentication methods to su
 * Select **Active session** to allow access from JavaScript inside your current application
 * Once a user has logged into the browser, the JavaScript in your app can access the REST service using the current user's session
 * [Offline-first](/refguide/offline-first/) apps cannot use active session authentication, because they do not have sessions that stay active while the app is running
-* To prevent cross-site request forgery, the `X-Csrf-Token` header needs to be set on each request, for example:
+* To prevent cross-site request forgery, the `X-Csrf-Token` header needs to be set on each request; if you are using a JavaScript action, you can use an API to retrieve the token
 
     ```javascript
+    import getCSRFToken from "mx-api/session";
+
     var xmlHttp = new XMLHttpRequest();
     xmlHttp.open("GET", "http://mysite/rest/myservice/myresource", false);
-    xmlHttp.setRequestHeader("X-Csrf-Token", mx.session.getConfig("csrftoken"));
+    xmlHttp.setRequestHeader("X-Csrf-Token", getCSRFToken());
     xmlHttp.send(null);
     ```
 
-* Select **Custom** to authenticate using a microflow. This microflow is called every time a user wants to access a resource.
+* Select **Custom microflow** to authenticate using a microflow. This microflow is called every time a user wants to access a resource.
 
 Check more than one authentication method to have the service try each of them. It will first try **Custom** authentication, then **Username and password**, and then **Active session**. For more details, see [Published REST Routing](/refguide/published-rest-routing/).
 
-### Microflow {#authentication-microflow}
+### Custom Microflow {#authentication-microflow}
 
 Specify which microflow to use for custom authentication.
 
@@ -108,12 +112,6 @@ The allowed roles define which [module role](/refguide/module-security/#module-r
 Web service users cannot access REST services.
 {{% /alert %}}
 
-## Enable CORS
-
-Check this box when your service needs to be available on websites other than your own.
-
-Click [Settings](/refguide/cors-settings/) to specify this access in more detail (for example, which websites are allowed to access the service).
-
 ## Resources
 
 A REST service exposes a number of [resources](/refguide/published-rest-resource/). On a resource, you can define the following operations:
@@ -126,15 +124,13 @@ A REST service exposes a number of [resources](/refguide/published-rest-resource
 * `HEAD`
 * `OPTIONS`
 
-You can drag an entity or a message definition onto this list to [generate a complete resource](/refguide/generate-rest-resource/).
-
 ## Operations
 
 When you select a resource, you see the [operations](/refguide/published-rest-operation/) that are defined for that resource.
 
 Resources and operations are appended to [Location](#location) to form a URL on which they can be accessed.
 
-{{< figure src="/attachments/refguide/modeling/integration/published-rest-services/published-rest-service/example-location-url.png" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/integration/rest-services/published-rest-services/published-rest-service/example-location-url.png" class="no-border" >}}
 
 ## Read More
 

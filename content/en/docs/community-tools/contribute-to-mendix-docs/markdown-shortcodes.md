@@ -6,6 +6,7 @@ description: "Various test cases and examples for Markdown and shortcodes. Use t
 linktitle: "Shortcodes, Markdown, and HTML"
 ---
 <!-- markdownlint-disable-file -->
+<!-- vale off -->
 
 ## Introduction
 
@@ -107,6 +108,68 @@ public class Hello1
 
 2. Second list item
 
+### Expandable Tables
+
+Use the `expandable-table` shortcode to add an **Expand Table** button above a wide table. When readers click the button, the table opens in a window on the same page, which makes it easier to read. Place the table between the opening and closing tags, with a blank line after the opening tag and before the closing tag. Use the `<` delimiter, as in the following example:
+
+{{< expandable-table >}}
+
+| Column1 | Column2 |
+| --- | --- |
+| Item1 | Item2 |
+| Item3 | Item4 |
+
+{{< /expandable-table >}}
+
+The optional `title` parameter sets the title shown at the top of the window. If you omit it or leave it blank, the window has no title.
+
+Here is an example:
+
+{{< expandable-table title="Title of the table" >}}
+
+| Column1 | Column2 |
+| --- | --- |
+| Item1 | Item2 |
+| Item3 | Item4 |
+
+{{< /expandable-table >}}
+
+#### Shortcodes in Expandable Tables
+
+You can use other shortcodes, such as `alert` and `figure`, inside a table cell. Write the shortcode in the cell as you would elsewhere on the page. The expandable table joins the lines of the shortcode output, so the table row is not broken:
+
+{{< expandable-table title="Table with an alert" >}}
+
+| Column1 | Column2 |
+| --- | --- |
+| Item1 | Item2 {{% alert color="info" %}}This is an alert in a table cell.{{% /alert %}} |
+| Item3 | Item4 |
+
+{{< /expandable-table >}}
+
+Keep the following in mind:
+
+* Write each table row on a single line.
+* Place only table rows between the opening and closing tags. The shortcode joins any line that does not start with `|` to the previous line.
+* Fenced code blocks cannot be used in a table cell. Use inline code instead.
+
+#### Expandable Tables in Lists
+
+To use the shortcode in a list item, indent the shortcode tags and the table by four spaces, like any other content in the list item. The shortcode removes the indentation from the table, so the table does not render as a code block:
+
+1. Step 1.
+
+    {{< expandable-table title="Title of the table" >}}
+
+    | Column1 | Column2 |
+    | --- | --- |
+    | Item1 | Item2 |
+    | Item3 | Item4 |
+
+    {{< /expandable-table >}}
+
+2. Continue with the next step.
+
 ### Images (Figures)
 
 #### Image with Alt Text and Max-Width Class
@@ -185,11 +248,23 @@ If the tab pane contains code with an asterisk (`*`) in it, the linter rule for 
 
 [//]: # (<!-- markdownlint-enable no-space-in-emphasis -->)
 
+### Todo
+
+Use the `todo` shortcode to leave a reminder in a page, such as something to confirm, update, or add. In a development build, it shows the text in an alert and writes a warning to the build log. A production build ignores it. Resolve every `todo` before you merge to the development branch, because otherwise the warning appears in everyone's local build log.
+
+The following example is escaped so that it doesn't run on this page:
+
+```markdown
+{{%/* todo */%}}
+Reminder about something to confirm, update, or add
+{{%/* /todo */%}}
+```
+
 ### Videos
 
 Mendix videos are hosted on Vidyard. For more information, see [the Videos section of the Style Guide](https://mendix.atlassian.net/wiki/spaces/RNDHB/pages/2510061889/Images+Icons+and+Videos#Videos).
 
-{{< vidyard "GwE17mzGma5NAvDnXrVdFA" >}}
+{{< vidyard id="GwE17mzGma5NAvDnXrVdFA" date_updated="YYYY-MM-DD" >}}
 
 ## Other Markdown and HTML Guidelines
 
@@ -284,6 +359,8 @@ For collapsible content, use the HTML `<details>` and `<summary>` tags:
 
 For footnotes, use Unicode superscript characters (¹²³ etc.) and `<small>` tags:
 
+{{< expandable-table >}}
+
 | Mendix Data Type | Edm Type | Attribute Value | Atom XML Representation |
 | --- | --- | --- | --- |
 | ID ¹| Edm.Int64 | 3940649673954387 | 3940649673954387 |
@@ -297,6 +374,8 @@ For footnotes, use Unicode superscript characters (¹²³ etc.) and `<small>` ta
 | Integer  | Edm.Int64 | 50 | 50 |
 | Long ¹ | Edm.Int64 | 3940649673954387 | 3940649673954387 |
 | String | Edm.String | John | John |
+
+{{< /expandable-table >}}
 
 <small>¹ When using Excel to import an OData source, long numbers may seem cut off. This is due to a restriction in the data type Microsoft uses. For more information, see [Last digits are changed to zeroes when you type long numbers in cells of Excel](https://support.microsoft.com/en-us/kb/269370).</small>
 
@@ -371,13 +450,19 @@ You do not have to increment numbers for ordered list items (Markdown takes care
 
 If you need to show status information in a table, icons might be clearer than words: 
 
+{{< expandable-table >}}
+
 | Action | Portfolio Manager | Contributor | Viewer |
 | --- | --- | --- | --- |
 | Invite users | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="alert-triangle-filled" color="yellow" >}} | {{< icon name="remove-circle-filled" color="red" >}} |
 
+{{< /expandable-table >}}
+
 #### Lists in Tables
 
 To include lists in tables, use `<ol><li>...</li></ol>` or `<ul><li>...</li></ul>` (depending on whether you want an ordered list or an unordered list). You can nest as many list items (`<li>...</li>`) as needed within the `<ol>` or `<ul>` tags. To start another row within a table cell, use the `<br/>` tag.
+
+{{< expandable-table >}}
 
 | Parameter   | Value                                                        |
 | ----------- | ------------------------------------------------------------ |
@@ -385,3 +470,5 @@ To include lists in tables, use `<ol><li>...</li></ol>` or `<ul><li>...</li></ul
 | API type    | Select `OpenAI`.<br/>For more information, see the ENUM_ApiType section. |
 | Endpoint    | This is the API endpoint (for example, `https://api.openai.com/v1`)   |
 | API key     | This is the access token to authorize your API call. <br />To get an API, follow these steps:<ol><li>Create an account and log in at [OpenAI](https://platform.openai.com/).</li><li> Go to the [API key page](https://platform.openai.com/account/api-keys) to create a new secret key. </li><li>Copy the API key and save this somewhere safe.</li></ol> |
+
+{{< /expandable-table >}}

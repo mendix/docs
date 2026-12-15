@@ -41,6 +41,8 @@ The values for the **Platform** property are:
 
 The **Layout type**, determines the purpose of the page and how it is opened.
 
+{{< expandable-table >}}
+
 | Layout Type         | Description                                                  |
 | ------------------- | ------------------------------------------------------------ |
 | **Responsive**      | Pages that will work fine on all types of devices.           |
@@ -48,6 +50,8 @@ The **Layout type**, determines the purpose of the page and how it is opened.
 | **Phone specific**  | Pages to be displayed on a phone because the responsive option does not provide a good user interface on a phone. |
 | **Modal pop-up**    | Pages that appear as [modal pop-up windows](https://www.wikiwand.com/en/Modal_window). |
 | **Pop-up**          | Pages that appear as *modeless* pop-up windows.              |
+
+{{< /expandable-table >}}
 
 #### Layout
 
@@ -82,6 +86,10 @@ In simple e-commerce applications, the URLs can be configured as follows:
 * *order/{Order/Id}* – the URL for a page with data from a particular `Order` (in a browser, the URL will look like `http://example.mendixcloud.com/p/order/3212449487634321`, where `3212449487634321` is the unique identifier of the `Order`)
 
 * *category/{Category/Code}/product/{Product/Name}* - the URL for a page that shows a product and a category (in a browser, the URL will look like `http://example.mendixcloud.com/p/category/tools/product/hammer` where `tools` is used to retrieve the `Category` by its `Code`, and `hammer` is used to retrieve the `Product` by its `Name`)
+
+{{% alert color="warning" %}}
+Mendix does not recommend configuring page URLs for pages that are displayed as a pop-up. Navigating to such a URL will result in layout issues.
+{{%/alert %}}
 
 ### Common Section {#common}
 

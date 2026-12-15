@@ -13,6 +13,8 @@ deprecated: true
 This API is deprecated. If you are currently using this API or intend to start using it, please look at, and contribute to [this idea in the Mendix Community](https://community.mendix.com/link/space/user-experience/ideas/3962). This will allow us to understand your use case and will help us to prioritize a new API that is fit for purpose. 
 
 Alternatively, you can consider using the [Projects API](/apidocs-mxsdk/apidocs/projects-api/), which provides functionality to manage project memberships for platform users. Although it does not fully cover all kinds of platform users, it can still serve as a viable option for many use cases. Additionally, if you are using BYOIDP, you can restrict platform access to a designated group of users by creating a Mendix platform users group in your IdP. For more information, see [Set Up an SSO (BYOIDP)](/control-center/security/set-up-sso-byoidp/).
+
+You can also consider using the [User Deactivation API](/apidocs-mxsdk/apidocs/user-deactivation-api/) that allows Mendix admins to deactivate users within their company on the Mendix Platform.
 {{% /alert %}}
 
 The User Management API allows your company's user management systems to integrate with the Mendix Platform. Through this API, you can create and manage user accounts in your company. Additionally you can create and manage groups. In the Mendix Platform, you can define group policies for groups which grant access to your company's applications to their members.
@@ -27,7 +29,7 @@ The User Management API requires authentication via API keys that are bound to y
 
 ### Obtaining an API Key
 
-To obtain a Mendix API key, follow the instructions in the [API Keys](/community-tools/mendix-profile/user-settings/#profile-api-keys) section of *Mendix Profile*.
+To obtain a Mendix API key, follow the instructions in the [API Keys](/portal/user-settings/#profile-api-keys) section of *Mendix Profile*.
 
 ### Using Authentication Headers
 
@@ -38,7 +40,7 @@ Use the following request headers to authenticate an API call:
 
 ### Configuring Permissions
 
-To perform an action via the User Management API, you need **API Rights** permissions. This can be configured from the [Permissions tab](/developerportal/deploy/node-permissions/#permissions-tab) of your app's **Environments** page.
+To perform an action via the User Management API, you need **API Access** permissions. This can be configured from the [Permissions tab](/developerportal/deploy/node-permissions/#permissions-tab) of your app's **Environments** page.
 
 ## Error Handling
 
@@ -56,6 +58,8 @@ The **errorCode** attribute describes the error in a machine-readable form, whic
 
 The following errors might be returned by the service. In general, 4xx errors indicate that something was wrong with the client's request, and 5xx errors indicate that something went wrong at the server.
 
+{{< expandable-table >}}
+
 | Status code | Description |
 | --- | --- |
 | 400 (Bad Request) | The requester made an incorrect call. Either the JSON was not well formed or the request arguments were invalid. The "message" field will elaborate on the error. |
@@ -68,6 +72,8 @@ The following errors might be returned by the service. In general, 4xx errors in
 | 502 (Bad Gateway) / 503 (Service Unavailable) | The server is currently offline. Please contact Support if this problem persists. |
 | 504 (Gateway timeout) | Your request is being processed but the server aborted the response because the request took too long. Note that the request might have been applied still. Please contact Support if this happens. |
 
+{{< /expandable-table >}}
+
 ### Error Codes
 
 On errors (4xx and 5xx responses), the response can contain an errorCode. This is a request-specific code that describes the error in a machine-readable form. The API documentation describes possible error codes per request.
@@ -76,14 +82,20 @@ On errors (4xx and 5xx responses), the response can contain an errorCode. This i
 
 The following error codes can be returned on authentication and authorization errors.
 
+{{< expandable-table >}}
+
 | Error code | Description |
 | --- | --- |
 | UNAUTHORIZED 401 | Authentication failed. Credentials provided with the request are either invalid or incomplete. |
 | FORBIDDEN 403 | Authentication succeeded, but user is not authorized to execute this request. |
 
+{{< /expandable-table >}}
+
 #### General Error Codes
 
 ##### Client Errors (4xx)
+
+{{< expandable-table >}}
 
 | Error code | Description |
 | --- | --- |
@@ -92,11 +104,17 @@ The following error codes can be returned on authentication and authorization er
 | RESOURCE_NOT_FOUND 404 | The requested resource cannot be found on the server. |
 | RESOURCE_ALREADY_EXISTS 409 | The resource cannot be created on the server because it already exists. |
 
+{{< /expandable-table >}}
+
 ##### Server Errors (5xx)
+
+{{< expandable-table >}}
 
 | Error code | Description |
 | --- | --- |
 | SERVICE_UNAVAILABLE 503 | Service is unavailable. Please try again later. |
+
+{{< /expandable-table >}}
 
 ## API Calls
 
@@ -124,6 +142,8 @@ Retrieves a user account's OpenID based on its email address.
  HTTP Method: GET
  URL: https://usermanagement.mendix.com/legacy-api/1/users/by-email/<emailAddress>
 ```
+
+The replacement for this deprecated endpoint is the [User Identifiers API](/apidocs-mxsdk/apidocs/user-identifiers-api/). 
 
 #### Can Be Invoked By
 
@@ -229,6 +249,8 @@ Activate/deactivate a user account in your company. Deactivating a user means th
  HTTP Method: PUT
  URL: https://usermanagement.mendix.com/legacy-api/1/users/<openId>
 ```
+
+The replacement for this deprecated endpoint is the [User Deactivation API](/apidocs-mxsdk/apidocs/user-deactivation-api/).
 
 #### Can Be Invoked By
 

@@ -24,9 +24,13 @@ The association in this case is a one-to-many association, but the same techniqu
 
 If we create our folder functionality in a module called **QueryOver**, the association **Folder_SubFolder** is described in two ways in the domain model:
 
+{{< expandable-table >}}
+
 | Name | Type | Owner | Parent | Child |
 | --- | --- | --- | --- | --- |
 | Folder_Subfolder | Reference | Default | QueryOver.Folder | QueryOver.Folder |
+
+{{< /expandable-table >}}
 
 * Multiplicity: One 'Folder' object is associated with multiple 'Folder' objects
 

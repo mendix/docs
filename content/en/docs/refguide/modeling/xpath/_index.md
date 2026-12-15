@@ -32,10 +32,14 @@ Not all [XPath operators](/refguide/xpath-operators/) are supported by Studio Pr
 
 A common XPath query consists of several elements.
 
+{{< expandable-table >}}
+
 | A | B | C | D |
 | --- | --- | --- | --- |
 | Aggregate function (optional) | Entity to retrieve (required) | Constraint (optional) | Attribute to retrieve (optional) |
 | `avg` | `//Sales.Order` | `[IsPaid = true()]` | `/TotalPrice` |
+
+{{< /expandable-table >}}
 
 Element B describes the core of each query and consists of a description of the object being retrieved. This segment always starts with two forward slashes `//` and includes the name of the entity you wish to access preceded by the module containing the entity separated by a period. For example, `//Sales.Order` would return all objects of entity `Order` in the module `Sales`. 
 
@@ -73,15 +77,11 @@ There are two function types. XPath aggregate functions are for use in Java code
 
 For details, see [XPath aggregate functions](/refguide/xpath-aggregate-functions/) and [XPath constraint functions](/refguide/xpath-constraint-functions/). 
     
-## Example
+## Video Tutorial
 
-**How to find the right path to XPath**
+**Master Mendix XPath**
 
-{{% alert color="info" %}}
-This video was done with [Studio Pro 8](/refguide8/), but the concepts remain applicable.
-{{% /alert %}}
-
-{{< youtube sdabUY-w4ZU >}}
+{{< vidyard id="a3nrrw95bKkSFfJc9SW7tg" >}}
 
 ## Read More
 

@@ -2,7 +2,7 @@
 title: "Frequently Asked Questions – Security"
 linktitle: "Security Findings FAQ"
 url: /support/security-findings-faq
-weight: 60
+weight: 80
 description: "FAQ about existing security findings and other security questions."
 aliases:
     - /developerportal/support/security-findings-faq/
@@ -30,7 +30,7 @@ You can find our best practices on how to make your app secure in [How To Implem
 
 ### Compliance Reports
 
-Compliance reports for Mendix, such as SOC, ISO, and PCI, are available to Mendix customers and prospects in the [Mendix profile in Conveyor](https://app.conveyor.com/profile/mendix). Request access using the email address you use for your Mendix account and you will be granted access. It can help speed up approval if you mention in the comments the name of your CSM and what document(s) you are looking for.
+Compliance reports for Mendix, such as SOC, ISO, and PCI, are available to Mendix customers and prospects in the [Mendix profile in Conveyor](https://app.conveyor.com/profile/mendix). Request access using the email address you use for your Mendix account and you will be granted access. It can help speed up approval if you mention in the comments the name of your Technical Account Manager, Specialized Account Executive, or Partner Contact and what document(s) you are looking for.
 
 {{% alert color="info" %}}
 Mendix does not make compliance reports available publicly, you will need to be a Mendix customer or prospect to have your access approved.
@@ -38,7 +38,7 @@ Mendix does not make compliance reports available publicly, you will need to be 
 
 ### Platform Support
 
-Mendix Support will only assist when using platform-supported components. See the table in the [Support for Different Deployment Strategies](/support/#support-by-strategy) section of the *Mendix Support* document for information on what is supported by Mendix and what you need to support yourself. For Marketplace components, you can check the support status of a component by finding it in the marketplace and looking at the **Support** section in the component details to the right of the component name.
+Mendix Support will only assist when using platform-supported components. See the table in [Support for Different Deployment Strategies](/support/deployment-strategy-support/) for information on what is supported by Mendix and what you need to support yourself. For Marketplace components, you can check the support status of a component by finding it in the marketplace and looking at the **Support** section in the component details to the right of the component name.
 
 ### Security Contact
 
@@ -74,9 +74,9 @@ Hiding pages for end-users is not the way to restrict access to data, you should
 
 When an XPath query is received by the runtime, the runtime will always apply entity access to the XPath query, based on the access rules connected with the role (or roles) of the end-user making the request. So, although an end-user might be able to change the XPath query before sending it to the runtime, the runtime will still apply access rules, and only return data the end-user is allowed to access.
 
-### HTTP Verb Tampering
+### HTTP Message Tampering
 
-The `/xas/` request handler is not a RESTful API, so the conventions that you would usually apply to RESTful APIs, do not apply in this case. The `/xas/` API does not look at the HTTP verb used, this is ignored. Only published REST services make a distinction between HTTP verbs.
+The `/xas/` request handler is not a RESTful API, so the conventions that you would usually apply to RESTful APIs, do not apply in this case. The `/xas/` API does not look at the HTTP verb used, this is ignored. If the content of the HTTP message is altered, security restrictions continue to be applied server-side and the end-user will only see data which they have access to. See the example below.
 
 ### Example
 
@@ -172,7 +172,7 @@ See [Cache Control – Directives](https://developer.mozilla.org/en-US/docs/Web/
 
 ## Why Are Static Files Publicly Accessible in My App?{#static-content}
 
-Mendix apps use two types of content: static content and dynamic content. Static content consists mainly of page templates (for example, `*.xml` and `*.xml.gz`), images (for example, `*.png`), icons (for example, `*.svg`), JavaScript files (for example, `*.js`), and styling (for example, `*.css`). The dynamic content is the data that is shown on the page. This dynamic data is retrieved from the database. 
+Mendix apps use two types of content: static content and dynamic content. Static content consists mainly of page templates (for example, `*.xml` and `*.xml.gz`), images (for example, `*.png`), icons (for example, `*.svg`), JavaScript files (for example, `*.js`), styling (for example, `*.css`), and `metadata.json`. The dynamic content is the data that is shown on the page. This dynamic data is retrieved from the database. 
 
 By default, the static content of your app is publicly available. This means you can make a directory listing and access files on the web server. The Mendix Client expects this and will not work properly if it is not. You can request the static content without signing in. This is not an issue, as the static content doesn't usually contain any sensitive data. It provides the framework within which data is displayed and logic applied. You should not add sensitive data to your static files (for example in a text widget on a page); Mendix apps provide more secure ways to store sensitive data.
 
@@ -192,7 +192,7 @@ The default timeout for sessions in Mendix is 10 minutes. This timeout can be ch
 
 ### Concurrent Login for Admin Accounts
 
-By default, end-users are allowed to have multiple sessions simultaneously. This allows them to sign in to the application in multiple browsers at the same time. This can be configured by changing the [Multiple sessions per user](/refguide/app-settings/#multiple-sessions) in the project settings of an application. This setting applies to all end-users. If you only want to disallow multiple sessions for administrator end-users, you will have to implement [a custom solution](https://bartgroot.nl/mendix/custom-checks-on-login/). 
+By default, end-users are allowed to have multiple sessions simultaneously. This allows them to sign in to the application in multiple browsers at the same time. This can be configured by changing the [Multiple sessions per user](/refguide/runtime-tab/#multiple-sessions) in the project settings of an application. This setting applies to all end-users. If you only want to disallow multiple sessions for administrator end-users, you will have to implement [a custom solution](https://bartgroot.nl/mendix/custom-checks-on-login/). 
 
 ### Bootstrap Vulnerabilities 
 
@@ -221,9 +221,13 @@ For example, the old version of the [LDAP Synchronization module](https://market
 
 ### Dojo library 
 
+{{% alert color="info" %}}
+The Dojo library is only used with the Dojo Client and not with the React Client.
+{{% /alert %}}
+
 #### deepCopy Vulnerability - CVE-2020-5258
 
-The Mendix Client is bundled with the full dojo library. However, not all functionality of the Dojo library is used. The vulnerability is in the `deepCopy` util method of dojo; this method is not used in the Mendix Client. This vulnerability cannot be exploited in the client.
+When the Dojo client is used, the Mendix Client is bundled with the full dojo library. However, not all functionality of the Dojo library is used. The vulnerability is in the `deepCopy` util method of dojo; this method is not used in the Mendix Client. This vulnerability cannot be exploited in the client.
 
 #### Prototype Pollution Vulnerability - CVE-2021-23450
 

@@ -12,7 +12,7 @@ The first parameter can be an attribute of a domain model entity of type **Date 
 
 You can also subtract a time period from the specified date. For more information, see [Subtract Date Function Calls](/refguide/subtract-date-function-calls/).
 
-## addMilliseconds {#addMilliseconds}
+## `addMilliseconds` {#addMilliseconds}
 
 The `addMilliseconds` function adds a specified number of milliseconds to a date.
 
@@ -20,18 +20,26 @@ The `addMilliseconds` function adds a specified number of milliseconds to a date
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                  | Type          |
 | -------------------------------------- | ------------- |
 | Initial date                           | Date and time |
 | The number of milliseconds to be added | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the sum of the *initial date* and the specified number of *milliseconds*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -47,7 +55,7 @@ The output is:
 "Mon Jan 01 01:01:02:400 CET 2007"
 ```
 
-## addSeconds {#addSeconds}
+## `addSeconds` {#addSeconds}
 
 The `addSeconds` function adds a specified number of seconds to a date.
 
@@ -55,18 +63,26 @@ The `addSeconds` function adds a specified number of seconds to a date.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                             | Type          |
 | --------------------------------- | ------------- |
 | Initial date                      | Date and time |
 | The number of seconds to be added | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the sum of the *initial date* and the specified number of *seconds*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -82,7 +98,7 @@ The output is:
 "Mon Jan 01 01:01:03 CET 2007"
 ```
 
-## addMinutes {#addMinutes}
+## `addMinutes` {#addMinutes}
 
 The `addMinutes` function adds a number of minutes to a date.
 
@@ -90,18 +106,26 @@ The `addMinutes` function adds a number of minutes to a date.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                             | Type          |
 | --------------------------------- | ------------- |
 | Initial date                      | Date and time |
 | The number of minutes to be added | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the sum of the *initial date* and the specified number of *minutes*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -117,7 +141,7 @@ The output is:
 "Mon Jan 01 01:04:01 CET 2007"
 ```
 
-## addHours {#addHours}
+## `addHours` {#addHours}
 
 The `addHours` function adds a number of hours to a date.
 
@@ -125,18 +149,26 @@ The `addHours` function adds a number of hours to a date.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                           | Type          |
 | ------------------------------- | ------------- |
 | Initial date                    | Date and time |
 | The number of hours to be added | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the sum of the *initial date* and the specified number of *hours*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -152,7 +184,7 @@ The output is:
 "Mon Jan 02 02:01:01 CET 2007"
 ```
 
-## addDays[UTC] {#addDays}
+## `addDays[UTC]` {#addDays}
 
 The `addDaysUTC` function adds a number of days to a date. `addDays` uses the server's calendar and `addDaysUTC` uses the UTC calendar.
 
@@ -160,18 +192,26 @@ The `addDaysUTC` function adds a number of days to a date. `addDays` uses the se
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                          | Type          |
 | ------------------------------ | ------------- |
 | Initial date                   | Date and time |
 | The number of days to be added | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the sum of the *initial date* and the specified number of *days*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -187,7 +227,7 @@ The output is:
 "Mon Jan 04 01:01:01 CET 2007"
 ```
 
-## addWeeks[UTC] {#addWeeks}
+## `addWeeks[UTC]` {#addWeeks}
 
 The `addWeeksUTC` function adds a number of weeks to a date using the UTC calendar as opposed to  `addWeeks` which uses the server's one. 
 
@@ -195,18 +235,26 @@ The `addWeeksUTC` function adds a number of weeks to a date using the UTC calend
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                           | Type          |
 | ------------------------------- | ------------- |
 | Initial date                    | Date and time |
 | The number of weeks to be added | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the sum of the *initial date* and the specified number of *weeks*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -222,7 +270,7 @@ The output is:
 "Mon Jan 15 01:01:01 CET 2007"
 ```
 
-## addMonths[UTC] {#addMonths}
+## `addMonths[UTC]` {#addMonths}
 
 The `addMonthsUTC` function adds a number of months to a date using the UTC calendar as opposed to  `addMonths` which uses the server's one.
 
@@ -230,18 +278,26 @@ The `addMonthsUTC` function adds a number of months to a date using the UTC cale
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                            | Type          |
 | -------------------------------- | ------------- |
 | Initial date                     | Date and time |
 | The number of months to be added | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the sum of the *initial date* and the specified number of *months*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -257,7 +313,7 @@ The output is:
 "Mon Feb 01 01:01:01 CET 2008"
 ```
 
-## addQuarters[UTC] {#addQuarters}
+## `addQuarters[UTC]` {#addQuarters}
 
 The `addQuartersUTC` function adds a number of quarters to a date using the UTC calendar as opposed to  `addQuarters` which uses the server's one.
 
@@ -265,18 +321,26 @@ The `addQuartersUTC` function adds a number of quarters to a date using the UTC 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                           | Type          |
 | ------------------------------- | ------------- |
 | Initial date                    | Date and time |
 | The number of years to be added | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the sum of the *initial date* and the specified number of *quarters*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -292,7 +356,7 @@ The output is:
 Mon Apr 01 01:01:01 CET 2007
 ```
 
-## addYears[UTC] {#addYears}
+## `addYears[UTC]` {#addYears}
 
 The `addYearsUTC` function adds a number of years to a date using the UTC calendar as opposed to  `addYears` which uses the server's one.
 
@@ -300,18 +364,26 @@ The `addYearsUTC` function adds a number of years to a date using the UTC calend
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                           | Type          |
 | ------------------------------- | ------------- |
 | Initial date                    | Date and time |
 | The number of years to be added | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the sum of the *initial date* and the specified number of *years*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 

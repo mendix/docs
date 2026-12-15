@@ -1,0 +1,22 @@
+# Mendix custom rule: Repeated words
+# Replaces Vale.Repetition, which flags too many legitimate repeats
+extends: existence
+message: "'%s' is repeated."
+level: error
+ignorecase: true
+scope:
+  - paragraph
+  - heading
+  - list
+  - table
+  - blockquote
+action:
+  name: edit
+  params:
+    - regex
+    - '^(\S+)\s+\S+$'
+    - '$1'
+tokens:
+ # Flags any repeated word. Skips words next to a hyphen or inside a dotted term (on-click, x.x).
+ # The listed words are exceptions to exempt likely false positives.
+  - '(?<![\w.-])(?!(?:had|permissions|user|error|click|select|set|task|for|in|to)\b)([A-Za-z]+)\s+\1(?![\w-]|\.\w)'

@@ -9,6 +9,10 @@ description: Describes how to integrate with Bitrise to build a Mendix native ap
 
 This guide helps you set up [Bitrise](https://bitrise.io) to automate building a Mendix native app in the cloud. Bitrise is a popular continuous integration service optimized for mobile apps.
 
+{{% alert color="info" %}}
+Please note that this documentation is provided as a guide only. Mendix offers support if issues arise with the Mendix build process itself, but cannot provide support for problems related to the Bitrise platform or other third-party tools described in this guide.
+{{% /alert %}}
+
 {{% alert color="warning" %}}
 The React Native version used in Studio Pro versions 10.11-10.16 includes Bitcode, which is not longer supported by Xcode 16 and above. This means that native mobile iOS applications created by customers **cannot be submitted to the App Store**. 
 
@@ -52,6 +56,11 @@ Bitrise allows you to make a build project for your app: an enumerated series of
     {{< figure src="/attachments/refguide10/mobile/distributing-mobile-apps/building-native-apps/bitrise/select-repository.png" alt="Select repository" width="350" class="no-border" >}}
 
 1. Select the `master` branch and let Bitrise auto-detect the configuration.
+    
+   {{% alert color="warning" %}}
+   Versions of Xcode 16.3 and above are not supported. Select XCode 16.2 or below in the **Build Stack** when targeting iOS. For more information, see see [Bitcode Deprecation](/refguide10/mobile/introduction-to-mobile-technologies/native-mobile/#bitcode-deprecation)
+   {{% /alert %}} 
+
 1. Confirm that the correct configuration has been detected:
    * Project type: `React Native`
    * Project directory: `.`
@@ -73,7 +82,31 @@ Bitrise supports automatic provisioning via a constant connection with the App S
 
 If you prefer to manually set up provisioning, follow [this guide from Bitrise](https://devcenter.bitrise.io/en/code-signing/ios-code-signing/managing-ios-code-signing-files---manual-provisioning.html) instead.
 
-## Set Up Code Signing for Android 
+{{% alert color="info" %}}
+If it is your first time signing iOS certificates and provisioning profiles, please familiarize yourself with Bitrise's [Exporting iOS code signing files without codesigndoc](https://docs.bitrise.io/en/bitrise-ci/code-signing/ios-code-signing/exporting-ios-code-signing-files-without-codesigndoc). It explains multiple ways to accomplish these tasks based on your specific use-case.
+{{% /alert %}}
+
+### Fixing Development Team Errors
+
+If you see the following error, then you need to specify your development team in the Xcode Archive step: 
+
+```
+Signing for "nativeTemplate" requires a development team. Select a development team in the Signing & Capabilities editor.
+```
+
+To specify your development team, do the following:
+
+1. In the **Workflow Editor**, go to your workflow.
+2. Find the **Xcode Archive & Export for iOS** step.
+3. Click on the step to open its settings.
+4. Scroll down and find the **IPA export configuration** section.
+5. Look for the input field labeled **Developer Portal team**.
+6. Enter your Apple Developer Team ID into that field.
+7. Save the changes.
+
+Your Apple Developer Team ID can be found in your Apple Developer account under **Membership** details.
+
+## Setup Code Signing for Android 
 
 Applications distributed to Android devices must be signed with a keystore. To distribute Android apps via the PlayStore, you must also register as an Android developer (see [Prerequisites for Android](#prerecs-android) above).
 

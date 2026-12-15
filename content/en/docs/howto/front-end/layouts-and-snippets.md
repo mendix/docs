@@ -22,8 +22,8 @@ This section describes what a layout consists of and what its value is.
 
 When you look at a page, you can see that a page consists of two important components:
 
-* Layout — the structure of the page (just like PowerPoint has one or more layout presets)
-* Content — what is displayed within the structure of the page
+* **Layout** – The structure of the page (just like PowerPoint has one or more layout presets).
+* **Content** – What is displayed within the structure of the page.
 
 While modeling the pages, you select a layout when a page is created.
 
@@ -132,8 +132,8 @@ The simple menu bar widget shows a configured menu in the form of a horizontal b
 
 The items that are shown in the menu widget are determined by the menu source. A menu widget is either filled from a menu configured in the **Navigation** document or a **Menu** page resource: 
 
-* **App** > **Navigation** — when selected, the menu items are taken from one of the menus defined in this document; use this for the main menu of your application
-* **Add Other** > **Menu** — when selected, the menu items are taken from this page resource; use this menu for auxiliary menus
+* **App** > **Navigation** – When selected, the menu items are taken from one of the menus defined in this document; use this for the main menu of your application.
+* **Add Other** > **Menu** – When selected, the menu items are taken from this page resource; use this menu for auxiliary menus.
 
 When you have selected the app navigation as source, the device profile must be determined for the correct navigation menu:
 
@@ -175,21 +175,29 @@ A menu document defines a navigation menu that can be used by a menu widget. Typ
 
 The Mendix Runtime automatically redirects users to the home page of the appropriate device type based on the device they are using. This happens by examining the `User-Agent` string that is sent by the device's browser. This is the default configuration for the redirection:
 
+{{< expandable-table >}}
+
 | User-Agent String Regular Expression | Device Type |
 | ------------------------------------ | ----------- |
 | `Android.*Mobile` or `iPhone`        | Phone       |
 | `Android` or `iPad`                  | Tablet      |
 | (Other)                              | Desktop     |
 
+{{< /expandable-table >}}
+
 The string for specific user interphases can also be configured within the server custom settings (this is more advanced and not covered here).
 
 If a device type is not enabled, it falls back to another device type:
+
+{{< expandable-table >}}
 
 | Device Type | Fallback                             |
 | ----------- | ------------------------------------ |
 | Phone       | Tablet, Desktop                      |
 | Tablet      | Phone, Desktop                       |
 | Desktop     | (None, as Desktop is always enabled) |
+
+{{< /expandable-table >}}
 
 It is also possible to force the client to use a specific device type by adding a `profile` query string parameter to the URL when visiting a Mendix application. The possible values are `Desktop`, `Tablet`, and `Phone`.
 

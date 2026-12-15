@@ -5,9 +5,19 @@ weight: 80
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
 ---
 
-{{% alert color="warning" %}}The **reference set selector** widget is not supported on native mobile pages. 
+{{% alert color="warning" %}}
+The **reference set selector** widget is a Dojo widget.
 
-To upgrade it to a React-compliant widget which works on a native page, see the Mendix React Client's [Migration Guide](/refguide/mendix-client/react/#migration-guide).{{% /alert %}}
+This widget is not supported on native mobile pages.
+
+This widget is not supported in the [React client](/refguide/mendix-client/react/).
+
+To upgrade it to the recommended React-compliant widget ([Combo Box](/appstore/widgets/combobox/)), see the Mendix React Client's [Migration Guide](/refguide/mendix-client/react/#reference-selectors-drop-down).
+
+If you [switch to the React client](/refguide/runtime-tab/#react-client), the widget will not appear in the **Toolbox**.
+
+The Dojo client is deprecated and will be removed in Mendix 12. It continues receiving security and stability updates until the end of support of Mendix 11.24.
+{{% /alert %}}
 
 ## Introduction
 
@@ -115,11 +125,15 @@ Default: *True*
 
 With this property, you can change the way the paging bar is shown.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Yes (with total count) | The paging bar is shown, including the **Go to last page** button and the total count of objects. |
 | Yes (without total count) | The paging bar is shown (except for the **Go to last page** button). Also, the total count of objects is not shown, as page numbers are shown instead. |
 | No | The paging buttons are not shown. |
+
+{{< /expandable-table >}}
 
 Default: *Yes (with total count)*
 
@@ -131,6 +145,8 @@ Hiding the control bar also hides the paging buttons. For details, see [Show Con
 
 The selection mode determines whether and how the user can select items in the reference set selector.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | No selection | The user cannot select items. Of this is chosen, then you cannot have a **Remove** button in your reference set selector|
@@ -138,6 +154,8 @@ The selection mode determines whether and how the user can select items in the r
 | Single selection and maintain | The user can select a single item by clicking on it. The first item is always selected by default. Clicking another item will make that item the selection. Clicking a selected item will not deselect it. |
 | Multi-selection | The user can select multiple items by clicking the first one and holding the <kbd>Ctrl</kbd> key while clicking on other items. Clicking an item without the <kbd>Ctrl</kbd> key will deselect all other selected items and make the clicked item the selection. |
 | Simple multi-selection | The user can select multiple items by clicking on them in turn. |
+
+{{< /expandable-table >}}
 
 #### Select First {#select-first}
 
@@ -152,10 +170,14 @@ Possible values:
 
 The default button can be triggered by single- or double-clicking a row.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Single click | A single click triggers the default button. This cannot be used in combination with allowing the user to select rows. |
 | Double click  *(default)* | A double-click triggers the default button. |
+
+{{< /expandable-table >}}
 
 ### Data Source Section {#data-source}
 

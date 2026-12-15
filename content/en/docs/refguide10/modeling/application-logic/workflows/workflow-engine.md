@@ -159,6 +159,8 @@ In the picture below, you see two yellow boxes with outgoing and incoming arrows
 
 In the table below, you can find description of these states and allowed actions for each state:
 
+{{< expandable-table >}}
+
 | State        | Description                                                  | Allowed actions                                              |
 | ------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | In Progress   | The state of the workflow instance when it starts. This state indicates that the workflow instance can be executed. | <ul><li>Abort&nbsp;workflow</li><li>Restart&nbsp;workflow</li><li>Generate&nbsp;jump&#8209;to&nbsp;options</li><li>Apply&nbsp;jump&#8209;to&nbsp;option</li><li>Pause&nbsp;workflow</li></ul> |
@@ -167,6 +169,8 @@ In the table below, you can find description of these states and allowed actions
 | Failed       | This state indicates that an exception has occurred during execution of the workflow or the workflow-initiated microflow. The exception details can be found in the **Reason** attribute.<br><br>{{% alert color="info" %}}Failed workflows should be either retried/restarted to fix the problem or aborted to clean up user tasks that are part of the failed workflows.{{% /alert %}} | <ul><li>Abort&nbsp;workflow</li><li>Restart&nbsp;workflow</li><li>Generate&nbsp;jump&#8209;to&nbsp;options</li><li>Apply&nbsp;jump&#8209;to&nbsp;option</li><li>Retry&nbsp;workflow</li></ul> |
 | Completed    | This state indicates that the workflow has successfully completed. |                                                              |
 | Aborted      | This state indicates that this workflow instance has been aborted by a user. The reason is stored in the **Reason** member. |                                                              |
+
+{{< /expandable-table >}}
 
 In case you want the workflow to store different functional states depending on the activity the workflow instance is currently in, you need to model this into your **Workflow context** object. 
 
@@ -202,6 +206,8 @@ Note the following:
 
 In the table below, you can find the description of different states:
 
+{{< expandable-table >}}
+
 | State      | Description                                                  |
 | ---------- | ------------------------------------------------------------ |
 | Created    | This is the initial state after creation. User tasks have this state until users have been targeted and the on-created event (when specified) has been successfully completed. User tasks in this state are not visible in the Task Inbox yet. |
@@ -210,6 +216,8 @@ In the table below, you can find the description of different states:
 | Completed  | When a user task is completed, it gets the **Completed** state. After execution of the state-change microflow, this user task instance is deleted. |
 | Aborted    | When a workflow gets aborted or a user task activity gets aborted (for example, because the workflow gets restarted or the **Apply jump-to option** is used to change the workflow to another activity), a user task gets the **Aborted** state. After execution of the state-change microflow, the user task instance is deleted. |
 | Failed     | When user targeting fails or the on-created event or on-state-change event fails, the user task gets the **Failed** state. This state also triggers an on-state-change microflow. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 When the workflow instance becomes incompatible, this does not affect user task states (although the user tasks will disappear from the Task Inbox until the workflow instance is fixed).

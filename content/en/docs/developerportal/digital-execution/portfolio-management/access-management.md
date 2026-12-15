@@ -23,7 +23,7 @@ The **Members** tab lists all the users that have portfolio access. You can sear
 
 * **Status** – This shows whether the user is active or deactivated.
 
-  {{% alert color="info" %}}A Mendix Admin can activate or deactivate a user on the [Members](/control-center/members/#active-deactive-members) page in Control Center.{{% /alert %}}
+  {{% alert color="info" %}}A Mendix Admin can activate or deactivate a user on the [Members](/control-center/members/) page in Control Center.{{% /alert %}}
 
 * **Role** – This is the role of the user. A user can be a Portfolio Manager, Contributor, or Viewer. For more information about the permissions of each role, see the table below in this section.
 
@@ -33,6 +33,8 @@ The **Members** tab lists all the users that have portfolio access. You can sear
     * **Remove** – Selecting this allows you to remove the user from the portfolio. 
 
 The table below shows the permissions of Portfolio Managers, Contributors, and Viewers:
+
+{{< expandable-table >}}
 
 | Action                                   | Portfolio Manager                                         | Contributor                                               | Viewer\*                                                  |
 | ---------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
@@ -57,6 +59,8 @@ The table below shows the permissions of Portfolio Managers, Contributors, and V
 | Export and import initiatives            | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}}      |
 | Link and unlink epics                    | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}}      |
 | View linked epics                        | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} |
+
+{{< /expandable-table >}}
 
 \* For open portfolios, all company members (other than the portfolio members) have the same rights as the Viewer of the portfolio.
 
@@ -101,7 +105,7 @@ The **Access Requests** tab is only visible to Portfolio Managers.
 
 Users from the same company can request to join a restricted or open portfolio.
 
-For restricted portfolios, you can request to join from the [Portfolio Landscape Overview](/developerportal/portfolio-management/#portfolio-landscape) by clicking **Request to Join** on the portfolio card. For open portfolios, you can request to join by clicking **Request to Join** on the lower-left corner after opening the portfolio. Access requests need to be approved by a Portfolio Manager. Portfolio Managers automatically get a [notification](/developerportal/global-navigation/#notifications) for a new access request.
+For restricted portfolios, you can request to join from the [Portfolio Landscape Overview](/developerportal/portfolio-management/#portfolio-landscape) by clicking **Request to Join** on the portfolio card. For open portfolios, you can request to join by clicking **Request to Join** on the lower-left corner after opening the portfolio. Access requests need to be approved by a Portfolio Manager. Portfolio Managers automatically get a [notification](/portal/global-navigation/#notifications) for a new access request.
 
 {{< figure src="/attachments/developerportal/portfolio-management/access-requests.png" >}}
 

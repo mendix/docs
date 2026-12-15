@@ -23,6 +23,8 @@ Progressive web apps have several advantages over regular web applications:
 
 Publishing PWAs is the same as publishing regular web applications with Mendix. Once the application is deployed, users can simply access the PWA by opening the application URL. Considering PWA and web apps are equally easy to publish, we recommend you use PWAs to take advantage of their additional capabilities.
 
+If you are using Mendix version 10.24.0 or above and want to distribute a Mendix PWA through mobile app stores or package it in a native shell, see [PWA Wrapper](/refguide10/mobile/distributing-mobile-apps/pwa-wrapper/).
+
 For more information, see [Progressive Web App](/refguide10/mobile/introduction-to-mobile-technologies/progressive-web-app/).
 
 ## Native Mobile Apps {#nativemobile}
@@ -55,5 +57,7 @@ In general, Mendix recommends building a PWA for your mobile app project. PWAs a
 1. **Offline Data**: PWAs also allow offline-first operation. However, the size of the database is limited and cannot be stored securely. If your app requires storing large amounts of data reliably or requires that offline data is encrypted, build a native mobile app.
 
 1. **Developer Experience**: If most of your developers and designers are experienced in web technologies (and you have no developers familiar with building and publishing native mobile apps), you should build a PWA. Training your team to learn new native technologies while simultaneously developing apps can delay application production.
+
+1. **Maintenance**: Mobile operating systems evolve rapidly, requiring annual updates to native mobile apps for compatibility. In Mendix, this entails upgrading the native mobile app to the latest MTS or LTS version each year, followed by rebuilding and republishing the app. Browser are much more stable, allowing Mendix PWAs to follow the same update cycles as regular Mendix apps.
 
 If you decide to build a native mobile app after considering these requirements, please consult our documentation on [Building Efficient Mobile Apps](/refguide10/mobile/building-efficient-mobile-apps/) and [Building, Testing, and Distributing Apps](/refguide10/mobile/distributing-mobile-apps/).

@@ -37,6 +37,54 @@ SVGs can contain several kinds of elements. However, not all of them are support
 
 Mendix suggests manually removing these elements from your SVGs, or using the tools mentioned in [Optimizing SVGs](#optimizing) above to ensure their compatibility. 
 
+### Sizing SVGs {#sizing}
+
+On native pages, images are shown with the **Image** widget, which is part of the [Native Mobile Resources](/appstore/modules/native-mobile-resources/) module. The widget shows an SVG at its default size, which comes from the attributes on the root `<svg>` element. Here is how **Image** widget sizing is governed:
+
+* If the SVG has both `width` and `height`, those values are used.
+* If the SVG has only one of them, the other is calculated from the aspect ratio of the `viewBox`.
+* If the SVG has neither, the width and height of the `viewBox` are used.
+
+If the root `<svg>` element lacks`viewBox`, `width`, and `height`, the widget cannot determine the size of the SVG and does not show it. Thus, at minimum, always include a `viewBox`.
+
+If the root `<svg>` element has `width` and `height` as well as a `viewBox`, make sure they have the same values as the width and height of the `viewBox`, or remove `width` and `height`. Otherwise, the drawing is shown at the size of the `viewBox` in the top-left corner of the image, instead of filling it.
+
+For example, this SVG has a default size of 100 × 30:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30">
+    <rect x="0" y="0" width="30" height="30"/>
+    <circle cx="85" cy="15" r="15"/>
+</svg>
+```
+
+You can change the size of an SVG in two ways:
+
+* **Dimensions properties** – In the widget properties, set **Width unit** and **Height unit** to **Points** and enter a **Width** and **Height**. The widget keeps the aspect ratio of the SVG. These properties can make an SVG smaller than its default size, but not larger.
+* **A class** – Set `width` and `height` on the `image` element of a class. Use a class to make an SVG larger than its default size, for example to show a small icon as a large illustration. For more information on creating classes, see the [Creating Your Own Classes](/refguide/mobile/designing-mobile-user-interfaces/native-styling/#creating-your-own-classes) section of *Native Styling*.
+
+    ```javascript
+    export const svgLarge = {
+        image: {
+            width: 200,
+            height: 60
+        }
+    };
+    ```
+
+When you size an SVG with a class, follow these guidelines:
+
+* Set both `width` and `height` as numbers. If you set only one of them, the SVG keeps its default size. Percentage values, such as `"50%"`, are not supported.
+* Use the same aspect ratio as the default size of the SVG. For the example SVG above, 200 × 60 works as expected. If the aspect ratio is different, the image can take up the full width of its container instead of the width you set.
+
+{{% alert color="info" %}}
+Apps created in older versions of Studio Pro can still contain the [Static Image](/refguide/image/) widget. Its **Width** and **Height** properties are not supported on native mobile pages. You can convert it to an **Image** widget through the context menu of the widget.
+{{% /alert %}}
+
+#### Icons {#sizing-icons}
+
+SVG icons in buttons and bottom bar items are always drawn as squares. Set their size with the `size` property of the `icon` element, for example `icon: { size: 24 }`. For more information, see the [Action Button](/refguide/mobile/designing-mobile-user-interfaces/widget-styling-guide/#action-button) section of *Widget Styling Guide*.
+
 ### Styling SVGs {#styling}
 
 You might want to change certain colors in your SVG, for example when adding an image. Mendix allows you to do this by setting the `fill` and `stroke` properties in image's styling. These properties will then be applied to *all* the elements inside the SVG that do not have these properties.
@@ -59,7 +107,13 @@ Here is how an SVG with the `fill` property looks:
 
 {{< figure src="/attachments/refguide/mobile/native-mobile/native-svg/after.png" alt="after" class="no-border" >}}
 
-You can check the list of allowed style properties at the [react-native-svg](https://github.com/react-native-community/react-native-svg#common-props) repository.
+Colors set in the SVG file always take priority over colors set in a class. SVGs exported from design tools, such as logos, often have a `fill` attribute on every element. In that case, setting `fill` in a class has no visible effect. To make the color of such an SVG configurable, remove the `fill` (and `stroke`) attributes from the elements you want to recolor, including the root `<svg>` element. Elements without a color are drawn in black by default.
+
+A class applies one `fill` color to every element that has no fill of its own. To give elements different colors, keep those colors in the SVG file, use `currentColor` as described below, or create a separate SVG for each color variant.
+
+You can also set `color` on the `image` element. It is used as the `fill` when `fill` is not set, and as the value of `currentColor` in the SVG. To recolor only some elements, set `fill="currentColor"` on those elements in the SVG file.
+
+You can check the list of allowed style properties at the [react-native-svg](https://github.com/software-mansion/react-native-svg) repository.
 
 #### Coloring SVG Icons
 
@@ -84,6 +138,50 @@ export const DemoButton = {
 Would produce the following button and SVG:
 
 {{< figure src="/attachments/refguide/mobile/native-mobile/native-svg/blue-svg.png" alt="blue svg" class="no-border" >}}
+
+### Resizing and Recoloring a Logo {#logo-example}
+
+This example shows the same logo SVG at two sizes and in two colors, using the **Image** widget:
+
+1. Open the logo SVG in a text editor and prepare it:
+    1. Make sure the root `<svg>` element has a `viewBox`.
+    1. Remove the `fill` attributes from the elements you want to recolor, and from the root `<svg>` element.
+
+    * After these changes, the SVG looks like this:
+
+    ```svg
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30">
+        <rect x="0" y="0" width="30" height="30"/>
+        <circle cx="85" cy="15" r="15"/>
+    </svg>
+    ```
+
+1. In Studio Pro, add the SVG to an image collection.
+1. Add two **Image** widgets to a native page and select the logo as the image for both.
+1. Open your app's `theme/native/main.js` file and add these classes:
+
+    ```javascript
+    export const logoSmall = {
+        image: {
+            width: 100,
+            height: 30,
+            fill: "#0A1325"
+        }
+    };
+
+    export const logoLarge = {
+        image: {
+            width: 300,
+            height: 90,
+            fill: "#146FF4"
+        }
+    };
+    ```
+
+1. Set the **Class** property of the first **Image** widget to `logoSmall`, and of the second one to `logoLarge`.
+1. Run the app and open the page in the Make It Native app. The first logo is shown at 100 × 30 in dark blue, and the second one at 300 × 90 in bright blue. Both stay sharp, because the SVG is scaled instead of stretched as a bitmap:
+
+{{< figure src="/attachments/refguide/mobile/native-mobile/native-svg/logo-example.png" alt="The same SVG shown at 100 × 30 in dark blue and at 300 × 90 in bright blue" max-width="60%" >}}
 
 ### Using SVGs in Pluggable Native Widgets {#svg-pluggable}
 
@@ -118,7 +216,7 @@ export const PluggableWidget = () => (
 );
 ```
 
-If you want to use SVG elements directly in your pluggable widget, see the [react-native-svg](https://github.com/react-native-community/react-native-svg) library.
+If you want to use SVG elements directly in your pluggable widget, see the [react-native-svg](https://github.com/software-mansion/react-native-svg) library.
 
 ## Adding Custom Fonts to Native Apps {#adding-fonts}
 

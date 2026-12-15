@@ -28,7 +28,7 @@ The following activities interact with the database:
 
 * [Create object](/refguide/create-object/)
 * [Commit object(s)](/refguide/committing-objects/)
-* [Retrieve](/refguide/retrieve/)
+* [Retrieve object(s)](/refguide/retrieve-objects/)
 * [Rollback object](/refguide/rollback-object/)
 
 Therefore, the best practice is to use nanoflows in online applications when they do not contain the above activities.
@@ -69,6 +69,8 @@ A nanoflow is composed of elements. The following categories are used:
 
 Events represent the start and endpoints of a nanoflow and special operations in a loop.
 
+{{< expandable-table >}}
+
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/microflows/start-event.png" alt="start event" link="/refguide/start-event/" class="no-border" >}} | [Start event](/refguide/start-event/) | The starting point of a nanoflow. A nanoflow can only have one start event. |
@@ -76,23 +78,33 @@ Events represent the start and endpoints of a nanoflow and special operations in
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/microflows/continue-event.png" alt="continue event" link="/refguide/continue-event/" class="no-border" >}} | [Continue event](/refguide/continue-event/) | Used to stop the current iteration of a loop and continue with the next iteration. Continue events can only be used inside a [loop](/refguide/loop/). |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/microflows/break-event.png" alt="break event" link="/refguide/break-event/" class="no-border" >}} | [Break Event](/refguide/break-event/) | Used to stop iterating over a list of objects and to continue with the rest of the flow after the loop. Break events can only be used inside a [loop](/refguide/loop/). |
 
+{{< /expandable-table >}}
+
 ### Flows {#flows}
 
 Flows form the connection between elements.
+
+{{< expandable-table >}}
 
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/microflows/sequence-flow.png" link="/refguide/sequence-flow/" class="no-border" >}} | [Sequence flow](/refguide/sequence-flow/) | An arrow that links events, activities, decisions, and merges with each other. Together they define the order of execution within a nanoflow. |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/microflows/annotation-flow.png" link="/refguide/annotation/#annotation-flow" class="no-border" >}} | [Annotation flow](/refguide/annotation/#annotation-flow) | A dashed-line that is used to connect an [annotation](#annotation) to another element. |
 
+{{< /expandable-table >}}
+
 ### Decisions {#decisions}
 
 Decisions deal with making choices and merging different paths.
+
+{{< expandable-table >}}
 
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/microflows/decision.png" alt="decision" link="/refguide/decision/" class="no-border" >}} | [Decision](/refguide/decision/) | Makes a decision based on a condition and follows one and only one of the outgoing flows. There is no parallel execution in nanoflows. |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/microflows/merge.png" alt="merge" link="/refguide/merge/" class="no-border" >}} | [Merge](/refguide/merge/) | Used to combine multiple sequence flows into one. If a choice is made in a nanoflow and afterwards some common work needs to be done, you can combine the two (or more) paths using a merge. |
+
+{{< /expandable-table >}}
 
 ### Activities{#activities}
 
@@ -150,7 +162,7 @@ Right-click anywhere in the nanoflow editor, or right-click a nanoflow in the **
     In the warning dialog, you have the following options:
 
     * **Convert**: The original nanoflow is removed, only replaceable usages are updated, and any non-replaceable usages remain as they are.
-    * **Find usages**: Stops the conversion and finds usages of the original nanoflow.
+    * **Show usages**: Stops the conversion and shows the irreplaceable usages of the original nanoflow.
     * **Cancel**: The conversion is cancelled and no changes are made.
 
 ## Canvas Interaction

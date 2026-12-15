@@ -14,6 +14,8 @@ Throughout Studio Pro the same set of data types are used. The exception is the 
 
 Mendix supports the following data types:
 
+{{< expandable-table >}}
+
 | Name | Description | Examples |
 | --- | --- | --- |
 | Boolean | A truth value. | `true` and `false` |
@@ -26,6 +28,8 @@ Mendix supports the following data types:
 | Nothing | No value. Can only be used as the return type of a [microflow](/refguide10/microflows/). |   |
 | Object | A single object of a specific [entity](/refguide10/entities/). |   |
 | String | A piece of text that can contain letters, numbers, spaces and other characters. The attribute types **String** and **Hashed string** both map to this data type. | 'Hello World!'; 'Desiderius Erasmus' |
+
+{{< /expandable-table >}}
 
 If you want to change data from one type to another (for example, to display a number as part of a message in a text box) you will usually need to use an expression to do this. See [Expressions](/refguide10/expressions/) for more information on what is available.
 

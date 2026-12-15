@@ -13,6 +13,19 @@ Studio Pro supports machine learning (ML) model integration in Mendix apps. Coll
 For further information on working with ML models in Mendix, check out a demo app and Jupyter Notebook examples in the [Demo for Mendix ML Kit](https://github.com/mendix/mlkit-example-app) repository.
 {{% /alert %}}
 
+### System Requirements
+
+If you are using Studio Pro 11.2.0 and above **on Windows**, you need to install **OpenJDK 21.0.8 LTS** to use ML Kit with ONNX models:
+
+1. Install [OpenJDK 21.0.8 LTS](https://aka.ms/download-jdk/microsoft-jdk-21.0.8-windows-x64.msi) from Microsoft.
+2. Quit and reopen Studio Pro.
+3. Go to **Edit** > **Preferences** > **Deployment**.
+4. Make sure the newly installed JDK 21.0.8 is selected.
+
+{{% alert color="info" %}}
+This requirement is specific to Windows. Mac users can continue using ML Kit with ONNX models without needing to install a specific JDK version.
+{{% /alert %}}
+
 For information on troubleshooting several general issues with importing and running your ML model, see the [FAQs](#FAQs) section below. 
 
 For information on ML Kit known issues, see the [Known Issues](#known-issues) section below. 
@@ -233,7 +246,7 @@ To learn more about design patterns that can be applied to the Inference process
 
 ### Model Building
 
-ML Kit comes with native support for the [ONNX Runtime](https://onnxruntime.ai/about.html) which means Mendix developers can use the native ONNX operators. However, Mendix developers are free to use their preferred machine learning framework or library such as Tensorflow, PyTorch, scikit-learn, and XGBoost to build their ML models, pre-processing, and post-processing actions.
+ML Kit comes with native support for the [ONNX Runtime](https://onnxruntime.ai/) which means Mendix developers can use the native ONNX operators. However, Mendix developers are free to use their preferred machine learning framework or library such as Tensorflow, PyTorch, scikit-learn, and XGBoost to build their ML models, pre-processing, and post-processing actions.
 
 Artifacts (including HDF5, protocol buffers, and pickle) should be converted to ONNX computation graphs in order to integrate them into Mendix. 
 
@@ -247,11 +260,20 @@ Use [ONNX versioning schemes](https://github.com/onnx/onnx/blob/main/docs/Versio
 
 In case of version conflicts in models (or pre- / post-processors), try the [version converter tool](https://github.com/onnx/onnx/blob/main/docs/VersionConverter.md) to align with the suggested IR and OpSets.
 
-The released versions of the *ML Kit* and supported ONNX Runtime versions can be found below.
+#### Supported ONNX Versions per Studio Pro Version
 
-| Mendix Studio Pro | ML Kit   | ONNX Runtime |
-| ----------------- | -------- | ------------ |
-| 9.23              | Public beta | 1.11.0       |
+The table below presents the compatibility list for your models per Studio Pro version. Each model you create should be compatible with the version you use. Otherwise, you will not be able to import it.
+
+{{< expandable-table >}}
+
+| Studio Pro Version | ONNX Runtime Version |
+| --- | --- |
+| 11.0 | 1.17.3 |
+| 11.1 | 1.22.0 |
+
+{{< /expandable-table >}}
+
+ For more information on the required IR/ML opset versions, see [ONNX Runtime Compatibility](https://onnxruntime.ai/docs/reference/compatibility.html).
 
 ## Monitoring and Troubleshooting
 
@@ -312,6 +334,8 @@ ONNX values could be in multiple I/O types. The most common type is a Tensor. As
 
 Below are the common types and their support status in *ML Kit*:
 
+{{< expandable-table >}}
+
 | Input / Output Data Types | Support     |
 | ------------------------- | ----------- |
 | sequence                  | unsupported |
@@ -319,17 +343,23 @@ Below are the common types and their support status in *ML Kit*:
 | optional                  | unsupported |
 | tensor                    | supported   |
 
+{{< /expandable-table >}}
+
 The impact of using unsupported data types is different for inputs and outputs. All input features that are defined in the ONNX model are interpreted as mandatory fields and those fields need to be always provided for a successful inference. Therefore, when an unsupported type is used as an input feature in the ONNX model, Studio Pro gives a compilation error, and model loading will fail. On the other side, the output fields are interpreted as optional fields, thus model loading will not fail as long as at least a single supported data type is provided in the output fields.
 
 ### I/O Tensor Types
 
 The following chart displays tensor element types that are currently unsupported:
 
+{{< expandable-table >}}
+
 | Group                  | Types                 |
 | ---------------------- | --------------------- |
 | Floating Point Types   | float16               |
 | Unsigned Integer Types | uint8, uint16         |
 | Complex Types          | complex64, complex128 |
+
+{{< /expandable-table >}}
 
 Similar to the data type restrictions, Studio Pro does not allow usage of the unsupported types in the input fields but having at least a single supported tensor type in the output fields is enough to load and integrate an ONNX model with MLKit. See the [ONNX IR documentation](https://github.com/onnx/onnx/blob/main/docs/IR.md) for all tensor types.
 To integrate a pre-trained model with an unsupported type from model repositories (for example, ONNX Model Zoo), one can use graph editing tools (for example, [onnx.helper](https://onnx.ai/onnx/api/helper.html) and [graphsurgeon](https://github.com/NVIDIA/TensorRT/tree/master/tools/onnx-graphsurgeon)) to convert an unsupported type to a supported type like float16 → float32.
@@ -375,17 +405,6 @@ Mendix recommends turning the logs to trace level, as the ML Engine provides a g
 ### My Model Runs Locally but Not in Production
     
 The model you can run is limited to the maximum memory and storage space available in your environment.
-
-### Supported Onnx Versions per Studio Pro Version
-
-The table below presents the compatibility list for your models per Studio Pro version. Each model you create should be compatible with the version you use. Otherwise, you will not be able to import it.
-
-| Studio Pro Version | ONNX Version |
-| --- | --- |
-| LTS | 1.14.0 |
-| Latest | 1.17.3 |
-
- For more information on the required IR/ML opset versions, see [ONNX Runtime Compatibility](https://onnxruntime.ai/docs/reference/compatibility.html).
 
 ## Read More {#readmore}
 

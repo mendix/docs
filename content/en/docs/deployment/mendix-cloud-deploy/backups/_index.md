@@ -18,12 +18,16 @@ Backup snapshots contain both the database and file documents referred to in the
 
 Backups are created and retained as follows:
 
+{{< expandable-table >}}
+
 | Frequency | Timing                                                     | Type                    | Retention Period |
 | --------- | ---------------------------------------------------------- | ----------------------- | ---------------- |
 | Nightly   | As specified in [Nightly Backups](#nightly-backups), below | Automatic               | Two weeks        |
 | Weekly    | Each Sunday                                                | Automatic               | Three months     |
 | Monthly   | First Sunday of each month                                 | Automatic               | One year         |
 | On demand | On demand                                                  | Manual (user initiated) | Three months     |
+
+{{< /expandable-table >}}
 
 Each backup is automatically deleted when its retention period is over, but you can always manually delete it before then. By default, backups are retained for exactly the specified period; for example, a weekly backup created at 3:18 on December 3 expires at 3:18 on March 3. If you want to keep a backup for longer than scheduled, you can download the backup to your computer.
 
@@ -35,9 +39,10 @@ The **Start Time** of nightly backups in UTC is shown below. The **Local Time** 
 
 The **Estimated Duration** indicates the period during which backups are expected to be taken from apps in that region. Your app can be backed up at any time during this period; the exact period during which backups are taken can change due to factors at the data center that are outside Mendix's control.
 
+{{< expandable-table >}}
+
 | Region      | Replication Region | Start Time (UTC) | Local Time | Estimated Duration |
 | ----------- | ------------------ | ---------------- | ---------- | ------------------ |
-| Bahrain     | Mumbai             | 03:00            | 06:00      | 1 hour             |
 | Canada      | Canada West        | 07:00            | 02:00      | 1 hour             |
 | Cape Town   | Frankfurt          | 02:00            | 04:00      | 1 hour             |
 | Dublin¹     | Frankfurt          | 23:00            | 00:00      | 3 hours            |
@@ -53,7 +58,8 @@ The **Estimated Duration** indicates the period during which backups are expecte
 | Singapore   | Sydney             | 17:00            | 01:00      | 1 hour             |
 | Sydney      | Melbourne          | 07:00            | 17:00      | 1 hour             |
 | Tokyo       | Osaka              | 16:00            | 01:00      | 1 hour             |
-| UAE         | Mumbai             | 00:00            | 04:00      | 1 hour             |
+
+{{< /expandable-table >}}
 
 Nightly backups start once an app has been successfully deployed to and started in the environment.
 
@@ -92,6 +98,15 @@ You can upload archives containing the following:
 
 Uploading a backup creates a new backup item in your backup list. You can then restore the new backup item via the regular restore process (as described in [Restore Backup](#restore-backup), below). This ensures less downtime for your application.
 
+An uploaded archive can contain a database file, file documents, or both. The following limits apply to each archive:
+
+* A maximum total size of 250 GB for the database and file documents combined
+* A maximum size of 100 GB for the database file
+* A maximum size of 250 GB for file documents
+* A maximum of 800,000 files
+
+For example, you can upload an archive with a 100 GB database file and 150 GB of file documents, or an archive with no database file and 250 GB of file documents. In both cases, the archive can contain no more than 800,000 files.
+
 ### Download Backup {#download-backup}
 
 To download a backup, click **More Options** ({{% icon name="three-dots-menu-horizontal" %}}) > **Download** on the backup you want to download.
@@ -126,6 +141,8 @@ For more information, see the [Restoring a Backup](/developerportal/operate/rest
 
 You can view details of a backup by clicking **More Options** ({{% icon name="three-dots-menu-horizontal" %}}) and then **Details**. You will see the following details:
 
+{{< expandable-table >}}
+
 | Backup Details                      | Description                                                                                   |
 | :---------------------------------- | :-------------------------------------------------------------------------------------------- |
 | **Status**                          | The status of the backup (**Queued**, **Running**, **Failed**, or **Completed**)              |
@@ -136,6 +153,8 @@ You can view details of a backup by clicking **More Options** ({{% icon name="th
 | **Model version**                   | The version of the deployment package used during backup creation                             |
 | **Snapshot Size Uncompressed (MB)** | The size of database dump and files of the snapshot in MB                                     |
 | **Comment**                         | A comment added to the backup                                                                 |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/deployment/mendix-cloud-deploy/backups/backup-details.png" alt="Backup Details" max-width=60% class="no-border" >}}
 
@@ -149,19 +168,18 @@ Application data, including files and backups, is always replicated by default t
 
 Where possible, application data is replicated to a secondary region in the same political region. This is not possible in regions where there is only one region available in the political region, which has the following consequences:
 
-* Application data in the Bahrain region, including backups, is replicated to the Mumbai region
 * Application data in the Cape Town region, including backups, is replicated to the Frankfurt region
 * Application data in the Jakarta region, including backups, is replicated to the Singapore region
 * Application data in the São Paulo region, including backups, is replicated to the N. Virginia region
+* Application data in the London region, including backups, is replicated to the Frankfurt region
 * Application data in the Seoul region, including backups, is replicated to the Singapore region
 * Application data in the Singapore region, including backups, is replicated to the Sydney region
-* Application data in the UAE region, including backups, is replicated to the Mumbai region
 
 We will change the replication region for these regions if a new region is opened in the political region.
 
 ### Application Data Replication {#application-data-replication}
 
-If you have a Premium platform subscription, you can opt out of application data replication for your licensed applications on Mendix Cloud. In that case, application data of licensed apps will not be replicated to a secondary region for any of your applications. Changing the application data replication setting only affects licensed applications and environments that have not yet been provisioned. This setting does not apply to applications with a Basic plan.
+If you have a Premium platform subscription, you can opt out of application data replication for your licensed applications on Mendix Cloud. In that case, application data of licensed apps will not be replicated to a secondary region for any of your applications. Changing the application data replication setting only affects licensed applications and environments that have not yet been provisioned.
 
 ## Limitations
 

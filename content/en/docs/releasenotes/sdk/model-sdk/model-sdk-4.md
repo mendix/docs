@@ -4,6 +4,139 @@ url: /releasenotes/sdk/model-sdk-4/
 weight: 97
 ---
 
+## 4.118.0 {#4118}
+
+**Release date: November 20th, 2026**
+
+* We added support for Mendix [11.17.0](/releasenotes/studio-pro/11.17/).
+* We added support for Mendix Metamodel [11.17.0](/releasenotes/sdk/metamodel-11.17/).
+
+## 4.117.0 {#4117}
+
+**Release date: October 22nd, 2026**
+
+* We added support for Mendix [11.16.0](/releasenotes/studio-pro/11.16/).
+* We added support for Mendix Metamodel [11.16.0](/releasenotes/sdk/metamodel-11.16/).
+
+## 4.116.0 {#4116}
+
+**Release date: September 25th, 2026**
+
+* We added support for Mendix [11.15.0](/releasenotes/studio-pro/11.15/).
+* We added support for Mendix Metamodel [11.15.0](/releasenotes/sdk/metamodel-11.15/).
+
+## 4.115.0 {#4115}
+
+**Release date: August 20th, 2026**
+
+* We added support for Mendix [11.14.0](/releasenotes/studio-pro/11.14/).
+* We added support for Mendix Metamodel [11.14.0](/releasenotes/sdk/metamodel-11.14/).
+
+## 4.114.0 {#4114}
+
+**Release date: July 21st, 2026**
+
+* We added support for Mendix [11.13.0](/releasenotes/studio-pro/11.13/).
+* We added support for Mendix Metamodel [11.13.0](/releasenotes/sdk/metamodel-11.13/).
+
+## 4.113.0 {#4113}
+
+**Release date: June 26th, 2026**
+
+* We added support for Mendix [11.12.0](/releasenotes/studio-pro/11.12/).
+* We added support for Mendix Metamodel [11.12.0](/releasenotes/sdk/metamodel-11.12/).
+
+## 4.112.0 {#4112}
+
+**Release date: May 21st, 2026**
+
+* We added support for Mendix [11.11.0](/releasenotes/studio-pro/11.11/).
+* We added support for Mendix Metamodel [11.11.0](/releasenotes/sdk/metamodel-11.11/).
+
+## 4.111.0 {#4111}
+
+**Release date: April 24th, 2026**
+
+* We added support for Mendix [11.10.0](/releasenotes/studio-pro/11.10/).
+* We added support for Mendix Metamodel [11.10.0](/releasenotes/sdk/metamodel-11.10/).
+
+## 4.110.0 {#4110}
+
+**Release date: March 30th, 2026**
+
+* We added support for Mendix [11.9.0](/releasenotes/studio-pro/11.9/).
+* We added support for Mendix Metamodel [11.9.0](/releasenotes/sdk/metamodel-11.9/).
+
+## 4.109.0 {#4109}
+
+**Release date: February 17th, 2026**
+
+* We added support for Mendix [11.8.0](/releasenotes/studio-pro/11.8/).
+* We added support for Mendix Metamodel [11.8.0](/releasenotes/sdk/metamodel-11.8/).
+
+## 4.108.0 {#4108}
+
+**Release date: January 22nd, 2026**
+
+* We added support for Mendix [11.7.0](/releasenotes/studio-pro/11.7/).
+* We added support for Mendix Metamodel [11.7.0](/releasenotes/sdk/metamodel-11.7/).
+
+## 4.107.0 {#4107}
+
+**Release date: December 22nd, 2025**
+
+* We added support for Mendix [11.6.0](/releasenotes/studio-pro/11.6/).
+* We added support for Mendix Metamodel [11.6.0](/releasenotes/sdk/metamodel-11.6/).
+
+## 4.105.0 {#4105}
+
+**Release date: November 20th, 2025**
+
+* We added support for Mendix [11.5.0](/releasenotes/studio-pro/11.5/).
+* We added support for Mendix Metamodel [11.5.0](/releasenotes/sdk/metamodel-11.5/).
+
+## 4.104.0 {#4104}
+
+**Release date: October 24th, 2025**
+
+* We added support for Mendix [11.4.0](/releasenotes/studio-pro/11.4/).
+* We added support for Mendix Metamodel [11.4.0](/releasenotes/sdk/metamodel-11.4/).
+
+## 4.103.0 {#4103}
+
+**Release date: September 25th, 2025**
+
+* We added support for Mendix [11.3.0](/releasenotes/studio-pro/11.3/).
+* We added support for Mendix Metamodel [11.3.0](/releasenotes/sdk/metamodel-11.3/).
+
+## 4.102.0 {#4102}
+
+**Release date: August 19th, 2025**
+
+* We added support for Mendix [11.2.0](/releasenotes/studio-pro/11.2/).
+* We added support for Mendix Metamodel [11.2.0](/releasenotes/sdk/metamodel-11.2/).
+
+## 4.101.0 {#4101}
+
+**Release date: July 23rd, 2025**
+
+* We added support for Mendix [11.1.0](/releasenotes/studio-pro/11.1/).
+* We added support for Mendix Metamodel [11.1.0](/releasenotes/sdk/metamodel-11.1/).
+
+## 4.100.0 {#4100}
+
+**Release date: June 18th, 2025**
+
+* We added support for Mendix [11.0.0](/releasenotes/studio-pro/11.0/).
+* We added support for Mendix Metamodel [11.0.0](/releasenotes/sdk/metamodel-11.0/).
+
+## 4.99.0 {#499}
+
+**Release date: May 20th, 2025**
+
+* We added support for Mendix [11.0.0 Beta 2](/releasenotes/studio-pro/11.0/).
+* We added support for Mendix Metamodel 11.0.0 Beta 2.
+
 ## 4.98.0 {#498}
 
 **Release date: April 22nd, 2025**
@@ -15,7 +148,7 @@ weight: 97
 
 **Release date: March 18th, 2025**
 
-* We added support for Mendix [10.21.0](/releasenotes/studio-pro/10.21/) and [10.22.0](/releasenotes/studio-pro/10.22/).
+* We added support for Mendix [10.21.0](/releasenotes/studio-pro/10.21/), [10.22.0](/releasenotes/studio-pro/10.22/), [10.23.0](/releasenotes/studio-pro/10.23/) and [10.24.0](/releasenotes/studio-pro/10.24/).
 * We added support for Mendix Metamodel [10.21.0](/releasenotes/sdk/metamodel-10.21/).
 
 ## 4.96.0 {#496}
@@ -369,92 +502,92 @@ weight: 97
 
 **Release date: January 15, 2021**
 
-* We added support for Mendix [8.18.0](/releasenotes/studio-pro/8.18/).
-* We added support for Mendix Metamodel [8.18.0](/releasenotes/sdk/metamodel-8.18/).
+* We added support for Mendix 8.18.0.
+* We added support for Mendix Metamodel 8.18.0.
 
 ## 4.44.0 {#444}
 
 **Release date: November 23, 2020**
 
-* We added support for Mendix [8.16.0](/releasenotes/studio-pro/8.16/).
-* We added support for Mendix Metamodel [8.16.0](/releasenotes/sdk/metamodel-8.16/).
+* We added support for Mendix 8.16.0.
+* We added support for Mendix Metamodel 8.16.0.
 
 ## 4.42.0 {#442}
 
 **Release date: October 20, 2020**
 
-* We added support for Mendix [8.15.0](/releasenotes/studio-pro/8.15/).
-* We added support for Mendix Metamodel [8.15.0](/releasenotes/sdk/metamodel-8.15/).
+* We added support for Mendix 8.15.0.
+* We added support for Mendix Metamodel 8.15.0.
 
 ## 4.41.0 {#441}
 
 **Release date: September 21, 2020**
 
-* We added support for Mendix [8.14.0](/releasenotes/studio-pro/8.14/).
-* We added support for Mendix Metamodel [8.14.0](/releasenotes/sdk/metamodel-8.14/).
+* We added support for Mendix 8.14.0.
+* We added support for Mendix Metamodel 8.14.0.
 
 ## 4.38.0 {#438}
 
 **Release date: August 19, 2020**
 
-* We added support for Mendix [8.13.0](/releasenotes/studio-pro/8.13/).
-* We added support for Mendix Metamodel [8.13.0](/releasenotes/sdk/metamodel-8.13/).
+* We added support for Mendix 8.13.0.
+* We added support for Mendix Metamodel 8.13.0.
 
 ## 4.37.0 {#437}
 
 **Release date: July 21, 2020**
 
-* We added support for Mendix [8.12.0](/releasenotes/studio-pro/8.12/).
-* We added support for Mendix Metamodel [8.12.0](/releasenotes/sdk/metamodel-8.12/).
+* We added support for Mendix 8.12.0.
+* We added support for Mendix Metamodel 8.12.0.
 
 ## 4.36.0 {#436}
 
 **Release date: June 30, 2020**
 
-* We added support for Mendix [8.11.0](/releasenotes/studio-pro/8.11/).
-* We added support for Mendix Metamodel [8.11.0](/releasenotes/sdk/metamodel-8.11/).
+* We added support for Mendix 8.11.0.
+* We added support for Mendix Metamodel 8.11.0.
 
 ## 4.35.0 {#435}
 
 **Release date: May 26, 2020**
 
-* We added support for Mendix [8.10.0](/releasenotes/studio-pro/8.10/).
-* We added support for Mendix Metamodel [8.10.0](/releasenotes/sdk/metamodel-8.10/).
+* We added support for Mendix 8.10.0.
+* We added support for Mendix Metamodel 8.10.0.
 
 ## 4.32.0 {#432}
 
 **Release date: April 30, 2020**
 
-* We added support for Mendix [8.9.0](/releasenotes/studio-pro/8.9/).
-* We added support for Mendix Metamodel [8.9.0](/releasenotes/sdk/metamodel-8.9/).
+* We added support for Mendix 8.9.0.
+* We added support for Mendix Metamodel 8.9.0.
 
 ## 4.31.0 {#431}
 
 **Release date: March 27, 2020**
 
-* We added support for Mendix [8.8.0](/releasenotes/studio-pro/8.8/).
-* We added support for Mendix Metamodel [8.8.0](/releasenotes/sdk/metamodel-8.8/).
+* We added support for Mendix 8.8.0.
+* We added support for Mendix Metamodel 8.8.0.
 
 ## 4.30.0 {#430}
 
 **Release date: February 25, 2020**
 
-* We added support for Mendix [8.7.0](/releasenotes/studio-pro/8.7/).
-* We added support for Mendix Metamodel [8.7.0](/releasenotes/sdk/metamodel-8.7/).
+* We added support for Mendix 8.7.0.
+* We added support for Mendix Metamodel 8.7.0.
 
 ## 4.29.0 {#429}
 
 **Release date: January 29, 2020**
 
-* We added support for Mendix [8.6.0](/releasenotes/studio-pro/8.6/).
-* We added support for Mendix Metamodel [8.6.0](/releasenotes/sdk/metamodel-8.6/).
+* We added support for Mendix 8.6.0.
+* We added support for Mendix Metamodel 8.6.0.
 
 ## 4.28.0 {#428}
 
 **Release date: December 13, 2019**
 
-* We added support for Mendix [8.5.0](/releasenotes/studio-pro/8/).
-* We added support for Mendix Metamodel [8.5.0](/releasenotes/sdk/metamodel-8.5/).
+* We added support for Mendix 8.5.0.
+* We added support for Mendix Metamodel 8.5.0.
 
 ## 4.27.1 {#4271}
 
@@ -466,55 +599,55 @@ weight: 97
 
 **Release date: November 22, 2019**
 
-* We added support for Mendix [8.4.0](/releasenotes/studio-pro/8.4/).
-* We added support for Mendix Metamodel [8.4.0](/releasenotes/sdk/metamodel-8.4/).
+* We added support for Mendix 8.4.0.
+* We added support for Mendix Metamodel 8.4.0.
 
 ## 4.26.0 {#426}
 
 **Release date: October 25, 2019**
 
-* We added support for Mendix [8.3.0](/releasenotes/studio-pro/8.3/).
-* We added support for Mendix Metamodel [8.3.0](/releasenotes/sdk/metamodel-8.3/).
+* We added support for Mendix 8.3.0.
+* We added support for Mendix Metamodel 8.3.0.
 
 ## 4.25.0 {#425}
 
 **Release date: September 25, 2019**
 
-* We added support for Mendix [8.2.0](/releasenotes/studio-pro/8.2/).
-* We added support for Mendix Metamodel [8.2.0](/releasenotes/sdk/metamodel-8.2/).
+* We added support for Mendix 8.2.0.
+* We added support for Mendix Metamodel 8.2.0.
 
 ## 4.24.0 {#424}
 
 **Release date: August 29, 2019**
 
-* We added support for Mendix [8.1.0](/releasenotes/studio-pro/8.1/).
-* We added support for Mendix Metamodel [8.1.0](/releasenotes/sdk/metamodel-8.1/).
+* We added support for Mendix 8.1.0.
+* We added support for Mendix Metamodel 8.1.0.
 
 ## 4.23.0 {#423}
 
 **Release date: July 29, 2019**
 
-* We added support for Mendix [8.0.0 GA](/releasenotes/studio-pro/8.0/).
+* We added support for Mendix 8.0.0 GA.
 * We added transaction support, which brings the ability to manually `commit` / `rollback` changes.
 
 ## 4.22.0 {#422}
 
 **Release date: July 2, 2019**
 
-* We added support for Mendix [8.0.0 Beta 3](/releasenotes/studio-pro/8.0/).
+* We added support for Mendix 8.0.0 Beta 3.
 * We improved the performance of loading units.
 
 ## 4.21.0 {#421}
 
 **Release date: June 3, 2019**
 
-* We added support for Mendix [8.0.0 Beta 2](/releasenotes/studio-pro/8.0/).
+* We added support for Mendix 8.0.0 Beta 2.
 
 ## 4.20.0 {#420}
 
 **Release date: April 26, 2019**
 
-* We added support for Mendix [8.0.0 Beta 1](/releasenotes/studio-pro/8.0/).
+* We added support for Mendix 8.0.0 Beta 1.
 * We fixed the rename for by-name references that refer to the base class.
 
 ## 4.19.0 {#419}
@@ -548,6 +681,8 @@ weight: 97
 
 **Release date: October 31, 2018**
 
+{{< expandable-table >}}
+
 | Story | Impact | Description |
 |---|---|---|
 | MS-1144 | None | Upgraded to TypeScript 3.1. |
@@ -556,9 +691,13 @@ weight: 97
 | MS-1162 | None | Removed the `utils.serializeToJs(unit)` method, which has been replaced by `JavaScriptSerializer.serializeToJs(unit)`. |
 | MS-1172 | None | Added support for Mendix 7.20.0. |
 
+{{< /expandable-table >}}
+
 ## 4.15.0
 
 **Release date: October 3, 2018**
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -568,7 +707,11 @@ weight: 97
 | WMC-1409 | None | Added an `Edit-Lock-Id` header to `importModuleMpk`. |
 | MS-891 | None | Added retries. |
 
+{{< /expandable-table >}}
+
 ## 4.14.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -578,13 +721,21 @@ weight: 97
 | MS-1040 | None | Fixed an issue where units did not load when stopping receiving changes. |
 | MS-947 | None | Process unit creation and deletion when receiving changes. |
 
+{{< /expandable-table >}}
+
 ## 4.13.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
 | MS-1018 | None | We added support for Mendix 7.17. |
 
+{{< /expandable-table >}}
+
 ## 4.12.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -593,7 +744,11 @@ weight: 97
 | MS-937   | None | Upgraded TypeScript dependency to v2.9.1. |
 | MS-972   | None | Added support for Mendix 7.16.0. |
 
+{{< /expandable-table >}}
+
 ## 4.11.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -602,7 +757,11 @@ weight: 97
 | MS-886   | None | Removed the Lodash dependency from Model SDK. |
 | MS-911 | None | Added support for Desktop Modeler version 7.15.0. |
 
+{{< /expandable-table >}}
+
 ## 4.10.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -615,7 +774,11 @@ weight: 97
 | WMC-1165 | None | Expose `lockId` and `duration` for edit locks. |
 | WMC-1105 | None | Upgrade to MobX 4. |
 
+{{< /expandable-table >}}
+
 ## 4.9.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -623,7 +786,11 @@ weight: 97
 | MS-814 | None | Exported `ILockWorkingCopyResponse` in the Model SDK. |
 | MS-802 | None | Added a force option to allow users to set an edit lock with one API call. |
 
+{{< /expandable-table >}}
+
 ## 4.8.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -631,7 +798,11 @@ weight: 97
 | MS-726 | None | Added support for Desktop Modeler version 7.12.0. |
 | MS-708 | None | Upgraded to TypeScript version 2.7.1. |
 
+{{< /expandable-table >}}
+
 ## 4.7.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -639,7 +810,11 @@ weight: 97
 | MS-674 | Low | Added support for Modeler version 7.11.0. |
 | MS-464 | Medium | For models created in Mendix 7.11.0 and above, all the properties that used to refer to entities and attributes using a `string` value have been replaced by properties that use the newly introduced types `domainmodels.EntityRef` and `domainmodels.AttributeRef`. An example is property `pages.MemberWidget.attributePath`, which has been replaced by the new property `attributeRef` from 7.11.0 onwards. |
 
+{{< /expandable-table >}}
+
 ## 4.6.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -647,20 +822,32 @@ weight: 97
 | MS-621 | None | Fixed the error message from `element.containerAs*` when the container type is not correct. |
 | MS-628 | None | Introduced a new document type called `Nanoflow` and a new base class called `ServerSideMicroflow`, from which `Microflow` and `Rule` now both inherit. |
 
+{{< /expandable-table >}}
+
 ## 4.5.1
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
 | MS-461 | None | Made the `EntityType.entity` and `EnumerationType.enumeration` properties in the new DataType Metamodel public, so that they can be read without loading the model unit that contains the DataType instance. |
 
+{{< /expandable-table >}}
+
 ## 4.5.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |------|-----|---|
 | MS-461 | Medium | Defined the new Metamodel for DataType. From Mendix 7.9.0 onwards, the new properties of the DataType type should be used instead of the old properties of the String type. |
 | MS-328 | None | Defined the new Metamodel for microflow expressions (experimental). |
 
+{{< /expandable-table >}}
+
 ## 4.4.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |------|-----|---|
@@ -669,13 +856,21 @@ weight: 97
 | MS-477 | None | Experimental classes and properties are now marked as such in the TypeScript documentation. |
 | MS-519 | None | Added support for Modeler version 7.8.0. |
 
+{{< /expandable-table >}}
+
 ## 4.3.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |------|-----|---|
 | MS-471 | None | Added support for Modeler version 7.7.0. |
 
+{{< /expandable-table >}}
+
 ## 4.2.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |------|-----|---|
@@ -683,6 +878,8 @@ weight: 97
 | MS-377 | Medium | Added optional `locktype` parameter to the lockWorkingCopy method. |
 | MS-359 | None | Added support for Modeler version 7.6.0. |
 | MS-352 | Low | Fixed the initialization of default values. |
+
+{{< /expandable-table >}}
 
 The code snippet below is an example of what was broken in **MS-352**. The default value of `layoutCall` should be `null`, but it used to be (incorrectly) set to a new instance of `LayoutCall`. This is no longer the case, and it can be fixed by initializing `layout.layoutCall` to a new `LayoutCall` instance before assigning the `layout` property.
 
@@ -694,6 +891,8 @@ layout.layoutCall.layout = this.masterLayout;
 
 ## 4.1.0
 
+{{< expandable-table >}}
+
 | Story | Impact | Description |
 |---|---|---|
 | MS-287 | Low | From now on, we disallow deleting detached elements. Either delete the element directly, or re-attach it before deleting it. |
@@ -702,7 +901,11 @@ layout.layoutCall.layout = this.masterLayout;
 | MS-216 | None | We removed the `getEditorData` internal API. |
 | MS-296 | None | We added support for Modeler versions 7.4.0 and 7.5.0. |
 
+{{< /expandable-table >}}
+
 ## 4.0.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -732,3 +935,5 @@ layout.layoutCall.layout = this.masterLayout;
 | 1052744 | None | Assigning a false value such as `undefined` to a property now results in the property value actually becoming `null` instead. |
 | 1026781 | None | We replaced Restler with Request. |
 | 1126173 | None | Added support for Modeler version 7.3.0. |
+
+{{< /expandable-table >}}

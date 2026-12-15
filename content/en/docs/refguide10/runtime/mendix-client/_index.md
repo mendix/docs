@@ -12,7 +12,7 @@ The Mendix Client runs on the end-user's device and serves as the interface betw
 The above description of the Mendix Client is based on using the Runtime Server of an app running in the cloud. You can also run Mendix locally for testing, which works in a conceptually similar way.
 
 {{% alert color="info" %}}
-In Studio Pro versions 10.7.0 and above, there is an alternative version of the Mendix Client written in React. This is currently a [beta](/releasenotes/beta-features/). You can enable this React client in [App Settings](/refguide10/app-settings/#react-client).
+In Studio Pro versions 10.7.0 and above, there is an alternative version of the Mendix Client written in React. This React client was released into [beta](/releasenotes/release-status/) in Mendix 10.7. As of Mendix 10.18, it is in GA. 
 
 The React client replaces [Dojo](https://dojotoolkit.org/) with [React](https://react.dev/) for the view layer. This means that widgets based on Dojo will no longer work. You will get consistency errors if your app contains Dojo widgets, or you can choose **Migration mode** which will allow you to build your app but will replace incompatible widgets with a placeholder.
 
@@ -237,7 +237,7 @@ The React client dynamically loads these chunks when needed for optimal performa
 
 When the app is deployed, the static resources are placed in a separate structure. This includes the following:
 
-* *index.html* – the initial HTML page which is loaded when the end-user starts the Mendix Client — this contains the client configuration and other static non-Mendix content (for example if Google analytics is added to the app).
+* *index.html* – the initial HTML page which is loaded when the end-user starts the Mendix Client—this contains the client configuration and other static non-Mendix content (for example if Google analytics is added to the app).
 * App styling/Atlas – the app-specific CSS styling and static visual elements which define how a page is displayed.
 * Widgets – both native and web core widgets which are used by this app.
 * The Dojo client has the following resources:
@@ -250,6 +250,8 @@ When the app is deployed, the static resources are placed in a separate structur
 #### Cookies{#cookies}
 
 When the Mendix client is running, it sets a number of technical cookies to record information about the session. These can include:
+
+{{< expandable-table >}}
 
 | Name  | Source | Purpose | Path | Duration | HttpOnly | 
 | --- | --- | --- | --- | --- | --- |
@@ -265,6 +267,8 @@ When the Mendix client is running, it sets a number of technical cookies to reco
 | **useAuthToken** | Runtime | Lets the runtime know whether to generate an authtoken or not—*introduced for apps created in Mendix version 10.9.0 and above* | `/` | until the end-user closes their browser (session cookie) |  `true` | 
 | **authtoken** | Runtime | Used to hold the authentication token—*introduced for apps created in Mendix version 10.9.0 and above* | `/` | until the authentication token expires |  `true` | 
 | **clear_cache** | Runtime | Instructs the client to clear the cached session data whenever a new end-user signs in to an offline application. If the client is not directly used for the sign-in functionality, you can use the newly added Java API, [addSessionCookies](https://apidocs.rnd.mendix.com/10/runtime/com/mendix/m2ee/api/IMxRuntimeResponse.html#addSessionCookies), which sets all necessary cookies related to the session.—*introduced for apps created in Mendix version 10.13.0 and above* | `/` | until client starts or end-user closes their browser | `false`³ | 
+
+{{< /expandable-table >}}
 
 ¹*Offline sessions* are sessions created for users using an offline or native mobile [navigation profile](/refguide10/navigation/#profiles).
 

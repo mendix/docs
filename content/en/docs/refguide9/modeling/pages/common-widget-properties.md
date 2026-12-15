@@ -75,10 +75,6 @@ The dynamic classes property allows you to specify one or more cascading stylesh
 
 {{< figure src="/attachments/refguide9/modeling/pages/common-widget-properties/dynamic-classes.png" class="no-border" >}}
 
-{{% alert color="info" %}}
-The dynamic classes property was introduced in Mendix Studio Pro 8.14.
-{{% /alert %}}
-
 You can see which widgets in a page have styling applied via the style or class property by clicking the **Show styles** button.
 
 ### Documentation{#documentation}
@@ -146,12 +142,16 @@ The attribute can be of one of the following [data types](/refguide9/data-types/
 
 The editable property indicates whether the end-user will be able to change the value displayed by the widget. The possible values are:
 
+{{< expandable-table >}}
+
 | Value       | Description                                                  |
 | ----------- | ------------------------------------------------------------ |
 | Default     | The value is editable if security allows it such as if the user that is signed in has write access to the selected attribute (default value for widgets outside a snippet). |
 | Inherited from snippet call | Set to **Default** or **Never** by the containing data container of the snippet call (default value for widgets inside a snippet). |
 | Never       | The value is never editable.                                 |
 | Conditionally | The value is editable if the specified condition holds (see below). |
+
+{{< /expandable-table >}}
 
 ### Condition
 
@@ -177,6 +177,8 @@ As the expression is evaluated in the browser, we advise against using "secret" 
 
 This property determines how the widget is rendered if it is read-only. 
 
+{{< expandable-table >}}
+
 | Value                       | Description |
 |-----------------------------|-------------|
 | Based on data view          | Set to `Control` or `Text` by the containing data container. *(Default value for widgets inside a data container)*
@@ -184,6 +186,8 @@ This property determines how the widget is rendered if it is read-only.
 | Inherited from snippet call | Set to `Control` or `Text` by the containing data container of the snippet call, or `Text` when the snippet call is not enclosed by a data container. *(Default value for widgets outside a data container inside a snippet)*
 | Control                     | Widget is displayed but disabled so the value cannot be modified.
 | Text                        | Widget is replaced by a textual representation of the value.
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}Read-only style is not supported on native mobile pages.{{% /alert %}}
 
@@ -245,6 +249,8 @@ Default: *Fixed*
 
 **Examples**
 
+{{< expandable-table >}}
+
 | Value    | Fixed (2)  | Fixed (4)    | Auto     |
 | -------- | ---------- | ------------ | -------- |
 | 19.0     | 19.00      | 19.0000      | 19       |
@@ -252,6 +258,8 @@ Default: *Fixed*
 | 19.9944  | 19.99¹ | 19.9944      | 19.9944  |
 | 19.9999  | 20.00¹ | 19.9999      | 19.9999  |
 | 19.99999 | 20.00¹ | 20.0000¹ | 19.99999 |
+
+{{< /expandable-table >}}
 
 <small>¹ The value is rounded to the nearest decimal with the defined number of decimal places.</small>
 
@@ -307,8 +315,8 @@ The possible values of a predefined validation are the following:
 * **Required** – can be used for attributes of *all* data types
 * **E-mail** – applies to *String* attributes
 * **Positive number** – applies to *Decimal*, *Integer*, and *Long* attributes
-* **Date in the future** – applies to *Date and time* attributes — compares the date *and time* to `[%CurrentDateTime%]`
-* **Date in the past** – applies to *Date and time* attributes — compares the date *and time* to `[%CurrentDateTime%]`
+* **Date in the future** – applies to *Date and time* attributes—compares the date *and time* to `[%CurrentDateTime%]`
+* **Date in the past** – applies to *Date and time* attributes—compares the date *and time* to `[%CurrentDateTime%]`
 
 #### Custom Validation{#custom-validation}
 
@@ -375,8 +383,12 @@ Note that the expression is evaluated in the browser, and hence, we advise again
 
 The widget can be made visible to a specific of the user roles available in your application. When activated, this setting will render the widget invisible to all users that are not linked to one of the selected user roles.
 
+{{< expandable-table >}}
+
 | Value             | Description                                                  |
 | ----------------- | ------------------------------------------------------------ |
 | Applicable roles  | The widget is visible if access rules allow it (for example if the user that is signed in has a role for which the target is set to be visible/accessible). |
 | All roles         | The widget is always visible. |
 | Selected roles    | This setting will render the widget as invisible to all users that are not linked to one of the selected user roles. |
+
+{{< /expandable-table >}}

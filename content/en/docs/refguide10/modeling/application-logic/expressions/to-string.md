@@ -8,7 +8,7 @@ weight: 130
 
 Basic functions to convert values of various data types to string.
 
-## toString
+## `toString`
 
 Converts the specified value to a string representation.
 
@@ -18,9 +18,13 @@ If you need full control over the output format, consider using the data type sp
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                         | Type                                                         |
 | --------------------------------------------- | ------------------------------------------------------------ |
 | A value that should be converted to a string. | Integer/Long, Decimal, Date and time, Boolean and Enumeration.<br />In case of enumeration, the expression returns the key of the enumeration value, not the caption. More information, see [Enumerations in expressions](/refguide10/enumerations-in-expressions/). |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 If you pass an empty object or attribute to this function, the output will be an empty string.

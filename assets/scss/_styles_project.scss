@@ -24,15 +24,16 @@
     display: flex; // Nested flexbox container
 }
 
+.alert-text {
+    flex: 1;
+    min-width: 0;
+}
+
 .alert-svg { // Format alert icons
     height:1.3rem;
     width:1.3rem;
     flex-shrink: 0; // Prevent icon from shrinking when text wraps
     margin-right:12px;
-}
-
-.alert.has-line-breaks { // Reduce bottom padding of .alert when alert text has line breaks (class added in alerts.html)
-    padding-bottom: 0px;
 }
 
 // Anchor icon styling for anchor.js
@@ -88,7 +89,7 @@
     max-width: 90%;  // NK - fixed width of all content to 90%
 
     p, li, td {
-        font-weight: $font-weight-body-text;
+        font-weight: $td-font-weight-body-text;
     }
 
     // NK - custom additions for margin styling in lists
@@ -210,6 +211,12 @@ html {
     position: absolute; // NK - custom edit
 }
 
+// Olu - Keep Mx-dock dropdowns above page content
+#mx-dock-header {
+    position: relative;
+    z-index: $zindex-fixed;
+}
+
 .td-main main {
     padding-top: 4rem;  // DB - Moved out of breakpoint
         @include media-breakpoint-up(md) {
@@ -257,7 +264,7 @@ div.date-format{
 
 // DB – Add borders around images
 main img {
-    border-color: #d7d7d7;
+    border-color: $gray-400;
     border-width: 1px;
     border-style: solid;
 }
@@ -339,6 +346,11 @@ img {
         // Hugo's ToC is a mouthful, this can be used to style the top level h2 entries.
         > ul > li > ul > li > a {}
 
+        // Override Docsy 0.15+ which makes ToC bold by default
+        > ul > li > :not(ul) {
+            font-weight: $font-weight-normal;
+        }
+
         a {
             // NK - styling for ToC
             color: $gray-800;
@@ -346,9 +358,11 @@ img {
             padding-bottom: .25rem;
             padding-top: .25rem;
 
-            &:hover {
+            &:hover,
+            &:focus {
                 color: $link-hover-color;
                 text-decoration: underline;
+                background-color: transparent; // Override Docsy 0.15+ hover background
             }
         }
 
@@ -409,6 +423,7 @@ img {
 
 .td-sidebar {
     @include media-breakpoint-up(md) {
+        margin-top: 0; // Olu - removed docsy margin to align sidebar to top of page
         padding-top: 5.25rem; // DB – aligns with .td-main main padding-top
         background-color: $td-sidebar-bg-color;
         padding-right: 1rem;
@@ -463,6 +478,28 @@ img {
       border: calc(#{$table-border-width} * 2) solid $table-border-color; // NK - added borders to tables
     }
   }
+
+    /* Olu - Position the mobile close button and remove extra top spacing so content aligns */
+    #td-sidebar-menu > .d-flex.d-md-none {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        z-index: 1060;
+    }
+
+    #td-sidebar-menu {
+        padding-top: 0;
+    }
+
+    #td-sidebar-menu .td-sidebar__search {
+        margin-top: 0; /* ensure search sits at top level */
+        padding-top: 0;
+    }
+
+    #td-sidebar-menu nav.td-sidebar-nav {
+        margin-top: 0;
+        padding-top: 0.25rem;
+    }
 
   // Responsive tables
   //
@@ -607,4 +644,204 @@ img.ToC-icon{
     &:hover {
         background-color: $gray-light;
     };
+}
+
+// Olu - Mobile sidebar open/close behaviour (apply to small and medium screens)
+@include media-breakpoint-down(md) {
+    body.td-sidebar-open {
+        overflow: hidden;
+    }
+
+    .td-sidebar {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 80%;
+        max-width: 340px;
+        z-index: 1055;
+        background-color: $td-sidebar-bg-color;
+        transform: translateX(-100%);
+        transition: transform .25s ease-in-out;
+        box-shadow: 0 0 0.5rem rgba(0,0,0,0.2);
+    }
+
+    body.td-sidebar-open .td-sidebar {
+        transform: translateX(0);
+    }
+
+    .td-sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        background: rgba(0,0,0,0.45);
+    }
+
+    body.td-sidebar-open .td-sidebar-overlay {
+        display: block;
+    }
+
+    /* adjustment for the close button in the sidebar */
+    #td-mobile-sidebar-close {
+        font-size: 1.1rem;
+    }
+
+    // Ensure the scrolling container inside the off-canvas sidebar fills more of the viewport
+    .td-sidebar__inner {
+        height: calc(100vh - 1.5rem) !important;
+        overflow-y: auto;
+        padding-top: 1.25rem;
+    }
+}
+
+// Expandable table modal
+
+.expandable-table-wrap {
+    margin-bottom: $spacer;
+
+    .expandable-table-toolbar {
+        display: flex;
+        justify-content: flex-start;
+        margin-bottom: 0.25rem;
+    }
+
+    .expandable-table-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.75rem;
+        padding: 0.2rem 0.5rem;
+        border: 1px solid $gray-border;
+        color: $link-color;
+        background: transparent;
+        border-radius: 4px;
+        white-space: nowrap;
+
+        &:hover {
+            background: $gray-100;
+            border-color: $link-color;
+        }
+
+        &:focus {
+            outline: 2px solid $link-color;
+            outline-offset: 2px;
+        }
+    }
+
+    .expandable-table-inner {
+        overflow-x: auto;
+
+        // Docsy makes tables display:block with overflow:auto; keep the wrapper as the only scroll container
+        table {
+            display: table;
+            overflow: visible;
+            width: auto;
+            min-width: 100%;
+        }
+    }
+}
+
+.expandable-table-inner[tabindex],
+.expandable-table-body[tabindex] {
+    &:focus-visible {
+        outline: 2px solid $link-color;
+        outline-offset: 2px;
+    }
+}
+
+body.expandable-table-open {
+    overflow: hidden;
+}
+
+.expandable-table-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &[hidden] { display: none; }
+
+    .expandable-table-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    .expandable-table-dialog {
+        position: relative;
+        z-index: 1;
+        width: 90%;
+        max-width: 1100px;
+        max-height: 85vh;
+        background: white;
+        border-radius: 6px;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .expandable-table-header {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid $gray-border;
+        background: $gray-100;
+        display: grid;
+        grid-template-columns: 1fr minmax(0, auto) 1fr;
+        align-items: center;
+        gap: 1rem;
+
+        .expandable-table-title {
+            grid-column: 2;
+            grid-row: 1;
+            text-align: center;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .expandable-table-close {
+            grid-column: 1;
+            grid-row: 1;
+            justify-self: start;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.875rem;
+
+            &:focus {
+                outline: 2px solid $link-color;
+                outline-offset: 2px;
+            }
+        }
+    }
+
+    .expandable-table-body {
+        overflow: auto;
+        padding: 1.25rem;
+
+        .expandable-table-inner {
+            border: none;
+            border-radius: 0;
+            overflow: visible;
+            display: flex;
+        }
+
+        // Auto margins center small tables in the flex container; shrinking lets wide tables wrap their text to fit the dialog
+        // The modal is outside .expandable-table-wrap, so reset Docsy's display:block/overflow:auto here too; the modal body must be the only (focusable) scroll container
+        .expandable-table-inner table { display: table; overflow: visible; flex: 0 1 auto; width: auto; max-width: 100%; margin: 0 auto !important; }
+        .expandable-table-inner th,
+        .expandable-table-inner td { white-space: normal; overflow-wrap: break-word; }
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .expandable-table-modal .expandable-table-dialog {
+        width: 95%;
+        max-height: 90vh;
+    }
 }

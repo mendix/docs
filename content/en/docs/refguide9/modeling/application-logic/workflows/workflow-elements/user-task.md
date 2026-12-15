@@ -70,7 +70,12 @@ To add a parameter to the **Task name** or the **Task description**, do the foll
 
     {{< figure src="/attachments/refguide9/modeling/application-logic/workflows/workflow-elements/user-task/parameter-example.jpg" alt="Parameter Example" class="no-border" >}}
 
-    {{% alert color="info" %}}Make sure that the attribute you use in the expression is of the string type.{{% /alert %}}
+   {{% alert color="info" %}}
+   Make sure that the attribute you use in the expression is of the **String** type. If your attribute is of a different data type, you must convert it using a build-in function:
+   
+   * For **Date and time** attributes, use the `formatDateTime()` function to define the desired display format.
+   * For all other types (such as **Integer**, **Decimal**, or **Boolean**), use the `toString()` function.
+   {{% /alert %}}
 
 4. In the **Template** setting, write the text you would like to display and type **Index** of the parameter you would like to include. For example, you can add a template for the **Task description** specifying the name of the workflow and what the workflow due date is :
 
@@ -91,11 +96,15 @@ In addition to adding new parameters, you can perform the following actions on p
 
 The **Due date** section properties are described in the table below:
 
+{{< expandable-table >}}
+
 | Property   | Description                                                                                                                                                                                                                                                           |
 |------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | None       | No due date is set.                                                                                                                                                                                                                                                   |
 | Duration   | You can set the deadline for the user task with the **Due In** option, which indicates the number of hours, days, or weeks the task is due in. Possible values of the property are the following ones:<br /><ul><li>Hour(s)</li><li>Day(s)</li><li>Week(s)</li> </ul> |
 | Expression | You can set a due date for the user task writing an expression. For example, to set a due date to tomorrow, you can use `addDays([%CurrentDateTime%], 1)`.                                                                                                            |
+
+{{< /expandable-table >}}
 
 ### Events Section {#events}
 
@@ -123,10 +132,14 @@ If you generate the page using the templates in the **Workflows Commons** module
 
 Possible options of this property are described in the table below:
 
+{{< expandable-table >}}
+
 | Option    | Description                                                  |
 | --------- | ------------------------------------------------------------ |
 | XPath     | Allows you to filter users who should be assigned the user task. For example, you can assign a certain task only to users with the Manager user role. You can use attributes of the **User Entity** set in [App Settings](/refguide9/app-settings/#workflows). |
 | Microflow | Allows you to assign the user task to certain users. Using microflow you can check, for example, which users have the right to approve user tasks and are currently not on vacation and assign the task only to users who passed the check.<br />The return type of the microflow should be the **User Entity** set in [App Settings](/refguide9/app-settings/#workflows). |
+
+{{< /expandable-table >}}
 
 In case **User Assigment** (using an XPath or a microflow) results in an empty list of users (0 users), the workflow fails. For more information on how to handle this kind of issues, see the [Operation](/refguide9/change-workflow-state/#operation) section in *Change Workflow State*.
 

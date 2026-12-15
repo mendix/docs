@@ -9,11 +9,13 @@ weight: 35
 
 The **Run** menu allows you to deploy and monitor your app:
 
-{{< figure src="/attachments/refguide10/modeling/menus/run-menu/run-menu.png" alt="Run Menu" class="no-border" width="400" >}}
+{{< figure src="/attachments/refguide10/modeling/menus/run-menu/run-menu.png" alt="Run Menu" width="300" >}}
 
 ## Menu Items Overview 
 
 The **Run** menu items are described in the table below:
+
+{{< expandable-table >}}
 
 | Menu Item | Description | Shortcut Key |
 | --- | --- | --- |
@@ -29,6 +31,8 @@ The **Run** menu items are described in the table below:
 | **Tablet Web** | Shows the tablet mobile client for the currently running app in the browser. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F9</kbd> |
 | **Phone Web** | Shows the mobile client for the currently running app in the browser. | <kbd>Ctrl</kbd> + <kbd>F9</kbd> |
 | **View on your device** | Provides a link to allow you to view the app. | |
+
+{{< /expandable-table >}}
 
 ## Read More
 

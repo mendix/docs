@@ -5,7 +5,19 @@ weight: 70
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
 ---
 
-{{% alert color="warning" %}}The **reference selector** widget is not supported by React. To upgrade it to a React-compliant widget, see the Mendix React Client's [Migration Guide](/refguide/mendix-client/react/#migration-guide).{{% /alert %}}
+{{% alert color="warning" %}}
+The **reference selector** widget is a Dojo widget.
+
+This widget is not supported on native mobile pages.
+
+This widget is not supported in the [React client](/refguide/mendix-client/react/).
+
+To upgrade it to the recommended React-compliant widget ([Combo Box](/appstore/widgets/combobox/)), see the Mendix React Client's [Migration Guide](/refguide/mendix-client/react/#reference-selectors-drop-down).
+
+If you [switch to the React client](/refguide/runtime-tab/#react-client), the widget will not appear in the **Toolbox**.
+
+The Dojo client is deprecated and will be removed in Mendix 12. It continues receiving security and stability updates until the end of support of Mendix 11.24.
+{{% /alert %}}
 
 ## Introduction
 
@@ -59,10 +71,14 @@ Styling:
 
 The reference selector allows the end-user to select objects by using either a drop-down menu or a pop-up page. If you choose to use a page, the drop-down functionality will be replaced with a button to the right of the widget that will open a page selection pop-up window.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | **Drop-down** *(default)* | Select the reference using a drop-down menu. |
 | **Page** | Select the reference using a pop-up page. |
+
+{{< /expandable-table >}}
 
 * The advantage of selecting using a [Drop-down](#drop-down) is that it is very efficient – the end-user can make a selection with fewer keystrokes, as all the information is on the same page
 * The advantage of selecting using a [Page](#page) is that the end-user can search the objects, and more information about each object can be displayed – if there are a lot of objects to select from (for example, more than 20), it is recommended that selecting is done using a page

@@ -8,7 +8,7 @@ weight: 20
 
 This document describes the arithmetic operators which are supported in expressions. These all work on numeric data types (Integer/Long and Decimal).
 
-## Multiplication (*) {#multiplication}
+## Multiplication (`*`) {#multiplication}
 
 Multiplies two numbers.
 
@@ -16,10 +16,14 @@ Multiplies two numbers.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value         | Type                  |
 | ------------- | --------------------- |
 | First number  | Integer/Long, Decimal |
 | Second number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 
@@ -41,7 +45,7 @@ The output is:
 6
 ```
 
-## Division (div or :) {#division}
+## Division (`div` or `:`) {#division}
 
 Divides two numbers. You can use either the `div` or colon ( `:` ) syntax, as can be seen below in the examples. The colon ( `:` ) syntax is inspired by the divide symbol `÷`. We cannot use the more conventional slash ( / ) syntax because that would conflict with the slash which is used for separating objects and members.
 
@@ -49,10 +53,14 @@ Divides two numbers. You can use either the `div` or colon ( `:` ) syntax, as ca
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value         | Type                  |
 | ------------- | --------------------- |
 | First number  | Integer/Long, Decimal |
 | Second number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 
@@ -128,7 +136,7 @@ The result of a division is only an approximation if it has an infinite decimal 
 
 Therefore, it is recommended to do division operations last.
 
-## Modulo (mod) {#modulo}
+## Modulo (`mod`) {#modulo}
 
 Calculates the remainder of the division of one number by another. In other words, `m` modulo `n` corresponds to: `m = p + k*n`, where `p` is the result of the operation `m` modulo `n`.
 
@@ -136,10 +144,14 @@ Calculates the remainder of the division of one number by another. In other word
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value         | Type                  |
 | ------------- | --------------------- |
 | First number  | Integer/Long, Decimal |
 | Second number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 
@@ -161,7 +173,7 @@ the output is:
 3
 ```
 
-## Addition (+) {#addition}
+## Addition (`+`) {#addition}
 
 Adds two numbers.
 
@@ -171,10 +183,14 @@ For the use of the addition symbol for string concatenation, see [String functio
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value         | Type                  |
 | ------------- | --------------------- |
 | First number  | Integer/Long, Decimal |
 | Second number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 
@@ -196,7 +212,7 @@ the output is:
 1
 ```
 
-## Subtraction (-) {#subtraction}
+## Subtraction (`-`) {#subtraction}
 
 Subtracts the second input from the first.
 
@@ -204,10 +220,14 @@ Subtracts the second input from the first.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value         | Type                  |
 | ------------- | --------------------- |
 | First number  | Integer/Long, Decimal |
 | Second number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 

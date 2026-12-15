@@ -12,6 +12,18 @@ aliases:
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
 ---
 
+{{% alert color="warning" %}}
+The **search bar** widget is a Dojo widget.
+
+This widget is not supported on native mobile pages. Mendix recommends that you use the [Gallery](/appstore/modules/gallery/) or [List View](/refguide/list-view/) instead to display data. See the Mendix React Client's [Migration Guide](/refguide/mendix-client/react/#data-grid).
+
+This widget is not supported in the [React client](/refguide/mendix-client/react/). To upgrade it to the recommended React widget ([Data Grid 2](/appstore/modules/data-grid-2/)), see the Mendix React Client's [Migration Guide](/refguide/mendix-client/react/#data-grid).
+
+If you [switch to the React client](/refguide/runtime-tab/#react-client), the widget will not appear in the **Toolbox**.
+
+The Dojo client is deprecated and will be removed in Mendix 12. It continues receiving security and stability updates until the end of support of Mendix 11.24.
+{{% /alert %}}
+
 ## Introduction
 
 The search bar contains search fields that allow the end-user to quickly find the information they need in a [data grid](/refguide/data-grid/) or [template grid](/refguide/template-grid/).
@@ -96,6 +108,8 @@ This property is available for **Comparison** and **Drop-down** search fields.
 
 The value entered by the end user (or the default value in the case of hidden and read-only search fields) is compared to the value of the attribute of each of the objects in the grid. If the match succeeds, the object will be part of the search result. There are different ways in which the attribute value and the entered value can be compared. In the third column below you see the type of search field for which the comparison operator is allowed.
 
+{{< expandable-table >}}
+
 | Value            | Description                                                  | Search Field Types                      | Date Input Query          |
 | ---------------- | ------------------------------------------------------------ | --------------------------------------- | ------------------------- |
 | Contains         | Does the attribute value contain the entered value?          | Text (attribute must be of type String) |                           |
@@ -107,6 +121,8 @@ The value entered by the end user (or the default value in the case of hidden an
 | Smaller or equal | Is the attribute value smaller than or equal to the entered value? | Text, Date                        | < date + 1 day             |
 | Smaller          | Is the attribute value smaller than the entered value?       | Text, Date                              | < date                    |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 
 For **Drop-down** search fields: there is no limit on the number of drop-down selection options, thus a selected attribute can have an unlimited amount of unique values. However, having thousands of options which must be retrieved from the server will slow page loading considerably on older browsers. Initially hiding the search bar which contains the drop-down search field can improve page loading performance on first load. 
@@ -117,11 +133,15 @@ For **Drop-down** search fields: there is no limit on the number of drop-down se
 
 It is possible to search on date attributes using equality. What happens with the time component belonging to the date is dependent on the default value of the comparison search field.
 
+{{< expandable-table >}}
+
 | Default value         | Search query                                                 |      | Result example (input: August 4, 2100)                       |
 | --------------------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | None                  | Search field is empty. Represents a 24 hour date range starting at midnight of the specified date. |      | Search between August 4, 0:00 - August 5, 0:00               |
 | [%CurrentDateTime%]   | Search field shows the current date. Represents a 24 hour date range starting at the *current time*. |      | Search between August 4, <current time> and August 5, <current time> |
 | [%BeginOfCurrentDay%] | Search field shows the current date. Represents a 24 hour date range starting at midnight of the specified date. |      | Search between August 4, 0:00 - August 5, 0:00               |
+
+{{< /expandable-table >}}
 
 ### Allow Multi-Select
 

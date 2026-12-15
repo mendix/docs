@@ -14,7 +14,7 @@ Advanced features in mobile apps often require permission from users. Apps need 
 * Complete the [Prerequisites](/refguide10/mobile/getting-started-with-mobile/prerequisites/) of your app per its type
 * Install Mendix Studio Pro to use the Native Mobile App Builder and the latest Nanoflow Commons module.
 * Confirm your [Native Mobile Resources](/appstore/modules/native-mobile-resources/) module is up to date.
-* Confirm you are using the latest version of the [Make It Native 10 app](/releasenotes/mobile/make-it-native-parent/).
+* Confirm you are using the latest version of the [Make It Native app](/releasenotes/mobile/make-it-native-parent/).
 
 ## Using a Generic Permission Action
 
@@ -32,6 +32,8 @@ Keep in mind that the permission names are different for each platform. For exam
 
 This action returns the status of the permission after the action, and it is of type `NanoflowCommons.Enum_PermissionStatus`. The statuses are as follows:
 
+{{< expandable-table >}}
+
 |Permission status|Notes|
 |-----------------|-----|
 |`NanoflowCommons.Enum_PermissionStatus.granted`| The permission is granted after requesting it from the user, or it was already granted previously. |
@@ -39,6 +41,8 @@ This action returns the status of the permission after the action, and it is of 
 |`NanoflowCommons.Enum_PermissionStatus.denied`| The permission is denied but can still be requested. |
 |`NanoflowCommons.Enum_PermissionStatus.blocked`| The permission is blocked. The user must open the app settings themselves and grant permission from there. |
 |`NanoflowCommons.Enum_PermissionStatus.limited`| The permission is granted but with limitations. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 When the permission is blocked, if a user requests it a pop-up window will ask them to open their settings to grant the permission. Furthermore, the Mendix developer will receive a **blocked** status.

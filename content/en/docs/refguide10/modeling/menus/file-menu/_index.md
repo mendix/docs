@@ -9,11 +9,13 @@ weight: 5
 
 The **File** menu allows you to manage documents and apps, for example, to create a new app or save changes:
 
-{{< figure src="/attachments/refguide10/modeling/menus/file-menu/file-menu.png" alt="File Menu" class="no-border" width="300" >}}
+{{< figure src="/attachments/refguide10/modeling/menus/file-menu/file-menu.png" alt="File Menu" width="400" >}}
 
 ## Menu Items Overview {#overview}
 
 The **File** menu items are described in the table below:
+
+{{< expandable-table >}}
 
 | Menu Item                  | Description                                                  | Shortcut Key                                      |
 | -------------------------- | ------------------------------------------------------------ | ------------------------------------------------- |
@@ -31,6 +33,8 @@ The **File** menu items are described in the table below:
 | **Export App Package** | Exports the current app to a package (*.mpk*) file. This is useful for example when you want to give someone the entire app, or when you need to provide a test app when submitting a ticket. For more information, see [Export App Package](/refguide10/export-app-package-dialog/). |                                                   |
 | **Import App Package** | Imports a package that was created with the **Export App Package** menu item. For more information, see [Import App Package](/refguide10/import-app-package-dialog/). |                                                   |
 | **Exit**                   | Closes Studio Pro                                            |                                                   |
+
+{{< /expandable-table >}}
 
 ## Read More
 

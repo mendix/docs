@@ -6,13 +6,13 @@ description: "Describes generating documents from a microflow. "
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
 ---
 
-{{% alert color="info" %}}
-This activity can only be used in microflows.
+{{% alert color="warning" %}}
+**Document generation** using Document Templates was deprecated in 11.0.0 Please see the documentation of [Document Templates](/refguide/document-templates/) for alternatives.
 {{% /alert %}}
 
 ## Introduction
 
-The **Generate document** activity is used to write a document to a file, based on a [document template](/refguide/document-templates/). 
+The **Generate document** microflow activity is used to write a document to a file, based on a [document template](/refguide/document-templates/). 
 
 For more information on which types of documents can be created, see [Document Type](#document-type).
 
@@ -43,15 +43,21 @@ The name of the file document that will contain the generated document. It shoul
 
 The language in which the titles and labels of the document should appear is described in the table below:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | Current user *(default)*  | Use the language of the current user. |
 | Project default | Use the default language that is specified in the [App Settings](/refguide/app-settings/). |
 | Variable | Use the language stored in the selected object, which must be of type *System.Language*. |
 
+{{< /expandable-table >}}
+
 ### Document Type{#document-type}
 
 The document type specifies the type of the generated document.
+
+{{< expandable-table >}}
 
 | Option | Description |
 | --- | --- |
@@ -61,6 +67,8 @@ The document type specifies the type of the generated document.
 | Word 2003 | Generate a document in Word 2003 format. |
 | Rich-text format | Generate a document in Rich-text format. |
 | ODT | Generate a document in Open Office (ODT) format. |
+
+{{< /expandable-table >}}
 
 ### Override Margins
 

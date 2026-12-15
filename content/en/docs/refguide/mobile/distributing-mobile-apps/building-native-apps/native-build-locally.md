@@ -40,7 +40,7 @@ To set up your local app, do the following:
 1. When Mendix Native Mobile Builder launches you will see the home screen:
 
     {{< figure src="/attachments/howto/mobile/native-mobile/distribution/build-native-apps/deploying-native-app/home-screen.png" alt="Mendix Native Mobile Builder Home Screen"   width="350"  class="no-border" >}}
-1. Select **Build app for distribution**.
+1. Select **Build app for local development**.
 1. Fill in your app's name and the app identifier. The wizard provides defaults, but you might want to align the app identifier to use your company's reversed URL, or change the app name in some other way:
 
     {{< figure src="/attachments/howto/mobile/native-mobile/distribution/build-native-apps/deploying-native-app/wizard-app-details.png" alt="Wizard App Details"   width="350"  class="no-border" >}}
@@ -77,7 +77,7 @@ Now that the Native Template is ready and includes the app's bundle, resources, 
 
 In the sections below you can see the basic steps to get an app up and running on an emulator or device using Android or iOS IDEs.
 
-### Building an Android App with Android Studio
+### Building an Android App with Android Studio {#building-android-app}
 
 {{% alert color="warning" %}}
 During this process, do not accept any suggestions to update to latest Gradle or Kotlin version.
@@ -111,7 +111,7 @@ To build an Android app with Android Studio, do the following:
 
     {{< figure src="/attachments/howto/mobile/native-mobile/distribution/build-native-apps/native-build-locally/avd-manager.png" alt="AVD Manager"   width="250"  class="no-border" >}}
 
-### Building an iOS App with Xcode
+### Building an iOS App with Xcode {#building-ios-app}
 
 To build an iOS app with Xcode, do the following:
 
@@ -172,6 +172,24 @@ To remove dependencies which support auto-linking, do the following:
 ### Removing Dependencies Which Do Not Support Auto-Linking
 
 To remove dependencies which do not support auto-linking, revert the steps you applied when adding the dependency.
+
+## Finding Native Mobile Builder Logs {#native-builder-logs}
+
+Mendix Native Mobile Builder writes logs to help you troubleshoot configuration and build failures. If **View Logs** is available on an error screen, click it to open the log folder.
+
+The builder uses the following default log locations:
+
+* Windows: `%LOCALAPPDATA%\Mendix Builder\logs`, in the Native Mobile Builder installation folder.
+* macOS: `~/Library/Application Support/Build Native App/logs`, in the builder's user-data folder.
+
+The folder contains two types of log files:
+
+* `[TIME_STAMP]-main.log` records application startup, shutdown, and update activity.
+* `[TIME_STAMP]-native_builder.log` records app configuration and build workflow messages, warnings, and errors.
+
+Files with the same time stamp prefix belong to the same Native Mobile Builder session.
+
+The Native Mobile Toolkit has a separate configuration log. When run with `--dump`, it writes `native_mobile_toolkit.log` to the current working directory. Add `--verbose` to include informational messages; otherwise, it records only errors.
 
 ## Read More
 

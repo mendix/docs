@@ -46,9 +46,9 @@ All the users accessing the Mendix app from a browser on a phone will automatica
 
 A Mendix app can be installed on a phone as a native application which offers several advantages:
 
-* **Enhanced Performance** — Native apps are optimized for the specific platform, resulting in faster load times and smoother user interactions.
-* **Access to Device Features** — Native apps can harness the full potential of a phone's hardware features, such as GPS, camera, and push notifications, enhancing the user experience.
-* **Offline Functionality** — Native apps store data locally on the phone, ensuring that users can access content even without an internet connection. 
+* **Enhanced Performance** – Native apps are optimized for the specific platform, resulting in faster load times and smoother user interactions.
+* **Access to Device Features** – Native apps can harness the full potential of a phone's hardware features, such as GPS, camera, and push notifications, enhancing the user experience.
+* **Offline Functionality** – Native apps store data locally on the phone, ensuring that users can access content even without an internet connection. 
 
 The Mendix app will run in [offline-first](/refguide10/offline-first/) mode. This means that all the data is stored on the phone and only synchronized with the server on request.
 
@@ -60,11 +60,15 @@ You are required to enable anonymous users in your app's security settings and i
 
 Mendix Runtime automatically redirects users to the home page of the appropriate device type based on the device they are using. This happens by examining the `User-Agent` string that is sent by the device. The default configuration for this redirection is as follows:
 
+{{< expandable-table >}}
+
 | User-Agent String Regular Expression | Device Type |
 | --- | --- |
 | Android.*Mobile&#124;iPhone&#124;iPod&#124;BlackBerry | Phone |
 | Android&#124;iPad | Tablet |
 | *(other)* | Responsive |
+
+{{< /expandable-table >}}
 
 To configure the regular expressions used to match phone or tablet users, see [Runtime Customization](/refguide10/custom-settings/).
 

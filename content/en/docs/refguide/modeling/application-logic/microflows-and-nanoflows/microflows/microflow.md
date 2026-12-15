@@ -52,6 +52,10 @@ In the **Edit Microflow URL** dialog box, the configured URL is shown together w
 URLs are not supported for microflows that have non-persistable entities or lists as parameters.
 {{%/alert %}}
 
+{{% alert color="info" %}}
+Page and microflow URL patterns must be unambiguous. If two patterns match the same URL, the Mendix Runtime cannot determine which page or microflow to open. For best practices on structuring URLs and resolving conflicts, see the [Page and Microflow URLs](/refguide/general-best-practices/#page-and-microflow-urls) section in *General Development Best Practices*.
+{{% /alert %}}
+
 ### Common Section {#common}
 
 #### Name
@@ -66,10 +70,14 @@ This property is only available for add-on and solution modules. For more inform
 
 **Export level** allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution. 
 
+{{< expandable-table >}}
+
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
 | Hidden *(default)* | The document/element content is hidden from a consumer.      |
 | Usable             | Consumers can see the API and use the microflow in their app. They will not be able to see the contents of the microflow and how it is built. |
+
+{{< /expandable-table >}}
 
 #### Documentation
 
@@ -89,12 +97,16 @@ Default: *disabled*
 
 #### Apply Entity Access
 
-**Apply entity access** indicates whether entity access based on the current user is applied when performing operations on objects. Enabling this setting limits the objects that are retrieved by the [retrieve activity](/refguide/retrieve/) to only those that the current user is allowed to see. Similarly, when reading and writing attributes and associations, the entity access of the current user is applied. Conversely, if entity access is not applied, all operations are allowed and all objects are retrieved.
+**Apply entity access** indicates whether entity access based on the current user is applied when performing operations on objects. Enabling this setting limits the objects that are retrieved by the [retrieve object(s) activity](/refguide/retrieve-objects/) to only those that the current user is allowed to see. Similarly, when reading and writing attributes and associations, the entity access of the current user is applied. Conversely, if entity access is not applied, all operations are allowed and all objects are retrieved.
+
+{{< expandable-table >}}
 
 | Option | Description |
 | --- | --- |
 | Disabled *(default)* | Entity access is not applied. |
 | Enabled | Entity access is applied to retrieving and manipulating objects. The rights of current user are taken into account. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 By default entity access is not applied. Enabling **Apply entity access** if you want to perform some actions that respect the access rights of the current user.
@@ -122,10 +134,18 @@ The **Disallow** property allows you to specify whether the microflow can be exe
 
 Disallowing concurrent execution of a microflow can be useful if a microflow would interfere with another running instance (for example, if it accesses a global resource).
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | Disabled *(default)*  | It is possible to execute the microflow more than once concurrently. |
 | Enabled | It is not possible to execute the microflow more than once concurrently; the user receives a message or another microflow is executed instead. |
+
+{{< /expandable-table >}}
+
+{{% alert color="info" %}}
+This property relates to microflows running on a single node in a clustered environment. See [Cluster-Wide Locking](/refguide/clustered-mendix-runtime/#cluster-lock) in *Clustered Mendix Runtime* for more information.
+{{% /alert %}}
 
 #### Error Message
 

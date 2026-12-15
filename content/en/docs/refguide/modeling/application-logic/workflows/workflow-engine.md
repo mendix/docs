@@ -53,7 +53,7 @@ During the execution of the workflow, some of the attributes and associations of
 
 When a workflow instance finishes, the object stays in the database. Removing completed and aborted instances from the workflow entity should be done by the app operator.
 
-Security-wise, users with the **Administrator** role can access all instances. Other users can access them only when they are an assigned or a targeted user in one of the associated **System.WorkflowUserTask** instances (you can set that in the [access rules](/refguide/access-rules/) of the **System.Workflow** entity). If other users need to access the **System.Workflow** data, the app developer needs to set [state-change event](/refguide/workflow-properties/#workflow-state-change) in [App Settings](/refguide/app-settings/#events) or in [workflow properties](/refguide/workflow-properties/#events) to copy the data to other entities with more specific security constraints (For an example, see the *OCh_Workflow_State* microflow in the [Workflow Commons](/appstore/modules/workflow-commons/) module).
+Security-wise, users with the **Administrator** role can access all instances. Other users can access them only when they are an assigned or a targeted user in one of the associated **System.WorkflowUserTask** instances (you can set that in the [access rules](/refguide/access-rules/) of the **System.Workflow** entity). If other users need to access the **System.Workflow** data, the app developer needs to set [state-change event](/refguide/workflow-properties/#workflow-state-change) in [App Settings](/refguide/workflow-tab/#events) or in [workflow properties](/refguide/workflow-properties/#events) to copy the data to other entities with more specific security constraints (For an example, see the *OCh_Workflow_State* microflow in the [Workflow Commons](/appstore/modules/workflow-commons/) module).
 
 {{% alert color="warning" %}}
 For an app developer, it is allowed to change the **Name**, **Description**, and **DueDate** attributes of **System.Workflow** instances. Other attributes or outgoing associations should not be changed.
@@ -67,7 +67,7 @@ The **Name** and **Description** attributes are populated based on the user task
 
 The **System.WorkflowUserTask_Assignee** association is populated by the Workflow Engine upon creation only when there is one targeted user and when **Auto-assign when targeting results in one user** is enabled in the user task properties. App developers may populate this association either by setting the [on-created event](/refguide/user-task/#events) in the properties or later via a user action that assigns the task to the end-user, for example, when an end-user opens a task page and a task is automatically assigned to them. 
 
-During the process of targeting users, if the configured [on-created event](/refguide/user-task/#events) and user task state-change event (set in [App Settings](/refguide/app-settings/#events) or in [workflow properties](/refguide/workflow-properties/#events)) succeed, the **State** changes to **In Progress**. If one of them fails, the **State** is set to **Failed**. After the user task state is set to **Failed**, the workflow state will be changed to **Failed**. 
+During the process of targeting users, if the configured [on-created event](/refguide/user-task/#events) and user task state-change event (set in [App Settings](/refguide/workflow-tab/#events) or in [workflow properties](/refguide/workflow-properties/#events)) succeed, the **State** changes to **In Progress**. If one of them fails, the **State** is set to **Failed**. After the user task state is set to **Failed**, the workflow state will be changed to **Failed**. 
 
 Failed workflows can be retried using the **Retry workflow** option of the [Change Workflow State microflow activity](/refguide/change-workflow-state/#operation). This option will attempt to run the user task from the point it failed. When the user task failed because no users were targeted, it is possible to manually correct user targeting and then use the **Retry workflow** option to set the workflow into the in-progress state again.
 
@@ -83,7 +83,7 @@ As an app developer you can change the **Name**, **Description**, **DueDate**, *
 
 When a user selects an outcome for a user task, this information is stored as an object in the **System.WorkflowUserTaskOutcome** entity. The user selecting an outcome is stored in the **System.WorkflowUserTaskOutcome_User** association, the user task is stored in the **System.WorkflowUserTaskOutcome_WorkflowUserTask** association, and the outcome and the time are stored in the attributes of **System.WorkflowUserTaskOutcome**.
 
-Security-wise, users with the **Administrator** role can access all instances. Other users can access them only when they are an assigned or a targeted user of the associated user task. If other users need to access the **System.Workflow** data, the app developer needs to set state-change events in [App Settings](/refguide/app-settings/#events) or in [workflow properties](/refguide/workflow-properties/#events) to copy the data to other entities with more specific security constraints. 
+Security-wise, users with the **Administrator** role can access all instances. Other users can access them only when they are an assigned or a targeted user of the associated user task. If other users need to access the **System.Workflow** data, the app developer needs to set state-change events in [App Settings](/refguide/workflow-tab/#events) or in [workflow properties](/refguide/workflow-properties/#events) to copy the data to other entities with more specific security constraints. 
 
 ### Action-Related Entities {#action}
 
@@ -126,7 +126,7 @@ The Workflow Engine queues workflow instances for execution automatically. This 
 
 The Workflow Engine uses two different task queues. They can be configured in the **App Settings** > the **Workflows** tab > the **Optimization** section. There is one task queue for workflow execution (the **Workflow instance threads** setting) and one task queue for the execution of all microflows that are executed by the workflow (the **Microflow threads** setting)
 
-The microflows executed on the **Microflow threads** queue include: event handler microflows (set in [App Settings](/refguide/app-settings/#event-handlers) or in [workflow properties](/refguide/workflow-properties/#event-handlers)), workflow state-change events (set in [App Settings](/refguide/app-settings/#events) or in [workflow properties](/refguide/workflow-properties/#events)), user task state-change events (set in [App Settings](/refguide/app-settings/#events) or in [workflow properties](/refguide/workflow-properties/#events)), the [targeted-users microflow](/refguide/user-task/#users) for a user task, the [on-created event](/refguide/user-task/#events) for a user task, the [decision-method microflow](/refguide/multi-user-task/#microflow) for a multi-user task, and the microflow set for a [Call microflow](/refguide/call-microflow/#microflow) activity.
+The microflows executed on the **Microflow threads** queue include: event handler microflows (set in [App Settings](/refguide/workflow-tab/#event-handlers) or in [workflow properties](/refguide/workflow-properties/#event-handlers)), workflow state-change events (set in [App Settings](/refguide/workflow-tab/#events) or in [workflow properties](/refguide/workflow-properties/#events)), user task state-change events (set in [App Settings](/refguide/workflow-tab/#events) or in [workflow properties](/refguide/workflow-properties/#events)), the [targeted-users microflow](/refguide/user-task/#users) for a user task, the [on-created event](/refguide/user-task/#events) for a user task, the [decision-method microflow](/refguide/multi-user-task/#microflow) for a multi-user task, and the microflow set for a [Call microflow](/refguide/call-microflow/#microflow) activity.
 
 When one of these workflow-related tasks fails (the workflow execution fails or the microflow execution fails), the task queue task still succeeds. However, the result is always reflected in the workflow instance (it gets the state **Failed** with an exception in the **Reason** attribute), except for failures with [event handlers](/refguide/workflow-properties/#event-handlers). You can handle the failures from the Workflow administration pages or automate them using event handlers. For more information on possible actions that an administrator can take, see the [Workflow States](#workflow-states) section below.
 
@@ -144,7 +144,9 @@ Each boundary event can have only one active instance of the event path at a tim
 
 If there are boundary event paths that have not yet been completed and the workflow's main path ends, the ongoing boundary event paths and their activities will be aborted. This will also occur if the workflow is aborted, retried, or restarted.
 
-With non-interrupting boundary events, the parent activity remains active/in-progress when an event is triggered (which means that the parent activity is not interrupted). For example, when a timer boundary event on a user task is triggered after 2 days, this task will remain in progress and the path defined below the timer boundary event is executed. When the boundary event path reaches the **End of Boundary Path**, the workflow will await the completion of the parent activity. 
+With non-interrupting boundary events, the parent activity remains active/in-progress when an event is triggered (which means that the parent activity is not interrupted). For example, when a timer boundary event on a user task is triggered after 2 days, this task will remain in progress and the path defined below the timer boundary event is executed. When the boundary event path reaches the **End of Boundary Path**, the workflow will await the completion of the parent activity.
+
+With interrupting boundary events, the parent activity is aborted and the alternative path defined by the boundary event will be executed. This path will then become the main path of the workflow. An interrupting boundary event has two possible ends (an End event or a [Jump activity](/refguide/jump-activity/)). The End event can be switched to a Jump activity in any scenario. However, when an interrupting boundary event is modelled in a parallel split or a non-interrupting boundary event path, only a Jump activity can be used.
 
 #### Measures Against Endless Loops
 
@@ -159,6 +161,8 @@ In the picture below, you see two yellow boxes with outgoing and incoming arrows
 
 In the table below, you can find description of these states and allowed actions for each state:
 
+{{< expandable-table >}}
+
 | State        | Description                                                  | Allowed actions                                              |
 | ------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | In Progress   | The state of the workflow instance when it starts. This state indicates that the workflow instance can be executed. | <ul><li>Abort&nbsp;workflow</li><li>Restart&nbsp;workflow</li><li>Generate&nbsp;jump&#8209;to&nbsp;options</li><li>Apply&nbsp;jump&#8209;to&nbsp;option</li><li>Pause&nbsp;workflow</li></ul> |
@@ -168,6 +172,8 @@ In the table below, you can find description of these states and allowed actions
 | Completed    | This state indicates that the workflow has successfully completed. |                                                              |
 | Aborted      | This state indicates that this workflow instance has been aborted by a user. The reason is stored in the **Reason** member. |                                                              |
 
+{{< /expandable-table >}}
+
 In case you want the workflow to store different functional states depending on the activity the workflow instance is currently in, you need to model this into your **Workflow context** object. 
 
 It is advised to not leave **Failed** or **Incompatible** workflows as **Failed** or **Incompatible**. Either solve the problem for those workflows or abort them to ensure that the data in the system stays up-to-date and the tables in the database remain smaller as user tasks will stay in the **System.WorkflowUserTask** table while the workflow instance is **Failed** or **Incompatible**.
@@ -176,9 +182,13 @@ It is advised to not leave **Failed** or **Incompatible** workflows as **Failed*
 
 User task activities represent actions that have to be completed by a user. Therefore, user tasks can only be completed by named users in Mendix. User tasks are shown in a Task Inbox page from which they can be completed.
 
-#### Task Inbox
+#### Task Inbox {#task-inbox}
 
-The Task Inbox page shows objects from the **System.WorkflowUserTask** entity. The access rules allow to select only `InProgress` user tasks that either target the current user (the current user is part of the **System.WorkflowUserTask_TargetUsers** association) or are assigned to the current user (the current user is set in the **System.WorkflowUserTask_Assignee** association). For more information, see the access rules of the **System.WorkflowUserTask** entity.
+The Task Inbox page shows objects from the **System.WorkflowUserTask** entity.
+The access rules allow to select only `InProgress` user tasks that either target the current user (the current user is part of the **System.WorkflowUserTask_TargetUsers** association,
+or the current user is indirectly part of the **System.WorkflowGroup_User** association through the **System.WorkflowUserTask_TargetGroups** assocation)
+or are assigned to the current user (the current user is set in the **System.WorkflowUserTask_Assignee** association).
+For more information, see the access rules of the **System.WorkflowUserTask** entity.
 
 In case you want to show specific information from the **Workflow Context** object in the Task Inbox, there are two options:
 
@@ -202,6 +212,8 @@ Note the following:
 
 In the table below, you can find the description of different states:
 
+{{< expandable-table >}}
+
 | State      | Description                                                  |
 | ---------- | ------------------------------------------------------------ |
 | Created    | This is the initial state after creation. User tasks have this state until users have been targeted and the on-created event (when specified) has been successfully completed. User tasks in this state are not visible in the Task Inbox yet. |
@@ -210,6 +222,8 @@ In the table below, you can find the description of different states:
 | Completed  | When a user task is completed, it gets the **Completed** state. After execution of the state-change microflow, this user task instance is deleted. |
 | Aborted    | When a workflow gets aborted or a user task activity gets aborted (for example, because the workflow gets restarted or the **Apply jump-to option** is used to change the workflow to another activity), a user task gets the **Aborted** state. After execution of the state-change microflow, the user task instance is deleted. |
 | Failed     | When user targeting fails or the on-created event or on-state-change event fails, the user task gets the **Failed** state. This state also triggers an on-state-change microflow. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 When the workflow instance becomes incompatible, this does not affect user task states (although the user tasks will disappear from the Task Inbox until the workflow instance is fixed).

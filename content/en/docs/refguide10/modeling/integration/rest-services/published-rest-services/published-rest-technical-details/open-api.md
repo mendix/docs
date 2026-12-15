@@ -23,6 +23,8 @@ Exporting OpenAPI documentation in version 3.0 of the specification was introduc
 
 The main schema object documents the service.
 
+{{< expandable-table >}}
+
 | Property | Generated Value |
 | --- | --- |
 | `openapi` | 3.0 |
@@ -37,6 +39,8 @@ The main schema object documents the service.
 | `security` | Contains the basic authentication when security is enabled. |
 | `tags` | Each resource generates a tag with the [name](/refguide10/published-rest-resource/#name) and description ([public documentation](/refguide10/published-rest-resource/#public-documentation)) of the resource. |
 
+{{< /expandable-table >}}
+
 ## Paths
 
 The service's operations are grouped by [operation path](/refguide10/published-rest-operation/#operation-path). Each of these groups generates a `PathItem` with the operation path as the name. The `PathItem` has an `Operation` property for each operation in the group.
@@ -44,6 +48,8 @@ The service's operations are grouped by [operation path](/refguide10/published-r
 ## Operations
 
 Each operation generates an `Operation` object:
+
+{{< expandable-table >}}
 
 | Property | Generated value |
 | --- | --- |
@@ -54,3 +60,5 @@ Each operation generates an `Operation` object:
 | `parameters` | The path, query, and header parameters and their location and type information. |
 | `responses` | The OK response. If security is enabled, this is also the unauthorized response. |
 | `deprecated` | Set to true when the operation is marked as deprecated. |
+
+{{< /expandable-table >}}

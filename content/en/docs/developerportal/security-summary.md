@@ -1,7 +1,7 @@
 ---
 title: "Security"
 url: /developerportal/security/
-weight: 10
+weight: 14
 description: "An overview of the security options available when building, running, and governing your apps."
 ---
 
@@ -45,9 +45,9 @@ For information about security practices for business-as-usual operations of you
 
 * [Secure Outgoing Connections from Your App](/developerportal/deploy/securing-outgoing-connections-from-your-application/ ) - An overview of the various scenarios for securing outgoing connections on the Mendix Cloud
 
-### On Mendix for Private Cloud
+### On Mendix on Kubernetes
 
-* [Mendix for Private Cloud: How Are My Apps and Data Secured in Mendix for Private Cloud?](https://www.mendix.com/evaluation-guide/deployment/private-cloud/mendix-private-cloud/) - An overview of the Mendix for Private Cloud offering and the security it offers 
+* [Mendix on Kubernetes: How Are My Apps and Data Secured in Mendix on Kubernetes?](https://www.mendix.com/evaluation-guide/deployment/private-cloud/mendix-private-cloud/) - An overview of the Mendix on Kubernetes offering and the security it offers 
 
 ### On Premises
 
@@ -57,7 +57,7 @@ For information about security practices for business-as-usual operations of you
 
 For information about security practices for app governance, refer to the following topics:
 
-* [Apps: Software Composition](/developerportal/deploy/software-composition/) - An explanation of the **Software Composition** page of the **Apps** menu
+* [Apps: Software Composition](/developerportal/deploy/software-composition/) - An explanation of the **Software Composition** page of the **Projects** menu
 * [Control Center: Software Composition](/control-center/software-composition/) - An explanation of the **Software Composition** page of the **Control Center**, and the options available to identify the dependencies in deployment packages in the Mendix Portal
 * [Security Settings in Control Center](/control-center/security/) - Settings to help you manage access to the Mendix Platform for users in your company
 * [Set up an SSO (BYOIDP)](/control-center/security/set-up-sso-byoidp/) -  A detailed walk through the process of configuring BYODIDP SSO in the Control Center
@@ -66,4 +66,4 @@ For information about security practices for app governance, refer to the follow
 
 ## Getting Support
 
-For additional information, frequently asked questions, and troubleshooting tis, refer to [Frequently Asked Questions – Security](/support/security-findings-faq/). If you have more questions, contact your Customer Success Manager (CSM), or join the [Mendix Community forum](https://community.mendix.com/p/community).
+For additional information, frequently asked questions, and troubleshooting tis, refer to [Frequently Asked Questions – Security](/support/security-findings-faq/). If you have more questions, contact your Technical Account Manager, Specialized Account Executive, or Partner Contact, or join the [Mendix Community forum](https://community.mendix.com/p/community).

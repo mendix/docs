@@ -69,6 +69,7 @@ When an event is triggered, you can choose what action is triggered. Possible op
 * [Show user task page](#show-user-task-page)
 * [Show workflow admin page](#show-workflow-page)
 * [Complete user task](#complete-task)
+* [Cancel synchronization](#cancel-synchronization)
 
 ### Do Nothing {#do-nothing}
 
@@ -98,7 +99,7 @@ The **Show a page** event opens the specified page. Select the page which opens 
 
 #### Page Arguments
 
-**Page arguments** are automatically configured based on the parameters of the selected page and the available arguments. In general, arguments are taken from any enclosing data widget. If the data widget enclosing the widget calling a page is inside another (nested) data widget, then objects from that data widget and any others in which it is nested can also be passed.
+**Page arguments** are automatically configured based on the [parameters](/refguide/page-parameter/) of the selected page and the available arguments. In general, arguments are taken from any enclosing data widget or the page itself.
 
 ### Call a Microflow {#call-microflow}
 
@@ -137,9 +138,7 @@ This duplicates the [Microflow](#microflow) specified above.
 
 ##### Microflow Arguments
 
-**Microflow arguments** are automatically configured based on the parameters of the selected microflow and the available arguments. In general arguments are taken from any enclosing data widget. If the data widget enclosing the widget calling a microflow is inside another (nested) data widget, then objects from that data widget and any others in which it is nested can also be passed.
-
-If the microflow is triggered within a grid and has an object list parameter, the objects which are passed in the list depend on the selection mode of the grid. Simple multi-selection allows for either all rows or selection, and defaults to selection. This can be configured via the drop-down menu in the microflow settings page. A grid with single selection always passes all rows to the microflow.
+**Microflow arguments** specify the values that are passed as parameters when the microflow is called. Each argument can be defined using an expression or by choosing a variable that is available on the page. Variables are exposed by the widget itself, surrounding data widgets, a widget with selection, page variables, and page parameters. When the [**Microflow**](#microflow) is set, arguments are automatically filled for parameters with matching candidate variables. Specifically, if the name of the variable matches that of the parameter, or only one variable of the parameter's type is available, then arguments for those parameters will be filled with those candidate values automatically.
 
 ##### Microflow Call Type
 
@@ -150,17 +149,21 @@ If the microflow is triggered within a grid and has an object list parameter, th
 
     * The client executes the microflow but does not wait for the result
     * The client checks the server every ten seconds to see whether the microflow is done executing
-    * Only set the call type to asynchronous if you experience problems — sometimes, if a request takes too long to handle, the request will be sent again by an (impatient) proxy server
+    * Only set the call type to asynchronous if you experience problems—sometimes, if a request takes too long to handle, the request will be sent again by an (impatient) proxy server
 
 ##### Show Progress Bar
 
 **Show progress bar** specifies whether a progress bar is shown during the execution of the microflow. The message shown in the progress bar can be set with the 'Progress message' property.
+
+{{< expandable-table >}}
 
 | Value | Description |
 | --- | --- |
 | None | No progress bar is shown. |
 | Non-Blocking | A progress bar is shown, but the end-user can continue working. |
 | Blocking | A progress bar is shown and the end-user must wait until the microflow is done. |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 Non-blocking progress bars are shown with a delay of half a second. If the execution of your microflow takes less than half a second, the progress bar will not be shown at all. Blocking progress bars are shown immediately.
@@ -208,11 +211,15 @@ If the data in the grid is updated, selection on the *not* visible pages is lost
 
 For microflows that are used within a data widget, setting **Abort on Validation Errors** to **Yes** forces widget validations to be performed *before* executing the microflow. If the validations fail, the microflow will not be executed.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Yes *(default)*| This will prevent the microflow from executing if there are any validation errors on the page. |
 | Only for this widget | This will prevent the microflow from executing if there are validation errors in the current widget. |
 | No | The microflow will always be executed. |
+
+{{< /expandable-table >}}
 
 ### Call a Nanoflow {#call-nanoflow}
 
@@ -224,7 +231,7 @@ Set the **Nanoflow** property to specify a [nanoflow](/refguide/nanoflow/) that 
 
 You can either select an existing nanoflow or create a new nanoflow by clicking the **New** button from the **Select Nanoflow** dialog box.
 
-When creating a new nanoflow, a dialog box is shown where you can set the name and select parameters for the new nanoflow. You can choose the data view, snippet, page parameter, or available selection from which the parameter must be created in the new nanoflow.
+**Nanoflow arguments** specify the values that are passed as parameters when the nanoflow is called. Each argument can be defined using an expression or by choosing a variable that is available on the page. Variables are exposed by the widget itself, surrounding data widgets, a widget with selection, page variables, and page parameters. When the **Nanoflow** is set, arguments are automatically filled for parameters with matching candidate variables. Specifically, if the name of the variable matches that of the parameter, or only one variable of the parameter's type is available, then arguments for those parameters will be filled with those candidate values automatically.
 
 If there is nothing to pass to the new nanoflow, then a dialog box is shown where you can only specify the name of the nanoflow.
 
@@ -241,12 +248,16 @@ The **Open link** event triggers an action based on a link type, some of which a
 
 The table below described link types available for the **Open link** on click event:
 
+{{< expandable-table >}}
+
 | Value     | Description                                          | Example                                   |
 | --------- | ---------------------------------------------------- | ----------------------------------------- |
 | Web   *(default)*  | Navigate to a website URL                            | `https://mysubdomain.mydomain.tld/mypage` |
 | Email | Specifies an email address to which to send an email | `firstname.secondname@mailprovider.tld`   |
 | Call  | Starts a phone call to this number                   | `+1-202-555-0165`                         |
 | Text  | Specifies a number to which to send a text message   | `+1-202-555-0112`                         |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 When you Specify  **Email**, **Call**, or **Text** options, the corresponding default app will be opened on the device when the action is triggered, for example, the default email client will be opened to compose a message.
@@ -345,6 +356,10 @@ The following properties are specific for this event:
 * **Outcome** – Lists the outcomes of the selected [user task](/refguide/user-task/) and follows the selected outcome. If the user task has only one outcome, the **Default** is set as an outcome and the property cannot be edited. 
 * **Close page** – Specifies whether the current page should be closed.
 * **Commit** – Specifies whether the data container object should be committed when marking the task as completed.
+
+### Cancel Synchronization {#cancel-synchronization}
+
+The **Cancel synchronization** event cancels a running synchronization. You can trigger another synchronization later.
 
 ## Read More
 

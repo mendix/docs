@@ -10,7 +10,7 @@ Mathematical function calls include a limited number of mathematical operations 
 
 If you need more elaborate functions (such as `sin`, `cos`, `tan`, `numberOfPermutations`, `factorial`, or `fibonacciNumber`), then consider using the community-supported [Math](https://marketplace.mendix.com/link/component/112522/) module available in the Mendix Marketplace.
 
-## max {#max}
+## `max` {#max}
 
 Returns the largest value from the specified arguments.
 
@@ -18,17 +18,25 @@ Returns the largest value from the specified arguments.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value              | Type                                   |
 | ------------------ | -------------------------------------- |
 | Two or more values | All numeric type (Integer/Long or Decimal) or all Date and time                          |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                           | Type                                                         |
 | ----------------------------------------------- | ------------------------------------------------------------ |
 | The largest value from the specified arguments. | If the arguments are of type Date and time, the result will also be of type Date and time. <br />If the arguments are numeric, the result will be of the most precise type. <br />For example, if both an Integer/Long and a Decimal argument are specified, the result will be of type Decimal. |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -44,7 +52,7 @@ The output is a decimal:
 6.7
 ```
 
-## min {#min}
+## `min` {#min}
 
 Returns the smallest value from the specified arguments.
 
@@ -52,17 +60,25 @@ Returns the smallest value from the specified arguments.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value              | Type                                   |
 | ------------------ | -------------------------------------- |
 | Two or more values | All numeric type (Integer/Long or Decimal) or all Date and time                          |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                            | Type                                                         |
 | ------------------------------------------------ | ------------------------------------------------------------ |
 | The smallest value from the specified arguments. | If the arguments are of type Date and time, the result will also be of type Date and time. <br />If the arguments are numeric, the result will be of the most precise type. <br />For example, if both an Integer/Long and a Decimal argument are specified, the result will be of type Decimal. |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -78,7 +94,7 @@ The output is a decimal:
 1
 ```
 
-## round {#round}
+## `round` {#round}
 
 Rounds a number to a certain precision.
 
@@ -86,10 +102,14 @@ Rounds a number to a certain precision.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                  | Type                  |
 | ---------------------- | --------------------- |
 | A number               | Integer/Long, Decimal |
 | A precision (optional) | Integer/Long          |
+
+{{< /expandable-table >}}
 
 ### Output
 
@@ -126,7 +146,7 @@ The output is a decimal:
 88.72
 ```
 
-## random {#random}
+## `random` {#random}
 
 Generates a random number >= 0.0 and < 1.0
 
@@ -134,9 +154,13 @@ Generates a random number >= 0.0 and < 1.0
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                  | Type    |
 | ------------------------------------------------------ | ------- |
 | A random number of a decimal type between 0.0 and 1.0. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -152,7 +176,7 @@ The output is:
 0.3
 ```
 
-## floor {#floor}
+## `floor` {#floor}
 
 Rounds down to an integer (returns the largest integer which is less than or equal to the input).
 
@@ -160,17 +184,25 @@ Rounds down to an integer (returns the largest integer which is less than or equ
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value    | Type                  |
 | -------- | --------------------- |
 | A number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                | Type    |
 | ---------------------------------------------------- | ------- |
 | The input value rounded down to the nearest integer. | Integer |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -198,7 +230,7 @@ The output is:
 -2
 ```
 
-## ceil {#ceil}
+## `ceil` {#ceil}
 
 Rounds up to an integer (returns the smallest integer which is greater than or equal to the input).
 
@@ -206,17 +238,25 @@ Rounds up to an integer (returns the smallest integer which is greater than or e
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value    | Type                  |
 | -------- | --------------------- |
 | A number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                              | Type    |
 | -------------------------------------------------- | ------- |
 | The input value rounded up to the nearest integer. | Integer |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -244,7 +284,7 @@ The output is:
 -1
 ```
 
-## pow {#pow}
+## `pow` {#pow}
 
 Raises a number to a certain power.
 
@@ -252,18 +292,26 @@ Raises a number to a certain power.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value    | Type                  |
 | -------- | --------------------- |
 | A number | Integer/Long, Decimal |
 | A power  | Integer/Long, Decimal |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                | Type    |
 | ------------------------------------ | ------- |
 | The number to the power, as in, n^p. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -295,7 +343,7 @@ The output is:
 Calculation of `pow` with a decimal power might be less accurate, as the standard Java/JavaScript libraries do not support these calculations with high precision. Use a specialized library in a custom Java/JavaScript action if high precision is required for this case.
 {{% /alert %}}
 
-## abs {#abs}
+## `abs` {#abs}
 
 Calculates the absolute value of a number (meaning, not negative).
 
@@ -303,17 +351,25 @@ Calculates the absolute value of a number (meaning, not negative).
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value    | Type                  |
 | -------- | --------------------- |
 | A number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type                    |
 | ------------------------------------------------------------ | ----------------------- |
 | The absolute value of the input, which is never negative. Corresponds to taking the square and then the positive square root. | Integer/Long or Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -335,7 +391,7 @@ The output in both cases is:
 5
 ```
 
-## sqrt {#sqrt}
+## `sqrt` {#sqrt}
 
 Calculates the square root of a number.
 
@@ -343,9 +399,13 @@ Calculates the square root of a number.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value    | Type                  |
 | -------- | --------------------- |
 | A number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 A negative input for sqrt results in an error.
@@ -355,9 +415,13 @@ A negative input for sqrt results in an error.
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type                    |
 | ------------------------------------------------------------ | ----------------------- |
 | The square root of the input value | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 

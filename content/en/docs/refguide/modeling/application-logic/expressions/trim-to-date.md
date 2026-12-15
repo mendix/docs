@@ -8,7 +8,7 @@ weight: 120
 
 These are functions to round off dates to different time units.
 
-## trimToSeconds {#trimToSeconds}
+## `trimToSeconds` {#trimToSeconds}
 
 This function is used to trim the date to seconds, rounding off all milliseconds to zero.
 
@@ -16,17 +16,25 @@ This function is used to trim the date to seconds, rounding off all milliseconds
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                            | Type          |
 | -------------------------------- | ------------- |
 | The date that should be trimmed. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                       | Type          |
 | ------------------------------------------- | ------------- |
 | The same date, but rounded down to seconds. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -42,7 +50,7 @@ The output is:
 'Sun Jun 08 10:12:51 CEST 2008'
 ```
 
-## trimToMinutes {#trimToMinutes}
+## `trimToMinutes` {#trimToMinutes}
 
 This function is used to trim the date to minutes, rounding off all (milli)seconds to zero.
 
@@ -50,17 +58,25 @@ This function is used to trim the date to minutes, rounding off all (milli)secon
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                            | Type          |
 | -------------------------------- | ------------- |
 | The date that should be trimmed. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                       | Type          |
 | ------------------------------------------- | ------------- |
 | The same date, but rounded down to minutes. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -76,7 +92,7 @@ The output is:
 'Sun Jun 08 10:12:00 CEST 2008'
 ```
 
-## trimToHours[UTC] {#trimToHours}
+## `trimToHours[UTC]` {#trimToHours}
 
 This function is used to trim the date to hours, rounding off all minutes to zero.
 
@@ -86,17 +102,25 @@ This function is used to trim the date to hours, rounding off all minutes to zer
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                            | Type          |
 | -------------------------------- | ------------- |
 | The date that should be trimmed. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                     | Type          |
 | ----------------------------------------- | ------------- |
 | The same date, but rounded down to hours. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -112,7 +136,7 @@ The output is:
 'Sun Jun 08 10:00:00 CEST 2008'
 ```
 
-## trimToDays[UTC] {#trimToDays}
+## `trimToDays[UTC]` {#trimToDays}
 
 This function is used to trim the date to days, rounding off all hours to zero.
 
@@ -122,17 +146,25 @@ This function is used to trim the date to days, rounding off all hours to zero.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                            | Type          |
 | -------------------------------- | ------------- |
 | The date that should be trimmed. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                    | Type          |
 | ---------------------------------------- | ------------- |
 | The same date, but rounded down to days. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -148,7 +180,7 @@ The output is:
 'Sun Jun 08 00:00:00 CEST 2008'
 ```
 
-## trimToMonths[UTC] {#trimToMonths}
+## `trimToMonths[UTC]` {#trimToMonths}
 
 This function is used to trim the date to months, rounding off all days to zero.
 
@@ -158,17 +190,25 @@ This function is used to trim the date to months, rounding off all days to zero.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                            | Type          |
 | -------------------------------- | ------------- |
 | The date that should be trimmed. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                      | Type          |
 | ------------------------------------------ | ------------- |
 | The same date, but rounded down to months. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -184,7 +224,7 @@ The output is:
 'Sun Jun 01 00:00:00 CEST 2008'
 ```
 
-## trimToYears[UTC] {#trimToYears}
+## `trimToYears[UTC]` {#trimToYears}
 
 This function is used to trim the date to years, rounding off all months and days to zero.
 
@@ -194,17 +234,25 @@ This function is used to trim the date to years, rounding off all months and day
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                            | Type          |
 | -------------------------------- | ------------- |
 | The date that should be trimmed. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                     | Type          |
 | ----------------------------------------- | ------------- |
 | The same date, but rounded down to years. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 

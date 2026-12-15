@@ -41,6 +41,10 @@ Before starting this how-to, make sure you have completed the following prerequi
 
 ## Creating a Custom Error Page {#create-custom-error}
 
+{{% alert color="info" %}}
+These steps apply to Atlas 3, which is used from Mendix 9 and above. If you are on Mendix 9 and your app still uses **Atlas 2**, the folder structure is different: the entire **theme** folder acts as the web root. In that case, create the **error_page** folder directly inside **theme** (not inside **theme/web**), otherwise it is nested one level too deep in the deployment package and the custom error pages are not served. Alternatively, [upgrade the app to Atlas 3](/refguide9/moving-from-atlas-2-to-3/).
+{{% /alert %}}
+
 If you are using Atlas 3, do the following:
 
 1. Open the local folder of your app.
@@ -89,9 +93,9 @@ An example `offline.html`, `404.html`, or `403.html` page could look like this:
 
 This example refers to *style.css* and *script.js*, which you should also create and place in the **error_page** directory if you want to have special styling and/or JavaScript.
 
-## Creating a Re-Usable Custom Error Page {#create-reusable-error}
+## Creating a Reusable Custom Error Page {#create-reusable-error}
 
-It is also possible to create custom error pages inside [re-usable theme modules](/howto10/front-end/customize-styling-new/#create-theme-mod).
+It is also possible to create custom error pages inside [reusable theme modules](/howto10/front-end/customize-styling-new/#create-theme-mod).
 
 To create a custom error page inside your theme module, do the following:
 
@@ -116,7 +120,7 @@ To create a custom error page inside your theme module, do the following:
 
    {{< figure src="/attachments/howto10/front-end/custom-error-page/offline.png" class="no-border" >}}
 
-Now you have a custom error page inside a re-usable theme module! When this module is imported into other apps, its custom error pages will automatically become available.
+Now you have a custom error page inside a reusable theme module! When this module is imported into other apps, its custom error pages will automatically become available.
 
 This can also be used in a [company design system](/howto10/front-end/create-a-company-design-system/).
 

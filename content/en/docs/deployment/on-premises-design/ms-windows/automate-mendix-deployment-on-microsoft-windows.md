@@ -15,8 +15,11 @@ On Windows servers, instead of deploying your application manually, you can auto
 Before starting this how-to, make sure you complete the following prerequisites:
 
 * Manually deploy your Mendix app and ensure that there are no errors during the deployment. For more information, see [Microsoft Windows](/developerportal/deploy/deploy-mendix-on-microsoft-windows/).
-* Ensure that your Windows PowerShell version is 5.1. Other versions are currently not supported.
-* Ensure that your Mendix Service Console version is 4.7.4 or above.
+* To run PowerShell cmdlets on Mendix Service Console 4.9.0 and above, ensure that your PowerShell version is [7.6.5](https://github.com/PowerShell/PowerShell/releases/download/v7.6.5/PowerShell-7.6.5-win-x64.msi).
+
+    {{% alert color="warning" %}} For Mendix Service Console 4.8.3 and below, use Windows PowerShell version 5.1. Currently, other versions are not supported.
+    {{% /alert %}}
+
 * Familiarize yourself with the update process for Mendix apps running on Windows. For more information, see [MS Windows: Update a Mendix App](/developerportal/deploy/updating-a-mendix-application/).
 
 ## Importing Mendix-Specific Cmdlets into Windows PowerShell {#powershell}
@@ -113,6 +116,14 @@ The `AdminPassword` parameter to the Start-MxApp cmdlet sets the administrator p
 Start-MxApp $appName -AdminPassword "Abcd@1234"
 ```
 
+#### `CreateDatabase`
+
+The `CreateDatabase` parameter to the Start-MxApp cmdlet creates database for a Mendix app if does not exists.
+
+```text
+Start-MxApp $appName -CreateDatabase -SynchronizeDatabase
+```
+
 ### Sample Script - Determine the Mendix Runtime Version
 
 The following script demonstrates how you can check which version of the Mendix Runtime is required for your app. It inspects a deployment package, finds the Mendix Runtime version it needs, and downloads the correct version.
@@ -178,6 +189,61 @@ $appName = 'Name of Mendix app'
 
 # Create new Windows service
 Install-MxService $appName
+```
+
+### Sample Script - Set App Runtime Settings
+
+The following script example demonstrates how to set runtime settings for your app. It applies custom runtime configuration settings to your application using a hashtable of key-value pairs.
+
+```text
+$appName = 'Name of Mendix app'
+$settings = @{
+    'MaxJavaHeapSize' = '2048'           
+    'DatabaseHost' = 'localhost'        
+}      
+
+# Set runtime settings
+Set-MxAppRuntimeSettings $appName -Settings $settings
+```
+
+### Sample Script - Set App Constant
+
+The following script example demonstrates how to set an application constant for your app. It updates a specific constant value in your Mendix app configuration.
+
+```text
+$appName = '{Name of your app}'
+$constants = @{
+    'constantName' = 'constantValue'
+    'constantName2' = 'constantValue2'
+}
+
+# Set application constant
+Set-MxAppConstants $appName -Constants $constants
+```
+
+### Sample Script - Get Server Id
+
+The `Start-MxApp` cmdlet automatically retrieves the Server ID (License ID) when starting a Mendix app. You can use this unique identifier for license tracking and application monitoring. The following script example demonstrates the process required to retrieve Server Id.
+
+```text
+# Start the Mendix app and get Server ID
+$app = Start-MxApp "MyAppName" -NoService -SynchronizeDatabase
+
+# Display the Server ID
+Write-Host "Server ID: $($app.ServerId)"
+```
+
+### Sample Script - Get Runtime Status and App Health Status
+
+The `Start-MxApp` cmdlet retrieves the runtime status and app health status when starting a Mendix app. The following script example demonstrates the process required to retrieve `RuntimeStatus` and `AppHealth`.
+
+```text
+# Start the Mendix app and get runtime status and app health status
+$app = Start-MxApp "MyAppName" -NoService -SynchronizeDatabase
+
+# Display the runtime status and app health status
+Write-Host "Runtime Status: $($app.RuntimeStatus)"
+Write-Host "App Health Status: $($app.AppHealth)"
 ```
 
 ## Troubleshooting

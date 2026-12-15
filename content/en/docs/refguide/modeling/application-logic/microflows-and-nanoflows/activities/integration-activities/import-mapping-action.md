@@ -46,11 +46,11 @@ The [import mapping](/refguide/import-mappings/) defines how to transform the XM
 
 ### Input Content Type
 
-If the import mapping is based on a [message definitions](/refguide/message-definitions/), it can import both XML and JSON. Select whether the input object contains XML or JSON.
+If the import mapping is based on a [message definition](/refguide/message-definitions/), it can import both XML and JSON. Select whether the input object contains XML or JSON.
 
 ### The Input Contains
 
-If the import mapping is based on a [message definitions](/refguide/message-definitions/), it can import both single objects and lists. Select whether the input is a single object or a list of objects.
+If the import mapping is based on a [message definition](/refguide/message-definitions/), it can import both single objects and lists. Select whether the input is a single object or a list of objects.
 
 ### If No Object Was Found
 
@@ -64,21 +64,29 @@ If the selected mapping requires a parameter, you can choose it here.
 
 If the mapping returns a list, you can select a range to determine how many objects are mapped and returned.
 
+{{< expandable-table >}}
+
 | Range | Meaning |
 | --- | --- |
 | All | Map and return all objects. |
 | First | Map and return only the first object. The result of the action will be a single object instead of a list. |
 | Custom | Map and return a given number of objects (limit). The limit is a microflow expression that should result in a number. |
 
+{{< /expandable-table >}}
+
 ### Commit {#commit}
 
 Indicates whether the resulting objects should be committed to the database, and whether event handlers should be triggered.
+
+{{< expandable-table >}}
 
 | Option | Description |
 | --- | --- |
 | Yes | The objects are saved in the database and the [event handlers](/refguide/event-handlers/) are triggered. |
 | Yes without events | The objects are saved in the database, but the [event handlers](/refguide/event-handlers/) are not triggered (default). |
 | No | The objects are created without being saved in the database. You will need a [commit action](/refguide/committing-objects/) to save them. |
+
+{{< /expandable-table >}}
 
 ### Validate Against Schema
 

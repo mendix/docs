@@ -20,6 +20,10 @@ An OQL expression is a query building block that returns a value or a list of va
 
 OQL expressions can be used in `WHERE`, `SELECT`, `GROUP BY`, `UNION`, `HAVING`, and `ON` conditions of `JOIN` clauses. For more information, see [OQL clauses](/refguide/oql-clauses/).
 
+The domain model used in the various examples is shown below:
+
+{{< figure src="/attachments/refguide/modeling/domain-model/oql/oql-expressions-domain-model.png" >}}
+
 ## Aggregations{#aggregates}
 
 Aggregations are functions that reduce a list of values from a retrieved column (or columns) into a single value. They can be used in the following ways:
@@ -78,9 +82,7 @@ STRING_AGG ( attribute_path, separator )
 
 `separator` is any expression of type `STRING`. 
 
-{{% alert color="info" %}}
-This aggregate function is only supported in Java actions.
-{{% /alert %}}
+This aggregate function is supported in View Entities and Datasets starting from Mendix 11.2.0, whereas previously it was only available in Java actions.
 
 ### Examples
 
@@ -90,6 +92,8 @@ In the following examples, the `Sales.Product` entity has five objects with `Nam
 SELECT Name, Stock FROM Sales.Product
 ```
 
+{{< expandable-table >}}
+
 | Name     | Stock |
 |----------|-------|
 | Cheese   | 5     |
@@ -97,6 +101,8 @@ SELECT Name, Stock FROM Sales.Product
 | Tomatoes | 44    |
 | Tomatoes | 44    |
 | Tomatoes | NULL  |
+
+{{< /expandable-table >}}
 
 #### COUNT
 
@@ -106,9 +112,13 @@ The number of rows can be calculated with `COUNT`:
 SELECT COUNT(*) AS ProductCount FROM Sales.Product
 ```
 
+{{< expandable-table >}}
+
 | ProductCount |
 |:------------:|
 |      5       |
+
+{{< /expandable-table >}}
 
 The same result can be retrieved by using `COUNT` on a single attribute:
 
@@ -122,9 +132,13 @@ As there is a `NULL` value in the `Stock` column, when using `COUNT` it will be 
 SELECT COUNT(Stock) AS StockEntryCount FROM Sales.Product
 ```
 
+{{< expandable-table >}}
+
 | StockEntryCount |
 |:---------------:|
 |        4        |
+
+{{< /expandable-table >}}
 
 You can count just unique names with [`DISTINCT`](/refguide/oql-clauses/#distinct):
 
@@ -132,9 +146,13 @@ You can count just unique names with [`DISTINCT`](/refguide/oql-clauses/#distinc
 SELECT COUNT(DISTINCT Name) AS DistinctNameEntryCount FROM Sales.Product
 ```
 
+{{< expandable-table >}}
+
 | DistinctNameEntryCount |
 |:----------------------:|
 |           3            |
+
+{{< /expandable-table >}}
 
 #### AVG
 
@@ -144,9 +162,13 @@ The average stock per product entry:
 SELECT AVG(Stock) AS StockAverage FROM Sales.Product
 ```
 
+{{< expandable-table >}}
+
 | StockAverage  |
 |:-------------:|
 |     36.75     |
+
+{{< /expandable-table >}}
 
 There are duplicate values in the `Stock` column, which can be ignored by using `DISTINCT`. The query below returns the average unique stock:
 
@@ -154,9 +176,13 @@ There are duplicate values in the `Stock` column, which can be ignored by using 
 SELECT AVG(Distinct Stock) AS DistinctStockAverage FROM Sales.Product
 ```
 
+{{< expandable-table >}}
+
 | DistinctStockAverage |
 |:--------------------:|
 |        33.333        |
+
+{{< /expandable-table >}}
 
 #### MAX
 
@@ -166,20 +192,28 @@ The most stock of any one product:
 SELECT MAX(Stock) as StockMax FROM Sales.Product
 ```
 
+{{< expandable-table >}}
+
 | StockMax |
 |:--------:|
 |    54    |
 
+{{< /expandable-table >}}
+
 To return the name(s) of the product(s) with the highest stock level you have to use a subquery. The subquery returns the maximum stock number, which is then compared to each product's stock in the `WHERE` clause:
 
 ```sql
-SELECT HighestStockProductName FROM Sales.Product
+SELECT Name AS HighestStockProductName FROM Sales.Product
 WHERE Stock = (SELECT MAX(P.Stock) FROM Sales.Product P)
 ```
+
+{{< expandable-table >}}
 
 | HighestStockProductName |
 |:-----------------------:|
 |          Milk           |
+
+{{< /expandable-table >}}
 
 #### SUM
 
@@ -189,9 +223,13 @@ The sum of all products in stock:
 SELECT Sum(Stock) AS StockSum FROM Sales.Product
 ```
 
+{{< expandable-table >}}
+
 | StockSum |
 |:--------:|
 |   147    |
+
+{{< /expandable-table >}}
 
 The sum of unique product entries:
 
@@ -199,9 +237,13 @@ The sum of unique product entries:
 SELECT Sum(DISTINCT Stock) AS DistinctStockSum FROM Sales.Product
 ```
 
+{{< expandable-table >}}
+
 | DistinctStockSum |
 |:----------------:|
 |       103        |
+
+{{< /expandable-table >}}
 
 #### STRING_AGG
 
@@ -211,9 +253,13 @@ You can aggregate product names into a single list:
 SELECT STRING_AGG(Name, ',') as ProductNames FROM Sales.Product
 ```
 
+{{< expandable-table >}}
+
 |         ProductNames          |
 |:-----------------------------:|
 | Cheese,Milk,Tomatoes,Tomatoes |
+
+{{< /expandable-table >}}
 
 ## Parameters
 

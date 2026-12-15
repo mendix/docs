@@ -75,10 +75,6 @@ The dynamic classes property allows you to specify one or more cascading stylesh
 
 {{< figure src="/attachments/refguide/modeling/pages/common-widget-properties/dynamic-classes.png" class="no-border" >}}
 
-{{% alert color="info" %}}
-The dynamic classes property was introduced in Mendix Studio Pro 8.14.
-{{% /alert %}}
-
 You can see which widgets in a page have styling applied via the style or class property by clicking the **Show styles** button.
 
 {{% alert color="info" %}}
@@ -92,6 +88,37 @@ Dynamic classes do not require a data container.
 ### Documentation{#documentation}
 
 Some widgets, for example snippets and building blocks, have a **Documentation** property which can be used to store developer documentation. This can be used to explain to other developers how to use these widgets. End-users will never see this documentation.
+
+### System Texts {#texts}
+
+Widgets that include translatable texts display an overview of their [system texts](/refguide/system-texts/) in the **System texts** property. The overview lists the texts that the widget defines and the texts it uses from other widgets or from the app. For each text, the overview shows the **Caption** and the **Text** in the current language.
+
+{{< figure src="/attachments/refguide/modeling/pages/common-widget-properties/system-text-grid.png" alt="The Studio Pro properties dialog box showing the widget's system texts. Some texts have overrides, indicated by bold text." class="no-border" >}}
+
+To manage the translations for all widgets in the app, click **Go to system texts** to open the system text editor.
+
+#### Overriding System Texts {#override-system-texts}
+
+A system text applies to all widgets in the app that use it. To use a different text for a single widget, override the system text for that widget:
+
+1. Select the row of the system text you want to override.
+1. Click **Override** to open the **Edit system text override** dialog box. The dialog box shows the **Category**, **Item**, **Original text**, and **Parameters** of the system text.
+1. Click **Edit** to open the [text template](/refguide/text/#caption-template) editor for the override.
+1. Click **OK** to save the override.
+
+{{< figure src="/attachments/refguide/modeling/pages/common-widget-properties/system-text-override.png" alt="The Studio Pro dialog showing the selected system text and its override." class="no-border" >}}
+
+Texts that have an override in the current language are shown in bold in the overview.
+
+You add an override per language. To add an override in another language, change the [current language](/refguide/translatable-texts/#current-language) and repeat the steps above. In languages without an override, the widget shows the system text.
+
+The parameter values of an override can use the parameters of the system text, as well as other variables on the page or snippet.
+
+To remove an override in the current language, select the text and click **Clear override**.
+
+{{% alert color="info" %}}
+Overrides for system texts per widget were introduced in Studio Pro 11.17.
+{{% /alert %}}
 
 ## Data Source Section{#data-source}
 
@@ -149,62 +176,6 @@ The attribute can be of one of the following [data types](/refguide/data-types/)
 * Long
 * String
 
-## Editability Section{#editability}
-
-{{< figure src="/attachments/refguide/modeling/pages/common-widget-properties/editability-section.png" alt="Common Section" class="no-border" >}}
-
-### Editable
-
-The editable property indicates whether the end-user will be able to change the value displayed by the widget. The possible values are:
-
-| Value                                             | Description                                                                                                                                                                                                                            |
-|---------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Default                                           | The value is editable if the containing data container is editable and if security allows it. For example, if the user that is signed in has write access to the selected attribute (the default value for widgets outside a snippet). |
-| Inherited from snippet call                       | Set to **Default** or **Never** by the containing data container of the snippet call (default value for widgets inside a snippet).                                                                                                     |
-| Never                                             | The value is never editable.                                                                                                                                                                                                           |
-| Conditionally                                     | The value is editable if the specified condition holds (see below).                                                                                                                                                                    |
-| Conditionally (combined with inherited condition) | The value is editable if the specified condition holds and the conditions for all conditional editable data containers also hold.                                                                                                      |
-
-### Condition
-
-If the editable property is set to **Conditionally**, the widget is made editable only if the object of the data container that contains the widget satisfies the specified criteria.
-
-For example, imagine you are creating a personal details form in which the end-user must enter their marital status. In this case, you might wish to disable the input of a marriage date until the end-user indicates that they are married.
-
-#### Based on Value
-
-When selected, this enables the widget while a chosen value matches specific options. The source of the value can be an attribute of an enclosing data container. Using the checkboxes you can select which options enable the widget.
-
-Only Boolean and enumeration attributes can be used for this purpose.
-
-#### Based on Expression
-
-When selected, this enables the widget while a provided [expression](/refguide/expressions/) evaluates to true. The expression may use the variables listed in the expression editor, including:
-
-* `$currentObject`, representing the object of the closest enclosing data container.
-* The objects of any enclosing data container, available under the name of the widget that exposes them (for example `$dataView1`).
-* [Parameters](/refguide/page-properties/#parameters) and [variables](/refguide/page-properties/#variables) defined on the page or snippet.
-
-The expression provided is evaluated in the browser but does not support all the functions that are available in microflows. The autocomplete function will only list those functions which are supported.
-
-{{% alert color="info" %}}
-As the expression is evaluated in the browser, we advise against using secret values (like access keys) in it. In particular, we disallow usages of [constants](/refguide/constants/).
-{{% /alert %}}
-
-### Read-Only Style
-
-This property determines how the widget is rendered if it is read-only. 
-
-| Value                            | Description                                                                                                                                                                                                                   |
-|----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Based on data view               | Set to `Control` or `Text` by the containing data container. *(Default value for widgets inside a data container)*                                                                                                            |
-| Not enclosed by a data container | Defaults to `Text`. *(Default value for widgets outside a data container)*                                                                                                                                                    |
-| Inherited from snippet call      | Set to `Control` or `Text` by the containing data container of the snippet call, or `Text` when the snippet call is not enclosed by a data container. *(Default value for widgets outside a data container inside a snippet)* |
-| Control                          | Widget is displayed but disabled so the value cannot be modified.                                                                                                                                                             |
-| Text                             | Widget is replaced by a textual representation of the value.                                                                                                                                                                  |
-
-{{% alert color="info" %}}Read-only style is not supported on native mobile pages.{{% /alert %}}
-
 ## Label Section {#label}
 
 {{< figure src="/attachments/refguide/modeling/pages/common-widget-properties/label-section.png" alt="Label Section" class="no-border" >}}
@@ -245,6 +216,80 @@ When selected, the result of the given [expression](/refguide/expressions/) is u
 
 The expression provided is evaluated in the browser and, currently, does not support all the functions that are available in microflows. The autocomplete function will only list those functions which are supported.
 
+### Label Position
+
+This property can be configured in the following ways:
+
+* **Default** – The position of the label is determined by the read-only style configuration. In the control case, the label is positioned after the control; in the text case, it is positioned before the control.
+* **Before control** – The label is placed before the check box.
+* **After control** – The label is placed after the check box.
+
+## Editability Section{#editability}
+
+{{< figure src="/attachments/refguide/modeling/pages/common-widget-properties/editability-section.png" alt="Common Section" class="no-border" >}}
+
+### Editable
+
+The editable property indicates whether the end-user will be able to change the value displayed by the widget. The possible values are:
+
+{{< expandable-table >}}
+
+| Value                                             | Description                                                                                                                                                                                                                            |
+|---------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Default                                           | The value is editable if the containing data container is editable and if security allows it. For example, if the user that is signed in has write access to the selected attribute (the default value for widgets outside a snippet). |
+| Inherited from snippet call                       | Set to **Default** or **Never** by the containing data container of the snippet call (default value for widgets inside a snippet).                                                                                                     |
+| Never                                             | The value is never editable.                                                                                                                                                                                                           |
+| Conditionally                                     | The value is editable if the specified condition holds (see below).                                                                                                                                                                    |
+| Conditionally (combined with inherited condition) | The value is editable if the specified condition holds and the conditions for all conditional editable data containers also hold.                                                                                                      |
+
+{{< /expandable-table >}}
+
+### Condition
+
+If the editable property is set to **Conditionally**, the widget is made editable only if the object of the data container that contains the widget satisfies the specified criteria.
+
+For example, imagine you are creating a personal details form in which the end-user must enter their marital status. In this case, you might wish to disable the input of a marriage date until the end-user indicates that they are married.
+
+#### Based on Value
+
+When selected, this enables the widget while a chosen value matches specific options. The source of the value can be an attribute of an enclosing data container. Using the checkboxes you can select which options enable the widget.
+
+Only Boolean and enumeration attributes can be used for this purpose.
+
+#### Based on Expression
+
+When selected, this enables the widget while a provided [expression](/refguide/expressions/) evaluates to true. The expression may use the variables listed in the expression editor, including:
+
+* `$currentObject`, representing the object of the closest enclosing data container.
+* The objects of any enclosing data container, available under the name of the widget that exposes them (for example `$dataView1`).
+* [Parameters](/refguide/page-properties/#parameters) and [variables](/refguide/page-properties/#variables) defined on the page or snippet.
+
+The expression provided is evaluated in the browser but does not support all the functions that are available in microflows. The autocomplete function will only list those functions which are supported.
+
+{{% alert color="info" %}}
+As the expression is evaluated in the browser, we advise against using secret values (like access keys) in it. In particular, we disallow usages of [constants](/refguide/constants/).
+{{% /alert %}}
+
+### Read-Only Style
+
+This property determines how the widget is rendered if it is read-only. 
+
+{{< expandable-table >}}
+
+| Value | Description |
+| ----------------- | ----------- |
+| Based on data view | Set to `Control` or `Text` by the containing data container. *(Default value for widgets inside a data container*) |
+| Not enclosed by a data container | Defaults to `Text`. *(Default value for widgets outside a data container)* |
+| Inherited from snippet call | Set to `Control` or `Text` by the containing data container of the snippet call, or `Text` when the snippet call is not enclosed by a data container. *(Default value for widgets outside a data container inside a snippet)* |
+| Control | Widget is displayed but disabled so the value cannot be modified. |
+| Text | Widget is replaced by a textual representation of the value. |
+
+{{< /expandable-table >}}
+
+{{% alert color="info" %}}
+Read-only style is not supported on native mobile pages.
+{{% /alert %}}
+
 ## Formatting Section{#numeric-formatting}
 
 {{< figure src="/attachments/refguide/modeling/pages/common-widget-properties/numeric-formatting-section.png" alt="Numeric Formatting Section" class="no-border" >}}
@@ -269,13 +314,15 @@ There are three options, described below:
 This mode only applies to values of type Decimal.
 {{% /alert %}}
 
-If set to **Fixed**, the decimal part always will be displayed with the number of places specified in the [Decimal precision](#decimal-precision) property. The value will be rounded using the method defined in the [Rounding](/refguide/app-settings/#rounding) section of **App Settings**.
+If set to **Fixed**, the decimal part always will be displayed with the number of places specified in the [Decimal precision](#decimal-precision) property. The value will be rounded using the method defined in the [Rounding](/refguide/runtime-tab/#rounding) section of **App Settings**.
 
 If set to **Auto**, the whole decimal part of the value will be displayed. No decimal part will be displayed if the value is an integer.
 
 Default: *Fixed*
 
 **Examples**
+
+{{< expandable-table >}}
 
 | Value    | Fixed (2) | Fixed (4) | Auto     |
 |----------|-----------|-----------|----------|
@@ -284,6 +331,8 @@ Default: *Fixed*
 | 19.9944  | 19.99¹    | 19.9944   | 19.9944  |
 | 19.9999  | 20.00¹    | 19.9999   | 19.9999  |
 | 19.99999 | 20.00¹    | 20.0000¹  | 19.99999 |
+
+{{< /expandable-table >}}
 
 <small>¹ The value is rounded to the nearest decimal with the defined number of decimal places.</small>
 
@@ -295,7 +344,7 @@ This only applies to values of type Decimal and is available only when the [Deci
 
 The precision of a value describes the number of decimal places that are used to express that value. This property indicates the number of decimal places (the number of digits following the point).
 
-The way that the number is rounded when displayed is defined in the [Rounding](/refguide/app-settings/#rounding) section of **App Settings**.
+The way that the number is rounded when displayed is defined in the [Rounding](/refguide/runtime-tab/#rounding) section of **App Settings**.
 
 Default: *2*
 
@@ -328,19 +377,19 @@ There are two settings in the validation section which are described below:
 
 This property indicates whether this widget value should be validated and, if so, how. These are the possible options:
 
-* No validation – the data has to be the correct [data type](/refguide/data-types/) for the widget, but otherwise there is no further validation
-* A [predefined validation](#predefined-validation) – see description below
-* A [custom validation](#custom-validation) – see description below
+* No validation – The data has to be the correct [data type](/refguide/data-types/) for the widget, but otherwise there is no further validation.
+* A [predefined validation](#predefined-validation) – See description below.
+* A [custom validation](#custom-validation) – See description below.
 
 #### Predefined Validation{#predefined-validation}
 
 The possible values of a predefined validation are the following:
 
-* **Required** – can be used for values of *all* data types
-* **E-mail** – applies to *String* values
-* **Positive number** – applies to *Decimal*, *Integer*, and *Long* values
-* **Date in the future** – applies to *Date and time* values — compares the date *and time* to `[%CurrentDateTime%]`
-* **Date in the past** – applies to *Date and time* values — compares the date *and time* to `[%CurrentDateTime%]`
+* **Required** – Can be used for values of *all* data types.
+* **E-mail** – Applies to *String* values.
+* **Positive number** – Applies to *Decimal*, *Integer*, and *Long* values.
+* **Date in the future** – Applies to *Date and time* values—compares the date *and time* to `[%CurrentDateTime%]`.
+* **Date in the past** – Applies to *Date and time* values—compares the date *and time* to `[%CurrentDateTime%]`.
 
 #### Custom Validation{#custom-validation}
 
@@ -348,16 +397,16 @@ Custom validation is an expression that follows the [Microflow expression](/refg
 
 There are a number of variables you can use in your expression:
 
-* `$currentObject` – the current object
-* `$value` – variable or the current member (attribute or association) value
+* `$currentObject` – The current object.
+* `$value` – Variable or the current member (attribute or association) value.
 
 {{% alert color="info" %}}
 The expression can access objects of **all** the data containers enclosing the input widget and variables defined on the page or snippet. The objects are given the name of the widget they originate from (for example, `$dataView1`).
 {{% /alert %}}
 
-When a validation is set and it fails for this widget, the message you specify will be shown before the user can use the value in the app.
+When a validation is set and it fails for this widget, the message you specify will be shown before the user can use the value in the app:
 
-Default: *(none)*
+* Default validation message: *(none)*
 
 ### Message
 
@@ -432,8 +481,12 @@ Dynamic classes do not require a data container.
 
 The widget can be made visible to a specific of the user roles available in your application. When activated, this setting will render the widget invisible to all users that are not linked to one of the selected user roles.
 
+{{< expandable-table >}}
+
 | Value            | Description                                                                                                                                                 |
 |------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Applicable roles | The widget is visible if access rules allow it (for example if the user that is signed in has a role for which the target is set to be visible/accessible). |
 | All roles        | The widget is always visible.                                                                                                                               |
 | Selected roles   | This setting will render the widget as invisible to all users that are not linked to one of the selected user roles.                                        |
+
+{{< /expandable-table >}}

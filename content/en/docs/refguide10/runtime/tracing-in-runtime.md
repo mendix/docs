@@ -25,13 +25,15 @@ In Mendix 10.18.0 and above, the runtime generates spans for:
 
 ## Configuration
 
-Since Mendix 10.19.0, 
-
 ### Minimal Configuration {#min-configuration}
 
-#### Mendix 10.19.0 and Above
+In Mendix 10.24, tracing can be enabled from the `App Settings` -> `Configuration` dialog. In the `Tracing` tab you can enable tracing and specify an **Endpoint** and **Service Name**.
 
-In Mendix 10.19 and above, tracing configuration is handled through the [OpenTelemetry Java Agent](https://opentelemetry.io/docs/zero-code/java/agent/). Use the following steps to set up a minimal tracing configuration:
+{{< figure src="/attachments/refguide10/runtime/tracing-in-runtime/tracing-configuration.png" >}}
+
+#### Mendix 10.19.0 to 10.23.x {#min-configuration-pre-10-24}
+
+Between Mendix 10.19 and 10.23.x, tracing configuration is handled through the [OpenTelemetry Java Agent](https://opentelemetry.io/docs/zero-code/java/agent/). Use the following steps to set up a minimal tracing configuration:
 
 1. Download [opentelemetry-javaagent.jar](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/latest/download/opentelemetry-javaagent.jar) from the [OpenTelemetry Java Instrumentation release page](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases).
 1. In the [Server settings](/refguide10/configuration/#server) of Studio Pro, locate the field **Extra JVM parameters** and add the following:
@@ -66,6 +68,8 @@ Below we list the ones that are supported by the Mendix runtime. See [Configure 
 
 In Mendix 10.19.0 and above, the Java Agent can be configured through system properties, which can be added to the **Extra JVM parameters** field (for example, `-Dotel.exporter.otlp.traces.endpoint`), or set through environment variables. 
 
+{{< expandable-table >}}
+
 | Name | Description | Default |
 |------|-------------|---------|
 | `otel.service.name` | The name of the service. | `runtimelauncher` *(In Mendix 10.18 `unknown_service:java`)* |
@@ -77,3 +81,5 @@ In Mendix 10.19.0 and above, the Java Agent can be configured through system pro
 | `otel.exporter.otlp.traces.client.key` | The path to the file containing the private client key to use when verifying a trace client's TLS credentials. The file should contain one private key in PKCS8 PEM format. | By default no client key file is used. |
 | `otel.exporter.otlp.traces.client.certificate` | The path to the file containing trusted certificates to use when verifying a trace client's TLS credentials. The file should contain one or more X.509 certificates in PEM format. | By default no certificate file is used. |
 | `OpenTelemetry.Enabled` *(Mendix 10.18 only)*| Can be set to `true` or `false` in order to disable or enable tracing. | `false` |
+
+{{< /expandable-table >}}

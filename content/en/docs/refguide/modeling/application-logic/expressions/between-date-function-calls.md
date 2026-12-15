@@ -8,7 +8,7 @@ weight: 100
 
 Between date function calls calculate the absolute difference between two dates. The difference will always be zero or a positive number.
 
-## millisecondsBetween {#millisecondsBetween}
+## `millisecondsBetween` {#millisecondsBetween}
 
 The `millisecondsBetween` function calculates the absolute difference between the input values in milliseconds.
 
@@ -16,18 +16,26 @@ The `millisecondsBetween` function calculates the absolute difference between th
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type    |
 | ------------------------------------------------------------ | ------- |
 | The absolute difference between the two dates measured in milliseconds | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -43,7 +51,7 @@ The output is:
 2000
 ```
 
-## secondsBetween {#secondsBetween}
+## `secondsBetween` {#secondsBetween}
 
 The `secondsBetween` function calculates the absolute difference between the input values in seconds.
 
@@ -51,18 +59,26 @@ The `secondsBetween` function calculates the absolute difference between the inp
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                     | Type    |
 | --------------------------------------------------------- | ------- |
 | The absolute difference between the two dates measured in seconds. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -78,7 +94,7 @@ The output is:
 62
 ```
 
-## minutesBetween {#minutesBetween}
+## `minutesBetween` {#minutesBetween}
 
 The `minutesBetween` function calculates the absolute difference between the input values in minutes.
 
@@ -86,18 +102,26 @@ The `minutesBetween` function calculates the absolute difference between the inp
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                     | Type    |
 | --------------------------------------------------------- | ------- |
 | The absolute difference between the two dates measured in minutes. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -113,7 +137,7 @@ The output is:
 1
 ```
 
-## hoursBetween {#hoursBetween}
+## `hoursBetween` {#hoursBetween}
 
 The `hoursBetween` function calculates the absolute difference between the input values in hours.
 
@@ -121,18 +145,26 @@ The `hoursBetween` function calculates the absolute difference between the input
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                   | Type    |
 | ------------------------------------------------------- | ------- |
 | The absolute difference between the two dates measured in hours. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -148,7 +180,7 @@ The output is:
 2.5
 ```
 
-## daysBetween {#daysBetween}
+## `daysBetween` {#daysBetween}
 
 The `daysBetween` function calculates the absolute difference between the input values in days.
 
@@ -156,18 +188,26 @@ The `daysBetween` function calculates the absolute difference between the input 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type             |
 | ------------------------------------------------------------ | ---------------- |
 | The absolute difference between the two dates as a Decimal measured in days. Time is taken into consideration, so comparing `date-x 0:00` with `date-x 06:00` will result in `0.25000000`. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -183,7 +223,7 @@ The output is:
 43
 ```
 
-## weeksBetween {#weeksBetween}
+## `weeksBetween` {#weeksBetween}
 
 The `weeksBetween` function calculates the absolute difference between the input values in weeks.
 
@@ -191,18 +231,26 @@ The `weeksBetween` function calculates the absolute difference between the input
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                   | Type    |
 | ------------------------------------------------------- | ------- |
 | The absolute difference between the two dates measured in weeks. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -218,7 +266,7 @@ The output results in 8 days divided by 7 days in a week:
 1.1428571428571428
 ```
 
-## calendarMonthsBetween {#calendarMonthsBetween}
+## `calendarMonthsBetween` {#calendarMonthsBetween}
 
 The `calendarMonthsBetween` function calculates the absolute difference between the input values in months. Time will be ignored. The dates are assumed to be in the end-user's local time zone.
 
@@ -226,18 +274,26 @@ The `calendarMonthsBetween` function calculates the absolute difference between 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                    | Type            |
 | -------------------------------------------------------- | --------------- |
 | The absolute difference between the two dates measured in months. | Integer/Long    |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -253,7 +309,7 @@ The output results in the amount of months between the two dates:
 7
 ```
 
-## calendarYearsBetween {#calendarYearsBetween}
+## `calendarYearsBetween` {#calendarYearsBetween}
 
 The `calendarYearsBetween` function calculates the absolute difference between the input values in years. Time will be ignored. The dates are assumed to be in the end-user's local time zone.
 
@@ -261,18 +317,26 @@ The `calendarYearsBetween` function calculates the absolute difference between t
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value       | Type          |
 | ----------- | ------------- |
 | First date  | Date and time |
 | Second date | Date and time |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                   | Type            |
 | ------------------------------------------------------- | --------------- |
 | The absolute difference between the two dates measured in years. | Integer/Long    |
+
+{{< /expandable-table >}}
 
 ### Example
 

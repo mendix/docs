@@ -524,7 +524,7 @@ img {
 }
 
 .toc-title { // DB – added class for ToC title styling 
-    color: $color-text-secondary !important;
+    color: $color-text-primary !important;
 }
 
 .td-sidebar-toc hr {
@@ -636,6 +636,11 @@ img {
 .theme-dark .td-toc #TableOfContents a:hover,
 .theme-dark .td-toc #TableOfContents a:focus {
     color: $data-interactive-coral-400;
+}
+
+.td-toc #TableOfContents .activeToc > a,
+.theme-dark .td-toc #TableOfContents .activeToc > a {
+    color: $color-text-primary;
 }
 
 .theme-dark .td-toc #TableOfContents .activeToc {

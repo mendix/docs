@@ -32,7 +32,7 @@ The appearance of a card gives you extra information about the page:
 * A green border indicates a page in a UI module
 * A blue border indicates a page in a module from the Marketplace
 * A thicker border with a home badge indicates a home page
-* A warning badge indicates a page that cannot be reached from any home page or navigation menu, so end-users cannot get to the page by navigating
+* A warning badge indicates a page that cannot be reached from any home page or navigation menu (meaning end-users cannot get to the page by navigating)
 
 Pages are grouped per module in a labeled area.
 
@@ -52,10 +52,10 @@ If you do this, microflows are displayed as small cards. Hovering over a card sh
 
 The arrows between cards show how end-users can navigate your app:
 
-* A gray solid line indicates direct navigation, for example, a button that opens a page, a menu item, or a home page.
-* A blue line indicates navigation through a microflow.
-* A green dotted line indicates navigation through a nanoflow.
-* A gray dashed line indicates back navigation: navigation that leads back to a page earlier in the flow.
+* A gray solid line indicates direct navigation, for example, a button that opens a page, a menu item, or a home page
+* A blue line indicates navigation through a microflow
+* A green dotted line indicates navigation through a nanoflow
+* A gray dashed line indicates back navigation: navigation that leads back to a page earlier in the flow
 
 When microflows and nanoflows are shown as cards, the arrows are gray by default. They only show their color when you hover over them or select a connected microflow or nanoflow.
 
@@ -85,36 +85,36 @@ Other ways of navigating, such as opening a link, are not shown.
 
 You can do the following on the canvas:
 
-* Double-clicking a page, microflow, or nanoflow card opens an editor for that document.
-* Click **Fit to screen** in the toolbar to show all content.
-* Use the minimap to see where you are on the canvas. Clicking the minimap will take you to that part of the canvas.
+* Double-clicking a page, microflow, or nanoflow card opens an editor for that document
+* Click **Fit to screen** in the toolbar to show all content
+* Use the minimap to see where you are on the canvas (clicking the minimap will take you to that part of the canvas)
 
-The layout is automatic, meaning cards can't be moved around.
+The layout is automatic, meaning cards cannot be moved around.
 
 ### Working with Pages
 
 When you hover over a page card, the following options appear:
 
-* **Change with Maia** – opens the page preview, where you can change the page with Maia. See [Changing a Page with Maia](#change-page-with-maia).
-* **Open in tab** – opens the page in the page editor
+* **Change with Maia** – Opens the page preview, where you can change the page with Maia. See [Changing a Page with Maia](#change-page-with-maia).
+* **Open in tab** – Opens the page in the page editor.
 
 {{< figure src="/attachments/refguide/modeling/pages/storyboard/page-card-hover.png" alt="Hovered page card showing the Change with Maia and Open in tab buttons, and the + handle below the card" width="500" >}}
 
 When you right-click a page card, you can choose from the following options:
 
-* **Change with Maia** – opens the page preview, where you can change the page with Maia
-* **Go to document** – opens the page in the page editor
-* **Regenerate preview** – creates a new preview of the page, useful in cases where you think the preview screenshot is not entirely up to date
-* **Delete** – deletes the page from the app. This requires additional confirmation
+* **Change with Maia** – Opens the page preview, where you can change the page with Maia,
+* **Go to document** – Opens the page in the page editor.
+* **Regenerate preview** – Creates a new preview of the page, useful in cases where you think the preview screenshot is not entirely up to date.
+* **Delete** – Deletes the page from the app. This requires additional confirmation.
 
 ### Filtering and Searching {#filtering}
 
 Use the toolbar to choose which part of your app is shown:
 
-* **Modules** – choose which modules are shown. The list shows how many pages each module contains. By default, the **System** module and modules from the Marketplace are hidden.
-* **User roles** – show only the pages that the selected user roles can open, and only the home pages for these roles. This filter is only available if security is enabled for your app.
-* **Navigation profiles** – show only the pages that can be reached from the selected navigation profiles. Select **Unreachable pages** to also show pages that cannot be reached from any navigation profile.
-* **Search** – type (part) of the name of a page and matching pages are highlighted. If there's a matching page outside of the currently visible area, indicators appear on the edge of the screen. Clicking one of these takes you to the matching page.
+* **Modules** – Chooses which modules are shown. The list shows how many pages each module contains. By default, the **System** module and modules from the Marketplace are hidden.
+* **User roles** – Shows only the pages that the selected user roles can open, and only the home pages for these roles. This filter is only available if security is enabled for your app.
+* **Navigation profiles** – Shows only the pages that can be reached from the selected navigation profiles. Select **Unreachable pages** to also show pages that cannot be reached from any navigation profile.
+* **Search** – Types (part) of the name of a page and matching pages are highlighted. If there is a matching page outside of the currently visible area, indicators appear on the edge of the screen. Clicking one of these takes you to the matching page.
 
 ## Page Previews {#page-previews}
 
@@ -122,8 +122,8 @@ Storyboard takes a screenshot that acts as a preview for each page. This happens
 
 The previews are kept up to date automatically:
 
-* When you change a page, a new preview is created. The old preview stays visible, with a loading indicator, until the new one is ready.
-* When you switch to another language in your app, all previews are created again in that language.
+* When you change a page, a new preview is created (the old preview stays visible, with a loading indicator, until the new one is ready)
+* When you switch to another language in your app, all previews are created again in that language
 
 You can also create previews again manually: right-click a page and select **Regenerate preview** for one page, or click **Refresh all previews** in the toolbar for all pages.
 
@@ -138,9 +138,9 @@ In all prompts, press <kbd>Enter</kbd> to send your request. To close a prompt w
 To add a page that can be reached from an existing page, do the following:
 
 1. Hover over the page card. A **+** handle appears at the bottom of the card (or on the right, in a **Left to right** layout).
-2. Click the **+** handle.
-3. Describe the page you want to add, and how end-users should get to it from the existing page.
-4. Press <kbd>Enter</kbd>.
+1. Click the **+** handle.
+1. Describe the page you want to add, and how end-users should get to it from the existing page.
+1. Press <kbd>Enter</kbd>.
 
 Maia creates the new page and connects it to the existing page. Maia may ask follow up questions, for example if it is not clear how the navigation should work. After the new page has been created, it appears automatically in storyboard.
 
@@ -151,9 +151,9 @@ To add a page that is not connected to any other page, right-click an empty part
 To connect two existing pages, do the following:
 
 1. Hover over the page you want to navigate from.
-2. Drag the **+** handle onto the page you want to navigate to.
-3. Describe how the pages should be connected, for example, *add a button to the header that opens the page*.
-4. Press <kbd>Enter</kbd>.
+1. Drag the **+** handle onto the page you want to navigate to.
+1. Describe how the pages should be connected, for example, *add a button to the header that opens the page*.
+1. Press <kbd>Enter</kbd>.
 
 Maia adds the navigation between the pages. When the change has been made, the new connection appears in storyboard.
 

@@ -17,8 +17,12 @@ Pass the name of the widget, the column caption, and the row caption of the chec
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
----- | -------- | -------- | ---------------
-Widget Name | String | Yes | The name of the Grid Selector widget.
-Column Caption | String | Yes | The column caption of the checkbox cell you want to toggle.
-Row Caption | String | Yes | The row caption of the checkbox cell you want to toggle.
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Widget Name | String | Yes | The name of the Grid Selector widget. |
+| Column Caption | String | Yes | The column caption of the checkbox cell you want to toggle. |
+| Row Caption | String | Yes | The row caption of the checkbox cell you want to toggle. |
+
+{{< /expandable-table >}}

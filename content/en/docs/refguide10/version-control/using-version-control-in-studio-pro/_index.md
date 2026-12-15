@@ -56,6 +56,8 @@ The status of your app is a summary of all the changes in your working copy when
 
 The **App Explorer** shows an icon in front of items (such as documents, folders, and modules) to present that are changed in some way. The different icons indicate the different kinds of changes which have been made.
 
+{{< expandable-table >}}
+
 | Icon | Meaning |
 | --- | --- |
 | {{< figure src="/attachments/refguide10/version-control/using-version-control-in-studio-pro/no-changes.png" class="no-border" >}} | Nothing happened to this item. It is unchanged with the respect to the original. |
@@ -64,6 +66,8 @@ The **App Explorer** shows an icon in front of items (such as documents, folders
 | {{< figure src="/attachments/refguide10/version-control/using-version-control-in-studio-pro/item-moved.png" class="no-border" >}} | You moved this item to another position in the app tree. |
 | {{< figure src="/attachments/refguide10/version-control/using-version-control-in-studio-pro/item-deleted.png" class="no-border" >}} | You deleted this item. |
 | {{< figure src="/attachments/refguide10/version-control/using-version-control-in-studio-pro/item-conflicting.png" class="no-border" >}} | You and somebody else made conflicting changes to this item. For more information, see the [Dealing With Conflicts](#conflicts) section below. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 In the **App Explorer**, there is only room for one icon for each item. If an item is both modified and moved, it is shown as modified with a yellow icon.

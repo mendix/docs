@@ -15,6 +15,8 @@ You can use the **Edit** menu to perform various actions, such as cut, copy, and
 
 The **Edit** menu items are described in the table below:
 
+{{< expandable-table >}}
+
 | Menu Item (Shortcut Key)                                     | Description                                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | **Undo** (<kbd>Ctrl</kbd> + <kbd>Z</kbd>)                    | Undoes the last action in a document tab. Undo and redo actions are unlimited. |
@@ -34,6 +36,8 @@ The **Edit** menu items are described in the table below:
 | **Next Error** (<kbd>F8</kbd>)                               | Highlights the next error in the **Error List** pane and opens it in an editor. |
 | **Previous Error** (<kbd>Shift</kbd> + <kbd>F8</kbd>)        | Highlights the previous error result in the **Error List** pane and opens it in an editor. |
 | **Preferences**                                              | Opens the **Preferences** dialog box, where you can set your general, model, and advanced editing preferences. For more information on the **Preferences** dialog box, see [Preferences](/refguide/preferences-dialog/). |
+
+{{< /expandable-table >}}
 
 ## Read More
 

@@ -293,27 +293,35 @@ It all comes down to following certain steps to achieve the right result.
 1. Use the ATS Recorder. If the ATS Recorder does not work go to step 2.
 2. The recorder not working, does not mean ATS cannot interact with the widget. Select the action that goes with the task you want to perform.
 
-    Task                             | Action |
-    ----------------------------------|:------:|
-    Finding a widget                 | The [*Find/Assert Widget*](/appstore/partner-solutions/ats/rg-one-findassert-widget/) action. |
-    Clicking a widget                | The [*Click Widget*](/appstore/partner-solutions/ats/rg-one-click-widget/) action. |
-    Cover an input widget            | The [*Set Value*](/appstore/partner-solutions/ats/rg-one-set-value/) action. |
-    Retrieving a value from a widget | The [*Get Value*](/appstore/partner-solutions/ats/rg-one-get-value/) action. |
-    Asserting values/information     | The [*Assert Value*](/appstore/partner-solutions/ats/rg-one-assert-value/) action. |
-    Generating values/information    | Please read the section for more information. |
+    {{< expandable-table >}}
+
+    | Task | Action |
+    | --- | :---: |
+    | Finding a widget | The [*Find/Assert Widget*](/appstore/partner-solutions/ats/rg-one-findassert-widget/) action. |
+    | Clicking a widget | The [*Click Widget*](/appstore/partner-solutions/ats/rg-one-click-widget/) action. |
+    | Cover an input widget | The [*Set Value*](/appstore/partner-solutions/ats/rg-one-set-value/) action. |
+    | Retrieving a value from a widget | The [*Get Value*](/appstore/partner-solutions/ats/rg-one-get-value/) action. |
+    | Asserting values/information | The [*Assert Value*](/appstore/partner-solutions/ats/rg-one-assert-value/) action. |
+    | Generating values/information | Please read the section for more information. |
+
+    {{< /expandable-table >}}
 
     If these don't work because you don't have an mx-name or they don't cover the task go to step 3.
 
 3. If your task is not covered by the generic action use the following search terms depending on your task.
 
-    Task                             | Search Term |
-    ----------------------------------|:------:|
-    Finding a widget                 | "Find" in combination with the name of the widget. |
-    Clicking a widget                | "Click" in combination with the name of the widget. |
-    Cover an input widget            | "Set" in combination with the name of the widget. |
-    Retrieving a value from a widget | "Get" in combination with the name of the widget. |
-    Asserting values/information     | "Assert" in combination with the name of the widget. |
-    Generating values/information    | Please read the section for more information. |
+    {{< expandable-table >}}
+
+    | Task | Search Term |
+    | --- | :---: |
+    | Finding a widget | "Find" in combination with the name of the widget. |
+    | Clicking a widget | "Click" in combination with the name of the widget. |
+    | Cover an input widget | "Set" in combination with the name of the widget. |
+    | Retrieving a value from a widget | "Get" in combination with the name of the widget. |
+    | Asserting values/information | "Assert" in combination with the name of the widget. |
+    | Generating values/information | Please read the section for more information. |
+
+    {{< /expandable-table >}}
 
     If you are certain that ATS does not support you task go to step 4.
 

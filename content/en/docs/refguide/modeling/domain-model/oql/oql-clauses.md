@@ -140,12 +140,16 @@ FROM Sales.Customer
 
 returns
 
+{{< expandable-table >}}
+
 | FName | LName |
 | ----- | ----- |
 | John  | Doe   |
 | Jane  | Doe   |
 | Jane  | Doe   |
 | Jane  | Moose |
+
+{{< /expandable-table >}}
 
 The following query, using `DISTINCT` will result only in unique last names
 
@@ -156,10 +160,14 @@ FROM Sales.Customer
 
 returns
 
+{{< expandable-table >}}
+
 | LName |
 | ----- |
 | Doe   |
 | Moose |
+
+{{< /expandable-table >}}
 
 If multiple attributes are selected, the result is all the unique combinations that are present in the database:
 
@@ -170,11 +178,15 @@ FROM Sales.Customer
 
 returns
 
+{{< expandable-table >}}
+
 | FName | LName |
 | ----- | ----- |
 | John  | Doe   |
 | Jane  | Doe   |
 | Jane  | Moose |
+
+{{< /expandable-table >}}
 
 `DISTINCT` can also be combined with `*`.
 
@@ -191,12 +203,16 @@ FROM Sales.Customer
 
 returns
 
+{{< expandable-table >}}
+
 | ID              | FName | LName |
 | --------------- | ----- | ----- |
 | 562949953421521 | John  | Doe   |
 | 562949953421683 | Jane  | Doe   |
 | 562949953421777 | Jane  | Doe   |
 | 562949953421923 | Jane  | Moose |
+
+{{< /expandable-table >}}
 
 ### Expressions
 
@@ -237,12 +253,16 @@ FROM Sales.Customer
 WHERE Sales.Customer/LastName = 'Doe'
 ```
 
+{{< expandable-table >}}
+
 | CustomerName | RequestNumber | OrthogonalRequestNumber |
 | ------------ | ------------- | ----------------------- |
 | Doe          | 1                | 1                       |
 | Doe          | 1                | 2                       |
 | Doe          | 2                | 1                       |
 | Doe          | 2                | 2                       |
+
+{{< /expandable-table >}}
 
 ## `FROM` Clause {#from}
 
@@ -323,6 +343,8 @@ FROM Sales.Customer, Sales.Request
 
  This returns get all attributes of both entities. Every object of the first entity is combined with every object of the second entity, which results in a cartesian product of objects of the two entities.
 
+{{< expandable-table >}}
+
 | sales$customer.ID | FirstName | LastName | sales$request.ID | CustomerName | Number |
 | ---------------   | -----     | -----    | ---------------- | ------------ | ------ |
 | 562949953421521   | John      | Doe      | 1688849860264073 | Doe          | 1      |
@@ -335,6 +357,8 @@ FROM Sales.Customer, Sales.Request
 | 562949953421923   | Jane      | Moose    | 1688849860264654 | Caribou      | -1     |
 | 562949953422131   | Jim       | Elk      | 1688849860264654 | Caribou      | -1     |
 
+{{< /expandable-table >}}
+
 You can specify conditions to filter the results in a `WHERE` clause (see more details and examples in [`WHERE` Clause](#where), below)
 
 ```sql
@@ -345,10 +369,14 @@ WHERE Cust.LastName = Req.CustomerName
 
 returns
 
+{{< expandable-table >}}
+
 | sales$customer.ID | FirstName | LastName | sales$request.ID | CustomerName | Number |
 | ---------------   | -----     | -----    | ---------------- | ------------ | ------ |
 | 562949953421521   | John      | Doe      | 1688849860264073 | Doe          | 1      |
 | 562949953421923   | Jane      | Moose    | 1688849860264231 | Moose        | 2      |
+
+{{< /expandable-table >}}
 
 To avoid ambiguity in case of duplicate attribute names, you should use the entity name or alias when specifying columns to be selected. The format in that case is, respectively, `<module>.<entity>/<attribute>` or `<alias>/<attribute>`. You can also retrieve all attributes of a particular entity using `<alias>/*`. For example:
 
@@ -362,10 +390,14 @@ WHERE Cust.LastName = Req.CustomerName
 
 returns
 
+{{< expandable-table >}}
+
 | FirstName | sales$request.ID | CustomerName | Number |
 | -----     | ---------------- | ------------ | ------ |
 | John      | 1688849860264073 | Doe          | 1      |
 | Jane      | 1688849860264231 | Moose        | 2      |
+
+{{< /expandable-table >}}
 
 ### Select from Multiple Tables using `JOIN` {#join}
 
@@ -410,10 +442,14 @@ FROM Sales.Customer Cust
 JOIN Sales.Request Req ON Cust.LastName = Req.CustomerName
 ```
 
+{{< expandable-table >}}
+
 | LastName     | Number |
 | ------------ | ------ |
 | Doe          | 1      |
 | Moose        | 2      |
+
+{{< /expandable-table >}}
 
 If the model contains an association between `Sales.Request` and `Sales.Customer`, a more logical way to write this query would be to use a join on association:
 
@@ -423,10 +459,14 @@ FROM Sales.Customer Cust
 JOIN Cust/Sales.Request_Customer/Sales.Request Req
 ```
 
+{{< expandable-table >}}
+
 | LastName     | Number |
 | ------------ | ------ |
 | Doe          | 1      |
 | Moose        | 2      |
+
+{{< /expandable-table >}}
 
 ##### `LEFT OUTER JOIN`
 
@@ -448,11 +488,15 @@ FROM Sales.Customer Cust
 LEFT OUTER JOIN Sales.Request Req ON Cust.LastName = Req.CustomerName
 ```
 
+{{< expandable-table >}}
+
 | LastName     | Number |
 | ------------ | ------ |
 | Doe          | 1      |
 | Moose        | 2      |
 | Elk          | Null   |
+
+{{< /expandable-table >}}
 
 `LEFT OUTER JOIN` over association is also supported:
 
@@ -462,11 +506,15 @@ FROM Sales.Customer Cust
 LEFT OUTER JOIN Cust/Sales.Request_Customer/Sales.Request Req
 ```
 
+{{< expandable-table >}}
+
 | LastName     | Number |
 | ------------ | ------ |
 | Doe          | 1      |
 | Moose        | 2      |
 | Elk          | NULL   |
+
+{{< /expandable-table >}}
 
 ##### `RIGHT OUTER JOIN`
 
@@ -488,11 +536,15 @@ FROM Sales.Customer Cust
 RIGHT OUTER JOIN Sales.Request Req ON Cust.LastName = Req.CustomerName
 ```
 
+{{< expandable-table >}}
+
 | LastName     | Number |
 | ------------ | ------ |
 | Doe          | 1      |
 | Moose        | 2      |
 | NULL         | -1     |
+
+{{< /expandable-table >}}
 
 `RIGHT OUTER JOIN` over association is also supported:
 
@@ -502,11 +554,15 @@ FROM Sales.Customer Cust
 RIGHT OUTER JOIN Cust/Sales.Request_Customer/Sales.Request Req
 ```
 
+{{< expandable-table >}}
+
 | LastName     | Number |
 | ------------ | ------ |
 | Doe          | 1      |
 | Moose        | 2      |
 | NULL         | -1     |
+
+{{< /expandable-table >}}
 
 ##### `FULL OUTER JOIN`
 
@@ -528,12 +584,16 @@ FROM Sales.Customer Cust
 FULL OUTER JOIN Sales.Request Req ON Cust.LastName = Req.CustomerName
 ```
 
+{{< expandable-table >}}
+
 | LastName     | Number |
 | ------------ | ------ |
 | Doe          | 1      |
 | Moose        | 2      |
 | Elk          | NULL   |
 | NULL         | -1     |
+
+{{< /expandable-table >}}
 
 `FULL OUTER JOIN` over association is also supported:
 
@@ -543,12 +603,16 @@ FROM Sales.Customer Cust
 FULL OUTER JOIN Cust/Sales.Request_Customer/Sales.Request Req
 ```
 
+{{< expandable-table >}}
+
 | LastName     | Number |
 | ------------ | ------ |
 | Doe          | 1      |
 | Moose        | 2      |
 | Elk          | NULL   |
 | NULL         | -1     |
+
+{{< /expandable-table >}}
 
 ### Select from a Subquery
 
@@ -580,9 +644,13 @@ FROM Sales.Customer
 WHERE LastName = 'Doe'
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 | --------- | -------- |
 | John      | Doe      |
+
+{{< /expandable-table >}}
 
 It is possible to specify multiple conditions in a constraint using logical operators `AND` and `OR`.
 
@@ -603,10 +671,14 @@ WHERE
 	Number < 0
 ```
 
+{{< expandable-table >}}
+
 | CustomerName | Number |
 | ------------ | ------ |
 | Doe          | 1      |
 | Caribou      | -1     |
+
+{{< /expandable-table >}}
 
 You can modify the precedence of logical operators using parentheses:
 
@@ -623,9 +695,13 @@ WHERE
 	Number < 0
 ```
 
+{{< expandable-table >}}
+
 | CustomerName | Number |
 | ------------ | ------ |
 | Caribou      | -1     |
+
+{{< /expandable-table >}}
 
 You can also use a subquery in `WHERE`. See [Subquery in `WHERE`](/refguide/oql-clauses/#subquery-in-where) for examples.
 
@@ -642,9 +718,13 @@ WHERE
 	Sales.Customer/Sales.Request_Customer/Sales.Request/Number = 1
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 | --------- | -------- |
 | John      | Doe      |
+
+{{< /expandable-table >}}
 
 #### `WHERE` Clause Returns `NULL`
 
@@ -656,8 +736,12 @@ FROM Sales.Customer
 WHERE NULL
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 | --------- | -------- |
+
+{{< /expandable-table >}}
 
 ## `GROUP BY` Clause {#group-by}
 
@@ -711,11 +795,15 @@ FROM Sales.Location
 GROUP BY Brand
 ```
 
+{{< expandable-table >}}
+
 | Brand  | SumStock |
 | ------ | -----    |
 | Cinco  | 5        |
 | Rekall | 12       |
 | Veidt  | 26       |
+
+{{< /expandable-table >}}
 
 #### `GROUP BY` with Multiple Aggregates
 
@@ -731,11 +819,15 @@ FROM Sales.Location
 GROUP BY Brand
 ```
 
+{{< expandable-table >}}
+
 | Brand  | SumStock | MinStock | MaxStock |
 | ------ | -----    | -----    | -----    |
 | Cinco  | 5        | 5        | 5        |
 | Rekall | 12       | 3        | 9        |
 | Veidt  | 26       | 1        | 23       |
+
+{{< /expandable-table >}}
 
 #### `GROUP BY` Multiple Attributes
 
@@ -747,6 +839,8 @@ FROM Sales.Location
 GROUP BY Brand, City
 ```
 
+{{< expandable-table >}}
+
 | Brand  | City      | SumStock |
 | ------ | ------    | -----    |
 | Cinco  | Rotterdam | 5        |
@@ -754,6 +848,8 @@ GROUP BY Brand, City
 | Rekall | Zwolle    | 3        |
 | Veidt  | Rotterdam | 24       |
 | Veidt  | Utrecht   | 2        |
+
+{{< /expandable-table >}}
 
 #### Using Functions with `GROUP BY`
 
@@ -765,11 +861,15 @@ FROM Sales.Location
 GROUP BY Brand
 ```
 
+{{< expandable-table >}}
+
 | Brand  | NameLen | SumStock |
 | ------ | ------  | -----    |
 | Cinco  | 5       | 5        |
 | Rekall | 6       | 12       |
 | Veidt  | 5       | 26       |
+
+{{< /expandable-table >}}
 
 You can also use functions of attributes in `GROUP BY`. Please note that if `GROUP BY` contains a function of an attribute, the attribute itself cannot be present in the `SELECT` clause because that would lead to ambiguity.
 
@@ -779,11 +879,15 @@ FROM Sales.Location
 GROUP BY LENGTH(Brand)
 ```
 
+{{< expandable-table >}}
+
 | NameLen | SumStock |
 | ------  | -----    |
 | 5       | 5        |
 | 6       | 12       |
 | 5       | 26       |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 `GROUP BY` behavior in OQL relies on the behavior of the underlying database. Some functionality is allowed by OQL syntax, but its implementation differs per vendor.
@@ -808,10 +912,14 @@ HAVING COUNT(*) > 1
 
 ```
 
+{{< expandable-table >}}
+
 | Brand  | SumStock | LocationCount |
 | ------ | -----    | ----          |
 | Rekall | 12       | 2             |
 | Veidt  | 26       | 3             |
+
+{{< /expandable-table >}}
 
 You can use aggregate functions that are not present in `SELECT`:
 
@@ -823,9 +931,13 @@ HAVING COUNT(*) > 1 AND SUM(Stock) < 20
 
 ```
 
+{{< expandable-table >}}
+
 | Brand  |
 | ------ |
 | Rekall |
+
+{{< /expandable-table >}}
 
 You can also use [more complex expressions](/refguide/oql-expression-syntax/) such as subqueries and functions in `HAVING`:
 
@@ -880,6 +992,8 @@ FROM Sales.SalesPerson
 ORDER BY LastName
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 | -----     | -----    |
 | John      | Doe      |
@@ -887,6 +1001,8 @@ ORDER BY LastName
 | Oliver    | Doe      |
 | Oliver    | Moose    |
 | Jane      | Moose    |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 For information on the default ordering behavior of NULL values, see the [NULL Values Order Behavior](/refguide/ordering-behavior/#null-ordering-behavior) section of *Order By Behavior*.
@@ -908,6 +1024,8 @@ FROM Sales.SalesPerson
 ORDER BY LastName ASC
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 | -----     | -----    |
 | John      | Doe      |
@@ -915,6 +1033,8 @@ ORDER BY LastName ASC
 | Oliver    | Doe      |
 | Oliver    | Moose    |
 | Jane      | Moose    |
+
+{{< /expandable-table >}}
 
 ### DESC
 
@@ -928,6 +1048,8 @@ FROM Sales.SalesPerson
 ORDER BY LastName DESC
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 | -----     | -----    |
 | Oliver    | Moose    |
@@ -935,6 +1057,8 @@ ORDER BY LastName DESC
 | John      | Doe      |
 | Amelia    | Doe      |
 | Oliver    | Doe      |
+
+{{< /expandable-table >}}
 
 ### Multiple `ORDER BY` Criteria
 
@@ -948,6 +1072,8 @@ FROM Sales.SalesPerson
 ORDER BY LastName, FirstName
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 | -----     | -----    |
 | Amelia    | Doe      |
@@ -955,6 +1081,8 @@ ORDER BY LastName, FirstName
 | Oliver    | Doe      |
 | Jane      | Moose    |
 | Oliver    | Moose    |
+
+{{< /expandable-table >}}
 
 You can apply `ASC` and `DESC` modifiers to each criterion separately:
 
@@ -964,6 +1092,8 @@ FROM Sales.SalesPerson
 ORDER BY LastName DESC, FirstName ASC
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 | -----     | -----    |
 | Jane      | Moose    |
@@ -971,6 +1101,8 @@ ORDER BY LastName DESC, FirstName ASC
 | Amelia    | Doe      |
 | John      | Doe      |
 | Oliver    | Doe      |
+
+{{< /expandable-table >}}
 
 ### `ORDER BY` Associated Attribute
 
@@ -986,11 +1118,15 @@ FROM Sales.Customer
 ORDER BY Sales.Customer/Sales.Request_Customer/Sales.Request/Number
 ```
 
+{{< expandable-table >}}
+
 | LastName     |
 | ------------ |
 | Doe          |
 | Moose        |
 | Elk          |
+
+{{< /expandable-table >}}
 
 ## `LIMIT` and `OFFSET` Clauses {#limit-offset}
 
@@ -1021,11 +1157,15 @@ ORDER BY LocationNumber
 LIMIT 3
 ```
 
+{{< expandable-table >}}
+
 | Brand  | City      | LocationNumber |
 | ------ | -----     | -----          |
 | Cinco  | Rotterdam | 1              |
 | Veidt  | Rotterdam | 2              |
 | Rekall | Zwolle    | 3              |
+
+{{< /expandable-table >}}
 
 ### `OFFSET` Clause
 
@@ -1040,12 +1180,16 @@ ORDER BY LocationNumber
 OFFSET 2
 ```
 
+{{< expandable-table >}}
+
 | Brand  | City      | LocationNumber |
 | ------ | -----     | -----          |
 | Rekall | Zwolle    | 3              |
 | Rekall | Utrecht   | 4              |
 | Veidt  | Utrecht   | 5              |
 | Veidt  | Rotterdam | 6              |
+
+{{< /expandable-table >}}
 
 `LIMIT` and `OFFSET` can be combined in one query.
 
@@ -1059,11 +1203,15 @@ LIMIT 3
 OFFSET 2
 ```
 
+{{< expandable-table >}}
+
 | Brand  | City      | LocationNumber |
 | ------ | -----     | -----          |
 | Rekall | Zwolle    | 3              |
 | Rekall | Utrecht   | 4              |
 | Veidt  | Utrecht   | 5              |
+
+{{< /expandable-table >}}
 
 ## `UNION` Clause {#oql-union}
 
@@ -1116,6 +1264,8 @@ SELECT FirstName, LastName
 FROM Sales.Customer
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 |-----------|----------|
 | John      | Doe      |
@@ -1124,6 +1274,8 @@ FROM Sales.Customer
 | Oliver    | Moose    |
 | Jane      | Moose    |
 | Jane      | Doe      |
+
+{{< /expandable-table >}}
 
 Some names are duplicated across the tables, so only some entries are included in the result. The query below uses `UNION ALL` to include all names the result:
 
@@ -1135,6 +1287,8 @@ SELECT FirstName, LastName
 FROM Sales.Customer
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 |-----------|----------|
 | John      | Doe      |
@@ -1147,6 +1301,8 @@ FROM Sales.Customer
 | Jane      | Doe      |
 | Jane      | Moose    |
 
+{{< /expandable-table >}}
+
 The following query performs a self union of a table, returning fewer rows than the original table, as only distinct rows are included in the result.
 
 ```sql
@@ -1157,11 +1313,15 @@ SELECT FirstName FName, LastName LName
 FROM Sales.Customer
 ```
 
+{{< expandable-table >}}
+
 | FName | LName |
 | ----- | ----- |
 | John  | Doe   |
 | Jane  | Doe   |
 | Jane  | Moose |
+
+{{< /expandable-table >}}
 
 The result of the union can also be sorted and limited, similar to a normal `SELECT` clause. This query retrieves the first 4 names sorted on both first and last name:
 
@@ -1175,12 +1335,16 @@ ORDER BY FirstName, LastName
 LIMIT 4
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 |-----------|----------|
 | Amelia    | Doe      |
 | Jane      | Doe      |
 | Jane      | Moose    |
 | John      | Doe      |
+
+{{< /expandable-table >}}
 
 `UNION` can be chained to use more than 2 select queries as a source. This query collects all distinct first and last names into a single column in a single table:
 
@@ -1194,6 +1358,8 @@ UNION
 SELECT LastName AS Name FROM Sales.Customer
 ```
 
+{{< expandable-table >}}
+
 | Name   |
 |--------|
 | John   |
@@ -1202,6 +1368,8 @@ SELECT LastName AS Name FROM Sales.Customer
 | Jane   |
 | Doe    |
 | Moose  |
+
+{{< /expandable-table >}}
 
 #### Parenthesized `UNION` Subqueries {#oql-union-parentheses}
 
@@ -1231,10 +1399,14 @@ UNION
 ORDER BY Stock ASC
 ```
 
+{{< expandable-table >}}
+
 | Brand  | City       | Stock |
 | ------ | ---------- | ----- |
 | Veidt  | Utrecht    | 2     |
 | Veidt  | Rotterdam  | 23    |
+
+{{< /expandable-table >}}
 
 #### Union of Different Types
 
@@ -1245,20 +1417,28 @@ SELECT Sale
 FROM Sales.BulkSales
 ```
 
+{{< expandable-table >}}
+
 | Sale |
 |------|
 | 350  |
 | 200  |
+
+{{< /expandable-table >}}
 
 ```sql
 SELECT Sale
 FROM Sales.Sales
 ```
 
+{{< expandable-table >}}
+
 | Sale  |
 |-------|
 | 42.25 |
 | 15.5  |
+
+{{< /expandable-table >}}
 
 Performing a `UNION` of the entities will result in a column of type `DECIMAL`:
 
@@ -1268,12 +1448,16 @@ UNION
 SELECT Sale FROM Sales.Sales
 ```
 
+{{< expandable-table >}}
+
 | CombinedSale |
 |--------------|
 | 350          |
 | 200          |
 | 42.25        |
 | 15.5         |
+
+{{< /expandable-table >}}
 
 #### Union of Associations
 
@@ -1286,10 +1470,14 @@ SELECT *
 FROM Sales.ExtraInfo
 ```
 
+{{< expandable-table >}}
+
 | ID              | CustomerName |
 |-----------------|--------------|
 | 403600446162337 | Doe          |
 | 403600446169432 | Elk          |
+
+{{< /expandable-table >}}
 
 The query below combines associations to the `Sales.Customer` entity from 2 different source entities with duplicates:
 
@@ -1303,12 +1491,16 @@ SELECT Cust.LastName as CustomerName FROM (
 ) AS Cust
 ```
 
+{{< expandable-table >}}
+
 | CustomerName |
 |--------------|
 | Doe          |
 | Moose        |
 | Doe          |
 | Elk          |
+
+{{< /expandable-table >}}
 
 ## Subqueries
 
@@ -1333,11 +1525,15 @@ SELECT
 FROM Sales.Request Req
 ```
 
+{{< expandable-table >}}
+
 | RequestNumber | CustomerCount |
 | ------------- | ------------- |
 | 1             | 1             |
 | 2             | 1             |
 | -1            | 0             |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 If you use a subquery as an expression in `SELECT`, then such subquery should always return a single row and column. If the subquery returns more than one row or column, that will lead to an exception during runtime.
@@ -1355,11 +1551,15 @@ FROM (
 	) AS Cust
 ```
 
+{{< expandable-table >}}
+
 | LastName |
 | -------- |
 | Doe      |
 | Moose    |
 | Elk      |
+
+{{< /expandable-table >}}
 
 Subqueries in `FROM` can be combined with other tables:
 
@@ -1375,10 +1575,14 @@ WHERE
 	Req.CustomerName = Cust.LastName
 ```
 
+{{< expandable-table >}}
+
 | LastName | Number |
 | -------- | ------ |
 | Doe      | 1      |
 | Moose    | 2      |
+
+{{< /expandable-table >}}
 
 It is possible to refer to other tables in the outer `FROM` clause from a subquery:
 
@@ -1393,10 +1597,14 @@ FROM
 	) AS Req
 ```
 
+{{< expandable-table >}}
+
 | LastName | MaxNumber |
 | -------- | --------- |
 | Doe      | 1         |
 | Moose    | 2         |
+
+{{< /expandable-table >}}
 
 `JOIN` is also supported:
 
@@ -1412,11 +1620,15 @@ FROM
 	ON Req.CustomerName = Cust.LastName
 ```
 
+{{< expandable-table >}}
+
 | LastName | Number |
 | -------- | ------ |
 | Doe      | 1      |
 | Moose    | 2      |
 | NULL     | -1     |
+
+{{< /expandable-table >}}
 
 ### Subquery in `WHERE` {#subquery-in-where}
 
@@ -1439,11 +1651,15 @@ WHERE
 	)
 ```
 
+{{< expandable-table >}}
+
 | Brand  | City      |
 | ------ | -----     |
 | Rekall | Utrecht   |
 | Rekall | Zwolle    |
 | Veidt  | Rotterdam |
+
+{{< /expandable-table >}}
 
 #### Subquery with `IN`
 
@@ -1459,10 +1675,14 @@ WHERE
 	)
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 | --------- | -------- |
 | John      | Doe      |
 | Jane      | Moose    |
+
+{{< /expandable-table >}}
 
 #### Subquery with `EXISTS`
 
@@ -1478,10 +1698,14 @@ WHERE
 	)
 ```
 
+{{< expandable-table >}}
+
 | FirstName | LastName |
 | --------- | -------- |
 | John      | Doe      |
 | Jane      | Moose    |
+
+{{< /expandable-table >}}
 
 ### Subquery in `HAVING` {#subquery-in-having}
 
@@ -1500,9 +1724,13 @@ HAVING
 	)
 ```
 
+{{< expandable-table >}}
+
 | LocationCount | CityStock | City   |
 | ------------- | --------- | ------ |
 | 1             | 3         | Zwolle |
+
+{{< /expandable-table >}}
 
 Example of `EXISTS`:
 
@@ -1520,10 +1748,14 @@ HAVING
 	)
 ```
 
+{{< expandable-table >}}
+
 | LocationCount | City      |
 | ------------- | --------- |
 | 2             | Utrecht   |
 | 1             | Zwolle    |
+
+{{< /expandable-table >}}
 
 The same result can be achieved with `IN`:
 
@@ -1539,7 +1771,11 @@ HAVING
 	)
 ```
 
+{{< expandable-table >}}
+
 | LocationCount | City      |
 | ------------- | --------- |
 | 2             | Utrecht   |
 | 1                | Zwolle    |
+
+{{< /expandable-table >}}

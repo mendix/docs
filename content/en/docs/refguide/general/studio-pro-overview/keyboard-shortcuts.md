@@ -29,16 +29,22 @@ You can navigate between Studio Pro panes (for example, the domain model editor 
 
 There are alternative ways to navigate between tabs within panes: 
 
+{{< expandable-table >}}
+
 | Windows | Mac | Description |
 | --- | --- | --- |
 | <kbd>Ctrl</kbd> + <kbd>1</kbd> - <kbd>0</kbd> | Not available | Switch to tab at selected tab position in the current window. |
 | <kbd>Ctrl</kbd> + <kbd>Page&nbsp;up</kbd> / <kbd>Page&nbsp;down</kbd> | Not available | Switch to next/previous tab in active pane. |
+
+{{< /expandable-table >}}
 
 Most menu items also have shortcut keys assigned to them that can be used in all panes. These are shown in the menus, listed in the [Menu Shortcut Keys](#menu-shortcuts) section, below, and are listed on the documentation page for each menu under [Menus](/refguide/menus/).
 
 #### Editors Only {#editors-only}
 
 The following key combinations work in the editors, such as the Domain Model, Pages, Workflows, Microflow, or Navigation editor.
+
+{{< expandable-table >}}
 
 | Windows | Mac | Description |
 | --- | --- | --- |
@@ -54,17 +60,25 @@ The following key combinations work in the editors, such as the Domain Model, Pa
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> | Not available | Copy the inline styles, classes, and design properties of a widget. |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | Not available | Paste the widget styling onto another selected widget. |
 
+{{< /expandable-table >}}
+
 #### Panes Only
 
 The following key combinations work in the panes of Studio Pro:
+
+{{< expandable-table >}}
 
 | Windows | Mac | Description |
 | --- | --- | --- |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F7</kbd> | Not available | Navigate between panes (opens pane navigation dialog where panes are called *active tool windows*). |
 
+{{< /expandable-table >}}
+
 ### Dialog Boxes
 
 In most dialog boxes for editing properties, the following shortcut keys can be used:
+
+{{< expandable-table >}}
 
 | Windows | Mac                               | Description |
 | --- | --- | --- |
@@ -72,7 +86,11 @@ In most dialog boxes for editing properties, the following shortcut keys can be 
 | <kbd>Esc</kbd> | Not available | Cancels all changes and closes the dialog box. Works as if the **Cancel** button was clicked. |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Tab</kbd> | Not available | Switches between tabs in a tabbed dialog box. |
 
+{{< /expandable-table >}}
+
 In most edit grids (such as the list of attributes in the entity properties), the following shortcut keys can be used:
+
+{{< expandable-table >}}
 
 | Windows | Mac                            | Description |
 | --- | --- | --- |
@@ -82,9 +100,13 @@ In most edit grids (such as the list of attributes in the entity properties), th
 | <kbd>↑</kbd> / <kbd>↓</kbd> | <kbd>↑</kbd> / <kbd>↓</kbd> | Selects previous/next item. |
 | <kbd>Ctrl</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> | Not available | Moves selected item (or items) up/down. |
 
+{{< /expandable-table >}}
+
 ## Domain Model Editor Shortcut Keys
 
 The following shortcut keys are available in the domain model editor:
+
+{{< expandable-table >}}
 
 | Windows | Mac                                     | Description |
 | --- | --- | --- |
@@ -94,9 +116,13 @@ The following shortcut keys are available in the domain model editor:
 | <kbd>Enter</kbd> | <kbd>Enter</kbd> | Edits the properties of the currently selected entity, attribute, or association in a dialog box. |
 | <kbd>Esc</kbd> | <kbd>Esc</kbd> | Clears selection. |
 
+{{< /expandable-table >}}
+
 ## Page Editor Shortcut Keys
 
 The following shortcut keys are available in the page editor:
+
+{{< expandable-table >}}
 
 | Windows | Mac | Description |
 | --- | --- | --- |
@@ -105,11 +131,15 @@ The following shortcut keys are available in the page editor:
 | <kbd>Enter</kbd> | <kbd>Enter</kbd> | Edits the properties of the currently selected object in a dialog box. |
 | <kbd>F2</kbd> | <kbd>Fn</kbd> + <kbd>F2</kbd> | Edits the caption of a label or button, or the contents of text, inline on the page. You can also just start typing a letter or a digit and the caption will be replaced by what you type. |
 
+{{< /expandable-table >}}
+
 ## Microflow, Nanoflow, and Rule Editor Shortcut Keys {#logic-editor-keyboard-support}
 
 The tables in the following sub-sections present the shortcut keys that can be used in the microflow, nanoflow, and rule editors.
 
 ### Selection
+
+{{< expandable-table >}}
 
 | Windows | Mac | Description |
 | --- | --- | --- |
@@ -121,7 +151,11 @@ The tables in the following sub-sections present the shortcut keys that can be u
 | <kbd>Tab</kbd> | <kbd>Tab</kbd> | If a loop is selected, the first element inside the loop will be selected. |
 | <kbd>Shift</kbd> + <kbd>Tab</kbd> | <kbd>Shift</kbd> + <kbd>Tab</kbd> | If an element inside a loop is selected, the loop itself will be selected. |
 
+{{< /expandable-table >}}
+
 ### Navigation
+
+{{< expandable-table >}}
 
 | Windows | Mac | Description |
 | --- | --- | --- |
@@ -132,7 +166,11 @@ The tables in the following sub-sections present the shortcut keys that can be u
 | <kbd>Ctrl</kbd> + <kbd>Plus&nbsp;sign</kbd>/<kbd>Minus&nbsp;sign</kbd> | <kbd>Command</kbd> + <kbd>Plus&nbsp;sign</kbd>/<kbd>Minus&nbsp;sign</kbd> | Zoom in or out.  |
 | <kbd>Ctrl</kbd> + <kbd>0</kbd> | <kbd>Command</kbd> + <kbd>0</kbd> | Reset zoom level to 100%. |
 
+{{< /expandable-table >}}
+
 ### Element Manipulation
+
+{{< expandable-table >}}
 
 | Windows | Mac | Description |
 | --- | --- | --- |
@@ -144,9 +182,13 @@ The tables in the following sub-sections present the shortcut keys that can be u
 | Context-menu key or <kbd>Shift</kbd> + <kbd>F10</kbd> | <kbd>Shift</kbd> + <kbd>Fn</kbd> + <kbd>F10</kbd> | Open the context-menu for the currently selected element. |
 | <kbd>Shift</kbd> | <kbd>Shift</kbd> | When holding <kbd>Shift</kbd>, connection points are shown while hovering over elements.<br><br>{{% alert color="info" %}}This keyboard shortcut does not work out of the box when running Studio Pro in Parallels on MacOS. To resolve the issue, navigate to the virtual machine **configuration** > **Hardware** > **Mouse & Keyboard** and enable the **Optimize for games** option. This ensures that an event is sent to the virtual machine whenever a modifier key is pressed.{{% /alert %}}|
 
+{{< /expandable-table >}}
+
 ## Workflow Editor Shortcut Keys {#workflow-editor-shortcut-keys}
 
 The following shortcut keys are available in the workflow editor:
+
+{{< expandable-table >}}
 
 | Windows | Mac | Description |
 | --- | --- | --- |
@@ -157,9 +199,13 @@ The following shortcut keys are available in the workflow editor:
 | <kbd>Ctrl</kbd> + <kbd>0</kbd> | <kbd>Command</kbd> + <kbd>0</kbd> | Reset zoom level to 100%. |
 | <kbd>Ctrl</kbd> + Left/Right arrow | <kbd>Command</kbd> + Left/Right arrow | Move a [boundary event](/refguide/workflow-boundary-events/) left or right. |
 
+{{< /expandable-table >}}
+
 ## Debugger Shortcut Keys {#debugger-shortcuts}
 
 The following shortcut keys are available for the debugger:
+
+{{< expandable-table >}}
 
 | Windows | Mac | Description |
 | --- | --- | --- |
@@ -169,9 +215,13 @@ The following shortcut keys are available for the debugger:
 | <kbd>Alt</kbd> + <kbd>F8</kbd> | <kbd>Option</kbd> + <kbd>Fn</kbd> + <kbd>F8</kbd> | **Continue** – instructs the debugger to continue until it reaches another breakpoint. |
 | <kbd>Alt</kbd> + <kbd>F9</kbd> | <kbd>Option</kbd> + <kbd>Fn</kbd> + <kbd>F9</kbd> | **Continue all** – instructs the debugger to continue all currently paused microflows/nanoflows until it reaches another breakpoint. |
 
+{{< /expandable-table >}}
+
 ## Menu Shortcut Keys {#menu-shortcuts}
 
 The following shortcut keys are assigned to menu actions that can be used in all panes. These are also shown in the menus and listed on the documentation page for each menu under [Menus](/refguide/menus/).
+
+{{< expandable-table >}}
 
 | Windows | Mac | Description |
 | --- | --- | --- |
@@ -206,9 +256,13 @@ The following shortcut keys are assigned to menu actions that can be used in all
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> | <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> | Closes all document tabs. |
 | <kbd>Delete</kbd> | <kbd>Delete</kbd> | Deletes the selected element. |
 
+{{< /expandable-table >}}
+
 ## Maia Shortcut Keys {#maia-chat-shortcuts}
 
 You can use the following shortcut keys in [Maia](/refguide/maia-make/) in the **Chat** tab. In Studio Pro 11.7 and below, these shortcuts work in [Maia Chat](/refguide/maia-chat/), including on the feedback page:
+
+{{< expandable-table >}}
 
 | Windows | Mac | Description |
 | --- | --- | --- |
@@ -220,6 +274,8 @@ You can use the following shortcut keys in [Maia](/refguide/maia-make/) in the *
 | <kbd>Ctrl</kbd> + <kbd>V</kbd> | <kbd>Command</kbd> + <kbd>V</kbd> | Paste the text of the clipboard. |
 | <kbd>Ctrl</kbd> + <kbd>Z</kbd> | <kbd>Command</kbd> + <kbd>Z</kbd> | Undo the previous action. |
 | <kbd>Ctrl</kbd> + <kbd>Y</kbd> | Not available | Redo the previous action. |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 In some scenarios, Mac-supported shortcut keys might not work.

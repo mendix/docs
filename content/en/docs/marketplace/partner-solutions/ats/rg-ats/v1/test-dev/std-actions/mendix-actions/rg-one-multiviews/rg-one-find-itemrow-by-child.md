@@ -19,12 +19,20 @@ Provide the child WebElement which resides in the item or row you want to find, 
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
---- | --- | --- | ---
-Child Element | WebElement | yes | The WebElement in the Item/Row
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Child Element | WebElement | yes | The WebElement in the Item/Row |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
----- | --------- | ---------------
-Item/Row | WebElement | The DataGrid Row or TemplateGrid/ListView Item.
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Item/Row | WebElement | The DataGrid Row or TemplateGrid/ListView Item. |
+
+{{< /expandable-table >}}

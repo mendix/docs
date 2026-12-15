@@ -146,6 +146,8 @@ An event sub-process is bound to the lifecycle of its parent workflow instance. 
 
 The following table outlines how top-level workflow operations and system states affect any event sub-process that is currently **In Progress**:
 
+{{< expandable-table >}}
+
 | Event or Operation | Effect on Event Sub-Process | System Behavior |
 | --- | --- | --- |
 | Abort Workflow | Aborted | The sub-process is permanently stopped and cannot be triggered again. |
@@ -154,6 +156,8 @@ The following table outlines how top-level workflow operations and system states
 | Workflow Incompatible | Execution Halted | The sub-process is "frozen" due to a version conflict. Execution resumes from the current point once the conflict is Resolved. |
 | Error Inside Sub-process | Failed | The sub-process activity enters a Failed state. After the issue is fixed and the workflow is Retried, the sub-process resumes from the failed activity. |
 | Error Outside Sub-process | Execution Halted | If a failure occurs elsewhere in the workflow, the healthy sub-process stops processing. It resumes once the error is fixed and the workflow is Retried. |
+
+{{< /expandable-table >}}
 
 ## Jump Rules
 
@@ -176,18 +180,26 @@ The `WorkflowSubProcessDefinition` entity represents the metadata of a sub-proce
 
 #### Attributes
 
+{{< expandable-table >}}
+
 | Attribute    | Type    | Description                                                                   |
 |--------------|---------|-------------------------------------------------------------------------------|
 | `Caption`    | String  | The caption of the sub-process.                                               |
 | `IsObsolete` | Boolean | Set to `true` if the sub-process has been deleted from the application model. |
 
+{{< /expandable-table >}}
+
 #### Associations
+
+{{< expandable-table >}}
 
 | Association | Parent Entity | Description |
 | --- | --- | --- |
 | `WorkflowSubProcessDefinition_WorkflowDefinition` | `WorkflowSubProcessDefinition` | Links to the parent workflow definition. |
 | `WorkflowUserTaskDefinition_WorkflowSubProcessDefinition` | `WorkflowUserTaskDefinition` | Links user task definitions to their containing sub-process definition. |
 | `WorkflowActivityRecord_WorkflowSubProcessDefinition` | `WorkflowActivityRecord` | Links historical activity records to the sub-process definition. |
+
+{{< /expandable-table >}}
 
 ### WorkflowSubProcess
 
@@ -197,6 +209,8 @@ The `WorkflowSubProcess` entity represents a specific runtime instance of an eve
 
 #### Attributes
 
+{{< expandable-table >}}
+
 | Attribute | Type | Description |
 | --- | --- | --- |
 | `Caption` | String | The caption of the sub-process instance. |
@@ -205,7 +219,11 @@ The `WorkflowSubProcess` entity represents a specific runtime instance of an eve
 | `State` | Enumeration | The current lifecycle state of the sub-process instance (see [WorkflowSubProcessState](#workflowsubprocessstate-enumeration)). |
 | `Reason` | String (Unlimited) | A technical description providing context for the current state (for example, error details). |
 
+{{< /expandable-table >}}
+
 #### Associations
+
+{{< expandable-table >}}
 
 | Association | Parent Entity | Description |
 | --- | --- | --- |
@@ -216,9 +234,13 @@ The `WorkflowSubProcess` entity represents a specific runtime instance of an eve
 | `WorkflowActivityRecord_WorkflowSubProcess` | `WorkflowActivityRecord` | The association to the historical execution records for this instance. |
 | `WorkflowCurrentActivity_WorkflowSubProcess` | `WorkflowCurrentActivity` | The association to the activities currently being executed in this sub-process (see [Jump to](/refguide/jump-to/)). |
 
+{{< /expandable-table >}}
+
 ### WorkflowSubProcessState (Enumeration)
 
 The `WorkflowSubProcessState` enumeration defines the possible lifecycle phases of a sub-process instance:
+
+{{< expandable-table >}}
 
 | Caption     | Name         | Description                                                                                               |
 |-------------|--------------|-----------------------------------------------------------------------------------------------------------|
@@ -227,6 +249,8 @@ The `WorkflowSubProcessState` enumeration defines the possible lifecycle phases 
 | Failed      | `Failed`     | Execution ended unsuccessfully because an activity within the sub-process encountered an error.           |
 | Completed   | `Completed`  | The sub-process reached its end event and finished successfully.                                          |
 | Paused      | `Paused`     | The sub-process was paused because the parent workflow was paused.                                        |
+
+{{< /expandable-table >}}
 
 ## Read more
 

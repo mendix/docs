@@ -18,12 +18,16 @@ Backup snapshots contain both the database and file documents referred to in the
 
 Backups are created and retained as follows:
 
+{{< expandable-table >}}
+
 | Frequency | Timing                                                     | Type                    | Retention Period |
 | --------- | ---------------------------------------------------------- | ----------------------- | ---------------- |
 | Nightly   | As specified in [Nightly Backups](#nightly-backups), below | Automatic               | Two weeks        |
 | Weekly    | Each Sunday                                                | Automatic               | Three months     |
 | Monthly   | First Sunday of each month                                 | Automatic               | One year         |
 | On demand | On demand                                                  | Manual (user initiated) | Three months     |
+
+{{< /expandable-table >}}
 
 Each backup is automatically deleted when its retention period is over, but you can always manually delete it before then. By default, backups are retained for exactly the specified period; for example, a weekly backup created at 3:18 on December 3 expires at 3:18 on March 3. If you want to keep a backup for longer than scheduled, you can download the backup to your computer.
 
@@ -34,6 +38,8 @@ Each backup is automatically deleted when its retention period is over, but you 
 The **Start Time** of nightly backups in UTC is shown below. The **Local Time** indicates the time at the regional data center; this may vary if **Summer Time** or other adjustments are in place.
 
 The **Estimated Duration** indicates the period during which backups are expected to be taken from apps in that region. Your app can be backed up at any time during this period; the exact period during which backups are taken can change due to factors at the data center that are outside Mendix's control.
+
+{{< expandable-table >}}
 
 | Region      | Replication Region | Start Time (UTC) | Local Time | Estimated Duration |
 | ----------- | ------------------ | ---------------- | ---------- | ------------------ |
@@ -52,6 +58,8 @@ The **Estimated Duration** indicates the period during which backups are expecte
 | Singapore   | Sydney             | 17:00            | 01:00      | 1 hour             |
 | Sydney      | Melbourne          | 07:00            | 17:00      | 1 hour             |
 | Tokyo       | Osaka              | 16:00            | 01:00      | 1 hour             |
+
+{{< /expandable-table >}}
 
 Nightly backups start once an app has been successfully deployed to and started in the environment.
 
@@ -133,6 +141,8 @@ For more information, see the [Restoring a Backup](/developerportal/operate/rest
 
 You can view details of a backup by clicking **More Options** ({{% icon name="three-dots-menu-horizontal" %}}) and then **Details**. You will see the following details:
 
+{{< expandable-table >}}
+
 | Backup Details                      | Description                                                                                   |
 | :---------------------------------- | :-------------------------------------------------------------------------------------------- |
 | **Status**                          | The status of the backup (**Queued**, **Running**, **Failed**, or **Completed**)              |
@@ -143,6 +153,8 @@ You can view details of a backup by clicking **More Options** ({{% icon name="th
 | **Model version**                   | The version of the deployment package used during backup creation                             |
 | **Snapshot Size Uncompressed (MB)** | The size of database dump and files of the snapshot in MB                                     |
 | **Comment**                         | A comment added to the backup                                                                 |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/deployment/mendix-cloud-deploy/backups/backup-details.png" alt="Backup Details" max-width=60% class="no-border" >}}
 

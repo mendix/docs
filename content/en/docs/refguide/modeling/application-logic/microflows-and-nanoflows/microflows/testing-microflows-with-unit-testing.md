@@ -21,9 +21,13 @@ Before starting this how-to, make sure you have completed the following prerequi
 * Download [Mendix Studio Pro](https://marketplace.mendix.com/link/studiopro/)
 * Review the Marketplace components used in this how-to:
 
+    {{< expandable-table >}}
+
     | Component | Version Used in This How-to |
     | --- | --- |
     | [Unit Testing](/appstore/modules/unit-testing/) | 9.6.0 |
+
+    {{< /expandable-table >}}
 
     {{% alert color="info" %}}All the images, names, and steps in this how-to are based on the Marketplace component versions listed above. When using later versions of this content, images or names on your screen may be different than shown in this how-to.{{% /alert %}}
 

@@ -13,6 +13,11 @@ The main difference between an add-on and a solution module is their purpose. An
 
 Solution modules are always part of a solution, which is any Mendix app that is suitable to be sold to multiple different customers. Solution modules are dependent on each other and are inseparable. Solutions modules form the solution core of the solution. 
 
+To set the module as an add-on or solution, do the following:
+
+1. In the **App Explorer**, double-click **Settings** for the module you would like to set as an add-on or solution module.
+2. In the **Module settings** dialog box, select the type of the module and click **OK**.
+
 ## Configuring Add-on and Solution Modules
 
 You can mark a standard module (app module) as an add-on or solution module at any time, but it is recommended to do so right as you start developing. Mendix also recommends changing the module version for add-on and solution modules every time you make changes to them. 
@@ -25,6 +30,10 @@ In Studio Pro 11.18 and above, new documents and elements are **Public** by defa
 
 ### Changing the Import Visibility of a Document/Element {#export-level}
 
+{{% alert color="info" %}}
+In Studio Pro 11.17 and below, the property is called **Export level**, and its values are **Usable** and **Hidden**. When you open the module in Studio Pro 11.18, usable documents and elements become public, and hidden ones become private.
+{{% /alert %}}
+
 **Import visibility** defines whether consumers are able to use a certain document or element in their app. For details on which documents and elements can be made available to consumers, see the [Supported Documents](#supported-documents) section below.
 
 **Import visibility** has two values:
@@ -32,21 +41,14 @@ In Studio Pro 11.18 and above, new documents and elements are **Public** by defa
 * **Public** – consumers are able to use the document or element in their apps (for example, you can mark some entities and their attributes as public)
 * **Private** – the document or element is hidden from consumers
 
-To change the import visibility of a document or element, follow these steps:
+To change the import visibility of a document or an element, do one of the following:
 
-1. In the **App Explorer**, double-click **Settings** for the module you would like to set as an add-on or solution module.
-2. In the **Module settings** dialog box, select the type of the module and click **OK**.
-3. Do one of the following:
-    * Right-click the document in the **App Explorer**, or the element in the domain model, and select **Set to private** or **Set to public**.
-    * Open the document or element and set its **Import visibility** property.
+* Right-click the document in the **App Explorer**, or the element in the domain model, and select **Set to private** or **Set to public**.
+* Open the document or the element and set its **Import visibility** property.
 
-        {{< figure src="/attachments/refguide/modeling/app-explorer/modules/configure-add-on-and-solution-modules/export-level-property.png" alt="Import visibility of an entity and its attributes in the entity properties" width="795px" class="no-border" >}}
+    {{< figure src="/attachments/refguide/modeling/app-explorer/modules/configure-add-on-and-solution-modules/export-level-property.png" alt="Import visibility of an entity and its attributes in the entity properties" >}}
 
 Public documents and elements have an eye icon ({{% icon name="view" %}}), which means they are part of the API. Private documents and elements have the {{% icon name="view-off" %}} icon. The domain model gets an eye icon if any entity is public.
-
-{{% alert color="info" %}}
-In Studio Pro 11.17 and below, the property is called **Export level**, and its values are **Usable** and **Hidden**. When you open the module in Studio Pro 11.18, usable documents and elements become public, and hidden ones become private.
-{{% /alert %}}
 
 ### Supported Documents {#supported-documents}
 

@@ -109,6 +109,10 @@ The following example has a value only for `ModelerVersion`. Studio Pro can read
 
 #### Adding Metadata Manually {#add-metadata}
 
+{{% alert color="warning" %}}
+The metadata is an internal part of how Studio Pro works with Git, not a public API. Mendix can change its location or format in any release without notice. Do not build tools that depend on it.
+{{% /alert %}}
+
 To attach metadata to a commit that was made outside Studio Pro, save the JSON to a file and run the following commands:
 
 ```text

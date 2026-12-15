@@ -109,7 +109,7 @@ Placeholder text will not be displayed if a native date picker is available (tha
 
 #### Aria Required
 
-In a text area widget, when **Aria required** is set to **Yes** then assistive technologies will read out the field that is required. When set to **No** then assistive technologies will not read the field out.
+In a date picker widget, when **Aria required** is set to **Yes** then assistive technologies will read out the field that is required. When set to **No** then assistive technologies will not read the field out.
 
 ### Common Section{#common}
 

@@ -1,18 +1,15 @@
 ---
 title: "Teamcenter MCP"
 url: /appstore/industry/teamcenter-mcp/
-description: "Presents information about consuming MCP tools from Teamcenter via MCP."
-weight: 2
-no_list: false 
-description_list: true 
+description: "Presents information about consuming Teamcenter tools via MCP."
 ---
 
 ## Introduction
 
-Teamcenter is a virtual gateway to your company’s product information, connecting all who need to collaborate with product and process knowledge. Teamcenter enables you to digitally manage your product and manufacturing data in the context of the product life cycle. 
+Teamcenter is a virtual gateway to your company's product information, connecting all who need to collaborate with product and process knowledge. Teamcenter enables you to digitally manage your product and manufacturing data in the context of the product lifecycle.
 
-Teamcenter exposes several of its tools via MCP. You can consume them using the Agents Kit's [MCP Client](.../genai/v1/reference-guide/mcp-modules/mcp-client.md).
+Teamcenter exposes several of its tools through the Model Context Protocol (MCP). You can consume them using the Agents Kit [MCP Client](/agents/reference-guide/mcp-modules/mcp-client/).
 
-## Read More
+## Other Ways to Access Teamcenter
 
-Instead of MCP, you can also use the [Teamcenter Connector](/teamcenter-connector/).
+You can also access Teamcenter through the [Teamcenter Connector](/appstore/industry/teamcenter-connector/).

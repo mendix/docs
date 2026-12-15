@@ -34,3 +34,5 @@ Draft new content by following these steps. Scale every step to the size of the 
     1. **Changes** – What you created or changed, and any input you left out and why.
     2. **Placeholders** – Each `todo` placeholder, as one list.
     3. **Needs your attention** – Source conflicts, outdated or conflicting content in other files, and for release notes, changes whose release inclusion couldn't be verified and missing customer impact or compatibility information.
+    4. **Pull request** – Ask whether to open a pull request to `development`.
+13. If the user agrees to open a pull request, check that GitHub CLI is available and signed in (`gh auth status`). Create a branch if you're on `development`. Include a short description that summarizes the main changes, and add the **Needs your attention** items as a PR comment. If `gh` isn't available, give the user the branch name and the text to paste.

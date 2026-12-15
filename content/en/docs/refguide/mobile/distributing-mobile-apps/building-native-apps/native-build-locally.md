@@ -58,7 +58,14 @@ To set up your local app, do the following:
     As you already selected to use the Local build flow with this app it is not possible to switch back to just using Cloud services. But you can enable or disable any service as needed. If for instance GitHub is enabled, Native Mobile Builder will synchronize any local changes with your repository the next time you configure your app and commit your changes. But keep in mind that the Mendix Native Builder is not a replacement of a Git client, and pushing local changes to a repository can add to the configuration time.
 
 1. Select **Configure app locally** and fill in the information as needed for your app.
-{{< figure src="/attachments/howto/mobile/native-mobile/distribution/build-native-apps/native-build-locally/advanced-configure-app-locally.png" alt="Build type"   width="350"  class="no-border" >}}
+
+    {{< figure src="/attachments/howto/mobile/native-mobile/distribution/build-native-apps/native-build-locally/advanced-configure-app-locally.png" alt="Build type"   width="350"  class="no-border" >}}
+
+    The runtime URL is the URL where your Mendix runtime is accessible:
+
+    * If you run your app against Studio Pro on your local machine, use your machine's local IP address.
+    * If you target a deployed runtime, use the environment URL shown in the Mendix Portal.
+
 1. Click **Configure locally**
 
     The process will start and it will:

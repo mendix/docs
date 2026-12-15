@@ -7,7 +7,7 @@ description: "Describes generating documents from a microflow. "
 ---
 
 {{% alert color="warning" %}}
-Document generation using Document Templates was deprecated in 10.24.0. See [Document Templates](/refguide10/document-templates/) for alternatives.
+Document generation using Document Templates was deprecated in 10.24.0 and will be removed in Mendix 12. See [Document Templates](/refguide10/document-templates/) for alternatives.
 {{% /alert %}}
 
 ## Introduction

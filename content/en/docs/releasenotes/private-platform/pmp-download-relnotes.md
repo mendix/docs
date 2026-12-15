@@ -12,6 +12,16 @@ These release notes cover changes made to the Private Mendix Platform Download P
 
 ## 2026
 
+### December 15, 2026
+
+#### Form Submission
+
+We have added advanced filtering and improved UI for filtering Images/Charts in Artifact Management Section.
+
+#### Fixes
+
+* We have resolved an issue where Indefinite spinning was happening after bundle creation (Ticket 292900)
+
 ### November 13, 2026
 
 #### Form Submission

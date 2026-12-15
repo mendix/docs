@@ -52,6 +52,6 @@ When you click **View Details** for a finding, the following information is disp
     * **Target cloud** – The type of cloud where the deployment package is deployed.
     * **First detected** – The date when the finding was first detected in the app.
     * **Last checked** – The date when the app was last checked for the finding.
-    * **View findings** – This link opens [...what?...]
+    * **View findings** – This link opens a page displaying the findings, component usage, and policy status of the app.
 
 When a team fixes a finding for an app, the fixed date of that app is set. When all affected apps have been fixed, the status of the finding changes to **Fixed**.

@@ -1,7 +1,7 @@
 ---
 title: "Storyboard"
 url: /refguide/storyboard/
-weight: 11
+weight: 81
 description: "Describes storyboard in Studio Pro, which shows how the pages of your app are connected."
 cascade:
     - beta: true

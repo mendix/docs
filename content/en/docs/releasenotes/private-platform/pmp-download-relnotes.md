@@ -14,9 +14,11 @@ These release notes cover changes made to the Private Mendix Platform Download P
 
 ### December 15, 2026
 
-#### Form Submission
+#### Improvements
 
-We have added advanced filtering and improved UI for filtering Images/Charts in Artifact Management Section.
+##### Artifact Filtering Enhancements
+
+We have improved the UI and added advanced filtering for images and charts in the **Artifact Management** section.
 
 #### Fixes
 
@@ -24,7 +26,9 @@ We have added advanced filtering and improved UI for filtering Images/Charts in 
 
 ### November 13, 2026
 
-#### Form Submission
+#### Improvements
+
+##### Form Submission
 
 Users who lack access to the Download Portal can now submit an access request directly through a form available in the Portal itself. For more information, see [Accessing the Download Portal](/private-mendix-platform/download-portal/#access).
 

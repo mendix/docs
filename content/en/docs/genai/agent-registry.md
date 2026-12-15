@@ -26,12 +26,12 @@ This document describes how to set up the Agent Registry, how to register assets
 Before you start, make sure you have the following:
 
 * Studio Pro 11.12.5 or higher
-* The [Agent Editor extension](https://marketplace.mendix.com/) version 2.7.0 or higher, and all its dependencies in a compatible version. To verify this, in Studio Pro, go to **Extensions** > **Agent Editor** > **Compatibility**.
+* The [Agent Editor extension](https://marketplace.mendix.com/) version 2.10.0 or higher, and all its dependencies in a compatible version. To verify this, in Studio Pro, go to **Extensions** > **Agent Editor** > **Compatibility**.
 * Access to the Agent Registry for your company
 
     Companies without access to the registry only see a questionnaire to request access.
 
-* A personal access token (PAT) with the following scopes, which you can generate in your Mendix developer settings:
+* A personal access token (PAT) with the following scopes, which you can generate in your [Mendix developer settings:](https://user-settings.mendix.com/link/developersettings)
 
     * `mx:agent-registry:write` – Used to register assets in the Agent Registry. You need this token when you deploy to the cloud and want assets to be registered automatically.
     * `mx:agent-registry:read` – Used to fetch the registered agents and MCP servers and display them in Studio Pro.
@@ -64,12 +64,13 @@ To register them, perform the following steps:
 2. Deploy the app to a cloud node.
 3. On the **Configure Environment** tab, set the following constants:
 
-    * `AgentRegistry.PAT_Write` – Enter the PAT with the `mx:agent-registry:write` scope.
-    * `AgentRegistry.EnableRegistration` – Set this to `true` to register the assets on app startup.
-    * `AgentRegistry.Endpoint` – Keep the default value. Do not change it.
+    * `AgentEditorCommon.AgentRegistry_EnableRegistration` – Set this to `true` to register the assets on app startup.
+    * `AgentEditorCommon.AgentRegistry_Endpoint` – Keep the default value. Do not change it.
+    * `AgentEditorCommon.AgentRegistry_PAT_Write` – Enter the PAT with the `mx:agent-registry:write` scope.
 
-4. Start the app. The agents and published MCP services in the app are registered automatically.
+4. Start the app. The agents and published MCP services in the app are registered automatically. You can verify this by checking logs generated on app startup.
 5. Open the Agent Registry. Your assets appear in the overview with the status **Unassigned**.
+6. If your app previously registered assets that were remove from the project in the meantime, those will now show in the `Archived` tab.
 
 The following details are captured automatically:
 
@@ -187,7 +188,7 @@ The **My Tasks** page shows the tasks that are waiting for you:
 From the details page, you can edit and archive assets:
 
 * **Edit** – Technical Owners and Mendix Admins can edit the metadata of manually registered assets. Business Owners and Mendix Admins can edit the Business Context.
-* **Archive** – Technical Owners, Business Owners, and Mendix Admins can archive an asset that is no longer used. The asset moves to the **Archived** tab.
+* **Archive** – Technical Owners, Business Owners, and Mendix Admins can archive an asset that is no longer used. The asset moves to the **Archived** tab. If your app previously registered assets that were remove from the project in the meantime, those will be archived automatically when redepolying the app.
 
 {{% alert color="info" %}}
 Metadata of assets that were registered automatically from a Mendix app is captured at registration, and cannot be edited manually.
@@ -223,15 +224,8 @@ Mendix Admins only see and manage the assets of their own company. Platform admi
 
 You can see the agents and MCP servers that are registered in your company directly in Studio Pro.
 
-To enable and use this, perform the following steps:
-
-1. In Studio Pro, go to **App** > **Show App Directory in Explorer**.
-2. If it does not exist yet, create a folder called `agenteditor`.
-3. In that folder, create a text file called `featureFlags.env`.
-4. Open the file in a text editor, add `enableAgentRegistry = true`, and save the file.
-5. Restart Studio Pro.
-6. Make sure that the constant `AgentRegistry.PAT_Read` has a value. Enter the PAT with the `mx:agent-registry:read` scope that you generated in [Prerequisites](#prerequisites).
-7. Go to **Extensions** > **Agent Editor** > **Agent Registry**.
+1. Make sure that the constant `AgentEditorCommons.AgentRegistry_PAT_Read` has a value. Enter the PAT with the `mx:agent-registry:read` scope that you generated in [Prerequisites](#prerequisites).
+2. Go to **Extensions** > **Agent Registry**.
 
 A side pane opens with the registered agents and MCP servers of your company. When you find the MCP server that you need, add it to your app directly, without looking up connection details.
 

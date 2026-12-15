@@ -236,14 +236,11 @@ The images, charts, and custom artifacts table contains the following columns:
 
 ### Searching and Filtering the Images Table
 
-To search for a specific image or charts, enter an image/chart name , Artifact type or Category into the **Search by [ ArtiFact Type OR Category OR Name]** field.
+To search for a specific image or charts, enter an image or chart name, artifact type, or category into the **Search by [ ArtiFact Type OR Category OR Name]** field.
 
-You can also filter the table by clicking the **Filters** and filter by Category name or Artifact type. Its also possible to filter out internal components using **Internal Component Type**.
-When you select the **Category** filter, additional dropdown fields appear for sub-type selection, for example
+You can also filter the table by clicking the **Filters** and filter by **Category** or **Artifact Type**. When you select the **Category** filter, additional dropdown fields appear for sub-type selection.
 
-* Selecting **Internal Component Type** reveals a dropdown for component types (such as operator, image builder, or storage provisioner)
-
-This hierarchical filtering allows for the precise selection of image categories.
+It is also possible to filter out internal components by using the **Internal Component Type** filter. Selecting **Internal Component Type** reveals a dropdown for component types (such as operator, image builder, or storage provisioner). This hierarchical filtering allows for precise selection of image categories.
 
 ### Exporting the Selections
 

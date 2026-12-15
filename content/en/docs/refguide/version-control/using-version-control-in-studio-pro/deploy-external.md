@@ -29,20 +29,19 @@ Studio Pro automatically performs the necessary post-processing steps when you d
 
 ### Commit Metadata {#commit-metadata}
 
-When you commit in Studio Pro, it attaches metadata to the commit as a [Git note](https://git-scm.com/docs/git-notes) in the `refs/notes/mx_metadata` ref. Git notes are stored separately from the commit, so the metadata does not change the commit itself and does not appear in the commit history. When you push, Studio Pro first pushes the branch and then pushes the `refs/notes/mx_metadata` ref. When you pull or fetch, Studio Pro also fetches this ref.
+When you commit in Studio Pro, it attaches metadata to the commit as a [Git note](https://git-scm.com/docs/git-notes) in the `refs/notes/mx_metadata` ref. Git notes are stored separately from the commit, so the metadata does not change the commit itself. When you push, Studio Pro first pushes the branch and then pushes the `refs/notes/mx_metadata` ref. When you pull or fetch, Studio Pro also fetches this ref.
+
+Studio Pro stores your app model as binary files and keeps extra information about each commit in this note. Regular Git tools, such as the Git command line or third-party Git clients, do not know how to interpret this information. They show which files changed, but not which Mendix documents, such as microflows and pages, changed.
 
 The metadata is a JSON object that contains the following information:
 
-* The Mendix version used to create the commit, which is required for the following:
-    * Creating a deployment package from the commit in Studio Pro
-    * Deploying the commit to Mendix Cloud
-    * Showing the Mendix version of the commit in Team Server in the [Mendix Portal](/developerportal/)
-* The documents that changed in the commit, such as microflows and pages, which the [History pane](/refguide/history-dialog/) uses to show which documents were added, modified, moved, or deleted. Studio Pro needs this information because app model files are binary, so a regular Git diff does not show which documents changed.
+* The Mendix version used to create the commit. This version is required to create a deployment package from the commit in Studio Pro, to deploy the commit to Mendix Cloud, and to show its Mendix version in Team Server in the [Mendix Portal](/developerportal/). The History pane in Studio Pro also uses it to show where the Mendix version changed.
+* The documents that changed in the commit, such as microflows and pages. The [History pane](/refguide/history-dialog/) uses this to show which documents were added, modified, moved, or deleted.
 
 When you commit outside Studio Pro, for example with the Git command line or a third-party Git tool, no metadata is added. Such a commit has the following limitations:
 
 * You cannot create a deployment package from it, deploy it to Mendix Cloud, or see its Mendix version in Team Server.
-* The **History** pane does not show which documents changed in it.
+* The **History** pane does not show which documents changed in it or where the Mendix version changed.
 
 Studio Pro does not add metadata to existing commits. To get a commit with metadata, do one of the following:
 
@@ -51,19 +50,19 @@ Studio Pro does not add metadata to existing commits. To get a commit with metad
 
 #### Metadata Fields
 
-The following table describes the metadata fields. Only `ModelerVersion` is critical: without it, you cannot deploy the commit. The `BranchName` key must be present, but its value can be empty. All other fields are optional and only affect the details shown in the **History** pane.
+The following table describes the metadata fields. Only `ModelerVersion` needs a real value: without it, you cannot deploy the commit. Other fields only affect the details shown in the **History** pane, so you can leave their values empty (`""` or `[]`). Always include the keys themselves, because other versions of Studio Pro and other tools may expect them. Also include a `SolutionVersion` key and leave its value empty. You can omit `IntegrityCheckPassed`.
 
-| Field | Required | Description |
+| Field | Value Required | Description |
 | --- | --- | --- |
 | `ModelerVersion` | Yes (critical) | The version of Studio Pro that was used to create the commit, for example `11.12.6`. Studio Pro only creates a deployment package if this version matches the version of Studio Pro you are using. |
-| `BranchName` | Yes (can be empty) | The name of the branch. Studio Pro leaves this empty for the main branch. |
-| `ModelChanges` | No | A list of changed documents. Each entry has a `Status` (`Added`, `Modified`, `Moved`, or `Deleted`), `UnitID`, `UnitType`, `UnitName`, and `Module`. The **History** pane uses this list to show detailed history. |
-| `RelatedStories` | No | A list of related stories. Each entry has an `ID` and a `Title`. |
-| `MPRFormatVersion` | No | The [MPR storage format](/refguide/version-control/glossary/#mpr-format) of the app: `Version1` or `Version2`. |
-| `IntegrityCheckPassed` | No | Whether the app passed the integrity check before the commit. |
+| `BranchName` | No (can be empty) | The name of the branch. Studio Pro leaves this empty for the main branch. |
+| `ModelChanges` | No (can be empty) | A list of changed documents. Each entry has a `Status` (`Added`, `Modified`, `Moved`, or `Deleted`), `UnitID`, `UnitType`, `UnitName`, and `Module`. The **History** pane uses this list to show detailed history. |
+| `RelatedStories` | No (can be empty) | A list of related stories. Each entry has an `ID` and a `Title`. |
+| `MPRFormatVersion` | No (can be empty) | The [MPR storage format](/refguide/version-control/glossary/#mpr-format) of the app: `Version1` or `Version2`. |
+| `IntegrityCheckPassed` | No (can be omitted) | Whether the app passed the integrity check before the commit. |
 
 {{% alert color="warning" %}}
-If the `BranchName` key is missing, Studio Pro cannot read the metadata and treats the commit as if it has no Mendix version.
+If a key is missing, Studio Pro might not be able to read the metadata and might treat the commit as if it has no Mendix version. Include every key, even when its value is empty.
 {{% /alert %}}
 
 #### Example
@@ -95,12 +94,16 @@ The following example shows the metadata for a commit on the main branch in whic
 }
 ```
 
-The following example contains only the required keys. Studio Pro can read the Mendix version from it, but the **History** pane does not show which documents changed:
+The following example has a value only for `ModelerVersion`. Studio Pro can read the Mendix version from it, but the **History** pane does not show which documents changed:
 
 ```json
 {
   "BranchName": "",
-  "ModelerVersion": "11.12.6"
+  "ModelerVersion": "11.12.6",
+  "ModelChanges": [],
+  "RelatedStories": [],
+  "SolutionVersion": "",
+  "MPRFormatVersion": ""
 }
 ```
 

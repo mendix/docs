@@ -4,11 +4,24 @@ This directory contains the Hugo environment configuration for deploying the Men
 
 ## Deployment URL
 
-The site is deployed at:
+The site is deployed at one of two hosts. Only the host differs; the rest of the URL is the same.
+
+* **Internal site**: `internal.docs.sw.siemens.com`
+* **External site**: `docs.sw.siemens.com`
+
+The internal URL is the default `baseURL` in `hugo.toml`:
 
 ```
 https://internal.docs.sw.siemens.com/documentation/internal/PL20261124532499526/en-US/Mendix-Docs/public/
 ```
+
+The external URL is:
+
+```
+https://docs.sw.siemens.com/documentation/internal/PL20261124532499526/en-US/Mendix-Docs/public/
+```
+
+The GitHub Actions workflow selects the host with the `internal_build` input. See [GitHub Actions Workflow](#github-actions-workflow). To build the external site locally, add `--baseURL` to the Hugo command and pass the same URL to `add-index-html-links.sh`.
 
 ## The Problem: Pretty URLs Not Supported
 
@@ -46,8 +59,9 @@ The built site will be in `Built/Mendix-Docs/public/`, ready for deployment to t
 
 ## GitHub Actions Workflow
 
-The `siemens-internal-build-and-deploy` workflow (`.github/workflows/siemens-internal-build-and-deploy.yml`) automates the build and deployment to the Siemens Support Center S3 bucket. It is triggered manually from the Actions tab and has a single input:
+The `siemens-internal-build-and-deploy` workflow (`.github/workflows/siemens-internal-build-and-deploy.yml`) automates the build and deployment to the Siemens Support Center S3 bucket. It is triggered manually from the Actions tab and has two inputs:
 
+* **`internal_build`** (Boolean, default `false`): when `false`, the site is built for the external host (`docs.sw.siemens.com`). Set to `true` to build for the internal host (`internal.docs.sw.siemens.com`). The workflow passes the resulting URL to Hugo with `--baseURL` and to `add-index-html-links.sh`.
 * **`dry_run`** (Boolean, default `true`): when `true`, the S3 sync runs with `--dryrun` and no files are uploaded. Set to `false` to perform a real deployment.
 
 The workflow runs in two jobs:
@@ -106,7 +120,7 @@ Font files are referenced in CSS using relative paths (`../fonts/`, `../webfonts
 
 ## Updating the Deployment Path
 
-If the Siemens deployment URL changes, update the `baseURL` in `config/siemens-internal/hugo.toml`.
+If the Siemens deployment URL changes, update the `baseURL` in `config/siemens-internal/hugo.toml` and the `BASE_URL` value in the "Set base URL" step of the workflow.
 
 ## Alternative Approaches Considered
 

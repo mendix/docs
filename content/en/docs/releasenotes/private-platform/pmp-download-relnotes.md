@@ -22,7 +22,7 @@ We have improved the UI and added advanced filtering for images and charts in th
 
 #### Fixes
 
-* We have resolved an issue where Indefinite spinning was happening after bundle creation (Ticket 292900)
+* We have resolved an issue where the indicator would spin indefinitely after bundle creation. (Ticket 292900)
 
 ### November 13, 2026
 

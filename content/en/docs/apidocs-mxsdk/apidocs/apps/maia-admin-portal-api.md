@@ -29,7 +29,7 @@ For details on how to generate a PAT, see the [Personal Access Tokens](/portal/u
 Select at least the following as **Maia Admin Portal** scopes:
 
 * `mx:maia:adminportal:read` – to perform `GET` operations
-* `mx:maia:adminportal:write` – to perform `GET` and `PUT` operations
+* `mx:maia:adminportal:write` – to perform `PUT` operations
 
 Store the generated value `{GENERATED_PAT}` somewhere safe so you can use it to authorize your Maia Admin Portal API calls.
 

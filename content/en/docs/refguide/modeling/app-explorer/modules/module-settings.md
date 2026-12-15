@@ -118,11 +118,13 @@ For more information on how to use package management when updating modules, see
 
 The module ID is a unique identifier for the module that remains the same across all versions. It determines whether two module packages represent the same module and is therefore the basis for module update compatibility. If two modules share the same module ID, Studio Pro can update one with the other. If the IDs differ, Studio Pro treats them as distinct modules.
 
+In the `manifest.json` file of a module package, the module ID is stored as `package-id`. If you see an error about a missing `package-id`, the module ID is missing from the manifest.
+
 #### Automatic Module ID Assignment
 
 The module ID is assigned automatically and is stable across devices, so multiple developers working on the same module independently receive the same value.
 
-* For modules imported from the Marketplace, the module ID is derived from the Marketplace component ID.
+* For Marketplace modules, Studio Pro generates the module ID (a GUID) from the Marketplace component, so it is the same in every app. The module ID is not the Marketplace component number.
 * For all other modules, the module ID is derived from the app ID and the module name. This ensures the ID remains consistent across devices when multiple developers work independently.
 
 When you open an existing app in Studio Pro, every module that does not yet have a module ID receives one automatically. No action is required.

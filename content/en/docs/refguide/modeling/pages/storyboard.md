@@ -3,25 +3,25 @@ title: "Storyboard"
 url: /refguide/storyboard/
 weight: 11
 description: "Describes storyboard in Studio Pro, which shows how the pages of your app are connected."
+cascade:
+    - beta: true
 ---
 
 ## Introduction
 
-{{% alert color="warning" %}}
-Storyboard is currently in beta.
-{{% /alert %}}
+{{% alert color="warning" %}} This feature is in beta. For more information, see [Release Status](/releasenotes/release-status/). {{% /alert %}}
 
-Storyboard gives you a visual overview of the pages in your app and how users can navigate between them.
+Storyboard gives you a visual overview of the pages in your app and how users can navigate between them:
 
 {{< figure src="/attachments/refguide/modeling/pages/storyboard/storyboard-overview.png" alt="Storyboard showing two navigation profiles connected by arrows to page cards in the Finances module, with a minimap in the corner" >}}
 
 Storyboard stays up to date while you work on your app. You can filter it by module, navigation profile, and user role, and search it for pages. You can also ask Maia to add pages, connect pages, or change a page.
 
-## Opening storyboard
+## Opening Storyboard
 
 To open storyboard, double-click **Storyboard** in the [App Explorer](/refguide/app-explorer/). Storyboard opens in its own tab.
 
-## Reading storyboard {#reading}
+## Reading Storyboard {#reading}
 
 ### Pages
 
@@ -29,10 +29,10 @@ Storyboard shows previews of pages as cards. These previews are screenshots, whi
 
 The appearance of a card gives you extra information about the page:
 
-* A green border indicates a page in a UI module.
-* A blue border indicates a page in a module from the Marketplace.
-* A thicker border with a home badge indicates a home page.
-* A warning badge indicates a page that cannot be reached from any home page or navigation menu, so end-users cannot get to the page by navigating.
+* A green border indicates a page in a UI module
+* A blue border indicates a page in a module from the Marketplace
+* A thicker border with a home badge indicates a home page
+* A warning badge indicates a page that cannot be reached from any home page or navigation menu, so end-users cannot get to the page by navigating
 
 Pages are grouped per module in a labeled area.
 
@@ -52,12 +52,12 @@ If you do this, microflows are displayed as small cards. Hovering over a card sh
 
 The arrows between cards show how end-users can navigate your app:
 
-* A grey solid line indicates direct navigation, for example, a button that opens a page, a menu item, or a home page.
+* A gray solid line indicates direct navigation, for example, a button that opens a page, a menu item, or a home page.
 * A blue line indicates navigation through a microflow.
 * A green dotted line indicates navigation through a nanoflow.
-* A grey dashed line indicates back navigation: navigation that leads back to a page earlier in the flow.
+* A gray dashed line indicates back navigation: navigation that leads back to a page earlier in the flow.
 
-When microflows and nanoflows are shown as cards, the arrows are grey by default. They only show their color when you hover over them or select a connected microflow or nanoflow.
+When microflows and nanoflows are shown as cards, the arrows are gray by default. They only show their color when you hover over them or select a connected microflow or nanoflow.
 
 Hover over an arrow to see the details of the connection. The details shown depend on the type of connection and how that connection has been configured:
 
@@ -79,7 +79,7 @@ Storyboard shows the following types of navigation:
 
 Other ways of navigating, such as opening a link, are not shown.
 
-## Working with storyboard {#working}
+## Working with Storyboard {#working}
 
 ### Navigating the Canvas
 

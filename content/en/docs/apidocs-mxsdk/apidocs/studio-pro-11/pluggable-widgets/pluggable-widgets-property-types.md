@@ -1122,12 +1122,12 @@ A widget can replace a [text template](#texttemplate) property with a [system te
 
 The conversion will create [overrides](/refguide/common-widget-properties/#override-system-texts) for text template translations that do not match the system text translation. The conversion may update the system text if it did not have a translation for that language yet.
 
-To replace a text template property, follow these steps:
+To replace a text template property, do the following:
 
 1. Add a system text to the widget definition.
-2. Set the `replaces` attribute of the `text` element to the key of the text template property it is replacing.
-3. Remove the text template property from the widget definition.
-4. Update your widget code to use the new system text instead of the removed property.
+1. Set the `replaces` attribute of the `text` element to the key of the text template property it is replacing.
+1. Remove the text template property from the widget definition.
+1. Update your widget code to use the new system text instead of the removed property.
 
 In the example below, version 1 of the widget defines a `pageLabel` text template property:
 

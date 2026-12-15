@@ -1,0 +1,6 @@
+{
+  "env": {
+    "AWS_PROFILE": "my-profile",
+    "AWS_REGION": "eu-central-1"
+  }
+}

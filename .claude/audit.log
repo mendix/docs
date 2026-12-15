@@ -1,0 +1,15 @@
+[2026-12-10T08:34:38Z] tool=Bash command=grep -n "^## " content/en/docs/releasenotes/studio-pro/10/10.24.md | head -5
+[2026-12-10T08:34:40Z] tool=Read
+[2026-12-10T08:34:42Z] tool=Read
+[2026-12-10T08:36:06Z] tool=Bash command=python3 -I - <<'EOF'
+import re
+p='content/en/docs/releasenotes/studio-pro/10/10.24.md'
+L=open(p).read().split('\n')
+s=L.index('### Fixes'); e=L.index('### Deprecations')
+idx=[i for i in range(s,e) if re.search(r'\(Tickets? [\d, ]+\)\s*$',L[i])]
+def key(l): return max(int(n) for n in re.findall(r'\d+',re.search(r'\(Tickets? ([\d, ]+)\)\s*$',l).group(1)))
+srt=sorted([L[i] for i in idx],key=key,reverse=True)
+for i,l in zip(idx,srt): L[i]=l
+open(p,'w').write('\n'.join(L))
+EOF
+sed -n 35,52p content/en/docs/releasenotes/studio-pro/10/10.24.md | cut -c1-60; grep -c . content/en/docs/releasenotes/studio-pro/10/10.24.md; git diff --stat

@@ -1,6 +1,7 @@
 ---
 title: "Maia Admin Portal API"
 url: /apidocs-mxsdk/apidocs/maia-admin-portal-api/
+type: swagger
 description: "The Maia Admin Portal API allows you to view and update user policies for Maia as a company admin."
 restapi: true
 weight: 10
@@ -8,7 +9,9 @@ weight: 10
 
 ## Introduction
 
-The Maia Admin Portal API enables you to view and update user policies for Maia access as a company admin. 
+The Maia Admin Portal API allows company admins to view and update the Maia user limit of a user in their company.
+
+{{% alert color="info" %}} The Maia Admin Portal API is available for company admins.{{% /alert %}}
 
 ## Base URL
 
@@ -38,7 +41,7 @@ Store the generated value `{GENERATED_PAT}` somewhere safe so you can use it to 
 Each request must contain an `Authorization` header with the value `MxToken {GENERATED_PAT}`. Here is an example:
 
 ```http
-GET /rest/maia-resources/v1/user-policies HTTP/1.1
+GET /rest/maia-resources/v1/user-policies/{uuid} HTTP/1.1
 Authorization: MxToken 7LJE…vk
 ```
 

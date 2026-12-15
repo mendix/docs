@@ -1,6 +1,6 @@
 openapi: 3.0.4
 info:
-  title: MaiaResourceService
+  title: Maia Admin Portal API
   version: 1.0.0
   description: |
     REST API of the Maia Resources - Control Center app. Reads and updates the Maia user policy (limit) of a user.
@@ -175,51 +175,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-              examples:
-                customLimitWithoutValue:
-                  summary: custom without limit value
-                  value:
-                    error:
-                      message: Bad Request
-                      detail: One or more validation errors occurred in the request
-                      code: 400
-                      instance: urn:uuid:1e6aff43-baab-40e1-bdcb-54b7a6f839b4
-                      invalid-params:
-                        - name: limit
-                          reason: When the limit type is set to custom, the limit must not be empty
-                defaultLimitWithValue:
-                  summary: default with a limit value, or with limit omitted
-                  value:
-                    error:
-                      message: Bad Request
-                      detail: One or more validation errors occurred in the request
-                      code: 400
-                      instance: urn:uuid:4dda5e81-7993-484b-9ed8-ff67e04ad95b
-                      invalid-params:
-                        - name: limit
-                          reason: When the limit type is set to default, the limit must be empty
-                missingLimitType:
-                  summary: Missing limitType
-                  value:
-                    error:
-                      message: Bad Request
-                      detail: One or more validation errors occurred in the request
-                      code: 400
-                      instance: urn:uuid:d289baab-1623-40f0-9d34-d5b9e387e8ec
-                      invalid-params:
-                        - name: limitType
-                          reason: The user limit type could not be empty
-                invalidLimitType:
-                  summary: limitType that is not custom or default
-                  value:
-                    error:
-                      message: Bad Request
-                      detail: One or more validation errors occurred in the request
-                      code: 400
-                      instance: urn:uuid:0b7e2c1d-5c0f-4c9e-9d2b-3f6a1e8a7b10
-                      invalid-params:
-                        - name: limitType
-                          reason: 'The user limit type is not valid. Accepted values: custom or default'
+              example:
+                error:
+                  message: Bad Request
+                  detail: One or more validation errors occurred in the request
+                  code: 400
+                  instance: urn:uuid:1e6aff43-baab-40e1-bdcb-54b7a6f839b4
+                  invalid-params:
+                    - name: limit
+                      reason: When the limit type is set to custom, the limit must not be empty
         '401':
           description: >-
             The Authorization header is missing or malformed, the access token is invalid, expired, or lacks the

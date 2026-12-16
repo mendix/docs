@@ -6,7 +6,7 @@ weight: 30
 description: "Describes how to connect external AI agents to your Mendix apps through the Mendix CLI MCP server."
 ---
 
-{{% alert color="warning" %}}
+{{% alert color="info" %}}
 Mendix CLI is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 

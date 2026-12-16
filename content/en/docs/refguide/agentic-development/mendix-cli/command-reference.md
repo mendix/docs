@@ -6,7 +6,7 @@ weight: 20
 description: "Describes the commands and options of the mendix command of Mendix CLI, and how they relate to the mx command-line tool."
 ---
 
-{{% alert color="warning" %}}
+{{% alert color="info" %}}
 Mendix CLI is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 

@@ -6,7 +6,7 @@ weight: 5
 description: "Describes how to install Mendix CLI, connect an AI agent, and use the agent to explore, check, change, and run a Mendix app."
 ---
 
-{{% alert color="warning" %}}
+{{% alert color="info" %}}
 Mendix CLI is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 

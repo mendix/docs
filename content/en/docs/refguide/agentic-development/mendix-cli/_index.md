@@ -10,7 +10,7 @@ no_list: false
 description_list: true
 ---
 
-{{% alert color="warning" %}}
+{{% alert color="info" %}}
 Mendix CLI is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 

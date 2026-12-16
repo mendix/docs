@@ -5,7 +5,7 @@ weight: 10
 description: "Describes how to install Mendix CLI, keep it up to date, and set up the build tools to build and run Mendix apps."
 ---
 
-{{% alert color="warning" %}}
+{{% alert color="info" %}}
 Mendix CLI is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 

@@ -6,7 +6,7 @@ weight: 40
 description: "Describes how to use Mendix CLI in CI/CD pipelines and scripts to check, upgrade, and build Mendix apps."
 ---
 
-{{% alert color="warning" %}}
+{{% alert color="info" %}}
 Mendix CLI is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 

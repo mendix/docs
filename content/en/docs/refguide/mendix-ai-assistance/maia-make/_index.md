@@ -110,7 +110,7 @@ The following table lists the general capabilities of Maia Make and the Studio P
 
 Maia Make capabilities are enabled by default. You can disable them in Studio Pro **Preferences**, via the **Maia** tab.
 
-To access the conversational interface and Maia Make capabilities, in the upper-right corner of Studio Pro, click the **Maia** pane. It appears under the **Chat** tab:
+To access the conversational interface and Maia Make capabilities, in the upper-right corner of Studio Pro, click the **Maia** pane.
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-interface.png" max-width=40% alt="Maia Make interface" >}}
 
@@ -132,17 +132,37 @@ Clicking **New Chat** allows you to clear the messages and start a new conversat
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/new-chat.jpg" width="250px" alt="" >}}
 
+#### Maia Usage {#maia-usage-button}
+
+{{% alert color="info" %}}
+This feature is available in Studio Pro 11.18 and above.
+{{% /alert %}}
+
+The usage button shows the percentage of Maia Units that you have used. Click it to see how many Maia Units you have used and have left, and when they reset. The button is only visible when Maia uses the Mendix-provided connection. For more information, see [Maia Usage Limits](/refguide/mendix-ai-assistance/#maia-usage).
+
+{{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/maia-usage.jpg" width="250px" alt="The Maia usage button in the chat toolbar and the open pop-up window with used and remaining Maia Units" >}}
+
 #### Settings
 
 The Settings option ({{% icon name="cog" %}}) allows you to manage your MCP Servers, agent skills, and export your Maia agent session. It also allows you to view and manage your tool permissions. You can configure permissions to **Always Allow** or allow only in the current session.
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/maia-settings.jpg" width="250px" alt="" >}}
 
-##### Configure MCP Connections (Studio Pro 11.14 and below)
+##### Configure MCP Connections 
 
-This option ({{% icon name="plug" %}}) allows you to connect external [MCP](https://modelcontextprotocol.io/introduction) servers to Maia, giving it access to third-party tools during chat. For more information on how to configure MCP connections, see [Maia MCP Client](/refguide/maia-mcp/).
+In Studio Pro 11.14 and below, the ({{% icon name="plug" %}}) button allows you to connect external [MCP](https://modelcontextprotocol.io/introduction) servers to Maia, giving it access to third-party tools during chat. 
+
+In Studio Pro 11.15 and above, the ({{% icon name="plug" %}}) button is removed and you can find the **MCP Servers** option in **Settings**. 
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/configure.jpg" width="250px" alt="" >}}
+
+For more information on how to configure MCP connections, see [Maia MCP Client](/refguide/maia-mcp/).
+
+#### Add File to Maia Chat
+
+The **Add file to Maia Chat** option (@ icon) allows you to add certain logic or pages to Maia as context. You can also access this option by right-clicking the documents (microflows or pages) in the **App Explorer**, where it appears in the context menu.
+
+{{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/add-files.jpg" width="250px" alt="" >}}
 
 #### Add
 
@@ -150,11 +170,17 @@ This option ({{% icon name="plug" %}}) allows you to connect external [MCP](http
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/add.jpg" width="250px" alt="" >}}
 
-#### Add File to Maia Chat
+#### Plan Mode
 
-The **Add file to Maia Chat** option (@ icon) allows you to add certain logic or pages to Maia as context. You can also access this option by right-clicking the documents (microflows or pages) in the **App Explorer**, where it appears in the context menu.
+{{% alert color="info" %}}
+This feature is available for Studio Pro 11.16 and above.
+{{% /alert %}}
 
-{{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/add-files.jpg" width="250px" alt="" >}}
+Click **Plan Mode** to enter Plan Mode manually. This tells Maia that you are planning to implement a larger feature. In Plan Mode, Maia can read your app and create an implementation plan.
+
+{{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-plan-mode/maia-plan-mode.png" width="400" alt="" >}}
+
+For more information. see [Maia Plan Mode](/refguide/maia-plan-mode/).
 
 #### Skills
 
@@ -167,16 +193,6 @@ The **Skills** option opens the **Skills** tab of the **Maia Settings** pane and
 A list of items added or changed by Maia appears above the chat box. Click an entry to open the relevant document. To undo all changes, click **Undo all**. To undo a single change, click the undo button on the right side of that item.
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/changed-list.png" width="250px" alt="" >}}
-
-#### Maia Usage {#maia-usage-button}
-
-{{% alert color="info" %}}
-This feature is available for Studio Pro 11.18 and above.
-{{% /alert %}}
-
-The usage button in the chat toolbar shows the percentage of your Maia Units that you have used. Click it to see how many Maia Units you have used and have left, and when they reset. The button is only visible when Maia uses the Mendix-provided connection. For more information, see [Maia Usage Limits](/refguide/mendix-ai-assistance/#maia-usage).
-
-{{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/maia-usage.jpg" width="250px" alt="The Maia usage button in the chat toolbar and the open pop-up window with used and remaining Maia Units" >}}
 
 #### Clarifying Questions
 

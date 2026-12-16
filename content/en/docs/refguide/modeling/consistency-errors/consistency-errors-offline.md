@@ -224,19 +224,9 @@ To change the synchronization mode of an entity, open **Navigation**, select the
 
 ### Error Code: CE6044
 
-* **error message** –
-* **Cause** –
-* **Fix** –
-
-* **error message** –
-* **Cause** –
-* **Fix** –
-
-CE6044 error message: *The {Entity} cannot have synchronization mode {Mode} in offline apps, because it is not accessible.*
-
-You get CE6044 if `System.FileDocument`, `System.Image`, or `System.SynchronizationErrorFile` has the synchronization mode **All Objects** or **By XPath**.
-
-To fix CE6044, select a different synchronization mode for the entity. To synchronize files or images, configure the synchronization mode of your own specializations of these entities instead.
+* **CE6044 error message** – *The {Entity} cannot have synchronization mode {Mode} in offline apps, because it is not accessible.*
+* **Cause** – If `System.FileDocument`, `System.Image`, or `System.SynchronizationErrorFile` has the synchronization mode **All Objects** or **By XPath**.
+* **Fix** – Select a different synchronization mode for the entity. To synchronize files or images, configure the synchronization mode of your own specializations of these entities instead.
 
 ## Synchronization Activity Consistency Errors {#sync-activities}
 
@@ -244,75 +234,58 @@ These errors occur in the [Synchronize](/refguide/synchronize/), [Synchronize to
 
 ### Error Code: CE2004
 
-CE2004 error message: *No variables to synchronize have been selected.*
-
-You get CE2004 if a **Synchronize** or **Clear from device** activity is set to work on selected objects, but no object or list is selected.
-
-To fix CE2004, select at least one object or list, or change the type of the activity.
+* **CE2004 error message** – *No variables to synchronize have been selected.*
+* **Cause** – If a **Synchronize** or **Clear from device** activity is set to work on selected objects, but no object or list is selected.
+* **Fix** – Select at least one object or list, or change the type of the activity.
 
 ### Error Code: CE6789
 
-CE6789 error message: *Variable should be an object or a list.*
-
-You get CE6789 if a variable that is selected in a **Synchronize**, **Synchronize to device**, or **Clear from device** activity is not an object or a list. This can happen when the type of the variable changes after you selected it.
-
-To fix CE6789, select a variable that contains an object or a list.
+* **CE6789 error message** – *Variable should be an object or a list.*
+* **Cause** – If a variable that is selected in a **Synchronize**, **Synchronize to device**, or **Clear from device** activity is not an object or a list. This can happen when the type of the variable changes after you selected it.
+* **Fix** – Select a variable that contains an object or a list.
 
 ### Error Code: CE2005
 
-CE2005 error message: *Cannot synchronize non-persistable entities. Variable '{VariableName}' is a non-persistable object or list.*
-
-You get CE2005 if a variable that is selected in a **Synchronize** or **Clear from device** activity contains an object or a list of a non-persistable entity. Only persistable objects are stored in the local database.
-
-To fix CE2005, deselect the variable.
+* **CE2005 error message** – *Cannot synchronize non-persistable entities. Variable '{VariableName}' is a non-persistable object or list.*
+* **Cause** – If a variable that is selected in a **Synchronize** or **Clear from device** activity contains an object or a list of a non-persistable entity. Only persistable objects are stored in the local database.
+* **Fix** – Deselect the variable.
 
 ### Error Code: CE2006
 
-CE2006 error message: *Cannot synchronize '{EntityName}'. Variable '{VariableName}' is an object or list of entity with online synchronization mode.*
+* **CE2006 error message** – *Cannot synchronize '{EntityName}'. Variable '{VariableName}' is an object or list of entity with online synchronization mode.*
+* **Cause** – If a variable that is selected in a **Synchronize** activity contains an object or a list of an entity with the **Online** synchronization mode. Objects of such an entity are not stored on the device, so there is nothing to synchronize.
+* **Fix** – Deselect the variable.
 
-You get CE2006 if a variable that is selected in a **Synchronize** activity contains an object or a list of an entity with the **Online** synchronization mode. Objects of such an entity are not stored on the device, so there is nothing to synchronize.
-
-To fix CE2006, deselect the variable.
 
 ### Error Code: CE0040
 
-CE0040 error message: *The 'Object' or the 'List' property is required.*
-
-You get CE0040 in a **Synchronize to device** activity if no object or list is selected.
-
-To fix CE0040, select the object or list that you want to synchronize to the device.
+* **CE0040 error message** – *The 'Object' or the 'List' property is required.*
+* **Cause** – You get CE0040 in a **Synchronize to device** activity if no object or list is selected.
+* **Fix** – Select the object or list that you want to synchronize to the device.
 
 ### Error Code: CE6788
 
-CE6788 error message: *Cannot synchronize non-persistable entities to a device. Variable '{VariableName}' is a non-persistable object or list.*
-
-You get CE6788 if the variable that is selected in a **Synchronize to device** activity contains an object or a list of a non-persistable entity.
-
-To fix CE6788, select an object or a list of a persistable entity.
+* **CE6788 error message** – *Cannot synchronize non-persistable entities to a device. Variable '{VariableName}' is a non-persistable object or list.*
+* **Cause** – If the variable that is selected in a **Synchronize to device** activity contains an object or a list of a non-persistable entity.
+* **Fix** – Select an object or a list of a persistable entity.
 
 ### Error Code: CE6801
 
-CE6801 error message: *Cannot synchronize external file entities to a device. Variable '{VariableName}' is an external file object or list.*
-
-You get CE6801 if the variable that is selected in a **Synchronize to device** activity contains an object or a list of an external file entity.
-
-To fix CE6801, select an object or a list of an entity that is not an external file entity.
+* **CE6801 error message** – *Cannot synchronize external file entities to a device. Variable '{VariableName}' is an external file object or list.*
+* **Cause** – If the variable that is selected in a **Synchronize to device** activity contains an object or a list of an external file entity.
+* **Fix** – Select an object or a list of an entity that is not an external file entity.
 
 ### Error Code: CE2009
 
-CE2009 error message: *The 'Entity' property is required for this action.*
-
-You get CE2009 in a **Clear from device** activity that is set to clear all objects of an entity, if no entity is selected.
-
-To fix CE2009, select the entity of which you want to clear the objects.
+* **CE2009 error message** – *The 'Entity' property is required for this action.*
+* **Cause** – You get CE2009 in a **Clear from device** activity that is set to clear all objects of an entity, if no entity is selected.
+* **Fix** – Select the entity of which you want to clear the objects.
 
 ### Error Code: CE2010
 
-CE2010 error message: *Entity '{EntityName}' must be a persistable entity.*
-
-You get CE2010 in a **Clear from device** activity if the selected entity is non-persistable.
-
-To fix CE2010, select a persistable entity.
+* **CE2010 error message** – *Entity '{EntityName}' must be a persistable entity.*
+* **Cause** – You get CE2010 in a **Clear from device** activity if the selected entity is non-persistable.
+* **Fix** – Select a persistable entity.
 
 ## Read More
 

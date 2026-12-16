@@ -16,7 +16,7 @@ For information on the current status of deployment to Mendix on Kubernetes and 
 
 #### Portal Improvements
 
-* We have applied the Siemens color theme to the portal.
+* We have updated the UI of the Mendix on Kubernetes portal to use the Siemens design.
 
 ### November 3, 2026
 

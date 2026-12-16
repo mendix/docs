@@ -12,7 +12,7 @@ For information on the current status of Mendix deployment, see [Mendix Status](
 
 ## Release date: December 17, 2026
 
-* We have applied the Siemens color theme to the portal.
+* We have updated the UI of the Mendix on Azure portal to use the Siemens design.
 
 ## Release date: September 24, 2026
 

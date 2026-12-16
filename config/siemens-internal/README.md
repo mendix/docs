@@ -4,7 +4,15 @@ This directory contains the Hugo environment configuration for deploying the Men
 
 ## Deployment URL
 
-The site is deployed at:
+The site is deployed to the following URLs:
+
+### External URL
+
+```
+https://docs.sw.siemens.com/documentation/external/PL20261124532499526/en-US/Mendix-Docs/public/
+```
+
+### Internal URL
 
 ```
 https://internal.docs.sw.siemens.com/documentation/internal/PL20261124532499526/en-US/Mendix-Docs/public/
@@ -46,9 +54,10 @@ The built site will be in `Built/Mendix-Docs/public/`, ready for deployment to t
 
 ## GitHub Actions Workflow
 
-The `siemens-internal-build-and-deploy` workflow (`.github/workflows/siemens-internal-build-and-deploy.yml`) automates the build and deployment to the Siemens Support Center S3 bucket. It is triggered manually from the Actions tab and has a single input:
+The `siemens-internal-build-and-deploy` workflow (`.github/workflows/siemens-internal-build-and-deploy.yml`) automates the build and deployment to the Siemens Support Center S3 bucket. It is triggered manually from the Actions tab and has two inputs:
 
 * **`dry_run`** (Boolean, default `true`): when `true`, the S3 sync runs with `--dryrun` and no files are uploaded. Set to `false` to perform a real deployment.
+* **`internal_build`** (Boolean, default `false`): when `true`, the build uses the internal base URL (`https://internal.docs.sw.siemens.com/documentation/internal/...`). When `false`, it uses the external base URL (`https://docs.sw.siemens.com/documentation/external/...`). The workflow passes this URL to Hugo with `--baseURL`, which overrides the `baseURL` in `hugo.toml`, and to `add-index-html-links.sh`.
 
 The workflow runs in two jobs:
 

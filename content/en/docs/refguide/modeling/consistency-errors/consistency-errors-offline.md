@@ -124,19 +124,9 @@ The errors below occur during object creation and deletion.
 
 ### Warning Code: CW9518
 
-* **error message** –
-* **Cause** –
-* **Fix** –
-
-* **error message** –
-* **Cause** –
-* **Fix** –
-
-CW9518 warning message: *Entities with Calculated attributes that are instantiated using a Create action in an offline profile will have their Calculated attribute set to an empty value, as the calculation cannot be evaluated offline.*
-
-You get CW9518 if an object is created offline for an entity that has a calculated attribute. The value is calculated by a microflow on the server, so it is empty on the device.
-
-You do not have to fix CW9518. Make sure that your app does not show or use the attribute offline.
+* **CW9518 error message** – *Entities with Calculated attributes that are instantiated using a Create action in an offline profile will have their Calculated attribute set to an empty value, as the calculation cannot be evaluated offline.*
+* **Cause** – If an object is created offline for an entity that has a calculated attribute. The value is calculated by a microflow on the server, so it is empty on the device.
+* **Fix** – You do not have to fix CW9518. Make sure that your app does not show or use the attribute offline.
 
 ## Microflow Calls from an Offline Profile {#microflow-calls}
 
@@ -144,41 +134,31 @@ A microflow can be called from an offline-first app, for example with a **Call m
 
 ### Error Code: CE6897
 
-CE6897 error message: *Parameter '{ParameterName}' is a persistable entity with an offline synchronization mode, which is not allowed in a microflow called from a nanoflow on pages that are accessible through an offline-based navigation profile.*
-
-You get CE6897 if a parameter of the microflow is an object or a list of a persistable entity that is synchronized to the device.
-
-To fix CE6897, do one of the following:
-
-* Pass a non-persistable object or primitive values instead.
-* Commit and synchronize the object before calling the microflow, pass an attribute that identifies it, and retrieve the object in the microflow.
+* **CE6897 error message** – *Parameter '{ParameterName}' is a persistable entity with an offline synchronization mode, which is not allowed in a microflow called from a nanoflow on pages that are accessible through an offline-based navigation profile.*
+* **Cause** – If a parameter of the microflow is an object or a list of a persistable entity that is synchronized to the device.
+* **Fix** – Do one of the following:
+    * Pass a non-persistable object or primitive values instead.
+    * Commit and synchronize the object before calling the microflow, pass an attribute that identifies it, and retrieve the object in the microflow.
 
 ### Error Code: CE6898
 
-CE6898 error message: *Parameter '{ParameterName}' is associated to a persistable entity with an offline synchronization mode over path '{Path}', which is not allowed in a microflow called from a nanoflow on pages that are accessible through an offline-based navigation profile.*
-
-You get CE6898 if a parameter of the microflow is an object or a list of a non-persistable entity that is associated, directly or indirectly, with a persistable entity that is synchronized to the device. The path in the message shows the associations that lead to that entity.
-
-To fix CE6898, use a non-persistable entity that has no association path to an entity that is synchronized to the device.
+* **CE6898 error message** – *Parameter '{ParameterName}' is associated to a persistable entity with an offline synchronization mode over path '{Path}', which is not allowed in a microflow called from a nanoflow on pages that are accessible through an offline-based navigation profile.*
+* **Cause** – If a parameter of the microflow is an object or a list of a non-persistable entity that is associated, directly or indirectly, with a persistable entity that is synchronized to the device. The path in the message shows the associations that lead to that entity.
+* **Fix** – Use a non-persistable entity that has no association path to an entity that is synchronized to the device.
 
 ### Error Code: CE4995
 
-CE4995 error message: *Persistable entities with an offline synchronization mode are not allowed to be return values when calling a microflow from a nanoflow on pages that are accessible through an offline-based navigation profile.*
-
-You get CE4995 if the microflow returns an object or a list of a persistable entity that is synchronized to the device.
-
-To fix CE4995, do one of the following:
-
-* Return a non-persistable object or a primitive value.
-* Do not return the objects. Synchronize after the microflow call and retrieve the objects from the local database.
+* **CE4995 error message** – *Persistable entities with an offline synchronization mode are not allowed to be
+* **Cause** – If the microflow returns an object or a list of a persistable entity that is synchronized to the device.
+* **Fix** – Do one of the following:
+    * Return a non-persistable object or a primitive value.
+    * Do not return the objects. Synchronize after the microflow call and retrieve the objects from the local database.
 
 ### Error Code: CE6899
 
-CE6899 error message: *Return type '{EntityName}' is associated to a persistable entity over path '{Path}', which is not allowed in a microflow called from a nanoflow on pages that are accessible through an offline-based navigation profile.*
-
-You get CE6899 if the microflow returns an object or a list of a non-persistable entity that is associated, directly or indirectly, with a persistable entity that is synchronized to the device.
-
-To fix CE6899, return a non-persistable entity that has no association path to an entity that is synchronized to the device.
+* **CE6899 error message** – *Return type '{EntityName}' is associated to a persistable entity over path '{Path}', which is not allowed in a microflow called from a nanoflow on pages that are accessible through an offline-based navigation profile.*
+* **Cause** – If the microflow returns an object or a list of a non-persistable entity that is associated, directly or indirectly, with a persistable entity that is synchronized to the device.
+* **Fix** – Return a non-persistable entity that has no association path to an entity that is synchronized to the device.
 
 ## Synchronization Mode Consistency Errors {#sync-modes}
 
@@ -190,88 +170,67 @@ To change the synchronization mode of an entity, open **Navigation**, select the
 
 ### Error Code: CE1686
 
-CE1686 error message: *Specialization '{Specialization}' should have an offline synchronization mode as its generalization ('{Generalization}') has an offline synchronization mode*
-
-You get CE1686 if an entity is synchronized to the device, but one of its specializations has the **Online** synchronization mode. Objects of the specialization can be sent to the device as objects of the generalization, and the device must be able to store them.
-
-To fix CE1686, do one of the following:
-
-* Select a synchronization mode other than **Online** for the specialization.
-* Set the synchronization mode of the generalization to **Online**.
+* **CE1686 error message** – *Specialization '{Specialization}' should have an offline synchronization mode as its generalization ('{Generalization}') has an offline synchronization mode*
+* **Cause** – If an entity is synchronized to the device, but one of its specializations has the **Online** synchronization mode. Objects of the specialization can be sent to the device as objects of the generalization, and the device must be able to store them.
+* **Fix** – Do one of the following:
+    * Select a synchronization mode other than **Online** for the specialization.
+    * Set the synchronization mode of the generalization to **Online**.
 
 ### Error Code: CE2011
 
-CE2011 error message: *Cannot query the entity {EntityName} which is an entity with an offline sync mode, because of the specializations with an online sync mode: {SpecializationNames}*
-
-You get CE2011 if a data source or a **Retrieve** activity retrieves objects of an entity that is synchronized to the device, while one or more of its specializations have the **Online** synchronization mode. Retrieving the generalization also retrieves its specializations, and these are not stored in the same place.
-
-The error is not linked to a specific element. To find the data source or activity that causes it, use the path to the page in the error details.
-
-To fix CE2011, do one of the following:
-
-* Give all entities in the generalization hierarchy the same kind of synchronization mode.
-* Retrieve a specialization instead of the generalization.
+* **CE2011 error message** – *Cannot query the entity {EntityName} which is
+* **Cause** – If a data source or a **Retrieve** activity retrieves objects of an entity that is synchronized to the device, while one or more of its specializations have the **Online** synchronization mode. Retrieving the generalization also retrieves its specializations, and these are not stored in the same place.
+* **Fix** – Do one of the following:
+    * Give all entities in the generalization hierarchy the same kind of synchronization mode.
+    * Retrieve a specialization instead of the generalization.
 
 ### Error Code: CE2012
 
-CE2012 error message: *Cannot query the entity {EntityName} which is an entity with an online sync mode, because of the specializations with an offline sync mode: {SpecializationNames}*
-
-You get CE2012 if a data source or a **Retrieve** activity retrieves objects of an entity with the **Online** synchronization mode, while one or more of its specializations are synchronized to the device.
-
-The error is not linked to a specific element. To find the data source or activity that causes it, use the path to the page in the error details.
-
-To fix CE2012, do one of the following:
-
-* Give all entities in the generalization hierarchy the same kind of synchronization mode.
-* Retrieve a specialization instead of the generalization.
+* **CE2012 error message** – *Cannot query the entity {EntityName} which is an entity with an online sync mode, because of the specializations with an offline sync mode: {SpecializationNames}*
+* **Cause** – If a data source or a **Retrieve** activity retrieves objects of an entity with the **Online** synchronization mode, while one or more of its specializations are synchronized to the device.
+* **Fix** – Do one of the following:
+    * Give all entities in the generalization hierarchy the same kind of synchronization mode.
+    * Retrieve a specialization instead of the generalization.
 
 ### Error Code: CE2994
 
-CE2994 error message: *Cannot refer to entity '{Entity}' (having '{Mode}' synchronization mode) in an XPath constraint, because it has a conflicting synchronization mode with the source entity '{SourceEntity}' (having '{SourceMode}' synchronization mode) of the XPath constraint.*
-
-You get CE2994 if an XPath constraint on an entity that is synchronized to the device refers to an entity with the **Online** synchronization mode, or the other way around. The constraint is evaluated either on the device or on the server, and the data of the other entity is not available or can be different there.
-
-To fix CE2994, do one of the following:
-
-* Remove the entity from the XPath constraint.
-* Give both entities the same kind of synchronization mode.
+* **CE2994 error message** – *Cannot refer to entity '{Entity}' (having '{Mode}' synchronization mode) in an XPath constraint, because it has a conflicting synchronization mode with the source entity '{SourceEntity}' (having '{SourceMode}' synchronization mode) of the XPath constraint.*
+* **Cause** – If an XPath constraint on an entity that is synchronized to the device refers to an entity with the **Online** synchronization mode, or the other way around. The constraint is evaluated either on the device or on the server, and the data of the other entity is not available or can be different there.
+* **Fix** – To fix CE2994, do one of the following:
+    * Remove the entity from the XPath constraint.
+    * Give both entities the same kind of synchronization mode.
 
 ### Error Code: CE2995
 
-CE2995 error message: *Cannot refer to association '{Association}' in an XPath constraint, because it is owned by entity '{Entity}' (having '{Mode}' synchronization mode) which has a conflicting synchronization mode with the source entity '{SourceEntity}' (having '{SourceMode}' synchronization mode) of the XPath constraint.*
-
-You get CE2995 if an XPath constraint on an entity that is synchronized to the device uses an association that is owned by an entity with the **Online** synchronization mode, or the other way around.
-
-To fix CE2995, do one of the following:
-
-* Remove the association from the XPath constraint.
-* Give both entities the same kind of synchronization mode.
+* **CE2995 error message** – *Cannot refer to association '{Association}' in an XPath constraint, because it is owned by entity '{Entity}' (having '{Mode}' synchronization mode) which has a conflicting synchronization mode with the source entity '{SourceEntity}' (having '{SourceMode}' synchronization mode) of the XPath constraint.*
+* **Cause** – If an XPath constraint on an entity that is synchronized to the device uses an association that is owned by an entity with the **Online** synchronization mode, or the other way around.
+* **Fix** – To fix CE2995, do one of the following:
+    * Remove the association from the XPath constraint.
+    * Give both entities the same kind of synchronization mode.
 
 ### Error Code: CE0559
 
-CE0559 error message: *Multiple synchronization configurations found for entity '{EntityName}'.*
-
-You get CE0559 if the navigation profile contains more than one synchronization configuration for the same entity.
-
-To fix CE0559, open **Navigation**, select the profile, click **Configure synchronization**, and configure the synchronization mode of the entity again so that only one configuration remains.
+* **CE0559 error message** – *Multiple synchronization configurations found for entity '{EntityName}'.*
+* **Cause** – If the navigation profile contains more than one synchronization configuration for the same entity.
+* **Fix** – Open **Navigation**, select the profile, click **Configure synchronization**, and configure the synchronization mode of the entity again so that only one configuration remains.
 
 ### Error Code: CE6043
 
-<!-- The message is quoted as Studio Pro shows it, including its spelling. -->
-<!-- vale Mendix.AmericanSpelling = NO -->
-
-CE6043 error message: *The {Entity} can't be synchronised for the offline apps, because it is not persistable.*
-
-<!-- vale Mendix.AmericanSpelling = YES -->
-
-You get CE6043 if the synchronization configuration of the navigation profile contains a non-persistable entity. This can happen when you change the **Persistable** property of an entity after configuring its synchronization mode.
-
-To fix CE6043, do one of the following:
-
-* Reset the synchronization mode of the entity in **Configure synchronization**.
-* Make the entity persistable.
+* **CE6043 error message** – *The {Entity} can't be synchronized for the offline apps, because it is not persistable.*
+* **Cause** – If the synchronization configuration of the navigation profile contains a non-persistable entity. This can happen when you change the **Persistable** property of an entity after configuring its synchronization mode.
+* **Fix** – To fix CE6043, do one of the following:
+    * Reset the synchronization mode of the entity in **Configure synchronization**.
+    * Make the entity persistable.
 
 ### Error Code: CE6044
+
+* **error message** –
+* **Cause** –
+* **Fix** –
+
+* **error message** –
+* **Cause** –
+* **Fix** –
 
 CE6044 error message: *The {Entity} cannot have synchronization mode {Mode} in offline apps, because it is not accessible.*
 

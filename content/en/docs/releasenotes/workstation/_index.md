@@ -42,7 +42,6 @@ These release notes cover changes made to the [Mendix Workstation](/mendix-works
 #### Improvements
 
 * Improved handling of potential PII - The Workstation Client now anonymizes potential PII in print and card reader diagnostics before sending them to the Workstation Management when requested by a workspace admin.
-* Motion detection – We adjusted the default motion detection settings so that they work better for both small and large areas.
 
 ### Workstation Connector
 

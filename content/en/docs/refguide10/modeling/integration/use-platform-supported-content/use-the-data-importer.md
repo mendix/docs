@@ -105,11 +105,17 @@ The **Edit Entity** feature is useful for CSV import, as all the columns of a CS
 
 Input CSV File
 
+{{< expandable-table >}}
+
 | Source Type | Target- String | Target- Int | Target- Long | Target- Decimal | Target- Boolean | Target- DateTime |
 | :-------- | :------- | :-------- | :------- | :-------- | :------- | :-------- |
 | String  | Yes    | Partial    | Partial    | Partial    | Partial    | No    |
 
+{{< /expandable-table >}}
+
 Input Excel File
+
+{{< expandable-table >}}
 
 | Source Type | Target- String | Target- Int | Target- Long | Target- Decimal | Target- Boolean | Target- DateTime |
 | :-------- | :------- | :-------- | :------- | :-------- | :------- | :-------- |
@@ -117,6 +123,8 @@ Input Excel File
 | Boolean  | Yes    | No    | No    | No    | Yes    | No    |
 | Decimal  | Yes    | Partial    | Partial    | Yes    | No    | No    |
 | DateTime  | Yes    | No    | No    | No    | No    | Yes    |
+
+{{< /expandable-table >}}
 
 **Partial** - If source data is valid and within range, it will be converted into the target data type.
 

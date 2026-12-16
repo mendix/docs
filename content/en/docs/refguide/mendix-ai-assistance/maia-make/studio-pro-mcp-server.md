@@ -12,7 +12,7 @@ description: "Describes the features in Studio Pro MCP Server."
 {{% alert color="info" %}}
 This feature is available from Studio Pro 11.10.
 
-To use Studio Pro MCP Server, you need an internet connection. The MCP Server runs locally on your workstation, so you do not need to be signed in to Studio Pro to use it. To use Mendix platform MCP servers, such as [Maia Plan as MCP Server](/developerportal/maia-plan-mcp/), you need to authenticate with your Mendix account.
+To use Studio Pro MCP Server, you need an internet connection. The MCP Server runs locally on your workstation, so you do not need to be signed in to Studio Pro to use it. To use Mendix platform MCP servers you need to authenticate with your Mendix account.
 {{% /alert %}}
 
 Studio Pro MCP Server enables bring your own agent (BYO Agent) capabilities, allowing you to use Maia's capabilities directly from external clients, including AI coding assistants, agents, and other MCP-based LLM tools.
@@ -44,7 +44,7 @@ The external client works with Mendix documents, such as domain models and micro
 Use the Studio Pro MCP Server in the following situations:
 
 * You use an AI coding assistant for other work, such as code in other repositories, documentation, or tickets. With the MCP Server, you can use the same assistant for your Mendix app.
-* Your agent has access to other MCP servers, such as [Maia Plan as MCP Server](/developerportal/maia-plan-mcp/). The agent can use information from these sources, then change your app through the Studio Pro MCP Server.
+* Your agent has access to other MCP servers. The agent can use information from these sources, then change your app through the Studio Pro MCP Server.
 * You need an alternative to Maia Units. Requests from an external client use your own LLM provider account. For more information, see the [Maia Usage Limits](/refguide/mendix-ai-assistance/#maia-usage) section of *Mendix AI Assistance (Maia)*.
 
 ## Enabling the MCP Server
@@ -53,11 +53,12 @@ To enable the MCP Server, go to **Preferences** > **AI** > **MCP Server** and se
 
 ### Connecting External Clients
 
-Once enabled, you can connect external clients to the MCP Server. For example, to add it to Claude Code, run the following command:
-    
-`claude mcp add <name> --transport http http://localhost:<port>/mcp`
+Once enabled, you can connect external MCP clients to the MCP Server. You can use any AI coding assistant, agent, or other tool that supports MCP servers over HTTP. 
 
-Replace `<name>` with your preferred server name and `<port>` with the port configured in **Preferences**.
+To connect an external client, in the settings of your tool, set the following properties:
+
+* Connection type - **HTTP** (streamable HTTP)
+* Server URL - `http://localhost:<port>/mcp`, where `<port>` is the port shown in **Preferences > AI > MCP Server**
 
 ## Working Practices {#working-practices}
 

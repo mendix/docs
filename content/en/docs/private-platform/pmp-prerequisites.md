@@ -27,19 +27,27 @@ For performance reasons, Mendix recommends at least the following minimum hardwa
 
 ### Kubernetes Hardware Requirements for Private Mendix Platform
 
+{{< expandable-table >}}
+
 | Type | Min. Spec. |
 | --- | --- |
 | CPU | 2 cores |
 | Memory | 4 GB |
 | Database HA | CPU: 1 core; Memory: 2x2 GB |
 
+{{< /expandable-table >}}
+
 ### Kubernetes Hardware Requirements for an App Running on Private Mendix Platform
+
+{{< expandable-table >}}
 
 | Type | Min. Spec. |
 | --- | --- |
 | CPU | 1 core |
 | Memory | 2 GB |
 | Database HA | CPU: 1 core; Memory: 2x2 GB |
+
+{{< /expandable-table >}}
 
 ## General Requirements
 
@@ -68,6 +76,8 @@ Your Mendix app will be deployed with and run by the Private Mendix Platform Ope
 
 ### Platform Portal
 
+{{< expandable-table >}}
+
 | Type | Tool | Version | Notes |
 | --- | --- | --- | --- |
 | OS | Linux distribution | Any capable of supporting Kubernetes | |
@@ -80,15 +90,21 @@ Your Mendix app will be deployed with and run by the Private Mendix Platform Ope
 | License | Private Cloud License Manager (PCLM) | Latest | Will be installed by Private Mendix Platform installer<br />Requires PostgreSQL 12 or MS SQL Server 19 or 22, see [Private Cloud License Manager](/developerportal/deploy/private-cloud/private-cloud-license-manager/#prerequisites) for more information |
 | TLS | TLS certificate | | Optional, needs to be provided by you |
 
+{{< /expandable-table >}}
+
 #### Additional Recommendations
 
 [Additional services](/private-mendix-platform/grafana/) (Prometheus, Grafana, Loki) for observability are recommended. The following versions are currently validated for Private Mendix Platform:
+
+{{< expandable-table >}}
 
 | Tool | Version |
 | --- | --- |
 | Grafana | 12.4 |
 | Prometheus | 3.13 |
 | Loki | 3.7 |
+
+{{< /expandable-table >}}
 
 #### Supported Cluster Types{#supported-clusters}
 
@@ -113,6 +129,8 @@ If deploying to Red Hat OpenShift, you need to specify that specifically when cr
 **STACKIT Kubernetes Engine**
 
 Any Kubernetes version offered by SKE that falls within the [Supported Versions](#supported-versions) range is supported.
+
+Private Mendix Platform on STACKIT is also available as a managed offering from LINKIT. For more information, see [Mendix on STACKIT](https://www.linkit.nl/en/expertises/mendix-on-stackit/) on the LINKIT website.
 
 **Azure Government Cloud**
 
@@ -256,12 +274,16 @@ When used together with an [Azure Kubernetes Service](https://azure.microsoft.co
 
 The following databases are supported, and provide the features listed.
 
+{{< expandable-table >}}
+
 | Database | Data Persists | Provisioned by Operator |
 | --- | --- | --- |
 | Ephemeral | No | Yes |
 | Standard PostgreSQL | Yes | Yes |
 | Microsoft SQL Server | Yes | Yes |
 | Dedicated JDBC | Yes | No |
+
+{{< /expandable-table >}}
 
 ##### Ephemeral Database
 
@@ -390,6 +412,8 @@ A dedicated JDBC database cannot be used by more than one Mendix app.
 
 Private Mendix Platform must connect to services within your premises. Mandatory services are required for the basic functionality of the portal, and optional services improve the low-code platform experience when integrated into the portal.
 
+{{< expandable-table >}}
+
 | Type | Tools | Version | Remarks |
 | --- | --- | --- | --- |
 | Version control | GitLab | Latest | Required for projects and collaboration |
@@ -404,15 +428,21 @@ Private Mendix Platform must connect to services within your premises. Mandatory
 | Logging & Metrics | Grafana | See [Grafana Integration for Private Mendix Platform](/private-mendix-platform/grafana/) | Required for Logging & Metrics |
 | Logging & Metrics | Loki | See [Grafana Integration for Private Mendix Platform](/private-mendix-platform/grafana/) | Required for Logging & Metrics |
 
+{{< /expandable-table >}}
+
 ### Customer Apps
+
+{{< expandable-table >}}
 
 | Type | Tool | Version |
 | --- | --- | --- |
-| Container orchestration | Kubernetes | See [Supported Cluster Types](#supported-clusters) | |
-| Database | PostgreSQL | See [Databases](#databases) | |
+| Container orchestration | Kubernetes | See [Supported Cluster Types](#supported-clusters) |
+| Database | PostgreSQL | See [Databases](#databases) |
 | Object storage | S3-type Bucket | S3 API compatible |
 | Application management | Mendix on Kubernetes Operator | 2.12+ |
 | Runtime | Mendix | 9.24+ |
+
+{{< /expandable-table >}}
 
 ## File Storage{#file-storage}
 
@@ -597,7 +627,7 @@ Mendix Operator v1.11.0 added support for service mesh sidecar injection, but on
 
 ## LLM Providers for Maia
 
-Starting in Private Mendix Platform 2.6, instead of usign the default Large Language Model, you can connect [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) to several different models of your choice. Currently this includes the following LLMs:
+Starting in Private Mendix Platform 2.6, instead of using the default Large Language Model, you can connect [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) to several different models of your choice. Currently this includes the following LLMs:
 
 * Anthropic
     * Small text model - Claude Haiku 4.5
@@ -605,10 +635,13 @@ Starting in Private Mendix Platform 2.6, instead of usign the default Large Lang
 * [AWS Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html)
     * Small text model - Claude Haiku 4.5
     * Large text model - Claude Sonnet 4.5
-    * Fallback model - Claude Sonnet 4
+    * Fallback model - Claude Sonnet 4.5
+    * LLM Gateway model (Studio Pro 11.12 Maia Make chat) - Claude Sonnet 5.5
 * [Azure](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure)
     * o3-mini
 * OpenAI
     * GPT-5-Mini
 
-  For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/).
+The LLM Gateway, which serves the Maia Make chat in Studio Pro 11.12, supports Amazon Bedrock only. Maia in Private Mendix Platform is available in Studio Pro 11.6 and 11.12 only.
+
+For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/).

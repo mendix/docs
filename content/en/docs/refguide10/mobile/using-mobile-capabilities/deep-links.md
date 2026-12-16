@@ -91,6 +91,8 @@ The name of the input parameter is case sensitive and can not be changed.
 
 The Parse URL to Object nanoflow action will create a new Mendix object, split a URL, and set all the object attributes with their values. For example, the URL https://john.doe:secret@www.example.com:123/forum/questions/?tag=networking&order=newest#top has the following attributes and values:
 
+{{< expandable-table >}}
+
 | Attribute                                                   | Value                                                                                        |
 | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | href                                                        | https://john.doe:secret@www.example.com:123/forum/questions/?tag=networking&order=newest#top |
@@ -111,6 +113,8 @@ The Parse URL to Object nanoflow action will create a new Mendix object, split a
 | **Dynamically based on the number of query keys**           | |
 | tag                                                         | networking                                                                                   |
 | order                                                       | newest                                                                                       |
+
+{{< /expandable-table >}}
 
 ### Using Utilities in Your App
 
@@ -171,10 +175,14 @@ This example assumes that your app has an *Invoice* entity with a string attribu
 
 The table below shows where the parts of these URLs end up in the **DeepLinkParameter** object:
 
+{{< expandable-table >}}
+
 | URL                                 | Host    | Path0     | Path1 | Number   |
 | ----------------------------------- | ------- | --------- | ----- | -------- |
 | `app://myapp/task/123`              | `myapp` | `task`    | `123` |          |
 | `app://myapp/invoice?number=INV-42` | `myapp` | `invoice` |       | `INV-42` |
+
+{{< /expandable-table >}}
 
 The host is the same for every link to your app, so use **Path0** to decide which page to open, and use query parameters such as `number` to pass values.
 

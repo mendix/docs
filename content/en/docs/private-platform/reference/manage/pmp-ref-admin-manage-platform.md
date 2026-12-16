@@ -146,12 +146,16 @@ With Azure Blob (AZWI), Private Mendix Platform writes the logs to an external b
 
 Before you save the Azure Blob (AZWI) settings, assign the following role:
 
+{{< expandable-table >}}
+
 | Property | Value |
 | --- | --- |
 | Role | Storage Blob Data Contributor |
 | Principal | Managed identity of the Private Mendix Platform pod |
 | Scope | The container selected for Azure Blob (AZWI) |
 | Granted by | Your infrastructure team |
+
+{{< /expandable-table >}}
 
 To find the Managed identity of the Private Mendix Platform pod, perform the following steps:
 
@@ -272,4 +276,9 @@ When valid, licenses can have the following statuses:
 
 ## Maia
 
-On this page, you can connect Mendix AI Assistance (Maia) to your own Large Language Model (LLM). It enables Maia to use your custom LLM for processing and generating responses. For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/).
+On this page, you can connect Mendix AI Assistance (Maia) to your own Large Language Model (LLM). It enables Maia to use your custom LLM for processing and generating responses. The page has the following tabs:
+
+* **Appgen** – The URL of `maia-appgen`, the LLM provider, the five model IDs, and the API key. Studio Pro 11.6 and 11.12 use these settings.
+* **LLM Gateway** – The URL of `maia-llm-gateway`, and one Amazon Bedrock model with its region and API key. Studio Pro 11.12 uses these settings for the Maia Make chat.
+
+Each tab stores its own API key and is saved separately. Maia in Private Mendix Platform is available in Studio Pro 11.6 and 11.12 only. For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/).

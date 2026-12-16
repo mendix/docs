@@ -34,7 +34,7 @@ Within the navigation profiles the following PWA features can be configured:
 
 {{< figure src="/attachments/refguide/mobile/progressive-web-app/settings.png" alt="PWA settings"   width="350"  class="no-border" >}}
 
-To fully test PWA functionality, the app needs to be deployed to the cloud. This is because some PWA features are only available over HTTPS protocol. For more information, see [Accessing Device Features](#accessing-device-features) below.
+To fully test PWA functionality, the app needs to be deployed to the cloud. This is because some PWA features are only available over HTTPS protocol. For more information, see [Accessing Device Features](#accessing-device-features) below. To test these features when you run your app locally, see the [Running Your App over HTTPS](/developerportal/deploy/reverse-proxy/#local-https) section in *Configuring a Reverse Proxy*.
 
 ### Publishing as a Progressive Web App
 
@@ -88,13 +88,19 @@ An offline profile represents the entry point for an offline-first app. The term
 
 For example, when a Phone Web Offline profile is configured and the app is opened in the browser, the following scenarios can occur:
 
+{{< expandable-table >}}
+
 | Device and Browser         | Result                                                                                                                                                         |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Desktop browser          | Responsive Web profile is loaded                                                                                                                               |
 | Android - Chrome browser | Phone Web Offline profile is loaded                                                                                                                            |
 | iOS - Any browser        | Phone Web Offline profile is loaded                                                                                                                            |
 
+{{< /expandable-table >}}
+
 Next to that, it is possible to force a profile by providing the profile name in the URL as a query parameter: for example `http://localhost:8080/?profile=PhoneOffline`. Possible profile values are as follows:
+
+{{< expandable-table >}}
 
 | Profile Name           | Value in URL      |
 | ---------------------- | ----------------- |
@@ -104,6 +110,8 @@ Next to that, it is possible to force a profile by providing the profile name in
 | Phone web offline      | PhoneOffline      |
 | Tablet web             | Tablet            |
 | Tablet web offline     | TabletOffline     |
+
+{{< /expandable-table >}}
 
 When forcing a specific profile on a cloud deployment, it can be necessary to first clear the browser cache.
 
@@ -141,7 +149,7 @@ Browsers offer access to device features through APIs that can be leveraged in P
 The availability and behavior of these Web APIs may differ depending on the browser and operating system in use. For detailed compatibility information, refer to the [MDN Web API documentation](https://developer.mozilla.org/en-US/docs/Web/API).
 
 {{% alert color="info" %}}
-Certain device features, such as camera access on iOS or support for push notifications, require that your Progressive Web App is served over HTTPS. For local development and testing, you can use tools like [ngrok](https://ngrok.com/) to expose your local server via a secure HTTPS tunnel.
+Certain device features, such as camera access on iOS or support for push notifications, require that your Progressive Web App is served over HTTPS. For information on how to run your app over HTTPS for local development and testing, see the [Running Your App over HTTPS](/developerportal/deploy/reverse-proxy/#local-https) section in *Configuring a Reverse Proxy*.
 {{% /alert %}}
 
 ## Troubleshooting

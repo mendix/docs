@@ -57,10 +57,14 @@ The **Timer** property can be configured in two ways: you can set a certain dura
 
 The **Timer** properties are described in the table below:
 
+{{< expandable-table >}}
+
 | Type | Description |
 | --- | --- |
 | Duration | You can set a certain duration for the timer. With the **Continue after** setting, you can indicate the number of seconds, minutes, hours, days, weeks or months the timer's duration is. Possible values for the setting are:<br /><ul><li>Seconds</li><li>Minutes</li><li>Hours</li><li>Days</li><li>Weeks</li><li>Months</li> </ul> |
 | Expression | You can set a certain date and time for the timer by writing an expression via the **Continue at** setting.<br><br>For example, you can write `addDays([%CurrentDateTime%], 1)` to set tomorrow as the due date and time. To set a static date and time, you can use the expression `parseDateTimeUTC('2023-12-10T17:12:00.000', 'yyyy-MM-dd''T''HH:mm:ss.SSS')`.<br><br>You can also create a more complex timer. For example, you can set a timer based on a Boolean value (in this example, `isVIPUser`) from the provided workflow context entity: `if $WorkflowContext/isVIPUser then addDays([%CurrentDateTime%], 2) else addWeeks([%CurrentDateTime%], 2])`.<br><br>For more information on available expressions in Mendix, see [Expressions](/refguide/expressions/). |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 When the expression evaluates to `empty` or `null`, no timer is scheduled. If the timer is a standalone event, execution continues with the next activity. If it is a timer boundary event or a timer event sub-process start event, the boundary event or event sub-process is skipped and is never triggered.
@@ -74,10 +78,14 @@ The **Recurrence** property is only applicable when **Timer** is used as a non-i
 
 The **Recurrence** property allows a non-interrupting timer boundary event or event sub-process to run multiple times when the specified interval has elapsed. The following parameters can be set.
 
+{{< expandable-table >}}
+
 | Type | Description |
 | --- | --- |
 | Interval | You can set a certain duration for the timer. With the **Repeat every** setting, you can indicate the number of minutes, hours, days, weeks or months the timer interval duration is. Possible values for the setting are:<br /><ul><li>Minutes</li><li>Hours</li><li>Days</li><li>Weeks</li><li>Months</li> </ul> |
 | Max occurrences | The maximum number of occurrences, including the first execution of the boundary event or event sub-process.|
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 When recurrence is set, the non-interrupting boundary event or event sub-process is first executed after the specified timer duration. From that point onward, it recurs with the set interval.

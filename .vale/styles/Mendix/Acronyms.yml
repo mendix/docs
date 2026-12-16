@@ -20,6 +20,7 @@ exceptions+:
   - BPMN
   - BTP
   - BYO
+  - CVE
   - CVV
   - DNS
   - GCP

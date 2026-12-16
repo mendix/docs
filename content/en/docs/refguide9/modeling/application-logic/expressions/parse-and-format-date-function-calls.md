@@ -11,6 +11,8 @@ This document describes functions that are used to parse Date and time values fr
 
 The following pattern letters can be used to parse and format Date and time values:
 
+{{< expandable-table >}}
+
 | Letter | Date or Time Component                    | Examples               |
 | ------ | ----------------------------------------- | ---------------------- |
 | M      | Month in year (context sensitive)         | November; Nov; 11      |
@@ -34,6 +36,8 @@ The following pattern letters can be used to parse and format Date and time valu
 | s      | Second in minute                          | 50                     |
 | S      | Millisecond                               | 201                    |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 In microflows, both pattern letters `M` and `L` are supported and work completely as expected.
 
@@ -46,11 +50,15 @@ Here is a full collection of such languages that are available in Studio Pro: Ar
 
 The following pattern letters are only available for microflows:
 
+{{< expandable-table >}}
+
 | Letter | Date or Time Component                    | Examples                              |
 | ------ | ----------------------------------------- | ------------------------------------- |
 | z      | Time zone                                 | Pacific Standard Time; PST; GMT-08:00 |
 | Z      | Time zone                                 | -0800                                 |
 | X      | Time zone                                 | -08; -0800; -08:00                    |
+
+{{< /expandable-table >}}
 
 ## parseDateTime[UTC] {#parsedatetime-utc}
 
@@ -60,19 +68,27 @@ Takes a string and parses it. If it fails and a default value is specified, it r
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                        | Type                                                         |
 | ---------------------------- | ------------------------------------------------------------ |
 | Date                         | A string which contains the textual representation of a date—for example `dd/MM/yyyy` or `MM/dd/yyyy` |
 | Format                       | String                                                       |
 | Default value (**optional**) | Date and time                                                |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | The parsed date or the default value if a date could not be parsed. | Date and time |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 If the `Date` string is date-like, but not a valid date, the function will be able to parse it and will return a valid `Date and time` value.
@@ -118,18 +134,26 @@ Converts the Date and time value to a string, formatted according to the format 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                 | Type          |
 | --------------------- | ------------- |
 | Date                  | Date and time |
 | Format (**optional**) | String        |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                       | Type   |
 | ------------------------------------------- | ------ |
 | A formatted representation of the Date and time value. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -159,17 +183,25 @@ Converts the time part of Date and time value to a string in a standard format, 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value | Type          |
 | ----- | ------------- |
 | Date  | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | A formatted representation of the time part of the Date and time value. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -193,17 +225,25 @@ Converts the date part of Date and time value to a string in a standard format, 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value | Type          |
 | ----- | ------------- |
 | Date  | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | A formatted representation of the date part of the Date and time value. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -227,17 +267,25 @@ Returns the number of milliseconds since January 1, 1970, 00:00:00 GMT to the da
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value | Type          |
 | ----- | ------------- |
 | Date  | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | The number of milliseconds since January 1, 1970, 00:00:00 GMT to the date. | Integer/Long |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -261,17 +309,25 @@ Creates a Date and time that represents the specified number of milliseconds sin
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value | Type          |
 | ----- | ------------- |
 | Epoch | Integer/Long |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | A Date and time that represents the specified number of milliseconds since January 1, 1970, 00:00:00 GMT. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 

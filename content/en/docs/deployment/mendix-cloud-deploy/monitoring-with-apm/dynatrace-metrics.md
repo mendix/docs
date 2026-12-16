@@ -36,6 +36,8 @@ To start sending your Mendix app's metrics to Dynatrace, you need to set some en
 3. Switch to the [**Runtime** tab](/developerportal/deploy/environments-details/#runtime-tab).
 4. Add the following **Custom Environment Variables**.
 
+    {{< expandable-table >}}
+
     | Variable                 | Required? | Description                                                                                                            | Details                                                                                                                                                                                                                                                                                                                                           |
     |--------------------------|-----------|------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | `DT_SAAS_URL`            | Yes       | The URL of Dynatrace environment                                                                                       | The format when using the Dynatrace SaaS environment is similar to `https://<your-environment-id>.live.dynatrace.com`. If you are using a Dynatrace managed environment, just provide the full URL of the Dynatrace domain, like `https://<your-dynatrace-domain>`.                                                                               |
@@ -46,6 +48,8 @@ To start sending your Mendix app's metrics to Dynatrace, you need to set some en
     | `DT_CLUSTER_ID`          | No        | You can use this to tag your cluster, process group, or deployment group.                                              |                                                                                                                                                                                                                                                                                                                                                   |
     | `DT_CUSTOM_PROP`         | No        | This can be used to provide metadata for your process group.                                                           | For more information, see [Define Your Own Process Group Metadata](https://www.dynatrace.com/support/help/platform-modules/infrastructure-monitoring/process-groups/configuration/define-your-own-process-group-metadata).                                                                                                                        |
     | `APM_ENABLE_ACCESS_LOGS` | No        | Sends access logs to Dynatrace when it's set to `true`. Disabled by default.                                           |                                                                                                                                                                                                                                                                                                                                                   |
+
+    {{< /expandable-table >}}
 
 5. Return to the **General** tab and restart your environment.
 

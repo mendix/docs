@@ -78,6 +78,8 @@ Attributes marked as `FC_KeepInContent=false` cannot be used.
 
 The most commonly used attribute types can be used in your app. The types of the attributes are be based on the types of the attributes in the OData metadata, as given in the following table:
 
+{{< expandable-table >}}
+
 | OData Type                     | Mendix Type                           |
 | ---                            | ---                                   |
 | Binary                         | Binary (see [Binary Attributes](#binary-attributes) below) |
@@ -90,6 +92,8 @@ The most commonly used attribute types can be used in your app. The types of the
 | String, Guid                   | String |
 | Collection                     | List (see [Collection Properties](#collection-properties) below) |
 | (Other)                        | (Ignored) |
+
+{{< /expandable-table >}}
 
 ¹ In Studio Pro, Booleans cannot be null. If the service returns null, the app will use the value `false`.
 
@@ -161,6 +165,8 @@ The [Call External Action](/refguide/call-external-action/) activity calls actio
 
 Supported types, and their corresponding type in Mendix, are:
 
+{{< expandable-table >}}
+
 | OData Type                        | Mendix Type                           |
 | ---                               | ---                                   |
 | Boolean                           | Boolean ¹ |
@@ -171,6 +177,8 @@ Supported types, and their corresponding type in Mendix, are:
 | Entity                            | Object ³ |
 | Enumeration                       | Enumeration |
 | String, Guid                      | String |
+
+{{< /expandable-table >}}
 
 Note that the only supported Collection type is a Collection of Entities, and that binary parameters or return values are not supported for consumed OData actions.
 

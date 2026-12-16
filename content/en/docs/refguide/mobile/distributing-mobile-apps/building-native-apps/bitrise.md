@@ -71,6 +71,10 @@ Bitrise supports automatic provisioning via a constant connection with the App S
 
 If you prefer to manually set up provisioning, follow [this guide from Bitrise](https://devcenter.bitrise.io/en/code-signing/ios-code-signing/managing-ios-code-signing-files---manual-provisioning.html) instead.
 
+{{% alert color="info" %}}
+If it is your first time signing iOS certificates and provisioning profiles, please familiarize yourself with Bitrise's [Exporting iOS code signing files without codesigndoc](https://docs.bitrise.io/en/bitrise-ci/code-signing/ios-code-signing/exporting-ios-code-signing-files-without-codesigndoc). It explains multiple ways to accomplish these tasks based on your specific use-case.
+{{% /alert %}}
+
 ### Fixing Development Team Errors
 
 If you see the following error, then you need to specify your development team in the Xcode Archive step: 

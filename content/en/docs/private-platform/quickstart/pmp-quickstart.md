@@ -126,6 +126,8 @@ You can instead enter a plan. The Operator then creates that resource, and the s
 
 ### Database Plan Keys
 
+{{< expandable-table >}}
+
 | Data Type | Key | Example Value |
 | --- | --- | --- |
 | Database type (for example, PostgreSQL) | **database-type** | `PostgreSQL` |
@@ -135,9 +137,13 @@ You can instead enter a plan. The Operator then creates that resource, and the s
 | Database user name | **database-username** | `my-app-user-1` |
 | Database password | **database-password** | |
 
+{{< /expandable-table >}}
+
 Leave `database-password` out when the database authenticates the app by its identity. See [What the Secret Store Does Not Provision](#secret-store-no-provisioner).
 
 ### Storage Plan Keys
+
+{{< expandable-table >}}
 
 | Data Type | Key | Example Value |
 | --- | --- | --- |
@@ -147,17 +153,23 @@ Leave `database-password` out when the database authenticates the app by its ide
 | S3 Storage secret access key | **storage-secret-access-key** | `A###################################` |
 | S3 subdirectory (or bucket name for S3-like storage systems) | **storage-bucket-name** | `subdirectory` |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 Currently, only AWS S3 or S3-compatible providers are supported.  
 {{% /alert %}}
 
 ### Administrator Passwords
 
+{{< expandable-table >}}
+
 | Data Type | Key |
 | --- | --- |
 | PCLM admin password | **pclm-admin-password** |
 | Private Mendix Platform admin password | **mx-admin-password** |
 | PCLM admin username | **pclm-admin-username** |
+
+{{< /expandable-table >}}
 
 ## Optional: Configuring Azure Key Vault {#azure-key-vault}
 
@@ -166,6 +178,8 @@ Currently, only AWS S3 or S3-compatible providers are supported.
 You can instead enter a plan name for **DatabasePlan** or **Storageplan**. The Operator then creates that resource, and you do not store that resource's keys in the vault. The secret store supplies the other settings, such as the MxAdmin password and the license-manager credentials. For more information, see [What the Secret Store Does Not Provision](#secret-store-no-provisioner).
 
 ### Database Plan Keys
+
+{{< expandable-table >}}
 
 | Data Type | Key | Example Value |
 | --- | --- | --- |
@@ -176,9 +190,13 @@ You can instead enter a plan name for **DatabasePlan** or **Storageplan**. The O
 | Database user name | **database-username** | `pxx` |
 | Database password | **database-password**    | `passxx` |
 
+{{< /expandable-table >}}
+
 Leave `database-password` out when the database authenticates the app by its identity. Key Vault rejects an empty value, and a stored value is used instead of an Entra token. For more information, see [What the Secret Store Does Not Provision](#secret-store-no-provisioner).
 
 ### Storage Plan Keys
+
+{{< expandable-table >}}
 
 | Data Type | Key | Example Value | Notes |
 | --- | --- | --- | --- |
@@ -192,13 +210,19 @@ Leave `database-password` out when the database authenticates the app by its ide
 | Use managed identity authentication for Azure Blob Storage | **storage-azure-use-default-azure-credential** | `false` | Set to `true` to use managed identity authentication for Azure Blob Storage. |
 | Azure Blob Storage endpoint | **storage-azure-blob-endpoint** | `https://example.blob.core.windows.net/` | |
 
+{{< /expandable-table >}}
+
 ### Administrator Passwords
+
+{{< expandable-table >}}
 
 | Data Type | Key |
 | --- | --- |
 | PCLM admin password | **pclm-admin-password** |
 | Private Mendix Platform admin password | **mx-admin-password** |
 | PCLM admin username | **pclm-admin-username** |
+
+{{< /expandable-table >}}
 
 The chart mounts `pclm-admin-username` and `pclm-admin-password` as the constants `Common.PCLM_USERNAME` and `Common.PCLM_PASSWORD`.
 
@@ -576,7 +600,7 @@ Install the Private Mendix Platform by doing the following steps:
 
 ## Installing Maia for the Private Mendix Platform {#maia}
 
-[Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) refers to Mendix Platform capabilities that leverage [artificial intelligence (AI)](https://www.mendix.com/glossary/artificial-intelligence-ai/) and [machine learning (ML)](https://www.mendix.com/glossary/machine-learning/) to assist developers in application development. Private Mendix Platform currently offers support for Maia-assisted app creation. Other Maia capabilities will be made available in future releases.
+[Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) refers to Mendix Platform capabilities that leverage [artificial intelligence (AI)](https://www.mendix.com/glossary/artificial-intelligence-ai/) and [machine learning (ML)](https://www.mendix.com/glossary/machine-learning/) to assist developers in application development. Maia in Private Mendix Platform is available in Studio Pro 11.6 and 11.12. Studio Pro 11.6 uses Maia (`maia-appgen`). Studio Pro 11.12 also needs the Maia LLM Gateway (`maia-llm-gateway`) for the Maia Make chat. For the supported versions and capabilities, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/#supported-versions).
 
 To enable [Maia for Private Mendix Platform](/private-mendix-platform/maia/), perform the following steps:
 
@@ -590,13 +614,13 @@ To enable [Maia for Private Mendix Platform](/private-mendix-platform/maia/), pe
 
     * **Image Prefix** – The registry and namespace (if it exists) where the *maia-appgen-pmp* image is located
     * **Image Name** – The image name, for example, *maia-appgen-pmp* 
-    * **Image Tag** – The image tag of the AppGen image
+    * **Image Tag** – The image tag of the AppGen image, for example, `0.39.5` for Private Mendix Platform 2.8.2
     * **Enable Ingress** – Enable or disable Nginx ingress
     * **MXASSIST_COPILOT_MXID3_URL** – The OIDC URL of Private Mendix Platform, in the following format: `<your Private Mendix Platform URL>/oidc/`
 
 ### Installing the LLM Gateway
 
-Because Private Mendix Platform instances are hosted within the enterprise firewall, selecting an LLM provider other than the default [Mendix Platform](/refguide/maia-make/#mendix-platform) requires you to also configure the LLM Gateway URL.
+Studio Pro 11.12 sends the requests of the Maia Make chat to the LLM Gateway, which runs in your cluster instead of the default [Mendix Platform](/refguide/maia-make/#mendix-platform) provider. If your developers use Studio Pro 11.12, install the LLM Gateway as well, by performing the following steps:
 
 1. Download the *maia-llm-gateway.zip* file from your Private Mendix Platform download portal.
 2. Unzip the *maia-llm-gateway.zip* file.
@@ -608,15 +632,17 @@ Because Private Mendix Platform instances are hosted within the enterprise firew
 
     * **Image Prefix** – The registry and namespace (if it exists) where the *maia-llm-gateway* image is located
     * **Image Name** – The image name, for example, *maia-llm-gateway* 
-    * **Image Tag** – The image tag of the LLM Gateway image
+    * **Image Tag** – The image tag of the LLM Gateway image, for example, `0.15.6` for Private Mendix Platform 2.8.2
     * **Enable Ingress** – Enable or disable Nginx ingress
     * **MXASSIST_COPILOT_MXID3_URL** – The OIDC URL of Private Mendix Platform, in the following format: `<your Private Mendix Platform URL>/oidc/`
 
 {{< figure src="/attachments/private-platform/pmp-install11.png" class="no-border" >}}
 
+If you install Maia after you installed Private Mendix Platform, re-apply Private Mendix Platform, as described in [Adding Additional Components After Installing the Private Mendix Platform](#adding-components). Private Mendix Platform then finds the Maia components and fills in the Maia URLs. After that, configure the LLM provider, the models, and the API key, as described in [Configuring a Custom LLM for Maia](/private-mendix-platform/maia/#configuring-a-custom-llm-for-maia).
+
 ### Uninstalling Maia
 
-If you want to uninstall Maia, run the following command: `helm unistall maia-appgen  -n=<Private Mendix Platform namespace>`.
+If you want to uninstall Maia, run the following commands: `helm uninstall maia-appgen -n <Private Mendix Platform namespace>` and `helm uninstall maia-llm-gateway -n <Private Mendix Platform namespace>`. Then re-apply Private Mendix Platform.
 
 ## Installing PDF Document Generation for the Private Mendix Platform
 
@@ -651,7 +677,7 @@ If you want to uninstall PDF Document Generation, perform the following steps:
 
 ## Adding Additional Components After Installing the Private Mendix Platform {#adding-components}
 
-To ensure that components such as svix, PCLM, the Build agent, or Private Cloud components work correctly, you should install them before you install the Private Mendix Platform itself. If you want to add a component after the Platform installation (for example, if you want to install svix because you decided to enable webhooks), you must perform the following steps:
+To ensure that components such as svix, PCLM, the Build agent, Maia, or Private Cloud components work correctly, you should install them before you install the Private Mendix Platform itself. If you want to add a component after the Platform installation (for example, if you want to install svix because you decided to enable webhooks), you must perform the following steps:
 
 1. Install the component as described above.
 2. Run the command `./installer platform -n=<namespace name>`, where `-n` is the same namespace as the one where you installed Svix and PCLM.

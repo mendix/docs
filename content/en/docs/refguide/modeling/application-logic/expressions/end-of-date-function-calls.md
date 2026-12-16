@@ -21,17 +21,25 @@ The `endOfDay` function calculates the end of the day compared to the initial da
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                  | Type          |
 | -------------------------------------- | ------------- |
 | Initial date                           | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the end of the day relative to the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -53,17 +61,25 @@ The `endOfWeek` function calculates the end of the week compared to the initial 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                  | Type          |
 | -------------------------------------- | ------------- |
 | Initial date                           | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the end of the week relative to the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -85,17 +101,25 @@ The `endOfMonth` function calculates the end of the month compared to the initia
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                  | Type          |
 | -------------------------------------- | ------------- |
 | Initial date                           | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the end of the month relative to the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -117,17 +141,25 @@ The `endOfYear` function calculates the end of the year compared to the initial 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                  | Type          |
 | -------------------------------------- | ------------- |
 | Initial date                           | Date and time |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A Date and time value that is the end of the year relative to the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 

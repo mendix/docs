@@ -110,9 +110,9 @@ The [Unit Testing](/appstore/modules/unit-testing/) module provides the capabili
 
 Review the Marketplace components used in this section:
 
-| Component | Version Used in This How-to |
-| --- | --- |
-| [Unit Testing](/appstore/modules/unit-testing/) | 9.6.0 |
+    | Component | Version Used in This How-to |
+    | --- | --- |
+    | [Unit Testing](/appstore/modules/unit-testing/) | 9.6.0 |
 
 {{% alert color="info" %}}
 All the images, names, and steps in this section are based on the Marketplace component versions listed above. When using later versions of this content, images or names on your screen may be different than shown in this how-to.{{% /alert %}}

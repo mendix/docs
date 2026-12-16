@@ -276,7 +276,6 @@ The user is a member, directly or by inheritance, of the group that owns the app
 
 The app's owner invites an individual onto the team and assigns them a role such as Developer, Contributor, or Operator. This bypasses groups entirely and applies only to the specific app. Before a user can be invited, their account must exist. For more information, see [Editing App Details](/private-mendix-platform/admin-company/apps/#app-details).
 
-
 ### App Sharing
 
 An app can be shared with groups that do not own it. Sharing makes the app visible to those groups but grants no access. Members can then request access from the app's owner, who decides whether to grant it and with which role. For more infomration, see [Sharing the App with Selected User Groups](/private-mendix-platform/admin-company/apps/#share).

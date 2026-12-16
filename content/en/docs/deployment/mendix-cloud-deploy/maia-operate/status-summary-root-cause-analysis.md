@@ -2,14 +2,14 @@
 title: "Status Summary and Root Cause Analysis"
 url: /developerportal/maia-operate/status-summary-root-cause-analysis/
 description: "Describes how to use Maia Operate to check the health of a Mendix Cloud environment and run a root cause analysis on the environment."
-weight: 20
+weight: 10
 aliases:
     - /developerportal/maia-operate/ai-log-summary/
 beta: true
 ---
 
 {{% alert color="warning" %}}
-This feature is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
+This feature is in Public Beta. For more information, refer to [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 
 ## Introduction
@@ -40,7 +40,7 @@ The assistant checks the environment and returns a status summary.
 If you have not used the assistant for a while, your first request can take longer while the assistant starts up. Further requests in the same session respond more quickly.
 {{% /alert %}}
 
-The status summary always reports the same signals in the same order, so you can read it the same way each time. For details, see [Status Summary](#status-summary).
+The status summary always reports the same signals in the same order, so you can read it the same way each time. For details, refer to [Status Summary](#status-summary).
 
 {{% alert color="info" %}}
 The assistant runs one analysis at a time for your account. If you start a status summary or root cause analysis in another environment, browser tab, or window, any analysis already running for your account stops. Only the most recent analysis continues.
@@ -97,4 +97,11 @@ Recommended actions are always steps that you can take yourself in Mendix Portal
 
 The status summary and root cause analysis are AI-generated. They help you understand and triage the state of your environment, but they are not an authoritative source. Confirm the findings against your environment and your logs before making important changes. The results might not capture every cause, especially for issues that occur rarely or originate outside the environment.
 
-The assistant reports on operational data for the environment that you select, such as deployment state, runtime status, route reachability, metrics, alerts, platform events, and recent log activity. Log data follows your existing log retention policies, independent of this feature. For more information, see the [Rotation and Retention Schedule](/developerportal/operate/logs/#retention-schedule) section of *Logs*.
+The assistant reports on operational data for the environment that you select, such as deployment state, runtime status, route reachability, metrics, alerts, platform events, and recent log activity. Log retention follows the existing log retention policies for your environment, independent of this feature. For more information, refer to the [Rotation and Retention Schedule](/developerportal/operate/logs/#retention-schedule) section of *Logs*.
+
+For answers to common questions about how your data is processed and secured, refer to [Maia Operate Data Privacy and Security FAQ](/developerportal/maia-operate/data-privacy-and-security/).
+
+## Read More
+
+* [Maia Operate Data Privacy and Security FAQ](/developerportal/maia-operate/data-privacy-and-security/)
+* [Maia Across the Development Lifecycle](/refguide/maia-development-lifecycle/).

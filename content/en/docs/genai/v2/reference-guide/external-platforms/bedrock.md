@@ -293,6 +293,8 @@ For additional general information about function calling, see [Function Calling
 
 All [tool choice types](/agents/agents-kit-2/reference-guide/commons/#enum-toolchoice) of GenAI Commons for the [Tools: Set Tool Choice](/agents/agents-kit-2/reference-guide/commons/#set-toolchoice) action are supported. For API mapping reference, see the table below:
 
+{{< expandable-table >}}
+
 | GenAI Commons (Mendix) | Amazon Bedrock |
 | --- | --- |
 | Auto | Auto |                     
@@ -300,14 +302,20 @@ All [tool choice types](/agents/agents-kit-2/reference-guide/commons/#enum-toolc
 | None | Tools removed from request |
 | Tool | Tool |
 
+{{< /expandable-table >}}
+
 #### RetrieveAndGenerate {#retrieve-and-generate}
 
 The `Retrieve and Generate` activity can be used for conversations leveraging Retrieval Augmented Generation through a knowledge base. This operation corresponds to the *RetrieveAndGenerate* microflow.
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.Request (object)`, `GenAICommons.DeployedModel (object)`| `GenAICommons.Response (object)`|
+
+{{< /expandable-table >}}
 
 The request object passed to this operation must include a KnowledgeBaseTool object, which can be added to the request using the [Request: Add Knowledge Base Tool to Collection](#add-knowledge-base-tool) operation.
 
@@ -368,9 +376,13 @@ The `Retrieve` activity allows you to query a knowledge base and retrieve inform
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.Request (object)`| `GenAICommons.Response (object)`|
+
+{{< /expandable-table >}}
 
 ### GenAI Commons Helper Operations
 
@@ -382,9 +394,13 @@ Use this microflow to add a new KnowledgeBaseTool object to your request. This i
 
 This operation corresponds to the **Request_AddKnowledgeBaseTool** microflow.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.Request (object)`, `KnowledgeBaseId (string)` | *none* |
+
+{{< /expandable-table >}}
 
 #### Configure Bedrock Retrieve and Generate (add Knowledge Base) {#add-rag-extension}
 
@@ -392,9 +408,13 @@ Use this microflow to add a new RetrieveAndGenerateRequest_Extension object to y
 
 This operation corresponds to the **RetrieveAndGenerateRequest_Extension_Create** microflow.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.Request (object)`, `KnowledgeBaseID (string)`, `KmsKeyARN (string)`, `SessionId (string)`, `Enum_RetrieveAndGenerateType (enumeration)`, `PromptTemplate (string)` | `RetrieveAndGenerateRequest_Extension (object)` |
+
+{{< /expandable-table >}}
 
 `KmsKeyARN`, `SessionId`, `PromptTemplate` and `Enum_RetrieveAndGenerateType` can be empty, in which case they are not sent to the Bedrock API.
 
@@ -404,9 +424,13 @@ Use this microflow to add a new TitanImageOptions_Extension object to your GenAI
 
 This operation corresponds to the **TitanImageOptions_Extension_Create** microflow.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.ImageOptions (object)`, `NegativeText (string)` | `TitanImageOptions_Extension (object)` |
+
+{{< /expandable-table >}}
 
 #### Image Generation: Set Image Size (Titan Image) {#set-titan-image-size}
 
@@ -414,9 +438,13 @@ Use this microflow to set the **Height** and **Width** attributes of your **GenA
 
 This operation corresponds to the **ImageOptions_SetImageSize_TitanImage** microflow.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.ImageOptions (object)`, `ENUM_ImageSize_TitanImage (enumeration)` | `none` |
+
+{{< /expandable-table >}}
 
 #### Image Generation: Set Randomness {#set-randomness}
 
@@ -426,9 +454,13 @@ For more information, refer to the specific model documentation such as [Titan I
 
 This operation corresponds to the **ImageOptions_SetRandomness** microflow.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.ImageOptions (object)`, `Seed (integer)`, `CfgScale (decimal)` | `none` |
+
+{{< /expandable-table >}}
 
 `Seed` and `GfgScale` can be empty, in which case they are not sent to the Bedrock API.
 
@@ -438,9 +470,13 @@ Use this microflow to add a new CohereEmbedOptions_Extension object to your `Emb
 
 This operation corresponds to the **CohereEmbedOptions_Extension_Create** microflow.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.EmbeddingsOptions (object)`, `InputType (enumeration)`, `EmbeddingTypes (enumeration, optional)`, `Truncate (enumeration, optional)` | `CohereEmbedOptions_Extension (object)`|
+
+{{< /expandable-table >}}
 
 #### Set Bedrock Retrieve Options {#add-r-extension}
 
@@ -450,9 +486,13 @@ To use this activity, you must set up a knowledge base in your Amazon Bedrock En
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `Request (object)`, `KnowledgeBaseID (string)`, `NumberOfResults (integer)`, `NextToken (string)` | `RetrieveRequest_Extension (object)` |
+
+{{< /expandable-table >}}
 
 #### Request: Add Additional Request Parameter {#add-request-parameter}
 
@@ -460,9 +500,13 @@ Use this microflow to add an additional model-specific request parameter to your
 
 This operation corresponds to the **Request_CreateAdditionalRequestParameter** microflow.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.Request (object)`, `Key (string)`, `StringValue (string)`, `DecimalValue (decimal)`, `IntegerValue (integer)` | `none` |
+
+{{< /expandable-table >}}
 
 You need to provide a value using either the *StringValue*, *DecimalValue*, or *IntegerValue* parameters. For example, if you are providing a *StringValue* as the value of the parameter, *DecimalValue* and *IntegerValue* should be left **empty**.
 
@@ -474,9 +518,13 @@ You can retrieve the additional requested response fields using the [Response: G
 
 This operation corresponds to the **Request_CreateResponseFieldRequest** microflow.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.Request (object)`, `FieldName (string)`| `none` |
+
+{{< /expandable-table >}}
 
 If the used model supports that response field, it will be returned as a ChatCompletionsResponse object as part of the response.
 
@@ -488,9 +536,13 @@ Some models can return additional information that is not part of the `GenAIComm
 
 This operation corresponds to the **Response_GetRequestedResponseFields** microflow.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.Response (object)`| `RequestedResponseField (list)` |
+
+{{< /expandable-table >}}
 
 #### Response: Get NextToken {#get-next-token}
 
@@ -498,9 +550,13 @@ Use this microflow to retrieve the NextToken from the response after using the `
 
 This operation corresponds to the **Response_GetNextToken** microflow.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.Response (object)`| `NextToken (string)` |
+
+{{< /expandable-table >}}
 
 #### Response: Cast RetrieveAndGenerateResponse {#cast-rag-response}
 
@@ -510,9 +566,13 @@ The RetrieveAndGenerateResponse object contains the SessionID of the current Ses
 
 This operation corresponds to the **Response_Cast_RetrieveAndGenerateResponse** microflow.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `GenAICommons.Response (object)`| `RetrieveAndGenerateResponse (object)` |
+
+{{< /expandable-table >}}
 
 ### Other Operations
 
@@ -522,9 +582,13 @@ The `ListFoundationModels` activity allows you to get all the available foundati
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `ListFoundationModelsRequest (object)` | `ListFoundationModelsResponse (object)`|
+
+{{< /expandable-table >}}
 
 #### InvokeModel {#invoke-model}
 
@@ -534,9 +598,13 @@ The `InvokeModel` operation provides a versatile interface for integrating with 
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `InvokeModelRequest (object)` | `InvokeModelResponse (object)` |
+
+{{< /expandable-table >}}
 
 #### ListKnowledgeBases {#list-knowledge-bases}
 
@@ -546,9 +614,13 @@ To use this activity, you must set up a knowledge base in your Amazon Bedrock En
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `ListKnowledgeBasesRequest (object)` | `ListKnowledgeBasesResponse (object)` |
+
+{{< /expandable-table >}}
 
 #### StartIngestionJob {#start-ingestion-job}
 
@@ -558,9 +630,13 @@ To use this activity, you must set up a knowledge base in your Amazon Bedrock En
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `StartIngestionJobRequest (object)` | `StartIngestionJobResponse (object)` |
+
+{{< /expandable-table >}}
 
 #### GetIngestionJob {#get-ingestion-job}
 
@@ -570,9 +646,13 @@ To use this activity, you must set up a knowledge base in your Amazon Bedrock En
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `GetIngestionJobRequest (object)` | `GetIngestionJobResponse (object)` |
+
+{{< /expandable-table >}}
 
 #### ListIngestionJobs {#list-ingestion-jobs}
 
@@ -582,9 +662,13 @@ To use this activity, you must set up a knowledge base and a data source in your
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `ListIngestionJobsRequest (object)` | `ListIngestionJobsResponse (object)` |
+
+{{< /expandable-table >}}
 
 #### CreateDataSource {#create-data-source}
 
@@ -594,9 +678,13 @@ To use this activity, you must set up a knowledge base in your Amazon Bedrock En
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `CreateDataSourceRequest (object)` | `CreateDataSourceResponse (object)` |
+
+{{< /expandable-table >}}
 
 #### DeleteDataSource {#delete-data-source}
 
@@ -606,9 +694,13 @@ To use this activity, you must set up a knowledge base and a datasource in your 
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `DeleteDataSourceRequest (object)` | `DeleteDataSourceResponse (object)` |
+
+{{< /expandable-table >}}
 
 #### GetDataSource {#get-data-source}
 
@@ -618,9 +710,13 @@ To use this activity, you must set up a knowledge base and a datasource in your 
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `GetDataSourceRequest (object)` | `GetDataSourceResponse (object)` |
+
+{{< /expandable-table >}}
 
 #### ListDataSources {#list-data-sources}
 
@@ -630,9 +726,13 @@ To use this activity, you must set up a knowledge base in your Amazon Bedrock En
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `ListDataSourcesRequest (object)` | `ListDataSourcesResponse (object)` |
+
+{{< /expandable-table >}}
 
 #### InvokeAgent {#invoke-agent}
 
@@ -642,9 +742,13 @@ For more information, see [Agents for Bedrock](https://docs.aws.amazon.com/bedro
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `InvokeModelRequest (object)`, `ResponseHandlerMicroflow (microflow)`, `ErrorHandlerMicroflow (microflow)` | `none` |
+
+{{< /expandable-table >}}
 
 #### Handling the Asynchronous InvokeAgentResponse
 
@@ -682,9 +786,13 @@ To use this activity, you must set up an agent in your Amazon Bedrock environmen
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `ListAgentsRequest (object)` | `ListAgentsResponse (object)` |
+
+{{< /expandable-table >}}
 
 #### GetAgent {#get-agent}
 
@@ -694,9 +802,13 @@ To use this activity, you must set up an agent in your Amazon Bedrock Environmen
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)`, `GetAgentRequest (object)` | `GetAgentResponse (object)` |
+
+{{< /expandable-table >}}
 
 ### Operations to Persist Amazon Bedrock Metadata inside the Application
 
@@ -722,9 +834,13 @@ Information about the model's inference type is stored as association to the `Mo
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)` | `Count (integer)` |
+
+{{< /expandable-table >}}
 
 The operation returns an integer that indicates how many objects were created or changed during the syncing process. 
 
@@ -735,9 +851,13 @@ The knowledge base information is persistent in the `AmazonBedrockKnowledgeBase`
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)` | `Count (integer)` |
+
+{{< /expandable-table >}}
 
 The operation returns an integer that indicates how many objects were created or changed during the syncing process. 
 
@@ -748,9 +868,13 @@ The agent information is persistent in the `AmazonBedrockAgent` entity.
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `ENUM_Region (enumeration)`, `Credentials (object)` | `Count (integer)` |
+
+{{< /expandable-table >}}
 
 The operation returns an integer that indicates how many objects were created or changed during the syncing process.
 

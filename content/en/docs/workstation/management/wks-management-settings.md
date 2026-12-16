@@ -49,6 +49,10 @@ Each workspace has a key that Workstation Management uses to issue a certificate
 
 To replace the key, click **Rotate Key**, and then confirm. Rotating the key regenerates every station certificate in the workspace. Existing connections between Workstation Clients are closed, and the Clients reconnect after their configuration is refreshed.
 
+{{% alert color="warning" %}}
+You cannot revoke the certificate of a single station. If the computer of a station is lost, stolen, or retired, rotate the workspace key.
+{{% /alert %}}
+
 ## Delete Workspace
 
 The option to delete a workspace is available only to the workspace [Owner](/mendix-workstation/management-team/#user-roles).

@@ -4,31 +4,33 @@ url: /developerportal/access-management/
 weight: 12
 description: "Describes the Access Management page of your project."
 aliases:
-    _ /developerportal/general/team/
+    - /developerportal/general/team/
 ---
 
 ## Introduction
 
-The **Access Management** page displays all the people who have access to the project. It also allows you to add or remove people from the project, or to edit their roles.
+The **Access Management** page displays all the people who have access to the project. It also allows you to add or remove people from the project, or to edit their roles.    
+To open the page, open your app in [Projects](https://projects.home.mendix.com) and click **Access Management** in the navigation pane.
 
-At the top of the page, a banner displays the team that maintains the project. You can click it to access that team in Control Center.
+At the top of the page, a card shows the team that the project is assigned to: its name, the number of projects and members, its description, and the pictures of its projects and members. If you are a member of that team, you can click the team name to open the team in **Teams**. If the project is not assigned to a team, the card shows **No Teams Yet!**.
 
-The **Access Management** page is made up of the **People with Access** and **Pending Invites** tabs, which are described in the subsequent sections.
+Below the card, a short text explains that team members are managed in Control Center by a Mendix Admin.
+
+If the project has pending invites, the page shows two tabs: **People With Access** and **Pending Invites**. If there are no pending invites, the page shows only the list of people with access.
 
 ## People with Access
 
 The **People with Access** tab displays all the people who have access to that project. The following details are available for each of them:
 
 * **User** – The name of the user and their company.
-* **Status** – Whether the user is a team member or a collaborator.     
-    Team members are part of the team created in Control Center. Only company admins can remove them or edit their roles.     
-    Collaborators are individual people added only to this specific project, but not to its managing team.
+* **Status** – Whether the user is a **Team Member** or a **Collaborator**. This column is only shown if the project is assigned to a team.     
+    Team members come from the team that the project is assigned to. A Mendix Admin manages them in Control Center, so you cannot remove them or change their role on this page.     
+    Collaborators are people who were added only to this project, and not to its team.
 * **Email** – The user's email address.
 * **Role** – The user's role within the project.
-* The option to **Remove** a user. 
-* The option to **Edit Role** for a user.
+* **Remove** and **Edit Role** – Options to remove a collaborator or change their role, if your role allows it. These options are not available for team members.
 
-From this tab, you can click **Invite Collaborators** to add individual people to the project.
+From this tab, you can click **Invite Collaborator** to add individual people to the project.
 
 ### Inviting Collaborators{#inviting}
 
@@ -36,7 +38,7 @@ Anyone with invitation permissions in their role can invite new collaborators. W
 
 To invite new collaborators, follow these steps:
 
-1. Click **Invite Collaborator** in the top right of the **People with Access** table.
+1. Click **Invite Collaborator** in the top right of the **People with Access** table. The **Invite Members** dialog box is displayed.
 2. In the **Email addresses** field, enter the email addresses of the Mendix users you want to invite to the project.
 3. Select a **Project role** for the new collaborators.
 4. Click **Send Invites**.

@@ -148,7 +148,7 @@ A microflow can be called from an offline-first app, for example with a **Call m
 
 ### Error Code: CE4995
 
-* **CE4995 error message** – *Persistable entities with an offline synchronization mode are not allowed to be
+* **CE4995 error message** – *Persistable entities with an offline synchronization mode are not allowed to be return values when calling a microflow from a nanoflow on pages that are accessible through an offline-based navigation profile.*
 * **Cause** – If the microflow returns an object or a list of a persistable entity that is synchronized to the device.
 * **Fix** – Do one of the following:
     * Return a non-persistable object or a primitive value.
@@ -178,7 +178,7 @@ To change the synchronization mode of an entity, open **Navigation**, select the
 
 ### Error Code: CE2011
 
-* **CE2011 error message** – *Cannot query the entity {EntityName} which is
+* **CE2011 error message** – *Cannot query the entity {EntityName} which is an entity with an offline sync mode, because of the specializations with an online sync mode: {SpecializationNames}*
 * **Cause** – If a data source or a **Retrieve** activity retrieves objects of an entity that is synchronized to the device, while one or more of its specializations have the **Online** synchronization mode. Retrieving the generalization also retrieves its specializations, and these are not stored in the same place.
 * **Fix** – Do one of the following:
     * Give all entities in the generalization hierarchy the same kind of synchronization mode.

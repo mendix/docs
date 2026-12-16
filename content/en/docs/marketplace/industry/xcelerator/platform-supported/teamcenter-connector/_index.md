@@ -16,6 +16,8 @@ This documentation provides guidance on using Teamcenter Connector for Mendix. I
 
 In Mendix version 11.12.0 and above, you can also embed a Mendix web app as a native component inside Siemens Teamcenter Active Workspace. For more information, see [Mendix Inside Teamcenter](/refguide/mendix-client/mendix-inside-teamcenter/).
 
+You can also access Teamcenter through the Model Context Protocol (MCP). For more information, see [Teamcenter MCP](/appstore/industry/teamcenter-mcp/).
+
 ## Prerequisites
 
 To use Teamcenter Connector for Mendix, you need the following:

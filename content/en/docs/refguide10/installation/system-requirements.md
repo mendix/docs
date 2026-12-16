@@ -228,7 +228,7 @@ The Mendix Docker buildpack supports the following Kubernetes versions:
 ### Operating System {#server-os}
 
 * Microsoft Windows Server 2012 and above
-* Linux: [Debian 10 (Buster)](https://www.debian.org/releases/buster/)
+* Linux: Any Linux distribution capable of running the Java versions listed below. [Debian 10 (Buster)](https://www.debian.org/releases/buster/) is supported exclusively for [m2ee](/developerportal/deploy/linux-m2ee/).
 
 ### Web Server
 

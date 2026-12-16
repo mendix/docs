@@ -1,0 +1,314 @@
+openapi: 3.0.3
+info:
+  title: Maia Admin Portal API
+  version: 1.0.0
+  description: |
+    REST API of the Maia Resources - Control Center app. Reads and updates the Maia user policy (limit) of a user.
+
+    **Authentication:** every request needs an access token in the `Authorization` header. The two token types are not
+    interchangeable, each has its own scheme:
+    - `Bearer <UAT>` for a Mendix user access token (UAT).
+    - `MxToken <PAT>` for a Mendix personal access token (PAT).
+
+    The token must carry the scope required by the operation. The API is only available to Mendix Admins.
+
+    **Scopes:**
+    - `mx:maia:adminportal:read` - to perform `GET` operations.
+    - `mx:maia:adminportal:write` - to perform all operations (`GET` and `PUT`).
+  contact:
+    name: Mendix Support
+    email: support@mendix.com
+    url: https://support.mendix.com
+  license:
+    name: Mendix
+    url: https://www.mendix.com/legal/
+servers:
+  - url: https://maia-resources.home.mendix.com/rest/maia-resources/v1
+    description: Production environment.
+security:
+  - bearerAuth: []
+  - mxTokenAuth: []
+paths:
+  /user-policies/{uuid}:
+    get:
+      operationId: getUserPolicy
+      tags:
+        - user-policies
+      summary: Get the limit type, limit and usage of a user.
+      description: |
+        Required token scope: `mx:maia:adminportal:read` or `mx:maia:adminportal:write`.
+
+        Example:
+
+        ```
+        curl -H "Authorization: MxToken $PAT" \
+          https://maia-resources.home.mendix.com/rest/maia-resources/v1/user-policies/<user-uuid>
+        ```
+      parameters:
+        - name: uuid
+          in: path
+          required: true
+          description: Unique identifier of the user in UUID format.
+          schema:
+            type: string
+          example: d410f3cd-1028-41da-9099-b8e7418e630d
+      responses:
+        '200':
+          description: Successfully retrieved user policy.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPolicy'
+              examples:
+                defaultLimit:
+                  summary: User with the default limit
+                  value:
+                    limit: 800
+                    limitType: default
+                    usage: 1.2
+                customLimit:
+                  summary: User with a custom limit
+                  value:
+                    limit: 500
+                    limitType: custom
+                    usage: 120.5
+        '400':
+          description: The UUID is missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  message: Bad Request
+                  detail: One or more validation errors occurred in the request
+                  code: 400
+                  instance: urn:uuid:7fbe614e-2eac-440d-8620-9346ee600322
+                  invalid-params:
+                    - name: UUID
+                      reason: UUID could not be empty
+        '401':
+          description: >-
+            The Authorization header is missing or malformed, the access token is invalid, expired, or lacks the
+            required scope, or the user is not a Mendix Admin.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthErrorResponse'
+              example:
+                error:
+                  code: '401'
+                  message: You are not authorized to access this resource
+        '404':
+          description: The UUID does not point to an existing user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  message: Not Found
+                  code: 404
+                  instance: urn:uuid:7fbe614e-2eac-440d-8620-9346ee600322
+        '500':
+          description: The user policy could not be retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  message: Internal Server Error
+                  detail: Unable to retrieve user policies for user d410f3cd-1028-41da-9099-b8e7418e630d
+                  code: 500
+                  instance: urn:uuid:7fbe614e-2eac-440d-8620-9346ee600322
+    put:
+      operationId: updateUserPolicy
+      tags:
+        - user-policies
+      summary: Set the limit type and custom limit of a user.
+      description: |
+        Required token scope: `mx:maia:adminportal:write`.
+
+        Example:
+
+        ```
+        curl -X PUT \
+          -H "Authorization: MxToken $PAT" \
+          -H "Content-Type: application/json" \
+          -d '{"limitType": "custom", "limit": 500}' \
+          https://maia-resources.home.mendix.com/rest/maia-resources/v1/user-policies/<user-uuid>
+        ```
+      parameters:
+        - name: uuid
+          in: path
+          required: true
+          description: Unique identifier of the user in UUID format.
+          schema:
+            type: string
+          example: d410f3cd-1028-41da-9099-b8e7418e630d
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserPolicyUpdate'
+            examples:
+              customLimit:
+                summary: Set a custom limit
+                value:
+                  limitType: custom
+                  limit: 500
+              defaultLimit:
+                summary: Use the default limit
+                value:
+                  limitType: default
+      responses:
+        '200':
+          description: Successfully updated user policy.
+        '400':
+          description: >-
+            The request is invalid. The UUID is missing, the limit type is empty or not valid,
+            a `custom` limit type has no limit, or a `default` limit type has a limit.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  message: Bad Request
+                  detail: One or more validation errors occurred in the request
+                  code: 400
+                  instance: urn:uuid:1e6aff43-baab-40e1-bdcb-54b7a6f839b4
+                  invalid-params:
+                    - name: limit
+                      reason: When the limit type is set to custom, the limit must not be empty
+        '401':
+          description: >-
+            The Authorization header is missing or malformed, the access token is invalid, expired, or lacks the
+            required scope, or the user is not a Mendix Admin.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthErrorResponse'
+              example:
+                error:
+                  code: '401'
+                  message: You are not authorized to access this resource
+        '404':
+          description: The UUID does not point to an existing user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  message: Not Found
+                  code: 404
+                  instance: urn:uuid:7fbe614e-2eac-440d-8620-9346ee600322
+        '500':
+          description: The user policy could not be updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  message: Internal Server Error
+                  detail: Failed to update user policy for user d410f3cd-1028-41da-9099-b8e7418e630d
+                  code: 500
+                  instance: urn:uuid:7fbe614e-2eac-440d-8620-9346ee600322
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Mendix user access token (UAT), sent as `Authorization: Bearer <UAT>`.'
+    mxTokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: 'Mendix personal access token (PAT), sent as `Authorization: MxToken <PAT>`.'
+  schemas:
+    UserPolicy:
+      type: object
+      description: User policy containing limit type, limit value, and current usage.
+      properties:
+        limitType:
+          $ref: '#/components/schemas/LimitType'
+        limit:
+          type: integer
+          minimum: 0
+          description: Maia units limit of the user. For a user with the `default` limit type, this is the default limit.
+        usage:
+          type: number
+          description: Maia units used by the user.
+    UserPolicyUpdate:
+      type: object
+      description: Request payload for updating a user policy.
+      required:
+        - limitType
+      properties:
+        limitType:
+          $ref: '#/components/schemas/LimitType'
+        limit:
+          type: integer
+          nullable: true
+          minimum: 0
+          description: Maia units limit. Required when `limitType` is `custom`, as a number of 0 or greater. When `limitType` is `default`, omit it or set it to `null`.
+    LimitType:
+      type: string
+      description: Type of limit applied to the user.
+      enum:
+        - default
+        - custom
+    ErrorResponse:
+      type: object
+      description: Standard error response format.
+      properties:
+        error:
+          type: object
+          properties:
+            message:
+              type: string
+              description: Short error message.
+            detail:
+              type: string
+              description: Human-readable details of the error (optional).
+            code:
+              type: integer
+              description: HTTP status code of the error.
+            instance:
+              type: string
+              description: Unique identifier of this error occurrence, as a URN with a UUID.
+            invalid-params:
+              type: array
+              description: List of invalid parameters and reasons, when applicable.
+              items:
+                $ref: '#/components/schemas/InvalidParam'
+    InvalidParam:
+      type: object
+      description: Details about an invalid parameter in a validation error.
+      properties:
+        name:
+          type: string
+          description: Name of the invalid parameter.
+          example: limit
+        reason:
+          type: string
+          description: Reason why the parameter is invalid.
+          example: When the limit type is set to custom, the limit must not be empty
+    AuthErrorResponse:
+      type: object
+      description: Error returned by the Mendix runtime when authentication fails. Differs from ErrorResponse.
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+tags:
+  - name: user-policies
+    description: Maia unit limits (policies) of a user.

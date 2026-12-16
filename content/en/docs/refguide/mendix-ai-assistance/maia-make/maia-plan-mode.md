@@ -46,8 +46,6 @@ The plan remains available in your application after Maia implements part or all
 
 Maia's chat interface now includes the **Plan Mode** button, which you can click to enter Plan Mode manually. This signals to Maia that you are planning to implement a larger feature. While in Plan Mode, Maia can read your app and create an implementation plan.
 
-In Studio Pro 11.18 and above, you can also turn on **Plan Mode** on the **Welcome** page before you send your first prompt to Maia.
-
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-plan-mode/maia-plan-mode.png" width="400" >}}
 
 ## Limitations

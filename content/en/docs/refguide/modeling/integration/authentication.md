@@ -66,8 +66,8 @@ When you select the **Basic** authentication method, the **Credentials** section
 
 | Property | Description |
 | --- | --- |
-| Username | The constant that holds the username. |
-| Password | The constant that holds the password. |
+| Username | The constant that holds the username |
+| Password | The constant that holds the password |
 
 {{< /expandable-table >}}
 
@@ -167,11 +167,11 @@ The method has the following parameters:
 
 | Parameter | Description |
 | --- | --- |
-| `uri` | The URI of the request. |
-| `method` | The HTTP method, for example, `HttpMethod.GET`. |
-| `authenticationDocumentName` | The fully qualified name of the authentication document, for example, the value of an **Authentication** parameter of a Java action. |
-| `headers` | The other headers of the request, as an array of `HttpHeader` objects. |
-| `content` | The content of the request, or `null` when there is no content. For `GET` and `DELETE` requests, this value is ignored. |
+| `uri` | The URI of the request |
+| `method` | The HTTP method, for example, `HttpMethod.GET` |
+| `authenticationDocumentName` | The fully qualified name of the authentication document, for example, the value of an **Authentication** parameter of a Java action |
+| `headers` | The other headers of the request, as an array of `HttpHeader` objects |
+| `content` | The content of the request, or `null` when there is no content; for `GET` and `DELETE` requests, this value is ignored |
 
 {{< /expandable-table >}}
 

@@ -26,7 +26,7 @@ The **Get authentication data** activity Properties pane consists of the followi
 * [Action](#action)
 * [Common](#common)
 
-## Action Section {#action}
+### Action Section {#action}
 
 The **Action** section of the Properties pane shows the action associated with this activity.
 
@@ -37,19 +37,19 @@ The properties dialog box consists of the following sections:
 * [Authentication document](#authentication-document)
 * [Output](#output)
 
-### Authentication Document {#authentication-document}
+#### Authentication Document {#authentication-document}
 
 The **Authentication document** section contains the **Document** property. Click **Select** to choose the [authentication document](/refguide/authentication/) the activity uses. You can clear the selection by choosing **None**, but an authentication document must be selected for the activity to work.
 
-### Output {#output}
+#### Output {#output}
 
 The **Output** section configures the result of the activity.
 
-#### Type
+##### Type
 
 This indicates the type of the result. This is `System.AuthenticationData` when an authentication document is selected, and `Nothing` when no authentication document is selected. This property is read-only.
 
-##### AuthenticationData Entity {#authentication-data}
+###### AuthenticationData Entity {#authentication-data}
 
 The activity returns a non-persistable `System.AuthenticationData` object. The following image shows the `System.AuthenticationData` entity and its associated entities:
 
@@ -105,15 +105,15 @@ The associated objects depend on the authentication method. The supported authen
 The values of the associated objects contain credentials, such as passwords and access tokens. Do not log or display these values, and do not store them in persistable objects.
 {{% /alert %}}
 
-#### Variable Name
+##### Variable Name
 
-The name of the variable that stores the result. The name must be a valid name.
+This is the name of the variable that stores the result. The name must be a valid name.
 
 By default, the variable name is `AuthenticationData` when you select an authentication document, and `None` when no authentication document is selected. The name updates automatically until you edit it manually. After that, it keeps the name you entered.
 
 When you change the variable name and click **OK**, Studio Pro renames the variable everywhere it is used in the microflow.
 
-## Common Section {#common}
+### Common Section {#common}
 
 {{% snippet file="/static/_includes/refguide/microflow-common-section-link.md" %}}
 

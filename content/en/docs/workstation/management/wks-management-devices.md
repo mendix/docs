@@ -246,7 +246,7 @@ To add a camera device, perform the following steps:
 
 ### Defining Regions of Interest {#regions-of-interest}
 
-A region of interest (ROI) is an area of the camera image that you want to monitor, for example a door or a conveyor belt. When a camera has regions of interest, the Workstation Client runs continuous barcode and motion detection separately in each region, and reports the label of the region with each event. Areas outside the regions are not analyzed. When a camera has no regions of interest, detection runs on the full image.
+A region of interest (ROI) is an area of the camera image that you want to monitor, for example, a box with parts on the workstation. When a camera has regions of interest, the Workstation Client runs continuous barcode and motion detection separately in each region, and reports the label of the region with each event. Areas outside the regions are not analyzed. When a camera has no regions of interest, detection runs on the full image.
 
 You define the regions on a reference image of the camera view, in the **Regions of Interest** step of the camera configuration. To define regions of interest, perform the following steps:
 

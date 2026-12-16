@@ -17,14 +17,12 @@ The [Video Player](https://marketplace.mendix.com/link/component/110700/) widget
 * Start the video on mute
 * Auto-play the video when it is ready
 * Define a poster image for external MP4 files
-* Set a static URL and poster when dynamic data is not specified
+* Set the video and poster URLs with text templates or String expressions
 
 ### Limitations
 
 * File hosted in Mendix Server cannot be played in the Safari browser
 * Using this widget with video files stored in file documents is not recommended, as the Mendix Runtime is not designed to perform as a media server
-* On native mobile apps, the video player can only play back MP4 files (YouTube, Vimeo, and Dailymotion are not supported)
-
 ## Configuration
 
 Place the widget inside or outside a context of an object that has a value attribute. If you do not place the widget
@@ -79,10 +77,6 @@ If your are building a hybrid mobile app, you need to add the following lines to
 <allow-navigation href="*://*noembed.com/*" />
 <allow-navigation href="*://*.mp4" />
 ```
-
-{{% alert color="info" %}}
-[Noembed](https://noembed.com/) is the API used to request video sizes in order to calculate aspect ratios.
-{{% /alert %}}
 
 ## Strict CSP Compatibility
 

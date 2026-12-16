@@ -384,7 +384,7 @@ Controls the type of the data displayed in the column. The following options are
 
 #### Attribute
 
-This sets the attribute used for the column. The attribute can be of type String, Autonumber, Boolean, Date and time, Decimal, Enumeration, Integer, or Long. This property is required when **Show** is set to **Attribute**, and when the column can be sorted or filtered.
+This sets the attribute used for the column. The attribute can be of type String, Autonumber, Boolean, Date and time, Decimal, Enumeration, Integer, or Long. You can also select an attribute through a reference or reference set association. This property is required when **Show** is set to **Attribute**, and when the column can be sorted or filtered.
 
 This property is hidden when **Show** is not set to **Attribute**, **Can sort** is set to **No**, and **Show column filters** is set to **No**.
 

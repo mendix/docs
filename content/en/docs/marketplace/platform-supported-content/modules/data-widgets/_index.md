@@ -22,7 +22,7 @@ This module contains the following widgets:
 * [Text Filter](/appstore/modules/datagrid-text-filter/)
 * [Tree Node](/appstore/modules/tree-node/)
 
-Data Widgets version 3.11.10 requires Studio Pro 10.24.0 or above.
+Data Widgets version 3.11.11 requires Studio Pro 10.24.0 or above.
 
 ## JavaScript Actions {#javascript-actions}
 

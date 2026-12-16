@@ -25,8 +25,8 @@ The widget requires a defined **Data source** available in the **General** tab. 
 
 ### Data Source
 
-* Select a **System.Image** type of entity as a data source
-* Place an **Image** widget inside of the content area and configure it as it is described in [Image](/appstore/widgets/image/)
+* Select an entity as a data source; each object becomes a slide. To show images, use an entity that is a specialization of **System.Image**
+* Place the widgets for each slide inside of the content area; for images, place an **Image** widget and configure it as it is described in [Image](/appstore/widgets/image/)
 
 ## Configuration
 

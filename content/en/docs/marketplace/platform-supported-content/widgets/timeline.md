@@ -64,7 +64,7 @@ In the basic mode, you can show a group header in the following formats, set wit
 
 ### Custom Mode-Specific Fields {#custom}
 
-In the custom mode, the widget will generate five drop-zones for the icon, group header, title, time indication, and content. Since none of these fields are required, feel free to create your own timeline with any combination.
+In the custom mode, the widget will generate five drop-zones, set on the **General** tab: **Icon**, **Group header**, **Title**, **Event time**, and **Content**. The **Group header** drop-zone is only available when **Group Events** is set to **Yes**. Since none of these fields are required, feel free to create your own timeline with any combination.
 
 ### Events
 

@@ -43,7 +43,7 @@ To configure this widget, follow these steps:
 
 #### General Section
 
-* **Enable advanced options** – When set to **Yes**, shows the step size, tooltip, and **Track** tab properties in Studio Pro; when set to **No** (default), these properties are hidden and keep their current values.
+* **Enable advanced options** – This property is not shown in Studio Pro, which always shows the step size, tooltip, and **Track** tab properties.
 * **Minimum value type** – sets the type of the value source for the **Minimum value** property:
     * **Static** – If selected, the minimum value is a static value.
     * **Dynamic** – If selected, the minimum value is a dynamic value.
@@ -87,8 +87,6 @@ To configure this widget, follow these steps:
 {{% alert color="info" %}}For more information, see [Visibility Section](/refguide/common-widget-properties/#visibility-properties) in *Properties Common in the Page Editor*.{{% /alert %}}
 
 ### Track Tab
-
-The properties on this tab are shown when **Enable advanced options** is set to **Yes**.
 
 * **Number of markers** – Sets the number of the markers that appear along the slider's track; markers are shown when the value is larger than 0 (default: 2).
 * **Decimal places** – Sets the number of decimal places for marker values and tooltip values (default: 0); marker labels and tooltips use the decimal separator and digit grouping of the user's locale.

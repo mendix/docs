@@ -61,9 +61,11 @@ The **Crop area** section is used to configure the shape and proportions of the 
     * **Custom** – When enabled, the selection is locked to the ratio defined by **Custom aspect width** and **Custom aspect height**.
 * **Custom aspect width** (default **1**) – The width side of the ratio (for example, *3* in 3:2).
     * Configurable when **Aspect ratio** is set to **Custom**.
+    * This is an expression, so it can be bound to an attribute.
     * When either the custom width or custom height is not greater than *0*, the selection falls back to a free-form shape.
 * **Custom aspect height** (default **1**) – The height side of the ratio (for example, *2* in 3:2).
     * Configurable when **Aspect ratio** is set to **Custom**.
+    * This is an expression, so it can be bound to an attribute.
     * When either the custom width or custom height is not greater than *0*, the selection falls back to a free-form shape.
 * **Initial crop size (%)** (default **80**) – Sets the size of the crop box when it first appears and after a reset.
     * The value is a percentage (1–100) of the largest box that fits the image at the selected aspect ratio.

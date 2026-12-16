@@ -77,7 +77,7 @@ Chart playground is a development tool. Before you deploy your app to production
 1. Delete the **Chart playground** widget from the **Playground slot**.
 1. Set **Show playground slot** to **No**.
 
-If **Show playground slot** is set to **No** while a widget is still in the slot, Studio Pro shows an error asking you to remove the widget from the slot.
+If **Show playground slot** is set to **No** while a widget is still in the slot, Studio Pro shows an error asking you to remove the widget from the slot. The time series does not show this error, so check its slot yourself.
 
 ## Read More
 

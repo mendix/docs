@@ -73,7 +73,7 @@ The calendar module provides default **CalendarEvent** entity in the domain mode
     When **View** is set to **Standard**, the available options are **Day**, **Week**, and **Month**.    
     When **View** is set to **Custom**, the available options are **Day**, **Week**, **Work week**, **Month**, and **Agenda**. The selected view must also be added as a toolbar item on the **Custom view** tab. Otherwise, clicking a day in the year view does nothing.
 * **Show event date range** – Display the start and end date of the event.
-* **Time format** – Set the format in which the time is displayed. The default format is "hh:mm a". This is available when **View** is set to **Standard**.
+* **Time format** – Set the format in which the time is displayed. If empty, a locale-aware format is used. This is available when **View** is set to **Standard**.
 * **Top bar date format** – Set the format of the title in the toolbar across views. If empty, a locale-aware format is used. This is available when **View** is set to **Standard**.
 * **Day start hour** – The hour when the day starts. Choose a value between 0 and 23. The default value is **0**.
 * **Day end hour** – The hour when the day ends. Choose a value between 1 and 24. The default value is **24**.

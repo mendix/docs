@@ -11,6 +11,8 @@ A bar chart shows one or more series as horizontal bars.
 
 For the properties that all series-based charts share, such as the **Series** list, **Dimensions**, and **Advanced** settings, see [Common Chart Properties](/appstore/widgets/charts/#common-properties). This page describes the properties that are specific to the bar chart.
 
+In a bar chart, the categories are on the Y axis. The **Aggregation function** therefore combines the X values of all bars that have the same Y value.
+
 ## General Section
 
 ### Bar Format

@@ -146,6 +146,7 @@ The following properties are available when **Height unit** is set to **Auto**:
 * **Enable link URL validation** – If enabled, only valid URLs are accepted in links (default: **Yes**). Disable it to allow non-standard URLs in links. Available in Rich Text version 4.12.0 and above.
 * **Custom fonts** – Configures extra fonts selection for the font family.
 * **Selectable images** – Configures image entity source to allow rich text to use images from entity instead of base64 string.
+* **Content** – The widget used to upload or select images, placed in the dropzone underneath the Rich Text widget. This property is available when **Selectable images** is set. For more information, see [Image From Entity](#image-from-entity).
 * **Enable default upload** – If enabled, the user can upload images from the device, using the upload tab of the image dialog, dragging and dropping image files onto the editor, or pasting images from the clipboard; uploaded images are embedded in the content as base64 strings (default: **Yes**). This property is available when **Selectable images** is set.
 * **Status bar content** - Configures counter display on the status bar; available when **Enable status bar** is set to **Yes**:
     * **Word count** (default) – Displays the number of words in the status bar.
@@ -359,6 +360,8 @@ This code will trigger a new event called **imageSelected** and bubble up the ev
         </td>
     </tr>
 </table>
+
+In the editor, <kbd>Tab</kbd> increases the indentation and <kbd>Shift</kbd> + <kbd>Tab</kbd> decreases it, instead of moving the focus out of the editor. <kbd>Shift</kbd> + <kbd>Enter</kbd> adds a line break without starting a new paragraph.
 
 ## Limitations
 

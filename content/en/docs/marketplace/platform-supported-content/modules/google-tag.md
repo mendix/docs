@@ -39,7 +39,7 @@ This module might not function correctly for users employing ad-blocking extensi
 
 ### Basic Mode {#widget-basic-mode}
 
-When the **Widget mode** is set to **Basic**, the widget only sends page-tracking events, which covers the majority of use cases. In this mode, only the **Tag ID** property needs to be filled in. Additionally, you can fill in the **Parameters** if you want to include specific information along with the page view events. For more information, see the [Parameters](#widget-advanced-parameters) section below.
+When the **Widget mode** is set to **Basic**, the widget only sends page-tracking events, which covers the majority of use cases. In this mode, only the **Tag ID** property needs to be filled in. **Tag ID** is an expression, so you can also set it from data. Additionally, you can fill in the **Parameters** if you want to include specific information along with the page view events. For more information, see the [Parameters](#widget-advanced-parameters) section below.
 
 The page view event includes the following parameters, in addition to the ones you configure in **Parameters**:
 
@@ -87,6 +87,13 @@ One typical use case of the widget in this scenario is custom page view tracking
 #### Parameters {#widget-advanced-parameters}
 
 The **Parameters** property allows for sending additional data along with the commands issued to `gtag.js`. Examples of parameters are **Page Name** and **Session ID** sent together with the page view event. The value of a parameter might be set as a custom value via an expression or chosen from a predefined set. 
+
+Each parameter has the following properties:
+
+* **Name** – The name of the parameter.
+* **Value** – Determines how the value is set: **Predefined** (default) or **Custom**.
+* **Standard value** – The predefined value, available when **Value** is set to **Predefined**.
+* **Custom value** – An expression that returns the value, available when **Value** is set to **Custom**.
 
 The predefined set (**Standard value**) contains the following values:
 

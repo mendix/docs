@@ -60,11 +60,13 @@ The **Advanced** tab configures format-specific settings for linear barcodes, QR
 
 * **Custom Format** (required) – The linear barcode format to generate when **Barcode Format** is set to **Custom**. The available formats are CODE128, EAN-13, EAN-8, UPC, CODE39, ITF-14, MSI, Pharmacode, Codabar, and CODE93.
 * **EAN-128** – When enabled, encodes CODE128 as GS1-128 (EAN-128).
-* **Flat** – When enabled, renders a flat barcode without guard bars. This option does not work with EAN addons.
-* **Last character** – A character rendered after the barcode. This option does not work when **Flat** is enabled or with EAN addons.
+* **Flat** – When enabled, renders a flat barcode without guard bars. This option is only available for the EAN-13 and EAN-8 custom formats, and does not work with EAN addons.
+* **Last character** – A character rendered after the barcode. This option is only available for the EAN-13 custom format, and does not work when **Flat** is enabled or with EAN addons.
 * **Mod43** – When enabled, adds a modulo 43 check digit for CODE39.
 
 #### EAN Addons
+
+These properties are available for the EAN-13, EAN-8, and UPC custom formats:
 
 * **Addon format** (required) – The EAN addon to render next to the main barcode. Choose **None**, **EAN-5**, or **EAN-2**.
 * **Addon value** (required) – The value for the addon barcode. Use 5 digits for EAN-5 and 2 digits for EAN-2.
@@ -147,7 +149,7 @@ Each format accepts a specific set of values:
 | Pharmacode | Up to 7 digits                                              |
 | Codabar    | Up to 20 characters: digits, A–D, and `- $ : / . +`         |
 | CODE93     | Up to 47 characters                                         |
-| QR Code    | Up to 1200 characters                                       |
+| QR Code    | Any text; up to 1200 characters recommended                 |
 | Data Matrix | Any text; with **GS1 Data Matrix** enabled, Application Identifier syntax |
 
 {{< /expandable-table >}}

@@ -7,7 +7,7 @@ description: "Describes the Accessibility Helper widget, which is available in t
 
 ## Introduction
 
-The [Accessibility Helper](https://marketplace.mendix.com/link/component/114803/) widget allows a user to add a list of HTML properties to elements in the HTML `page.carousel`.
+The [Accessibility Helper](https://marketplace.mendix.com/link/component/114803/) widget allows a user to add a list of HTML properties to the elements inside its content that match a CSS selector.
 
 ### Features
 
@@ -32,6 +32,6 @@ Since Accessibility Helper is a containment widget it will try to change the wid
 
 Every HTML attribute consists of a `name` and a `value`. The user can add any attribute by filling the **HTML Attributes** list and entering the name in **HTML attribute**. However, the following attribute names are not allowed since they will interfere with Mendix's core mechanism: `class`, `style`, `widgetid`, and `data-mendix-id`.
 
-After selecting a `name` for the attribute, the user can determine what kind of value the attribute will get via **Source type** (**Text** or **Expression**, default **Text**). **Text** can be used for static values in **Text value**, while **Expression** can be used for dynamic values in **Expression value**. 
+After selecting a `name` for the attribute, the user can determine what kind of value the attribute will get via **Source type** (**Text** or **Expression**, default **Text**). **Text** can be used for a text template, which can include parameters, in **Text value**, while **Expression** can be used for dynamic values in **Expression value**. 
 
 The user can select when this HTML attribute is set using **Condition**, a Boolean expression (default: `true`). When the condition is false, the attribute is removed from the target elements.

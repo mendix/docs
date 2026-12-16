@@ -66,6 +66,19 @@ If you want to use dynamic content, make sure to wrap the widget in a [data view
 To make sure the menu closes correctly after a click, do not place clickable widgets inside **Content**. Use the item's **On click action** instead.
 {{% /alert %}}
 
+## Keyboard Support
+
+From version 4.4.0 of the widget, the pop-up menu supports the following keys:
+
+* <kbd>Enter</kbd>, <kbd>Space</kbd>, <kbd>Arrow Down</kbd>, or <kbd>Arrow Up</kbd> on the trigger – Opens the menu. When the trigger contains a text box, <kbd>Enter</kbd> and <kbd>Space</kbd> stay in the text box, and <kbd>Arrow Down</kbd> opens the menu.
+* Arrow keys, <kbd>Home</kbd>, and <kbd>End</kbd> – Move between the menu items.
+* <kbd>Enter</kbd> or <kbd>Space</kbd> on an item – Runs the item's **On click action**.
+* <kbd>Esc</kbd> – Closes the menu and returns focus to the trigger.
+* <kbd>Tab</kbd> or <kbd>Shift</kbd> + <kbd>Tab</kbd> – Closes the menu and moves focus to the next or previous element on the page.
+* <kbd>Arrow Right</kbd> or <kbd>Arrow Left</kbd> – Opens or closes a nested pop-up menu.
+
+Screen readers announce the pop-up as a menu, and announce on the trigger button whether the menu is open. A menu without visible items does not open.
+
 ## Styling
 
 The widget styling is part of Atlas Core. For Pop-Up Menu version 4.0.0 and above, use Atlas Core version 3.15.0 or above (Studio Pro 10.6.0 and above) or version 3.12.5 or above (below Studio Pro 10.6.0) to keep the styling intact.

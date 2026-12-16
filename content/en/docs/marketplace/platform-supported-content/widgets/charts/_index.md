@@ -68,7 +68,7 @@ The **General** tab has these properties:
     * **Multiple series** – One data source draws several series, split by the **Group by** attribute. This is useful if you have a more complex data model or a microflow that returns the data for all series at once.
 * **Data source** – The source of the data points for the series. Click **Edit** to set the data source type and the entity. For a **Database** data source, you can also add an **XPath constraint**.
 * **Group by** – The attribute used to split data points into groups. Each group becomes one series. This property is visible only when **Data set** is set to **Multiple series**.
-* **Series name** – The series name shown in the legend. When **Data set** is set to **Multiple series**, use an attribute of the group in this text template, so each series gets its own name.
+* **Series name** – The series name shown in the legend. When **Data set** is set to **Multiple series**, use an attribute of the group in this text template, so each series gets its own name. If the name of a group is empty, for example because its objects have no associated object, the series is named **(empty)**.
 * **X axis attribute** – The attribute used for the value on the X axis.
 * **Y axis attribute** – The attribute used for the value on the Y axis.
 * **Aggregation function** – Defines how data is aggregated when multiple Y values are available for a single X value. Possible values are **None**, **Count**, **Sum**, **Average**, **Minimum**, **Maximum**, **Median**, **Mode**, **First**, and **Last**.
@@ -78,7 +78,7 @@ The **General** tab has these properties:
 
 The **Appearance** tab contains the styling properties for the current series, such as line, marker, bar, or fill colors. These properties differ per chart type. For details, see [Chart-Specific Settings](#chart-specific-settings).
 
-Color properties on this tab accept a CSS color value, such as `blue`, `#48B0F7`, or `rgb(72, 176, 247)`.
+Color properties on this tab accept a CSS color value, such as `blue`, `#48B0F7`, or `rgb(72, 176, 247)`. Except on a time series, these properties are expressions, so you can use attributes of the series data source in them. The color of the first data point applies to the whole series.
 
 {{< figure src="/attachments/appstore/platform-supported-content/widgets/charts/series-appearance-tab.png" alt="Appearance tab of the Edit Series Item dialog box for a line chart, with Line style set to Line with markers and the Line color and Marker color properties" width="450px" class="no-border" >}}
 

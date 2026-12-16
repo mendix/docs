@@ -90,14 +90,14 @@ The static source type can be used to set the value of a String, Enumeration, In
 
 The **General** section allows you to configure general behavior and captions for the combo box. The following configurations are available:
 
-* **Placeholder text** – Captions that will be displayed when there is no data being selected
+* **Placeholder text** – Captions that will be displayed when there is no data being selected. This property is not available when **Type** is set to **Boolean**.
 * **No options text** – Captions that will be used when filter results are empty, or shown when there is no data displayed in the combo box's options
-* **Clearable** (default: **Yes**) – If enabled, this allows selected data to be cleared all at once
+* **Clearable** (default: **Yes**) – If enabled, this allows selected data to be cleared all at once. In single selection, end-users can also clear the selection by pressing <kbd>Backspace</kbd> when the input is empty. This property is not available when **Type** is set to **Boolean**.
 * **Custom content** – Allows custom widgets to be displayed in the combo box instead of normal text values
     * **Yes** – Custom content is shown both in the options list and for the selected value.
     * **List items only** – Custom content is shown in the options list, and the selected value is shown as its caption.
     * **No** (default) – Captions are shown as text.
-* **Show footer** (default: **No**) – If enabled, this allows custom widgets to be placed in a combo box's footer (as shown below). For example, you can include a link, button, or image in the footer. A popular choice is including a "new item" button in the footer:
+* **Show footer** (default: **No**) – If enabled, this allows custom widgets to be placed in a combo box's footer, using the **Footer content** property (as shown below). For example, you can include a link, button, or image in the footer. A popular choice is including a "new item" button in the footer:
 
     {{< figure src="/attachments/appstore/platform-supported-content/widgets/combobox/show-footer.png" alt="Shows a footer which can house custom widgets." class="no-border" >}}
 
@@ -171,6 +171,7 @@ The **Accessibility** tab allows you to configure settings for combo box accessi
 * **Accessibility status message**: 
     * **Selected value** (default: *Selected value:*) – This sets the text announced before the currently selected values, for example, "Selected value: Avocado, Apple, Banana." The widget appends the selected values automatically, so you do not need to calculate them. 
     * **Options available** (default: *Number of options available:*) – This sets the text announced before the number of options currently available in the options menu, for example, "Number of options available: 1". The widget appends the number automatically, so you do not need to calculate it.
+    * **No options available** (default: *No options available.*) – This sets the text announced when no options match and **No options text** is empty.
     * **Instructions** (default: *Use up and down arrow keys to navigate. Press Enter or Space Bar keys to select.*) – This sets the instructions to be read out after announcing the accessibility status. 
 
 ### Advanced Tab {#advanced}

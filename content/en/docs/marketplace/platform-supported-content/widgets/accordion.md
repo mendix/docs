@@ -37,6 +37,7 @@ The **General** tab in the **Edit Groups Item** dialog box has the following pro
     * Configurable when the header content consists of **Text**
 * **Header** – The widgets to be displayed in the header.
     * Configurable when **Header** is set to **Custom**
+* **Content** – The widgets to be displayed in the group content.
 * **Visible** – A Boolean expression indicating whether the group is be visible.
     * Default: **true**
 * **Dynamic class** – A string expression to apply dynamic classes (separated by a space) to the group.
@@ -45,13 +46,13 @@ The **General** tab in the **Edit Groups Item** dialog box has the following pro
     * **Always** loads the widgets regardless of whether the group is expanded
     * **When expanded** can reduce the initial page load time, but increases the load time when the group is expanded
 
-The **State** tab in the **Edit Groups Item** dialog box is only visible when [Advanced options](#advanced) is set to **Yes**, and it has the following properties:
+The **State** tab in the **Edit Groups Item** dialog box is only visible when **Collapsible** is enabled, and it has the following properties:
 
 * **Start as** – Determines whether the header content starts expanded or collapsed (optionally, through the help of an expression with the **Dynamic** option).
     * Default: **Collapsed**
 * **Start as collapsed** – A Boolean expression indicating whether the group is expanded or collapsed.
     * Default: **true**
-    * Configurable when **Starts as** is set to **Dynamic**
+    * Configurable when **Start as** is set to **Dynamic**
 * **Collapsed** – A Boolean attribute indicating whether the group is expanded or collapsed.
     * Note that the **Start as** properties override the attribute value for the initial state
 * **On change** – Initiates an action when the **Collapsed** attribute value changes.
@@ -66,15 +67,16 @@ Configure the following properties in this section:
 * **Expanded groups** – Determines whether one or more groups can be expanded at once.
     * Default: **Single**
     * When set to **Single**, multiple expanded groups are suppressed
+    * Only visible when **Collapsible** is enabled
 * **Animate** – Determines whether the collapsing and expanding of content is animated.
     * Default: **Yes**
-    * Only visible when [Advanced options](#advanced) is set to **Yes**
+    * Only visible when **Collapsible** is enabled
 
 ### Advanced Options {#advanced}
 
-The **Enable advanced options** toggle (default: **No**) in the **General** section of the [General](#general) tab determines whether advanced configuration properties become visible. 
+In Studio Pro, the advanced configuration properties are always visible, and the **Enable advanced options** toggle is not shown. The toggle only applies to Studio, where it (default: **No**) determines whether advanced configuration properties become visible.
 
-When set to **Yes**, the following tabs and properties become visible:
+The advanced configuration consists of the following tabs and properties:
 
 * [General](#general) tab 
     * **Groups** section:
@@ -96,10 +98,11 @@ When set to **Yes**, the following tabs and properties become visible:
 
 ### Visualization Tab {#visualization}
 
-The **Visualization** tab is only visible when [Advanced options](#advanced) is set to **Yes**, and it and has the following properties:
+The properties on the **Visualization** tab are only visible when **Collapsible** is enabled. The tab has the following properties:
 
 * **Show icon** – determines whether to show the icon on the left or right side of the header content or not at all
     * **Right** by default
+    * When set to **No**, the other icon properties are hidden
 * **Icon** – the icon displayed and animated in the header
     * Configurable when **Animate icon** is set to **Yes** 
 * **Animate icon** – determines whether the icon is animated when the content is collapsing and expanding

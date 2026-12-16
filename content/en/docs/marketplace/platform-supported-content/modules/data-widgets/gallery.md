@@ -23,6 +23,11 @@ Data source specifies the source of the data being presented in the Gallery. You
 
 **Refresh time (in seconds)** sets the time the gallery waits between refreshing the data. Auto-refreshing is turned off when the value is 0. The default value is 0.
 
+The **General** tab also contains two widget areas:
+
+* **Content placeholder** – The widgets placed here are shown for each item of the data source.
+* **Filters placeholder** – The widgets placed here are shown above the items, for example filter widgets, a Drop-Down Sort widget, or a Selection Helper widget.
+
 ### Columns
 
 The Gallery widget applies a different number of columns based on the device being used. You can set **Desktop columns**, **Tablet columns**, and **Phone columns**. Each value must be a number between 1 and 12. The default value is 1.
@@ -297,6 +302,8 @@ Keyboard selection, which differs from navigation, simulates the click of the mo
 ### Keyboard Multi-Selection
 
 To further improve the user experience, it is also possible to select many items only using the keyboard. To achieve this, the user can hold <kbd>Shift</kbd> on the first item and navigate with arrow key to the last item they want to select. By doing this, all the items between the first and last selected will also be selected.
+
+When **Selection** is set to **Multi**, the user can also press <kbd>Ctrl</kbd> + <kbd>A</kbd> (<kbd>Command</kbd> + <kbd>A</kbd> on Mac) to select all items, and hold <kbd>Shift</kbd> while clicking an item to select the range of items between the previously selected item and the clicked item.
 
 ### Accessibility
 

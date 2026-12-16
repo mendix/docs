@@ -147,20 +147,6 @@ To add another instance of a step, click **Add Step** ({{% icon name="add" %}}) 
 The **Build**, **Checkout**, and **Publish** steps can be used only once in a Mendix Pipeline, because each represents a unique stage in the build process. You can add all other steps multiple times, with no limit.
 {{% /alert %}}
 
-#### Renaming a Step
-
-When you add multiple instances of the same step to a Mendix Pipeline, each additional step gets a default name with a numeric suffix, such as **POST Request copy 1** or **GET Request copy 1**. These names don't describe what each step does, which makes larger pipelines harder to read.
-
-You can rename any step to describe its purpose, for example to show which API endpoint a Request step calls. Meaningful names make your pipeline easier to understand, navigate, and maintain.
-
-Step names must follow these rules:
-
-* **Required** – The name cannot be empty.
-* **Unique** – Each step in a pipeline must have a different name.
-* **Maximum length** – The name can contain up to 50 characters.
-* **Allowed characters** – Only alphanumeric characters and single spaces are allowed. Special characters and underscores (`_`) are not permitted.
-* **Reserved name** – `Mendix` cannot be used as a step name.
-
 Your Mendix Pipeline can include the following steps:
 
 {{% alert color="info" %}}
@@ -245,6 +231,20 @@ Deploy to a selected environment that is running on Mendix Cloud or Mendix on Ku
 ##### Promote Package
 
 Promote a deployment package from a source environment to a target environment that is running on Mendix Cloud or Mendix on Kubernetes/Azure. To configure this step, specify a source environment and a target environment.
+
+#### Renaming a Mendix Pipeline Step {#renaming-a-mendix-pipeline-step}
+
+When you add multiple instances of the same step to a Mendix Pipeline, each additional instance receives a default name with a numeric suffix, such as **POST Request copy 1** or **GET Request copy 1**. These names do not describe what each step does, making larger Mendix Pipelines harder to read.
+
+You can rename any step to describe its purpose. For example, you can use the name of the API endpoint that a Request step calls. Meaningful step names make pipelines easier to read, navigate, and maintain.
+
+Step names must follow these rules:
+
+* **Required** – The name cannot be empty.
+* **Unique** – Each step in a Mendix Pipeline must have a different name.
+* **Maximum length** – The name can contain up to 50 characters.
+* **Allowed characters** – Only alphanumeric characters and single spaces are allowed. Do not use special characters or underscores (`_`).
+* **Reserved name** – You cannot use `Mendix` as a step name.
 
 #### Branch Expression{#branch-expression}
 

@@ -16,9 +16,7 @@ To see the current status of the Mendix Pipelines, see [Mendix Status](https://s
 
 #### New Features
 
-* We have added support for renaming steps in Mendix Pipelines. You can now assign meaningful names to individual steps, making it easier to identify their purpose and functionality, especially when a pipeline contains multiple instances of the same step. For more information, refer to [Mendix Pipeline Steps](/developerportal/deploy/mendix-pipelines/#pipeline-steps).
-
-* We have updated the Pipeline Portal UI to align with Siemens UI guidelines, providing a consistent look and feel across the portal.
+* You can now rename steps in a Mendix Pipeline. Give each step a name that describes its purpose, especially when a Mendix Pipeline contains multiple instances of the same step. For more information, refer to [Renaming a Mendix Pipeline Step](/developerportal/deploy/mendix-pipelines/#renaming-a-mendix-pipeline-step).
 
 ### Nov 19, 2026
 

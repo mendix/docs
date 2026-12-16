@@ -33,7 +33,7 @@ If you meet the above conditions, you can find the graphs by following these ste
 
 2. In the **Monitoring** category, click **Metrics**.
 
-3. Use the drop-down menu in the upper-right corner to select the environment you want to monitor.
+3. Select the environment you want to monitor.
 
 4. Click **Filters** to open the filter options. Use the **Time Range** and **Group** drop-down menus to choose the time period, from the last hour to the last quarter, and the group (application, database, or all) for the graphs that you want to view.
 

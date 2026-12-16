@@ -147,7 +147,7 @@ Each format accepts a specific set of values:
 | Pharmacode | Up to 7 digits                                              |
 | Codabar    | Up to 20 characters: digits, A–D, and `- $ : / . +`         |
 | CODE93     | Up to 47 characters                                         |
-| QR Code    | Up to 1200 characters                                       |
+| QR Code    | Any text; up to 1200 characters recommended                 |
 | Data Matrix | Any text; with **GS1 Data Matrix** enabled, Application Identifier syntax |
 
 {{< /expandable-table >}}

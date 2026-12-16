@@ -12,7 +12,7 @@ The [Signature](https://marketplace.mendix.com/link/component/107984/) widget is
 ### Features
 
 * Record a signature
-* Customizable pen color and pen size
+* Customizable pen color and pen type
 * Toggle an attribute to delete the signature and reset the canvas
 
 ### Limitations

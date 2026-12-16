@@ -37,6 +37,7 @@ The **General** tab in the **Edit Groups Item** dialog box has the following pro
     * Configurable when the header content consists of **Text**
 * **Header** – The widgets to be displayed in the header.
     * Configurable when **Header** is set to **Custom**
+* **Content** – The widgets to be displayed in the group content.
 * **Visible** – A Boolean expression indicating whether the group is be visible.
     * Default: **true**
 * **Dynamic class** – A string expression to apply dynamic classes (separated by a space) to the group.

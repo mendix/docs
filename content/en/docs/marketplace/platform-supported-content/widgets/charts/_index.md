@@ -71,14 +71,14 @@ The **General** tab has these properties:
 * **Series name** – The series name shown in the legend. When **Data set** is set to **Multiple series**, use an attribute of the group in this text template, so each series gets its own name.
 * **X axis attribute** – The attribute used for the value on the X axis.
 * **Y axis attribute** – The attribute used for the value on the Y axis.
-* **Aggregation function** – Defines how data is aggregated when multiple Y values are available for a single X value. Possible values are **None**, **Count**, **Sum**, **Average**, **Minimum**, **Maximum**, **Median**, **Mode**, **First**, and **Last**.
+* **Aggregation function** – Defines how data is aggregated when multiple Y values are available for a single X value. Possible values are **None**, **Count**, **Sum**, **Average**, **Minimum**, **Maximum**, **Median**, **Mode**, **First**, and **Last**. A bar chart has its categories on the Y axis, so it aggregates the X values that share a single Y value.
 * **Tooltip hover text** – The text template for the message shown when the user hovers over a data point.
 
 ##### Appearance Tab {#series-appearance}
 
 The **Appearance** tab contains the styling properties for the current series, such as line, marker, bar, or fill colors. These properties differ per chart type. For details, see [Chart-Specific Settings](#chart-specific-settings).
 
-Color properties on this tab accept a CSS color value, such as `blue`, `#48B0F7`, or `rgb(72, 176, 247)`.
+Color properties on this tab are expressions that return a CSS color value, such as `blue`, `#48B0F7`, or `rgb(72, 176, 247)`. The expression can use the attributes of the data source. The chart evaluates it for the first data point of the series and uses that color for the whole series. On a time series, the color properties are text templates instead.
 
 {{< figure src="/attachments/appstore/platform-supported-content/widgets/charts/series-appearance-tab.png" alt="Appearance tab of the Edit Series Item dialog box for a line chart, with Line style set to Line with markers and the Line color and Marker color properties" width="450px" class="no-border" >}}
 

@@ -60,11 +60,13 @@ The **Advanced** tab configures format-specific settings for linear barcodes, QR
 
 * **Custom Format** (required) – The linear barcode format to generate when **Barcode Format** is set to **Custom**. The available formats are CODE128, EAN-13, EAN-8, UPC, CODE39, ITF-14, MSI, Pharmacode, Codabar, and CODE93.
 * **EAN-128** – When enabled, encodes CODE128 as GS1-128 (EAN-128).
-* **Flat** – When enabled, renders a flat barcode without guard bars. This option does not work with EAN addons.
-* **Last character** – A character rendered after the barcode. This option does not work when **Flat** is enabled or with EAN addons.
+* **Flat** – When enabled, renders a flat barcode without guard bars. This option is available for EAN-13 and EAN-8, and it does not work with EAN addons.
+* **Last character** – A character rendered after the barcode. This option is available for EAN-13, and it does not work when **Flat** is enabled or with EAN addons.
 * **Mod43** – When enabled, adds a modulo 43 check digit for CODE39.
 
 #### EAN Addons
+
+These properties are available when **Custom Format** is set to **EAN-13**, **EAN-8**, or **UPC**:
 
 * **Addon format** (required) – The EAN addon to render next to the main barcode. Choose **None**, **EAN-5**, or **EAN-2**.
 * **Addon value** (required) – The value for the addon barcode. Use 5 digits for EAN-5 and 2 digits for EAN-2.

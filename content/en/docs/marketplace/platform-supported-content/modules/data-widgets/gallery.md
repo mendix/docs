@@ -21,6 +21,8 @@ Several options can be defined in the Gallery widget:
 
 Data source specifies the source of the data being presented in the Gallery. You can select data from **Database** (optionally with an XPath constraint), **Association**, **Microflow**, or **Nanoflow**.
 
+**Content placeholder** is the area where you place the widgets that make up each item. **Filters placeholder** is the area above the items where you place filter widgets, a Drop-Down Sort widget, a Selection Helper widget, or action buttons.
+
 **Refresh time (in seconds)** sets the time the gallery waits between refreshing the data. Auto-refreshing is turned off when the value is 0. The default value is 0.
 
 ### Columns
@@ -82,7 +84,7 @@ When set to **Yes**, the gallery shows a progress bar on top of the gallery whil
 
 #### Empty Message
 
-When this option is defined as custom it will show a composable region. Here you can place widgets that will be presented when no items are available to be shown, as well as when the filter does not return any data:
+When this option is set to **Custom**, the **Empty placeholder** property appears. In this area, you can place widgets that will be presented when no items are available to be shown, as well as when the filter does not return any data:
 
 {{< figure src="/attachments/appstore/platform-supported-content/modules/data-widgets/gallery/empty-message.png" alt="Example of empty message"   width="300"  class="no-border" >}}
 
@@ -297,6 +299,8 @@ Keyboard selection, which differs from navigation, simulates the click of the mo
 ### Keyboard Multi-Selection
 
 To further improve the user experience, it is also possible to select many items only using the keyboard. To achieve this, the user can hold <kbd>Shift</kbd> on the first item and navigate with arrow key to the last item they want to select. By doing this, all the items between the first and last selected will also be selected.
+
+When **Selection** is set to **Multi**, the user can also press <kbd>Ctrl</kbd> + <kbd>A</kbd> (or <kbd>Command</kbd> + <kbd>A</kbd> on a Mac) to select all items on the current page. With the mouse, the user can hold <kbd>Shift</kbd> and click an item to select all the items between the previously clicked item and that item.
 
 ### Accessibility
 

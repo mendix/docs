@@ -556,7 +556,7 @@ By default, the data grid widget keeps selected items in short-living memory tha
 
 In **Single** selection mode, users are limited to selecting one row at a time.
 
-In **Multi** mode, the user can select multiple rows.
+In **Multi** mode, the user can select multiple rows. To select a range of rows, the user can hold <kbd>Shift</kbd> and click a row or its checkbox. This selects all the rows between the previously clicked row and that row.
 
 ### Selection Method
 

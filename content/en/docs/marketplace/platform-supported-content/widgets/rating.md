@@ -26,6 +26,8 @@ The widget offers the following for configuration:
 * A **Size** design property with two options (`Small` and `Large`) influencing icon size
 * [Common properties](/refguide/common-widget-properties/)
 
+End-users can rate with the keyboard. Press <kbd>Left</kbd> or <kbd>Right</kbd> to move between the icons, and press <kbd>Space</kbd> or <kbd>Enter</kbd> to select the focused icon.
+
 This widget is compatible with [Atlas Core](https://marketplace.mendix.com/link/component/117187).
 
 ## Widgets Below Version 2.0.0

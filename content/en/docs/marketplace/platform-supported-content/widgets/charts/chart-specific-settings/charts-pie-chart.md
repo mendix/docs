@@ -41,13 +41,17 @@ An expression that returns the color of each slice. You can use attributes of th
 
 Set to **Single** to let users select a slice. Other widgets can then listen to the selection.
 
+### Refresh Time (in Seconds)
+
+This property reloads the pie chart data automatically. For more information, see [Refresh Time (in Seconds)](/appstore/widgets/charts/#refresh-time).
+
 ## General Section
 
 ### Hole Radius
 
 A percentage between 0 and 100 that sets the radius of the hole in the middle of the chart, relative to the chart itself. Set to **0** for a pie chart, or to a higher value for a doughnut chart. The default value is **0**.
 
-The pie chart also has the **Show legend** property described in [General Section](/appstore/widgets/charts/#general), and a **Tooltip hover text** property for the message shown when the user hovers over a slice.
+The pie chart also has the **Enable advanced options**, **Show playground slot**, and **Show legend** properties described in [General Section](/appstore/widgets/charts/#general), and a **Tooltip hover text** property for the message shown when the user hovers over a slice.
 
 ## Events Section
 

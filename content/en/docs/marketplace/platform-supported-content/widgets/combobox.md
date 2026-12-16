@@ -90,9 +90,9 @@ The static source type can be used to set the value of a String, Enumeration, In
 
 The **General** section allows you to configure general behavior and captions for the combo box. The following configurations are available:
 
-* **Placeholder text** – Captions that will be displayed when there is no data being selected
-* **No options text** – Captions that will be used when filter results are empty, or shown when there is no data displayed in the combo box's options
-* **Clearable** (default: **Yes**) – If enabled, this allows selected data to be cleared all at once
+* **Placeholder text** – Captions that will be displayed when there is no data being selected. This property is not available when **Type** is set to **Boolean**, because a Boolean attribute is never empty.
+* **No options text** – Captions that will be used when filter results are empty, or shown when there is no data displayed in the combo box's options. This property is not available when **Filter type** is set to **None**, unless **Selection method** is set to **Row click**.
+* **Clearable** (default: **Yes**) – If enabled, this allows selected data to be cleared all at once. This property is not available when **Type** is set to **Boolean**.
 * **Custom content** – Allows custom widgets to be displayed in the combo box instead of normal text values
     * **Yes** – Custom content is shown both in the options list and for the selected value.
     * **List items only** – Custom content is shown in the options list, and the selected value is shown as its caption.
@@ -101,9 +101,11 @@ The **General** section allows you to configure general behavior and captions fo
 
     {{< figure src="/attachments/appstore/platform-supported-content/widgets/combobox/show-footer.png" alt="Shows a footer which can house custom widgets." class="no-border" >}}
 
+* **Footer content** – The widgets to show in the footer. This property is available when **Show footer** is set to **Yes**.
+
 #### Multi Selection (Reference Set)
 
-The **Multi selection (reference set)** section allows you to configure combo box behavior for reference set type datasource. The following configurations are available:
+The **Multiple-selection (reference set)** section allows you to configure combo box behavior for reference set type datasource. The following configurations are available:
 
 * **Selection method** – Configures the behavior for selecting options.
     * **Checkbox** (default) – Displays a checkbox on the left side of each option. Selected items will be marked by check marks.
@@ -171,6 +173,7 @@ The **Accessibility** tab allows you to configure settings for combo box accessi
 * **Accessibility status message**: 
     * **Selected value** (default: *Selected value:*) – This sets the text announced before the currently selected values, for example, "Selected value: Avocado, Apple, Banana." The widget appends the selected values automatically, so you do not need to calculate them. 
     * **Options available** (default: *Number of options available:*) – This sets the text announced before the number of options currently available in the options menu, for example, "Number of options available: 1". The widget appends the number automatically, so you do not need to calculate it.
+    * **No options available** (default: *No options available.*) – This sets the text that screen readers announce when no options match and **No options text** is empty.
     * **Instructions** (default: *Use up and down arrow keys to navigate. Press Enter or Space Bar keys to select.*) – This sets the instructions to be read out after announcing the accessibility status. 
 
 ### Advanced Tab {#advanced}

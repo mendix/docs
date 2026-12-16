@@ -27,6 +27,7 @@ The [Rich Text](https://marketplace.mendix.com/link/component/74889/) widget pro
 * Sanitizes the user's input automatically
 * Supports spelling and grammar checker in the editor
 * Supports code highlight, which enables the user to insert code fragments and have a live preview with highlighted syntax
+* Lets the user resize images, videos, and other embedded content by dragging a corner, which keeps the aspect ratio
 * Shows the editor's toolbar, dialogs, and help texts in the page language, with bundled translations for English, Dutch, German, French, and Spanish (other languages fall back to English); available in Rich Text version 5 and above
 * Lets the user set the number that a numbered list starts at with the **Start at** field in the numbered list options; available in Rich Text version 5.2.0 and above
 
@@ -146,6 +147,7 @@ The following properties are available when **Height unit** is set to **Auto**:
 * **Enable link URL validation** – If enabled, only valid URLs are accepted in links (default: **Yes**). Disable it to allow non-standard URLs in links. Available in Rich Text version 4.12.0 and above.
 * **Custom fonts** – Configures extra fonts selection for the font family.
 * **Selectable images** – Configures image entity source to allow rich text to use images from entity instead of base64 string.
+* **Content** – Holds the widget that the user selects or uploads images with, such as a file uploader widget. This property is available when **Selectable images** is set. For details, see the *Image From Entity* section below.
 * **Enable default upload** – If enabled, the user can upload images from the device, using the upload tab of the image dialog, dragging and dropping image files onto the editor, or pasting images from the clipboard; uploaded images are embedded in the content as base64 strings (default: **Yes**). This property is available when **Selectable images** is set.
 * **Status bar content** - Configures counter display on the status bar; available when **Enable status bar** is set to **Yes**:
     * **Word count** (default) – Displays the number of words in the status bar.
@@ -360,6 +362,8 @@ This code will trigger a new event called **imageSelected** and bubble up the ev
     </tr>
 </table>
 
+When the cursor is in the editor, press <kbd>Tab</kbd> to increase the indentation, or <kbd>Shift</kbd> + <kbd>Tab</kbd> to decrease it. In a table, these keys move the cursor to the next or previous cell. The focus stays in the editor. To move the focus to the toolbar, press <kbd>Alt</kbd> + <kbd>F10</kbd>.
+
 ## Limitations
 
 Rich Text version 4 still has limitations that we will continue improving in the future. Current notable limitations are as follows:
@@ -368,6 +372,8 @@ Rich Text version 4 still has limitations that we will continue improving in the
     * Nested tables
     * Table header
     * Table caption
+
+In Rich Text version 5 and above, new tables have a table header row.
 
 Rich Text version 5 offers "class" styling to allow Rich Text to works in a strict CSP environment. This  has limitations that we will continue to improve in the future. Current notable limitations are as follows:
 

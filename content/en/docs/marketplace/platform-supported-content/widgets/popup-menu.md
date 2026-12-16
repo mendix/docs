@@ -15,6 +15,10 @@ The [Pop-Up Menu](https://marketplace.mendix.com/link/component/115826/) widget 
 * Allows you to change the menu's relative position to the trigger widgets
 * Shows the menu when hovering or clicking the trigger widgets
 * Allows you to create textual or custom menu items with an on click action
+* Supports keyboard navigation:
+    * Open the menu from the trigger with <kbd>Enter</kbd>, <kbd>Space</kbd>, <kbd>Down arrow</kbd>, or <kbd>Up arrow</kbd>
+    * Move between items with the arrow keys, <kbd>Home</kbd>, and <kbd>End</kbd>, and select an item with <kbd>Enter</kbd> or <kbd>Space</kbd>
+    * Close the menu with <kbd>Esc</kbd>, which returns focus to the trigger
 * Allows for additional styling customizations through Atlas UI
 
 ## Configuration

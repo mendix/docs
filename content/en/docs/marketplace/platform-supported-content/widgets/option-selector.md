@@ -31,6 +31,7 @@ Option selector does the following:
 * Supports custom content rendering
 * Supports checkbox and radio button controls
 * Supports a read-only display as a control or as content only
+* Shows the validation message of the attribute
 
 ## Properties Pane
 

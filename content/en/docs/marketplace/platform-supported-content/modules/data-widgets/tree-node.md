@@ -63,7 +63,7 @@ Drag the Tree Node widget onto the page and use the configuration properties des
 * **Header type** – This defines the type of the header:
     * Default: **Text**
     * When set to **Text**, you can configure the **Header caption** property
-    * When set to **Custom**, a new region becomes available where you can configure the header through other widgets
+    * When set to **Custom**, the **Header** region becomes available, where you can configure the header through other widgets
 
     {{% alert color="info" %}}The **Data source** of the widget can also be used as a data source for the header and the content, regardless of the **Header type**.{{% /alert %}}
 
@@ -75,7 +75,7 @@ Drag the Tree Node widget onto the page and use the configuration properties des
     * When set to **Icon is clicked**, only the icon opens or closes the node; in this case, **Show icon** cannot be set to **No**
 * **Has children** – This is a Boolean expression that indicates whether a tree node has child nodes or is an end node:
     * Configurable when **Parent association** is not set
-    * When configured, a new region becomes available at the bottom of the widget where you can add another widget as child nodes
+    * When configured, the **Place other Tree nodes here** region becomes available at the bottom of the widget, where you can add another widget as child nodes
 
     {{% alert color="info" %}}In **Infinite tree node** mode, **Has children** is hidden and the widget detects child nodes automatically.{{% /alert %}}
 * **Start expanded** – This determines whether the content of the current level of tree nodes starts expanded or collapsed:

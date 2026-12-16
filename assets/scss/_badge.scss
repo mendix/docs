@@ -35,9 +35,9 @@
 }
 
 .badge-deprecated {
-    background-color: $color-surface-subtle;
-    border: solid 1px $color-border-subtle;
-    color: $color-text-primary;
+    background-color: $main-orange-400;
+    border: solid 1px $main-orange-400;
+    color: light-dark($main-brand-white, $main-deep-blue-900);
 }
 
 .badge-recommended {

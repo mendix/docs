@@ -41,7 +41,7 @@ These release notes cover changes made to the [Mendix Workstation](/mendix-works
 
 #### Improvements
 
-* Improved handling of potential PII - The Workstation Client now anonymizes potential PII in print and card reader diagnostics before sending them to the Workstation Management when requested by a workspace admin.
+* Diagnostics privacy - The Workstation Client now anonymizes potential PII in print and card reader diagnostics before sending them to the Workstation Management when requested by a workspace admin.
 
 ### Workstation Connector
 

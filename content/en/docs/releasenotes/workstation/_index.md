@@ -49,10 +49,6 @@ These release notes cover changes made to the [Mendix Workstation](/mendix-works
 
 * Shared devices – We added the option to use your app as a bridge for devices that are shared between stations. For more information, see [Installing the Workstation Connector: Using Your App as a Bridge](/mendix-workstation/install-connector/#bridge).
 
-### Workstation Starter App
-
-* Updated dependency version – We updated the Starter App to use the Workstation Connector 4.5.0.
-
 ## 4.4.0
 
 ### Release date: November 19, 2026

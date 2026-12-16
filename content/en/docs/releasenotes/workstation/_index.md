@@ -37,11 +37,11 @@ These release notes cover changes made to the [Mendix Workstation](/mendix-works
 #### New Features
 
 * Shared devices – The Workstation Client can now use devices of other stations through an app that acts as a bridge. The traffic between the Clients is end-to-end encrypted. The new **Apps** and **Peers** sections show the connection status of the apps and of the other stations. For more information, see [Using the Workstation Client: Peers](/mendix-workstation/use-client/#peers).
-* Regions of interest – The Workstation Client now runs continuous barcode and motion detection separately in each region of interest of a camera, using the settings of that region, and reports the label of the region with each event. For more information, see [Device Message Syntax: Regions of Interest](/mendix-workstation/device-syntax/#regions-of-interest).
-* Camera snapshots – We added the `I#S` camera command and the **Take snapshot** test button to capture an image with a camera. For more information, see [Device Message Syntax: Camera](/mendix-workstation/device-syntax/#camera).
+* Regions of interest – If regions of interest are defined in Workstation Management, the Workstation Client uses them to report change detection on camera feeds only in the specified areas. For more information, see [Device Message Syntax: Regions of Interest](/mendix-workstation/device-syntax/#regions-of-interest).
 
 #### Improvements
 
+* Improved handling of potential PII - The Workstation Client now anonymizes potential PII in print and card reader diagnostics before sending them to the Workstation Management when requested by a workspace admin.
 * Motion detection – We adjusted the default motion detection settings so that they work better for both small and large areas.
 
 ### Workstation Connector

@@ -20,15 +20,15 @@ These release notes cover changes made to the [Mendix Workstation](/mendix-works
 
 * Shared devices – We added the option to share a device with other stations in the same workspace. Stations on separate networks can use the same device through an app that acts as a bridge. Camera feeds can also be shared within local networks. For more information, see [Configuring Devices: Shared Devices](/mendix-workstation/management-devices/#shared-devices).
 * Regions of interest – We added *regions of interest* for camera devices, so that barcode and motion detection run only in the areas of the camera image that you define, each with its own detection settings. For more information, see [Configuring Devices: Defining Regions of Interest](/mendix-workstation/management-devices/#regions-of-interest).
-* Camera snapshots – We added the option to capture the reference image for regions of interest with the camera, when the Workstation Client of the station is connected. For more information, see [Configuring Devices: Defining Regions of Interest](/mendix-workstation/management-devices/#regions-of-interest).
 
 #### Improvements
 
-* Siemens design – We updated Workstation Management to the Siemens design language.
+* New design – We updated Workstation Management UI with a new look and feel.
+* New **Export Station** page – Stations are now exported on the new **Export Station** page, where you can copy the configuration to the clipboard, download it as a file, or copy it manually. For more information, see [Managing and Sharing Workspace and Station Data: Importing and Exporting a Single Station](/mendix-workstation/import-export/#single-station).
+* CI pipeline improvements – We moved the CI pipeline from the legacy `ci-templates` component to the versioned `devops-utils` CI components.
 
 #### Bug Fixes
 
-* We fixed an issue where copying a station configuration to the clipboard did not work in Safari. Stations are now exported on the new **Export Station** page, where you can copy the configuration to the clipboard, download it as a file, or copy it manually. For more information, see [Managing and Sharing Workspace and Station Data: Importing and Exporting a Single Station](/mendix-workstation/import-export/#single-station).
 * We fixed an error that occurred when enabling or disabling an app on a station.
 * We removed station names from the error logs that are written when a computer is deregistered.
 

@@ -67,11 +67,11 @@ h5.lp-description {
 
 // Show the light or dark hero image based on the theme class on <html>
 .lp-container .hero-image img.hero-image-dark,
-.theme-dark .lp-container .hero-image img.hero-image-light {
+[data-bs-theme="dark"] .lp-container .hero-image img.hero-image-light {
     display: none;
 }
 
-.theme-dark .lp-container .hero-image img.hero-image-dark {
+[data-bs-theme="dark"] .lp-container .hero-image img.hero-image-dark {
     display: inline;
 }
 
@@ -88,7 +88,7 @@ span.card-icon {
     mask: var(--card-icon) center / contain no-repeat;
 }
 
-.theme-dark span.card-icon {
+[data-bs-theme="dark"] span.card-icon {
     background-color: $data-interactive-coral-400;
 }
 
@@ -101,7 +101,7 @@ h4.card-title {
     border-color: $main-interactive-blue-700;
 }
 
-.theme-dark h4.card-title {
+[data-bs-theme="dark"] h4.card-title {
     border-color: $data-interactive-coral-400;
 }
 
@@ -129,7 +129,7 @@ ul.card-text {
     color: $main-deep-blue-900;
 }
 
-.theme-dark .lp-container ul.card-text a {
+[data-bs-theme="dark"] .lp-container ul.card-text a {
     color: $main-brand-white;
 }
 
@@ -144,7 +144,7 @@ ul.card-text {
     color: $color-link-hover !important;
 }
 
-.theme-dark .lp-container ul.card-text a:hover {
+[data-bs-theme="dark"] .lp-container ul.card-text a:hover {
     color: $data-interactive-coral-400 !important;
 }
 
@@ -154,7 +154,7 @@ ul.card-text {
 }
 
 // Dark mode: white heading text, teal button with navy label, hover like the panel links
-.theme-dark .get-started {
+[data-bs-theme="dark"] .get-started {
     svg > path[fill="#000028"] {
         fill: $main-brand-white;
     }
@@ -209,7 +209,7 @@ p.rn-date {
     margin-bottom: 0rem;
 }
 
-.theme-dark p.rn-date {
+[data-bs-theme="dark"] p.rn-date {
     color: $main-deep-blue-300;
 }
 
@@ -229,15 +229,12 @@ p.rn-date {
     }
 }
 
-.theme-dark .lp-mobile-bar .btn {
+[data-bs-theme="dark"] .lp-mobile-bar .btn {
     color: $main-brand-interactive-coral;
 }
 
-// Mobile sidebar close icon on landing page, matches the hamburger bar
+// Mobile hamburger and close icons on the landing page: current light color, #00cccc in dark mode
+.td-main:has(main.lp) #td-mobile-sidebar-btn .fa-bars,
 .td-main:has(main.lp) #td-mobile-sidebar-close .fa-times {
-    color: $main-interactive-blue-700 !important;
-}
-
-.theme-dark .td-main:has(main.lp) #td-mobile-sidebar-close .fa-times {
-    color: $main-brand-interactive-coral !important;
+    color: light-dark($main-interactive-blue-700, $main-brand-interactive-coral) !important;
 }

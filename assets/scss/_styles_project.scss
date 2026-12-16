@@ -6,7 +6,7 @@
 @import "badge";
 @import "numbered-headings";
 
-// Light colors are the fallback. The theme script adds .theme-dark, which is dark by default.
+// Light colors are the fallback. The theme script sets data-bs-theme="dark" on <html>, which is dark by default.
 :root {
     color-scheme: light;
     @each $name, $value in $color-theme-light {
@@ -14,7 +14,7 @@
     }
 }
 
-.theme-dark {
+[data-bs-theme="dark"] {
     color-scheme: dark;
     @each $name, $value in $color-theme-dark {
         --color-#{$name}: #{$value};
@@ -59,19 +59,19 @@ $alert-border-colors: (
 }
 
 // Dark mode alert backgrounds and white text
-.theme-dark .alert {
+[data-bs-theme="dark"] .alert {
     color: $main-brand-white;
 }
 
-.theme-dark .alert-info {
+[data-bs-theme="dark"] .alert-info {
     background-color: $main-blue-900;
 }
 
-.theme-dark .alert-warning {
+[data-bs-theme="dark"] .alert-warning {
     background-color: $main-orange-900;
 }
 
-.theme-dark .alert-danger {
+[data-bs-theme="dark"] .alert-danger {
     background-color: $main-red-900;
 }
 
@@ -442,7 +442,7 @@ div.date-format{
   }
 
 // Inline icons without a fixed color follow the white text in dark mode
-.theme-dark .inline-svg {
+[data-bs-theme="dark"] .inline-svg {
     color: $main-brand-white;
 
     path[fill="currentColor"] {
@@ -628,31 +628,31 @@ img {
 }
 
 
-.theme-dark .td-sidebar-nav a.td-sidebar-link:not(.text-muted):hover {
+[data-bs-theme="dark"] .td-sidebar-nav a.td-sidebar-link:not(.text-muted):hover {
     color: $data-interactive-coral-400 !important;
 }
 
 // Right-side ToC hover in dark mode
-.theme-dark .td-toc #TableOfContents a:hover,
-.theme-dark .td-toc #TableOfContents a:focus {
+[data-bs-theme="dark"] .td-toc #TableOfContents a:hover,
+[data-bs-theme="dark"] .td-toc #TableOfContents a:focus {
     color: $data-interactive-coral-400;
 }
 
 .td-toc #TableOfContents .activeToc > a,
-.theme-dark .td-toc #TableOfContents .activeToc > a {
+[data-bs-theme="dark"] .td-toc #TableOfContents .activeToc > a {
     color: $color-text-primary;
 }
 
-.theme-dark .td-toc #TableOfContents .activeToc {
+[data-bs-theme="dark"] .td-toc #TableOfContents .activeToc {
     border-left-color: $data-interactive-coral-400;
 }
 
-.theme-dark .td-sidebar-nav .td-sidebar-link.text-muted {
+[data-bs-theme="dark"] .td-sidebar-nav .td-sidebar-link.text-muted {
     color: $main-deep-blue-300 !important;
 }
 
 // Matching foldable arrow for old content sections. Docsy sets the caret color on the label, so this targets the caret.
-.theme-dark .td-sidebar-nav label:has(> a.text-muted)::before {
+[data-bs-theme="dark"] .td-sidebar-nav label:has(> a.text-muted)::before {
     color: $main-deep-blue-300 !important;
 }
 
@@ -745,12 +745,12 @@ img {
     }
 
 // Dark mode: visible stripe colour for alternating table rows
-.theme-dark .table {
+[data-bs-theme="dark"] .table {
     --bs-table-striped-bg: #{$main-deep-blue-800};
 }
 
 // Dark mode: inline code background. Scoped under .td-content so it outranks the base inline code rule.
-.theme-dark .td-content {
+[data-bs-theme="dark"] .td-content {
     p code, li code, table code {
         background-color:$light;
     }
@@ -797,7 +797,7 @@ img {
     --bs-nav-link-disabled-color: #{$color-text-secondary};
 }
 
-.theme-dark .td-content .nav-tabs {
+[data-bs-theme="dark"] .td-content .nav-tabs {
     --bs-nav-link-color: #{$color-link};
     --bs-nav-link-hover-color: #{$color-link};
     --bs-nav-tabs-link-active-color: #{$main-brand-white};
@@ -909,7 +909,7 @@ img.ToC-icon{
 }
 
 // Shifts the #006b80 icon fill toward #00cccc in dark mode without changing the markup
-.theme-dark img.ToC-icon {
+[data-bs-theme="dark"] img.ToC-icon {
     filter: hue-rotate(-10deg) brightness(1.85);
 }
 
@@ -961,6 +961,12 @@ img.ToC-icon{
         overflow-y: auto;
         padding-top: 1.25rem;
     }
+}
+
+// Mobile hamburger and close icons: current light color, #00cccc in dark mode
+#td-mobile-sidebar-btn .fa-bars,
+#td-mobile-sidebar-close .fa-times {
+    color: light-dark($dark, #00cccc) !important;
 }
 
 // Expandable table modal

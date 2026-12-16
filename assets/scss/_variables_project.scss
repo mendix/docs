@@ -59,7 +59,7 @@ $info-10: $data-deep-blue-700;
 // Semantic tokens are the source of truth for app styling. Use these in component styles.
 // Compatibility aliases remain only for Docsy/Bootstrap and other third-party integrations.
 // Light and dark values for the semantic tokens. Each token is emitted as a CSS custom property
-// (see _styles_project.scss), so the .theme-dark class switches the values at runtime.
+// (see _styles_project.scss), so the data-bs-theme="dark" attribute switches the values at runtime.
 $color-theme-light: (
   "surface-page": $gray-200,
   "surface-subtle": $gray-100,

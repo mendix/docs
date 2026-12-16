@@ -18,7 +18,7 @@
     background-color: $main-deep-blue-650;
 }
 
-.theme-dark .badge-beta {
+[data-bs-theme="dark"] .badge-beta {
     color: $main-deep-blue-900;
     background-color: $main-deep-blue-500;
 }

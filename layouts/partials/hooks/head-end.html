@@ -1,9 +1,11 @@
-<!-- Olu: Sets theme-dark before first paint. Dark is the default. Light applies only when the OS is set to light. mx-dock and the page CSS both read this class. -->
+<!-- Olu: Sets data-bs-theme before first paint, the same attribute Bootstrap and Docsy use. Dark is the default. Light applies only when the OS is set to light. The theme-dark class stays for mx-dock, which reads it and ignores data-bs-theme. -->
 <script>
 (function () {
   var mq = window.matchMedia('(prefers-color-scheme: light)');
   function syncTheme() {
-    document.documentElement.classList.toggle('theme-dark', !mq.matches);
+    var dark = !mq.matches;
+    document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+    document.documentElement.classList.toggle('theme-dark', dark);
   }
   syncTheme();
   mq.addEventListener('change', syncTheme);

@@ -41,7 +41,7 @@ One intent can have several specs, and each spec has its own plan. If an intent 
 Each document has a status of draft, approved, or rejected. You must approve a document before Maia writes the next one. If you ask Maia to change an approved document, its status returns to draft, and Maia asks for your approval again.
 
 {{% alert color="info" %}}
-Intent and spec documents in Plan Mode are not related to [Maia Spec](/developerportal/maia-spec/) in the Developer Portal.
+Intent and spec documents in Plan Mode are not related to [Maia Spec](/developerportal/maia-spec/) in Mendix Portal.
 {{% /alert %}}
 
 Maia stores the documents as Markdown files in the `maia/plans` folder in your application directory. By default, it uses the following layout:

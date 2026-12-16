@@ -158,6 +158,8 @@ To ensure a reliable experience with Maia, Mendix provides two ways to manage yo
 
 When your free Maia Units allocation or purchased Maia Units have been consumed, you receive a notification in Studio Pro indicating that you need to take action before you can use Maia Make again. Your allocation resets at the start of each month. To increase your capacity, you can purchase additional Maia Units. For more information on purchasing Maia Units, see [Increasing Your Maia Usage Capacity](/control-center/maia-resources/#increase-maia-units). 
 
+In Studio Pro 11.18 and above, the Maia chat shows how many Maia Units you have used and have left, and when they reset. For more information, see [Maia Usage](/refguide/maia-make/#maia-usage-button) in *Maia Make Capabilities*. If both a company limit and a user cap are configured, the usage shows your user cap. For example, with a company limit of 100 and a user cap of 10, it shows 10 Maia Units. If only a company limit applies, it shows the company limit.
+
 If you need uninterrupted access to Maia capabilities, you can [configure a custom AI provider](/refguide/maia-make/#custom-provider) to use your own LLM provider.
 
 Alternatively, you can use the Studio Pro MCP Server's bring your own agent (BYO Agent) capabilities, which allows you to use Maia's capabilities directly from external clients, including AI coding assistants, agents, and other MCP-based LLM tools. For more information on the Studio Pro MCP Server, see [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/).

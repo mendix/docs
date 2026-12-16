@@ -168,6 +168,16 @@ A list of items added or changed by Maia appears above the chat box. Click an en
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/changed-list.png" width="250px" alt="" >}}
 
+#### Maia Usage {#maia-usage-button}
+
+{{% alert color="info" %}}
+This feature is available for Studio Pro 11.18 and above.
+{{% /alert %}}
+
+The usage button in the chat toolbar shows the percentage of your Maia Units that you have used. Click it to see how many Maia Units you have used and have left, and when they reset. The button is only visible when Maia uses the Mendix-provided connection. For more information, see [Maia Usage Limits](/refguide/mendix-ai-assistance/#maia-usage).
+
+{{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/maia-usage.jpg" width="250px" alt="The Maia usage button in the chat toolbar and the open pop-up window with used and remaining Maia Units" >}}
+
 #### Clarifying Questions
 
 {{% alert color="info" %}}

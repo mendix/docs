@@ -18,14 +18,16 @@ These release notes cover changes made to the [Mendix Workstation](/mendix-works
 
 #### New Features
 
-* Shared devices – We added the option to share a device with other stations in the same workspace. Stations on separate networks can use the same device through an app that acts as a bridge. Camera feeds can also be shared within local networks. For more information, see [Configuring Devices: Shared Devices](/mendix-workstation/management-devices/#shared-devices).
+* Shared devices – We added the option to share a device with other stations in the same workspace. Stations on separate networks can use the same device through an app that acts as a bridge. The live view of a shared camera only works when both stations are on the same local network. Barcode and motion detection work across networks. For more information, see [Configuring Devices: Shared Devices](/mendix-workstation/management-devices/#shared-devices).
 * Regions of interest – We added *regions of interest* for camera devices, so that barcode and motion detection run only in the areas of the camera image that you define, each with its own detection settings. For more information, see [Configuring Devices: Defining Regions of Interest](/mendix-workstation/management-devices/#regions-of-interest).
+* Bridge priority – We added the **Bridge Priority** setting for apps, which lets stations use an app as a bridge for shared devices. For more information, see [Managing Apps: Authorizing Apps](/mendix-workstation/management-apps/#authorizing-apps).
+* Workspace key – Each workspace now has a key that signs the certificates of its stations. You can replace it with **Rotate Key** in the workspace settings. For more information, see [Workspace Settings: Workspace Key](/mendix-workstation/management-settings/#workspace-key).
+* Station configuration warnings – The station page now warns about configuration issues that prevent shared devices from connecting, for example when two stations have no bridge app in common.
 
 #### Improvements
 
 * New design – We updated Workstation Management UI with a new look and feel.
 * New **Export Station** page – Stations are now exported on the new **Export Station** page, where you can copy the configuration to the clipboard, download it as a file, or copy it manually. For more information, see [Managing and Sharing Workspace and Station Data: Importing and Exporting a Single Station](/mendix-workstation/import-export/#single-station).
-* CI pipeline improvements – We moved the CI pipeline from the legacy `ci-templates` component to the versioned `devops-utils` CI components.
 
 #### Bug Fixes
 
@@ -38,6 +40,7 @@ These release notes cover changes made to the [Mendix Workstation](/mendix-works
 
 * Shared devices – The Workstation Client can now use devices of other stations through an app that acts as a bridge. The traffic between the Clients is end-to-end encrypted. The new **Apps** and **Peers** sections show the connection status of the apps and of the other stations. For more information, see [Using the Workstation Client: Peers](/mendix-workstation/use-client/#peers).
 * Regions of interest – If regions of interest are defined in Workstation Management, the Workstation Client uses them to report change detection on camera feeds only in the specified areas. For more information, see [Device Message Syntax: Regions of Interest](/mendix-workstation/device-syntax/#regions-of-interest).
+* Remote access approval – By default, the user of the host station must allow each remote connection to a local device. To allow remote access without approval, register the Client from the command line, or select **Allow unattended remote device access** when you register it. You can only change this setting later while Developer Mode is enabled. For more information, see [Using the Workstation Client: Remote Access](/mendix-workstation/use-client/#remote-access).
 
 #### Improvements
 
@@ -47,7 +50,11 @@ These release notes cover changes made to the [Mendix Workstation](/mendix-works
 
 #### New Features
 
-* Shared devices – We added the option to use your app as a bridge for devices that are shared between stations. For more information, see [Installing the Workstation Connector: Using Your App as a Bridge](/mendix-workstation/install-connector/#bridge).
+* Shared devices – We added the option to use your app as a bridge for devices that are shared between stations. To use your app as a bridge, call the `ASU_StationConnector_Initialize` microflow from your After Startup microflow. For more information, see [Installing the Workstation Connector: Using Your App as a Bridge](/mendix-workstation/install-connector/#bridge).
+
+#### Improvements
+
+* Dependencies – The Workstation Connector now depends on Jackson 2.21. On Mendix 9, the library is included in the `userlib` folder. On Mendix 10 and above, it is a managed dependency.
 
 ## 4.4.0
 

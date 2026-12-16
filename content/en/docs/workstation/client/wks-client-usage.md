@@ -99,6 +99,8 @@ You can change the setting later only while [Developer Mode](/mendix-workstation
 Click the **three dots** menu in the top right corner of the Workstation Client to perform any of the following actions:
 
 * **Refresh** - By default, the Workstation Client operates in auto-refresh mode. That is, any changes made to the configuration in Workstation Management are immediately reflected in the Client. If you [disabled the Client's auto-refresh in Workstation Management](/mendix-workstation/management-settings/#auto-refresh), you can use the **Refresh** option to manually refresh the Client's configuration.
+* **Allow all remote access** – When [Developer Mode](/mendix-workstation/management-stations/#developer-mode) is enabled and remote access requires approval, select this option to allow remote connections to devices without asking. You must confirm the change.
+* **Require remote access approval** – When Developer Mode is enabled and all remote access is allowed, select this option to require approval for each remote connection again.
 * **Deregister** - When [Developer Mode](/mendix-workstation/management-stations/#developer-mode) is enabled, you can select this option to deregister the Client from Workstation Management.
 * **Management** - Selecting this option opens the **Workstation Management** portal in your browser.
 * **Logs** - This option shows the Workstation Client logs, which you can use to help you troubleshoot any issues. For more information, see [Troubleshooting the Workstation Client](/mendix-workstation/troubleshooting-workstation-client/).

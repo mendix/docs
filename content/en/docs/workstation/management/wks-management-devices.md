@@ -50,14 +50,25 @@ Renaming or deleting a class that is used to lookup a device in a Workstation ap
 
 ## Shared Devices {#shared-devices}
 
-You can share a device with other stations in the same workspace. The station that the device is configured on, and whose computer the device is connected to, is the *host station*. On the other stations, the shared device appears and works like a local device, so a Mendix app on those stations can use it as well.
+You can share a device with other stations in the same workspace. The station on which the device is configured, and to whose computer the device is connected, is the *host station*. On the other stations, the shared device appears and works like a local device, so a Mendix app on those stations can use it as well.
 
 The Workstation Clients of the stations do not need a direct network connection to each other. They connect through an app that is configured as a *bridge*, so a computer on one network can use a device that is connected to a computer on another network. The traffic between the Workstation Clients is end-to-end encrypted, and the bridge app cannot read it.
 
-To share devices, the following prerequisites must be met:
+Sharing devices requires the following prerequisites:
 
-* At least one app in the workspace is configured as a bridge. For more information, see [Managing Apps: Authorizing Apps](/mendix-workstation/management-apps/#authorizing-apps).
-* The bridge app allows stations to use it as a bridge. For more information, see [Installing the Workstation Connector: Using Your App as a Bridge](/mendix-workstation/install-connector/#bridge).
+* At least one app in the workspace must have a **Bridge Priority**. For more information, see [Managing Apps: Authorizing Apps](/mendix-workstation/management-apps/#authorizing-apps).
+* The bridge app must call the `ASU_StationConnector_Initialize` microflow at startup. For more information, see [Installing the Workstation Connector: Using Your App as a Bridge](/mendix-workstation/install-connector/#bridge).
+* The bridge app must be authorized on both the host station and the station that uses the device.
+* Both stations must run Workstation Client 4.5.0 or above. Older Clients do not receive shared devices.
+* Both computers must be able to reach the URL of the bridge app. The Workstation Clients connect to it, so the stations do not need to accept incoming connections.
+* The bridge app must run on a single instance. Stations that are connected to different instances cannot share devices.
+* On the host station, a user must be logged in and the computer must be unlocked. The Workstation Client stops its device connections while the computer is locked.
+
+If a station has a configuration issue that prevents a shared device from connecting, the **Station Detail** page shows a warning, and the station shows a warning icon on the **Stations** page. For example, the **No common bridge app** warning lists the stations that this station cannot connect to because the two stations have no bridge app in common.
+
+{{% alert color="info" %}}
+The live view of a shared camera connects directly between the host station and the browser that shows it, not through the bridge. It only works when both are on the same local network. Barcode and motion detection work across networks.
+{{% /alert %}}
 
 ### Adding a Shared Device
 
@@ -70,7 +81,7 @@ To use a device of another station, perform the following steps:
 
 You cannot add a shared device if the station already has a device with the same name. In that case, rename one of the devices first. For the same reason, you cannot add a device with the name of a shared device to the station.
 
-In the device list, a shared device shows **Shared from** and the name of its host station. You can view the configuration of a shared device, but you can only edit it on its host station.
+In the device list, a shared device shows **Shared from** and the name of its host station. You can view the configuration of a shared device, but you can only edit it on its host station. When a station connects to a shared device, the host station may ask its user to allow the connection. For more information, see [Using the Workstation Client: Remote Access](/mendix-workstation/use-client/#remote-access).
 
 ### Managing Shared Devices on the Host Station
 

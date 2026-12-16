@@ -44,7 +44,7 @@ In the basic mode, configure the following properties:
 
 * **Title** – Required
 * **Description** – Sets the description.
-* **Time Indication** – Sets the type of time indication.
+* **Time Indication** – Sets the text that shows the time of each event.
 * **Icon** – Uou can use glyphicons and images; if an **Icon** is not provided, it will be shown as a circle with a background color specified in `.widget-timeline-icon-circle`
 
 In the basic mode, you can show a group header in the following formats, set with **Group by** and **Format**:

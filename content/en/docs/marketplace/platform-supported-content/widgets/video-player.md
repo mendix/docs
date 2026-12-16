@@ -17,7 +17,7 @@ The [Video Player](https://marketplace.mendix.com/link/component/110700/) widget
 * Start the video on mute
 * Auto-play the video when it is ready
 * Define a poster image for external MP4 files
-* Set a static URL and poster when dynamic data is not specified
+* Set the video and poster URLs with text templates or String expressions
 
 ### Limitations
 
@@ -27,7 +27,7 @@ The [Video Player](https://marketplace.mendix.com/link/component/110700/) widget
 
 ## Configuration
 
-Place the widget inside or outside a context of an object that has a value attribute. If you do not place the widget
+Place the widget inside or outside the context of an object. The **Video URL** and **Poster URL** properties take a text template or an expression, so they can use the attributes of that object. If you do not place the widget
 inside a context, you need to provide a static URL; otherwise, the player will not render.
 
 Configure the following properties:
@@ -79,10 +79,6 @@ If your are building a hybrid mobile app, you need to add the following lines to
 <allow-navigation href="*://*noembed.com/*" />
 <allow-navigation href="*://*.mp4" />
 ```
-
-{{% alert color="info" %}}
-[Noembed](https://noembed.com/) is the API used to request video sizes in order to calculate aspect ratios.
-{{% /alert %}}
 
 ## Strict CSP Compatibility
 

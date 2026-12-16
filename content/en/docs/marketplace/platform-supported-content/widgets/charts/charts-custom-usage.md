@@ -44,6 +44,10 @@ If both traces at the same position contain the same data property, such as `x`,
 In Charts versions below 6.3.0, the traces from the **Source attribute** were added after the **Static** traces as separate traces, instead of being merged by position.
 {{% /alert %}}
 
+{{% alert color="warning" %}}
+Charts version 7.0.0 and above uses Plotly.js 4. Plotly.js 4 removed the Mapbox map traces and the Chart Studio configuration options, such as `showLink` and `sendData`. It also no longer accepts some color strings, such as `hsv()` colors and `rgb()` colors with fractional values. After you update, review the JSON of your Custom chart widgets. For more information, see the [Plotly.js v4 migration guide](https://plotly.com/javascript/guides/migrating-to-v4/).
+{{% /alert %}}
+
 ## Creating a Chart
 
 To create a line chart with the **Custom Chart** widget, follow these steps:

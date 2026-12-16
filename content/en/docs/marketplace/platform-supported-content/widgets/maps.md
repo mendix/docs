@@ -15,7 +15,7 @@ The [Maps](https://marketplace.mendix.com/link/component/108261/) widget enables
 * [HERE maps](https://www.here.com/)
 
 {{% alert color="info" %}}
-Version 5.0.0 and above of the Maps widget requires Studio Pro 10.24.0 or above.
+Version 4.1.0 and above of the Maps widget requires Studio Pro 10.24.0 or above.
 {{% /alert %}}
 
 ## Basic Usage

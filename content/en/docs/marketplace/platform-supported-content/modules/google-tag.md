@@ -27,6 +27,8 @@ Google Tag (gtag.js) should not be confused with Google Tag Manager, as those ar
 
 In **Basic** mode, the Google Tag widget sends a pre-configured `page_view` event as [suggested by Google](https://developers.google.com/tag-platform/gtagjs/reference/events#page_view). If this does not meet your needs, please use the **Advanced** mode of the widget.
 
+The widget detects page changes through the Dojo client. When the Dojo client is not available, the widget does not track page changes, in **Basic** mode or with **Track page changes** in **Advanced** mode, and it logs an error in the browser console.
+
 ### Compatibility {#compatibility}
 
 The module is compatible with Studio Pro 10.21 and above.

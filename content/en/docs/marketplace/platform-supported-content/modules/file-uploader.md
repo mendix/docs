@@ -93,7 +93,7 @@ Each allowed file format has the following properties:
 
 This configuration sets a limit on how many files can be associated in total. It is an expression, and the default value is **10**. Leave it empty or set it to 0 to allow an unlimited number of files.
 
-When the limit is reached, the drop zone shows the **File limit reached** message. If users add more files than allowed, only the excess files are rejected.
+When the limit is reached, the drop zone shows the **File limit reached** message. If users add more files than allowed, only the excess files are rejected. Rejected files show a retry button, which becomes available when the number of files is below the limit again.
 
 ##### Maximum Concurrent Uploads
 

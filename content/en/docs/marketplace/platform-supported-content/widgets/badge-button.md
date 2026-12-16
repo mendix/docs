@@ -13,7 +13,6 @@ The [Badge Button](https://marketplace.mendix.com/link/component/52705/) widget 
 
 * Display a badge on a button
 * Attach an on-click microflow or nanoflow
-* Set static data when the persisted data is not specified
 
 ## Usage
 

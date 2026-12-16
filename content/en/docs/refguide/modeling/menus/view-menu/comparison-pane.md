@@ -204,6 +204,8 @@ To open a specific version, right-click a document in Level 1, select **View**, 
 | **Newer** | The version from the newer revision, in read-only mode | Added and modified documents, when comparing two revisions |
 | **Current** | The document as it is in your app now, in edit mode | Added and modified documents |
 
+{{< /expandable-table >}}
+
 ### Split View for Modified Documents {#split-view}
 
 {{% alert color="info" %}}

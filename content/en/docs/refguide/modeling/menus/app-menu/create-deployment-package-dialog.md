@@ -44,7 +44,7 @@ If you are creating a portable package, enter the information outlined below.
 The **Create ZIP archive** option is set to **Yes** by default. If you toggle it to **No**, the package is created as a folder instead of a .zip file, and the **Disk location** section shows the **Folder name** instead of the **File name**. This saves the time needed to zip and unzip the package. This option is available in Studio Pro 11.19 and above.
 
 {{% alert color="info" %}}
-A folder created on Windows does not keep file permissions. Before you run the package on Linux or macOS, make the start scripts executable with `chmod +x bin/start bin/restart`.
+If you create the package as a folder on Windows and run it on Linux or macOS, first make the start scripts executable with `chmod +x bin/start bin/restart`. This is needed because Windows does not store the Unix permissions of files. A folder created on Linux or macOS already has executable start scripts, and so does a .zip file that you extract on Linux or macOS.
 {{% /alert %}}
 
 ## Export Secrets

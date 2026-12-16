@@ -162,7 +162,7 @@ mxbuild --target=portable-app-package --java-home="C:\Program Files\Java\jdk1.8.
 To create the package as the folder `MyApp_PAD` instead, add the `--no-zip` option to the same command. This saves the time needed to zip and unzip the package, for example when the next step of your pipeline builds a Docker image from it.
 
 {{% alert color="info" %}}
-A folder created on Windows does not keep file permissions. Before you run the package on Linux or macOS, make the start scripts executable with `chmod +x bin/start bin/restart`.
+If you create the package as a folder on Windows and run it on Linux or macOS, first make the start scripts executable with `chmod +x bin/start bin/restart`. This is needed because Windows does not store the Unix permissions of files. A folder created on Linux or macOS already has executable start scripts, and so does a .zip file that you extract on Linux or macOS.
 {{% /alert %}}
 
 ## Return Code

@@ -72,10 +72,6 @@ The errors below occur on pages that are reachable from an offline-based navigat
 
 ### Error Code: CE1202
 
-* **error message** –
-* **Cause** –
-* **Fix** –
-
 * **CE1202 error message** – *Associations with owner 'Both' cannot be used on pages that are accessible through an offline-based navigation profile.*
 * **Cause** – If a reference selector uses an association of which the owner is set to **Both**. Offline-first apps only support the default association owner. An association has the owner **Both** when its multiplicity is one-to-one, or when it is many-to-many and both entities refer to each other.
 * **Fix** – Open the properties of the association in the domain model and do one of the following:
@@ -89,21 +85,16 @@ The errors below occur on pages that are reachable from an offline-based navigat
 
 ### Error Code: CE8221
 
-CE8221 error message: *Associations with owner 'Both' cannot be changed on pages that are accessible through an offline-based navigation profile.*
+* **CE8221 error message** – *Associations with owner 'Both' cannot be changed on pages that are accessible through an offline-based navigation profile.*
+* **Cause** – If a nanoflow changes an association of which the owner is set to **Both**. Offline-first apps only support the default association owner. An association has the owner **Both** when its multiplicity is one-to-one, or when it is many-to-many and both entities refer to each other.
+* **Fix** – Open the properties of the association in the domain model and do one of the following:
+    * For a one-to-one association, change the **Multiplicity** to **[1 - \*]**:
 
-You get CE8221 if a nanoflow changes an association of which the owner is set to **Both**. Offline-first apps only support the default association owner.
+        {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-multiplicity.png" alt="Multiplicity of a One-to-One Association Changed to One-to-Many" class="no-border" >}}
 
-An association has the owner **Both** when its multiplicity is one-to-one, or when it is many-to-many and both entities refer to each other.
+    * For a many-to-many association, under **Navigability**, select the option where only one entity refers to the other (*'X' objects refer to 'Y' objects*):
 
-To fix CE8221, open the properties of the association in the domain model and do one of the following:
-
-* For a one-to-one association, change the **Multiplicity** to **[1 - \*]**:
-
-    {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-multiplicity.png" alt="Multiplicity of a One-to-One Association Changed to One-to-Many" class="no-border" >}}
-
-* For a many-to-many association, under **Navigability**, select the option where only one entity refers to the other (*'X' objects refer to 'Y' objects*):
-
-    {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-navigability.png" alt="Navigability of a Many-to-Many Association" class="no-border" >}}
+        {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-navigability.png" alt="Navigability of a Many-to-Many Association" class="no-border" >}}
 
 ## Object Creation and Deletion {#create-delete}
 
@@ -111,33 +102,35 @@ The errors below occur during object creation and deletion.
 
 ### Error Code: CE6904
 
-CE6904 error message: *Entity '{EntityName}' has the following association '{AssociationName}' that has a non-default association delete behavior which is not allowed to be deleted on pages that are accessible through an offline-based navigation profile.*
+* **CE6904 error message** – *Entity '{EntityName}' has the following association '{AssociationName}' that has a non-default association delete behavior which is not allowed to be deleted on pages that are accessible through an offline-based navigation profile.*
+* **Cause** – If a **Delete** activity in a nanoflow or a **Delete** button deletes an object of a persistable entity, and that entity has an association with a delete behavior other than the default. Offline-first apps cannot apply delete behavior on the device.
+* **Fix** – To fix CE6904, open the properties of the association in the domain model. In the **On delete of** section for the entity of the object that is deleted, select the option that keeps the associated objects:
 
-You get CE6904 if a **Delete** activity in a nanoflow or a **Delete** button deletes an object of a persistable entity, and that entity has an association with a delete behavior other than the default. Offline-first apps cannot apply delete behavior on the device.
+    {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-delete-behavior.png" alt="Default Delete Behavior of an Association" class="no-border" >}}
 
-To fix CE6904, open the properties of the association in the domain model. In the **On delete of** section for the entity of the object that is deleted, select the option that keeps the associated objects:
-
-{{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-delete-behavior.png" alt="Default Delete Behavior of an Association" class="no-border" >}}
-
-If associated objects have to be deleted as well, delete them explicitly in the nanoflow.
+    If associated objects have to be deleted as well, delete them explicitly in the nanoflow.
 
 ### Error Code: CE6900
 
-CE6900 error message: *Variable '{VariableName}' is a non-persistable entity, which is not allowed in a delete action called from a nanoflow on pages that are accessible through an offline-based navigation profile.*
-
-You get CE6900 if a **Delete** activity in a nanoflow deletes an object of a non-persistable entity.
-
-To fix CE6900, remove the **Delete** activity from the nanoflow.
+* **CE6900 error message** – *Variable '{VariableName}' is a non-persistable entity, which is not allowed in a delete action called from a nanoflow on pages that are accessible through an offline-based navigation profile.*
+* **Cause** – If a **Delete** activity in a nanoflow deletes an object of a non-persistable entity.
+* **Fix** – Remove the **Delete** activity from the nanoflow.
 
 ### Warning Code: CW9517
 
-CW9517 warning message: *Entities with AutoNumber attributes that are instantiated using a Create action in an offline profile will have their AutoNumber attribute set to 0 until the next synchronization, when the server assigns the correct value.*
-
-You get CW9517 if an object is created offline for an entity that has an attribute of type AutoNumber. The server assigns the number, so the attribute has the value `0` until the object is synchronized.
-
-You do not have to fix CW9517. Make sure that your app does not show or use the attribute before the object has been synchronized.
+* **CW9517 error message** – *Entities with AutoNumber attributes that are instantiated using a Create action in an offline profile will have their AutoNumber attribute set to 0 until the next synchronization, when the server assigns the correct value.*
+* **Cause** – If an object is created offline for an entity that has an attribute of type AutoNumber. The server assigns the number, so the attribute has the value `0` until the object is synchronized.
+* **Fix** – You do not have to fix CW9517. Make sure that your app does not show or use the attribute before the object has been synchronized.
 
 ### Warning Code: CW9518
+
+* **error message** –
+* **Cause** –
+* **Fix** –
+
+* **error message** –
+* **Cause** –
+* **Fix** –
 
 CW9518 warning message: *Entities with Calculated attributes that are instantiated using a Create action in an offline profile will have their Calculated attribute set to an empty value, as the calculation cannot be evaluated offline.*
 

@@ -49,6 +49,6 @@ Stations can share devices with each other through an app that uses the Workstat
 To use your app as a bridge, perform the following steps:
 
 1. In Studio Pro, edit or create an [After Startup](/refguide/runtime-tab/#after-startup) microflow for your app.
-2. Call the `ASU_StationConnector_Init` microflow of the Workstation Connector from the After Startup microflow.
+2. Call the `ASU_StationConnector_Initialize` microflow from the After Startup microflow. You can find it in the `_USE_ME` folder of the Workstation Connector module.
 3. Deploy the app.
 4. In Workstation Management, set a **Bridge Priority** for the app. For more information, see [Managing Apps: Authorizing Apps](/mendix-workstation/management-apps/#authorizing-apps).

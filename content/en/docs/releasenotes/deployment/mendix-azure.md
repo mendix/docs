@@ -10,6 +10,10 @@ These release notes cover changes to deployment to [Mendix on Azure](/developerp
 
 For information on the current status of Mendix deployment, see [Mendix Status](https://status.mendix.com/).
 
+## Release date: December 17, 2026
+
+* We have applied the Siemens color theme to the portal.
+
 ## Release date: September 24, 2026
 
 * Customers can now view a dedicated **Activity Logs** page directly within the **Cluster Overview** to monitor an audit trail of key environment events, including cluster lifecycle changes, advanced configuration updates, role assignments, and JIT support access.

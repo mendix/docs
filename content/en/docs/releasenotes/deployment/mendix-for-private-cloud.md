@@ -12,6 +12,12 @@ For information on the current status of deployment to Mendix on Kubernetes and 
 
 ## 2026
 
+### December 17, 2026
+
+#### Portal Improvements
+
+* We have applied the Siemens color theme to the portal.
+
 ### November 3, 2026
 
 #### Mendix Operator 2.29.0 {#2.29.0}

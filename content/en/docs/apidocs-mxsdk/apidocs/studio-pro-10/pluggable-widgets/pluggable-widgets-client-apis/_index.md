@@ -425,7 +425,7 @@ export interface FileValue {
 ```ts
 declare interface SelectionValue<T> {
     readonly selection: T;
-    readonly setSelection: (value: T) => void;
+    readonly setSelection: (value: T, options?: SetSelectionOptions) => void;
 }
 ```
 
@@ -447,6 +447,24 @@ if (selection.type === "Single") {
     selection.setSelection([objectItem]);
 }
 ```
+
+#### Suppressing the On Change Action {#selection-suppress-on-change}
+
+By default, `setSelection` runs the action that is linked to the selection property (for example, **On selection change**) when the selection changes. To update the selection without running the action, pass `suppressOnChange` in the optional second argument:
+
+```ts
+declare interface SetSelectionOptions {
+    readonly suppressOnChange?: boolean;
+}
+
+selection.setSelection(objectItems, { suppressOnChange: true });
+```
+
+The selection is updated as usual, but the action is not executed. The next call to `setSelection` that does not set `suppressOnChange` runs the action, even if the selection is unchanged. This allows a widget to update the selection in several steps and run the action once, with the final call.
+
+{{% alert color="info" %}}
+`suppressOnChange` was introduced in Mendix 10.24.31.
+{{% /alert %}}
 
 ## Exposed Modules
 

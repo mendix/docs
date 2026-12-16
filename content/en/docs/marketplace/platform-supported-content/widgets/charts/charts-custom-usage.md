@@ -44,6 +44,17 @@ If both traces at the same position contain the same data property, such as `x`,
 In Charts versions below 6.3.0, the traces from the **Source attribute** were added after the **Static** traces as separate traces, instead of being merged by position.
 {{% /alert %}}
 
+{{% alert color="warning" %}}
+Charts version 7.0.0 uses Plotly.js version 4, which changes how Plotly JSON is handled. Review the JSON in your **Custom Chart** widgets after you upgrade:
+
+* Mapbox map traces are removed. Use `scattermap`, `choroplethmap`, and `densitymap` instead.
+* Color strings are parsed differently. For example, `rgb()` with fractional values and `hsv()` colors are no longer valid.
+* The Chart Studio configuration options `showLink`, `linkText`, `sendData`, `showSources`, and `showEditInChartStudio` are removed.
+* The defaults of `layout.geo.fitbounds` and `splom.axis.matches` changed.
+
+For more information, see the [Plotly.js v4 migration guide](https://plotly.com/javascript/guides/migrating-to-v4/).
+{{% /alert %}}
+
 ## Creating a Chart
 
 To create a line chart with the **Custom Chart** widget, follow these steps:

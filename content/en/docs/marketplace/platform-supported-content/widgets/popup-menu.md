@@ -52,6 +52,9 @@ Other main properties of the widget are as follows:
 * **Clipping strategy** – Determines the relative positioning of floating elements on the page. 
     * **Absolute** (default) - positions the floating element relative to its nearest positioned ancestor.
     * **Fixed** - positions the floating element relative to the viewport. It breaks the element out of any clipping ancestor.
+* **Show preview** – Shows a preview of the menu items while you develop.
+    * Default: **No**
+    * The menu is also open when the page loads while this property is set to **Yes**, so keep it set to **No** in a deployed app.
 
 ### Advanced Options
 

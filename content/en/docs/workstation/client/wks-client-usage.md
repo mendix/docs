@@ -42,7 +42,7 @@ The **Devices** section shows a list of all devices currently associated with th
 
 You can also expand each device to see more information about its connection parameters (for example, the host or port of a TCP/IP server). For a camera, the expanded view also lists its regions of interest.
 
-A [shared device](/mendix-workstation/management-devices/#shared-devices) shows the name of its host station, for example *on Assembly Station*. It works like a local device, and its availability and connection status follow the state of the host station.
+A [shared device](/mendix-workstation/management-devices/#shared-devices) shows the name of its host station, for example *on Assembly Station*. It works like a local device, and its availability and connection status follow the state of the host station. On the host station, a shared device shows the stations and apps that it is shared with, for example *Shared with Assembly Station*. While a device is connected, its status also shows where the connection comes from.
 
 ### Testing Devices {#testing-devices}
 
@@ -82,7 +82,19 @@ The **Apps** section shows the apps that are authorized for the station, with th
 
 The **Peers** section shows the other stations that this station shares devices with, in either direction, and whether the Workstation Client is **Connected** to each of them. You can expand each peer to see its station ID and the devices that it is allowed to use. For more information, see [Configuring Devices: Shared Devices](/mendix-workstation/management-devices/#shared-devices).
 
-## Additional Actions
+## Remote Access {#remote-access}
+
+When another station or an app server connects to a local device, the Workstation Client decides whether to allow it based on its remote access setting. The **Remote Access** row in the station details shows the current setting:
+
+* **Manual approval** – The Client asks the user to allow each remote connection to a device. Click **Allow** to connect or **Deny** to refuse. This is the default setting.
+* **Allow all** – The Client allows remote connections without asking. Use this setting for unattended computers. To use **Allow all**, choose one of the following options:
+
+    * Register the Client from the command line with `--registration-token`. For more information, see [Registering Workstation Clients](/mendix-workstation/register/).
+    * Select **Allow unattended remote device access** when you register the Client.
+
+You can change the setting later only while [Developer Mode](/mendix-workstation/management-stations/#developer-mode) is enabled. For more information, see [Additional Actions](#additional-actions).
+
+## Additional Actions {#additional-actions}
 
 Click the **three dots** menu in the top right corner of the Workstation Client to perform any of the following actions:
 

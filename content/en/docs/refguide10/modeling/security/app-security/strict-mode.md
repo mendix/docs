@@ -24,6 +24,8 @@ Strict mode can be enabled in [App Security](/refguide10/app-security/#strict-mo
 
 When strict mode is enabled, the following [client APIs](/apidocs-mxsdk/apidocs/client-api/) will be restricted:
 
+{{< expandable-table >}}
+
 | API           | API exceptions                                        |
 | ------------- | ----------------------------------------------------- |
 | data.action   |                                                       |
@@ -32,6 +34,8 @@ When strict mode is enabled, the following [client APIs](/apidocs-mxsdk/apidocs/
 | data.remove   |                                                       |
 | data.rollback |                                                       |
 | data.get      | The following APIs are not restricted: GUID and GUIDs |
+
+{{< /expandable-table >}}
 
 The APIs will be disabled on the Runtime, which means that these APIs cannot be invoked in online apps via JavaScript actions or the browser's console. If any of these APIs are used in a JavaScript action, consider using a nanoflow instead.
 

@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the IR-06 (02) control.
 
+{{< expandable-table >}}
+
 | Control ID | IR-06 (02) |
 | --- | --- |
 | Control category | IR - Incident Response |
 | Requirement baseline | IL4 |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 

@@ -13,12 +13,20 @@ Pass the format for the datetime. For more information about formatting datetime
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
----- | -------- | ------- |---------------
-Datetime Format | String | yes | The Java datetime format definition to format the datetime (for example, `dd.MM.yyyy`).
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Datetime Format | String | yes | The Java datetime format definition to format the datetime (for example, `dd.MM.yyyy`). |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
----- | --------- | ---------------
-CurrentDateTime | String | A string representation of the current datetime formatted accordingly (for example, `27.07.2020`).
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| CurrentDateTime | String | A string representation of the current datetime formatted accordingly (for example, `27.07.2020`). |
+
+{{< /expandable-table >}}

@@ -94,6 +94,8 @@ For these scenarios, the Cloud Portal will display the standard restart message 
 
 The table below illustrates the expected behavior for various types of deployment changes:
 
+{{< expandable-table >}}
+
 | Scenario                                        | Expected Behavior                                                    |
 | :------------------------------------------------------ | :------------------------------------------------------------------- |
 | Changing constants, environment variables, or log levels | Deployment completes without downtime.                              |
@@ -101,6 +103,8 @@ The table below illustrates the expected behavior for various types of deploymen
 | Uploading a new MDA or changing the data model          | Application restarts briefly (standard restart required).            |
 | Upgrading to a new Mendix Runtime version               | Standard restart required.                                           |
 | Changing APM configuration                              | Standard restart required. |
+
+{{< /expandable-table >}}
 
 ### Before Deployment
 

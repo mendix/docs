@@ -44,12 +44,16 @@ The data source determines which object will be shown in the data view. For more
 
 The data view supports the following types of data source: context, microflow, nanoflow, and listen to widget. 
 
+{{< expandable-table >}}
+
 | Data Source Type | Description                                                  |
 | ---------------- | ------------------------------------------------------------ |
 | Context          | A data source that uses a context object which is already available, such as a page parameter, snippet parameter or the object of a surrounding data container. Page parameters are passed to the page from another document, such as an [Open Page action](/refguide9/on-click-event/#show-page) in another page or a [Show Page activity](/refguide9/show-page/) in a microflow or nanoflow. In the case of a snippet parameter the data will come from a [Snippet Call](/refguide9/snippet-call/) in a [page](/refguide9/page/), [layout](/refguide9/layout/), or another [snippet](/refguide9/snippet/). If the context object comes from a data container, you must specify an entity path that starts in the context object and follows one or more associations. For more information on the context source, see [Context Source](/refguide9/context-source/). |
 | Microflow        | A data source that runs a selected microflow and displays a return value. For more information on the microflow source, see [Microflow Source](/refguide9/microflow-source/). |
 | Nanoflow         | A data source that runs a selected nanoflow and displays a return value. For more information on the nanoflow source, see [Nanoflow Source](/refguide9/nanoflow-source/). |
 | Listen to widget | A data source that allows a data view to display detailed information on an object in the list widget on the same page. For more information on listen to widget source, see [Listen To Widget Source](/refguide9/microflow-source/). |
+
+{{< /expandable-table >}}
 
 ### Design Properties Section{#design-properties}
 
@@ -61,20 +65,28 @@ The data view supports the following types of data source: context, microflow, n
 
 The editable property indicates whether the data view as a whole is editable or not.
 
+{{< expandable-table >}}
+
 | Value   | Description                                                  |
 | ------- | ------------------------------------------------------------ |
 | Yes     | The data view is editable: each widget is determined to be editable based on its own editable property (default value for data views outside a snippet). |
 | Inherited from snippet call | Set to **Yes** or **No** by the containing data container of the snippet call (default value for data views inside a snippet). |
 | No      | The data view is not editable: no widget inside the data view will be editable.|
 
+{{< /expandable-table >}}
+
 #### Read-Only Style
 
 This property determines how input elements are rendered if they are read-only. 
+
+{{< expandable-table >}}
 
 | Value   | Description                                                  |
 | ------- | ------------------------------------------------------------ |
 | Control *(default)*  | The widget is displayed but disabled, so the value cannot be modified. |
 | Text    | The widget is replaced by a textual representation of the value. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}Read-only style is not supported on native mobile pages.{{% /alert %}}
 

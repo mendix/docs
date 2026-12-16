@@ -5,6 +5,7 @@ This directory contains custom Vale rules specific to Mendix documentation.
 ## Current Rules
 
 * **Acronyms.yml**: Validates acronym definitions and usage
+* **Adverbs.yml**: Flags a short list of filler adverbs; replaces Microsoft.Adverbs
 * **AmericanSpelling.yml**: Enforces American English spelling
 * **Capitalization.yml**: Enforces proper capitalization for Mendix terms
 * **CompoundWords.yml**: Enforces proper compound word formatting
@@ -21,6 +22,7 @@ This directory contains custom Vale rules specific to Mendix documentation.
 * **ListIntroductions.yml**: Enforces a spaced en dash (–) in list item introductions (≤40 chars) by replacing em dashes, hyphens, and double hyphens, and by flagging en dashes that lack a space on one side
 * **OxfordComma.yml**: Flags a missing comma before the last item in a series of three or more; extends Microsoft.OxfordComma (requires Vale 3.20 or later)
 * **ParagraphBreaks.yml**: Suggests checking for a missing blank line when a sentence ends at the end of a line and the next line starts a new sentence
+* **Plurals.yml**: Flags optional plurals in parentheses, such as "file(s)"; replaces Microsoft.Plurals
 * **Prefixes.yml**: Flags common hyphenated words with the prefixes auto-, pre-, re-, and sub- (a list, not every prefix word); also flags the Mendix sub- terms written without a hyphen; replaces Microsoft.Auto
 * **ProductNames.yml**: Enforces correct Mendix product names
 * **Repetition.yml**: Flags repeated function words such as "the the"; replaces Vale.Repetition

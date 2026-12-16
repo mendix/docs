@@ -147,12 +147,16 @@ You now have more control over the target architecture for your Android apps. Th
 
 To enable more control over the target architecture, use the following variants:
 
+{{< expandable-table >}}
+
 | npm Command             |           Description                        |
 | --- | --- |
 |`$ npm run package:x86`    |           Prepares `build` directory for x86.|
 |`$ npm run package:x86_64` |           Prepares `build` directory for x86_64.|
 |`$ npm run package:arm`    |           Prepares `build` directory for arm.|
 |`$ npm run package:arm64`  |           Prepares `build` directory for arm64.|
+
+{{< /expandable-table >}}
 
 ### Hybrid App Base 4.0.5
 
@@ -233,13 +237,19 @@ The goal of this release is to upgrade all major dependencies to their latest ve
 
 ##### Framework
 
+{{< expandable-table >}}
+
 | Name            | Old Version | New Version |
 | --------------- | ----------- | ----------- |
 | PhoneGap CLI    | 7.1.0       | 8.1.1       |
 | Cordova Android | 6.3.0       | 7.1.2       |
 | Cordova iOS     | 4.5.4       | 4.5.5       |
 
+{{< /expandable-table >}}
+
 ##### Plugins
+
+{{< expandable-table >}}
 
 | Name                                                        | Old Version          | New Version          | Comments                                                     |
 | ----------------------------------------------------------- | -------------------- | -------------------- | ------------------------------------------------------------ |
@@ -282,6 +292,8 @@ The goal of this release is to upgrade all major dependencies to their latest ve
 | `@mendix/cordova-sqlite-storage`                            | No version specified | 2.0.4-mx.1.1.0       | Renamed from `cordova-sqlite-storage-pgb`                    |
 | `@mendix/phonegap-plugin-push`                              | 1.5.3                | 1.11.1-mx.1.0.0      | Renamed from `phonegap-plugin-push`                          |
 | `@mendix/uk.co.workingedge.phonegap.plugin.launchnavigator` | 2.9.11               | 4.2.2-mx.1.0.0       | Renamed from `uk.co.workingedge.phonegap.plugin.launchnavigator` |
+
+{{< /expandable-table >}}
 
 We have tested extensively against real-life projects and commonly used widgets from the [Mendix Marketplace](https://marketplace.mendix.com/).
 

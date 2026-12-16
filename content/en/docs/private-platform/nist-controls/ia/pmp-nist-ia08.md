@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the IA-08 control.
 
+{{< expandable-table >}}
+
 | Control ID | IA-08 |
 | --- | --- |
 | Control category | IA -  Identification and Authentication |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 

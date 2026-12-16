@@ -128,9 +128,9 @@ The `Microflow` attribute, found in the generic `DeployedModel` entity, must be 
 
 When creating specialized `DeployedModel` objects, the `Microflow` attribute must be set to the appropriate microflow that will handle requests for the model—in this case, the Echo model’s implementation. To set this attribute, use the `DeployedModel_Create` or `DeployedModel_SetMicroflow` Java actions available in the GenAICommons module.
 
-DeployedModel_Create       |  DeployedModel_SetMicroflow
-:-------------------------:|:-------------------------:
-{{< figure src="/attachments/genai/howto-byo/DeployedModel_Create.png" alt="" >}}  |  {{< figure src="/attachments/genai/howto-byo/DeployedModel_SetMicroflow.png" alt="" >}}
+| DeployedModel_Create | DeployedModel_SetMicroflow |
+| :---: | :---: |
+| {{< figure src="/attachments/genai/howto-byo/DeployedModel_Create.png" alt="" >}} | {{< figure src="/attachments/genai/howto-byo/DeployedModel_SetMicroflow.png" alt="" >}} |
 
 Define a microflow that will handle the request and generate a response in the expected format. This microflow will be used as the Microflow attribute for the `EchoDeployedModel` objects, ensuring that when an Echo model is called, it follows the same structure required for chat interactions.
 

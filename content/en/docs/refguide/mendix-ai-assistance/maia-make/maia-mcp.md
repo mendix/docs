@@ -121,6 +121,8 @@ Each server appears as a card in the MCP Client panel:
 
 #### Connection Status {#connection-status}
 
+{{< expandable-table >}}
+
 | Color | Meaning |
 | --- | --- |
 | Green | Connected, tools available. |
@@ -128,6 +130,8 @@ Each server appears as a card in the MCP Client panel:
 | Blue | Loading tools from the server. |
 | Red | Error. Check the error message for details. |
 | Grey | Disconnected or disabled. |
+
+{{< /expandable-table >}}
 
 If a connection drops, Studio Pro reconnects automatically. During reconnection, the status shows the retry progress (for example, **Retrying (2/5)...**). If all retries fail, disable and re-enable the server to try again.
 
@@ -149,6 +153,8 @@ You see the answer from Maia, not the raw tool output.
 
 ## Troubleshooting {#troubleshooting}
 
+{{< expandable-table >}}
+
 | Problem | Solution |
 | --- | --- |
 | "This server requires manual OAuth client registration" | Register an OAuth app with the provider and enter the Client ID. See the [GitHub example](#github-example) section above. |
@@ -156,6 +162,8 @@ You see the answer from Maia, not the raw tool output.
 | Authentication stuck in "Authenticating..." | Check that no firewall blocks localhost. Remove the server and add it again to restart the flow. |
 | Connection fails immediately | Verify the URL. Try switching between **HTTP (Streamable)** and **SSE (Legacy)**. |
 | "All OAuth callback ports are in use" | Close another Studio Pro instance to free a port in range 44380–44384, then try connecting again. |
+
+{{< /expandable-table >}}
 
 ## Limitations {#limitations}
 

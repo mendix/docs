@@ -61,6 +61,8 @@ After you install the Mistral and OpenAI connectors, you can find them in the **
 
 The following inputs are required for the Mistral configuration: 
 
+{{< expandable-table >}}
+
 | Parameter   | Value                                                        |
 | ----------- | ------------------------------------------------------------ |
 | Display name | The name identifier of a configuration (for example, *MyConfiguration*). |
@@ -69,6 +71,8 @@ The following inputs are required for the Mistral configuration:
 | Token | Only for the **API Key** authentication type. The access token to authorize your API call. <br />To get an API key, see the [Quickstart](https://docs.mistral.ai/getting-started/quickstart). |
 | Get credentials microflow | Only for the **Microflow** authentication type. The microflow that returns the HTTP headers to authorize your API call. The microflow must return a list of `System.HttpHeader` objects and can have either no input parameters or a single input parameter of type `MistralConnector.MistralConfiguration` or `OpenAIConnector.Configuration`. For more information, see [Authenticating with a Microflow](/agents/agents-kit-2/reference-guide/external-connectors/openai/#get-credentials-microflow) in the OpenAI connector documentation. |
 
+{{< /expandable-table >}}
+
 #### Configuring the Mistral Deployed Models
 
 A [deployed model](/agents/agents-kit-2/reference-guide/commons/#deployed-model) represents a GenAI model instance that the app can use to generate text, embeddings, or images. For each model you want to invoke from your app, create a `MistralDeployedModel` record—a specialization of `DeployedModel` (and also a specialization of `OpenAIDeployedModel`). In addition to the model display name and a technical name or identifier, a Mistral deployed model contains a reference to the connection details configured in the previous step. 
@@ -76,12 +80,16 @@ A [deployed model](/agents/agents-kit-2/reference-guide/commons/#deployed-model)
 1. Click the three dots ({{% icon name="three-dots-menu-horizontal" %}}) icon for a Mistral configuration and open **Manage Deployed Models**. You can use a predefined syncing method that retrieves all available models for the specified API key and filters them according to their capabilities. To use additional models made available by Mistral, add them manually by clicking **New**.
 2. For each additional model, add a record. The following fields are required:
 
+    {{< expandable-table >}}
+
     | Field | Description |
     | -------------- | ------------------------------------------------------------ |
     | Display name | The reference for app users when selecting the model. |
     | Model name | The technical reference of the model. For Mistral, this equals the [model ID](https://docs.mistral.ai/getting-started/models) (for example, `mistral-medium-2508`). |
     | Output modality | The output of the model. This connector supports text, embedding, and image. |
     | Input modality| The input modalities accepted by the model. This connector supports text and image. |
+
+    {{< /expandable-table >}}
     
 3. Close the **Manage Deployed Models** dialog box and test the configuration with the newly created deployed models.
 
@@ -214,11 +222,15 @@ The **Documentation** pane displays the documentation for the currently selected
 
 Mistral supports the following [tool choice types](/agents/agents-kit-2/reference-guide/commons/#enum-toolchoice) from GenAI Commons for the [Tools: Set Tool Choice](/agents/agents-kit-2/reference-guide/commons/#set-toolchoice) action. For API mapping reference, see the table below:
 
+{{< expandable-table >}}
+
 | GenAI Commons (Mendix) | Mistral |
 | -----------------------| ------- |
 | auto                   | auto    |
 | any                    | any     |
 | none                   | none    |
+
+{{< /expandable-table >}}
 
 ## GenAI Showcase App {#showcase-application}
 

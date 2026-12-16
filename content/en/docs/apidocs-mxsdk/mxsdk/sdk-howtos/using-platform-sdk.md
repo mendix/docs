@@ -39,6 +39,8 @@ console.log(`App created with ID: ${app.appId}`);
 
 You can pass the following options to `createNewApp`:
 
+{{< expandable-table >}}
+
 | Name | Description | 
 |--- | --- |
 | `repositoryType` | The type of repository to be used. Possible values: `svn` and `git`. |
@@ -46,6 +48,8 @@ You can pass the following options to `createNewApp`:
 | `image` | The Base64-encoded data of the app image (height and width between 200px and 400px, with a maximum size of 5 MB). |
 | `templateDownloadURL` | The URL of the download location of the app template package file (*.mpk*). If the template package is private, this URL must be authenticated with a signature. |
 | `templateId` | The UUID of the app template on which the app should be based. |
+
+{{< /expandable-table >}}
 
 If both `templateDownloadURL` and `templateId` are left blank, the app will be created using the standard blank app template in the latest Mendix version.
 
@@ -111,9 +115,13 @@ Working copy creation a resource intensive process, consider reusing previously 
 
 You can pass the following options to `createTemporaryWorkingCopy`:
 
+{{< expandable-table >}}
+
 | Name | Description |
 |--- | --- |
 | `commitId` | The ID of the commit on which the working copy should be based. If not passed, the working copy is created from the last commit in the specified branch. |
+
+{{< /expandable-table >}}
 
 ## Opening the Working Copy Model {#opening-working-copy}
 
@@ -134,12 +142,16 @@ await workingCopy.commitToRepository();
 
 You can pass the following options to `commitToRepository`:
 
+{{< expandable-table >}}
+
 | Name | Description |
 |--- | --- |
 | `branchName` | You can specify a branch other than the working copy base branch. In that case, set `force` to `true`. |
 | `commitMessage` | Specify a custom commit message instead of the default message ("Imported model changes from online working copy"). |
 | `targetCommitId` | This commit ID will be set to the working copy base commit ID if not specified. |
 | `force` | Set to `true` to commit to a branch that is different from the working copy's base branch. |
+
+{{< /expandable-table >}}
 
 ## Changing the Platform SDK Configurations {#changing}
 

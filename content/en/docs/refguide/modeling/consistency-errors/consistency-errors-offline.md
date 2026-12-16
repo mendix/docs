@@ -46,58 +46,46 @@ The errors below occur on pages that are reachable from an offline-based navigat
 
 ### Error Code: CE2282
 
+* **CE2282 error message** – *Attribute paths in grid columns cannot be used on pages that are accessible through an offline-based navigation profile.*
+* **Cause** – If a data grid column shows an attribute of an associated entity.
+* **Fix** – Do one of the following:
+    * Select an attribute of the entity of the data grid.
+    * Use a list view, and show the attribute of the associated entity in a nested data view.
+
+### Error Code: CE6206
+
+* **CE6206 error message** – *Attribute paths with multiple steps cannot be used on pages that are accessible through an offline-based navigation profile.*
+* **Cause** – If a widget is connected to an attribute through more than one association.
+* **Fix** – Shorten the attribute path to at most one association. For example, place the widget in a nested data view that has the associated object as its data source.
+
+### Error Code: CE1477
+
+* **CE1477 error message** – *Attribute paths cannot be used for sorting on pages that are accessible through an offline-based navigation profile.*
+* **Cause** – If the sort order of a grid uses an attribute of an associated entity.
+* **Fix** – Sort on an attribute of the entity of the grid.
+
+### Error Code: CE4614
+
+* **CE4614 error message** – *List views with a search field containing steps are not supported on pages that are accessible through an offline-based navigation profile.*
+* **Cause** – If the search field of a list view searches on an attribute of an associated entity.
+* **Fix** – Open the search configuration of the list view and select only attributes of the entity of the list view.
+
+### Error Code: CE1202
+
 * **error message** –
 * **Cause** –
 * **Fix** –
 
-CE2282 error message: *Attribute paths in grid columns cannot be used on pages that are accessible through an offline-based navigation profile.*
+* **CE1202 error message** – *Associations with owner 'Both' cannot be used on pages that are accessible through an offline-based navigation profile.*
+* **Cause** – If a reference selector uses an association of which the owner is set to **Both**. Offline-first apps only support the default association owner. An association has the owner **Both** when its multiplicity is one-to-one, or when it is many-to-many and both entities refer to each other.
+* **Fix** – Open the properties of the association in the domain model and do one of the following:
+    * For a one-to-one association, change the **Multiplicity** to **[1 - \*]**:
+        
+        {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-multiplicity.png" alt="Multiplicity of a One-to-One Association Changed to One-to-Many" class="no-border" >}}
 
-You get CE2282 if a data grid column shows an attribute of an associated entity.
+    * For a many-to-many association, under **Navigability**, select the option where only one entity refers to the other (*'X' objects refer to 'Y' objects*):
 
-To fix CE2282, do one of the following:
-
-* Select an attribute of the entity of the data grid.
-* Use a list view, and show the attribute of the associated entity in a nested data view.
-
-### Error Code: CE6206
-
-CE6206 error message: *Attribute paths with multiple steps cannot be used on pages that are accessible through an offline-based navigation profile.*
-
-Cause: If a widget is connected to an attribute through more than one association.
-
-Fix: Shorten the attribute path to at most one association. For example, place the widget in a nested data view that has the associated object as its data source.
-
-### Error Code: CE1477
-
-CE1477 error message: *Attribute paths cannot be used for sorting on pages that are accessible through an offline-based navigation profile.*
-
-Cause: If the sort order of a grid uses an attribute of an associated entity.
-
-Fix: Sort on an attribute of the entity of the grid.
-
-### Error Code: CE4614
-
-CE4614 error message: *List views with a search field containing steps are not supported on pages that are accessible through an offline-based navigation profile.*
-
-Cause: If the search field of a list view searches on an attribute of an associated entity.
-
-Fix: Open the search configuration of the list view and select only attributes of the entity of the list view.
-
-### Error Code: CE1202
-
-CE1202 error message: *Associations with owner 'Both' cannot be used on pages that are accessible through an offline-based navigation profile.*
-
-Cause: If a reference selector uses an association of which the owner is set to **Both**. Offline-first apps only support the default association owner. An association has the owner **Both** when its multiplicity is one-to-one, or when it is many-to-many and both entities refer to each other.
-
-Fix: Open the properties of the association in the domain model and do one of the following:
-
-* For a one-to-one association, change the **Multiplicity** to **[1 - \*]**:
-
-    {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-multiplicity.png" alt="Multiplicity of a One-to-One Association Changed to One-to-Many" class="no-border" >}}
-
-* For a many-to-many association, under **Navigability**, select the option where only one entity refers to the other (*'X' objects refer to 'Y' objects*):
-
-    {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-navigability.png" alt="Navigability of a Many-to-Many Association" class="no-border" >}}
+        {{< figure src="/attachments/refguide/modeling/consistency-errors/consistency-errors-offline/association-navigability.png" alt="Navigability of a Many-to-Many Association" class="no-border" >}}
 
 ### Error Code: CE8221
 

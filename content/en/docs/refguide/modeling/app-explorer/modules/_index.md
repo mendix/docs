@@ -42,7 +42,7 @@ This feature is available for Studio Pro 11.18 and above.
 When you import a module, it is read-only (locked) by default. Studio Pro places all imported modules in the **Imported modules** section (formerly **Marketplace modules**) of the App Explorer. To make changes to a locked module, first unlock it in the [Module Settings](/refguide/module-settings/). The module then moves out of the **Imported modules** section, which shows your team that the module may contain changes.
 
 {{% alert color="info" %}}
-You may lose the publisher's support when you make changes to the module.
+You may lose the publisher's support when you make changes to the module, as most publishers will not provide support once internals of the module are changed.
 {{% /alert %}}
 
 All Marketplace modules are imported modules by default. While a module is in the imported state, you can download its latest version from the Marketplace.

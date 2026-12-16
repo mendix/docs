@@ -966,7 +966,7 @@ img.ToC-icon{
 // Mobile hamburger and close icons: current light color, #00cccc in dark mode
 #td-mobile-sidebar-btn .fa-bars,
 #td-mobile-sidebar-close .fa-times {
-    color: light-dark($dark, #00cccc) !important;
+    color: light-dark($dark, $main-brand-interactive-coral) !important;
 }
 
 // Expandable table modal

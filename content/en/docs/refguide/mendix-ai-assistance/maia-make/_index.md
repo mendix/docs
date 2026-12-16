@@ -116,10 +116,12 @@ To access the conversational interface and Maia Make capabilities, in the upper-
 
 Alternatively, you can click **View** on the Studio Pro top bar and select **Maia** to open the interface.
 
+In Studio Pro 11.18 and above, you can also start from the **Welcome** page. Type your first prompt for Maia, attach files or a story, and turn on **Plan Mode** if needed. When you send the prompt, Maia continues the conversation in the **Maia** pane.
+
 {{% alert color="info" %}}
 In Studio Pro 11.7 and below, the **Chat** tab is only used for [Maia Chat](/refguide/maia-chat/) where you can ask questions about all aspects of Mendix.
 
-There is also the **Learn** tab under the **Maia** pane. It is a separate Maia capability that is not part of Maia Make capabilities. For more information, see [Maia Learn](/refguide/maia-learn/).
+In Studio Pro 11.17 and below, there is also the **Learn** tab under the **Maia** pane. It is a separate Maia capability that is not part of Maia Make capabilities. The **Learn** tab is not available in Studio Pro 11.18 and above. For more information, see [Maia Learn](/refguide/maia-learn/).
 {{% /alert %}}
 
 ### Maia Make Capabilities Interface Overview

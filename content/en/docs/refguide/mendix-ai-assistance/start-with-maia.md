@@ -8,6 +8,10 @@ description: "Describes the features in Start with Maia."
 ## Introduction 
 
 {{% alert color="info" %}}
+The **Start with Maia** starting point is not available in Studio Pro 11.18 and above. To create an app with AI, create a new app and use the **Maia** pane. For more information, see [Maia Make Capabilities](/refguide/maia-make/).
+{{% /alert %}}
+
+{{% alert color="info" %}}
 To use the **Start with Maia** starting point, an internet connection and signing in to Studio Pro are required.
 {{% /alert %}}
 

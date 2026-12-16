@@ -65,6 +65,8 @@ To bulk-register Workstation Clients, perform the following steps:
 
     On Linux machines, you can use the following script: `mendix-workstation --registration-token {bulk registration token}`.
 
+    A Workstation Client that is registered from the command line allows all remote access to its devices without asking for approval. For more information, see [Using the Workstation Client: Remote Access](/mendix-workstation/use-client/#remote-access).
+
     {{% alert color="info" %}}
     The Client requires an unlocked keyring to encrypt its API key. If you run the script from an SSH session, the keyring may not be running or may be locked, and the Client does not start. In that case, unlock the keyring in the SSH session before you run the script. For more information, see [Troubleshooting the Workstation Client: Safe Storage Is Unavailable](/mendix-workstation/troubleshooting-workstation-client/#safe-storage-unavailable).
     {{% /alert %}}

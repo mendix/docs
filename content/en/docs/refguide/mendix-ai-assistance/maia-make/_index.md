@@ -103,6 +103,7 @@ The following table lists the general capabilities of Maia Make and the Studio P
 | Automatic saving | Maia saves the documents it changes, so you do not need to save them manually. | Studio Pro 11.15 | |
 | Delete documents | Allows Maia to delete documents in your app. | Studio Pro 11.16 | Maia asks for your permission first. You cannot undo a deletion. |
 | UI testing | Allows Maia to test the running app in the browser. | Studio Pro 11.16 | Testing needs to be done in Edge or Chrome. |
+| Marketplace tools | Allows Maia to use Mendix Marketplace functionality during chat. | Studio Pro 11.18 | In Studio Pro 11.17 and below, Maia uses a preset Marketplace connection in the [Maia MCP Client](/refguide/maia-mcp/#mendix-marketplace-preset). |
 
 {{< /expandable-table >}}
 

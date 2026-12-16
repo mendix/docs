@@ -33,7 +33,7 @@ Teams follow these rules:
 
 * An app can belong to only one team. When you assign an app that already belongs to another team, it is removed from that team.
 * All members of a team get access to the apps assigned to the team, with their role in that team.
-* Assigning an app to a team does not change the technical contact of the app.
+* Assigning an app to a team does not change the Technical Contact of the app.
 
 ## Creating a Team {#create-team}
 

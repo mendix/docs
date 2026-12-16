@@ -162,9 +162,9 @@ The table below shows which version opens when you click **Go to** or double-cli
 
 | Status | Compare to Current State | Compare Revisions |
 |--------|--------------------------|-------------------|
-| **Added** | The current version opens in edit mode | The version from the newer revision opens in read-only mode |
-| **Modified** | The current version opens in edit mode when you click **Go to**.<br>When you double-click a microflow, nanoflow, or workflow, both versions open in the [split view](#split-view). | The version from the newer revision opens in read-only mode when you click **Go to**.<br>When you double-click a microflow, nanoflow, or workflow, both versions open in the [split view](#split-view). |
-| **Deleted** | The version from the selected revision opens in read-only mode | The version from the older revision opens in read-only mode |
+| **Added** | The current version opens in edit mode. | The version from the newer revision opens in read-only mode. |
+| **Modified** | The current version opens in edit mode when you click **Go to**. When you double-click a microflow, nanoflow, or workflow, both versions open in the [split view](#split-view). | The version from the newer revision opens in read-only mode when you click **Go to**. When you double-click a microflow, nanoflow, or workflow, both versions open in the [split view](#split-view). |
+| **Deleted** | The version from the selected revision opens in read-only mode. | The version from the older revision opens in read-only mode. |
 
 To open a specific version, right-click a document in Level 1, select **View**, and then select one of the following options:
 
@@ -177,7 +177,7 @@ To open a specific version, right-click a document in Level 1, select **View**, 
 ### Split View for Modified Documents {#split-view}
 
 {{% alert color="info" %}}
-The split view is available in Studio Pro 11.18 and above.
+Split view is available in Studio Pro 11.18 and above.
 {{% /alert %}}
 
 When you double-click a modified document of one of the following types in Level 1, both versions of the document open side by side in a single tab:
@@ -186,7 +186,7 @@ When you double-click a modified document of one of the following types in Level
 * Nanoflows
 * Workflows
 
-The tab title is the document name followed by **(Diff)**.
+The tab title is the document name followed by *(Diff)*.
 
 The older version is on the left and the newer version is on the right. Each side has a header that shows the version name, the date of the revision, and the short revision hash. When you compare a revision to your current state, the right side is labeled **Current**. Drag the divider between the sides to resize them.
 
@@ -196,10 +196,10 @@ If you double-click the same document again, Studio Pro activates the open tab i
 
 The split view applies only to double-clicking a document in Level 1:
 
-* Clicking **Go to** opens a single version, as described in the table above.
-* The **View** context menu options open a single version.
-* Added and deleted documents have only one version, so they open a single version.
-* Other document types open a single version.
+* Clicking **Go to** opens a single version, as described in the table above
+* The **View** context menu options open a single version
+* Added and deleted documents have only one version, so they open a single version
+* Other document types open a single version
 
 If Studio Pro cannot load one of the versions, it opens a single version instead.
 

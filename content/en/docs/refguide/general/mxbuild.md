@@ -13,10 +13,14 @@ The version of MxBuild you need depends on the version of the Mendix model you w
 
 The table below can help you find the correct MxBuild. Copy a URL from the corresponding row into your browser and replace `mxversion` with your full Mendix version number:
 
+{{< expandable-table >}}
+
 | Operating System | Mendix Version               | URL                                                          |
 | ---------------- | ---------------------------- | ------------------------------------------------------------ |
 | Linux (x64)      | All                          | `https://cdn.mendix.com/runtime/mxbuild-{mxversion}.tar.gz`  |
 | Windows (x64)    | 11                           | `https://cdn.mendix.com/runtime/win-mxbuild-{mxversion}.tar.gz` |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 In Mendix version 11.5.0 and above, `{mxversion}` follows a SemVer pattern `major.minor.patch` with the occasional pre-release suffix (for example, `11.5.0` or `11.6.0-beta.1` for planned pre-releases).
@@ -69,6 +73,8 @@ After creating the deployment package, the MxBuild process quits.
 
 Command-line options are described in the table below:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | `-h`, `--help` | Prints a short description of the MxBuild and a list of all available options. |
@@ -82,6 +88,8 @@ Command-line options are described in the table below:
 | `--gradle-home=DIRECTORY` | Sets the Gradle home directory. This can be used when auto-detection of the Gradle installation fails. |
 | `--extra-gradle-arguments=EXTRA_ARGUMENTS` | Adds extra arguments to the Gradle process. |
 
+{{< /expandable-table >}}
+
 ### Options When Creating a Package
 
 {{% alert color="info" %}}
@@ -90,12 +98,16 @@ The following options are only applicable with the `--target=package` or `--targ
 
 Options when creating a package are described in the table below:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | `-o FILENAME` or<br/>`--output=FILENAME` | The name (with optional relative or absolute path) of the *.mda* file that is created by MxBuild.<br />If this option is omitted, the file will be saved in the current directory under a name `out.mda`. |
 | `--project-name=NAME` | Changes the name of the application to the one used by the Mendix Runtime.<br />When this option is not specified, the name of the app is used. |
 | `--model-version=VERSION` | Applies a specific version number to the model in the package. |
 | `--model-description=DESCRIPTION` | Embeds a description of the model in the package. |
+
+{{< /expandable-table >}}
 
 For example, to create a deployment package `out.mda` in the current directory using the app `MyApp` with the Windows version of MxBuild, you can use the following command:
 
@@ -111,9 +123,13 @@ The following options are only applicable with the `--target=sbom` option:
 
 Options when creating a software bill of materials (SBOM) are described in the table below:
 
+{{< expandable-table >}}
+
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description |
 | --- | --- |
 | `-o FILENAME` or<br/>`--output=FILENAME` | The name (with optional relative or absolute path) of the file that will contain the SBOM and is created by MxBuild.<br />If this option is omitted, the file will be saved in the deployment directory of the App under the name `sbom.json`. |
+
+{{< /expandable-table >}}
 
 For example, to create a SBOM in the deployment directory of the App with the name `sbom.json` using the app `MyApp` using the Windows version of MxBuild, you can use the following command:
 
@@ -127,10 +143,14 @@ mxbuild --target=sbom --java-home="C:\Program Files\Java\jdk1.8.0_144" --java-ex
 The following options are only applicable to the `--target=portable-app-package` option, which is available for Studio Pro 11.9 and above.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | `--export-secrets` | Emits passwords and private constants to the configuration files. |
 | `-o FILENAME` or<br/>`--output=FILENAME` | The name (with optional relative or absolute path) of the portable app deployment zip file. The extension of the file must be `.zip`. This option is mandatory.|
+
+{{< /expandable-table >}}
 
 For example, to create a portable app deployment zip file in the target directory of the app with the name `MyApp_PAD.zip` for the application `MyApp` using the Windows version of MxBuild, you can use the following command:
 
@@ -142,12 +162,16 @@ mxbuild --target=portable-app-package --java-home="C:\Program Files\Java\jdk1.8.
 
 When MxBuild exits, one of the following codes will be returned:
 
+{{< expandable-table >}}
+
 | Exit Code | Description |
 | --- | --- |
 | 0 | MxBuild finished successfully. |
 | 1 | An internal error occurred. |
 | 2 | There is something wrong with the command-line options. |
 | 3 | Deployment of the Mendix app failed. |
+
+{{< /expandable-table >}}
 
 If the exit code is larger than 0, MxBuild will show you the message describing the error.
 
@@ -180,6 +204,8 @@ The errors are output as a JSON object that has one property: `problems`. The va
 
 The following table describes the various properties of the `problems` JSON object:
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | `name` | A unique identifier of the problem or `null` when the consistency check is not yet defined in the Mendix Metamodel. |
@@ -187,7 +213,11 @@ The following table describes the various properties of the `problems` JSON obje
 | `message` | The description of the problem. This is the same as the message in the [Errors pane](/refguide/errors-pane/) of Mendix Studio Pro. |
 | `locations` | Contains zero or more objects that describe the location in the Mendix app where the problem occurs (see the following table). |
 
+{{< /expandable-table >}}
+
 The location (or locations) associated with the problem have the following properties:
+
+{{< expandable-table >}}
 
 | Property | Description |
 | --- | --- |
@@ -196,6 +226,8 @@ The location (or locations) associated with the problem have the following prope
 | `element` | A description of the model element in which the problem occurs. |
 | `document` | A description of the document in which the problem occurs. |
 | `module` | A description of the module in which the problem occurs. |
+
+{{< /expandable-table >}}
 
 ## Troubleshooting {#troubleshooting}
 

@@ -74,6 +74,8 @@ For more information, see our guide on [Setting Up a new SQL Server Database](/d
 
 This table presents the default case sensitivity by different database types:
 
+{{< expandable-table >}}
+
 | **Database Type** | **Comparison** | **Sorting** | **String functions** |
 |------------------:|:--------------:|:-----------:|:--------------------:|
 | HSQLDB            | I              | I           | I                    |
@@ -83,6 +85,8 @@ This table presents the default case sensitivity by different database types:
 | ORACLE            | C¹             | C           | I                    |
 | SAP HANA          | S¹             | S¹          | I                   |
 | SQL SERVER        | C              | C           | C                    |
+
+{{< /expandable-table >}}
 
 Where the letters have the following meaning:
 

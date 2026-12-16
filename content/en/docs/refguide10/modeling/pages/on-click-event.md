@@ -156,11 +156,15 @@ If the microflow is triggered within a grid and has an object list parameter, th
 
 **Show progress bar** specifies whether a progress bar is shown during the execution of the microflow. The message shown in the progress bar can be set with the 'Progress message' property.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | None | No progress bar is shown. |
 | Non-Blocking | A progress bar is shown, but the end-user can continue working. |
 | Blocking | A progress bar is shown and the end-user must wait until the microflow is done. |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 Non-blocking progress bars are shown with a delay of half a second. If the execution of your microflow takes less than half a second, the progress bar will not be shown at all. Blocking progress bars are shown immediately.
@@ -208,11 +212,15 @@ If the data in the grid is updated, selection on the *not* visible pages is lost
 
 For microflows that are used within a data widget, setting **Abort on Validation Errors** to **Yes** forces widget validations to be performed *before* executing the microflow. If the validations fail, the microflow will not be executed.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Yes *(default)*| This will prevent the microflow from executing if there are any validation errors on the page. |
 | Only for this widget | This will prevent the microflow from executing if there are validation errors in the current widget. |
 | No | The microflow will always be executed. |
+
+{{< /expandable-table >}}
 
 ### Call a Nanoflow {#call-nanoflow}
 
@@ -241,12 +249,16 @@ The **Open link** event triggers an action based on a link type, some of which a
 
 The table below described link types available for the **Open link** on click event:
 
+{{< expandable-table >}}
+
 | Value     | Description                                          | Example                                   |
 | --------- | ---------------------------------------------------- | ----------------------------------------- |
 | Web   *(default)*  | Navigate to a website URL                            | `https://mysubdomain.mydomain.tld/mypage` |
 | Email | Specifies an email address to which to send an email | `firstname.secondname@mailprovider.tld`   |
 | Call  | Starts a phone call to this number                   | `+1-202-555-0165`                         |
 | Text  | Specifies a number to which to send a text message   | `+1-202-555-0112`                         |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 When you Specify  **Email**, **Call**, or **Text** options, the corresponding default app will be opened on the device when the action is triggered, for example, the default email client will be opened to compose a message.

@@ -27,17 +27,25 @@ In the top right corner of the screen, you will find the **Export** and **Run** 
 
 ### Export
 
+{{< expandable-table >}}
+
 | Name                   | Description                              |
 | ---------------------- | ---------------------------------------- |
 | Export Test Definition | Creates an XML representation of your test case. You can import this into another app. |
 | Export Documentation | Creates a PDF document that contains all the test steps of your test case and their parameters. |
 
+{{< /expandable-table >}}
+
 ### Run
+
+{{< expandable-table >}}
 
 | Name                   | Description                              |
 | ---------------------- | ---------------------------------------- |
 | Run                    | If the test case has been executed before, it runs with the configuration of the previous run. Otherwise, the [Run Configuration](/appstore/partner-solutions/ats/rg-two-test-run/) page will open. |
 | Edit Run Configuration | Opens the [Run Configuration](/appstore/partner-solutions/ats/rg-two-test-run/) page. |
+
+{{< /expandable-table >}}
 
 ## Test Steps
 
@@ -71,10 +79,14 @@ If you move your mouse pointer over an existing test step, the drag-and-drop han
 
 Test steps have three different call types: setup, regular, and teardown. ATS marks the steps that have the setup or teardown call type with the corresponding icon:
 
+{{< expandable-table >}}
+
 | Icon                                     | Meaning  |
 | ---------------------------------------- | -------- |
 | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-test-case/setting-gears-2.png" class="no-border" >}} | Setup    |
 | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-test-case/hammer-2.png" class="no-border" >}}       | Teardown |
+
+{{< /expandable-table >}}
 
 For more information about the call types of test steps, see [Test Step](/appstore/partner-solutions/ats/rg-two-test-step/).
 

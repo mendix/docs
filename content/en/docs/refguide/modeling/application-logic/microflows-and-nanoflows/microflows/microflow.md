@@ -66,6 +66,8 @@ Page and microflow URL patterns must be unambiguous. If two patterns match the s
 
 **Import visibility** defines whether the microflow is meant to be used outside its module. For more information, see [Import Visibility](/refguide/import-visibility/).
 
+{{< expandable-table >}}
+
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
 | Public *(default)* | Other modules can use the microflow. In an add-on or solution module, consumers can see the API and use the microflow in their app. They cannot see the contents of the microflow and how it is built. |
@@ -74,6 +76,8 @@ Page and microflow URL patterns must be unambiguous. If two patterns match the s
 {{% alert color="info" %}}
 In add-on and solution modules, this property is shown in the properties. In other modules, right-click the microflow in the App Explorer and select **Set to private** or **Set to public**. In Studio Pro 11.17 and below, this property is called **Export level**, and its values are **Hidden** (the default) and **Usable**.
 {{% /alert %}}
+
+{{< /expandable-table >}}
 
 #### Documentation
 
@@ -95,10 +99,14 @@ Default: *disabled*
 
 **Apply entity access** indicates whether entity access based on the current user is applied when performing operations on objects. Enabling this setting limits the objects that are retrieved by the [retrieve object(s) activity](/refguide/retrieve-objects/) to only those that the current user is allowed to see. Similarly, when reading and writing attributes and associations, the entity access of the current user is applied. Conversely, if entity access is not applied, all operations are allowed and all objects are retrieved.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | Disabled *(default)* | Entity access is not applied. |
 | Enabled | Entity access is applied to retrieving and manipulating objects. The rights of current user are taken into account. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 By default entity access is not applied. Enabling **Apply entity access** if you want to perform some actions that respect the access rights of the current user.
@@ -126,10 +134,14 @@ The **Disallow** property allows you to specify whether the microflow can be exe
 
 Disallowing concurrent execution of a microflow can be useful if a microflow would interfere with another running instance (for example, if it accesses a global resource).
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | Disabled *(default)*  | It is possible to execute the microflow more than once concurrently. |
 | Enabled | It is not possible to execute the microflow more than once concurrently; the user receives a message or another microflow is executed instead. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 This property relates to microflows running on a single node in a clustered environment. See [Cluster-Wide Locking](/refguide/clustered-mendix-runtime/#cluster-lock) in *Clustered Mendix Runtime* for more information.

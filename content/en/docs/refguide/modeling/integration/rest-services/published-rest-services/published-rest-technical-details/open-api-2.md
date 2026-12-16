@@ -19,6 +19,8 @@ A technical description is presented below, of which parts of the *swagger.json*
 
 The main schema object documents the service.
 
+{{< expandable-table >}}
+
 | Property | Generated Value |
 | --- | --- |
 | `swagger` | 2.0 |
@@ -34,6 +36,8 @@ The main schema object documents the service.
 | `tags` | Each resource generates a tag with the [name](/refguide/published-rest-resource/#name) and description ([public documentation](/refguide/published-rest-resource/#public-documentation)) of the resource. |
 | `paths` | Each group of operations generates a path object. See below for more information. |
 
+{{< /expandable-table >}}
+
 ## Paths
 
 The service's operations are grouped by [operation path](/refguide/published-rest-operation/#operation-path). Each of these groups generates a `PathItem` with the operation path as the name. The `PathItem` has an `Operation` property for each operation in the group.
@@ -41,6 +45,8 @@ The service's operations are grouped by [operation path](/refguide/published-res
 ## Operations
 
 Each operation generates an `Operation` object:
+
+{{< expandable-table >}}
 
 | Property | Generated value |
 | --- | --- |
@@ -50,3 +56,5 @@ Each operation generates an `Operation` object:
 | `parameters` | The path and query parameters. For the `POST`, `PUT`, `PATCH`, and `OPTIONS` methods, there is also a body parameter. |
 | `responses` | The OK response. If security is enabled, this is also the unauthorized response. |
 | `deprecated` | Set to true when the operation is marked as deprecated. |
+
+{{< /expandable-table >}}

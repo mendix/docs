@@ -59,6 +59,8 @@ The **Revision** column is the schema revision of the entity's event payload. Se
 
 The **Topic** column is the Kafka topic name for this entity, in the format `cdc.<app-name>.<ExposedName>.<revision>.{space}`, where `{space}` is replaced at runtime by the Event Broker space name. See the [Bring Your Own Kafka (BYOK)](/refguide/change-data-capture/#byok-configuration) section of *Change Data Capture* for more information.
 
+The topic name changes when an entity gets a new major [revision](#revisions), because the major revision is part of the name. The topic name also changes when you change the [`EventBroker.Space`](/refguide/change-data-capture/#kafka-connection-settings) setting, because the space is part of the name. When the topic name of an entity changes, CDC creates a snapshot of that entity at startup. For the conditions, see the [Snapshot Settings](/refguide/change-data-capture/#snapshot-settings) section in *Change Data Capture*.
+
 ## Attribute and Association Selection {#attributes}
 
 Expand an entity row to see each attribute and association with a checkbox. Uncheck an item to exclude it from the event payload. The **Exposed name** column allows you to rename individual attributes in the payload independently of their domain model names.
@@ -93,7 +95,7 @@ The following describe how the CDC service behaves at runtime:
 * The CDC service runs in the system context, so no user security applies
 * Events are published for every committed object change (create, update, and delete)
 * Kafka topics are created automatically on deployment for each tracked entity
-* Events use [CloudEvents](https://cloudevents.io/) payload format, consistent with other Mendix Event Broker services
+* Events use the Debezium envelope format described in the [Message Format](/refguide/change-data-capture/#message-format) section of *Change Data Capture*
 
 ## Read More
 

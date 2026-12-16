@@ -1,6 +1,6 @@
 # Reference: content/en/docs/community-tools/contribute-to-mendix-docs/style-guide/grammar-formatting.md (Headings and Titles)
 extends: capitalization
-message: "Use title case for '%s': Capitalize the main words. Lowercase articles, short prepositions, and conjunctions."
+message: "Use title case for the '%s' heading: Capitalize the main words. Lowercase articles, short prepositions, and conjunctions."
 link: https://docs.mendix.com/community-tools/contribute-to-mendix-docs/style-guide/grammar-formatting/#capitalization
 level: error
 scope: heading
@@ -13,6 +13,7 @@ exceptions:
   - macOS
   - iOS
   - IdP
+  - npm
   # Don't force lowercase for these words
   - About
   - Above

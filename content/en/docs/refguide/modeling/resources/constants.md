@@ -34,6 +34,8 @@ The name of the constant. This name is used to refer to it.
 
 **Import visibility** defines whether the constant is meant to be used outside its module. For more information, see [Import Visibility](/refguide/import-visibility/).
 
+{{< expandable-table >}}
+
 | Value              | Description                                             |
 | ------------------ | ------------------------------------------------------- |
 | Public *(default)* | Other modules can use the constant. In an add-on or solution module, consumers can see the constant and use it in their app. |
@@ -42,6 +44,8 @@ The name of the constant. This name is used to refer to it.
 {{% alert color="info" %}}
 In add-on and solution modules, this property is shown in the properties. In other modules, right-click the constant in the App Explorer and select **Set to private** or **Set to public**. In Studio Pro 11.17 and below, this property is called **Export level**, and its values are **Hidden** (the default) and **Usable**.
 {{% /alert %}}
+
+{{< /expandable-table >}}
 
 ### Documentation
 
@@ -63,10 +67,14 @@ This property is the default value of the constant. This value is used when runn
 
 This property defines whether the constant is accessible from client-side expressions (expressions in [nanoflows](/refguide/nanoflows/) and [pages](/refguide/pages/)).
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | Yes | The constant will be sent to the client and will be accessible from client-side expressions |
 | No *(default)* | The constant will not be sent to the client and will be only accessible from [microflow](/refguide/microflows/) expressions |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 When a constant is exposed to the client, the Mendix Runtime sends its value to the client so that in addition to microflow expressions, it will also be accessible from nanoflows and page expressions. This means you should not use sensitive data or secrets such as passwords when a constant is exposed to the client.

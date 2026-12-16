@@ -79,10 +79,14 @@ to add supplementary content and refer to it from here as needed.
 See [my-reference](references/my-reference.md) for details.
 ```
 
+{{< expandable-table >}}
+
 | Field | Required | Description |
 | --- | --- | --- |
 | `name` | Yes | Must match the skill's parent directory name exactly. For full naming rules, see [Agent Skills Specification](https://agentskills.io/specification#name-field). |
 | `description` | Yes | See [Agent Skills Specification](https://agentskills.io/specification#description-field). |
+
+{{< /expandable-table >}}
 
 The `name` field must match the skill's parent directory name exactly. A mismatch prevents the skill from loading. For example, if the skill directory is `skillssource/your-skill/`, the `name` field must be `your-skill`.
 

@@ -21,17 +21,25 @@ The following changes in behavior have been noticed when migrating from Java ver
 
 #### Dutch, Belgium (nl_BE)
 
+{{< expandable-table >}}
+
 | Microflow expression                            | Output under Java 11 | Output under Java 17 |
 | ----------------------------------------------- | -------------------- | -------------------- |
 | `formatDate(dateTime(2006, 5, 4))`              | 4/05/06              | 4/05/2006            |
 | `formatDateTime(dateTime(2006, 5, 4, 3, 2, 1))` | 4/05/06 03:02        | 4/05/2006 03:02      |
 
+{{< /expandable-table >}}
+
 #### Dutch, Netherlands (nl_NL)
+
+{{< expandable-table >}}
 
 | Microflow expression                            | Output under Java 11 | Output under Java 17 |
 | ----------------------------------------------- | -------------------- | -------------------- |
 | `formatDate(dateTime(2006, 5, 4))`              | 04-05-06             | 04-05-2006           |
 | `formatDateTime(dateTime(2006, 5, 4, 3, 2, 1))` | 04-05-06 03:02       | 04-05-2006 03:02     |
+
+{{< /expandable-table >}}
 
 ## From Java 11 or 17 to 21
 

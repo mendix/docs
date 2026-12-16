@@ -21,6 +21,8 @@ Use the following command pattern: `mx create-project [OPTIONS] [TEMPLATE-MPK-FI
 
 These are the `OPTIONS`:
 
+{{< expandable-table >}}
+
 | Option                 | Default Value     | Result                                                                                                                                                                                                                                                                                                                                    |
 |------------------------|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `--app-name`           | App               | Assigns the specified app name to the app.                                                                                                                                                                                                                                                                                                |
@@ -30,11 +32,15 @@ These are the `OPTIONS`:
 | `--output-dir`         | Current directory | The directory in which to create the app.                                                                                                                                                                                                                                                                                                 |
 | `--sprintr-app-id`     | Optional          | Associates the app [feedback features](/developerportal/app-insights/feedback/) with the provided [app](/developerportal/#my-projects) in **Projects**. The value is a GUID. When accessing the app in [Projects](https://projects.home.mendix.com/), this ID can be found in the browser's URL (for example, `1a428ea7-b00e-4166-9b23-20b7be88a40e`). |
 
+{{< /expandable-table >}}
+
 `TEMPLATE-MPK-FILE` is an optional path to a Mendix app package *.mpk* file. If this argument is omitted, the app is created with a default empty project template.
 
 ### Examples
 
 These are example commands:
+
+{{< expandable-table >}}
 
 | Example | Result |
 | --- | --- |
@@ -42,15 +48,21 @@ These are example commands:
 | `mx create-project --app-name MyFirstApp --output-dir C:\Projects\MyFirstApp` | Creates an app named `MyFirstApp` in the *C:\Projects\MyFirstApp* folder using all the default parameters. |
 | `mx create-project C:\Templates\ExpenseReportTemplate.mpk` | Creates an app with the default parameters from a template located at *C:\Templates\ExpenseReportTemplate.mpk*. |
 
+{{< /expandable-table >}}
+
 ### Return Codes
 
 These are the return codes:
+
+{{< expandable-table >}}
 
 | Return Code | Description |
 | --- | --- |
 | `0` | The app creation was successful. |
 | `1` | An internal error occurred. |
 | `2` | There is something wrong with the command-line options. |
+
+{{< /expandable-table >}}
 
 ## mx show-version Command {#show-version}
 
@@ -70,9 +82,13 @@ Use the following command pattern for `mx show-version`:
 
 These are the `OPTIONS`:
 
+{{< expandable-table >}}
+
 | Option | Result |
 | --- | --- |
 | `--help` | Shows help for the `mx show-version` command and exits. |
+
+{{< /expandable-table >}}
 
 For `INPUT`, enter an *.mpr* file.
 
@@ -80,18 +96,26 @@ For `INPUT`, enter an *.mpr* file.
 
 These are example commands:
 
+{{< expandable-table >}}
+
 | Example | Result |
 | --- | --- |
 | `mx show-version --help` | Displays the help text for the `show-version` command. |
 | `mx show-version C:\Mendix\App1\App1.mpr` | Displays the version of Studio Pro that was last used to open the app. |
 
+{{< /expandable-table >}}
+
 ### Return Codes
 
 These are the return codes:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | `0` | The command ran successfully. |
+
+{{< /expandable-table >}}
 
 ## mx show-java-version Command{#show-java-version}
 
@@ -119,18 +143,26 @@ For `INPUT`, enter an *.mpr* file.
 
 Examples of commands are described in the table below:
 
+{{< expandable-table >}}
+
 | Example | Result |
 | --- | --- |
 | `mx show-java-version C:\Mendix\App1\App1.mpr` | Displays the configured Java version of the app. |
+
+{{< /expandable-table >}}
 
 ### Return Codes
 
 Return codes are described in the table below:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | 0 | The command ran successfully. |
 | 1 | The command failed. For example because the *.mpr* file could not be found. |
+
+{{< /expandable-table >}}
 
 ## mx convert Command {#convert}
 
@@ -150,11 +182,15 @@ Use the following command pattern for `mx convert`:
 
 These are the `OPTIONS`:
 
+{{< expandable-table >}}
+
 | Option | Shortcut | Result |
 | --- | --- | --- |
 | `--help` | | Shows help for the `mx convert`` command and exits. |
 | `--in-place` | `-p` | Converts the current app directory. Use this option to convert a folder containing a Mendix app. Otherwise, `mx convert` will convert *.mpk* files. | 
 | `--skip-error-check` | `-s` | Does not check for errors. Use this option to disable app error-checking during the conversion. When omitted, the tool will report on the number of errors, warnings, and deprecations in the app and do the conversion. |
+
+{{< /expandable-table >}}
 
 For `INPUT...`, enter one or more *.mpk* files or one directory that needs to be converted.
 
@@ -167,15 +203,21 @@ For `OUTPUT`, enter the output location for the converted results. Please note t
 
 These are example commands:
 
+{{< expandable-table >}}
+
 | Example | Result |
 | --- | --- |
 | `mx convert --in-place C:\MxProjects\App-main` | Converts the app in folder *C:\MxProjects\App-main* to the specific Studio Pro version that the mx tool is bundled with. |
 | `mx convert C:\Mendix\App1.mpk C:\Mendix\App2.mpk C:\Mendix\ConvertedProjects\` | Converts the *App1.mpk* and *App2.mpk* app packages that are in the *C:\\Mendix\\* folder and puts the results in the *C:\\Mendix\\ConvertedProjects\\* folder. |
 | `mx convert --skip-error-check C:\Mendix\Packages\ C:\Mendix\ConvertedPackages\` | Converts all the app packages in the *C:\\Mendix\\Packages\\* folder to the *C:\\Mendix\\ConvertedPackages\\* folder without checking for errors. |
 
+{{< /expandable-table >}}
+
 ### Return Codes
 
 These are the return codes:
+
+{{< expandable-table >}}
 
 | Return Code | Description |
 | --- | --- |
@@ -183,6 +225,8 @@ These are the return codes:
 | `1` | An internal error occurred. |
 | `2` | There is something wrong with the command-line options. |
 | `3` | Converting failed. |
+
+{{< /expandable-table >}}
 
 ## mx check Command {#check}
 
@@ -200,12 +244,16 @@ Use the following command pattern for `mx check`:
 
 These are the `OPTIONS`:
 
+{{< expandable-table >}}
+
 | Option | Shortcut | Result |
 | --- | --- | --- |
 | `--help`| | Shows help for the `mx check` command and exits. |
 | `--warnings` | `-w` | Includes warnings in the output. |
 | `--deprecations` | `-d` | Includes deprecations in the output. |
 | `--performance`  | `-p` | Includes performance checks in the output (performance recommendations are only outputted if there are no errors). |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Errors in the *.mpr* are always reported.
@@ -219,6 +267,8 @@ You can optionally specify the path to an exported suppress-warnings (JSON) file
 
 These are example commands:
 
+{{< expandable-table >}}
+
 | Example | Result |
 | --- | --- |
 | `mx check --help` | Displays the help text for the check command. |
@@ -228,9 +278,13 @@ These are example commands:
 | `mx check C:\MxProjects\App-main\App-main.mpr c:\MxFiles\my-exported-suppressed-warnings.json --warnings` | Checks the app at *C:\MxProjects\App-main\App-main.mpr* for errors and warnings. Suppressed warnings will be read from the JSON file *my-exported-suppressed-warnings.json*. |
 | `mx check C:\MxProjects\App-main\App-main.mpr -w -d -p` | Checks the app at *C:\MxProjects\App-main\App-main.mpr* for errors, warnings, deprecations, and performance recommendations. |
 
+{{< /expandable-table >}}
+
 ### Return Codes
 
 These are the return codes:
+
+{{< expandable-table >}}
 
 | Return Code | Description |
 | --- | --- |
@@ -239,6 +293,8 @@ These are the return codes:
 | `2` | Warnings were found. |
 | `4` | Deprecations were found. |
 | `8` | Performance recommendations were found. |
+
+{{< /expandable-table >}}
 
 Those values are logically `OR` combined to indicate when there are a mix of errors, warnings, deprecations, or performance recommendations.
 
@@ -268,6 +324,8 @@ Use the following command pattern for `mx translate`:
 
 These are the required parameters:
 
+{{< expandable-table >}}
+
 | Option | Shortcut | Result |
 | --- | --- | --- |
 | `--import-translations` | `-i` | Imports the translations from the directory specified as the translation directory. This is required if export is not specified. |
@@ -275,16 +333,22 @@ These are the required parameters:
 | `--type`  | `-t` | Specifies the file type to use. This can be either `xlsx` or `po`. |
 | `--source-language-code`| `-s` | Specifies the ISO 639 language code to use (for example,`en_US` as the source language to translate from). This will be used as the text that needs to be translated. |
 
+{{< /expandable-table >}}
+
 For `PROJECT`, enter a single *.mpr* file.
 For `TRANSLATION_PATH`, enter a filepath to import or export the translation files from.
 
 These are the `OPTIONS`:
+
+{{< expandable-table >}}
 
 | Option | Shortcut | Result |
 | --- | --- | --- |
 | `--force-import`  | `-f` | Accepts some warnings and errors and tries to continue the import process. |
 | `--loose-version-check`  | `-l` | Converts the project to the version of the mx.exe, if it is a different version. |
 | `--include-marketplace-modules` | `-m` | By default, the export does not include Marketplace modules. Adding this option will include them in the output. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Errors in the *.mpr* are always reported.
@@ -294,21 +358,29 @@ Errors in the *.mpr* are always reported.
 
 These are example commands:
 
+{{< expandable-table >}}
+
 | Example | Result |
 | --- | --- |
 | `mx translate --help` | Displays the help text for the translate command. |
 | `mx translate -i -t po -s en_US C:\MxProjects\App-main\App-main.mpr C:\MxProjects\App-main\translations` | Imports *.po* files from *C:\MxProjects\App-main\translations* in to the app at *C:\MxProjects\App-main\App-main.mpr* with *en_US* as the source language code. |
 | `mx translate -e -t xlsx -s en_US C:\MxProjects\App-main\App-main.mpr C:\MxProjects\App-main\translations` | Exports *.xlsx* files from the app at *C:\MxProjects\App-main\App-main.mpr* in to the directory at *C:\MxProjects\App-main\translations* with *en_US* as the source language code. |
 
+{{< /expandable-table >}}
+
 ### Return Codes
 
 These are the return codes:
+
+{{< expandable-table >}}
 
 | Return Code | Description |
 | --- | --- |
 | `0` | No issues found. |
 | `100` | Validation error on the input. |
 | `300` | Exception, something went wrong. |
+
+{{< /expandable-table >}}
 
 ## mx sync-java-dependencies Command {#java-dependencies}
 
@@ -337,15 +409,23 @@ For `INPUT`, enter an *.mpr* file.
 
 These are example commands:
 
+{{< expandable-table >}}
+
 | Example | Result |
 | --- | --- |
 | `mx sync-java-dependencies C:\Mendix\App1\App1.mpr` | Synchronizes the managed Java dependencies of the project. |
+
+{{< /expandable-table >}}
 
 ### Return Codes
 
 These are the return codes:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | 0 | The command ran successfully. |
 | 1 | The command failed. For example, because the *.mpr* file could not be found. |
+
+{{< /expandable-table >}}

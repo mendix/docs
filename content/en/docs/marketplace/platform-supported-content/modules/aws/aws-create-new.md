@@ -158,6 +158,8 @@ When building the domain model for your connector, keep the following considerat
 
 To ensure that the naming conventions for your connector are easy to parse for the end user, refer to the table below for a list of best practices by element type:
 
+{{< expandable-table >}}
+
 | Connector element | Naming convention |
 | --- | --- |
 | Connector module | Match the name of the connector to how the service is named by Amazon, for example, AWS Lambda Connector for the AWS Lambda service |
@@ -166,6 +168,8 @@ To ensure that the naming conventions for your connector are easy to parse for t
 | Request entity | Use the `{Action name}Request` format, for example, `ListFunctionsRequest` |
 | Response entity | Use the `{Action name}Response` format, for example, `ListFunctionsResponse` |
 | Attribute | Match the AWS attribute naming, except where it is not possible due to the reserved keywords in Mendix, or where the name would not be easily understood by the end-user |
+
+{{< /expandable-table >}}
 
 ### Documentation Structure
 

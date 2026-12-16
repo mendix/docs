@@ -14,6 +14,8 @@ aliases:
 
 You may want to send email from your apps running in Mendix Cloud via, for example, the [Email](/appstore/modules/email-connector/) connector. After you have installed this, you will need to configure an SMTP server in your application. There are several options:
 
+{{< expandable-table >}}
+
 | Service                        | Mendix Cloud                                              | Free App environment |
 | ------------------------------ | --------------------------------------------------------- | -------------------- |
 | Amazon Simple Email Service    | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} |
@@ -22,6 +24,8 @@ You may want to send email from your apps running in Mendix Cloud via, for examp
 | SendGrid                       | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} |
 | Other SMTP-compatible services | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} |
 | Mendix Mail Servers            | {{< icon name="remove-circle-filled" color="red" >}}      | {{< icon name="remove-circle-filled" color="red" >}}      |
+
+{{< /expandable-table >}}
 
 For apps deployed to Mendix Cloud, you must set up a third-party mail provider to send emails from your app.
 
@@ -41,6 +45,8 @@ To use an external provider, you will need to sign up for an account with the pr
 
 Here are some frequently used providers:
 
+{{< expandable-table >}}
+
 |Provider|Settings|
 |---|---|
 |[Amazon Simple Email Service](https://aws.amazon.com/ses/)|[Settings](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-connect.html)|
@@ -49,6 +55,8 @@ Here are some frequently used providers:
 |[Mailgun](https://mailgun.com/)|[Settings](https://documentation.mailgun.com/en/latest/quickstart-sending.html#send-with-smtp-or-api)|
 |[SendGrid](https://sendgrid.com/)|[Settings](https://sendgrid.com/docs/ui/account-and-settings/mail/)|
 |[Microsoft 365](https://www.office.com/)|[Settings](https://docs.microsoft.com/en-us/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365)|
+
+{{< /expandable-table >}}
 
 Many users of free apps use the settings of their own Gmail account for convenience. There are many more email providers, most of which have SMTP compatibility.
 

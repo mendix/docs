@@ -24,10 +24,6 @@ Yes, Maia Operate is available in all Mendix Cloud regions.
 
 In Mendix Cloud Africa (Cape Town), [root cause analysis](/developerportal/maia-operate/status-summary-root-cause-analysis/#run-rca) runs without AI log analysis, because Amazon Bedrock Guardrails are not available in that region. Findings that rely on recent log activity, such as startup or runtime errors, may be less detailed there. Findings based on deployment state, reachability, security certificates, or bound services are not affected.
 
-## Which Model Is Used? {#model}
-
-Maia Operate uses Claude Sonnet 4.6 on Amazon Bedrock with a temperature of 0 for deterministic output. The model is fixed and is not selected dynamically for each request.
-
 ## Is Application Log Data Sent Outside Mendix Cloud? {#data-outside-mendix-cloud}
 
 No, raw logs stay inside the cluster. Data is sent to Amazon Bedrock only when a user clicks **Explain**, and only as a redacted, structured JSON payload for that one environment. The payload contains aggregated statistics and error patterns, plus up to three truncated sample lines for each significant error pattern.

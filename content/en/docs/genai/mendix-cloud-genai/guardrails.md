@@ -37,6 +37,8 @@ The **Guardrails** tab is available for text generation resources only. It shows
 
 A guardrail does not evaluate every part of a request. The following table shows which content the guardrail evaluates:
 
+{{< expandable-table >}}
+
 | Content | Evaluated |
 | --- | --- |
 | User messages, including earlier messages in the conversation history | Yes |
@@ -45,6 +47,8 @@ A guardrail does not evaluate every part of a request. The following table shows
 | Tool definitions, such as tool descriptions and input schemas | No |
 | Tool call arguments that the model generates | No |
 | Tool results that your app returns to the model | No |
+
+{{< /expandable-table >}}
 
 Because tool content is not evaluated, a guardrail does not block or mask sensitive information that the model passes to a tool or that a tool returns.
 
@@ -72,9 +76,9 @@ To configure a guardrail, do the following:
 2. In **Filter Details**, enter the following information, then click **Next**:
     * **Guardrail name** – The name of the guardrail, up to 50 characters. This name is shown in the Portal only. This field is required.
     * **Description** – An optional description of the guardrail, up to 200 characters.
-3. In **Message for Blocked Prompts**, enter the following information, then click **Next**:
-    * **Message for blocked prompts** – The message returned when the guardrail blocks a prompt, up to 500 characters. This field is required.
-    * **Message for blocked responses** – The message returned when the guardrail blocks a model response, up to 500 characters. This field is required.
+3. In **Blocked Messages**, enter the following information, then click **Next**:
+    * **Message for blocked Prompts** – The message returned when the guardrail blocks a prompt, up to 500 characters. This field is required.
+    * **Message for blocked Responses** – The message returned when the guardrail blocks a model response, up to 500 characters. This field is required.
 4. In **Guardrail Configuration**, configure at least one of the filters described in [Guardrail Filters](#guardrail-filters).
 5. Click **Done** to save the guardrail.
 
@@ -82,7 +86,7 @@ You can use **Previous** to go back to an earlier step without losing your input
 
 When you save a guardrail for the first time, it is activated automatically. Later changes keep the current status of the guardrail.
 
-{{< figure src="/attachments/genai/guardrails/guardrail-configuration.png" alt="Guardrail Configuration step of the Configure Guardrail wizard with the prompt attacks filter set to High and two PII types, Email set to Anonymize and IP address set to Block" max-width="80%" >}}
+{{< figure src="/attachments/genai/guardrails/guardrail-configuration.png" alt="Guardrail Configuration step of the Configure Guardrail wizard with the prompt attacks filter set to High and two PII types, SWIFT code set to Anonymize and IP address set to Block" max-width="80%" >}}
 
 ## Guardrail Filters {#guardrail-filters}
 
@@ -120,9 +124,9 @@ The following PII types are supported:
 
 ## Managing a Guardrail {#managing-a-guardrail}
 
-After a guardrail is configured, the **Guardrails** tab shows the guardrail name with an **Activated** or **Deactivated** status. The tab also shows the message for blocked prompts, the prompt attacks filter strength, and the configured PII types with their guardrail behavior.
+After a guardrail is configured, the **Guardrails** tab shows the guardrail name with an **Activated** or **Deactivated** status. The tab also shows the messages for blocked prompts and blocked responses, the prompt attacks filter strength, and the configured PII types with their guardrail behavior.
 
-{{< figure src="/attachments/genai/guardrails/guardrail-configured.png" alt="Guardrails tab showing an activated guardrail with its message for blocked prompts, the prompt attacks filter set to high strength, and a PII filters table" >}}
+{{< figure src="/attachments/genai/guardrails/guardrail-configured.png" alt="Guardrails tab showing an activated guardrail with its messages for blocked prompts and blocked responses, the prompt attacks filter set to high strength, and a PII filters table" >}}
 
 You can manage the guardrail as follows:
 

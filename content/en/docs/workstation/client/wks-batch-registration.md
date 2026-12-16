@@ -28,11 +28,12 @@ If you are developing or testing Workstation configurations, you can register a 
     {{< figure src="/attachments/workstation/wks-install7.png" class="no-border" >}}
 
 6. Open the Workstation Client and paste the copied registration token into the **Enter your registration token** field.
-7. Click **Register computer**.
+7. Optional: To allow other stations to use the devices of this computer without asking for approval, select **Allow unattended remote device access**. For more information, see [Using the Workstation Client: Remote Access](/mendix-workstation/use-client/#remote-access).
+8. Click **Register computer**.
 
     {{< figure src="/attachments/workstation/wks-install8.png" class="no-border" >}}
 
-8. In Workstation Management, in the **Computer Registration** dialog, click **Done**.
+9. In Workstation Management, in the **Computer Registration** dialog, click **Done**.
 
     {{< figure src="/attachments/workstation/wks-install9.png" class="no-border" >}}
 

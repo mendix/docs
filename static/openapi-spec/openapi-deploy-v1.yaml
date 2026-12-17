@@ -28,6 +28,7 @@ paths:
             examples:
               Create environment with Core Resource Size (Connected and Standalone mode):
                 value:
+                  environmentId: abcdef
                   displayName: Project-A-Env
                   clusterName: eks-test
                   namespace: ns-test
@@ -39,6 +40,7 @@ paths:
                   coreResourceSize: Small
               Create environment with Core Resource Plan (Connected mode only):
                 value:
+                  environmentId: abcdef
                   displayName: Project-A-Env
                   clusterName: eks-connected
                   namespace: ns-connected

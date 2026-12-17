@@ -1,9 +1,11 @@
 ---
 title: "Teams"
-url: /teams/
+url: /developerportal/teams/
 description: "Describes the Teams space, where you can see your teams and your company's teams."
-weight: 35
+weight: 6
 no_list: false 
+aliases:
+    - /teams/
 ---
 
 ## Introduction

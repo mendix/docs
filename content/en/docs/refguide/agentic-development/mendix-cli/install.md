@@ -84,7 +84,7 @@ To install Mendix CLI, follow these steps:
 After the installation, you can do the following tasks:
 
 * To update Mendix CLI, run `mendix update`. To check for a newer release without installing it, run `mendix update --check`. You can also run the install script again.
-* To install a specific release, run the install script and add `-s -- --version <version>` after `sh`, as in `sh -s -- --version 0.0.4-beta`.
+* To install a specific release, run the install script and add `-s -- --version <version>` after `sh`, as in `sh -s -- --version 0.9.0-beta`.
 * To uninstall Mendix CLI, run the script with `sh -s -- --uninstall`. Uninstalling keeps your settings in `~/.local/share/mendix-cli`.
 
 ## Installing Mendix CLI with a Script on Windows {#install-windows}
@@ -108,10 +108,10 @@ To install Mendix CLI, follow these steps:
 To update Mendix CLI, run `mendix update`, or run the install script again. To install a specific release, run the script as a script block with the `-Version` option:
 
 ```powershell
-& ([scriptblock]::Create((irm https://artifacts.rnd.mendix.com/mendix-cli/channels/install.ps1))) -Version 0.0.4-beta
+& ([scriptblock]::Create((irm https://artifacts.rnd.mendix.com/mendix-cli/channels/install.ps1))) -Version 0.9.0-beta
 ```
 
-To uninstall Mendix CLI, run the same command with `-Uninstall` in place of `-Version 0.0.4-beta`. Uninstalling keeps your settings.
+To uninstall Mendix CLI, run the same command with `-Uninstall` in place of `-Version 0.9.0-beta`. Uninstalling keeps your settings.
 
 ## Connecting Your AI Agents {#connect-agents}
 

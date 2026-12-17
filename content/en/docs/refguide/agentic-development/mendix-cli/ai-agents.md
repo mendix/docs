@@ -12,7 +12,7 @@ Mendix CLI is in Public Beta. For more information, see [Release Status](/releas
 
 ## Introduction
 
-Mendix CLI includes an MCP server that gives AI agents access to your Mendix apps. With it, an agent such as Claude Code, GitHub Copilot, Codex, Gemini CLI, or Cursor can explore an app, change it, check it, and build and run it, without Studio Pro.
+Mendix CLI includes an MCP server that gives AI agents access to your Mendix apps. With it, an agent such as Claude Code, GitHub Copilot, Codex, Google Antigravity, or Cursor can explore an app, change it, check it, and build and run it, without Studio Pro.
 
 This how-to shows you how to do the following:
 
@@ -62,6 +62,24 @@ To work with the registrations, use the following commands:
 * `mendix agents remove` – removes what `mendix agents setup` registered and installed; add `--agents <names>` to remove it from the agents you name only
 
 The server is registered without an app, so one registration serves all your apps. The agent opens the app you name in your request.
+
+### Supported Agents {#supported-agents}
+
+The `mendix agents` commands support the following agents. To choose agents with the `--agents` option, use the names in the second column.
+
+| Agent | Name | Installs the `mendix` Skill |
+| --- | --- | --- |
+| Claude Code | `claude` | Yes |
+| Claude Desktop | `claude-desktop` | No |
+| Codex | `codex` | Yes |
+| Cursor | `cursor` | Yes |
+| GitHub Copilot (command line and Visual Studio Code) | `copilot` | Yes |
+| Google Antigravity | `antigravity` | Yes |
+| Mistral Vibe | `vibe` | Yes |
+| OpenCode | `opencode` | Yes |
+| Pi | `pi` | Yes |
+
+To connect another agent that supports MCP servers, see [Registering the MCP Server by Hand](#register-manually).
 
 ## Working with an Agent {#work-with-agent}
 

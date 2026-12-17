@@ -1,7 +1,7 @@
 ---
 title: "Mendix Profile"
 url: /portal/mendix-profile/
-weight: 5
+weight: 6
 description: "Describes the personal profile page of the Mendix Portal."
 #To update these screenshots, you can log in with credentials detailed in How to Update Screenshots Using Team Apps.
 aliases:

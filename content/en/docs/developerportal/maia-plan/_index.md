@@ -2,7 +2,7 @@
 title: "Maia Spec"
 url: /developerportal/maia-spec/
 description: "Describes the process of planning and building an app using Maia."
-weight: 1
+weight: 5
 no_list: false
 description_list: true
 aliases:

@@ -13,8 +13,6 @@ aliases:
 
 Maia Spec helps you create a detailed project plan, based on which you can then generate your app with [Maia Make](/refguide/maia-make/). The pages in this category describe how to provide project context, review and refine the generated project scope, and send the approved scope to Maia Make for app development.
 
-{{< figure src="/attachments/developerportal/maia/maia-create-app.png" alt="Plan and build with Maia entry point" max-width=50% >}}
-
 {{% alert color="info" %}}
 If you are not the owner of a project, but are invited to collaborate on it, you can only view the generated specs. If a planning tool has already been set up for the project, you can also [send the project to Studio Pro and start the development](/developerportal/maia-spec/start-development/).
 {{% /alert %}}

@@ -10,7 +10,7 @@ description: "Provides the release notes for version 3 of Teamcenter Extension."
 
 **Release Date:** March 6, 2025
 
-{{% button color="info" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
 
 **Requirements:** Studio Pro 10.12.6 or higher
 
@@ -47,7 +47,7 @@ We added the feature to generate a microflow to relate two WorkspaceObjects or s
 
 **Release Date:** January 7, 2025
 
-{{% button color="info" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
 
 **Requirements:** Studio Pro 10.12.6 or higher
 
@@ -65,7 +65,7 @@ We added the feature to generate a microflow to relate two WorkspaceObjects or s
 
 **Release Date:** December 12, 2024
 
-{{% button color="info" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
 
 **Requirements:** Studio Pro 10.12.6 or higher
 
@@ -99,7 +99,7 @@ Tables in the Teamcenter Extension now support sorting. For example, when config
 
 **Release Date:** December 4, 2024
 
-{{% button color="info" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
 
 **Requirements:** Studio Pro 10.12.6 or higher
 
@@ -138,7 +138,7 @@ In addition, the extension generates (depending on configuration) microflows to:
 
 **Release Date:** October 24, 2024
 
-{{% button color="info" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
 
 **Requirements:** Studio Pro 10.12.6 or higher
 

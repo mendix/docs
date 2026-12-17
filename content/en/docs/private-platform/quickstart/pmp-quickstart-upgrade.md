@@ -66,6 +66,10 @@ Select the upgrade method based on the original installation method. That is to 
 
 ### Upgrading Private Mendix Platform in Helmfile Mode
 
+{{% alert color="warning" %}}
+Never make any manual changes directly in your Mendix app CR. All the changes must always be applied through Helmfile values.
+{{% /alert %}}
+
 1. Update the `values` file with new registry details as follows:
 
     * Operator charts - `registry.mendix.com/private-cloud`

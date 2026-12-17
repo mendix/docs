@@ -1,8 +1,10 @@
 ---
 title: "Access Management"
-url: /teams/access-management/
+url: /developerportal/teams/access-management/
 description: "Describes the Access Management page of the Teams space."
 weight: 10
+aliases:
+    - /teams/access-management/
 ---
 
 ## Introduction

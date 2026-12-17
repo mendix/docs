@@ -3,7 +3,7 @@ title: "Projects ‒ General"
 linktitle: "General"
 url: /developerportal/general/
 description: "Describes the tools and settings available in the General category in the Projects navigation pane."
-weight: 5
+weight: 1
 no_list: false
 description_list: true
 aliases:

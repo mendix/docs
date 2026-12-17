@@ -14,6 +14,14 @@ Mendix Cloud deployments are also dependent on the latest version of the [Mendix
 
 For information on the current status of deployment to Mendix Cloud and any planned releases, refer to [Mendix Status](https://status.mendix.com/).
 
+## December 2026
+
+### December 17, 2026
+
+#### Improvements
+
+* [Metrics](/developerportal/operate/metrics/) now has a **Filters** option. From the **Time Range** filter, you can select **Specific Date/Time** to enter an exact time range for the graphs. Shorter periods, such as the last hour, are also available.
+
 ## November 2026
 
 ### November 29, 2026
@@ -143,7 +151,7 @@ For information on the current status of deployment to Mendix Cloud and any plan
 
 #### Fixes
 
-* We fixed an issue that affected the visibility of logged-in users in the application. (Tickets #280616 , #280642, #280682, #280707, #280716, #280733, #280829, #280942, #280951, #281022, #281024, #281051, #281119, #281142, #281144, #281157, #281164, #281253, #281280,  #281465, #281537 , #281704 , #281754 , #281764)         
+* We fixed an issue that affected the visibility of logged-in users in the application. (Tickets #280616, #280642, #280682, #280707, #280716, #280733, #280829, #280942, #280951, #281022, #281024, #281051, #281119, #281142, #281144, #281157, #281164, #281253, #281280, #281465, #281537, #281704, #281754, #281764)
 
 ### June 25, 2026
 
@@ -165,13 +173,13 @@ For information on the current status of deployment to Mendix Cloud and any plan
 
 #### Fixes
 
-* We have fixed an SBOM generation issue which sometimes caused incorrect versions. As such, Mendix now supports SBOM generation and the associated Software Composition capabilities with the following versions of Studio Pro: 
+* We have fixed an SBOM generation issue which sometimes caused incorrect versions. As such, Mendix now supports SBOM generation and the associated Software Composition capabilities with the following versions of Studio Pro:
 
     * 11.9.1 and above
     * 11.6.6
-    * 10.24.18 and above 
+    * 10.24.18 and above
     * 9.24.43 and above
-   
+
 ### June 11, 2026
 
 #### New Features
@@ -184,7 +192,7 @@ For information on the current status of deployment to Mendix Cloud and any plan
 
 * Mendix Cloud database backups are now created with `pg_dump` version `1.16`. This version has been included with PostgreSQL since September 2024 as part of PostgreSQL 17. As a result, backups created in Mendix Cloud can only be restored with `pg_restore` version `1.16` or above (PostgreSQL 17 or above).
 
-    If you attempt to restore a backup using an earlier version, you will receive the following error: `pg_restore: [archiver] unsupported version (1.16) in the file header`. To resolve this issue, upgrade your software to a version that includes newer versions of `pg_dump` and `pg_restore`. 
+    If you attempt to restore a backup using an earlier version, you will receive the following error: `pg_restore: [archiver] unsupported version (1.16) in the file header`. To resolve this issue, upgrade your software to a version that includes newer versions of `pg_dump` and `pg_restore`.
 
     Backups created in Mendix Cloud before June 9, 2026, continue to work as expected after you upgrade your local PostgreSQL binaries to newer versions.
 
@@ -194,7 +202,7 @@ For information on the current status of deployment to Mendix Cloud and any plan
 
 * We fixed an issue in Free Apps that prevented Technical Contacts from accessing sandbox backups. (Tickets #279092, #279580)
 * We fixed an issue that prevented access to the **Environments** page for undeployed Free Apps. (Tickets #278349, #279299)
-  
+
 #### New Features
 
 * [Activity logs](/developerportal/operate/logs/#activity-log) are now automatically published to the [Central Audit Logging System](https://ccauditlogs.home.mendix.com/), providing improved visibility and auditability across environments. For more information, refer to [Audit Logs](/control-center/audit-logs/).
@@ -212,7 +220,7 @@ For information on the current status of deployment to Mendix Cloud and any plan
 #### Bug Fixes
 
 * We fixed an issue in Free Apps where changing user roles blocked privilege creation, causing backups to be hidden. (Tickets #271426, #272705)
-  
+
 ## March 2026
 
 ### March 24, 2026
@@ -308,7 +316,7 @@ For information on the current status of deployment to Mendix Cloud and any plan
 
 #### Bug Fixes
 
-* We fixed an issue on the [Permissions tab](/developerportal/deploy/environments/#permissions-tab) where the environment selection dropdown did not correctly display the selected environment name. (Ticket 264653)
+* We fixed an issue on the [Permissions tab](/developerportal/deploy/environments/#permissions-tab) where the environment selection drop-down did not correctly display the selected environment name. (Ticket #264653)
 * We fixed the banner shown when free app deployment is blocked so that it now links to the correct **Control Center** page.
 
 ### January 5, 2026

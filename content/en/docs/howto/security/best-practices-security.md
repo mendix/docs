@@ -284,7 +284,7 @@ You may need to store sensitive information, such as credentials, in your app. T
 
     * Values for the constants can be provided during testing by creating a [configuration](/refguide/configurations-tab/#constants).
 
-* Only give authorized people access to set the constants when the app is deployed. This is done through the [app roles](/developerportal/general/app-roles/) and (for Mendix Cloud) the [node permissions](/developerportal/deploy/node-permissions/).
+* Only give authorized people access to set the constants when the app is deployed. This is done through the [app roles](/developerportal/access-management/app-roles/) and (for Mendix Cloud) the [node permissions](/developerportal/deploy/node-permissions/).
 
 Do not store credentials in your database as this means that they are also included in backups. Even if they are encrypted, your app will know the encryption key so that they can be decrypted.
 

@@ -118,9 +118,13 @@ Store the returned ThreadId and pass it in subsequent **CortexAgentRequest** obj
 
 The input and output for this microflow are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | ConnectionDetails | CortexAgentMetadata |
+
+{{< /expandable-table >}}
 
 ### Listing Active Threads
 
@@ -135,9 +139,13 @@ Use the **ListCortexAgentThread** microflow to retrieve all active threads for t
 
 The input and output for this microflow are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | ConnectionDetails | CortexAgentMetadata |
+
+{{< /expandable-table >}}
 
 ### Deleting a Thread
 
@@ -156,9 +164,13 @@ Deleting a thread permanently removes its message history. The agent will no lon
 
 The input and output for this microflow are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | ConnectionDetails, ThreadId | CortexAgentMetadata |
+
+{{< /expandable-table >}}
 
 ## Example Implementation
 

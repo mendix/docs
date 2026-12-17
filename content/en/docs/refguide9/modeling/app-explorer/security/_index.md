@@ -44,11 +44,15 @@ A user role is a combination of module roles. A user that signs into the system 
 
 Let us say you have an app with two modules: System and ProjectManagement (PM). The PM module has three module roles: TeamMember, TeamLeader and Administrator. And let us say that in this case, we only need two user roles because we do not need the distinction between team leaders and administrators. You define those two user roles and assign module roles to them. The table below shows which module roles are contained within the user roles. Note that you always need at least the User role in System.
 
+{{< expandable-table >}}
+
 | User Role 'TeamMember' | User Role 'TeamLeader' |
 | --- | --- |
 | System.User | System.User |
 | ProjectManagement.TeamMember | ProjectManagement.TeamLeader |
 |   | ProjectManagement.Administrator |
+
+{{< /expandable-table >}}
 
 {{% /alert %}}
 

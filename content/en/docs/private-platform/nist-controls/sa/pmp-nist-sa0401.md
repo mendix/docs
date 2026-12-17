@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SA-04 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | SA-04 (01) |
 | --- | --- |
 | Control category | SA - System and Services Acquisition |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator,  Mendix - Studio Pro/Runtime, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 

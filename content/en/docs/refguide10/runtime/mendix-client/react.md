@@ -32,12 +32,16 @@ Web application performance is a key metric for quality apps. If a website does 
 
 When comparing a conventional Mendix web application with the same application using the new React Client, we observe the following improvements:
 
+{{< expandable-table >}}
+
 | Metric | Without React Client | With React Client | Improvement |
 | --- | --- | --- | --- |
 | Performance | 87 | 91 | +5% |
 | First Contentful Paint | 1.1s | 0.7s | -36% |
 | Largest Contentful Paint | 2.0s | 1.8s | -10% |
 | Speed Index | 1.6s | 1.3s | -19% |
+
+{{< /expandable-table >}}
 
 Mendix believes the most important metric for most web applications is largest Contentful paint, because it represents when the majority of the application has been loaded successfully. By this metric, the new React client performs 10% faster than the previous client – a significant change that requires no optimization work at all on the application model.
 

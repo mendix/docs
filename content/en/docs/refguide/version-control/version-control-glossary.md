@@ -13,7 +13,7 @@ description: "Presents and explains several concepts related to version control.
 
 [Team Server](/developerportal/repository/team-server/) is where all the committed versions of Mendix apps are stored. If you commit a revision of an app, it is stored on the Team Server.
 
-To commit to the Team Server you will need to have a role in the app which allows you to edit the app. For more information, see the [Team Roles](/developerportal/general/app-roles/#team-roles) section *App Roles*.
+To commit to the Team Server you will need to have a role in the app which allows you to edit the app. For more information, see the [Team Roles](/developerportal/access-management/app-roles/#team-roles) section *App Roles*.
 
 For more information on the Team Server and technologies involved, see [Version Control FAQ](/refguide/version-control/).
 

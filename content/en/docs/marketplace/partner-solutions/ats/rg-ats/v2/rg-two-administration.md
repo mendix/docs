@@ -36,12 +36,16 @@ On the **Accounts** tab, you can manage the accounts for this ATS instance.
 
 {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-administration/create_account.png" alt="Create new account dialog" class="no-border" >}}
 
-Field | Description
---- | ---
-Full Name | The full name of the user as displayed in ATS.
-Name | The name the user logs in with, which must be unique.
-Password | The initial password of the user (which should be changed by the user when logging in).
-Confirm Password | Must match the **Password**.
+{{< expandable-table >}}
+
+| Field | Description |
+| --- | --- |
+| Full Name | The full name of the user as displayed in ATS. |
+| Name | The name the user logs in with, which must be unique. |
+| Password | The initial password of the user (which should be changed by the user when logging in). |
+| Confirm Password | Must match the **Password**. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 When a new account is created, the user's for all apps will be set according to the specified **Default app role** for each app.

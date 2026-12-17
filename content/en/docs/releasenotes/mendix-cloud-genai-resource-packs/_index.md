@@ -12,6 +12,12 @@ These release notes cover changes made to the [Mendix Cloud GenAI Resource Packs
 
 ## 2026
 
+### December 10, 2026
+
+#### Improvements
+
+* You can now view the logs from the GenAI Resource Portal in the **Audit Logs** tab of Control Center. 
+
 ### December 3, 2026
 
 #### Improvements

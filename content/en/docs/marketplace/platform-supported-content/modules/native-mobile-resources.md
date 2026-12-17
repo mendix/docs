@@ -23,6 +23,8 @@ Native Mobile Resources v3.1.4 and above will indicate their version inside *the
 
 These are the native widgets included in these resources along with links to the GitHub repositories where they are stored (with further documentation as necessary):
 
+{{< expandable-table >}}
+
 | Widget | Description |
 | --- | --- |
 | [Accordion](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/accordion-native) | Allows users to toggle the display of groups of content. |
@@ -64,6 +66,8 @@ These are the native widgets included in these resources along with links to the
 | [Toggle Buttons](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/toggle-buttons-native) | Changes an enumeration value using a group of buttons. |
 | [Video Player](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/video-player-native) | Plays a video loaded from a URL. |
 | [Web View](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/web-view-native) | Displays an external web page or loads custom HTML. |
+
+{{< /expandable-table >}}
 
 ## Nanoflow Actions
 

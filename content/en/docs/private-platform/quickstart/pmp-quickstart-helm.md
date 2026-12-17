@@ -18,6 +18,8 @@ Helm charts are available for Private Mendix Platform 2.8.0 and newer. Namespace
 
 Before running Helmfile, ensure you have the following tools installed:
 
+{{< expandable-table >}}
+
 | Tool | Minimum Version | Purpose | Installation |
 | --- | --- | --- | --- |
 | **helmfile** | 0.150.0+ | Declarative Helm deployment orchestration | [Installation Guide](https://helmfile.readthedocs.io/en/latest/#installation) |
@@ -26,6 +28,8 @@ Before running Helmfile, ensure you have the following tools installed:
 | **kubectl** | 1.24.0+ | Kubernetes command-line tool | [Installation Guide](https://kubernetes.io/docs/tasks/tools/) |
 | **bash** | 4.0+ | Shell for running hooks | Linux and macOS: pre-installed; Windows: [Git Bash](https://git-scm.com/download/win) |
 | **oras** | 1.3+ | Tool for working with OCI artifacts | See [Installation](https://oras.land/docs/installation) in ORAS documentation |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 `Helm-diff` is required for `helmfile apply` and `helmfile diff` commands. If you only use `helmfile sync` (which forces synchronization without using `diff`), it is optional. 
@@ -636,11 +640,15 @@ helm install vault-csi-provider hashicorp/vault-csi-provider --namespace kube-sy
 
 ### Supported Components
 
+{{< expandable-table >}}
+
 | Component | Secrets Managed |
 | --- | --- |
 | `mx-privatecloud` | Authenticator and Collector database credentials |
 | `svix-server` | PostgreSQL and Redis connection strings |
 | `mxplatform` | PCLM credentials, admin passwords, database credentials, storage credentials |
+
+{{< /expandable-table >}}
 
 On `mxplatform`, keep `useStoragePlanwithIRSA` set to `false` when the secret store is enabled. See [Using a Secret Store for the Platform App](#disable-provisioners).
 
@@ -1023,11 +1031,15 @@ Changing a constant or a runtime setting in the vault is picked up by the CSI dr
 
 Auto-generated credentials are used for internal component communication.
 
+{{< expandable-table >}}
+
 | Component | Credential | Generated |
 | --- | --- | --- |
 | `mx-privatecloud` | Internal API passwords | Random 16-char |
 | `mxplatform-kube-agent` | Build password | Random 20-char |
 | `svix-server` | JWT secret | Random 64-char |
+
+{{< /expandable-table >}}
 
 This method is upgrade-safe. Existing credentials are preserved through lookup.
 
@@ -1230,6 +1242,8 @@ mx-privatecloud:
 
 For `mx-privatecloud-license-manager` and `mx-privatecloud`, workload identity and the SecretProviderClass are two ways to supply database credentials. Use one of them for a component's database. For the Private Mendix Platform app, the secret store can be used with a plan and can still use a workload identity. A plan still provisions that resource. See [Storage Plans and the Secret Store for Mxplatform](#storage-plan-or-secret-store).
 
+{{< expandable-table >}}
+
 | Feature | Workload Identity (IAM Authentication) | Secret Provider Class |
 | --- | --- | --- |
 | Purpose | Passwordless database connection at runtime | Inject credentials from a vault |
@@ -1237,6 +1251,8 @@ For `mx-privatecloud-license-manager` and `mx-privatecloud`, workload identity a
 | Configuration | `awsIRSA.enable: true` or `azureWorkloadIdentity.enable: true`, and an empty password | `secretProviderclass.enable: true` |
 | Works with | AWS RDS IAM authentication or Azure Database Managed Identity authentication | AWS Secrets Manager, Azure Key Vault, HashiCorp Vault |
 | Credential type | Temporary cloud tokens, rotated by the cloud provider | The values stored in the vault |
+
+{{< /expandable-table >}}
 
 ### Use Case 2: Mxplatform Database and Storage Authentication
 
@@ -1352,6 +1368,8 @@ The Mendix Operator creates the ServiceAccount with the `azure.workload.identity
 
 A storage plan with workload identity and the secret store can be used for the same platform app, with one limit. Do not set `useStoragePlanwithIRSA` to `true` together with the secret store. Both need to own the ServiceAccount. A database plan or a storage plan can still be set while the secret store is enabled. The operator provisions that resource, and the chart creates the ServiceAccount.
 
+{{< expandable-table >}}
+
 | | Storage plan with workload identity | Secret store |
 | --- | --- | --- |
 | Who creates the database, file container, and app identity | Mendix Operator, during deployment | You, when the plan is unset. The operator, when the plan is set |
@@ -1361,6 +1379,8 @@ A storage plan with workload identity and the secret store can be used for the s
 | MxAdmin password and PCLM credentials | In the values file, unless you add them some other way | In the vault (`mx-admin-password`, `pclm-admin-username`, `pclm-admin-password`) |
 | Extra roles, such as Storage Blob Delegator for MDA files | Assigned after the operator has created the identity | Assigned before installation, on the identity you created |
 | App constants | On the MendixApp | Any `mx-const-<Module.Constant>` object in the secret store. See [Overriding App Constants](#override-constants) |
+
+{{< /expandable-table >}}
 
 Use a storage plan when you want the operator to create the database, the file container, and the identity while the app is deployed, and you can assign any further roles after that identity exists.
 

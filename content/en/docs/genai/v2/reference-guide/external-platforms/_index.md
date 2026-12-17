@@ -5,8 +5,6 @@ description: "Agents Kit 2: Reference documentation for connectors that integrat
 no_list: false
 aliases:
     - /agents/reference-guide/connectors/
-    - /appstore/modules/genai/reference-guide/external-connectors/
-    - /appstore/modules/genai/reference-guide/connectors/
 ---
 
 ## Introduction

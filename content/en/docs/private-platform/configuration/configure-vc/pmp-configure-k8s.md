@@ -480,12 +480,16 @@ The build image trusts public CAs only and ignores `CACertificates` and the Oper
 5. In **Build Utility**, set **Build Pipeline Image** to the new image and **Skip SSL Verification** to off.
 6. Run a build. The Git step must clone without a certificate error.
 
+{{< expandable-table >}}
+
 | Build Log | Cause |
 | --- | --- |
 | *Could not resolve host* | DNS |
 | *unable to get local issuer certificate* | The image does not trust the CA, or the old image is still selected |
 | *certificate is valid for ..., not ...* | The server certificate has no SAN for the host name |
 | *Authentication failed* | Build image older than 0.11.1, or an invalid PAT |
+
+{{< /expandable-table >}}
 
 ## Architecture of the CI/CD Pipeline
 

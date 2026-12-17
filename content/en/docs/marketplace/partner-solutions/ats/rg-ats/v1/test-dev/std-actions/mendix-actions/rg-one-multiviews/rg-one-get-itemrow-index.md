@@ -19,12 +19,20 @@ You have to provide an Item/Row as WebElement. To get the DataGrid row or Templa
 
 ## Input Parameters
 
-Name | Datatype | Required| Description
---- | --- | --- | ---
-Item/Row | WebElement |yes| The DataGrid row or TemplateGrid/ListView Item
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Item/Row | WebElement | yes | The DataGrid row or TemplateGrid/ListView Item |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
---- | --- | ---
-Index | Integer | The index of the supplied Row/Item. Starts with 0 for the first Row/Item.
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Index | Integer | The index of the supplied Row/Item. Starts with 0 for the first Row/Item. |
+
+{{< /expandable-table >}}

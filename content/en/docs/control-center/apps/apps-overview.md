@@ -66,7 +66,7 @@ Clicking an app name in a tab or the search results opens its details page, whic
 * **App Info** – Shows the **Description** and **App ID**, also found in your app's [Settings](/developerportal/general-settings/).
 * **Members** – Lists the team members in the project development team.    
     You can directly deactivate a team member from the project by clicking their name and selecting **Deactivate Member**.    
-    For other member management options, click **Manage Members**, which will open the [Team](/developerportal/general/team/#managing) page of the project.    
+    For other member management options, click **Manage Members**, which will open the [Access Management](/developerportal/access-management/) page of the project.    
     {{% alert color="info" %}}Mendix Admins cannot add or remove themselves from a project.{{% /alert %}}
 * **Environments** – Lists all Mendix Cloud environments. For the free Mendix Cloud environment, you can delete the environment on this tab. Once the free environment is deleted, all data will be removed. However, the app team members can still access the associated app repository in the Mendix Portal.
 
@@ -83,6 +83,8 @@ This section details common functionalities for managing apps, including filteri
 ### Fields Glossary {#fields-glossary}
 
 This glossary describes all the fields that appear across all the tables in the **Mendix Cloud**, **Private Cloud**, **Mendix Free Cloud**, **Other Apps**, and **Deactivated Apps** tabs.
+
+{{< expandable-table >}}
 
 | **Field**               | **Description**                                                                                                                                                                      | **Appears In**                                  |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
@@ -114,6 +116,8 @@ This glossary describes all the fields that appear across all the tables in the 
 | **Storage Name**        | Name of the storage                                                                                                                                                         |  Private Cloud                          |
 | **Technical Contact**   | Technical contact of the app. To edit, click **Edit** ({{<icon name="pencil">}}) next to the current Technical Contact’s name                                                    |  Mendix Cloud, Mendix Free Cloud, Private Cloud (Connected) |
 
+{{< /expandable-table >}}
+
 ### Filtering Apps in a Table {#filter-apps}
 
 On each tab with a table of apps, you can find filters on the top, which allows you to view apps based on different criteria.
@@ -138,6 +142,8 @@ You can delete or deactivate a single free app, or deactivate (or activate) mult
 
 The consequences of deactivating and deleting a free app are as follows:
 
+{{< expandable-table >}}
+
 |                                                             | Deactivating an App                                          | Deleting an App                                              |
 | ----------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | App code repository stays persistent                        | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} |
@@ -145,6 +151,8 @@ The consequences of deactivating and deleting a free app are as follows:
 | App stays persistent                                        | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} |
 | App team members can access the app in [Projects](https://projects.home.mendix.com/) | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="remove-circle-filled" color="red" >}} |
 | Cloud environment stays persistent                          | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="remove-circle-filled" color="red" >}} |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Deleting and deactivating apps is only supported in free apps. It is currently not supported for licensed apps or apps that are not running on Mendix Cloud.

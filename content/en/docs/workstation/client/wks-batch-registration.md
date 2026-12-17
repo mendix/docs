@@ -35,11 +35,7 @@ If you are developing or testing Workstation configurations, you can register a 
 
 9. In Workstation Management, in the **Computer Registration** dialog, click **Done**.
 
-    {{< figure src="/attachments/workstation/wks-install9.png" class="no-border" >}}
-
 The **Stations** page now shows your station's status as **Computer Registered**.
-
-    {{< figure src="/attachments/workstation/wks-install10.png" class="no-border" >}}
 
 ## Bulk-Registering Workstation Clients
 

@@ -153,6 +153,8 @@ To stop the server, run the following command in the same folder:
 kill "$(cat mendix-mcp.pid)"
 ```
 
+If the agent started an app through the server, the app also keeps running when you close the shell, and it stops when you stop the server with `kill`.
+
 On Windows, start the server in PowerShell with the following commands:
 
 ```powershell
@@ -160,7 +162,7 @@ $server = Start-Process -PassThru -WindowStyle Hidden mendix -ArgumentList 'mcp'
 $server.Id
 ```
 
-To stop the server, run `Stop-Process -Id <pid>` with the process ID that the second command shows.
+To stop the server, run `Stop-Process -Id <pid>` with the process ID that the second command shows. If the agent started an app, ask the agent to stop the app first, because this command ends the server without a cleanup.
 
 ## Other MCP Servers for Mendix {#other-mcp-servers}
 

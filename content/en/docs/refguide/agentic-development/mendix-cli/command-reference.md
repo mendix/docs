@@ -120,6 +120,20 @@ For example, the following command reports errors and warnings, and writes a SAR
 mendix app check path/to/App.mpr -w --sarif findings.sarif
 ```
 
+## Running Several Apps at the Same Time {#several-apps}
+
+To test the integration between apps, such as an app that calls a REST service of another app, run each app in its own terminal:
+
+1. Give each app a run configuration with its own runtime port and admin port. The default ports are 8080 and 8090, and Mendix CLI does not start an app when one of its ports is in use.
+2. In the app that calls the service, set the location of the service to the runtime port of the other app, for example with a constant in the run configuration.
+3. In a separate terminal for each app, run `mendix app run <project> --configuration <name>`. Start the app that offers the service first.
+
+To stop an app, press <kbd>Ctrl</kbd> + <kbd>C</kbd> in its terminal.
+
+{{% alert color="info" %}}
+Through one MCP server, an agent can open and change several apps, but it usually runs one app at a time. To run several apps, start them from the command line.
+{{% /alert %}}
+
 ## Common Options {#options}
 
 The following options are available for commands that open a project. Not every command takes every option. To see the options of a command, run `mendix <group> <command> --help`.

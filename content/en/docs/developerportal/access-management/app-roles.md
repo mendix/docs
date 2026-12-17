@@ -1,6 +1,6 @@
 ---
 title: "App Roles"
-url: /developerportal/general/app-roles/
+url: /developerportal/access-management/app-roles/
 description: "Describes the app team and App/Technical Contact roles and permissions within Mendix Platform."
 aliases:
     - /developerportal/settings/technical-contact.html
@@ -12,12 +12,13 @@ aliases:
     - /developerportal/general/technical-contact
     - /developerportal/company-app-roles
     - /developerportal/company-app-roles/technical-contact
+    - /developerportal/general/app-roles/
 #To update these screenshots, you can log in with credentials detailed in How to Update Screenshots Using Team Apps.
 ---
 
 ## Introduction
 
-The roles defined in **Projects** for an [app](/developerportal/#my-projects) and [team](/developerportal/general/team/) are described below.
+The roles defined in **Projects** for an app and a team are described below.
 
 ## Team Member
 

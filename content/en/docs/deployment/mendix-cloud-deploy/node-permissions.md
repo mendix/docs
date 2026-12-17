@@ -10,9 +10,9 @@ description: "The permission settings for your node."
 
 Fine-grained access management for your Mendix Cloud environments is handled in the **Permissions** tab of your app's [Environments](/developerportal/deploy/environments/) page.
 
-On this tab, the [Technical Contact](/developerportal/general/app-roles/#technical-contact) and any team members with **Manage Permissions** enabled can manage various permissions to the environments for each team member.
+On this tab, the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) and any team members with **Manage Permissions** enabled can manage various permissions to the environments for each team member.
 
-Team members who have a role with **Cloud Access** can view the permissions. For more information, see [App Roles](/developerportal/general/app-roles/).
+Team members who have a role with **Cloud Access** can view the permissions. For more information, see [App Roles](/developerportal/access-management/app-roles/).
 
 ## Viewing Your Nodes{#nodes}
 
@@ -41,7 +41,7 @@ Permissions are set independently for each environment. To choose the environmen
 Team members with a user role that includes **Cloud Access** can view the permissions.
 
 {{% alert color="info" %}}
-Team members with a user role that includes **Cloud Access** are listed in the **Permissions** tab. This tab also shows deactivated users who have been given these permissions, even though these users no longer have access to your project.<br><br>You can change user roles for team members in [Team](/developerportal/general/team/).
+Team members with a user role that includes **Cloud Access** are listed in the **Permissions** tab. This tab also shows deactivated users who have been given these permissions, even though these users no longer have access to your project.<br><br>You can change user roles for team members in [Access Management](/developerportal/access-management/).
 {{% /alert %}}
 
 ### Accessing Node Permissions
@@ -109,7 +109,7 @@ A cloud node has a single Technical Contact. The Technical Contact manages the c
 
 The Technical Contact can give the Technical Contact role to another team member. To transfer the role from yourself to another user, click **Change to Technical Contact** under the other user's name. Note that only one user at a time can be the Technical Contact.
 
-For full details on this role, see the [Technical Contact](/developerportal/general/app-roles/#technical-contact) section of *App Roles*.
+For full details on this role, see the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) section of *App Roles*.
 
 {{% alert color="info" %}}
 Mendix Admins can also give the Technical Contact role to another team member using the Deploy API v4. For more information, see [Deploy API – Version 4](/apidocs-mxsdk/apidocs/deploy-api-4/).

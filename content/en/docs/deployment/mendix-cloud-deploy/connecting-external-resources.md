@@ -23,7 +23,7 @@ This page describes how Technical Contacts can request and manage connections to
 
 Before requesting a connection, the following conditions must be met:
 
-* You are the [Technical Contact](/developerportal/general/app-roles/#technical-contact) for the Mendix application.
+* You are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) for the Mendix application.
 * A Mendix Admin has created and configured the necessary private network in the [Control Center](/control-center/configure-private-connectivity/). This includes installing agents and [exposing the specific external resource](/control-center/configure-private-connectivity/#private-connectivity-resources-expose) you want to access.
 
 ## Connections {#connections}

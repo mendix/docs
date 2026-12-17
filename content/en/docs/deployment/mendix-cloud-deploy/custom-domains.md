@@ -130,5 +130,5 @@ A server can only negotiate a `TLS_ECDHE_ECDSA_*` or `TLS_ECDHE_RSA_*` cipher su
 * [Environments](/developerportal/deploy/environments/)
 * [Mendix Cloud: Deploy](/developerportal/deploy/mendix-cloud-deploy/)
 * [Licensing Mendix Cloud Apps](/developerportal/deploy/licensing-apps/)
-* [App Roles](/developerportal/general/app-roles/)
+* [App Roles](/developerportal/access-management/app-roles/)
 * [Control Center](/control-center/)

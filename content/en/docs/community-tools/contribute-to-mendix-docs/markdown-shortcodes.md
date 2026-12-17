@@ -404,7 +404,7 @@ To add a cross-reference to a specific section of a document, add a custom ancho
 
 To link to that anchor if it is on the same page, just include the anchor as the URL path in parentheses, like this: [Internal Links](#internal-links)
 
-Or, if it is on a different page, include the anchor at the end of the relative URL: The service that you want to enable must have been enabled for the app by its [Technical Contact](/developerportal/general/app-roles/#technical-contact). For more information, see [Services](/developerportal/deploy/environments/#services).
+Or, if it is on a different page, include the anchor at the end of the relative URL: The service that you want to enable must have been enabled for the app by its [Technical Contact](/developerportal/access-management/app-roles/#technical-contact). For more information, see [Services](/developerportal/deploy/environments/#services).
 
 #### External Links
 

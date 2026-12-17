@@ -5,6 +5,13 @@ weight: 90
 description: "Native Template 17"
 ---
 
+## 17.4.4
+
+**Release date: Dec 17, 2026**
+
+- We fixed an issue on iOS where text inputs were not moved above the on-screen keyboard, so the keyboard could cover the input being edited.
+- We fixed an issue on Android where building the app module directly (for example `./gradlew :app:assembleAppstoreRelease`) failed at the CMake configure step for most native libraries. We removed `org.gradle.configureondemand=true` from `android/gradle.properties`.
+
 ## 17.4.3
 
 **Release date: Dec 9, 2026**

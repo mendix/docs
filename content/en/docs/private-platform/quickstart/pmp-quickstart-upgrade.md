@@ -70,11 +70,7 @@ Private Mendix Platform does not support direct upgrades from versions older tha
 Avoid using commands like `helmfile sync` to force updates. Never make any manual changes directly in your Mendix app CR. All changes must always be applied and managed strictly through Helmfile values.
 {{% /alert %}}
 
-1. If you are upgrading from version 1.24 LTS to 2.8 LTS, make a backup of the Private Mendix Platform database by using the following command. The backup is required if you need to [roll back the upgrade](#rollback).
-
-{{% alert color="info" %}}
-Private Mendix Platform does not support direct upgrades from versions older than 1.24 LTS. To upgrade from a version older than 1.24 LTS, upgrade first to version 1.24, and then upgrade to version 2.8 LTS by following the instructions below.
-{{% /alert %}}
+1. If you are upgrading, make a backup of the Private Mendix Platform database by using the following command. The backup is required if you need to [roll back the upgrade](#rollback).
 
     ```tex
     pg_dump -h <DB host> -U <DB mster username> -d <database name like mendix_mxplatform_database_xxxxxxx_xxxx_xxxx_xxxx_xxxxxxxxxx> -Fc  -f <local path like /tmp/pmp_db_backup.dump>

@@ -43,6 +43,7 @@ The Advanced Audit Trail solution distinguishes itself from the [Audit Trail](/a
 
 * Snapshot creation uses event handlers. Because the Mendix Runtime does not run event handlers on autocommit, autocommitted changes to tracked entities are not captured. Snapshots are created only for objects that are explicitly committed by the user or through application logic.
 * On Mendix Cloud XS [resource packs](/developerportal/deploy/mendix-cloud-deploy/#resource-pack), the app may run out of memory if too many `ScheduledEventInformation` objects are created.
+* Starting from Studio Pro version 10.20.0, the system fields `changedBy` and `changedData`, which can be enabled for entities, are updated after a commit instead of instantly. Because Advanced Audit Trail records the values just before the commit is executed, the recorded values reflect the state from before the update.
 
 ### Prerequisites
 

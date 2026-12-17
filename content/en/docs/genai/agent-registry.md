@@ -140,9 +140,9 @@ You can nominate yourself.
 
 After the nomination, the nominee receives a notification and a task on the **My Tasks** page. To claim the asset, the nominee performs the following steps:
 
-1. Open the asset and click **Review and Approve**.
-2. Write the **Business Context**, which explains what the asset is used for.
-3. Approve the asset.
+1. Click **Approve** on the asset and open it.
+2. Write the **Business context**, which explains what the asset is used for.
+3. **Approve** the asset.
 
 The asset now has the status **Assigned**, and the Technical Owner is notified.
 
@@ -164,9 +164,9 @@ Every user in your company can find the Agent Registry item in the platform navi
 
 The **Overview** shows the non-archived assets of your company as cards. You can refine the list using the following options:
 
-* **Type** – Show agents, MCP servers, or both.
-* **Assigned to me** – Show only the assets that you own.
-* **Search** – Search by free text.
+* Type – Show agents, MCP servers, or both.
+* Assigned to me – Show only the assets that you own.
+* Search – Search by free text.
 
 The **Archived** tab shows the assets that have been archived.
 

@@ -63,7 +63,7 @@ Mendix recommends design-time model adaptation over building Mendix in Mendix.
 
 For design-time adaptations, Mendix recommends referencing [How to Set Up a Solution](/appstore/creating-content/sol-set-up/) and [How to Upgrade a Solution](/appstore/creating-content/sol-upgrade/). These provide details on creating a dedicated app and Git repository for each customer, including for the partner that implements the solution on behalf of the customer. This allows for the following:
 
-* Full control over who can access the individual customer’s model instance via [app roles](/developerportal/general/app-roles/) 
+* Full control over who can access the individual customer’s model instance via [app roles](/developerportal/access-management/app-roles/) 
 * Preventing access to [IP-protected](/appstore/creating-content/sol-ip-protection/) content and the development of the original solution template
 * Using all [Mendix Portal collaboration features](/developerportal/general/)
 * Data isolation per customer tenant by having dedicated environments (at least acceptance and production)

@@ -5,7 +5,6 @@ weight: 90
 description: "Agents Kit 2: Learn how to create agents programmatically using microflows and GenAI Commons building blocks for maximum control and debugging capabilities."
 aliases:
     - /agents/how-to/create-agent-programmatically/
-    - /appstore/modules/genai/how-to/create-agent-programmatically/
 ---
 
 ## Introduction
@@ -14,10 +13,10 @@ This approach uses microflows and GenAI Commons building blocks to define agents
 
 ## Prerequisites
 
-Before you begin, ensure that you have met the following prerequisites:
+Before starting this how-to, complete the following:
 
 * Complete [Set Up Your App for Agent Creation](/agents/agents-kit-2/how-to/creating-agents/shared-setup/) to configure your application, knowledge base, domain model, UI, and function microflows
-* Configure text generation and knowledge base keys (for details, see [Configuration](/agents/agents-kit-2/reference-guide/agent-commons/#configuration) in the *Agent Commons* documentation).
+* Configure text generation and knowledge base keys (for details, see [Configuration](/agents/agents-kit-2/reference-guide/agent-commons/#configuration) in the *Agent Commons* documentation)
 
 ## Creating Your Agent
 
@@ -31,7 +30,7 @@ Create an agent that can be sent to the LLM. The [Agent Commons](/agents/agents-
 
 4. Click **Save** to create the agent.
 
-5. On the agent's details page, in the [System Prompt](/agents/prompt-engineering/#system-prompt) field, add instructions on how the model can generate a response and what process to follow. This is an example of the prompt that can be used:
+5. On the agent's details page, in the [System Prompt](/agents/glossary/#system-prompt) field, add instructions on how the model can generate a response and what process to follow. This is an example of the prompt that can be used:
 
     ```txt
     You are a helpful assistant supporting the IT department with employee requests, such as support tickets, license requests (for example, Miro) or hardware requests (for example, computers). Use the knowledge base and historical support tickets as a database to find a solution, without disclosing any sensitive details or data from previous tickets. Base your responses solely on the results of executed tools. Never generate information on your own. The user expects clear, concise, and direct answers from you.
@@ -49,7 +48,7 @@ Create an agent that can be sent to the LLM. The [Agent Commons](/agents/agents-
     If the retrieved results are not helpful to answer the request, inform the user in a user-friendly way.
     ```
     
-6. Add the `{{UserInput}}` prompt to the [User Prompt](/agents/prompt-engineering/#user-prompt) field. The user prompt typically reflects what the end-user writes, although it can be prefilled with your own instructions. In this example, the prompt consists only of a placeholder variable for the actual input of the user.
+6. Add the `{{UserInput}}` prompt to the [User Prompt](/agents/glossary/#user-prompt) field. The user prompt typically reflects what the end-user writes, although it can be prefilled with your own instructions. In this example, the prompt consists only of a placeholder variable for the actual input of the user.
 
 7. Add a value in the **UserInput** variable field to test the current agent. For example, type `How can I implement an agent in my Mendix app?`. Ideally, the model will not attempt to answer requests that fall outside its scope, as it is restricted to handling IT-related issues and providing information about ticket data. However, if you ask a question that would require tools that are not yet implemented, the model might [hallucinate](/agents/glossary/#hallucination) and generate a response as if it had used those tools.
 
@@ -117,7 +116,7 @@ All components used in this document can be found in the **ExampleMicroflows** f
 
 ### Connecting Function: Get Number of Tickets by Status (without MCP Server)
 
-The first function enables the user to ask questions about the ticket dataset, for example, how many tickets are in a specific status. Since this is private data specific to your application, an LLM cannot answer such questions on its own. Instead, the model acts as an agent by calling a designated microflow within your application to retrieve the information. For more information, see [Function Calling](/agents/function-calling/).
+The first function enables the user to ask questions about the ticket dataset, for example, how many tickets are in a specific status. Since this is private data specific to your application, an LLM cannot answer such questions on its own. Instead, the model acts as an agent by calling a designated microflow within your application to retrieve the information.
 
 1. Add the `Tools: Add Function to Request` action immediately after the **Request** creation microflow:
 

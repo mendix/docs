@@ -7,8 +7,6 @@ description: "Agents Kit 2: Step-by-step how-tos for building smart apps, includ
 no_list: false
 aliases:
     - /agents/how-to/
-    - /appstore/modules/genai/using-genai/
-    - /appstore/modules/genai/how-to/
 ---
 
 ## Introduction

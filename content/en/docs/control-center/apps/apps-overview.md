@@ -66,7 +66,7 @@ Clicking an app name in a tab or the search results opens its details page, whic
 * **App Info** – Shows the **Description** and **App ID**, also found in your app's [Settings](/developerportal/general-settings/).
 * **Members** – Lists the team members in the project development team.    
     You can directly deactivate a team member from the project by clicking their name and selecting **Deactivate Member**.    
-    For other member management options, click **Manage Members**, which will open the [Team](/developerportal/general/team/#managing) page of the project.    
+    For other member management options, click **Manage Members**, which will open the [Access Management](/developerportal/access-management/) page of the project.    
     {{% alert color="info" %}}Mendix Admins cannot add or remove themselves from a project.{{% /alert %}}
 * **Environments** – Lists all Mendix Cloud environments. For the free Mendix Cloud environment, you can delete the environment on this tab. Once the free environment is deleted, all data will be removed. However, the app team members can still access the associated app repository in the Mendix Portal.
 

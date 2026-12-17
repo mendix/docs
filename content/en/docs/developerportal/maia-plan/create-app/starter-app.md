@@ -22,7 +22,7 @@ Follow these steps to have Maia create a project plan based on a starter app:
 
 1. In **Projects**, click **Create App** in the upper right corner.
 
-2. Click the **Start with Maia Spec** card. The **Start with Maia Spec** window is displayed.
+2. Click the **Start with Maia Spec** card. The **Spec & Build with Maia** window is displayed.
 
 3. In the **Project Starting Point** section, select **Use a starter app with a predefined Studio Pro version**. This opens the list of available starter apps.
 
@@ -31,7 +31,7 @@ Follow these steps to have Maia create a project plan based on a starter app:
    
    If a starter app is not compatible with the minimum Studio Pro version required to use this feature, which is 11.11.0, a label is displayed. You can hover over the app's card and click **Request Upgrade**. This takes you to the component's Marketplace page, where you can upgrade as necessary. 
 
-5. Hover over the card of the app that you want to use and click **Select**. You are taken back to the **Start with Maia Spec** window, where the selected starter app is displayed. If needed, you can remove the app from here and start over.
+5. Hover over the card of the app that you want to use and click **Select**. You are taken back to the **Spec & Build with Maia** window, where the selected starter app is displayed. If needed, you can remove the app from here and start over.
 
 6. Click **Create Scope**. This starts the project creation flow. The starter app that's used for the project is displayed in the top bar of the window, just under the project's name.
 

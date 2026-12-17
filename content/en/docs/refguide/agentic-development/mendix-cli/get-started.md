@@ -12,7 +12,7 @@ Mendix CLI is in Public Beta. For more information, see [Release Status](/releas
 
 ## Introduction
 
-This how-to takes you from installing Mendix CLI to your first session with an AI agent, in about 15 minutes. The examples use Claude Code, but other agents that support MCP servers, such as GitHub Copilot, Codex, and Cursor, work the same way.
+This how-to takes you from installing Mendix CLI to your first session with an AI agent. The examples use Claude Code, but other agents that support MCP servers, such as GitHub Copilot, Codex, and Cursor, work the same way.
 
 This how-to shows you how to do the following:
 
@@ -29,7 +29,7 @@ Before starting this how-to, make sure you have the following:
 * To build and run the app, the build tools and a Java Development Kit (JDK) of your app's Java version – for more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*
 
 {{% alert color="warning" %}}
-Work on a copy or a version control branch of your app. When the agent saves an app of an older Mendix version, Mendix CLI upgrades the app to the Mendix version it writes. After that, you can open the app only in Studio Pro of that version or above.
+Work on a copy or a version control branch of your app. Mendix CLI keeps the Mendix version of an app when the release holds an engine for it. When it does not, the first save upgrades the app to the next Mendix version it writes, and then you can open the app only in Studio Pro of that version or above.
 {{% /alert %}}
 
 ## Installing and Connecting Mendix CLI {#install}
@@ -52,7 +52,7 @@ To install Mendix CLI and connect it to your agent, follow these steps:
 4. Restart your agent.
 5. Check that the agent sees the server. In Claude Code, run `/mcp`. The list shows the `mendix` server as connected. If the agent asks you to approve the server, approve it.
 
-If the server is missing, run `mendix agents doctor`. It checks each registration and names the fix.
+If the server is missing, run `mendix agents doctor`. It checks each registration and its skill, and names the fix.
 
 ## Running Your First Session {#first-session}
 
@@ -72,7 +72,7 @@ Start your agent in the folder of your app, and send the following requests in o
 
     > Add an Address entity with Street, City, and PostalCode, associate it with Customer, and add it to the Customer_NewEdit page. Show me the errors and the difference before you save.
 
-    The agent applies each change as one transaction and reports the errors and warnings it caused, with the codes and messages of Studio Pro.
+    The agent applies each change as one transaction and reports the errors and warnings it caused, with the codes of Studio Pro.
 
 4. Save the app:
 
@@ -98,9 +98,9 @@ When your first session works, try one of the following tasks.
 
 Ask the agent to upgrade an app, and to show you the plan first:
 
-> Upgrade `./Legacy.mpr` to the Mendix version of Mendix CLI. Show me the upgrade plan and ask before you save.
+> Upgrade `./Legacy.mpr` to the latest Mendix version that Mendix CLI supports. Show me the upgrade plan and ask before you save.
 
-Before it saves the upgrade, Mendix CLI backs up the original app into the `.mendix-cache/cli/upgrade/` folder of the app. To see the plan from the command line without writing anything, run `mendix convert -p ./Legacy.mpr --dry-run`.
+Before it saves the upgrade, Mendix CLI backs up the original app into the `.mendix-cache/cli/upgrade/` folder of the app. To see the plan from the command line without writing anything, run `mendix app convert -p ./Legacy.mpr --dry-run`. To upgrade to a particular version, add `--target-version <version>`.
 
 ### Creating an App from Requirements {#create-from-requirements}
 

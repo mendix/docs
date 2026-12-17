@@ -24,8 +24,8 @@ Mendix CLI holds your app as one model in memory. It refuses changes that the Me
 
 Mendix CLI is available in the following forms:
 
-* **The `mendix` command** – Run commands in a terminal or a script. The `mendix` command accepts the command lines of the Studio Pro [mx command-line tool](/refguide/mx-command-line-tool/), so you can use it in existing scripts.
-* **An MCP server** – Connect an AI agent, such as Claude Code, GitHub Copilot, Codex, or Cursor, to your Mendix apps through the Model Context Protocol (MCP). The agent starts the server with `mendix run-mcp-server`.
+* **The `mendix` command** – Run commands in a terminal or a script. The `mendix legacy` group runs the commands of the Studio Pro [mx command-line tool](/refguide/mx-command-line-tool/) with the same output and exit codes, so you can use it in existing scripts.
+* **An MCP server** – Connect an AI agent, such as Claude Code, GitHub Copilot, Codex, or Cursor, to your Mendix apps through the Model Context Protocol (MCP). The agent starts the server with `mendix mcp serve`.
 
 ## What You Can Do with Mendix CLI {#capabilities}
 
@@ -46,11 +46,9 @@ Even so, work on a copy or a version control branch of an app you care about, an
 
 ## Supported Mendix Versions {#supported-versions}
 
-Each release of Mendix CLI holds an engine for each Mendix version it supports. Run `mendix metamodels` to see the versions your release supports.
+Each release of Mendix CLI holds an engine for each Mendix version it supports. Run `mendix --version` to see the versions your release can save, and the oldest version it can open.
 
-Mendix CLI opens apps of Mendix 9.0 and above. It runs each command in the engine of the app's version, or in the nearest newer engine.
-
-When an app is older than the engine, Mendix CLI opens it read-only. The first save upgrades the app to the engine's version. After that, you can open the app only in Studio Pro of that version or above.
+Mendix CLI opens apps of Mendix 9.0 and above. It opens an app in the engine of the app's own Mendix version when the release holds one, so the app keeps its version when you save it. If the release has no engine for the app's version, the app opens read-only in the next engine up, and the first save upgrades it to that engine's version. After an upgrade, you can open the app only in Studio Pro of that version or above.
 
 ## Limitations {#limitations}
 
@@ -58,7 +56,7 @@ Mendix CLI has the following limitations:
 
 * The checks of Mendix CLI do not yet cover everything Studio Pro checks. A clean result does not prove your app is valid. Open your app in Studio Pro to confirm.
 * Model checks do not replace tests. Test the behavior of your app in a running app against a development or test database.
-* Mendix CLI does not search or download Marketplace modules. Download the module package (*.mpk*) yourself, and import it with `mendix module-import`.
+* Mendix CLI does not search or download Marketplace modules. Download the module package (*.mpk*) yourself, and import it with `mendix legacy module-import`.
 * To build and run an app, Mendix CLI needs the Mendix build tools and a Java Development Kit (JDK). For more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*.
 
 ## Documents in This Category

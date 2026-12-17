@@ -30,7 +30,7 @@ Before starting this how-to, make sure you have the following:
 
 ## How the MCP Server Works {#how-it-works}
 
-The agent starts `mendix run-mcp-server` and talks to it over standard input and output. The server has the following tools:
+The agent starts `mendix mcp serve` and talks to it over standard input and output. The server has the following tools:
 
 * `read` – Runs a script on a temporary copy of the model. The agent uses it to explore and to try changes.
 * `apply` – Runs a script as one transaction on the model.
@@ -49,7 +49,7 @@ To register the MCP server with your AI agents, follow these steps:
     mendix agents setup
     ```
 
-    The command finds the AI agents on your machine and registers the MCP server with each. For an agent that has its own registration command, it uses that command. For other agents, it changes only the `mendix` entry in the agent's configuration file. The command prints one line per agent. Running it again changes nothing.
+    The command finds the AI agents on your machine and registers the MCP server with each. For an agent that has its own registration command, it uses that command. For other agents, it changes only the `mendix` entry in the agent's configuration file. The command prints one line per agent. It also installs a `mendix` skill in the skills folder of each agent that documents one, and a skill of your own with the name `mendix` stays. Running it again changes nothing, except that it updates the skill when the skill has changed.
 
 2. Restart each agent. For Claude Desktop, quit it fully and start it again, because closing its window is not enough.
 3. If the agent asks, approve the `mendix` server.
@@ -58,8 +58,8 @@ To work with the registrations, use the following commands:
 
 * `mendix agents list` – shows the agents Mendix CLI knows, whether each is on your machine, and what it registered
 * `mendix agents setup --agents claude,codex` – registers the server with the agents you name only
-* `mendix agents doctor` – checks that each registration runs this `mendix` and that its server answers, and names the fix if it does not
-* `mendix agents remove` – removes what `mendix agents setup` registered
+* `mendix agents doctor` – checks that each registration runs this `mendix`, that its server answers, and that its skill is current, and names the fix if it does not
+* `mendix agents remove` – removes what `mendix agents setup` registered and installed; add `--agents <names>` to remove it from the agents you name only
 
 The server is registered without an app, so one registration serves all your apps. The agent opens the app you name in your request.
 
@@ -93,23 +93,25 @@ To give the agent your team's conventions, add an `AGENTS.md` file to your app f
 Register the server by hand when `mendix agents setup` does not know your agent, or when you want to change the registration. For example, for Claude Code, run the following command:
 
 ```sh
-claude mcp add --scope user mendix -- mendix run-mcp-server
+claude mcp add --scope user mendix -- mendix mcp serve
 ```
 
 For agents that read a JSON configuration file, such as Claude Desktop and Cursor, add the following entry. Use the full path of `mendix`. Apps started from the Dock, the **Start** menu, or a desktop launcher do not always see the `PATH` of your shell. To get the full path, run `command -v mendix`, or `(Get-Command mendix).Source` in PowerShell.
 
 ```json
-{ "mcpServers": { "mendix": { "command": "/full/path/to/mendix", "args": ["run-mcp-server"] } } }
+{ "mcpServers": { "mendix": { "command": "/full/path/to/mendix", "args": ["mcp", "serve"] } } }
 ```
 
-To open one app when the server starts, add the path of the app after `run-mcp-server`.
+To open one app when the server starts, add the path of the app after `mcp serve`.
+
+To give the agent the `mendix` skill as well, run `mendix agents export-skill <folder>` with the skills folder of the agent.
 
 ## Serving the MCP Server over HTTP {#http}
 
 You can start the server yourself and connect one or more agents to it over HTTP:
 
 ```sh
-mendix run-mcp-server path/to/App.mpr --http
+mendix mcp serve path/to/App.mpr --http
 ```
 
 The server listens at `http://127.0.0.1:7337/mcp`, on your machine only. Use `--port` to choose another port.
@@ -122,18 +124,47 @@ Every request must send the header `Authorization: Bearer <token>`. The server g
 
 The server never prints the token.
 
-For example, to connect Claude Code to a running server, run the following command:
+For example, to connect Claude Code to a running server that uses the `mcp-token` file, run the following command on macOS or Linux. The command reads the token from the file, so the token does not end up in your shell history.
 
 ```sh
-claude mcp add --scope user --transport http mendix http://127.0.0.1:7337/mcp --header "Authorization: Bearer <token>"
+claude mcp add --scope user --transport http mendix http://127.0.0.1:7337/mcp --header "Authorization: Bearer $(cat ~/.local/share/mendix-cli/mcp-token)"
 ```
+
+On Windows, run the following command in PowerShell:
+
+```powershell
+claude mcp add --scope user --transport http mendix http://127.0.0.1:7337/mcp --header "Authorization: Bearer $(Get-Content -Raw "$env:LOCALAPPDATA\mendix-cli\mcp-token")"
+```
+
+If you set the token with the `MENDIX_MCP_TOKEN` environment variable, use that variable in the header instead.
+
+### Running the Server in the Background {#http-background}
+
+On macOS and Linux, the HTTP server keeps running when you close the shell that started it. To stop it later, save its process ID when you start it:
+
+```sh
+mendix mcp serve path/to/App.mpr --http > mendix-mcp.log 2>&1 &
+echo $! > mendix-mcp.pid
+```
+
+To stop the server, run the following command in the same folder:
+
+```sh
+kill "$(cat mendix-mcp.pid)"
+```
+
+On Windows, start the server in PowerShell with the following commands:
+
+```powershell
+$server = Start-Process -PassThru -WindowStyle Hidden mendix -ArgumentList 'mcp','serve','path/to/App.mpr','--http'
+$server.Id
+```
+
+To stop the server, run `Stop-Process -Id <pid>` with the process ID that the second command shows.
 
 ## Other MCP Servers for Mendix {#other-mcp-servers}
 
-Mendix offers other MCP servers that you can use together with Mendix CLI:
-
-* [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) – lets an external agent use the capabilities of Maia in Studio Pro
-* [Maia Plan as MCP Server](/developerportal/maia-plan-mcp/) – gives an agent read-only access to the scope and solution of a Maia Plan project
+You can use the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) together with Mendix CLI. It lets an external agent use the capabilities of Maia in Studio Pro.
 
 ## Read More
 

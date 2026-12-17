@@ -81,10 +81,10 @@ To install Mendix CLI, follow these steps:
     mendix --version
     ```
 
-You can also use the install script for the following tasks:
+After the installation, you can do the following tasks:
 
-* To update Mendix CLI, run the install script again.
-* To install a specific release, add `-s -- --version <version>` after `sh`, as in `sh -s -- --version 0.0.4-beta`.
+* To update Mendix CLI, run `mendix update`. To check for a newer release without installing it, run `mendix update --check`. You can also run the install script again.
+* To install a specific release, run the install script and add `-s -- --version <version>` after `sh`, as in `sh -s -- --version 0.0.4-beta`.
 * To uninstall Mendix CLI, run the script with `sh -s -- --uninstall`. Uninstalling keeps your settings in `~/.local/share/mendix-cli`.
 
 ## Installing Mendix CLI with a Script on Windows {#install-windows}
@@ -105,7 +105,7 @@ To install Mendix CLI, follow these steps:
     mendix --version
     ```
 
-To update Mendix CLI, run the install script again. To install a specific release, run the script as a script block with the `-Version` option:
+To update Mendix CLI, run `mendix update`, or run the install script again. To install a specific release, run the script as a script block with the `-Version` option:
 
 ```powershell
 & ([scriptblock]::Create((irm https://artifacts.rnd.mendix.com/mendix-cli/channels/install.ps1))) -Version 0.0.4-beta
@@ -121,22 +121,22 @@ To use Mendix CLI from an AI agent, register its MCP server with the agents on y
 mendix agents setup
 ```
 
-Then restart each agent. For more information, see [Use Mendix CLI with External AI Agents](/refguide/mendix-cli/ai-agents/).
+Then restart each agent. The command also installs a `mendix` skill for each agent that has a documented skills folder. For more information, see [Use Mendix CLI with External AI Agents](/refguide/mendix-cli/ai-agents/).
 
 ## Setting Up Build Tools {#build-tools}
 
-The `mendix create-portable-package` and `mendix run-app` commands build your app with MxBuild and run it with the Mendix Runtime. All other commands work without build tools.
+The `mendix app build`, `mendix app run`, and `mendix app test` commands build your app with MxBuild. The `run` and `test` commands also start it with the Mendix Runtime. You do not need build tools to read, check, change, or save an app.
 
 ### Installing a JDK {#jdk}
 
-Install a JDK of your app's Java version. To see the Java version of your app, run `mendix show-java-version <project>`. Mendix CLI does not download Java, and it does not use the JDK that comes with Studio Pro. For example, you can install Java 21 or 25 from [Eclipse Temurin](https://adoptium.net/temurin/releases/).
+Install a JDK of your app's Java version. To see the Java version of your app, run `mendix legacy show-java-version <project>`. Mendix CLI does not download Java, and it does not use the JDK that comes with Studio Pro. Apps of Mendix 11.16 and above can run on Java 21 or 25, and older apps need Java 21. You can install them from [Eclipse Temurin](https://adoptium.net/temurin/releases/).
 
 ### Getting MxBuild and the Mendix Runtime {#mxbuild}
 
-Mendix CLI uses the build tools of the Mendix version it writes. You can get them in the following ways:
+Mendix CLI uses the build tools of the Mendix version of your app. You can get them in the following ways:
 
-* **Download them** – On Linux and Windows, run `mendix toolchain download`. This downloads MxBuild and the Mendix Runtime (about 850 MB) from the Mendix content delivery network (CDN), checks the download, and saves it for later builds. To download another version, add the version, as in `mendix toolchain download 11.17.0`.
-* **Use an installed Studio Pro** – On macOS and Windows, install Studio Pro of the version Mendix CLI writes. The first build finds and saves it. After you install another Studio Pro, run `mendix toolchain find` to search again.
+* **Download them** – On Linux and Windows, run `mendix toolchain download <version>` with your app's Mendix version, as in `mendix toolchain download 11.16`. This downloads MxBuild and the Mendix Runtime (about 850 MB) from the Mendix content delivery network (CDN), checks the download, and saves it for later builds. Without a version, the command downloads the build tools of the latest Mendix version that your release supports.
+* **Use an installed Studio Pro** – On macOS and Windows, install Studio Pro of your app's Mendix version. The first build finds and saves it. A saved choice wins over a newer installation, so after you install another Studio Pro, run `mendix toolchain find` to search again.
 * **Name the build tools yourself** – Run `mendix toolchain set <path>` with the path of a Studio Pro installation.
 
 {{% alert color="info" %}}
@@ -160,6 +160,10 @@ Mendix CLI warns about other databases but does not block them. Use a developmen
 | `403` from `artifacts.rnd.mendix.com` | The download host does not have the release you asked for, or it blocks downloads from your country. | Open `https://artifacts.rnd.mendix.com/mendix-cli/channels/beta.json` in a browser. If it opens, check the version you passed to the script. If it also returns `403`, the host blocks your country. |
 | `mendix --version` takes minutes on Windows | Microsoft Defender scans `mendix.exe` when it starts, because the Windows binaries are not signed yet. | Move Mendix CLI to a [Dev Drive](https://learn.microsoft.com/windows/dev-drive/): Uninstall it, set the `MENDIX_HOME` environment variable to a folder on the Dev Drive, and run the install script again in a new terminal. If you do not have a Dev Drive, ask your IT department to exclude the Mendix CLI folder from scanning. |
 | A build or run reports missing build tools or Java | Mendix CLI found no build tools of the right version, or no JDK of your app's Java version. | Read the message, which names what is missing. Then follow the steps in [Setting Up Build Tools](#build-tools). |
+
+### Reporting a Problem {#report-problem}
+
+Report problems with Mendix CLI in the [Mendix CLI issue tracker](https://github.com/mendix/mendix-cli/issues) on GitHub. Include the output of `mendix --version` and the command that failed.
 
 ## Read More
 

@@ -65,9 +65,9 @@ To register them, perform the following steps:
 2. Deploy the app to a cloud node.
 3. On the **Configure Environment** tab, set the following constants:
 
-    * `AgentEditorCommon.AgentRegistry_EnableRegistration` – Set this to `true` to register the assets on app startup.
-    * `AgentEditorCommon.AgentRegistry_Endpoint` – Keep the default value. Do not change it.
-    * `AgentEditorCommon.AgentRegistry_PAT_Write` – Enter the PAT with the `mx:agent-registry:write` scope.
+    * `AgentEditorCommons.AgentRegistry_EnableRegistration` – Set this to `true` to register the assets on app startup.
+    * `AgentEditorCommons.AgentRegistry_Endpoint` – Keep the default value. Do not change it.
+    * `AgentEditorCommons.AgentRegistry_PAT_Write` – Enter the PAT with the `mx:agent-registry:write` scope.
 
 4. Start the app. The agents and published MCP services in the app are registered automatically. To verify this, check the logs generated on app startup.
 5. Open the Agent Registry. Your assets appear in the **Overview** with the status **Unassigned**.
@@ -150,7 +150,7 @@ The asset now has the status **Assigned**, and the Technical Owner is notified.
 Only the nominee can claim an asset. A Technical Owner can claim an asset only if they nominated themselves.
 {{% /alert %}}
 
-Assets without a Business Owner are flagged as needing attention, so gaps are easy to spot and close.
+An asset without a Business Owner has the status **Unassigned**, and is flagged as needing attention, so gaps are easy to spot and close. Once the Business Owner has approved it, the status changes to **Assigned**.
 
 ### Reassigning Ownership {#reassign}
 
@@ -181,8 +181,6 @@ Click an asset to open its details page. The following details are displayed:
 * **Platform**
 * **Endpoint** (only for MCP servers)
 * **Business owner** and **Business context**
-
-An asset that has not been claimed yet can be opened by its link.
 
 ### My Tasks {#my-tasks}
 

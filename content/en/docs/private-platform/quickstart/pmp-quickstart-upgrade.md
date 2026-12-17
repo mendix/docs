@@ -67,7 +67,7 @@ Private Mendix Platform does not support direct upgrades from versions older tha
 ### Upgrading Private Mendix Platform in Helmfile Mode
 
 {{% alert color="warning" %}}
-Never make any manual changes directly in your Mendix app CR. All the changes must always be applied through Helmfile values.
+Avoid using commands like `helmfile sync` to force updates. Never make any manual changes directly in your Mendix app CR. All changes must always be applied and managed strictly through Helmfile values.
 {{% /alert %}}
 
 1. If you are upgrading from version 1.24 LTS to 2.8 LTS, make a backup of the Private Mendix Platform database by using the following command. The backup is required if you need to [roll back the upgrade](#rollback).

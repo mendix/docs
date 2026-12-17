@@ -35,7 +35,7 @@ In Studio Pro 11.8 and above, open the **Maia** pane and ask your question in th
 
 For shortcut keys you can use in the chat, see the [Maia Shortcut Keys](/refguide/keyboard-shortcuts/#maia-chat-shortcuts) section in *Keyboard Shortcuts*. These shortcuts also work in Maia Chat in Studio Pro 11.7 and below.
 
-For tips on getting better responses, see the [Best Practices](/portal/maia/#best-practices) section in *Maia in Mendix Portal* or the [Text Input](/refguide/maia-make/#text-input) section of *Maia Make Capabilities*.
+For tips on getting better responses, see the [Best Practices](/portal/maia-chat/#best-practices) section in *Maia Chat* or the [Text Input](/refguide/maia-make/#text-input) section of *Maia Make Capabilities*.
 
 ## Maia Chat in Studio Pro 11.7 and Below {#maia-chat-legacy}
 

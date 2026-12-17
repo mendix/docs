@@ -30,7 +30,7 @@ To use AppDynamics and send data to AppDynamics from your Mendix app, you need t
 * The following information about AppDynamics
     * The account name and access key for your AppDynamics account
     * The hostname or IP address of your AppDynamics controller
-* A licensed Mendix app of which you are the [Technical Contact](/developerportal/general/app-roles/#technical-contact)
+* A licensed Mendix app of which you are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact)
 
 ## Connecting Your Node to AppDynamics{#connect-node}
 

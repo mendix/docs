@@ -43,6 +43,7 @@ Consistency errors only flag issues within the Mendix model. Errors in code acti
 
 * [Page Editor Consistency Errors](/refguide10/consistency-errors-pages/)
 * [Navigation Consistency Errors](/refguide10/consistency-errors-navigation/)
+* [Offline-First Consistency Errors](/refguide10/consistency-errors-offline/)
 * [Errors Pane](/refguide10/errors-pane/)
 * [Pages](/refguide10/pages/)
 * [Microflows](/refguide10/microflows/) 

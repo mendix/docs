@@ -6,7 +6,6 @@ description: "Agents Kit 2: Reference documentation for MCP modules that expose 
 no_list: false
 aliases:
     - /agents/reference-guide/mcp-modules/
-    - /appstore/modules/genai/reference-guide/mcp-modules/
 ---
 
 ## Introduction 

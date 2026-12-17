@@ -48,7 +48,9 @@ This alert is indented to match the sub-list item.
 
 ### Buttons
 
-{{% button color="info" href="https://marketplace.mendix.com/link/studiopro/" text="Go to Marketplace" title="Download Studio Pro from the Marketplace" %}}
+Use `color="accent"` for a button that follows the theme's accent colors. Use `color="accent-light"` or `color="accent-dark"` to always use the light-mode or dark-mode accent colors. Use `color="outline-accent"` for an outlined button that follows the theme.
+
+{{% button color="accent" href="https://marketplace.mendix.com/link/studiopro/" text="Go to Marketplace" title="Download Studio Pro from the Marketplace" %}}
 
 ### Code Blocks {#code-blocks}
 
@@ -404,7 +406,7 @@ To add a cross-reference to a specific section of a document, add a custom ancho
 
 To link to that anchor if it is on the same page, just include the anchor as the URL path in parentheses, like this: [Internal Links](#internal-links)
 
-Or, if it is on a different page, include the anchor at the end of the relative URL: The service that you want to enable must have been enabled for the app by its [Technical Contact](/developerportal/general/app-roles/#technical-contact). For more information, see [Services](/developerportal/deploy/environments/#services).
+Or, if it is on a different page, include the anchor at the end of the relative URL: The service that you want to enable must have been enabled for the app by its [Technical Contact](/developerportal/access-management/app-roles/#technical-contact). For more information, see [Services](/developerportal/deploy/environments/#services).
 
 #### External Links
 

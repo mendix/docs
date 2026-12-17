@@ -22,24 +22,24 @@ Visibility is the first step toward governing, securing, and monitoring agents a
 
 This document describes how to set up the Agent Registry, how to register assets, how ownership works, and what each role can do.
 
-## Prerequisites {#prerequisites}
+## Prerequisites
 
 Before you start, make sure you have the following:
 
 * Studio Pro 11.12.5 and above
-* The [Agent Editor extension](https://marketplace.mendix.com/) version 2.10.0 and above, and all its dependencies in a compatible version. To verify this, in Studio Pro, go to **Extensions** > **Agent Editor** > **Compatibility**.
+* The [Agent Editor extension](https://marketplace.mendix.com/link/component/257918) version 2.10.0 and above, and all its dependencies in a compatible version. To verify this, in Studio Pro, go to **Extensions** > **Agent Editor** > **Compatibility**.
 * Access to the Agent Registry for your company
 
     Companies without access to the registry only see a questionnaire to request access.
 
 * A personal access token (PAT) with the following scopes, which you can generate in your [Mendix developer settings](https://user-settings.mendix.com/link/developersettings):
 
-    * `mx:agent-registry:write` – Used to register assets in the Agent Registry. You need this token when you deploy to the cloud and want assets to be registered automatically.
-    * `mx:agent-registry:read` – Used to fetch the registered agents and MCP servers and display them in Studio Pro.
+  * `mx:agent-registry:write` – Used to register assets in the Agent Registry. You need this token when you deploy to the cloud and want assets to be registered automatically.
+  * `mx:agent-registry:read` – Used to fetch the registered agents and MCP servers and display them in Studio Pro.
 
-If you have not used the Agent Editor before, follow the first-time setup steps and create your first agent or published MCP service document. The **Onboarding** tab (**Extensions** > **Agent Editor** > **Onboarding**) links to relevant documentation and Academy content.
+If you are new to the [Agent Editor](/agents/agents-kit-2/reference-guide/agent-editor/), complete the first-time setup and create your first agent or published MCP service document. For links to relevant documentation and Academy content, go to **Extensions** > **Agent Editor** > **Onboarding**.
 
-## Key Concepts {#key-concepts}
+## Key Concepts
 
 | Term | Description |
 | --- | --- |
@@ -70,8 +70,8 @@ To register them, perform the following steps:
     * `AgentEditorCommon.AgentRegistry_PAT_Write` – Enter the PAT with the `mx:agent-registry:write` scope.
 
 4. Start the app. The agents and published MCP services in the app are registered automatically. To verify this, check the logs generated on app startup.
-5. Open the Agent Registry. Your assets appear in the overview with the status **Unassigned**.
-6. If your app previously registered assets that were removed from the project in the meantime, those assets now appear on the `Archived` tab.
+5. Open the Agent Registry. Your assets appear in the **Overview** with the status **Unassigned**.
+6. If your app has assets that were registered earlier but were removed from the project in the meantime, you can now find them in the **Archived** tab.
 
 The following details are captured automatically:
 
@@ -82,8 +82,8 @@ The following details are captured automatically:
 | Agent Type | Chat or Task |
 | Application | The Mendix app the asset belongs to |
 | Environment | The environment the asset was deployed to, such as Production |
-| Endpoint | The endpoint URL (only for MCP servers) |
 | Platform | Mendix |
+| Endpoint | The endpoint URL (only for MCP servers) |
 | Integration Type | MCP |
 | Technical Owner | The Technical Contact of the app |
 
@@ -95,7 +95,7 @@ You need to fill in the following details manually:
 | Business Context | The Business Owner |
 
 {{% alert color="info" %}}
-To be selected as a Business Owner, a person must have signed in to the app at least once.
+To be selected as a Business Owner, a person must have signed in to the Agent Registry app at least once.
 {{% /alert %}}
 
 ### Registering External Agents and MCP Servers {#manual}
@@ -112,22 +112,29 @@ The asset appears in the overview. If you did not nominate a Business Owner, the
 
 ## Assigning Ownership {#ownership}
 
-Agents that run without a declared owner create invisible risk. Nobody knows what they do, who to contact when something goes wrong, or whether they should still be running. Assigning ownership turns an anonymous piece of software into an accountable asset.
+Assigning ownership turns an anonymous piece of software into an accountable asset.
 
 * The **Technical Owner** makes sure the agent is built and maintained correctly.
 * The **Business Owner** makes sure the agent continues to serve a real purpose, and is responsible for the outcomes it drives.
 
+{{% alert color="info" %}}
+Assign both a Technical Owner and a Business Owner to every agent. Without owners, no one can be contacted when an agent fails, and no one decides whether it should keep running.
+{{% /alert %}}
+
 ### Technical Owner {#technical-owner}
 
-The Technical Owner is set automatically at registration. For assets registered from a Mendix app, this is the Technical Contact of the app. For manually registered assets, this is the person who registers the asset.
+The Technical Owner is the person accountable for how the agent is built and maintained. The Agent Registry sets the Technical Owner automatically at registration:
+
+* For assets registered from a Mendix app, the Technical Owner is the Technical Contact of the app.
+* For manually registered assets, the Technical Owner is the person who registers the asset.
 
 ### Business Owner {#business-owner}
 
-A Business Owner is nominated and then claims the asset. You can nominate a Business Owner in the following ways:
+The Business Owner is the person accountable for what the agent does and the outcomes it drives. Someone nominates a Business Owner, and the nominee then claims the asset. You can nominate a Business Owner in the following ways:
 
 * The Technical Owner nominates a Business Owner during registration.
-* The Technical Owner opens the asset, goes to **Business Details**, and clicks **Assign Owner** next to **Business Owner**. This is possible as long as the asset has no Business Owner and no pending nomination.
-* A Mendix Admin assigns a Business Owner to any asset of the company, using the same option or in Control Center.
+* The Technical Owner nominates a Business Owner after registration. To do so, open the asset, go to **Business details**, and click **Assign Owner** next to **Business Owner**. This option is available only while the asset has no Business Owner and no pending nomination.
+* A Mendix Admin assigns a Business Owner to any asset of the company, either with the same option or in Control Center.
 
 You can nominate yourself.
 
@@ -155,7 +162,7 @@ Every user in your company can find the Agent Registry item in the platform navi
 
 ### Overview {#overview}
 
-The overview shows the non-archived assets of your company as cards. You can refine the list using the following options:
+The **Overview** shows the non-archived assets of your company as cards. You can refine the list using the following options:
 
 * **Type** – Show agents, MCP servers, or both.
 * **Assigned to me** – Show only the assets that you own.
@@ -168,12 +175,12 @@ The **Archived** tab shows the assets that have been archived.
 Click an asset to open its details page. The following details are displayed:
 
 * **Name** and **Description**
-* **Type** and **Status**
+* **Asset type** and **Status**
 * **Location** and **Environment**
-* **Technical Contact**
+* **Technical contact**
 * **Platform**
 * **Endpoint** (only for MCP servers)
-* **Business Owner** and **Business Context**
+* **Business owner** and **Business context**
 
 An asset that has not been claimed yet can be opened by its link.
 
@@ -229,10 +236,6 @@ You can see the agents and MCP servers that are registered in your company direc
 2. Go to **Extensions** > **Agent Registry**.
 
 A side pane opens with the registered agents and MCP servers of your company. When you find the MCP server that you need, add it to your app directly, without looking up connection details.
-
-{{% alert color="info" %}}
-Only MCP servers can be added to a project from the side pane. Agents are view-only.
-{{% /alert %}}
 
 ## Limitations {#limitations}
 

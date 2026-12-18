@@ -22,7 +22,7 @@ The widget acts like a container and alters the elements inside it. In order to 
 
 ### Dragging Widgets into Accessibility Helper
 
-Since Accessibility Helper is a containment widget it will try to change the widgets inside it. Thus the user must drag the widgets they want to change into the **Content** area of Accessibility Helper.
+Since Accessibility Helper is a containment widget it will try to change the widgets inside it. Drag the widgets you want to change into the **Content** area of Accessibility Helper.
 
 ### Specifying the Target Selector
 
@@ -30,8 +30,8 @@ Since Accessibility Helper is a containment widget it will try to change the wid
 
 ### Adding New Accessibility Properties
 
-Every HTML attribute consists of a `name` and a `value`. The user can add any attribute by filling the **HTML Attributes** list and entering the name in **HTML attribute**. However, the following attribute names are not allowed since they will interfere with Mendix's core mechanism: `class`, `style`, `widgetid`, and `data-mendix-id`.
+Every HTML attribute consists of a `name` and a `value`. You can add any attribute by filling the **HTML Attributes** list and entering the name in **HTML attribute**. However, the following attribute names are not allowed since they will interfere with Mendix's core mechanism: `class`, `style`, `widgetid`, and `data-mendix-id`.
 
-After selecting a `name` for the attribute, the user can determine what kind of value the attribute will get via **Source type** (**Text** or **Expression**, default **Text**). **Text** can be used for static values in **Text value**, while **Expression** can be used for dynamic values in **Expression value**. 
+After selecting a `name` for the attribute, you can determine what kind of value the attribute will get via **Source type** (**Text** or **Expression**, default **Text**). **Text** can be used for static values in **Text value**, while **Expression** can be used for dynamic values in **Expression value**. 
 
-The user can select when this HTML attribute is set using **Condition**, a Boolean expression (default: `true`). When the condition is false, the attribute is removed from the target elements.
+You can select when this HTML attribute is set using **Condition**, a Boolean expression (default: `true`). When the condition is false, the attribute is removed from the target elements.

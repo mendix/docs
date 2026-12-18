@@ -149,11 +149,11 @@ When you commit (and push) changes to the repository, Studio Pro adds an additio
 
 To create a deployment package, Studio Pro downloads the specific revision into a temporary folder and then creates the package from there. Studio Pro checks the Mendix version of the selected revision to confirm that it is compatible with the version of Studio Pro. 
 
-Without the metadata, Studio Pro cannot find out this information.
+Without the metadata, Studio Pro cannot find out this information. For more information on the metadata and how to add it manually, see [Commit Metadata](/refguide/version-control-external-tools/#commit-metadata) in *Working with External Tools*.
 
 ##### Solution
 
-You can force Studio Pro to recreate the metadata by doing the following:
+Studio Pro cannot add metadata to an existing revision. Instead, create a new revision with metadata by doing the following:
 
 1. Checkout the revision you want to create a deployment package from in a separate directory.
 2. Open it with the correct version of Studio Pro.
@@ -161,13 +161,13 @@ You can force Studio Pro to recreate the metadata by doing the following:
 4. Do a cosmetic change (for example, move an activity in a microflow a few pixels)
 5. Commit and Push the changes from Studio Pro.
 
-This will recreate the metadata and you should now be able to create a deployment package from this new revision.
+The new revision has metadata, so you can create a deployment package from it. The original revision still has no metadata.
 
 ### Installed Git Version Does Not Meet Studio Pro's Requirement
 
 Studio Pro requires a specific minimum version of Git (for more information, see [System Requirements](/refguide/system-requirements/)). If this version is not installed on your device, Studio Pro will show a message during a start-up indicating that certain features will not be available.
 
-You can download and install a recent version of Git from [here](https://git-scm.com/downloads). 
+You can download and install a recent version of Git from the [Git downloads page](https://git-scm.com/downloads). 
 
 ### The Index Is Locked
 

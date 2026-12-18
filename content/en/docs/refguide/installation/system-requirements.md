@@ -18,7 +18,7 @@ Mendix Studio Pro has the requirements listed in the following sections.
 
 [Mendix Studio Pro](/refguide/modeling/) 11 is supported on actively serviced versions of Windows 11. We support running on Windows locally, or locally virtualized.
 
-Mendix Studio Pro 11 can run in beta mode on Apple Silicon (ARM64) Macs running macOS Sonoma 14.0 and above. Starting with Studio Pro 11.12, the native macOS version of Studio Pro supports only Apple Silicon. Intel-based (x64) Macs are no longer supported. This shift allows Mendix to focus on a single native architecture for macOS, improving performance, efficiency, and overall compatibility. For information on known limitations, see the [Known Limitations for Mac](#mac-limitations) section below.
+Mendix Studio Pro 11 can run in beta mode on Apple Silicon (ARM64) Macs running macOS Tahoe 26.0 and above. Starting with Studio Pro 11.12, the native macOS version of Studio Pro supports only Apple Silicon. Intel-based (x64) Macs are no longer supported. This shift allows Mendix to focus on a single native architecture for macOS, improving performance, efficiency, and overall compatibility. For information on known limitations, see the [Known Limitations for Mac](#mac-limitations) section below.
 
 {{% alert color="info" %}}
 While Studio Pro on Mac is in [public beta](/releasenotes/release-status/), Mendix can only verify support for the latest macOS version available. Support for earlier versions is not guaranteed and it is best to update macOS to the newest version when using Studio Pro. 
@@ -46,7 +46,8 @@ The following frameworks are required. They will be installed automatically by t
 
     {{< /expandable-table >}}
 
-* Microsoft Visual C++ 2019 Redistributable Package (x64)
+* Microsoft Visual C++ 2015-2022 Redistributable (x64) for Studio Pro MTS version 11.6 patch versions 14 and above, LTS version 11.12 patch versions 10 and above, and 11.18 and above
+    * For earlier versions of Studio Pro 11, Microsoft Visual C++ 2019 Redistributable Package (x64) is required
 * A Java Developer Kit (JDK) - if not yet installed on your machine, Mendix will install Eclipse Temurin (x64 or ARM64) - see [Java](#java) for the exact version required.
 * Gradle version 9.1 or above - if Gradle is not yet installed on your machine, Mendix will install Gradle version 9.5.1
     * For Studio Pro 11.13 and below, Gradle version 8.5 or above is required
@@ -67,6 +68,7 @@ When you are running Studio Pro on a Parallels virtual machine on an ARM64 devic
 
     {{< /expandable-table >}}
 
+* Microsoft Visual C++ Redistributable (ARM64) – installed together with the x64 version listed above
 * Microsoft Edge WebView2 Evergreen Runtime (ARM64)
 
 {{% alert color="info" %}}
@@ -100,7 +102,7 @@ Mendix Studio Pro will run on any machine which can run the [minimum requirement
 * **RAM** – recommended 16GB or more depending on the size of your app and how many instances of Studio Pro you want to have open at the same time
 * **Display Resolution** – 1080p (1920x1080)
 
-Mendix Studio Pro on Mac (Beta) runs on any Apple Silicon Mac compatible with [macOS Sonoma](https://support.apple.com/en-us/105113).
+Mendix Studio Pro on Mac (Beta) runs on any Apple Silicon Mac compatible with [macOS Tahoe](https://support.apple.com/en-us/122867).
 
 These requirements also need to be taken into account when using a virtual machine.
 

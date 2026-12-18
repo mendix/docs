@@ -39,6 +39,8 @@ There are three types of modules, and the choice of type depends on the purpose 
 
 {{% alert color="warning" %}}
 If you switch from an add-on or solution module to an app module, or from an app module to a solution or an add-on module, the module data is lost once the new version of the app is deployed. Switching from an add-on to a solution module and from a solution to an add-on module is possible without loss of data. 
+
+In Studio Pro 11.18 and above, consumers can replace an add-on or solution module with a new version that is an app module and keep the module data. For more information, see the [Replacing an Add-on or Solution Module with an App Module](/refguide/consume-add-on-modules-and-solutions/#replace-with-app-module) section in *Consuming Add-on Modules and Solutions*.
 {{% /alert %}}
 
 #### App Module {#app-module}
@@ -51,7 +53,7 @@ An app module is exported as a package file (*.mpk* ) that includes the full sou
 
 An add-on module is a standalone module that is not dependent on other modules. It is used as a separate element (for example, as a connector). 
 
-An add-on module is exported as a module file (*.mxmodule*) that only exposes the elements with the **Usable** export level. For more information on export levels, see [Configuring Add-on and Solution Modules for Publishing](/refguide/configure-add-on-and-solution-modules/). Its source cannot be inspected by the consumer of the module.
+An add-on module is exported as a module file (*.mxmodule*) that only exposes the elements whose [import visibility](/refguide/import-visibility/) is **Public**. For more information, see [Configuring Add-on and Solution Modules for Publishing](/refguide/configure-add-on-and-solution-modules/). Its source cannot be inspected by the consumer of the module.
 
 If you are creating functionality that can be exported and used by other users separately and independently of the rest of the app, you can set your module to an add-on type.
 
@@ -62,6 +64,10 @@ When the module is set as the add-on module, it gets the letter **A** as an icon
 Solution modules are only used for developing a solution and are an inseparable part of it. The set of solution modules used for the solution form the solution core. Solution modules are exported as a solution package and distributed as a solution to multiple consumers. For more information, see [Creationg Solutions](/appstore/creating-content/sol-solutions-guide/) in the *Marketplace Guide*.
 
 When the module is set as the solution module, it gets the letter **S** as an icon.
+
+{{% alert color="info" %}}
+In Studio Pro 11.18 and above, solution modules of the same solution can use each other's [private](/refguide/import-visibility/) entities, attributes, and associations.
+{{% /alert %}}
 
 ### Module Version {#module-version}
 
@@ -166,18 +172,19 @@ The legacy `package.xml` metadata file is not mentioned in `manifest.json` but i
 
 If you try to import a module package that was created with a newer version of Studio Pro than the one you are using, Studio Pro shows an error and cancels the import. Upgrade to a compatible version of Studio Pro before importing the package.
 
-### Location {#location}
+### Imported Module {#imported-module}
 
 {{% alert color="info" %}}
-This setting is available for Studio Pro 11.13 and above.
+This setting is available for Studio Pro 11.18 and above. In Studio Pro 11.13 through 11.17, it was called the **Location** setting.
 {{% /alert %}}
 
-The **Location** setting determines where the module appears in the App Explorer. You can choose one of the following options:
+The **Imported module** setting determines where the module appears in the App Explorer.
 
-* **Module list** (default) – The module appears in the regular module list at the bottom of the App Explorer
-* **Marketplace modules** – The module appears under the **Marketplace modules** node in the **App** node within the App Explorer
+If the toggle is off, the module appears in the regular module list at the bottom of the App Explorer. If the toggle is on, the module appears under the **Imported modules** node in the **App** node.
 
-Modules imported from the Marketplace are automatically set to **Marketplace modules**. You can change this setting at any time to organize your modules based on your preferences.
+{{< figure src="/attachments/refguide/modeling/app-explorer/modules/module-settings/imported-module.png" alt="" >}}
+
+Modules imported from the Marketplace are automatically set as imported modules. These modules are read-only by default. You can change this setting at any time to organize your modules based on your preferences.
 
 ## Read More
 

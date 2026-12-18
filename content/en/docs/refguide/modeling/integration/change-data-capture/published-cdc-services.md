@@ -33,9 +33,12 @@ The **Entities to track** table lists the entities whose object changes are publ
 
 Use the toolbar to manage tracked entities:
 
+* {{% icon name="arrow-square-right" %}} **Expand all** – expand all tracked entities
+* {{% icon name="arrow-square-left" %}} **Collapse all** – collapse all tracked entities
 * {{% icon name="add-filled" %}} **Add** – add an entity from the domain model
 * {{% icon name="subtract-circle" %}} **Remove** – stop tracking a selected entity
 * {{% icon name="refresh" %}} **Accept changes** – lock in the current [Revision](#revisions) numbers after reviewing modifications 
+* {{% icon name="search" %}} **Search** – search tracked entities
 
 {{< figure src="/attachments/refguide/modeling/integration/change-data-capture/published-cdc-service.png" alt="Published CDC Service document showing the Entities to track table with columns for Exposed name, Modification, Revision, and Topic" >}}
 
@@ -57,9 +60,11 @@ The **Revision** column is the schema revision of the entity's event payload. Se
 
 ### Topic
 
-The **Topic** column is the Kafka topic name for this entity, in the format `cdc.<app-name>.<ExposedName>.<revision>.{space}`, where `{space}` is replaced at runtime by the Event Broker space name. See the [Bring Your Own Kafka (BYOK)](/refguide/change-data-capture/#byok-configuration) section of *Change Data Capture* for more information.
+The **Topic** column is the Kafka topic name for this entity, in the format `cdc.<app-name>.<ExposedName>.<revision>.{space}`, where `{space}` is replaced at runtime by the Event Broker space name.
 
 The topic name changes when an entity gets a new major [revision](#revisions), because the major revision is part of the name. The topic name also changes when you change the [`EventBroker.Space`](/refguide/change-data-capture/#kafka-connection-settings) setting, because the space is part of the name. When the topic name of an entity changes, CDC creates a snapshot of that entity at startup. For the conditions, see the [Snapshot Settings](/refguide/change-data-capture/#snapshot-settings) section in *Change Data Capture*.
+
+To replace the `cdc.<app-name>` part of the topic name at runtime, see [Topic Prefix](/refguide/change-data-capture/#topic-prefix). The **Topic** column keeps showing the default name.
 
 ## Attribute and Association Selection {#attributes}
 

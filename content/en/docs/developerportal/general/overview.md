@@ -18,7 +18,7 @@ On the right side of the page, you can find the following information about your
 
 * The **Project Membership** section, which shows the following:
 
-    * **Team** – The team that the project is assigned to, with its number of projects and members. If you are a member of that team, you can click the team name to open the team in [Teams](/teams/). If the project has no team, this shows **No team has been assigned yet**. For details, refer to [Teams](/control-center/teams/) in the Control Center documentation.
+    * **Team** – The team that the project is assigned to, with its number of projects and members. If you are a member of that team, you can click the team name to open the team in [Teams](/developerportal/teams/). If the project has no team, this shows **No team has been assigned yet**. For details, refer to [Teams](/control-center/teams/) in the Control Center documentation.
     * **Project Members** – The people who have access to the project. Up to 5 people can be displayed here at a time.
     * **Technical Contact** – The Technical Contact of the app.
 * The **Details** section, which displays the company owning the project, the deployment provider, the last commit date, and the current Mendix version of the main branch line. The Mendix version is presented as a clickable link that takes you directly to the Mendix Marketplace, where you can download the corresponding Mendix version.

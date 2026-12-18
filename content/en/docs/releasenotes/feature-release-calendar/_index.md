@@ -34,7 +34,7 @@ General Availability means that a feature is available for all users. This type 
 | Agent Editor in Studio Pro<sup>1</sup> | General Availability: Mx 11.9 |
 | Agent Observability | General Availability: Mx 11.5 + Mx 10.24 |
 | Dynamic Case Management | Limited Availability: Q3 2026 |
-| Workflow Event Sub-processes | General Availability: Q3 2026 |
+| Workflow Event Sub-Processes | General Availability: Q3 2026 |
 | Workflow Easily Call and Wait for External Workflows | General Availability: Q4 2026 |
 | Workflow Ad-hoc Sub-processes | General Availability: Q1 2027 |
 | Work with a current workflow definition as default (Versioning) | General Availability: Q2 2027 |
@@ -62,7 +62,7 @@ General Availability means that a feature is available for all users. This type 
 | Maia Learn | General Availability: Mx 11.12 |
 | Maia Make (see separate table for capabilities) | General Availability: Mx 11.8 |
 | Maia Operate <ul><li>Status summary</li><li>Root cause analysis</li><li>Fix recommendations</li></ul> | Public Beta: Mx 11.17 <br/>General Availability: Mx 11.21 |
-| BYO Agent (use your own coding agent in the Studio Pro terminal) | Private Beta: Mx 11.16 <br/>General Availability: Mx 11.18 |
+| BYO Agent (use your own coding agent in the Studio Pro terminal) | Private Beta: Mx 11.16 <br/>Public Beta: Mx 11.17 <br/>General Availability: Mx 11.18 |
 
 {{< /expandable-table >}}
 

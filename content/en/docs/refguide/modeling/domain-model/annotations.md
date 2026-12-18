@@ -18,3 +18,11 @@ For example, an order entity contains two decimal attributes, **TotalPrice** and
 ### Caption
 
 The caption property contains the text of the annotation.
+
+### Import Visibility {#import-visibility}
+
+**Import visibility** defines whether the annotation is meant for use outside its module. The values are **Public** (the default) and **Private**. For more information, see [Import Visibility](/refguide/import-visibility/).
+
+{{% alert color="info" %}}
+This property is available in Studio Pro 11.18 and above.
+{{% /alert %}}

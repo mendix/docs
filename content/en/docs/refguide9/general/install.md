@@ -76,7 +76,7 @@ The prerequisites are the following:
 * Java JDK
     * For Mendix Studio Pro 9.24.34 and above - [Eclipse Temurin JDK 21 (x64)](https://github.com/adoptium/temurin21-binaries/releases)
     * For Mendix Studio Pro 9.24.33 and below – [Eclipse Temurin JDK 11 (x64)](https://github.com/adoptium/temurin11-binaries/releases)
-* [Microsoft Visual C++ 2015 and 2019 Redistributable Package](https://aka.ms/vs/16/release/vc_redist.x64.exe)
+* [Microsoft Visual C++ Redistributable for Visual Studio 2015-2022 (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) – on ARM64, this package also installs the ARM64 version
 * [Mendix Native Mobile Builder one-click Installer](https://appdev-mx-cdn.s3.amazonaws.com/native-builders/latest.exe)
 * [Git for Windows (x64)](https://git-scm.com/download/win) using the following versions:
 
@@ -116,11 +116,13 @@ It is possible to prepare the prerequisite installers beforehand, so that the Me
             * Rename *windowsdesktop-runtime-8.0.14-win-x64.exe* to *windowsdesktop-runtime-8.0-x64.exe*
         * For Studio Pro versions 9.24.42 and above, rename the Microsoft .NET Desktop Runtime 10.0.x to remove the patch version. For example, if you have downloaded .NET Desktop Runtime 10.0.7:
             * Rename *windowsdesktop-runtime-10.0.7-win-x64.exe* to *windowsdesktop-runtime-10.0-x64.exe*
-    * The Java Development Kit 11, 17 or 21 (x64) *msi* (for example, *OpenJDK17U-jdk_x64_windows_hotspot_17.0.21_9.msi*) to one of the following, depending on the Studio Pro version:
+    * The Java Development Kit 11, 17 or 21 (x64) *msi* (for example, *OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.msi*) to one of the following, depending on the Studio Pro version:
         * *adoptiumjdk_21_x64.msi* – for versions 9.24.34 and above
         * *adoptiumjdk_11_x64.msi* – for versions between 9.14.0 and 9.24.33 
         * *adoptopenjdk_11_x64.msi* – for versions 9.13.x and below
-    * The Visual C++ Redistributable for Visual Studio 2019 (x64) executable (for example, *VC_redist.x64.exe*) to *vcredist2019_x64.exe*
+    * The Visual C++ Redistributable for Visual Studio 2015-2022 (x64) executable (for example, *VC_redist.x64.exe*; on ARM64, use the same package, as it also installs the ARM64 version) to one of the following, depending on the Studio Pro version:
+        * *vcredist_x64.exe* – for versions 9.24.42 and above
+        * *vcredist2019_x64.exe* – for versions 9.24.41 and below
     * The `latest` executable to *mendix_native_mobile_builder.exe*
     * The *Git-{version}-64-bit.exe* executable to *git_for_windows_installer.exe*
     * Do not rename the Microsoft Edge WebView2 Evergreen Runtime installer *MicrosoftEdgeWebview2Setup.exe*, keep it as is

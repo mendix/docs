@@ -313,7 +313,7 @@ maia-appgen:
   enable: false
   image:
     name: "maia/maia-appgen"
-    tag: "0.39.5"
+    tag: "0.39.7"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -322,7 +322,7 @@ maia-llm-gateway:
   enable: false
   image:
     name: "maia/maia-llm-gateway"
-    tag: "0.15.6"
+    tag: "0.15.10"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"

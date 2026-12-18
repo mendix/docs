@@ -162,6 +162,7 @@ The Maia components are released with each Private Mendix Platform version. You 
 | --- | --- | --- | --- | --- |
 | 2.8.1 | 0.1.5 | 0.39.4 | 0.1.1 | 0.13.4 |
 | 2.8.2 | 0.1.6 | 0.39.5 | 0.1.3 | 0.15.6 |
+| 2.8.3 | 0.1.7 | 0.39.7 | 0.1.4 | 0.15.10 |
 
 {{< /expandable-table >}}
 

@@ -1213,7 +1213,7 @@ The way the difference is calculated depends on the database. The `YEAR` differe
 
 The `DATEFORMAT` function formats values of type Date and time as strings using a specified pattern.
 
-This function was introduced in Mendix version 11.12.0.
+This function was introduced in Mendix version 11.12.0 for use in Java actions. Support for view entities and datasets was added in Mendix version 11.18.0.
 
 #### Syntax
 
@@ -1225,7 +1225,7 @@ DATEFORMAT ( expression , pattern )
 
 `expression` is a value of type Date and time.
 
-`pattern` is a pattern used to convert `expression` to a string value. Only string literals and parameters are allowed.
+`pattern` is a pattern used to convert `expression` to a string value. In datasets and Java actions, it can be a string literal or a parameter. In view entities, it must be a string literal.
 
 #### Pattern Syntax
 
@@ -1272,7 +1272,7 @@ Let's assume that an object has an attribute `StartDate` of type Date and time w
 
 The `DATEPARSE` function parses string values to Date and time using a specified pattern.
 
-This function was introduced in Mendix version 11.10.0. It is currently supported only in Java actions.
+This function was introduced in Mendix version 11.10.0 for use in Java actions. Support for view entities and datasets was added in Mendix version 11.18.0.
 
 #### Syntax
 
@@ -1391,7 +1391,7 @@ SELECT End FROM Sales.Period WHERE DATEPART(YEAR, End) = 2025
 
 The `DATETRUNC` function truncates a `DATETIME` value to a specified datepart. The return type is `DATETIME`.
 
-This function was introduced in Mendix version 11.9.0. It is currently supported only in Java actions.
+This function was introduced in Mendix version 11.9.0 for use in Java actions. Support for view entities and datasets was added in Mendix version 11.17.0.
 
 #### Syntax
 

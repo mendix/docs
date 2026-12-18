@@ -102,7 +102,7 @@ The following table lists the general capabilities of Maia Make and the Studio P
 | Tool permissions | Maia asks for your permission before it runs tools that access external resources or make changes. | Studio Pro 11.15 | You can allow a tool once, for the current session, or always. Studio Pro remembers **Always Allow** choices across restarts. |
 | Automatic saving | Maia saves the documents it changes, so you do not need to save them manually. | Studio Pro 11.15 | |
 | Delete documents | Allows Maia to delete documents in your app. | Studio Pro 11.16 | Maia asks for your permission first. You cannot undo a deletion. |
-| UI testing | Allows Maia to test the running app in the browser. | Studio Pro 11.16 | Testing needs to be done in Edge or Chrome. |
+| UI testing | Allows Maia to test the running app in the browser. | Studio Pro 11.16 | Testing needs to be done in Edge or Chrome. Maia uses Playwright, which is included in Studio Pro. To see the browser window while Maia tests your app, select **Show the Playwright window when Maia tests the app** in [Preferences](/refguide/preferences-dialog/#ai-tab). |
 
 {{< /expandable-table >}}
 

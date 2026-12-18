@@ -28,7 +28,7 @@ A sequence flow can be rendered as one of two types:
 The flow type is purely visual. It is stored in the model, but it does not affect deployment or the running app in any way.
 
 {{% alert color="info" %}}
-Using orthogonal flows is a beta feature, available in Studio Pro 11.15 and above. To use it, you first need to enable it in the **Preferences** dialog box, as described in the [Enabling Orthogonal Flows](#enable-orthogonal) section below.
+Orthogonal flows are available in Studio Pro 11.15 and above. 
 {{% /alert %}}
 
 ### Enabling Orthogonal Flows {#enable-orthogonal}
@@ -38,6 +38,10 @@ To enable orthogonal flows, do the following:
 1. In Studio Pro, open **Edit** > [Preferences](/refguide/preferences-dialog/).
 2. Go to the **New features** tab.
 3. Under [Microflow, Nanoflow, and Rule editor](/refguide/preferences-dialog/#microflow-nanoflow-rule-editor), enable orthogonal flows.
+
+{{% alert color="info" %}}
+In Studio Pro 11.18 and above, orthogonal flows are enabled by default.
+{{% /alert %}}
 
 ### Converting Flows {#convert}
 

@@ -63,7 +63,7 @@ This section outlines the different ways Free Apps can be deleted from the Mendi
 
 ##### Manually Deleting Free Apps {#free-apps-manual-deletion}
 
-As a [Technical Contact](/developerportal/general/app-roles/#technical-contact) you can manually delete a Free App after publishing it from Studio Pro by following these steps:
+As a [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) you can manually delete a Free App after publishing it from Studio Pro by following these steps:
 
 1. From [Projects](https://projects.home.mendix.com), go to the **Environments** page of your app.
 2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) on the **Sandbox** environment.
@@ -73,7 +73,7 @@ Deleting a Free App deletes the running app, its database, files, and backups. H
 
 ##### Automatic Archiving of Free Apps {#free-apps-archival}
 
-If a Free App has been in sleep mode for three months or longer, it may be archived. For Free Apps that are going to be archived, the [Technical Contact](/developerportal/general/app-roles/#technical-contact) is informed two weeks beforehand. 
+If a Free App has been in sleep mode for three months or longer, it may be archived. For Free Apps that are going to be archived, the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) is informed two weeks beforehand. 
 
 Upon archiving, the project on the Mendix Platform and repository on the [Team Server](/developerportal/repository/team-server/) are retained and will remain active and accessible, but the running app, database, files, and backups for the Free App are deleted.
 
@@ -101,7 +101,7 @@ You can prevent this clean up by performing one of the following actions:
 
 * Make changes and commit them to the Team Server
 * [Pin your app](/developerportal/#project-tiles)
-* [Invite someone](/developerportal/general/team/#inviting) to collaborate with you on your app
+* [Invite someone](/developerportal/access-management/#inviting) to collaborate with you on your app
 
 Pinning a project that has been marked for deletion unmarks it immediately. Changes to the other criteria do not affect the mark-for-deletion immediately, but are verified before the actual deletion.
 
@@ -267,4 +267,4 @@ If you want to deploy your Mendix apps to other environments, you can add these 
 * [Deploying an App to Mendix Cloud](/developerportal/deploy/mendix-cloud-deploy/deploying-an-app/)
 * [Custom Domains](/developerportal/deploy/custom-domains/)
 * [Licensing Mendix Cloud Apps](/developerportal/deploy/licensing-apps/)
-* [App Roles](/developerportal/general/app-roles/)
+* [App Roles](/developerportal/access-management/app-roles/)

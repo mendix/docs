@@ -90,9 +90,9 @@ The top bar includes several key elements:
 {{% alert type="info" %}}
 When you launch **Studio Pro** for the first time, you’ll see the **Welcome** tab. From here, you can access:
 
-* [Maia Learn](/refguide/maia-learn/) – learning materials to help you get started
+* [Maia Learn](/refguide/maia-learn/) – learning materials to help you get started (Studio Pro 11.17 and below)
 
-* [Maia Make](/refguide/maia-make/) – a group of agentic development capabilities in Studio Pro where you can describe your app requirements and get quick answers, support, and guidance in one conversation
+* [Maia Make](/refguide/maia-make/) – a group of agentic development capabilities in Studio Pro where you can describe your app requirements and get quick answers, support, and guidance in one conversation. In Studio Pro 11.18 and above, you can type your first prompt for Maia directly on the **Welcome** page.
 
 We recommend watching the introduction videos to get familiar with the basic concepts of Mendix development before you start building your app.
 {{% /alert %}}

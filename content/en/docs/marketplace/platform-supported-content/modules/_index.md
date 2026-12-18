@@ -13,7 +13,7 @@ The modules available in the Mendix Marketplace can be added to your app to prov
 {{% alert color="info" %}}Extensions are a special type of modules that allows you to add new functionality to your development environment in Studio Pro. Extensions are part of your application, and therefore will become available to all members of your app who are developing it. Extensions come as part of [add-on modules](/refguide/consume-add-on-modules-and-solutions/). This means you can download them directly from the Marketplace.</br>Currently, extensions can only be created by Mendix Partners and are available from Studio Pro versions [10.6.3](/releasenotes/studio-pro/10.6/#1063) and above.
 {{% /alert %}}
 
-When you download these modules, they will go into the **App** > **Marketplace modules** folder.
+When you download these modules, they go into the **App** > **Imported modules** folder.
 
 {{% alert color="info" %}}
 To check an aspect of a specific Marketplace component, please visit that component's Marketplace page. In the summary details, you can see at a glance all the key aspects of a component. For example, you can see if that component is platform supported, React compatible, or requires a certain Studio Pro version. This is valuable if you are evaluating a component before bringing it into your app.

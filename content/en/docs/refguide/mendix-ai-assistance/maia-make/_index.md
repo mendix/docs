@@ -56,6 +56,9 @@ Maia Make can generate new documents, modify existing documents, and explain app
 | Export Mappings | Studio Pro 11.16 | Maia can create export mappings with a JSON structure as the source and map them automatically to new entities. Changing existing export mappings is not supported. |
 | External Database Connector | Studio Pro 11.16 | |
 | XML Schemas | Studio Pro 11.17 | |
+| Nanoflows | Studio Pro 11.18 | |
+| Rules | Studio Pro 11.18 | |
+| Consumed OData services | Studio Pro 11.18 | Maia can create, read, and update consumed OData services. It supports metadata from a metadata URL or a file. It can also create external entities based on the entities in the metadata. Consuming an OData service from the Catalog is not supported. |
 
 {{< /expandable-table >}}
 
@@ -102,7 +105,8 @@ The following table lists the general capabilities of Maia Make and the Studio P
 | Tool permissions | Maia asks for your permission before it runs tools that access external resources or make changes. | Studio Pro 11.15 | You can allow a tool once, for the current session, or always. Studio Pro remembers **Always Allow** choices across restarts. |
 | Automatic saving | Maia saves the documents it changes, so you do not need to save them manually. | Studio Pro 11.15 | |
 | Delete documents | Allows Maia to delete documents in your app. | Studio Pro 11.16 | Maia asks for your permission first. You cannot undo a deletion. |
-| UI testing | Allows Maia to test the running app in the browser. | Studio Pro 11.16 | Testing needs to be done in Edge or Chrome. |
+| UI testing | Allows Maia to test the running app in the browser. | Studio Pro 11.16 | Testing needs to be done in Edge or Chrome. Maia uses Playwright, which is included in Studio Pro. To see the browser window while Maia tests your app, select **Show the Playwright window when Maia tests the app** in [Preferences](/refguide/preferences-dialog/#ai-tab). |
+| Marketplace tools | Allows Maia to use Mendix Marketplace functionality during chat. | Studio Pro 11.18 | In Studio Pro 11.17 and below, Maia uses a preset Marketplace connection in the [Maia MCP Client](/refguide/maia-mcp/#mendix-marketplace-preset). |
 
 {{< /expandable-table >}}
 
@@ -110,16 +114,18 @@ The following table lists the general capabilities of Maia Make and the Studio P
 
 Maia Make capabilities are enabled by default. You can disable them in Studio Pro **Preferences**, via the **Maia** tab.
 
-To access the conversational interface and Maia Make capabilities, in the upper-right corner of Studio Pro, click the **Maia** pane. It appears under the **Chat** tab:
+To access the conversational interface and Maia Make capabilities, in the upper-right corner of Studio Pro, click the **Maia** pane.
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-interface.png" max-width=40% alt="Maia Make interface" >}}
 
 Alternatively, you can click **View** on the Studio Pro top bar and select **Maia** to open the interface.
 
+In Studio Pro 11.18 and above, you can also start from the **Welcome** page. Type your first prompt for Maia, attach files or a story, and turn on **Plan Mode** if needed. When you send the prompt, Maia continues the conversation in the **Maia** pane.
+
 {{% alert color="info" %}}
 In Studio Pro 11.7 and below, the **Chat** tab is only used for [Maia Chat](/refguide/maia-chat/) where you can ask questions about all aspects of Mendix.
 
-There is also the **Learn** tab under the **Maia** pane. It is a separate Maia capability that is not part of Maia Make capabilities. For more information, see [Maia Learn](/refguide/maia-learn/).
+In Studio Pro 11.17 and below, there is also the **Learn** tab under the **Maia** pane. It is a separate Maia capability that is not part of Maia Make capabilities. The **Learn** tab is not available in Studio Pro 11.18 and above. For more information, see [Maia Learn](/refguide/maia-learn/).
 {{% /alert %}}
 
 ### Maia Make Capabilities Interface Overview
@@ -132,17 +138,37 @@ Clicking **New Chat** allows you to clear the messages and start a new conversat
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/new-chat.jpg" width="250px" alt="" >}}
 
+#### Maia Usage {#maia-usage-button}
+
+{{% alert color="info" %}}
+This feature is available in Studio Pro 11.18 and above.
+{{% /alert %}}
+
+The usage button shows the percentage of Maia Units that you have used. Click it to see how many Maia Units you have used and have left, and when they reset. The button is only visible when Maia uses the Mendix-provided connection. For more information, see [Maia Usage Limits](/refguide/mendix-ai-assistance/#maia-usage).
+
+{{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/maia-usage.jpg" width="250px" alt="The Maia usage button in the chat toolbar and the open pop-up window with used and remaining Maia Units" >}}
+
 #### Settings
 
-The Settings option ({{% icon name="cog" %}}) allows you to manage your MCP Servers, agent skills, and export your Maia agent session. It also allows you to view and manage your tool permissions. You can configure permissions to **Always Allow** or allow only in the current session.
+The Settings button ({{% icon name="cog" %}}) allows you to manage your MCP Servers, agent skills, and export your Maia agent session. It also allows you to view and manage your tool permissions. You can configure permissions to **Always Allow** or allow only in the current session.
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/maia-settings.jpg" width="250px" alt="" >}}
 
-##### Configure MCP Connections (Studio Pro 11.14 and below)
+##### Configure MCP Connections 
 
-This option ({{% icon name="plug" %}}) allows you to connect external [MCP](https://modelcontextprotocol.io/introduction) servers to Maia, giving it access to third-party tools during chat. For more information on how to configure MCP connections, see [Maia MCP Client](/refguide/maia-mcp/).
+In Studio Pro 11.14 and below, the ({{% icon name="plug" %}}) button allows you to connect external [MCP](https://modelcontextprotocol.io/introduction) servers to Maia, giving it access to third-party tools during chat. 
+
+In Studio Pro 11.15 and above, the ({{% icon name="plug" %}}) button is removed and you can find the **MCP Servers** option in **Settings**. 
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/configure.jpg" width="250px" alt="" >}}
+
+For more information on how to configure MCP connections, see [Maia MCP Client](/refguide/maia-mcp/).
+
+#### Add File to Maia Chat
+
+**Add file to Maia Chat** (@ icon) allows you to add certain logic or pages to Maia as context. You can also access this option by right-clicking the documents (microflows or pages) in the **App Explorer**, where it appears in the context menu.
+
+{{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/add-files.jpg" width="250px" alt="" >}}
 
 #### Add
 
@@ -150,15 +176,21 @@ This option ({{% icon name="plug" %}}) allows you to connect external [MCP](http
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/add.jpg" width="250px" alt="" >}}
 
-#### Add File to Maia Chat
+#### Plan Mode
 
-The **Add file to Maia Chat** option (@ icon) allows you to add certain logic or pages to Maia as context. You can also access this option by right-clicking the documents (microflows or pages) in the **App Explorer**, where it appears in the context menu.
+{{% alert color="info" %}}
+This feature is available for Studio Pro 11.16 and above.
+{{% /alert %}}
 
-{{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/add-files.jpg" width="250px" alt="" >}}
+Click **Plan Mode** to enter Plan Mode manually. This tells Maia that you are planning to implement a larger feature. In Plan Mode, Maia can read your app and create an implementation plan.
+
+{{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-plan-mode/maia-plan-mode.png" width="400" alt="" >}}
+
+For more information. see [Maia Plan Mode](/refguide/maia-plan-mode/).
 
 #### Skills
 
-The **Skills** option opens the **Skills** tab of the **Maia Settings** pane and gives you a full overview of the agent skills in your app. This button only appears when you add an agent skill to your app.
+The **Skills** button opens the **Skills** tab of the **Maia Settings** pane and gives you a full overview of the agent skills in your app. This button only appears when you add an agent skill to your app.
 
 {{< figure src="/attachments/refguide/mendix-ai-assistance/maia-make/maia-make-capabilities/skills.jpg" width="250px" alt="" >}}
 
@@ -318,13 +350,13 @@ The image size is limited to 512 KB. Make sure to select a clear image to help M
 
 Keep in mind that Maia analyzes only the structure of the image. Maia does not change the theming of your app, such as the color scheme. This can cause some differences between the provided image and the generated page.
 
-### Microflows {#microflows-best-practices}
+### Microflows, Nanoflows, and Rules {#logic-best-practices}
 
-When generating microflows, consider the following additional guidelines:
+When generating microflows, nanoflows, or rules, consider the following additional guidelines:
 
 * **Be specific:** Clearly describe the desired outcome and the steps involved. For example, instead of using *Create a user*, use *Create a new user object, set its name attribute to 'John Doe', and commit it*.
-* **Use keywords:** Incorporate terms relevant to microflow activities, such as *create object*, *retrieve*, *change object*, *show message*, *loop*, or *decision*. This can help with correct microflow generation.
-* **Provide context:** If your microflow interacts with existing entities or attributes, mention them in your text input.
+* **Use keywords:** Incorporate terms relevant to activities, such as *create object*, *retrieve*, *change object*, *show message*, *loop*, or *decision*. This can help with correct generation.
+* **Provide context:** If your logic interacts with existing entities or attributes, mention them in your text input.
 
 ### Workflows {#workflows-best-practices}
 

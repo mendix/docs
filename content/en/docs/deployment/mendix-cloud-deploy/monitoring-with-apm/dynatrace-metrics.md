@@ -25,7 +25,7 @@ To use Dynatrace and send data to Dynatrace from your Mendix app, you need the f
     * The Dynatrace environment URL
     * The [Dynatrace environment ID](https://www.dynatrace.com/support/help/get-started/monitoring-environment/environment-id)
     * An access token for integrating your Dynatrace environment with your Mendix app; for details on how to obtain this, see Dynatrace's [Generate an Access Token](https://www.dynatrace.com/support/help/get-started/access-tokens#create-api-token) documentation
-* A licensed Mendix app of which you are the [Technical Contact](/developerportal/general/app-roles/#technical-contact)
+* A licensed Mendix app of which you are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact)
 
 ## Connect Node to Dynatrace {#connect-node}
 

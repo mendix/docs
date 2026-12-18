@@ -22,13 +22,39 @@ You can also use the plan to track progress and continue implementation in a new
 
 When you ask Maia to implement an entire app or a large feature that spans several documents or modules, it asks whether you want to enter Plan Mode.
 
-If you agree, Maia reads the open app, gathers the context needed for your request, and writes an implementation plan. In Plan Mode, Maia can only read the open app and write a plan document.
+If you agree, Maia reads the open app, gathers the context needed for your request, and writes an implementation plan. In Plan Mode, Maia can only read the open app and write planning documents.
 
-The plan is stored as a Markdown file in `maia/plans/<plan-name>/plan.md` in your application directory.
+### Intent, Spec, and Plan {#intent-spec-plan}
+
+{{% alert color="info" %}}
+Intent and spec documents are available in Studio Pro 11.18 and above.
+{{% /alert %}}
+
+For a clear request, Maia writes only a plan. For an unclear request, Maia first asks you questions, and then writes the following documents, one at a time:
+
+1. `intent.md` – Describes what you want and why, without a solution.
+2. `spec.md` – Describes the requirements, each with an ID, and the design decisions for one part of the intent.
+3. `plan.md` – Describes how to implement one spec.
+
+One intent can have several specs, and each spec has its own plan. If an intent and a spec already exist, Maia builds the plan from them.
+
+Each document has a status of draft, approved, or rejected. You must approve a document before Maia writes the next one. If you ask Maia to change an approved document, its status returns to draft, and Maia asks for your approval again.
+
+{{% alert color="info" %}}
+Intent and spec documents in Plan Mode are not related to [Maia Spec](/developerportal/maia-spec/) in Mendix Portal.
+{{% /alert %}}
+
+Maia stores the documents as Markdown files in the `maia/plans` folder in your application directory. By default, it uses the following layout:
+
+* `maia/plans/<plan-name>/intent.md`
+* `maia/plans/<plan-name>/<spec-name>/spec.md`
+* `maia/plans/<plan-name>/<spec-name>/plan.md`
+
+A plan without an intent or spec is stored as `maia/plans/<plan-name>/plan.md`. Maia also works with other layouts in the `maia/plans` folder, including a layout described in your [agent instructions](/refguide/maia-agent-instructions/).
 
 ## Reviewing and Implementing a Plan
 
-After creating a plan, Maia asks you to review it. To review the plan and start implementation, follow these steps:
+After creating a document, Maia asks you to review it. To review the plan and start implementation, follow these steps:
 
 1. In the **App Explorer**, expand **App** > **Maia** > **Plans** and select the plan.
 2. Review the plan and make any necessary changes, either manually or by asking Maia. Save any manual changes before proceeding.

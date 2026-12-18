@@ -9,26 +9,35 @@
 }
 
 .badge-draft {
-    background-color: $warning-9;
-  }
+    background-color: $main-orange-400;
+    color: light-dark($main-brand-white, $main-deep-blue-900);
+}
 
 .badge-beta {
-    color: $gray-900;
-    background-color: $gray-500;
+    color: $main-brand-white;
+    background-color: $main-deep-blue-650;
+}
+
+[data-bs-theme="dark"] .badge-beta {
+    color: $main-deep-blue-900;
+    background-color: $main-deep-blue-500;
 }
 
 .badge-lts {
-    background-color: $success-9;
+    background-color: light-dark($main-brand-petrol, $main-brand-light-petrol);
+    color: light-dark($main-brand-white, $main-deep-blue-900);
 }
 
 .badge-mts {
-    background-color: $info-8;
+    background-color: light-dark($data-purple-700, $data-purple-500);
+    color: light-dark($main-brand-white, $main-deep-blue-900);
+
 }
 
 .badge-deprecated {
-    background-color: $gray-100;
-    border: solid 1px $gray-500;
-    color: $gray-900;
+    background-color: $main-orange-400;
+    border: solid 1px $main-orange-400;
+    color: light-dark($main-brand-white, $main-deep-blue-900);
 }
 
 .badge-recommended {
@@ -38,7 +47,7 @@
 
 .badge-react {
     background-color: $info-1;
-    color: $info-7;
+    color: $color-link;
 }
 
 .badge-company-approved {
@@ -54,4 +63,8 @@
 
 .badge-11-12 {
     background-color: $info-8;
+}
+
+.badge-restapi {
+    background-color:light-dark($color-link, $info-8);
 }

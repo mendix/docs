@@ -46,7 +46,7 @@ Maia is available at each stage of the application lifecycle. In Studio Pro, Mai
 | Plan and design | Turns an app idea into a project scope, epics, and user stories. |  <ul><li>[Maia Spec](/developerportal/maia-spec/)</li><li>[Create Story with Maia and Refine Story with Maia](/portal/maia/#maia-capabilities-in-mendix-portal)</li> |
 | Generate the app | Generates a first version of an app from a description, an image, a PDF, or a plan. |  <ul><li>[Start with Maia](/refguide/start-with-maia/)</li><li>[Maia Make](/refguide/maia-make/)</li> |
 | Model data | Generates and changes domain models, view entities, enumerations, and OQL queries. | <ul><li>[Maia Make](/refguide/maia-make/)</li><li>[Domain Models in Maia Make](/refguide/maia-for-domain-model/)</li><li>[OQL in Maia Make](/refguide/maia-for-oql/)</li>  |
-| Create logic | Generates and changes microflows, recommends the next activity in a flow, and builds validation logic. | <ul><li>[Maia Make](/refguide/maia-make/)</li><li>[Logic Recommender](/refguide/logic-recommender/)</li><li>[Validation Assist](/refguide/validation-assist/)</li> |
+| Create logic | Generates and changes microflows, nanoflows, and rules (nanoflows and rules in Studio Pro 11.18 and above), recommends the next activity in a flow, and builds validation logic. | <ul><li>[Maia Make](/refguide/maia-make/)</li><li>[Logic Recommender](/refguide/logic-recommender/)</li><li>[Validation Assist](/refguide/validation-assist/)</li> |
 | Create UI | Generates and changes pages, navigation, menus, and theme styling. Recommends widgets in the page editor. | <ul><li>[Maia Make](/refguide/maia-make/)</li><li>[Pages in Maia Make](/refguide/maia-for-pages/)</li><li>[UI Recommender](/refguide/ui-recommender/)</li> |
 | Create workflows | Generates workflows from a process description or a BPMN image. Recommends the next workflow activity. | <ul><li>[Maia Make](/refguide/maia-make/)</li><li>[Workflows in Maia Make](/refguide/maia-for-workflows/)</li><li>[Workflow Recommender](/refguide/workflow-recommender/)</li> |
 | Integrate | Creates JSON structures and data transformers, reads public APIs, and uses tools from external MCP servers. | <ul><li>[Maia Make](/refguide/maia-make/)</li><li>[Maia Web Fetch](/refguide/maia-web-fetch/)</li><li>[Maia MCP Client](/refguide/maia-mcp/)</li> |
@@ -74,7 +74,7 @@ Mendix AI Assistance (Maia) in Studio Pro has the following capabilities.
 
 ### Starting Points
 
-* [Start with Maia](/refguide/start-with-maia/) – Start with Maia helps you start the app development process in Studio Pro. Provide a text description and an optional image or PDF, and Maia generates an app that includes a domain model, data management overview pages, test data, and a tailored homepage. 
+* [Start with Maia](/refguide/start-with-maia/) – Start with Maia helps you start the app development process in Studio Pro. Provide a text description and an optional image or PDF, and Maia generates an app that includes a domain model, data management overview pages, test data, and a tailored homepage. Start with Maia is not available in Studio Pro 11.18 and above.
 
 ### Agentic Development with Maia Make
 
@@ -110,7 +110,7 @@ For all document types that Maia Make supports, see the [Supported Document Type
 In Studio Pro 11.8 and above, [Maia Make](/refguide/maia-make/) replaces Maia Chat, the earlier chat interface in Studio Pro. You can use Maia's chat interface to ask questions and request explanations.
 
 * **[Chat with Maia](/refguide/maia-chat/)** – Ask questions about app development in Mendix using Maia's chat feature, including how to apply concepts, best practices, and development patterns. 
-* [Maia Learn](/refguide/maia-learn/) – Learn Mendix core concepts quickly to get started with Studio Pro. 
+* [Maia Learn](/refguide/maia-learn/) (in Studio Pro 11.17 and below) – Learn Mendix core concepts quickly to get started with Studio Pro.
 * [Maia Explain](/refguide/maia-explain/) – Maia Explain helps you understand existing documents, such as microflows and pages. It explains the general purpose of the document and highlights specific technical details. 
 * [Maia Plan Mode](/refguide/maia-plan-mode/) – Maia Plan Mode allows you to create detailed implementation plans for whole apps or large application features. 
 
@@ -157,6 +157,8 @@ Various Maia features are available in Private Mendix Platform. For more informa
 To ensure a reliable experience with Maia, Mendix provides two ways to manage your usage: purchasing Maia Units and configuring a custom AI provider of your choice. Every company receives 2400 free units per month and can purchase more as needed.
 
 When your free Maia Units allocation or purchased Maia Units have been consumed, you receive a notification in Studio Pro indicating that you need to take action before you can use Maia Make again. Your allocation resets at the start of each month. To increase your capacity, you can purchase additional Maia Units. For more information on purchasing Maia Units, see [Increasing Your Maia Usage Capacity](/control-center/maia-resources/#increase-maia-units). 
+
+In Studio Pro 11.18 and above, click the usage button in the Maia toolbar, you can see how many Maia Units you have used and have left, and when they reset. For more information, see [Maia Usage](/refguide/maia-make/#maia-usage-button) in *Maia Make Capabilities*. If both a company limit and a user cap are configured, the usage shows your user cap. For example, with a company limit of 100 and a user cap of 10, it shows 10 Maia Units. If only a company limit applies, it shows the company limit.
 
 If you need uninterrupted access to Maia capabilities, you can [configure a custom AI provider](/refguide/maia-make/#custom-provider) to use your own LLM provider.
 

@@ -21,8 +21,6 @@ The [Mendix Cloud GenAI connector](https://marketplace.mendix.com/link/component
 
 In the current version, Mendix supports text generation (including function/tool calling, chat with images, and chat with documents), vector embedding generation, knowledge base storage, and retrieval of knowledge base chunks.
 
-Typical use cases for generative AI are described in more detail in the [Typical LLM Use Cases](/agents/get-started/#llm-use-cases) section of the *GenAI Concepts*.
-
 ### Prerequisites
 
 To use this connector, you need configuration keys to authenticate to the Mendix Cloud GenAI services. You can generate keys in the [Mendix Cloud GenAI Portal](https://genai.home.mendix.com). Alternatively, ask someone with access to generate keys for you or add you to their team so you can generate keys yourself.

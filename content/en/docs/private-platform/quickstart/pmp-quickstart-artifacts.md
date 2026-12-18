@@ -641,7 +641,7 @@ This component provides the Maia AI AppGen service for AI-powered application ge
 | --- | --- | --- | --- |
 | `enable` | Boolean | Yes | Enables Maia AppGen deployment |
 | `image.name` | string | Yes | Image name, for example, `maia/maia-appgen` when you use `registry.mendix.com` as `global.imageRegistry.url` |
-| `image.tag` | string | Yes | Image tag of your Private Mendix Platform release, for example, `0.39.5` for 2.8.2 |
+| `image.tag` | string | Yes | Image tag of your Private Mendix Platform release, for example, `0.39.7` for 2.8.3 |
 | `image.registry` | string | No | Overrides `global.imageRegistry.url` for this component |
 | `env` | array | Yes | Must include the `MXASSIST_COPILOT_MXID3_URL` |
 | `ingress` | object | No | `enable`, `className`, `hostName`, and `certSecret` for the Maia AppGen host name |
@@ -685,7 +685,7 @@ maia-appgen:
   enable: true
   image:
     name: "maia/maia-appgen"
-    tag: "0.39.5"
+    tag: "0.39.7"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -698,7 +698,7 @@ maia-appgen:
   enable: true
   image:
     name: "maia/maia-appgen"
-    tag: "0.39.5"
+    tag: "0.39.7"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -721,7 +721,7 @@ The Maia LLM Gateway service is used for routing LLM requests to various AI mode
 | --- | --- | --- | --- |
 | `enable` | Boolean | Yes | Enables Maia LLM Gateway deployment |
 | `image.name` | string | Yes | Image name, for example, `maia/maia-llm-gateway` when you use `registry.mendix.com` as `global.imageRegistry.url` |
-| `image.tag` | string | Yes | Image tag of your Private Mendix Platform release, for example, `0.15.6` for 2.8.2 |
+| `image.tag` | string | Yes | Image tag of your Private Mendix Platform release, for example, `0.15.10` for 2.8.3 |
 | `image.registry` | string | No | Overrides `global.imageRegistry.url` for this component |
 | `env` | array | Yes | Must include `MXASSIST_COPILOT_MXID3_URL`; optional for `MXASSIST_COPILOT_MXID3_SSL_CA_CERT` |
 | `ingress` | object | No | `enable`, `className`, `hostName`, and `certSecret` for the Maia LLM Gateway host name |
@@ -781,7 +781,7 @@ maia-llm-gateway:
   enable: true
   image:
     name: "maia/maia-llm-gateway"
-    tag: "0.15.6"
+    tag: "0.15.10"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -794,7 +794,7 @@ maia-llm-gateway:
   enable: true
   image:
     name: "maia/maia-llm-gateway"
-    tag: "0.15.6"
+    tag: "0.15.10"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -812,7 +812,7 @@ maia-llm-gateway:
   enable: true
   image:
     name: "maia/maia-llm-gateway"
-    tag: "0.15.6"
+    tag: "0.15.10"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -1180,6 +1180,6 @@ mx-private-document-generation:
   namespace: "document-generation"
   image:
     registry: "registry.mendix.com"
-    name: "mendix/document-generation-service"
-    tag: "1.0.0"
+    name: "docgen/document-generation-service"
+    tag: "2.0.0"
 ```

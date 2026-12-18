@@ -63,7 +63,7 @@ Follow these steps to use a starter app:
 
 ## My Projects {#my-projects}
 
-The **My Projects** tab displays all the projects for which you are a [Team](/developerportal/general/team/) member.
+The **My Projects** tab displays all the projects for which you are a team member.
 
 You can filter the overview to display only the projects that are marked for deletion. Read more about how we mark projects for deletion in the [Deletion of Unused Projects](/developerportal/deploy/mendix-cloud-deploy/#projects-deletion) section of *Mendix Cloud*.
 

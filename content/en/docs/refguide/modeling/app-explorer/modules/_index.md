@@ -33,6 +33,28 @@ There are the following type of modules:
 * [Add-on modules](/refguide/module-settings/#add-on-module) 
 * [Solution modules](/refguide/module-settings/#solution-module)
 
+## Imported Modules {#imported-modules}
+
+{{% alert color="info" %}}
+This feature is available for Studio Pro 11.18 and above.
+{{% /alert %}}
+
+When you import a module, it is read-only (locked) by default. Studio Pro places all imported modules in the **Imported modules** section (formerly **Marketplace modules**) of the App Explorer. To make changes to a locked module, first unlock it in the [Module Settings](/refguide/module-settings/). The module then moves out of the **Imported modules** section, which shows your team that the module may contain changes.
+
+{{% alert color="info" %}}
+You may lose the publisher's support when you make changes to the module, as most publishers will not provide support once internals of the module are changed.
+{{% /alert %}}
+
+All Marketplace modules are imported modules by default. While a module is in the imported state, you can download its latest version from the Marketplace.
+
+Imported add-on modules and solution modules are not placed in the **Imported modules** section. They are displayed as before.
+
+All documents within an imported module are read-only, and a banner is displayed for them, as shown in the following figure.
+
+{{< figure src="/attachments/refguide/modeling/app-explorer/modules/read-only-banner.png" alt="" >}}
+
+You can perform version control operations on locked modules. You only need to unlock a module to make customizations in your app. You can accept customizations from other branches without unlocking the module.
+
 ## Common
 
 {{< expandable-table >}}
@@ -41,6 +63,7 @@ There are the following type of modules:
 | --- | --- | --- |
 | [Pages](/refguide/pages/) | [Data view](/refguide/data-view/), [data grid](/refguide/data-grid/), [table](/refguide/table/), [text box](/refguide/text-box/) | Forms are used to create a user interface for the end-user. They are composed of components that are called [widgets](/appstore/widgets/). |
 | [Microflows](/refguide/microflows/) | [Activities](/refguide/activities/), [sequence Flow](/refguide/sequence-flow/) | Microflows describe the logic of your app. They are composed of activities that manipulate objects and interact with the client. |
+| [Testflows](/refguide/testflows/) (beta) | [Assert](/refguide/assert/), [activities](/refguide/activities/) | Testflows test the logic of your app. You run them from the [Test Runner](/refguide/test-runner/) pane. |
 | [Enumerations](/refguide/enumerations/) |   | An enumeration is a set of predefined values (for example, in a web shop, an enumeration called MemberType could have the values Gold and Silver). |
 
 {{< /expandable-table >}}

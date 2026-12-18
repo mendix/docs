@@ -43,5 +43,5 @@ You can perform the following actions on this page:
 ## Read More
 
 * [Overview](/developerportal/general/overview/)
-* [Team](/developerportal/general/team/)
+* [Access Management](/developerportal/access-management/)
 * [Epics](/developerportal/project-management/epics/)

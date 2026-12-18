@@ -26,7 +26,7 @@ The **Roles & Permissions** page provides an overview of all centralized project
 
   {{% alert color="info" %}}
   Some roles on this page are tagged as **Inherited from project**. A Mendix Admin can review these custom project roles, keep the useful ones, and merge any duplicates.  
-  When members of your company [invite someone to a project](/developerportal/general/team/#inviting), they cannot select any role with the tag **Inherited from project**, as these roles will not be visible to them.
+  When members of your company [invite someone to a project](/developerportal/access-management/#inviting), they cannot select any role with the tag **Inherited from project**, as these roles will not be visible to them.
   {{% /alert %}} 
 
 From the overview page, you can show role details, and create, edit, or delete a role.

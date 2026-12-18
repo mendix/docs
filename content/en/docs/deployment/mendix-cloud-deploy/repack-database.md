@@ -20,7 +20,7 @@ Repack reclaims the disk space used by bloat. It uses the PostgreSQL extension `
 
 Before repacking the database, verify the following:
 
-* You are the [Technical Contact](/developerportal/general/app-roles/#technical-contact) for the app.
+* You are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) for the app.
 * The database has enough free disk space. The repack temporarily requires free database disk space approximately equal to the size of the largest table. Compare the [Largest Table Size](/developerportal/operate/metrics/#Trends-dblargesttablesize) and [Database Disk Usage](/developerportal/operate/metrics/#Trends-dbdfabs) graphs to verify this.
 
 To decide whether a repack is needed, use the [Average Database Bloat Ratio](/developerportal/operate/metrics/#Trends-dbavgbloatratio) and [Maximum Table Bloat Ratio](/developerportal/operate/metrics/#Trends-dbmaxtablebloatratio) graphs.

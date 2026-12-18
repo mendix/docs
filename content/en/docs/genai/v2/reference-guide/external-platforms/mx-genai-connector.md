@@ -6,8 +6,6 @@ description: "Agents Kit 2: Describes how to configure and use the Mendix Cloud 
 weight: 5
 aliases:
     - /agents/mx-cloud-genai/mxgenai-connector/
-    - /appstore/modules/genai/MxGenAI/
-    - /appstore/modules/genai/mx-cloud-genai/MxGenAI-connector/
 ---
 
 ## Introduction

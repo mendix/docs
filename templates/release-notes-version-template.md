@@ -19,7 +19,7 @@ description: "The release notes for {PRODUCT} {VERSION} (including all patches) 
 
 [//]: # "Button used with Studio Pro only. Remove for other products."
 
-{{% button color="info" href="{Download URL}" text="Go to Marketplace" title="Download version {Major.Minor.Patch Version Number} from Marketplace" %}}
+{{% button color="accent" href="{Download URL}" text="Go to Marketplace" title="Download version {Major.Minor.Patch Version Number} from Marketplace" %}}
 
 ### New Features
 

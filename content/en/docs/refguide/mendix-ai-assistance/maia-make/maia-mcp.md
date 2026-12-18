@@ -33,6 +33,10 @@ Preset MCP servers allow you to connect to common services without entering URLs
 
 #### Mendix Marketplace {#mendix-marketplace-preset}
 
+{{% alert color="info" %}}
+This connection is available in Studio Pro 11.17 and below. In Studio Pro 11.18 and above, Maia has built-in Marketplace tools, and the **Mendix Marketplace** card does not appear in the MCP Client panel. For more information, see [Maia Make General Capabilities](/refguide/maia-make/#general-capabilities).
+{{% /alert %}}
+
 Studio Pro adds the **Mendix Marketplace** connection automatically when you open the MCP Client panel. It authenticates using your Mendix ID, so no extra credentials are needed. Marketplace tools are disabled by default; enable the ones you need from the expanded card.
 
 Mendix manages this connection. You cannot remove it, but you can enable or disable it using the checkbox on the **Mendix Marketplace** card.

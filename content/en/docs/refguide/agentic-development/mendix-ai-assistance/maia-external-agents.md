@@ -77,13 +77,12 @@ The following example shows how you can combine the options.
 
 A team plans an app in Mendix Portal and uses an AI coding assistant to implement the stories in Studio Pro.
 
-1. Create a plan in [Maia Plan](/developerportal/maia-plan/). Review the scope, epics, and stories.
-2. In your AI coding assistant, configure the [Maia Plan MCP Server](/developerportal/maia-plan-mcp/#configure) with a personal access token that has the `mx:plan:v1:read` scope.
-3. Open the app in Studio Pro and [enable the Studio Pro MCP Server](/refguide/studio-pro-mcp-server/#enabling-the-mcp-server). Connect your AI coding assistant to it.
-4. Add an [AGENTS.md](/refguide/maia-agent-instructions/) file with your team conventions, such as naming rules and the modules that the agent must not change. Agent instructions guide the agent, but they do not enforce restrictions, so check the result in step 6.
-5. In your AI coding assistant, ask the agent to get one story from the plan and implement it in a specific module.
-6. Review the result in Studio Pro. Check the changed documents and the **Errors** pane, and run [Best Practice Recommender](/refguide/best-practice-recommender/).
-7. Test the functionality and commit the changes.
+1. Create a plan in [Maia Spec](/developerportal/maia-spec/). Review the generated scope and the specs, then connect to Jira or to the Mendix planning tool.
+2. Open the app in Studio Pro and [enable the Studio Pro MCP Server](/refguide/studio-pro-mcp-server/#enabling-the-mcp-server). Connect your AI coding assistant to it.
+3. Add an [AGENTS.md](/refguide/maia-agent-instructions/) file with your team conventions, such as naming rules and the modules that the agent must not change. Agent instructions guide the agent, but they do not enforce restrictions, so check the result in step 6.
+4. In your AI coding assistant, ask the agent to get one story from the plan and implement it in a specific module.
+5. Review the result in Studio Pro. Check the changed documents and the **Errors** pane, and run [Best Practice Recommender](/refguide/best-practice-recommender/).
+6. Test the functionality and commit the changes.
 
 Repeat steps 5 to 7 for each story. Implement one story at a time so each change stays small enough to review.
 
@@ -103,6 +102,5 @@ Keep the following points in mind when you connect external AI tools:
 
 * [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/)
 * [Maia MCP Client](/refguide/maia-mcp/)
-* [Maia Plan as MCP Server](/developerportal/maia-plan-mcp/)
 * [Introduction to Agentic Development](/refguide/introduction-to-agentic-development/)
 * [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/)

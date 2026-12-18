@@ -30,6 +30,7 @@ Errors need to be solved before your app can be deployed. A consistency error ca
 * [Pages](/refguide/consistency-errors-pages/) 
 * [Navigation](/refguide/consistency-errors-navigation/) 
 * [Microflows](/refguide/microflows/)
+* [Testflows](/refguide/testflows/) (beta)
 * [Workflows](/refguide/workflows/)
 * [Data in the Domain Model](/refguide/domain-model/)
 * [Integration](/refguide/integration/)
@@ -38,6 +39,10 @@ Errors need to be solved before your app can be deployed. A consistency error ca
 {{% alert type="info" %}}
 Consistency errors only flag issues within the Mendix model. Errors in code actions (for example, Java, JavaScript, or styling) are not included.
 {{% /alert %}} 
+
+## Testflows {#testflows}
+
+If a testflow contains an element that is not allowed, Studio Pro shows a consistency error. For more information on what a testflow can contain, see the [Testflow Elements](/refguide/testflows/#elements) section in *Testflows*.
 
 ## Read More
 

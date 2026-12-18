@@ -416,7 +416,7 @@ This is a generic term, so do not capitalize.
 
 ### Product Owner
 
-Capitalize in all instances of the [team role](/developerportal/general/app-roles/#team-roles).
+Capitalize in all instances of the [team role](/developerportal/access-management/app-roles/#team-roles).
 
 ### production, acceptance, and test environments
 
@@ -452,7 +452,7 @@ Capitalize in all instances. Use "the Team Server" or "Mendix Team Server".
 
 ### Technical Contact
 
-Capitalize in all instances of this [role](/developerportal/general/app-roles/#technical-contact).
+Capitalize in all instances of this [role](/developerportal/access-management/app-roles/#technical-contact).
 
 ### Theme Customizer
 

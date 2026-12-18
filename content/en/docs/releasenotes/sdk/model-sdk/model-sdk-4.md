@@ -4,6 +4,13 @@ url: /releasenotes/sdk/model-sdk-4/
 weight: 97
 ---
 
+## 4.119.0 {#4119}
+
+**Release date: December 11th, 2026**
+
+* We added support for Mendix [11.18.0](/releasenotes/studio-pro/11.18/).
+* We added support for Mendix Metamodel [11.18.0](/releasenotes/sdk/metamodel-11.18/).
+
 ## 4.118.0 {#4118}
 
 **Release date: November 20th, 2026**

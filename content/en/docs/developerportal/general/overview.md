@@ -16,7 +16,11 @@ At the top of the page, you can find key information about your app, such as its
 
 On the right side of the page, you can find the following information about your app:
 
-* The size of your **Team** and your team members. Up to 5 team members can be displayed here at a time.
+* The **Project Membership** section, which shows the following:
+
+    * **Team** – The team that the project is assigned to, with its number of projects and members. If you are a member of that team, you can click the team name to open the team in [Teams](/developerportal/teams/). If the project has no team, this shows **No team has been assigned yet**. For details, refer to [Teams](/control-center/teams/) in the Control Center documentation.
+    * **Project Members** – The people who have access to the project. Up to 5 people can be displayed here at a time.
+    * **Technical Contact** – The Technical Contact of the app.
 * The **Details** section, which displays the company owning the project, the deployment provider, the last commit date, and the current Mendix version of the main branch line. The Mendix version is presented as a clickable link that takes you directly to the Mendix Marketplace, where you can download the corresponding Mendix version.
 * The **Categories** section, which displays the categories assigned to the project. The assigned categories allow you to easily classify and search apps on the [Apps](/developerportal/) page.     
     If you have the **App Settings** permission, you can change the assigned categories on the [Settings](/developerportal/general-settings/) page.
@@ -24,7 +28,7 @@ On the right side of the page, you can find the following information about your
 
 Click **Invite someone to your team** ({{% icon name="add-circle" %}}) to invite new members to your team directly. 
 
-Click **View All Members** to go to the application's [Team](/developerportal/general/team/) page.
+Click **View All** in the **Project Membership** section to go to the app's [Access Management](/developerportal/access-management/) page.
 
 ## Project Management
 
@@ -42,4 +46,4 @@ This section displays a list of relevant events in your project, each logged wit
 
 ## Read More
 
-* [Team](/developerportal/general/team/)
+* [Access Management](/developerportal/access-management/)

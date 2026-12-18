@@ -32,7 +32,6 @@ When you start with Mendix, or with a new part of the platform, you need to unde
 
 Maia helps in the following ways:
 
-* [Maia Learn](/refguide/maia-learn/) – Maia Learn guides you through the Mendix core concepts, such as domain models, pages, logic, security, and integrations, directly in Studio Pro. 
 * [Maia Make](/refguide/maia-make/) – Maia Make answers questions about all aspects of Mendix development in the same chat in which you build, so you can move from a question to a change in your app in one conversation. Maia uses sources such as [Mendix Docs](https://docs.mendix.com/) and the [Mendix Community](https://community.mendix.com/link/home). In Studio Pro 11.8 and above, Maia Make replaces [Maia Chat](/refguide/maia-chat/), the earlier chat interface in Studio Pro. Maia Chat is still available in Studio Pro 11.7 and below and Mendix Portal.
 
 Below are example prompts you can use:
@@ -58,7 +57,7 @@ When the spec is clear, use Maia to generate a first version of the app. This gi
 You have the following options:
 
 * From Maia Spec – In Maia Spec, select **Build in Maia Make** to continue to work on the new app in Studio Pro with Maia Make. For more information, see [Starting the Development](/developerportal/maia-spec/start-development/).
-* [Start with Maia](/refguide/start-with-maia/) – In Studio Pro, select **Start with Maia** as your starting point. Describe your app using a text description and an optional image or PDF. Maia uses this input to generate a domain model, data management overview pages, test data, and a homepage. 
+* [Start with Maia](/refguide/start-with-maia/) – In Studio Pro, select **Start with Maia** as your starting point. Describe your app using a text description and an optional image or PDF. Maia uses this input to generate a domain model, data management overview pages, test data, and a homepage. This starting point is not available in Studio Pro 11.18 and above. Instead, create a new app and use the **Maia** pane.
 * Maia Make – In an existing app, describe a new module or feature in the **Maia** pane. Maia then generates the necessary documents. 
 
 Review the generated app in the same way as any other change. For more information, see the [Review Every Change](/refguide/agentic-development/#working-practices) section of *Agentic and Model-Driven Development*.
@@ -83,7 +82,7 @@ Logic defines how your app behaves. In Mendix, you model logic with microflows, 
 
 Maia helps in the following ways:
 
-* Maia Make – Maia Make generates and changes microflows from a description. In Studio Pro 11.10 and above, it can also generate JavaScript actions. For the current scope per document type, see the [Supported Document Types](/refguide/maia-make/#supported-document-types) section of *Maia Make Capabilities*.
+* Maia Make – Maia Make generates and changes microflow, nanoflows, or rules from a description. The support of nanoflows and rules are in 11.18 and above. For the current scope per document type, see the [Supported Document Types](/refguide/maia-make/#supported-document-types) section of *Maia Make Capabilities*.
 * [Logic Recommender](/refguide/logic-recommender/) – The Logic Recommender recommends the next best activity while you model a microflow, nanoflow, or rule, and prefills its parameters. 
 * [Validation Assist](/refguide/validation-assist/) – Validation Assist helps you build validation microflows with pre-built expressions, for example, for a button with the **Save changes** on-click event. 
 

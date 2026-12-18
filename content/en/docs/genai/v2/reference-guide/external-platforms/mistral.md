@@ -6,7 +6,6 @@ description: "Agents Kit 2: Describes how to configure and use the Mistral conne
 weight: 20
 aliases:
     - /agents/reference-guide/external-connectors/mistral/
-    - /appstore/modules/genai/reference-guide/external-connectors/mistral/
 ---
 
 ## Introduction

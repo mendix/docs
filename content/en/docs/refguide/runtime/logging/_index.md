@@ -11,6 +11,14 @@ During development, these log levels can be set in the console (advanced -> set 
 
 You can also set log levels to provide more or less information when testing locally using the console in Studio Pro. See [Configuring Log Levels Within Studio Pro](/refguide/log-levels/#configure-log-levels-from-studio-pro) in *How To Set Log Levels* for more information.
 
+{{% alert color="info" %}}
+From Mendix version 11.18.0, log messages referring to the `System.User` object will use the ID of the user object. For example `User with id '281474976710657'`.
+
+In Mendix versions below 11.18.0, the log used the `System.User/Name` attribute to refer to the object.
+
+In all Mendix versions, logs at debug and trace level (see below) can contain user names and other personal data. Do not use these log levels for apps in production.
+{{% /alert %}}
+
 ## Log Levels {#log-levels}
 
 ### Critical{#critical}

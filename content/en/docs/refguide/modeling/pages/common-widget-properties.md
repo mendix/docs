@@ -116,6 +116,8 @@ The parameter values of an override can use the parameters of the system text, a
 
 To remove an override in the current language, select the text and click **Clear override**.
 
+Versions of Studio Pro 11.18 and above show warning CW7291 when an override is identical to the system text. Right-click the warning to remove the override, or to remove all redundant overrides in the app.
+
 {{% alert color="info" %}}
 Overrides for system texts per widget were introduced in Studio Pro 11.17.
 {{% /alert %}}
@@ -183,7 +185,7 @@ The attribute can be of one of the following [data types](/refguide/data-types/)
 A label can be used to described the purpose of the widget to the user. The label is shown next to the widget in the user interface. If a label is configured, the widget will be rendered in the browser wrapped in a form group. See [Bootstrap documentation](https://getbootstrap.com/css/#forms).
 
 {{% alert color="info" %}}
-The position of the label in relation to the widget is configured in the **Form orientation** and **Label width (weight)** properties of the data container.
+The position of the label in relation to the widget is configured in the **Form orientation** and **Label width (weight)** properties of the data container. A [pluggable widget](/apidocs-mxsdk/apidocs/pluggable-widgets-property-types/#label) can override this with its own **Label orientation** and **Label width (weight)** properties, as of Mendix [11.18](/releasenotes/studio-pro/11.18/).
 {{% /alert %}}
 
 ### Show Label

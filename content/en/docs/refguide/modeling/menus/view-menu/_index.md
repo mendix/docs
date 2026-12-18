@@ -147,6 +147,14 @@ For [Team Server](/developerportal/repository/team-server/) apps, the **Stories*
 
 In Studio Pro 11.18 and above, the **Terminal** pane is a command-line terminal in Studio Pro. You can use it on its own as a regular command-line terminal, or to run your own coding agent, such as Claude Code. When you run an agent, Studio Pro connects it to your app. For more information, see the [Running an Agent in the Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) section of *Studio Pro MCP Server*.
 
+### Test Runner {#test-runner}
+
+{{% alert color="info" %}}
+This feature was introduced in beta in Studio Pro 11.18.0. For more information, see [Release Status](/releasenotes/release-status/).
+{{% /alert %}}
+
+The **Test Runner** pane shows the [testflows](/refguide/testflows/) in your app. You can use it to run testflows and view their results. For more information, see [Test Runner](/refguide/test-runner/).
+
 ### Toolbox {#toolbox}
 
 The **Toolbox** pane displays the tools that can be used in the current editor. For example, in a page you can insert all kinds of widgets (for example, [data containers](/refguide/data-widgets/)) by dragging them from the **Toolbox** onto your page.

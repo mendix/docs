@@ -57,6 +57,8 @@ Store the `{GENERATED_PAT}` value in a safe location, so you can use it to autho
 
 #### Scopes Explanation
 
+{{< expandable-table >}}
+
 | Operation                        | Scopes                                           |
 |----------------------------------|------------------------------------------------- |
 | Get namespace manifest           | `mx:deployment:read`  or `mx:deployment:write`   |
@@ -77,6 +79,8 @@ Store the `{GENERATED_PAT}` value in a safe location, so you can use it to autho
 | Get apps manifest                | `mx:deployment:write` and `mx:app:metadata:read` |                        
 | Get app manifest                | `mx:deployment:write` and `mx:app:metadata:read` |                              
 | Get job                          | `mx:deployment:read`  and `mx:deployment:write`  |
+
+{{< /expandable-table >}}
 
 #### Using the PAT
 

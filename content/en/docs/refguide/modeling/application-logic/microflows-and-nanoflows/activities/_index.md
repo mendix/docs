@@ -18,6 +18,8 @@ Most activities can be used in both microflows and nanoflows. However, some can 
 
 [Object activities](/refguide/object-activities/) can be used to create and manipulate objects. The [domain model](/refguide/domain-model/) defines the object types ([entities](/refguide/entities/)) that can be used.
 
+{{< expandable-table >}}
+
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/cast-object.png" alt="cast object" link="/refguide/cast-object/" max-width=80% class="no-border" >}} | [Cast object](/refguide/cast-object/) | In combination with an [object type decision](/refguide/object-type-decision/) allows you to use the specialized members of the object. For more information on the specialized members of an object, see [Entities](/refguide/entities/). |
@@ -28,9 +30,13 @@ Most activities can be used in both microflows and nanoflows. However, some can 
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/retrieve.png" alt="retrieve" link="/refguide/retrieve-objects/" max-width=80% class="no-border" >}} | [Retrieve object(s)](/refguide/retrieve-objects/) | Gets one (or more) associated objects of another object. Furthermore, this activity can also get one or more objects directly from a database. |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/rollback.png" alt="rollback object" link="/refguide/rollback-object/" max-width=80% class="no-border" >}} | [Rollback object](/refguide/rollback-object/) | Rolls uncommitted changes back that were made to an object in the part of the microflow preceding the activity. Furthermore, it deletes objects that have been created but have never been committed. |
 
+{{< /expandable-table >}}
+
 ## List Activities
 
 [List activities](/refguide/list-activities/) can be used to create and manipulate lists of objects.
+
+{{< expandable-table >}}
 
 | Graphic | Name | Description |
 | --- | --- | --- |
@@ -39,9 +45,13 @@ Most activities can be used in both microflows and nanoflows. However, some can 
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/create-list.png" alt="create list" link="/refguide/create-list/" max-width=65% class="no-border" >}} | [Create list](/refguide/create-list/) | Creates a (empty) list variable. |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/list-operation.png" alt="list operation" link="/refguide/list-operation/" max-width=65% class="no-border" >}} | [List operation](/refguide/list-operation/) | Combines or compares two lists with objects of the same entity. |
 
+{{< /expandable-table >}}
+
 ## Call Activities
 
 [Call activities](/refguide/call-activities/) can be used to call another microflow, or to call a Java or JavaScript action.
+
+{{< expandable-table >}}
 
 | Graphic | Name | Description |
 | --- | --- | --- |
@@ -49,18 +59,26 @@ Most activities can be used in both microflows and nanoflows. However, some can 
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/call-javascript-action.png" alt="call javascript action" link="/refguide/call-javascript-action/" max-width=65% class="no-border" >}} | [Call JavaScript action](/refguide/call-javascript-action/) (nanoflows only) | Calls a JavaScript action. Arguments can be passed to the action and the result can be stored in a variable. |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/call-microflow.png" alt="call microflow" link="/refguide/microflow-call/" max-width=65% class="no-border" >}} | [Call microflow](/refguide/microflow-call/) | Calls a microflow. Arguments can be passed to the microflow and the result can be stored in a variable. |
 
+{{< /expandable-table >}}
+
 ## Variable Activities
 
 [Variable activities](/refguide/variable-activities/) can be used to create or change a variable.
+
+{{< expandable-table >}}
 
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/change-variable.png" alt="change variable" link="/refguide/change-variable/" max-width=55% class="no-border" >}} | [Change variable](/refguide/change-variable/) | Allows you to changes the value of a variable. |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/create-variable.png" alt="create variable" link="/refguide/create-variable/" max-width=55% class="no-border" >}} | [Create variable](/refguide/create-variable/) | Allows you to creates a new variable. |
 
+{{< /expandable-table >}}
+
 ## Client Activities
 
 [Client activities](/refguide/client-activities/) can be used to have the web client of your application perform an action, such as showing a different page or downloading a file.
+
+{{< expandable-table >}}
 
 | Graphic | Name | Description |
 | --- | --- | --- |
@@ -74,6 +92,8 @@ Most activities can be used in both microflows and nanoflows. However, some can 
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/synchronize.png" alt="synchronize" link="/refguide/synchronize/" max-width=100% class="no-border" >}} | [Synchronize](/refguide/synchronize/)  (nanoflows only) | Synchronizes data. |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/validation-feedback.png" alt="validation feedback" link="/refguide/validation-feedback/" max-width=100% class="no-border" >}} | [Validation feedback](/refguide/validation-feedback/) | Allows you to display a red text below a widget that displays an attribute or association. |
 
+{{< /expandable-table >}}
+
 ## Integration Activities
 
 {{% alert color="info" %}}
@@ -81,6 +101,8 @@ These activities can only be used in microflows.
 {{% /alert %}}
 
 [Integration activities](/refguide/integration-activities/) can be used to integrate with other systems, for example by calling a web service.
+
+{{< expandable-table >}}
 
 | Graphic | Name | Description |
 | --- | --- | --- |
@@ -92,11 +114,17 @@ These activities can only be used in microflows.
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/query-external-database.png" alt="query external database" link="/refguide/query-external-database/" max-width=100% class="no-border" >}} | [Query external database](/refguide/query-external-database/) | Can be used with the [External Database Connector](/appstore/modules/external-database-connector/) to use preconfigured database queries and display retrieved data in your app.|
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/send-rest-request.png" alt="send rest request" link="/refguide/send-rest-request/" max-width=100% class="no-border" >}} | [Send REST request (beta)](/refguide/send-rest-request/) | Can be used to send a REST request, which is configured in a [consumed REST service](/refguide/consumed-rest-service/) document.|
 
+{{< /expandable-table >}}
+
 ## Logging Activities
+
+{{< expandable-table >}}
 
 | Graphic | Name | Description |
 | ---| --- | --- |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/log-message.png" alt="log message" link="/refguide/log-message/" max-width=60% class="no-border" >}} | [Log message](/refguide/log-message/) | Allows you to create messages that appear in the log of your Mendix application. |
+
+{{< /expandable-table >}}
 
 ## Document Generation Activities (Deprecated)
 
@@ -104,9 +132,13 @@ These activities can only be used in microflows.
 Document generation using Document Templates was deprecated in 11.0.0. See [Document Templates](/refguide/document-templates/) for alternatives.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/generate-document.png" alt="generate document" link="/refguide/generate-document/" max-width=60% class="no-border" >}} | [Generate document](/refguide/generate-document/) (microflows only) | Allows you to create a document of a certain type based on a [template](/refguide/document-templates/). |
+
+{{< /expandable-table >}}
 
 ## Metrics Activities
 
@@ -116,11 +148,15 @@ These activities can only be used in microflows.
 
 [Metrics activities](/refguide/metrics-activities/) are used to provide custom metrics from your app.
 
+{{< expandable-table >}}
+
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/counter.png" alt="counter" link="/refguide/metrics-counter/" max-width=55% class="no-border" >}} | [Counter](/refguide/metrics-counter/) | Allows you to increment a counter by the specified value. |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/increment-counter.png" alt="increment-counter" link="/refguide/metrics-increment-counter/" max-width=55% class="no-border" >}} | [Increment counter](/refguide/metrics-increment-counter/) | Allows you to increment a counter by 1. |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/gauge.png" alt="gauge" link="/refguide/metrics-gauge/" max-width=55% class="no-border" >}} | [Gauge](/refguide/metrics-gauge/) | Allows you to specify the value of a gauge. |
+
+{{< /expandable-table >}}
 
 ## Email Activities
 
@@ -128,17 +164,25 @@ These activities can only be used in microflows.
 These activities can only be used in microflows.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/send-email.png" alt="send email" link="/refguide/send-email-action/" max-width=60% class="no-border" >}} | [Send Email](/refguide/send-email-action/) (microflows only) | Allows you to send an email directly from a microflow. |
+
+{{< /expandable-table >}}
 
 ## ML Kit Activities
 
 [ML Kit activities](/refguide/ml-kit-activities/) are used with a machine learning model.
 
+{{< expandable-table >}}
+
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/call-ML-model.png" alt="call ml model" link="/refguide/call-ml-model/" max-width=60% class="no-border" >}} | [Call ML model](/refguide/call-ml-model/) (microflows only) | Allows you to call an [ML model mapping](/refguide/ml-model-mapping/) document. |
+
+{{< /expandable-table >}}
 
 ## Workflow Activities
 
@@ -147,6 +191,8 @@ These activities can only be used in microflows.
 {{% /alert %}}
 
 [Workflow activities](/refguide/workflow-activities/) are used in relation to workflows and their user tasks. 
+
+{{< expandable-table >}}
 
 | Graphic | Name | Description |
 | --- | ---| --- |
@@ -164,6 +210,8 @@ These activities can only be used in microflows.
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/unlock-workflow.png" link="/refguide/unlock-workflow/" max-width=100% class="no-border" >}} | [Unlock workflow](/refguide/unlock-workflow/) | Allows you to unlock a workflow. |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/notify-workflow.png" link="/refguide/notify-workflow/" max-width=100% class="no-border" >}} | [Notify workflow](/refguide/notify-workflow/) | Allows you to notify a workflow that is suspended on the [Wait for notification](/refguide/wait-for-notification/) activity. |
 
+{{< /expandable-table >}}
+
 ## External Object Activities
 
 {{% alert color="info" %}}
@@ -172,7 +220,11 @@ These activities can only be used in microflows.
 
 [External object activities](/refguide/external-object-activities/) allow you to call the service to update the state of the object in the other system.
 
+{{< expandable-table >}}
+
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/delete-external-object.png" link="/refguide/delete-external-object/" max-width=55% class="no-border" >}} | [Delete external object](/refguide/delete-external-object/) | Allows you to delete an external object. |
 | {{< figure src="/attachments/refguide/modeling/application-logic/microflows-and-nanoflows/activities/send-external-object.png" link="/refguide/send-external-object/" max-width=55% class="no-border" >}} | [Send external object](/refguide/send-external-object/) | Allows you to send an external object. |
+
+{{< /expandable-table >}}

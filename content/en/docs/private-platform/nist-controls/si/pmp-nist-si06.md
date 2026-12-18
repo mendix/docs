@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SI-06 control.
 
+{{< expandable-table >}}
+
 | Control ID | SI-06 |
 | --- | --- |
 | Control category | SI - System and Information Integrity |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

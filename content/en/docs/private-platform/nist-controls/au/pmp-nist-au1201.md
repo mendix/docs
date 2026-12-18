@@ -10,10 +10,14 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AU-12 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | AU-12 (01) |
 | --- | --- |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -148,10 +152,14 @@ These capabilities allow Private Mendix Platform records to be exported and comb
 
 The **Log Settings** tab exposes two admin-configurable parameters:
 
+{{< expandable-table >}}
+
 | Setting | Options | Example Value |
 | --- | --- | --- |
 | Retention period for backup logs | 1,  30, 90, 180, 365 days | 1 day |
 | Timestamp timezone for display | Any IANA world timezone | (GMT-04:00) Santiago/America |
+
+{{< /expandable-table >}}
 
 These controls support operational consistency for audit analysis and time-correlation workflows.
 

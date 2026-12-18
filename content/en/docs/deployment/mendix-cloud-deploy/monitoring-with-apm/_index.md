@@ -14,6 +14,8 @@ Mendix provides out-of-the-box configuration to use Datadog, AppDynamics, Dynatr
 
 The table below summarizes the monitoring capabilities each tool supports:
 
+{{< expandable-table >}}
+
 | APM Tool | Logs | Metrics | Traces | Min. Mendix Version |
 | --- | :---: | :---: | :---: | --- |
 | [AppDynamics](https://www.appdynamics.com/) | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} | 9.7 |
@@ -22,6 +24,8 @@ The table below summarizes the monitoring capabilities each tool supports:
 | [New Relic](https://www.newrelic.com/) | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} | 9.7 |
 | [OpenTelemetry](https://opentelemetry.io/) | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | 10.24.12, 11.5 |
 | [Splunk Cloud Platform](https://www.splunk.com/en_us/products/splunk-cloud-platform.html) | {{< icon name="checkmark-circle-filled" color="green" >}} |{{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} | 9.7 |
+
+{{< /expandable-table >}}
 
 <small>¹ Logs and metrics are available from Mendix 7.15 and above. Tracing requires Mendix 10.24.12 or 11.5 and above.</small>
 
@@ -177,12 +181,16 @@ To specify which request handlers, microflows, and activities are reported, use 
 }
 ```
 
+{{< expandable-table >}}
+
 | Value | What Is Sent | Note |
 | --- | --- | --- |
 | `"name": "*"` | All | Default |
 | `"name": "<requesthandler>"` | All request handler calls of this type | Click **Request Handlers¹** below to see the list of options |
 | `"name": "<microflow>"` | Each time this microflow is run | The format is `<module>.<microflow>`<br />For example, `TrainingManagement.ACT_CancelScheduledCourse` |
 | `"name": "<activity>"` | All activities of this type | Click **Activities²** below to see the list of options |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 Microflow names are case sensitive. If the case is not exactly matched, metrics will not be properly submitted.
@@ -191,6 +199,8 @@ Microflow names are case sensitive. If the case is not exactly matched, metrics 
 **<details><summary>¹ Request Handlers (click to see list)</summary>**
 
 The following Mendix request handler calls will be passed:
+
+{{< expandable-table >}}
 
 | Request Handler | Call Type | Namespace |
 | --- | --- | --- |
@@ -201,6 +211,8 @@ The following Mendix request handler calls will be passed:
 | `ClientRequestHandler` | `/xas` requests (general queries for data in data grids, sending changes to the server, and triggering the execution of microflows) | `mx.client.time` |
 | `FileRequestHandler` | File upload/download requests | `mx.client.time` |
 | `PageUrlRequestHandler` | `/p` requests | `mx.client.time` |
+
+{{< /expandable-table >}}
 
 For details on how to analyze some of these values, see [Metrics](/developerportal/operate/metrics/).
 </details>

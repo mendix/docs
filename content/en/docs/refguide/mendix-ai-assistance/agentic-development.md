@@ -73,7 +73,7 @@ Developers, business analysts, and agents all work with the same model documents
 Agents also make model-driven development stronger. Maia helps in the following areas:
 
 * Starting – Maia generates a first version of an app, a module, or a document. You do not start from an empty model.
-* Learning – New developers learn Mendix concepts with [Maia Learn](/refguide/maia-learn/) and ask questions in the [Maia Make chat](/refguide/maia-chat/) while they model.
+* Learning – New developers can learn Mendix concepts  and ask questions in the [Maia Make chat](/refguide/maia-chat/) while they model.
 * Understanding – [Maia Explain](/refguide/maia-explain/) describes the purpose and details of existing logic and pages. This helps when you take over an app that someone else built.
 * Repetitive work – Maia creates overview pages, validation logic, translations, and similar repetitive parts. You can focus on the parts that need your expertise.
 * Consistency – [Agent instructions](/refguide/maia-agent-instructions/) and [agent skills](/refguide/maia-agent-skills/) let Maia and other agents apply your team conventions, such as naming rules, every time they create a document.

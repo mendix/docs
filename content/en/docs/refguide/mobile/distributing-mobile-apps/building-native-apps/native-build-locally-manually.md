@@ -142,7 +142,7 @@ During this process, do not accept any suggestions to update to latest Gradle or
 {{% /alert %}}
 
 {{% alert color="info" %}}
-During development in Android Studio, if you select the **devDebug** build variant your application will reload changes automatically without redeploying the package.
+During development in Android Studio, if you select the **devDebug** [build variant](#build-variants) your application will reload changes automatically without redeploying the package.
 {{% /alert %}}
 
 To build an Android app with Android Studio, do the following:
@@ -156,13 +156,26 @@ To build an Android app with Android Studio, do the following:
 
     Mendix native mobile apps make use of **Build Variants** to build a release app or a custom developer app. The idea of **Build Variants** is a Gradle build system concept for sharing the same codebase but delivering different experiences.
 
-1. Choose the **appstoreDebug** variant to be able to build and test your app on an emulator or connected device:
+1. Choose the **appstoreDebug** [variant](#build-variants) to be able to build and test your app on an emulator or connected device:
 
     {{< figure src="/attachments/howto/mobile/native-mobile/distribution/build-native-apps/native-build-locally-manually/as-build-variants.png" alt="Android Build Variants"   width="350"  class="no-border" >}}
 
 1. After a short time, the app should be synchronized, and **Run Locally** ({{% icon name="controls-play" %}}) should be selectable. Select a device or create a device from the drop-down menu and click **Run Locally** to build and install your app on the device:
 
     {{< figure src="/attachments/howto/mobile/native-mobile/distribution/build-native-apps/native-build-locally-manually/as-start-build.png" alt="Android Build Toolbar"   width="250"  class="no-border" >}}
+
+### Build Variants {#build-variants}
+
+A build variant combines a product flavor (**appstore** or **dev**) with a build type (**debug** or **release**). The following table describes the four build variants:
+
+| Variant | What It Builds | When to Use It |
+| --- | --- | --- |
+| **appstoreDebug** (default) | Your own app as a debug build | Testing your app on an emulator or device during local builds |
+| **appstoreRelease** | Your own app as a release build | Preparing your app for distribution. For more information, see [Distributing Native Apps](/refguide/mobile/distributing-mobile-apps/distributing-native-apps/) |
+| **devDebug** | Your custom developer app as a debug build | Development and debugging with automatic reload and React Native DevTools. For more information, see [Creating a Custom Developer App](/refguide/mobile/distributing-mobile-apps/building-native-apps/how-to-devapps/) and [Debugging Native Apps](/refguide/mobile/distributing-mobile-apps/native-debug/) |
+| **devRelease** | Your custom developer app as a release build | Most developers use **devDebug** instead |
+
+The custom developer app uses a separate application ID, so you can install it next to your own app.
 
 ### Building an iOS App with Xcode
 
@@ -180,7 +193,7 @@ When the built iOS app is opened with Xcode for the first time, Xcode will show 
 
     {{< figure src="/attachments/howto/mobile/native-mobile/distribution/build-native-apps/native-build-locally-manually/xc-setup-team.png" alt="Xcode Build Toolbar"   width="350"  class="no-border" >}}
 
-    As with the Android **Build Variants** the iOS app makes use of **Build Targets** to switch between building a custom developer app or a release app.
+    As with the Android **Build Variants** the iOS app makes use of **Build Targets** to switch between building a custom developer app or a release app. The iOS project has a **nativeTemplate** target for your own app and a **dev** target for the custom developer app.
 
 1. From the drop-down menu, choose **nativeTemplate** and the device you would like to run the app on. Then click **Run Locally** ({{% icon name="controls-play" %}}) to start a build for your app:
 

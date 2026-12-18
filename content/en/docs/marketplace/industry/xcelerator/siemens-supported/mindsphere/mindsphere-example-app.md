@@ -87,6 +87,8 @@ Add the following Insights Hub API roles to your app and assign them to the corr
 | mdsp:core:tm.tenantUser | X |  X |
 | mdsp:core:tsm.full-access | X |   |
 | mdsp:core:tsm.read-only | X |  X |
+| mdsp:core:rules.full-access | X |   |
+| mdsp:core:rules.read-only | X |  X |
 
 {{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-example-app/devcockpit-mdsp-api-roles.png" alt="API Roles list in Developer Cockpit with admin and user role assignments selected" >}}
 

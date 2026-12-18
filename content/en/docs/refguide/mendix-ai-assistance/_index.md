@@ -74,7 +74,7 @@ Mendix AI Assistance (Maia) in Studio Pro has the following capabilities.
 
 ### Starting Points
 
-* [Start with Maia](/refguide/start-with-maia/) – Start with Maia helps you start the app development process in Studio Pro. Provide a text description and an optional image or PDF, and Maia generates an app that includes a domain model, data management overview pages, test data, and a tailored homepage. 
+* [Start with Maia](/refguide/start-with-maia/) – Start with Maia helps you start the app development process in Studio Pro. Provide a text description and an optional image or PDF, and Maia generates an app that includes a domain model, data management overview pages, test data, and a tailored homepage. Start with Maia is not available in Studio Pro 11.18 and above.
 
 ### Agentic Development with Maia Make
 
@@ -110,7 +110,7 @@ For all document types that Maia Make supports, see the [Supported Document Type
 In Studio Pro 11.8 and above, [Maia Make](/refguide/maia-make/) replaces Maia Chat, the earlier chat interface in Studio Pro. You can use Maia's chat interface to ask questions and request explanations.
 
 * **[Chat with Maia](/refguide/maia-chat/)** – Ask questions about app development in Mendix using Maia's chat feature, including how to apply concepts, best practices, and development patterns. 
-* [Maia Learn](/refguide/maia-learn/) – Learn Mendix core concepts quickly to get started with Studio Pro. 
+* [Maia Learn](/refguide/maia-learn/) (in Studio Pro 11.17 and below) – Learn Mendix core concepts quickly to get started with Studio Pro.
 * [Maia Explain](/refguide/maia-explain/) – Maia Explain helps you understand existing documents, such as microflows and pages. It explains the general purpose of the document and highlights specific technical details. 
 * [Maia Plan Mode](/refguide/maia-plan-mode/) – Maia Plan Mode allows you to create detailed implementation plans for whole apps or large application features. 
 

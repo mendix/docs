@@ -28,7 +28,7 @@ aliases:
 ---
 
 {{% alert color="warning" %}}
-The use of **Document Templates** and the **Generate Document** microflow action is deprecated and will be removed in a future version of Mendix. If you wish to use non-deprecated solutions, see the [Alternatives](#alternatives) section below.
+The use of **Document Templates** and the **Generate Document** microflow action is deprecated and will be removed in Mendix 12. If you wish to use non-deprecated solutions, see the [Alternatives](#alternatives) section below.
 {{% /alert %}}
 
 ## Introduction

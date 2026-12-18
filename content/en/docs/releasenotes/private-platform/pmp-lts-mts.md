@@ -93,7 +93,7 @@ A monthly release is a non-MTS/LTS minor release that only receives patches for 
 
 Monthly release versions do not enjoy regular patch releases like MTS and LTS versions do. Most bugs found in monthly release versions are resolved in the subsequent monthly release. However, high impact bugs which are found before the next minor (monthly) release may lead to a patch release.
 
-For example, if a bug is found in version 2.8.1 before version 2.9.0 is released, it will usually only be fixed in the next monthly release, that is version 2.9.0. If the bug is judged to have a high impact and can be fixed quickly, then a patched version 2.8.2 may be released. 
+For example, if a bug is found in version 1.8.1 before version 1.9.0 is released, it will usually only be fixed in the next monthly release, that is, version 1.9.0. If the bug is judged to have a high impact and can be fixed quickly, then a patched version 1.8.2 may be released. 
 
 #### Release Cycle
 
@@ -103,7 +103,7 @@ This is a monthly release that includes new features as well as bug fixes and se
 
 A monthly release only receives patches for critical/security issues if they can be released earlier and faster than the next minor version release. Otherwise, bugs found in a monthly release will only be fixed rolling forward to the next minor version. 
 
-For example, if you are using version 2.8.0 after 2.9.0 has been released and you find a critical issue in 2.8.0, that fix will only be released in the next monthly release, which would be 2.10.0.
+For example, if you are using version 1.8.0 after 1.9.0 has been released and you find a critical issue in 1.8.0, that fix will only be released in the next monthly release, which would be 1.10.0.
 
 If a bug is found in a monthly-release version for an older major version, it will only be fixed as a patch on an existing LTS (for example, a bug found in 2.5 will only be fixed for a patch release on the LTS version 2.8). 
 
@@ -118,7 +118,3 @@ The advantage is that you can immediately use new features without having to wai
 The "end of support" for a version means that fixes (including fixes for security vulnerabilities), updates, investigating, troubleshooting, and other forms of assistance are no longer provided. Applications using [unsupported Mendix versions](/developerportal/deploy/mendix-cloud-deploy/#mendix-cloud-supported-versions) cannot be deployed or run on Mendix Cloud. They can still be deployed and run on infrastructure that is owned by customers, but Mendix will not investigate any issues related to these applications.
 
 If a new major version is nearing release, that means an older major version is nearing its end of support. If you are still using a major version for which support will end, Mendix recommends that you stop using that version and move to a newer LTS version that is supported. 
-
-Furthermore, you should uninstall old versions for which support has ended. If you continue to use versions for which support has ended, you do so at your own risk for your applications, data, and security. Mendix does not recommend using versions for which support has ended unless you have purchased the [Extended Support](/support/#extended-support) product.
-
-If you have purchased the Extended Support package, you can ask Mendix Support to supply the Studio Pro installation files for versions which are covered under the Extended Support product.

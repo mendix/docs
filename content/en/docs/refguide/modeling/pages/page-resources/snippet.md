@@ -16,7 +16,7 @@ There are two ways to create a snippet:
 
 A snippet expects zero or more parameters. To change the parameters of the snippet, click the **Parameters** button in the top bar. This opens a dialog box which allows you to add, modify, and remove parameters. The **Parameters** button shows the current number of parameters in its caption, while its tooltip shows the name and type of each parameter. A parameter can be an object or a primitive value, such as a string or a Boolean. For more information about snippet parameters, see the [Parameters](#parameters) section in snippet properties.
 
-In the example below, the snippet defines two parameters: an object parameter named **Order** with type **MyFirstModule.Order**, and a primitive parameter named **Amount** with type `Integer/Long`.
+In the example below, the snippet defines two parameters: a required object parameter named **Order** with type **MyFirstModule.Order**, and an optional primitive parameter named **Amount** with type `Integer/Long` and default value `0`.
 
 {{< figure src="/attachments/refguide/modeling/pages/page-resources/snippet/snippet-settings.png" alt="Example of a snippet with an object parameter and a primitive parameter" width="500" class="no-border" >}}
 
@@ -46,13 +46,23 @@ The values for the platform property are:
 
 #### Parameters {#parameters}
 
-**Snippet parameters** allow snippets to be reused with different data. They work the same way as [Page Parameters](/refguide/page-properties/#parameters), with the exception that snippet parameters cannot be made optional.
+**Snippet parameters** allow snippets to be reused with different data. They work the same way as [Page Parameters](/refguide/page-properties/#parameters).
 
 The data type of a snippet parameter defines the type of the value that it expects. Possible data types are **Objects**, and **Primitives** such as `Boolean`, `Date and time`, `Decimal`, `Enumeration`, `Integer/Long`, and `String`. For more information, see [Page Parameters](/refguide/page-parameter/#data-type).
 
 *Default value*: *Object*
 
-An argument must be passed to every snippet parameter. For more information, see [Passing Arguments](/refguide/snippet-call/#passing-arguments) in *Snippet Call*.
+**Argument** determines whether it is **Required** or **Optional** to pass an argument to the parameter in a [snippet call](/refguide/snippet-call/#passing-arguments). If it is required, it is mandatory to supply an argument for that parameter in every snippet call of the snippet.
+
+*Default value*: *Required*
+
+When **Argument** is set to **Optional**, a **Default value** can be set. The default value is used if no [argument is passed](/refguide/snippet-call/#passing-arguments) to the parameter. Optional parameters make it easy to extend snippets, as a new parameter can be added without updating the existing snippet calls.
+
+{{% alert color="info" %}}
+The default value is used when the argument is omitted during modeling. Not when the argument value is `empty` during runtime.
+{{% /alert %}}
+
+An argument must be passed to every required snippet parameter. For more information, see [Passing Arguments](/refguide/snippet-call/#passing-arguments) in *Snippet Call*.
 
 #### Variables {#variables}
 

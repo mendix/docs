@@ -43,11 +43,11 @@ The **Snippet settings** property opens a dialog box that shows a list of parame
 
 ## Passing Arguments {#passing-arguments}
 
-An argument must be passed to every [snippet parameter](/refguide/snippet/#parameters) of the snippet that is called. The **Snippet settings** dialog box lists the parameters of the snippet with their **Name**, **Type**, and **Argument**. 
+An argument must be passed to every required [snippet parameter](/refguide/snippet/#parameters) of the snippet that is called. The **Snippet settings** dialog box lists the parameters of the snippet with their **Name**, **Type**, and **Argument**. 
 
 To configure the argument of a parameter, select the parameter and click **Edit parameter value**. In the subsequent dialog box, set **Type** to either **Variable** or **Expression**. This works the same for object and primitive parameters.
 
-In the example below, the snippet has an object parameter **Order** and a primitive parameter **Amount** of type `Integer/Long`. Both parameters have an argument:
+In the example below, the snippet has a required object parameter **Order** and an optional primitive parameter **Amount** of type `Integer/Long`. An argument is passed for **Order**, while **Amount** is left without one, which is shown as `(none)`:
 
 {{< figure src="/attachments/refguide/modeling/pages/structure-widgets/snippet-call/snippet-arguments-mapping.png" alt="example of the snippet settings dialog box" width="500px" >}}
 
@@ -69,8 +69,12 @@ In the example below, the argument for the parameter **Amount** is the expressio
 
 {{< figure src="/attachments/refguide/modeling/pages/structure-widgets/snippet-call/snippet-argument-expression.png" alt="example of an expression-based argument" width="500px" >}}
 
+### Optional Arguments {#optional-arguments}
+
+A [snippet parameter](/refguide/snippet/#parameters) of which the **Argument** is set to **Optional** does not need an argument. When no argument is passed, the **Argument** column shows `(none)` and the parameter is set to the **Default value** of the parameter, as shown in the example above. An optional parameter without a default value is `empty`.
+
 {{% alert color="info" %}}
-Snippet parameters are always required. Unlike [page parameters](/refguide/page-parameter/#argument), they cannot be omitted and do not have a default value.
+The default value is used when the argument is omitted during modeling. Not when the argument value is `empty` during runtime.
 {{% /alert %}}
 
 ## Styling

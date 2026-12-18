@@ -9,6 +9,10 @@ description: "Describes the features in Maia Learn."
 ## Introduction 
 
 {{% alert color="info" %}}
+Maia Learn is not available in Studio Pro 11.18 and above. For learning materials, see the [Mendix Academy](https://academy.mendix.com) and the Mendix documentation.
+{{% /alert %}}
+
+{{% alert color="info" %}}
 To use Maia Learn, an internet connection and signing in to Studio Pro are required.
 {{% /alert %}}
 

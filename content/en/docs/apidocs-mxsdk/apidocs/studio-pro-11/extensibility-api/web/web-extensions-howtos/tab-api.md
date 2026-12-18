@@ -31,6 +31,8 @@ In a listener event called `menuItemActivated`, the `studioPro.ui.tabs.open(<tab
     * `componentName` – the name of the extension prefixed with "extension/" (for example, "extension/myextension")
     * `uiEntryPoint` – the name mapped from the `manifest.json` file
 
+    To pass data to the tab, you can also set the optional `queryParams` or `componentInput` property. The `componentInput` property is only available in Studio Pro 11.18 and above. For more information and code samples, see [UI Spec](/apidocs-mxsdk/apidocs/web-extensibility-api-11/uispec/).
+
 {{% alert color="info" %}}
 Track the `TabHandle` returned when you call the tabs API `open` method so you can close it later by calling the `close` method.
 {{% /alert %}}

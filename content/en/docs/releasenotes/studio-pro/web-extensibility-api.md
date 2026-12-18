@@ -8,6 +8,12 @@ numberless_headings: true
 
 These release notes cover changes to the [Extensibility API for Web Developers](/apidocs-mxsdk/apidocs/extensibility-api/).
 
+## Version 11.18.0
+
+### New Features
+
+* We introduced the `componentInput` property in the `UISpec` type for passing data to a tab, pane, or dialog. This will replace `queryParams`, which is limited in size because it is part of the URL.
+
 ## Version 11.17.0
 
 ### Fixes

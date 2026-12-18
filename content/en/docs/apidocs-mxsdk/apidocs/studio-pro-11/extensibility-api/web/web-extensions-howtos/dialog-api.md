@@ -28,11 +28,12 @@ To open a modal dialog, create a menu item inside the `loaded` event in the main
 In the `menuItemActivated` listener event, call `studioPro.ui.dialogs.showModal(<dialogInfo>, <uiSpec>)` to open a new dialog. The parameters are:
 
 * `<dialogInfo>` – An object containing the `title` of the dialog (shown in the title bar of your dialog in Studio Pro) and the `contentSize` object, where you can provide `height` and `width` dimensions for the dialog.
-* `<uiSpec>` – An object containing two required properties and one optional property:
+* `<uiSpec>` – An object containing two required properties and two optional properties:
 
     * `componentName` – The name of the extension prefixed with `extension/`. For example, `extension/myextension`.
     * `uiEntryPoint` – The name mapped from the `manifest.json` file.
-    * `queryParams` (optional) – A key-value pair object for passing data to your web content inside the dialog.
+    * `componentInput` (optional) – An object for passing data to your web content inside the dialog. This property is available in Studio Pro 11.18 and above. For more information, see [UI Spec](/apidocs-mxsdk/apidocs/web-extensibility-api-11/uispec/).
+    * `queryParams` (optional) – A key-value pair object for passing data to your web content inside the dialog. This property will be deprecated; use `componentInput` instead.
 
 {{% alert color="info" %}}
 When the `showModal` method is called, it returns a `Promise` of `unknown` or `null`. This return value represents anything the web content determines should be returned when the dialog closes. The API cannot determine the type in advance, since it can be anything. 
@@ -195,7 +196,7 @@ In the previous example, the `uiEntryPoint` property of the `<uispec>` object ha
       };
     ```
 
-The `dialogId` property is retrieved from the query parameters of the web page. This value is generated when the dialog API is first called. It is then passed back to the web content so the `close` or `closeWithResult` methods can be called successfully. The dialog API needs this ID to close the correct dialog.
+The `dialogId` property is retrieved from the query parameters of the web page. This value is generated when the dialog API is first called. It is then passed back to the web content so the `close`, `closeWithResult`, or `update` methods can be called successfully. The dialog API needs this ID to identify the correct dialog.
 
 This form contains two text boxes for `firstName` and `lastName`. When you submit the form, it closes the dialog and passes the content of the object modified by the form. The form also contains a **Close** button, which calls the `close` method without any extra data, except the required `dialogId`.
 

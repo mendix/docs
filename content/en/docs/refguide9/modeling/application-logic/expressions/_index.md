@@ -36,24 +36,30 @@ if $package/weight < 1.00 then 0.00 else 5.00`
 ```
 
 {{% alert color="warning" %}}
-When an object is empty, accessing an attribute is considered invalid. If part of an expression is invalid, it will cause an exception and the result will return `false`. The object's attribute cannot be accessed and the expression cannot be evaluated. This can be crucial when evaluating multiple statements within an expression. See the examples below for more information.
+When an object is empty, reading one of its attributes results in empty. You can compare an empty value with `=` and `!=`. Most other uses of an empty value cause an error when they are evaluated, for example comparing it with `<` or `>`, or using it in arithmetic. In a microflow, evaluating an empty value as an operand of `and` or `or`, or as the condition of an `if`, also causes an error. In a nanoflow, it is treated as `false`. This can be crucial when evaluating multiple statements within an expression. See the examples below for more information.
 {{% /alert %}}
 
-Evaluating the expression:
+For example, if `emptyObject` is empty, the following expression results in `true`:
 
 ```java
-$emptyObject/attribute != $validObject/attribute or $emptyObject = empty
+$emptyObject/attribute = empty
 ```
 
-will always return `false`, as long as `emptyObject` is empty. The second part of the statement never gets evaluated.
-
-To have both checks evaluated, the order of statements needs to be reversed:
+If `attribute` is a numeric attribute, evaluating the expression:
 
 ```java
-$emptyObject = empty or $emptyObject/attribute != $validObject/attribute
+$emptyObject/attribute > $validObject/attribute or $emptyObject = empty
 ```
 
-This way the first statement gets evaluated.
+fails with an error as long as `emptyObject` is empty, because an empty value cannot be compared with `>`. The second part of the statement never gets evaluated.
+
+To avoid the error, the order of statements needs to be reversed:
+
+```java
+$emptyObject = empty or $emptyObject/attribute > $validObject/attribute
+```
+
+This way the first statement gets evaluated, and the second statement is only evaluated when `emptyObject` is not empty.
 
 ### Regular Expressions
 

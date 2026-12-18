@@ -100,7 +100,7 @@ The live log displays in the local time of the browser. All other logs have time
 
 ### Activity {#activity-log}
 
-The **Activity** tab shows the activity log. The activity log reports data on who has viewed or downloaded the logs. You can see which log was interacted with, by whom, and when. If you are the app's [Technical Contact](/developerportal/general/app-roles/#technical-contact), you can download the activity log data as a CSV file.
+The **Activity** tab shows the activity log. The activity log reports data on who has viewed or downloaded the logs. You can see which log was interacted with, by whom, and when. If you are the app's [Technical Contact](/developerportal/access-management/app-roles/#technical-contact), you can download the activity log data as a CSV file.
 
 {{% alert color="info" %}}
 The activity log records access by team members as well as members of Mendix Support, who may view or download your app's logs in connection with any support tickets you have open. 

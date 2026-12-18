@@ -5,8 +5,6 @@ linktitle: "Agent Commons"
 description: "Agents Kit 2: Reference documentation for the Agent Commons module, which enables building, testing, and refining agents at runtime."
 aliases:
     - /agents/reference-guide/agent-commons/
-    - /agents/genai-for-mx/commons/
-    - /appstore/modules/genai/genai-for-mx/agent-commons/
 ---
 
 ## Introduction

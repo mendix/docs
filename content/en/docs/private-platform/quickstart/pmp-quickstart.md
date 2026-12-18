@@ -614,7 +614,7 @@ To enable [Maia for Private Mendix Platform](/private-mendix-platform/maia/), pe
 
     * **Image Prefix** – The registry and namespace (if it exists) where the *maia-appgen-pmp* image is located
     * **Image Name** – The image name, for example, *maia-appgen-pmp* 
-    * **Image Tag** – The image tag of the AppGen image, for example, `0.39.5` for Private Mendix Platform 2.8.2
+    * **Image Tag** – The image tag of the AppGen image, for example, `0.39.7` for Private Mendix Platform 2.8.3
     * **Enable Ingress** – Enable or disable Nginx ingress
     * **MXASSIST_COPILOT_MXID3_URL** – The OIDC URL of Private Mendix Platform, in the following format: `<your Private Mendix Platform URL>/oidc/`
 
@@ -632,7 +632,7 @@ Studio Pro 11.12 sends the requests of the Maia Make chat to the LLM Gateway, wh
 
     * **Image Prefix** – The registry and namespace (if it exists) where the *maia-llm-gateway* image is located
     * **Image Name** – The image name, for example, *maia-llm-gateway* 
-    * **Image Tag** – The image tag of the LLM Gateway image, for example, `0.15.6` for Private Mendix Platform 2.8.2
+    * **Image Tag** – The image tag of the LLM Gateway image, for example, `0.15.10` for Private Mendix Platform 2.8.3
     * **Enable Ingress** – Enable or disable Nginx ingress
     * **MXASSIST_COPILOT_MXID3_URL** – The OIDC URL of Private Mendix Platform, in the following format: `<your Private Mendix Platform URL>/oidc/`
 
@@ -661,7 +661,7 @@ To enable PDF Document Generation for Private Mendix Platform, perform the follo
     * **Namespace** – The namespace where PDF Document Generation will be installed
     * **Image Prefix** – The registry and namespace (if it exists) where the *document-generation-service* image is located
     * **Image Name** – The image name, for example, *document-generation-service* 
-    * **Image Tag** – The image tag of the AppGen image, for example, *1.0.2*
+    * **Image Tag** – The image tag of the PDF Document Generation image, for example, *2.0.0*
 
 {{% alert color="info" %}}
 PDF Document Generation requires additional configuration for your Mendix apps to use the private service. For more information, see [Private PDF Document Generation Service: Configuring your Mendix Apps](/appstore/services/private-document-generation-service/#configuring-your-mendix-apps).

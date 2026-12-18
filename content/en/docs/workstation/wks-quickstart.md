@@ -101,11 +101,7 @@ The following instructions assume that you are registering a single computer for
 
 8. In Workstation Management, in the **Computer Registration** dialog, click **Done**.
 
-    {{< figure src="/attachments/workstation/wks-install9.png" class="no-border" >}}
-
 The **Station** page now shows the status **Computer Registered**, and lists the registered computer in the **Computer** row.
-
-    {{< figure src="/attachments/workstation/wks-install10.png" class="no-border" >}}
 
 ### Configuring and Testing Virtual Devices
 

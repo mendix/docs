@@ -23,7 +23,7 @@ To use the Splunk Cloud Platform and send data to Splunk Cloud Platform from you
 
 * Access to Splunk Cloud Platform
 * An access token for your Splunk Cloud Platform account, obtained from the Splunk Cloud Platform dashboard
-* A licensed Mendix app of which you are the [Technical Contact](/developerportal/general/app-roles/#technical-contact)
+* A licensed Mendix app of which you are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact)
 
 ## Connecting Your Node to Splunk Cloud Platform{#connect-node}
 

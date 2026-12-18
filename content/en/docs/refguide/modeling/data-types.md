@@ -39,7 +39,7 @@ An exception is converting an Integer/Long to a Decimal, where conversion is don
 
 A Boolean is normally `true` or `false`. However, when you read a Boolean attribute of an empty object, the result is empty. For example, `$Customer/Membership` is empty when `$Customer` is empty.
 
-Comparisons with an empty Boolean still work: `$Customer/Membership = true` and `$Customer/Membership = false` both result in `false`. If you use the empty value directly, for example as the expression of a [decision](/refguide/decision/#boolean-result), an error occurs. To avoid this, check that the object is not empty before you read the attribute.
+Comparisons with an empty Boolean still work: `$Customer/Membership = true` and `$Customer/Membership = false` both result in `false`. If you use the empty value directly in an expression or to control a [decision](/refguide/decision/#boolean-result) in a [flow](/refguide/microflows-and-nanoflows/), an error occurs. To avoid this, check that the object is not empty before you use the attribute.
 
 ## Configurable Decimal Scale {#configurable-decimal-scale}
 

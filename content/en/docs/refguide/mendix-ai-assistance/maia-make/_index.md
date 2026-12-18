@@ -56,6 +56,9 @@ Maia Make can generate new documents, modify existing documents, and explain app
 | Export Mappings | Studio Pro 11.16 | Maia can create export mappings with a JSON structure as the source and map them automatically to new entities. Changing existing export mappings is not supported. |
 | External Database Connector | Studio Pro 11.16 | |
 | XML Schemas | Studio Pro 11.17 | |
+| Nanoflows | Studio Pro 11.18 | |
+| Rules | Studio Pro 11.18 | |
+| Consumed OData services | Studio Pro 11.18 | Maia can create, read, and update consumed OData services. It supports metadata from a metadata URL or a file. It can also create external entities based on the entities in the metadata. Consuming an OData service from the Catalog is not supported. |
 
 {{< /expandable-table >}}
 
@@ -102,7 +105,7 @@ The following table lists the general capabilities of Maia Make and the Studio P
 | Tool permissions | Maia asks for your permission before it runs tools that access external resources or make changes. | Studio Pro 11.15 | You can allow a tool once, for the current session, or always. Studio Pro remembers **Always Allow** choices across restarts. |
 | Automatic saving | Maia saves the documents it changes, so you do not need to save them manually. | Studio Pro 11.15 | |
 | Delete documents | Allows Maia to delete documents in your app. | Studio Pro 11.16 | Maia asks for your permission first. You cannot undo a deletion. |
-| UI testing | Allows Maia to test the running app in the browser. | Studio Pro 11.16 | Testing needs to be done in Edge or Chrome. |
+| UI testing | Allows Maia to test the running app in the browser. | Studio Pro 11.16 | Testing needs to be done in Edge or Chrome. Maia uses Playwright, which is included in Studio Pro. To see the browser window while Maia tests your app, select **Show the Playwright window when Maia tests the app** in [Preferences](/refguide/preferences-dialog/#ai-tab). |
 
 {{< /expandable-table >}}
 
@@ -116,10 +119,12 @@ To access the conversational interface and Maia Make capabilities, in the upper-
 
 Alternatively, you can click **View** on the Studio Pro top bar and select **Maia** to open the interface.
 
+In Studio Pro 11.18 and above, you can also start from the **Welcome** page. Type your first prompt for Maia, attach files or a story, and turn on **Plan Mode** if needed. When you send the prompt, Maia continues the conversation in the **Maia** pane.
+
 {{% alert color="info" %}}
 In Studio Pro 11.7 and below, the **Chat** tab is only used for [Maia Chat](/refguide/maia-chat/) where you can ask questions about all aspects of Mendix.
 
-There is also the **Learn** tab under the **Maia** pane. It is a separate Maia capability that is not part of Maia Make capabilities. For more information, see [Maia Learn](/refguide/maia-learn/).
+In Studio Pro 11.17 and below, there is also the **Learn** tab under the **Maia** pane. It is a separate Maia capability that is not part of Maia Make capabilities. The **Learn** tab is not available in Studio Pro 11.18 and above. For more information, see [Maia Learn](/refguide/maia-learn/).
 {{% /alert %}}
 
 ### Maia Make Capabilities Interface Overview
@@ -318,13 +323,13 @@ The image size is limited to 512 KB. Make sure to select a clear image to help M
 
 Keep in mind that Maia analyzes only the structure of the image. Maia does not change the theming of your app, such as the color scheme. This can cause some differences between the provided image and the generated page.
 
-### Microflows {#microflows-best-practices}
+### Microflows, Nanoflows, and Rules {#logic-best-practices}
 
-When generating microflows, consider the following additional guidelines:
+When generating microflows, nanoflows, or rules, consider the following additional guidelines:
 
 * **Be specific:** Clearly describe the desired outcome and the steps involved. For example, instead of using *Create a user*, use *Create a new user object, set its name attribute to 'John Doe', and commit it*.
-* **Use keywords:** Incorporate terms relevant to microflow activities, such as *create object*, *retrieve*, *change object*, *show message*, *loop*, or *decision*. This can help with correct microflow generation.
-* **Provide context:** If your microflow interacts with existing entities or attributes, mention them in your text input.
+* **Use keywords:** Incorporate terms relevant to activities, such as *create object*, *retrieve*, *change object*, *show message*, *loop*, or *decision*. This can help with correct generation.
+* **Provide context:** If your logic interacts with existing entities or attributes, mention them in your text input.
 
 ### Workflows {#workflows-best-practices}
 

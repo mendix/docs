@@ -301,6 +301,14 @@ When **Extension Development** mode is enabled, you can start Studio Pro without
 
 Select this option to use the modernized version of the App Explorer. You must restart Studio Pro to use this feature.
 
+### Running Locally
+
+Select this option to restart your app inside the running JVM, instead of restarting the whole JVM. This helps reduce the time to restart. For more information, see the [Restart Inside the Running JVM](/deployment/#restart-in-jvm) section in *Deploying Apps*.
+
+{{% alert color="info" %}}
+This option is available for Studio Pro 11.18.0 and above.
+{{% /alert %}}
+
 ### Console
 
 Select this option to use the modernized (web) Runtime console. You must restart Studio Pro to use this feature.
@@ -343,9 +351,9 @@ This setting allows you to set the beta version as the default editor.
 
 ### Microflow, Nanoflow, and Rule Editor {#microflow-nanoflow-rule-editor}
 
-In Studio Pro 11.15 and above, select **Enable orthogonal flows in the microflow, nanoflow, and rule editor** to allow rendering sequence flows as orthogonal (right-angled) lines in the microflow, nanoflow, and rule editors. When enabled, you can convert flow types between curved and orthogonal through the context menu. For more information, see the [Flow Type](/refguide/sequence-flow/#flow-type) section in *Sequence Flow*.
+In Studio Pro 11.15 and above, select **Enable orthogonal flows in the microflow, nanoflow, and rule editor** to allow rendering sequence flows as orthogonal (right-angled) lines in the microflow, nanoflow, and rule editors. When enabled, you can convert flow types between curved and orthogonal through the context menu. In Studio Pro 11.18 and above, this setting is enabled by default. For more information, see the [Flow Type](/refguide/sequence-flow/#flow-type) section in *Sequence Flow*.
 
-In Studio Pro 11.17 and above, select **Enable auto layout for microflows (Experimental)** to add an **Auto layout** option to the context menu of the microflow, nanoflow, and rule editors, which automatically arranges activities on the canvas. This setting is enabled by default. For more information, see the [Auto Layout](/refguide/microflows-and-nanoflows/#auto-layout) section in *Microflows and Nanoflows*.
+In Studio Pro 11.17 and above, select **Enable auto layout for microflows (Experimental)** to add an **Auto layout** option to the context menu of the microflow, nanoflow, and rule editors, which automatically arranges activities on the canvas. This setting is enabled by default. For more information, see the [Auto Layout](/refguide/microflows-and-nanoflows/#auto-layout) section in *Microflows, Nanoflows, and Testflows*.
 
 ### Project Loading
 
@@ -356,6 +364,10 @@ Select this option to enable optimizations during project loading.
 This option allows you to use the web version of the system texts editor. It is enabled by default.
 
 If Translation Generator is also enabled, you can use it in this editor. For more information, see the [Generating Translation for System Texts](/refguide/translation-generator/#translate-system-text) section in *Translation Generator*.
+
+### Workflow {#workflow}
+
+In Studio Pro 11.18 and above, select **Enable the ad-hoc sub-process in the workflow editor (public Beta)** to add ad-hoc sub-processes to your workflows. When disabled, existing ad-hoc sub-processes give a consistency error. For more information, see [Ad-Hoc Sub-Processes](/refguide/workflow-ad-hoc-sub-processes/).
 
 ## Read More
 

@@ -105,6 +105,8 @@ If you want to use a custom version of Mendix you can always [create a Custom De
 
 Mendix strives to make building and running native mobile apps as simple as possible. But because some complexity is inherent in making apps, problems can come up. If you are having issues while building or running native mobile apps, please consult the sections below to see if your issue has already been solved.
 
+When a request from a web or native app fails with an unexpected error, the error dialog shows an error ID (for example, **Error ID: a1b2c3d4**). In native apps, the ID appears below the error message. Error IDs makes it easier to find the log entry for an error that an end-user reports. 
+
 ### Make It Native App
 
 To troubleshoot issues related to the Make it Native app, see the sections below.

@@ -16,7 +16,7 @@
         "dark" "#0a1324"
     -}}
 
-    {{- if ne $color nil -}}
+    {{- if $color -}}
         {{- $fill = printf "<path fill=\"%s\"" (index $colorDictionary $color) -}}
     {{- else -}}
         {{- $fill = "<path fill=\"currentColor\"" -}}

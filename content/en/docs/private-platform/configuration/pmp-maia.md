@@ -2,7 +2,7 @@
 title: "Maia in Private Mendix Platform"
 url: /private-mendix-platform/maia/
 description: "Provides information on Maia options in Private Mendix Platform, and on how to configure and verify Maia with your own LLM provider."
-weight: 51
+weight: 20
 ---
 
 ## Introduction

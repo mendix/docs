@@ -3,7 +3,7 @@ title: "Access Management in Private Mendix Platform"
 url: /private-mendix-platform/access-management/
 aliases:
     - /private-mendix-platform/dynamic-role-management/
-weight: 55
+weight: 25
 description: "Documents how Private Mendix Platform controls what users can do on the platform and to individual apps, namespaces, and Marketplace content."
 ---
 

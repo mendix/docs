@@ -1,9 +1,9 @@
 ---
-title: "NIST 800-53 Compliance for Private Mendix Platform"
+title: "Compliance for Private Mendix Platform"
 linktitle: "NIST 800-53 Compliance"
 url: /private-mendix-platform/nist-controls/
 description: "Documents the Private Mendix Platform's compliance with the NIST 800-53 security framework."
-weight: 10
+weight: 70
 no_list: false 
 description_list: true
 ---

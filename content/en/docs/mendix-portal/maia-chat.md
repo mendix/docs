@@ -20,7 +20,10 @@ For information on Mendix data storage policies and practices for Maia, see [Mai
 
 ## Using Maia Chat
 
-The Maia Chat interface is displayed as a side panel to the right of the Mendix Portal Home Page. You can start using Maia Chat either by clicking one of the demo questions or by asking your own question in the chatbox.
+The Maia Chat interface is displayed as a side panel to the right of the Mendix Portal Home Page.     
+You can start using Maia Chat either by clicking one of the demo questions or by asking your own question in the chatbox.
+
+You can open or close Maia Chat by using the **Maia** ({{% icon name="sparkles" %}}) icon.
 
 ## Asking Follow-Up Questions {#follow-up}
 

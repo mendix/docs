@@ -7,7 +7,7 @@ description: "Describes the Accessibility Helper widget, which is available in t
 
 ## Introduction
 
-The [Accessibility Helper](https://marketplace.mendix.com/link/component/114803/) widget allows a user to add a list of HTML properties to elements in the HTML `page.carousel`.
+The [Accessibility Helper](https://marketplace.mendix.com/link/component/114803/) widget adds HTML attributes, such as ARIA attributes, to elements of the widgets placed inside it.
 
 ### Features
 

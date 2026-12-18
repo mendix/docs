@@ -75,7 +75,7 @@ Mendix recommends using the latest patch version of an MTS version as this will 
 
 #### Support Duration
 
-In contrast to an LTS version, support for an MTS version ends three months after the next major version is released.
+Support for an MTS version ends when an LTS version is released within the same major version.
 
 #### Support with Patch Releases
 

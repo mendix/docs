@@ -27,7 +27,7 @@ To access Software Composition information, make sure you meet the following pre
     * 10.24.18 and above 
     * 9.24.43 and above
 
-   SBOMs created on older versions may contain inaccuracies. Software Composition flags SBOMs and findings created on older versions.    
+   SBOMs created on older versions may contain inaccuracies. Software Composition flags SBOMs created on unsupported versions and does not calculate findings for packages running on unsupported runtime versions. As a result, you may see fewer findings.    
    To make sure you have an SBOM without inaccuracies, upgrade to one of the supported versions. Upon upgrade, the model is checked and fixed, resulting in a corrected SBOM.    
    
    **Known limitation** – Some issues cannot be fixed automatically. The corresponding components remain flagged. To fix any flagged components that remain after the upgrade, take one of these actions:
@@ -54,6 +54,12 @@ You can find the component dependencies for each non-expired deployment package 
 
 After you create a deployment package, the **Software Composition** page usually becomes visible within a few minutes. However, in rare cases, it can take up to a day. Mendix is working to improve performance.
 
+## Notifications on New Critical Findings {#notifications}
+
+When a new critical finding is identified, a notification is sent by email and in the platform to the company admins and to the technical contacts of the affected apps. You can adjust what constitutes a critical finding on the [Scoring Criteria](/control-center/scoring-criteria-tab/) tab.
+
+If more apps are deployed with the same finding after the initial notification, admins are not notified again. Admins are notified again only if a finding is fixed and then reintroduced.
+
 ## Guidance
 
 Click **{{% icon name="book-closed" %}} Guidance** in the upper-right corner of the **Software Composition** page to find a video outlining the main features and links to detailed information.
@@ -64,6 +70,8 @@ The **Software Composition** page is made up of these tabs, which help view and 
 
 * [The Overview tab](/control-center/overview-tab/)
 * [The Components tab](/control-center/components-tab/)
+* [The Policy Status tab](/control-center/policy-status/)
+* [The Findings tab](/control-center/findings-tab/)
 * [The Scoring Criteria tab](/control-center/scoring-criteria-tab/)
 
 Access the links to find out more about each of them.

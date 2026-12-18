@@ -18,7 +18,11 @@ Optionally you can provide the dialog title and dialog type, to specify which di
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
---- | --- | --- | ---
-Dialog Title | String | no | The title of the dialog you want to cancel
-Dialog Type | Enumeration | no | The type of the dialog you want to cancel
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Dialog Title | String | no | The title of the dialog you want to cancel |
+| Dialog Type | Enumeration | no | The type of the dialog you want to cancel |
+
+{{< /expandable-table >}}

@@ -6,10 +6,6 @@ description: "Agents Kit 2: Reference documentation for the Conversational UI mo
 aliases:
     - /agents/reference-guide/conversational-ui/
     - /agents/genai-for-mx/conversational-ui/
-    - /appstore/modules/genai/conversational-ui/
-    - /appstore/modules/genai/conversational-ui-module/conversational-ui/
-    - /appstore/modules/genai/conversational-ui-module/
-    - /appstore/modules/genai/genai-for-mx/conversational-ui/
 ---
 
 ## Introduction {#introduction}
@@ -25,7 +21,7 @@ Typical use cases for Conversational UI include the following:
 * Create a chat interface for users to chat with [large language models](/agents/glossary/#large-language-model) (LLMs). 
 * Allow users to switch between different implementations by switching providers. 
 * Include advanced capabilities to control the model's behavior, for example, by setting the temperature parameter.
-* Extend the chat interface with advanced concepts, such as [RAG](/agents/glossary/#retrieval-augmented-generation) or the ReAct pattern. For more information, see [GenAI Concepts](/agents/get-started/).
+* Extend the chat interface with advanced concepts, such as [RAG](/agents/glossary/#retrieval-augmented-generation) or the ReAct pattern.
 
 ### Features {#features}
 
@@ -49,11 +45,11 @@ The Conversational UI module provides the following functionalities:
 
 This module is intended to simplify the process of building chat interactions between a human user and an AI model. It is not designed to support conversations between two human users.
 
-### Prerequisites {#prerequisites}
+### Dependencies {#dependencies}
 
 This page documents Conversational UI module versions [compatible with Agents Kit 2](/agents/agents-kit-2/#core-modules), so make sure to use an app running on Studio Pro 11.12 or above.
 
-Ensure that you have the prerequisite modules that Conversational UI requires. These modules are included by default in the [Agents Kit starter apps](/agents/agents-kit-2/#starter-apps). If you do not have the following modules, install them manually.
+Ensure that you have the modules that Conversational UI requires. These modules are included by default in the [Agents Kit starter apps](/agents/agents-kit-2/#starter-apps). If you do not have the following modules, install them manually.
 
 * [GenAI Commons](https://marketplace.mendix.com/link/component/239448)
 * [Agent Commons](https://marketplace.mendix.com/link/component/240371)
@@ -62,7 +58,13 @@ Ensure that you have the prerequisite modules that Conversational UI requires. T
 * [Nanoflow Commons](https://marketplace.mendix.com/link/component/109515)
 * [Web Actions](https://marketplace.mendix.com/link/component/114337)
 
-Finally, set up a connector that is compatible with [GenAI Commons](/agents/agents-kit-2/reference-guide/commons/). One option is to use the [Mendix Cloud GenAI connector](https://marketplace.mendix.com/link/component/239449). For more information on how to configure this connector, see the [Configuration](/agents/agents-kit-2/mx-cloud-genai/mxgenai-connector/#configuration) section of *Mendix Cloud GenAI connector*. Additionally, Mendix offers platform-supported integration with [(Azure) OpenAI](/agents/agents-kit-2/reference-guide/external-connectors/openai/) and [Amazon Bedrock](/agents/agents-kit-2/reference-guide/external-connectors/bedrock/). If desired, you need to download these integrations manually from the Marketplace. Alternatively, you can integrate with custom models by creating your own connector and making its operations and object structure compatible with the [GenAI Commons](/agents/agents-kit-2/reference-guide/commons/) `Request` and `Response`.
+### Prerequisites {#prerequisites}
+
+Set up a connector that is compatible with [GenAI Commons](/agents/agents-kit-2/reference-guide/commons/). Choose one of the following options:
+
+* Use the [Mendix Cloud GenAI connector](https://marketplace.mendix.com/link/component/239449). For configuration details, see [Configuration](/agents/agents-kit-2/mx-cloud-genai/mxgenai-connector/#configuration) in *Mendix Cloud GenAI connector*.
+* Use a platform-supported integration with [(Azure) OpenAI](/agents/agents-kit-2/reference-guide/external-connectors/openai/) or [Amazon Bedrock](/agents/agents-kit-2/reference-guide/external-connectors/bedrock/). Download these integrations from Marketplace.
+* Create your own connector for custom models. Make its operations and object structure compatible with the [GenAI Commons](/agents/agents-kit-2/reference-guide/commons/) `Request` and `Response`.
 
 ## Installation {#installation}
 
@@ -88,12 +90,16 @@ The main entities are shown for reference in the diagram below. For technical do
 
 Make sure that the module role `User` is part of the user roles that are intended to chat with the model. Optionally, you can grant the `_addOn_ReadAll` role to Admins, so that users with that role can read all messages. Roles for usage monitoring and traceability are related to the respective monitoring snippets and pages.
 
+{{< expandable-table >}}
+
 | Module role | Description |
 | --- | --- |
 | `User` | Role needed for every user that should be able to interact with the chat components. Users can only read their messages (and related data). |
 | `_addOn_ReadAll` | Role can be granted additionally. Users with both roles can read all chat data. |
 | `UsageMonitoring` | Can view and export all token usage data. This is related to a module role with the same name in the GenAI Commons module. |
 | `TraceMonitoring` | Can view and access traceability data for monitoring and debugging purposes. This is related to the traceability functionality introduced with the GenAI Commons module. |
+
+{{< /expandable-table >}}
 
 ### Creating the Chat UI {#ui-components} 
 
@@ -233,7 +239,7 @@ A workaround is to make changes to persistable objects—for example, `ChatConte
 
 ### Human in the Loop {#human-in-the-loop}
 
-When using the [Function Calling](/agents/function-calling/) pattern by adding tools to the request, you can control when those tools get executed and if they are visible to the user by setting [user access approval](/agents/agents-kit-2/reference-guide/commons/#enum-useraccessapproval) per tool. [Human in the loop](/agents/glossary/#human-in-the-loop) describes a pattern where the AI can perform powerful tasks, but still requires humans to take certain decisions and oversee the agent's behavior. When using the ConversationalUI module, its basic action microflow pattern to execute requests with history and UI snippets to display the chat, human in the loop works out of the box. Note that action microflows are called until there is a final assistant's response as described in [Using Tool or Knowledge Base Calling](#action-microflow-tool-calling) section above, even if all tools are executed without user interaction.
+When using the [Function Calling](/agents/glossary/#tool-calling) pattern by adding tools to the request, you can control when those tools get executed and if they are visible to the user by setting [user access approval](/agents/agents-kit-2/reference-guide/commons/#enum-useraccessapproval) per tool. [Human in the loop](/agents/glossary/#human-in-the-loop) describes a pattern where the AI can perform powerful tasks, but still requires humans to take certain decisions and oversee the agent's behavior. When using the ConversationalUI module, its basic action microflow pattern to execute requests with history and UI snippets to display the chat, human in the loop works out of the box. Note that action microflows are called until there is a final assistant's response as described in [Using Tool or Knowledge Base Calling](#action-microflow-tool-calling) section above, even if all tools are executed without user interaction.
 
 If you are not using the ConversationalUI module for [chat with history executions](/agents/agents-kit-2/reference-guide/commons/#chat-completions-with-history) or your use case does not contain a chat history, but is [task-based (without history)](/agents/agents-kit-2/reference-guide/commons/#chat-completions-without-history), you need to implement the following actions:
 
@@ -252,6 +258,8 @@ The ConversationalUI module comes with stylesheets that are intended to work on 
 
 The following variables have a default value defined in the Conversational UI module. You can override the values by setting a custom value in the _custom-variables.scss file or your styling module. 
 
+{{< expandable-table >}}
+
 | Variable name | Description |
 | --- | --- |
 | `chat-width` | the max-width of the chat UI in a full-page setup |
@@ -265,11 +273,15 @@ The following variables have a default value defined in the Conversational UI mo
 | `chat-bubble-user-background` | the background color of a user message in the pop-up and sidebar chat | 
 | `chat-bubble-assistant-background` | the background color of an assistant message in the pop-up and sidebar chat |
 
+{{< /expandable-table >}}
+
 You can find the default values of these variables in the `_chat-variables.scss` file that is shipped with this module.
 
 #### Creating Custom SCSS {#customize-styling-classes}
 
 You can use the following classes in your custom stylesheets to create SCSS selectors, override the default Conversational UI styling, and modify the behavior of chat elements in your app. 
+
+{{< expandable-table >}}
 
 | Class name | Target element |
 | --- | --- | 
@@ -285,9 +297,13 @@ You can use the following classes in your custom stylesheets to create SCSS sele
 | `message--user` | a user message in the conversation |  
 | `chat-bubble-wrapper--user` | a user message in the pop-up and sidebar chat |  
 
+{{< /expandable-table >}}
+
 #### Creating a Custom Page {#custom-page}
 
 You may need to use the following classes when building a more complex custom page that includes Conversational UI components.
+
+{{< expandable-table >}}
 
 | Class name | Description |
 | --- | --- | 
@@ -298,6 +314,8 @@ You may need to use the following classes when building a more complex custom pa
 | `chat-dataview--display-contents` | To be added to any data view around chat components and its direct child `div` containers to prevent them from breaking the flex-flow on the page | 
 | `chat-page--fullheight` | To be added to the container of a full-screen chat to ensure it fills available space and maintains proper flex layout with wrapping and padding | 
 | `chat-page--fullheight-centered` | To be added to a full-screen chat container to center it on the page with a maximum width, while preserving the full-height flex layout and wrapping | 
+
+{{< /expandable-table >}}
 
 #### Markdown Rendering
 

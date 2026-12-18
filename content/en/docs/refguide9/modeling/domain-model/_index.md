@@ -16,6 +16,8 @@ Below is a domain model that defines customers and orders. The names of the enti
 
 {{< figure src="/attachments/refguide9/modeling/domain-model/annotated-domain-model.png" alt="Domain Model annotated with structure" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Element | Displays |
 | --- | --- |
 | Annotation | A comment explaining an aspect of the domain model |
@@ -32,6 +34,8 @@ Below is a domain model that defines customers and orders. The names of the enti
 | Attribute Type | The [type](/refguide9/attributes/#type) of data stored in this attribute |
 | Non-persistable Entity | This is an entity which is not stored in a database but only stored temporarily within the app |
 
+{{< /expandable-table >}}
+
 ## Implementation {#implementation}
 
 In the database every entity is stored in a separate table and has columns for the attributes defined in Studio Pro (except those which are calculated), the system attributes, and a unique object identifier. If an entity has specializations there is also a column indicating which specialization the object belongs to. An association is stored in a junction table with the identifiers (ID) of both objects.
@@ -42,24 +46,36 @@ Take a look at the following domain model.
 
 The entity 'Customer' is stored in the table 'module$customer' which is shown below. Take note of the 'system$owner' and 'system$changedby' columns which contain the IDs of the 'User' objects from the 'System' module.
 
+{{< expandable-table >}}
+
 | id | createddate | changeddate | system$owner | system$changedby | fullname |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 2006-10-24 08:10:45.053 | 2009-11-27 09:56:45.099 | 66 | 29 | Steve Jobs |
 | 3 | 2007-09-30 09:56:45.099 | 2008-04-01 08:10:45.053 | 66 | 34 | Bill Gates |
 
+{{< /expandable-table >}}
+
 The association 'Order_Customer' is stored in the table 'module$order_customer' which is shown below. Both columns contain IDs of the associated objects.
+
+{{< expandable-table >}}
 
 | module$orderid | module$customerid |
 | --- | --- |
 | 8 | 1 |
 | 5 | 3 |
 
+{{< /expandable-table >}}
+
 The entity 'Order' is stored in the table 'module$order' which is shown below. It is similar to the table of the entity 'Customer'. However all system attributes have been disabled and are not stored in the table.
+
+{{< expandable-table >}}
 
 | id | number | date |
 | --- | --- | --- |
 | 5 | 5 | 2009-11-27 09:56:45.099 |
 | 8 | 8 | 2008-04-01 08:10:45.053 |
+
+{{< /expandable-table >}}
 
 ## Read More
 

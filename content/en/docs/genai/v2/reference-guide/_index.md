@@ -7,8 +7,6 @@ description: "Agents Kit 2: Technical reference documentation for Agents Kit 2 m
 no_list: false
 aliases:
     - /agents/reference-guide/
-    - /appstore/modules/genai/genai-for-mx/
-    - /appstore/modules/genai/reference-guide/
 ---
 
 ## Introduction {#introduction}

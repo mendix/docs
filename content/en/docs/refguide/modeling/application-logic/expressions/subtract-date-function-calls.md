@@ -20,18 +20,26 @@ The `subtractMilliseconds` function subtracts a specified number of milliseconds
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                       | Type          |
 | ------------------------------------------- | ------------- |
 | Initial date                                | Date and time |
 | The number of milliseconds to be subtracted | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A date and time value that is the result of subtraction of the specified number of *milliseconds* from the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -55,18 +63,26 @@ The `subtractSeconds` function subtracts a specified number of seconds from a da
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                  | Type          |
 | -------------------------------------- | ------------- |
 | Initial date                           | Date and time |
 | The number of seconds to be subtracted | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A date and time value that is the result of subtraction of the specified number of *seconds* from the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -90,18 +106,26 @@ The `subtractMinutes` function subtracts a number of minutes from a date.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                  | Type          |
 | -------------------------------------- | ------------- |
 | Initial date                           | Date and time |
 | The number of minutes to be subtracted | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A date and time value that is the result of subtraction of the specified number of *minutes* from the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -125,18 +149,26 @@ The `subtractHours` function subtracts a number of hours from a date.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                | Type          |
 | ------------------------------------ | ------------- |
 | Initial date                         | Date and time |
 | The number of hours to be subtracted | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A date and time value that is the result of subtraction of the specified number of *hours* from the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -160,18 +192,26 @@ The `subtractDaysUTC` function subtracts a number of days from a date. `subtract
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                               | Type          |
 | ----------------------------------- | ------------- |
 | Initial date                        | Date and time |
 | The number of days to be subtracted | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A date and time value that is the result of subtraction of the specified number of *days* from the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -195,18 +235,26 @@ The `subtractWeeksUTC` function subtracts a number of weeks from a date using th
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                | Type          |
 | ------------------------------------ | ------------- |
 | Initial date                         | Date and time |
 | The number of weeks to be subtracted | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A date and time value that is the result of subtraction of the specified number of *weeks* from the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -230,18 +278,26 @@ The `subtractMonthsUTC` function subtracts a number of months from a date using 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                 | Type          |
 | ------------------------------------- | ------------- |
 | Initial date                          | Date and time |
 | The number of months to be subtracted | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A date and time value that is the result of subtraction of the specified number of *months* from the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -265,18 +321,26 @@ The `subtractQuartersUTC` function subtracts a number of quarters from a date us
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                | Type          |
 | ------------------------------------ | ------------- |
 | Initial date                         | Date and time |
 | The number of years to be subtracted | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A date and time value that is the result of subtraction of the specified number of *quarters* from the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -300,18 +364,26 @@ The `subtractYearsUTC` function subtracts a number of years from a date using th
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                | Type          |
 | ------------------------------------ | ------------- |
 | Initial date                         | Date and time |
 | The number of years to be subtracted | Integer       |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type          |
 | ------------------------------------------------------------ | ------------- |
 | A date and time value that is the result of subtraction of the specified number of *years* from the *initial date*. | Date and time |
+
+{{< /expandable-table >}}
 
 ### Example
 

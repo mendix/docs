@@ -49,10 +49,14 @@ Miscellaneous:
 
 This property determines in which mode the scroll container operates.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Headline  *(default)* | The top and bottom regions extend the entire width of the container and the remaining regions are placed in the middle. |
 | Sidebar | The side panels extend the full height of the container. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}This property is not supported on native mobile pages.{{% /alert %}}
 
@@ -60,10 +64,14 @@ This property determines in which mode the scroll container operates.
 
 This property determines what happens when the content of a region does not fit in the region.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Per region *(default)*  | Every region will show its own scroll bar in case its content does not fit. |
 | Full widget | The scroll container will grow to fit its contents and will leave scrolling to its parent. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}This property is not supported on native mobile pages.{{% /alert %}}
 

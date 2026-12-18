@@ -118,6 +118,8 @@ The check function is async, so you can use `await` when loading other model ele
 
 ## ConsistencyError Properties
 
+{{< expandable-table >}}
+
 | Property           | Required | Description                                 |
 |--------------------|----------|---------------------------------------------|
 | `errorCode`        | Yes      | Unique code                                 |
@@ -125,6 +127,8 @@ The check function is async, so you can use `await` when loading other model ele
 | `severity`         | Yes      | `"error"`, `"warning"`, or `"deprecation"`  |
 | `elementText`      | No       | Text shown in the Element column            |
 | `propertyName`     | No       | Name of the property with the error         |
+
+{{< /expandable-table >}}
 
 ## Checking References to Other Documents
 

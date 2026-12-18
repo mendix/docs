@@ -53,7 +53,7 @@ The default language is the language of the user interface of your app. Choose t
 
 Specify the directory in which the files for your app are stored.
 
-If you enable online services for the new app, the suffix *-main* is added to the directory name automatically. This indicates that the directory contains the main branch line of your app. While working on your app, you can create new branches and download them to other directories. For more information on branch line management, see [Branch Line Manager](/refguide/branch-line-manager-dialog/).
+If you enable online services for the new app, the suffix *-main* is added to the directory name automatically. This indicates that the directory contains the main branch line of your app. While working on your app, you can create new branches and download them to other directories. For more information on branch line management, see [Branches Pane](/refguide/branches-pane/).
 
 You can change the default directory in which new apps are stored in the [Preferences](/refguide/preferences-dialog/#default-directory) dialog box.
 

@@ -391,6 +391,17 @@ Never use just "pop-up" on its own to describe a UI entity.
 
 Capitalize, as this is the name of a product.
 
+## prefixes
+
+Generally, write words with a prefix as one word, without a hyphen (for example, autofill, multiline, predefined, rerun, subfolder), following Merriam-Webster's spelling conventions.
+
+Keep the hyphen in these cases:
+
+* Names and UI labels that use a hyphen
+* The Mendix terms "sub-microflow," "sub-nanoflow," "sub-process," and "sub-workflow"
+* Words whose meaning changes without it, such as "re-sign" and "resign"
+* Before a capitalized proper noun
+
 ## pronouns & gender identity
 
 Use "they" instead of "he," "she," "he/she," or "he or she." You can also use "the user."
@@ -501,7 +512,7 @@ Spell as two words unless referencing code where it is one word (like in "`timez
 
 Can use as a noun.
 
-You may notice an **Enable dev mode** toggle on the app home page.
+> You may notice an **Enable dev mode** toggle on the app home page.
 
 Can use as a verb.
 

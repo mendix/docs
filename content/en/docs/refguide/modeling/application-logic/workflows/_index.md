@@ -62,6 +62,8 @@ Mendix provides a development platform which supports multiple editors. This ena
 
 The table below presents a few use cases that are a good fit for Mendix workflows:
 
+{{< expandable-table >}}
+
 | Use case | Description |
 | --- | --- |
 | Supply chain management in regulated industries | Companies in highly regulated process industries can use Mendix workflows to manage supply chain changes, such as changes in packaging, weight, and other conditions. Mendix workflows validate and assess the impact of these changes at each stage, ensuring smooth adaptation to evolving requirements. |
@@ -69,6 +71,8 @@ The table below presents a few use cases that are a good fit for Mendix workflow
 | Maintenance plan approval | For customers who have migrated their industrial equipment maintenance plans from spreadsheets to Mendix, workflows provide a structured review and approval process for changes of predefined maintenance plans. |
 | Dynamic business process support for a new product launch | For companies needing rapid application development to support end-to-end business processes for new product launches, Mendix workflows can be integrated for the subsequent legal and financial review and approval. |
 | Automated customer onboarding process | Organizations that need to streamline customer onboarding can use Mendix workflows to automate the process across multiple systems and involve user intervention for invalid situations. This ensures a smooth onboarding experience. |
+
+{{< /expandable-table >}}
 
 For more information on a concrete use case, see [Configuring a Workflow in Studio Pro for the Employee Onboarding Process](/refguide/workflow-how-to-configure/).
 

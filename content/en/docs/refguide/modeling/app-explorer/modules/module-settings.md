@@ -39,6 +39,8 @@ There are three types of modules, and the choice of type depends on the purpose 
 
 {{% alert color="warning" %}}
 If you switch from an add-on or solution module to an app module, or from an app module to a solution or an add-on module, the module data is lost once the new version of the app is deployed. Switching from an add-on to a solution module and from a solution to an add-on module is possible without loss of data. 
+
+In Studio Pro 11.18 and above, consumers can replace an add-on or solution module with a new version that is an app module and keep the module data. For more information, see the [Replacing an Add-on or Solution Module with an App Module](/refguide/consume-add-on-modules-and-solutions/#replace-with-app-module) section in *Consuming Add-on Modules and Solutions*.
 {{% /alert %}}
 
 #### App Module {#app-module}
@@ -166,18 +168,19 @@ The legacy `package.xml` metadata file is not mentioned in `manifest.json` but i
 
 If you try to import a module package that was created with a newer version of Studio Pro than the one you are using, Studio Pro shows an error and cancels the import. Upgrade to a compatible version of Studio Pro before importing the package.
 
-### Location {#location}
+### Imported Module {#imported-module}
 
 {{% alert color="info" %}}
-This setting is available for Studio Pro 11.13 and above.
+This setting is available for Studio Pro 11.18 and above. In Studio Pro 11.13 through 11.17, it was called the **Location** setting.
 {{% /alert %}}
 
-The **Location** setting determines where the module appears in the App Explorer. You can choose one of the following options:
+The **Imported module** setting determines where the module appears in the App Explorer.
 
-* **Module list** (default) – The module appears in the regular module list at the bottom of the App Explorer
-* **Marketplace modules** – The module appears under the **Marketplace modules** node in the **App** node within the App Explorer
+If the toggle is off, the module appears in the regular module list at the bottom of the App Explorer. If the toggle is on, the module appears under the **Imported modules** node in the **App** node.
 
-Modules imported from the Marketplace are automatically set to **Marketplace modules**. You can change this setting at any time to organize your modules based on your preferences.
+{{< figure src="/attachments/refguide/modeling/app-explorer/modules/module-settings/imported-module.png" alt="" >}}
+
+Modules imported from the Marketplace are automatically set as imported modules. These modules are read-only by default. You can change this setting at any time to organize your modules based on your preferences.
 
 ## Read More
 

@@ -84,11 +84,15 @@ This is the image that is displayed if no image is uploaded.
 
 The table below describes possible ways to specify the width of an image: 
 
+{{< expandable-table >}}
+
 | Value | Definition |
 | --- | --- |
 | Pixels | The width is specified in a number of pixels. If you specify both width and height, the image will be scaled automatically: the proportions will be kept, the picture will not be stretched. |
 | Percentage  *(default)* | The width is specified in a percentage of the original width. It can be larger than its original width in which case the image is stretched. |
 | Auto | The width of the given image is used. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Not supported on native mobile pages.
@@ -104,11 +108,15 @@ Default: *0*
 
 The table below describes possible ways to specify the height of an image: 
 
+{{< expandable-table >}}
+
 | Value      | Definition                                                   |
 | ---------- | ------------------------------------------------------------ |
 | Pixels     | The height is specified in a number of pixels. If you specify both width and height, the image will be scaled automatically: the proportions will be kept, the picture will not be stretched. |
 | Percentage | The height is specified in a percentage of the original height. It can be larger than its original height in which case the image is stretched. |
 | Auto  *(default)*       | The height of the given image is used.                       |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}This property is not supported on native mobile pages.{{% /alert %}}
 

@@ -12,6 +12,12 @@ To see the current status of the Mendix Pipelines, see [Mendix Status](https://s
 
 ## 2026
 
+### Dec 17, 2026
+
+#### New Features
+
+* You can now rename steps in a Mendix Pipeline. Give each step a name that describes its purpose, especially when a Mendix Pipeline contains multiple instances of the same step. For more information, refer to [Renaming a Mendix Pipeline Step](/developerportal/deploy/mendix-pipelines/#renaming-a-mendix-pipeline-step).
+
 ### Nov 19, 2026
 
 #### New Features

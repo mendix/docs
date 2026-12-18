@@ -108,7 +108,7 @@ In the **Application Status** section of the **General** tab, you can find the f
 Renaming an environment's subdomain suffix or display name is only applicable to flexible applications.
 {{% /alert %}}
 
-If you are the app's [Technical Contact](/developerportal/general/app-roles/#technical-contact), you can rename the environment’s **Subdomain Suffix** or **Display Name** by clicking **Change** next to either of the options.
+If you are the app's [Technical Contact](/developerportal/access-management/app-roles/#technical-contact), you can rename the environment’s **Subdomain Suffix** or **Display Name** by clicking **Change** next to either of the options.
 
 * **Display Name requirements**:
     * Must start and end with an alphanumeric or non-latin character
@@ -254,6 +254,8 @@ Earlier versions of Mendix Cloud had a setting that let you prevent embedding yo
 
 Mendix Cloud supports the following HTTP headers in the Mendix Portal:
 
+{{< expandable-table >}}
+
 | Header                        | Description |
 | ----------------------------- | ----------- |
 | `Access-Control-Allow-Origin` | Indicates whether the response can be shared with requesting code from the given origin. |
@@ -264,6 +266,8 @@ Mendix Cloud supports the following HTTP headers in the Mendix Portal:
 | `X-Frame-Options`             | Indicates whether or not a browser should be allowed to render a page in a `<frame>`, `<iframe>`, `<embed>`, or `<object>`. The default is not to allow apps to be rendered inside frames. This was the value set previously to prevent embedding in an iframe.<br/>For details on running your app inside an iframe, see [Running Your App in an Iframe](#iframe), below. |
 | `X-Permitted-Cross-Domain-Policies` | Specifies whether the page can load resources from a different domain. |
 | `X-XSS-Protection`            | Stops pages from loading when they detect reflected cross-site scripting (XSS) attacks.<br/>{{% alert color="warning" %}}This header is [deprecated](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection) and not recommended for new implementations.{{% /alert %}} |
+
+{{< /expandable-table >}}
 
 There are three types of values for these headers:
 
@@ -287,6 +291,8 @@ For more information about HTTP headers, see [MDN's HTTP headers overview](https
 
 Mendix and the deployment environment automatically add some non-configurable response headers. These are listed below.
 
+{{< expandable-table >}}
+
 | Response Header | Added In |
 | --------------- | -------- |
 | `cache-control`| The buildpack for *index.html* and *login.html* – the Mendix Runtime for other pages |
@@ -294,9 +300,11 @@ Mendix and the deployment environment automatically add some non-configurable re
 | `strict-transport-security` | TLS terminating webservers – set to `max-age=31536000` (365 days, in seconds)|
 | `X-Request-ID` | Kubernetes to track requests through the Mendix Cloud platform |
 
+{{< /expandable-table >}}
+
 #### Running Your App in an Iframe {#iframe}
 
-Most browsers have additional security to ensure that iframes are only allowed when they are from the same domain as the main page. The defaults for these vary by browser version. This security is controlled through `SameSite` cookies. For more information, see [SameSite Cookies Explained](https://web.dev/samesite-cookies-explained/).
+The `SameSite` cookie attribute controls whether the browser can send a cookie when the iframe and the main page are on different sites. For more information, see [SameSite Cookies Explained](https://web.dev/samesite-cookies-explained/).
 
 {{% alert color="info" %}}
 There can be additional issues when using cookies in iframes for end-users using the Safari browser. Resolving these issues is outside the control of Mendix. For more information, see [Full Third-Party Cookie Blocking and More](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/).
@@ -304,13 +312,15 @@ There can be additional issues when using cookies in iframes for end-users using
 
 ##### Using Custom Domains
 
-To avoid security issues when you want to embed the app in an iframe, use [custom domains](/developerportal/deploy/custom-domains/). This way, you can ensure that the app you want to embed is part of the same domain. For example, if your page is `mainpage.domain.name`, then the app embedded in the iframe should be `appname.domain.name`.
+You can use [custom domains](/developerportal/deploy/custom-domains/) to keep the app and the main page on the same site. For example, `https://mainpage.domain.name` can embed `https://appname.domain.name` without requiring cross-site cookies.
 
 ##### Applying a Different SameSite Setting {#samesite}
 
-You can control the value of `SameSite` in your cookies. For Studio Pro 9.0 and above, the default is `SameSite=Strict`, which means that they cannot be used in an iframe
+You can control the value of `SameSite` in your cookies. For Studio Pro 9.0 and above, the default is `SameSite=Strict`, which prevents the browser from sending these cookies in a cross-site iframe.
 
 You can change this value in the `com.mendix.core.SameSiteCookies` [custom runtime setting](#custom-runtime-settings) if you want to change iframe restrictions for your app.
+
+In Mendix 11.18.0 and above, you can set the `ServerResponse.PartitionedCookies` [custom runtime setting](#custom-runtime-settings) to `true`. When the app is served over HTTPS, the runtime partitions its HttpOnly cookies and sets `SameSite=None` on them. In browsers that support Cookies Having Independent Partitioned State (CHIPS), the app can maintain a separate session for each top-level site even when the browser blocks unpartitioned third-party cookies. For more information, see [ServerResponse.PartitionedCookies](/refguide/custom-settings/#ServerResponsePartitionedCookies) in *Runtime Customization*.
 
 {{% alert color="warning" %}}
 The `SAMESITE_COOKIE_PRE_MX812` setting is implemented the next time your app is deployed after you apply the change.
@@ -326,6 +336,10 @@ Change this to add the required attributes. Here is an example:
 ```js
 document.cookie = "originURI=/login.html" + (window.location.protocol === "https:" ? ";SameSite=None;Secure" : "")
 ```
+
+{{% alert color="info" %}}
+If the browser blocks unpartitioned third-party cookies, a cross-site iframe cannot use `originURI` for the sign-in redirect. [Setting `ServerResponse.PartitionedCookies` to `true`](#samesite) does not help as it does not partition `originURI` because it is not an HttpOnly cookie.
+{{% /alert %}}
 
 #### Content Security Policy {#csp}
 
@@ -398,6 +412,8 @@ Click **Save** to apply your range. The new values take effect within a few minu
 
 IP addresses must be within the following ranges:
 
+{{< expandable-table >}}
+
 | IP Start    | IP End          |
 | ----------- | --------------- |
 | 0.0.0.0     | 9.255.255.255   |
@@ -405,6 +421,8 @@ IP addresses must be within the following ranges:
 | 169.255.0.0 | 172.15.255.255  |
 | 172.32.0.0  | 192.167.255.255 |
 | 192.169.0.0 | 255.255.255.255 |
+
+{{< /expandable-table >}}
 
 ### IP Access Restrictions {#ip-access-restrictions}
 
@@ -465,6 +483,8 @@ When using the **Log Levels** tab, bear in mind the following considerations:
 
 The log level types are as follows:
 
+{{< expandable-table >}}
+
 | Level    | Color  | Description |
 | -------- | ------ | ----------- |
 | Trace    |        | Provides highly detailed information. Trace level messages are written only to logs. |
@@ -473,6 +493,8 @@ The log level types are as follows:
 | Warning  | Orange | Indicates that something unexpected happened or warns about an upcoming problem (for example, "disk space low"). The application is still working as expected. |
 | Error    | Red    | Indicates a serious problem that prevented the application from performing some function. |
 | Critical | White text, red background | Indicates that a serious error has occurred; the application may be unable to continue running. |
+
+{{< /expandable-table >}}
 
 For more information about log levels, see [How to Set Log Levels](/howto/monitoring-troubleshooting/log-levels/).
 
@@ -594,7 +616,7 @@ If you want to add, edit, or delete a tag, make the change on the **Tags** tab a
 
 ## The Services Tab {#services}
 
-In the **Services** tab, the [Technical Contact](/developerportal/general/app-roles/#technical-contact) decides the custom services for each environment. The Technical Contact must first enable a service for the app, after which you can then activate or deactivate these services for individual environments as needed. For more information, see [Services](/developerportal/deploy/environments/#services). 
+In the **Services** tab, the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) decides the custom services for each environment. The Technical Contact must first enable a service for the app, after which you can then activate or deactivate these services for individual environments as needed. For more information, see [Services](/developerportal/deploy/environments/#services). 
 
 ### Available Services
 

@@ -42,12 +42,16 @@ A user role is a combination of module roles. An end-user that signs into the sy
 
 Say, for example, you have an app with two modules: ProjectManagement and System. The ProjectManagement module has two module roles: TeamLeader, TeamMember; and the System module contains User and Administrator module roles. In this case, you would like to define two app user roles, the team leaders and team members so you only need two user roles. You define those two user roles at app level and assign module roles to them. The table below shows which module roles are contained within the user roles. Note that you always need at least the User role in the System module.
 
+{{< expandable-table >}}
+
 | Module Roles for User Role 'TeamMember' | Module Roles for User Role 'TeamLeader' |
 | --------------------------------------- | --------------------------------------- |
 | ProjectManagement.TeamMember            | ProjectManagement.TeamMember            |
 |                                         | ProjectManagement.TeamLeader            |
 | System.User                             | System.User                             |
 |                                         | System.Administrator                    |
+
+{{< /expandable-table >}}
 
 ### Entity Access vs. Document Access {#entity-vs-page-access}
 
@@ -81,7 +85,7 @@ Mendix applications that are deployed to SAP BTP can have SSO with SAP's IdP. Me
 
 ## Building an App as a Team {#team}
 
-If you want to invite your colleagues to build your app, you can manage the **Team** in [Projects](https://projects.home.mendix.com/). Only team members who are invited to your app can access it (as a project to collaborate on). You can assign app roles to them. These team member roles define what they can access and change in the app in the backend while developing the app and are different from end-user roles which define what users can access in a running app. For more information, refer to [Team](/developerportal/general/team/) in the **Projects** documentation.
+If you want to invite your colleagues to build your app, you can manage the **Team** in [Projects](https://projects.home.mendix.com/). Only team members who are invited to your app can access it (as a project to collaborate on). You can assign app roles to them. These team member roles define what they can access and change in the app in the backend while developing the app and are different from end-user roles which define what users can access in a running app. For more information, refer to [Access Management](/developerportal/access-management/) in the **Projects** documentation.
 
 ## The System Module
 

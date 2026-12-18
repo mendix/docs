@@ -87,7 +87,7 @@ You can promote the package to another environment by clicking **Promote**.
 
 #### Environment Settings
 
-If you are the [Technical Contact](/developerportal/general/app-roles/#technical-contact), you can use **Environment Settings** ({{< icon name="cog" >}}) to choose the default target for the deployment package. If you do not select a target, the `.mda` packages is built and uploaded without being deployed.
+If you are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact), you can use **Environment Settings** ({{< icon name="cog" >}}) to choose the default target for the deployment package. If you do not select a target, the `.mda` packages is built and uploaded without being deployed.
 
 ### Deployment Packages Tab{#deployment-packages-tab}
 
@@ -156,7 +156,7 @@ Follow these steps to deploy packages to selected environments using the **Deplo
 
 ### Permissions Tab{#permissions-tab}
 
-On the **Permissions** tab, the [Technical Contact](/developerportal/general/app-roles/#technical-contact) and other team members who have **Manage Permissions** enabled can manage various environment permissions for each team member. Team members who have a role with **Cloud Access** can view the permissions.
+On the **Permissions** tab, the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) and other team members who have **Manage Permissions** enabled can manage various environment permissions for each team member. Team members who have a role with **Cloud Access** can view the permissions.
 
 For details on managing node permissions, refer to [Node Permissions](/developerportal/deploy/node-permissions/).
 
@@ -168,7 +168,7 @@ On the **Activity** tab, you can view a log of deployment, backup, and permissio
 Operations performed on a customer's behalf through an authorized Mendix Support ticket are not logged in the activity log.
 {{% /alert %}}
 
-If you are the [Technical Contact](/developerportal/general/app-roles/#technical-contact), you can download a copy of the activity log by following these steps:
+If you are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact), you can download a copy of the activity log by following these steps:
 
 1. Click **Download to CSV**. This button is only visible if you are the Technical Contact.
 2. Select the period for which you want to download log entries.

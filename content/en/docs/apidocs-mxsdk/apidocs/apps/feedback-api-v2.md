@@ -6,6 +6,7 @@ type: swagger
 description: "The Feedback API version 2 retrieves, adds, and manages feedback for your Mendix apps."
 restapi: true
 weight: 62
+deprecated: true
 ---
 
 ## Introduction

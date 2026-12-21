@@ -89,7 +89,7 @@ This section provides clarity on the extent to which the SCIM module supports th
 
 * The SCIM module is a server-side implementation of the SCIM protocol; external systems act as SCIM clients when interacting with your app.
 
-* The supported features align with the requirements for integration with Entra ID. However, using Microsoft’s SCIM validator reveals limitations on schema and protocol. Regarding SCIM schema, the restricted set of supported attributes are listed below. Also a few limitations in the PATCH method are applicable, see below.
+* The supported features align with the requirements for integration with Entra ID. However, using Microsoft’s SCIM validator reveals limitations on schema and protocol. Regarding SCIM schema, the restricted set of supported attributes and a few limitations in the `PATCH` method are listed below in this section.
 
 * SCIM module supports users via the `/users` endpoint. Known resources can be retrieved using a GET.
 
@@ -117,10 +117,11 @@ The SCIM module does not support the following features of the SCIM protocol:
 
 * `PATCH` on the user endpoint has the following limitations:
 
-  * Only path-based `add` and `replace` operations are supported. Operations without a `path` (object-level updates, for example, `{ "op": "Replace", "value": { "displayName": "..." } }`) are not supported.
-* The remove operation is not supported.
-* Multiple operations on the same attribute within a single request are not possible.
-{{% alert color="info" %}}
+    * Only path-based `add` and `replace` operations are supported. Operations without a `path` (object-level updates, for example, `{ "op": "Replace", "value": { "displayName": "..." } }`) are not supported.
+    * The remove operation is not supported.
+    * Multiple operations on the same attribute within a single request are not possible.
+
+    {{% alert color="info" %}}
 If a `PATCH` request contains an unsupported operation, the module returns `HTTP 500`, and none of the operations in that request are applied, including supported ones.
 {{% /alert %}}
 

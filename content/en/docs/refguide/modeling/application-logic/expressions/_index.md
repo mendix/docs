@@ -9,8 +9,6 @@ aliases:
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
 ---
 
-{{% todo %}}Copy changes from Mx11 to Mx10 and Mx9{{% /todo %}}
-
 ## Introduction
 
 Expressions change a value based on a function or combination of functions. 

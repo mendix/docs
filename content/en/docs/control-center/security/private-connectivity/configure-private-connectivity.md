@@ -95,6 +95,10 @@ To configure split DNS for a new domain on your network, follow these steps:
 
 4. Click **Save** to save changes.
 
+{{% alert color="warning" %}}
+If you're using a private name server server, that is only accessible from your private infrastructure, you will need to expose this name server as a resource as well. You will need to an active connection from your app environment to be able to use it from the app environment.
+{{% /alert %}}
+
 To remove split DNS for a domain on your network, follow these steps:
 
 1. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for a network, then select **Details**.
@@ -426,6 +430,9 @@ To disable a resource, follow these steps:
 
 1. On the **Resources** tab, find the resource you want to disable.
 2. Click **Disable**.
+
+A resource can only be disabled if the following conditions are met:
+* The resource doesn't have any active connections.
 
 ### Deleting Resources {#private-connectivity-resources-delete}
 

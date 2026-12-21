@@ -117,10 +117,10 @@ A build variant combines a product flavor (**appstore** or **dev**) with a build
 
 | Variant | What It Builds | When to Use It |
 | --- | --- | --- |
-| **appstoreDebug** (default) | Your own app as a debug build | Testing your app on an emulator or device during local builds |
-| **appstoreRelease** | Your own app as a release build | Preparing your app for distribution. For more information, see [Distributing Native Apps](/refguide/mobile/distributing-mobile-apps/distributing-native-apps/) |
-| **devDebug** | Your custom developer app as a debug build | Development and debugging with automatic reload and React Native DevTools. For more information, see [Creating a Custom Developer App](/refguide/mobile/distributing-mobile-apps/building-native-apps/how-to-devapps/) and [Debugging Native Apps](/refguide/mobile/distributing-mobile-apps/native-debug/) |
-| **devRelease** | Your custom developer app as a release build | Most developers use **devDebug** instead |
+| **appstoreDebug** (default) | Your own app as a debug build. | Testing your app on an emulator or device during local builds. |
+| **appstoreRelease** | Your own app as a release build. | Preparing your app for distribution. For more information, see [Distributing Native Apps](/refguide/mobile/distributing-mobile-apps/distributing-native-apps/). |
+| **devDebug** | Your custom developer app as a debug build. | Development and debugging with automatic reload and React Native DevTools. For more information, see [Creating a Custom Developer App](/refguide/mobile/distributing-mobile-apps/building-native-apps/how-to-devapps/) and [Debugging Native Apps](/refguide/mobile/distributing-mobile-apps/native-debug/). |
+| **devRelease** | Your custom developer app as a release build. | Most developers use **devDebug** instead. |
 
 The custom developer app uses a separate application ID, so you can install it next to your own app.
 

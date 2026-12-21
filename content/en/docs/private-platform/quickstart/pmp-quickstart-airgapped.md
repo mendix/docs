@@ -1,5 +1,5 @@
 ---
-title: "Install Private Mendix Platform 2.8.0 for Air-Gapped Environments"
+title: "Install Private Mendix Platform for Air-Gapped Environments"
 linktitle: "Air-Gapped Installation"
 url: /private-mendix-platform/air-gapped-installation/
 description: "Documents the installation process for Private Mendix Platform for air-gapped environments."
@@ -12,6 +12,8 @@ This document describes how you can migrate artifacts (images and charts), in or
 
 * [Install Private Mendix Platform in GUI Mode](/private-mendix-platform/interactive-installation/)
 * [Install Private Mendix Platform with Helmfile](/private-mendix-platform/helmfile-installation/)
+
+The steps in this document apply to version 2.8.0 and newer. Starting with version 2.9.0, the installer references every image by its version tag, also in your own registry, so you can copy the images by tag with the tools you use today. The installer zip file also contains *release-manifest.yaml*, which lists every image, chart, and tool of the release.
 
 ## Image Migration for Private Mendix Platform 
 

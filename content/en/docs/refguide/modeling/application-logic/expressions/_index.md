@@ -59,6 +59,12 @@ For example, if `emptyObject` is empty, the following expression results in `tru
 $emptyObject/attribute = empty
 ```
 
+You can also check whether the object itself is empty. The following expression also results in `true`:
+
+```java
+$emptyObject = empty
+```
+
 If `attribute` is a numeric attribute, evaluating the expression:
 
 ```java
@@ -74,6 +80,8 @@ $emptyObject = empty or $emptyObject/attribute > $validObject/attribute
 ```
 
 This way the first statement gets evaluated, and the second statement is only evaluated when `emptyObject` is not empty.
+
+Adding brackets, such as `$emptyObject/attribute > $validObject/attribute or ($emptyObject = empty)`, does not avoid the error, because the left side of `and` and `or` is always evaluated first.
 
 ### Regular Expressions
 

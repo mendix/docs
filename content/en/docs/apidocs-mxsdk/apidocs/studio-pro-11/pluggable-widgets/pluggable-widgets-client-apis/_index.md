@@ -499,7 +499,7 @@ declare interface SetSelectionOptions {
 selection.setSelection(objectItems, { suppressOnChange: true });
 ```
 
-The selection is updated as usual, but the action is not executed. The next call to `setSelection` that does not set `suppressOnChange` runs the action, even if the selection is unchanged. This allows a widget to update the selection in several steps and run the action once, with the final call.
+The selection is updated as usual, but the action is not executed. The next call to `setSelection` that does not set `suppressOnChange` runs the action, even if the selection is unchanged. This allows a widget to update the selection in several steps and run the action once with the final call.
 
 {{% alert color="info" %}}
 `suppressOnChange` was introduced in Mendix 11.18.1.

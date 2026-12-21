@@ -77,6 +77,10 @@ The SCIM module has the following limitations:
 * Multiple clients can be configured only at runtime via the admin screen.
 * The SCIM module does not support full management of workflow groups using SCIM. However, starting from version 4.1.0, you can use attributes (`roles` or any other attributes) on the SCIM user to associate users with [workflow groups](#workflow-group-assignment). In Mendix 11.16 and above, when **Group definition** is set to **Runtime**, you can create [workflow groups](/refguide/workflow-groups/) in your app using custom provisioning logic. This mechanism creates workflow groups automatically when a provisioned user needs one. The SCIM module currently does not support updating or deleting existing groups.
 
+The following known issue applies to Microsoft Entra ID:
+
+* When you clear a user's manager in Entra ID, Entra ID sends a `remove` operation for the manager attribute. If Entra ID sends this operation in the same `PATCH` request as `active = false`, the request fails, and the user is not deactivated in your app. Entra ID retries the request on every provisioning cycle and can eventually quarantine the provisioning job. If you want the SCIM module to support this scenario, contact Mendix.
+
 ### SCIM Protocol Adherence
 
 This section provides clarity on the extent to which the SCIM module supports the SCIM protocol. It is targeted at readers who are familiar with the SCIM protocol.
@@ -85,13 +89,13 @@ This section provides clarity on the extent to which the SCIM module supports th
 
 * The SCIM module is a server-side implementation of the SCIM protocol; external systems act as SCIM clients when interacting with your app.
 
-* The supported features align with the requirements for integration with Entra ID.
+* The supported features align with the requirements for integration with Entra ID. However, using Microsoft’s SCIM validator reveals limitations on schema and protocol. Regarding SCIM schema, the restricted set of supported attributes are listed below. Also a few limitations in the PATCH method are applicable, see below.
 
 * SCIM module supports users via the `/users` endpoint. Known resources can be retrieved using a GET.
 
 * It is possible to have multiple SCIM clients for a single Mendix application. The tenancy model enables each client to create and access a private subset of users. For more information, see the [Multi-Tenancy](https://datatracker.ietf.org/doc/html/rfc7644#section-6) section.
 
-Currently, the SCIM module does not support the following features of the SCIM schema:
+The SCIM module does not support the following features of the SCIM schema:
 
 * Sync password
 
@@ -100,8 +104,6 @@ Currently, the SCIM module does not support the following features of the SCIM s
 * Multi-valued attributes
 
 * Multi-tenancy
-
-* Unknown users can be queried by their full user name using the filter `filter=userName eq "john"`.
 
 The SCIM module does not support the following features of the SCIM protocol:
 
@@ -113,11 +115,14 @@ The SCIM module does not support the following features of the SCIM protocol:
 
 * `/group` endpoint
 
-* Filtering other than `filter=Username eq "john"` is not supported
+* `PATCH` on the user endpoint has the following limitations:
 
-* The SCIM module does not support returning multiple users in a single response
-
-* Pagination is not supported.
+  * Only path-based `add` and `replace` operations are supported. Operations without a `path` (object-level updates, for example, `{ "op": "Replace", "value": { "displayName": "..." } }`) are not supported.
+* The remove operation is not supported.
+* Multiple operations on the same attribute within a single request are not possible.
+{{% alert color="info" %}}
+If a `PATCH` request contains an unsupported operation, the module returns `HTTP 500`, and none of the operations in that request are applied, including supported ones.
+{{% /alert %}}
 
 ### Prerequisites
 

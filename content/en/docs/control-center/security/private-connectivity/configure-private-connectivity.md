@@ -491,7 +491,7 @@ To view an existing connection, follow these steps:
 
 To delete a connections, follow these steps:
 
-1. On the **Conenctions** tab, find the network that you want to delete.
+1. On the **Connections** tab, find the network that you want to delete.
 2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}), then select **Delete**.
 3. Confirm that you want to delete the network.
 

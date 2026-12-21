@@ -24,6 +24,7 @@ aliases:
     - /refguide10/table-document-template/
     - /refguide10/row-document-template/
     - /refguide10/cell-document-template/
+deprecated: true
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
 ---
 

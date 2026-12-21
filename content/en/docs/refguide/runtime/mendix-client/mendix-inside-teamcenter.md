@@ -9,7 +9,7 @@ beta: true
 ## Introduction
 
 {{% alert color="info" %}}
-Mendix inside Teamcenter is available in Mendix version 11.12.0 and above and is currently in public Beta.
+Mendix inside Teamcenter is generally available (GA) in Mendix version 11.18.0 and above.
 
 See the [prerequisites](#prerequisites) for other version requirements.
 {{% /alert %}}
@@ -27,7 +27,7 @@ The following versions are required:
 | | Mendix | Teamcenter | Teamcenter Connector |
 | --- | --- | --- | --- |
 | **Beta** | 11.12 or above | 2512 | 2606.0.0 or above |
-| **GA (planned)** | 11.18 | 2612 | TBD |
+| **GA** | 11.18 or above | 2612 | TBD |
 
 {{< /expandable-table >}}
 

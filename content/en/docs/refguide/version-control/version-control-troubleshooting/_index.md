@@ -149,7 +149,7 @@ When you commit (and push) changes to the repository, Studio Pro adds an additio
 
 To create a deployment package, Studio Pro downloads the specific revision into a temporary folder and then creates the package from there. Studio Pro checks the Mendix version of the selected revision to confirm that it is compatible with the version of Studio Pro. 
 
-Without the metadata, Studio Pro cannot find out this information. For more information on the metadata and how to add it manually, see [Commit Metadata](/refguide/version-control-external-tools/#commit-metadata) in *Working with External Tools*.
+Without the metadata, Studio Pro cannot find out this information. For more information on the metadata and how to add it manually, see the [Commit Metadata](/refguide/version-control-external-tools/#commit-metadata) section in *Working with External Tools*.
 
 ##### Solution
 

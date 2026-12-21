@@ -35,7 +35,7 @@ Studio Pro stores your app model as binary files and keeps extra information abo
 
 The metadata is a JSON object that contains the following information:
 
-* The Mendix version used to create the commit. This version is required to create a deployment package from the commit in Studio Pro, to deploy the commit to Mendix Cloud, and to show its Mendix version in Team Server in the [Mendix Portal](/developerportal/). The History pane in Studio Pro also uses it to show where the Mendix version changed.
+* The Mendix version used to create the commit. Studio Pro needs this version to create a deployment package from the commit, to deploy the commit to Mendix Cloud, and to show the Mendix version in Team Server in the [Mendix Portal](/developerportal/). The **History** pane in Studio Pro also uses it to show where the Mendix version changed.
 * The documents that changed in the commit, such as microflows and pages. The [History pane](/refguide/history-dialog/) uses this to show which documents were added, modified, moved, or deleted.
 
 When you commit outside Studio Pro, for example with the Git command line or a third-party Git tool, no metadata is added. Such a commit has the following limitations:
@@ -50,7 +50,7 @@ Studio Pro does not add metadata to existing commits. To get a commit with metad
 
 #### Metadata Fields
 
-The following table describes the metadata fields. Only `ModelerVersion` needs a real value: without it, you cannot deploy the commit. Other fields only affect the details shown in the **History** pane, so you can leave their values empty (`""` or `[]`). Always include the keys themselves, because other versions of Studio Pro and other tools may expect them. Also include a `SolutionVersion` key and leave its value empty. You can omit `IntegrityCheckPassed`.
+The following table describes the metadata fields. Only `ModelerVersion` needs a real value. Without it, you cannot deploy the commit. The other fields only affect the details shown in the **History** pane, so you can leave their values empty (`""` or `[]`). Always include the keys themselves, because other versions of Studio Pro and other tools expect them. Also include a `SolutionVersion` key and leave its value empty. You can omit `IntegrityCheckPassed`.
 
 | Field | Value Required | Description |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ The following table describes the metadata fields. Only `ModelerVersion` needs a
 | `IntegrityCheckPassed` | No (can be omitted) | Whether the app passed the integrity check before the commit. |
 
 {{% alert color="warning" %}}
-If a key is missing, Studio Pro might not be able to read the metadata and might treat the commit as if it has no Mendix version. Include every key, even when its value is empty.
+If a key is missing, Studio Pro can fail to read the metadata and treat the commit as if it has no Mendix version. Include every key, even when its value is empty.
 {{% /alert %}}
 
 #### Example

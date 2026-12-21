@@ -42,7 +42,7 @@ Each configured certificate is shown in a table with the following fields:
 * **Number of custom domains** – The number of custom domains currently using the certificate
 * **Status** – The current state of the certificate:
     * **Valid** – Currently valid and in use
-    * **Expires soon** – Certificate expires within 30 days
+    * **Expires soon** – Certificate expires within 15 days
     * **Expired** – Certificate has expired
     * **Upcoming** – Certificate is not valid; the start date is in the future
 

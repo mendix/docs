@@ -96,7 +96,7 @@ To configure split DNS for a new domain on your network, follow these steps:
 4. Click **Save** to save changes.
 
 {{% alert color="warning" %}}
-If you're using a private name server server, that is only accessible from your private infrastructure, you will need to expose this name server as a resource as well. You will need to an active connection from your app environment to be able to use it from the app environment.
+If you're using a private name server server, that is only accessible from your private infrastructure, you will need to expose this name server as a resource as well. You will need an active connection from your app environment to be able to use it from the app environment.
 {{% /alert %}}
 
 To remove split DNS for a domain on your network, follow these steps:

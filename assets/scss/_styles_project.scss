@@ -249,8 +249,8 @@ a:not(.btn):not(.td-sidebar-link) {
     color: $color-link;
 }
 
-// Style visited links but exclude buttons, left sidebar, and card text
-a:not(.btn):not(.td-sidebar-link):not(.card-text a):visited {
+// Style visited links but exclude buttons, left sidebar, card text, and the right-side ToC (including its title link)
+a:not(.btn):not(.td-sidebar-link):not(.card-text a):not(.td-sidebar-toc a):not(.toc-title):visited {
     color: $color-link-visited;
 }
 
@@ -753,6 +753,7 @@ img {
 [data-bs-theme="dark"] .td-content {
     p code, li code, table code {
         background-color:$light;
+        color: $color-text-primary;
     }
 }
 
@@ -876,14 +877,92 @@ img {
 
 // Swagger styling
 
-.swagger-ui .info .title small pre {
-    background: transparent;
+:root[data-bs-theme="light"] .swagger-ui .opblock-body .highlight-code > pre.microlight span[style*="rgb(162, 252, 162)"] {
+    color: $success-7 !important;
 }
 
-.swagger-ui pre {
-   border: none;
+.swagger-ui {
+    .opblock-body .highlight-code > pre.microlight {
+        background-color: $color-surface-panel !important;
+        color: $color-text-primary !important;
+    }
+
+    pre {
+        border: none;
+    }
+
+    .info .title small pre {
+        background: transparent;
+    }
+
+    *:not(pre, pre *, code, button, button *, input, select, textarea, a, .opblock-summary-method),
+    .model-title,
+    .opblock-summary *:not(.opblock-summary-method),
+    .dialog-ux input,
+    select {
+        color: $color-text-primary !important;
+    }
+
+    a:not(.nostyle) {
+        color: $color-link !important;
+    }
+
+    a.nostyle {
+        color: $color-text-primary !important;
+    }
+
+    .auth-btn-wrapper .btn-done {
+        color: $color-text-primary !important;  
+        border-color: $color-text-primary !important;
+    }
+
+    .model-container,
+    section.models .model-container:hover,
+    .scheme-container,
+    .opblock-section-header,
+    .dialog-ux .modal-ux,
+    select {
+        background-color: $color-surface-panel !important;
+    }
+
+    .dialog-ux input {
+        background-color: $color-surface-subtle !important;
+    }
+
+    .dialog-ux .modal-ux,
+    .dialog-ux input,
+    select,
+    section.models,
+    section.models.is-open h4 {
+        border-color: $color-border-default !important;
+    }
+
+    .dialog-ux .modal-ux-header {
+        border-bottom-color: $color-border-default !important;
+    }
+
+    select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.5' d='M1 1l4 4 4-4'/%3E%3C/svg%3E") !important;
+        background-size: 10px 6px !important;
+    }
+
+    .opblock-summary,
+    .models-control,
+    .model-container {
+        svg,
+        svg * {
+            color: $color-text-primary !important;
+            fill: $color-text-primary !important;
+        }
+    }
+}
+
+:root:not([data-bs-theme="light"]) .swagger-ui .model-toggle::after {
+    filter: brightness(0) invert(1);
 }
  
+
+
 // Increase spacing between top-level items on the left sidebar
   ul.ul-1 > li > label {
     line-height: 1.5rem;

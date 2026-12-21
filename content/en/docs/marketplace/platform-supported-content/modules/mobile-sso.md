@@ -22,7 +22,7 @@ There are below versions of the Mobile SSO module, compatible with Mendix and OI
 
 | Mobile SSO Version | Mendix Version | OIDC SSO Version |
 | --- | --- | --- |
-| 2.4.0 | 10.24.0 and above | 5.0.1 and above |
+| 2.4.0 | 10.24.0 and above | 5.0.2 and above |
 | 2.3.0 | 10.24.0 and above | 4.5.0 and above |
 | 2.2.0 | 10.24.0 and above | 4.3.0 and above |
 | 2.1.1 | 10.12.10 and above | 4.0.0 and above |

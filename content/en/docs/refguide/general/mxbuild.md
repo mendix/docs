@@ -149,6 +149,7 @@ The following options are only applicable to the `--target=portable-app-package`
 | --- | --- |
 | `--export-secrets` | Emits passwords and private constants to the configuration files. |
 | `-o FILENAME` or<br/>`--output=FILENAME` | The name (with optional relative or absolute path) of the portable app deployment zip file. The extension of the file must be `.zip`. This option is mandatory.|
+| `--no-zip` | Creates the portable app deployment package as a folder instead of a zip file. The folder gets the name of the `--output` file without the `.zip` extension. Available in Studio Pro 11.19 and above. |
 
 {{< /expandable-table >}}
 
@@ -157,6 +158,12 @@ For example, to create a portable app deployment zip file in the target director
 ```bat
 mxbuild --target=portable-app-package --java-home="C:\Program Files\Java\jdk1.8.0_144" --java-exe-path="C:\Program Files\Java\jdk1.8.0_144\bin\java.exe" -o "C:\Users\username\Documents\Mendix\MyApp\MyApp_PAD.zip"  "C:\Users\username\Documents\Mendix\MyApp\MyApp.mpr"
 ```
+
+To create the package as the folder `MyApp_PAD` instead, add the `--no-zip` option to the same command. This saves the time needed to zip and unzip the package, for example when the next step of your pipeline builds a Docker image from it.
+
+{{% alert color="info" %}}
+If you create the package as a folder on Windows and run it on Linux or macOS, first make the start scripts executable with `chmod +x bin/start bin/restart`. This is needed because Windows does not store the Unix permissions of files. A folder created on Linux or macOS already has executable start scripts, and so does a .zip file that you extract on Linux or macOS.
+{{% /alert %}}
 
 ## Return Code
 

@@ -32,12 +32,20 @@ A portable deployment package bundles your application code with all its necessa
 {{< figure src="/attachments/refguide/modeling/menus/app-menu/create-deployment-package-dialog/create-portable-package.png" alt="Create Deployment Package dialog with the portable option selected" width="500" >}}
 
 {{% alert color="info" %}}
-Unlike regular packages, portable packages are created as .zip files, in order to make their deployment more convenient for cloud environments. For more information about the structure and contents of the .zip file, see [Reference Guide for Mendix Portable Runtime](/developerportal/deploy/portable-apps-distribution/reference/).
+Unlike regular packages, portable packages are created as .zip files by default, in order to make their deployment more convenient for cloud environments. For more information about the structure and contents of the .zip file, see [Reference Guide for Mendix Portable Runtime](/developerportal/deploy/portable-apps-distribution/reference/).
 {{% /alert %}}
 
 ## Options for Portable Packages
 
 If you are creating a portable package, enter the information outlined below.
+
+## Create ZIP Archive
+
+The **Create ZIP archive** option is set to **Yes** by default. If you toggle it to **No**, the package is created as a folder instead of a .zip file, and the **Disk location** section shows the **Folder name** instead of the **File name**. This saves the time needed to zip and unzip the package. This option is available in Studio Pro 11.19 and above.
+
+{{% alert color="info" %}}
+If you create the package as a folder on Windows and run it on Linux or macOS, first make the start scripts executable with `chmod +x bin/start bin/restart`. This is needed because Windows does not store the Unix permissions of files. A folder created on Linux or macOS already has executable start scripts, and so does a .zip file that you extract on Linux or macOS.
+{{% /alert %}}
 
 ## Export Secrets
 

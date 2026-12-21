@@ -1,5 +1,5 @@
 ---
-title: "Document Templates (Deprecated)"
+title: "Document Templates"
 url: /refguide/document-templates/
 weight: 100
 aliases:
@@ -24,6 +24,7 @@ aliases:
     - /refguide/table-document-template/
     - /refguide/row-document-template/
     - /refguide/cell-document-template/
+deprecated: true
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
 ---
 

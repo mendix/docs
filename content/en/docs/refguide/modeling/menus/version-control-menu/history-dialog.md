@@ -9,8 +9,7 @@ description: "Describes the History pane in Studio Pro, which shows committed ch
 Use the **History** pane to see the changes that have been committed to a development line of an app. You can open this pane by selecting **Version Control** > **History** from the menu. The **History** pane displays all revisions at once in a searchable grid, making it easy to view the detailed project history.
 
 {{% alert color="info" %}}
-Studio Pro 11.6 introduced a new default view for History. Partially cloned apps automatically use the older blocking dialog. You can also choose to keep using the blocking dialog for all apps through the [Version Control Preferences](/refguide/preferences-dialog/#history-pane).
-
+In Studio Pro versions 11.6-11.14, partially cloned apps automatically use the older blocking **History** dialog. You can choose to use the new version of the dialog in [Version Control Preferences](/refguide/preferences-dialog/#history-pane).
 The Revision Selector still uses the blocking dialog when you select a revision to revert, merge from, create a branch line from, or create a deployment archive from.
 
 For more information on the blocking dialog, see the [Mendix 10 documentation](/refguide10/history-dialog/).
@@ -29,6 +28,23 @@ There are different filter options available to help find specific revisions:
 * The search bar looks in all fields of the revisions grid and in the details of the commit, such as the Model changes, Disk changes and Stories.
 * The date filter allows specifying a date range for revisions. The available presets help to quickly select a range.
 * The document filter allows selecting a document, such as a specific microflow, to filter all revisions on.
+* The branch line filter limits the history to commits from a selected branch. See [Branch Line Filter](#branch-line-filter) below.
+
+#### Branch Line Filter {#branch-line-filter}
+
+The **Branch Line** drop-down list is in the **History** dialog toolbar. It filters the commit history to show only commits from a selected branch line.
+
+By default, no filter is active and the history shows all commits on the current branch. The current branch is highlighted at the top of the drop-down list; all other branches are listed alphabetically.
+
+To filter by branch, do the following:
+
+1. Click the **Branch line** drop-down list in the toolbar.
+2. Select a branch from the drop-down list, or type its name to narrow the list.
+The history grid filters commits from the selected branch.
+
+ When the filter is active, the **Clear branch filter** button appears to the right of the drop-down list. To clear the filter, click **Clear branch filter** and the filter resets to the current branch.
+
+To reload the branch list without losing your current filter selection, click the **Refresh branch list** icon to the right of the drop-down list.
 
 ### Content
 
@@ -41,6 +57,17 @@ For each revision the following information is shown, more information about eac
 * [Message](#message)
 
 By selecting a revision in this grid, the tabs below the grid will be filled with information about this revision.
+
+#### Actions 
+
+You can trigger the following actions by right-clicking a revision: 
+
+{{< figure src="/attachments/refguide/modeling/menus/version-control-menu/history-dialog/history-pane-actions.png" alt="History pane actions" class="no-border" >}}
+
+* **Copy / Copy Full Hash** – This allows you to copy the value in any cell across all columns in the history pane. For the **Revision** column specifically, you can choose **Copy** to copy the first seven characters of the revision hash, or **Copy Full Hash** to copy the entire hash value.
+* **Compare to Current State** – This enables the comparison of the selected revision with your current working state. For more information, see [Comparing Revisions](#comparing-revisions).
+* **Revert Commit** – This allows you to undo changes from a specific revision by rolling back to a previous state. For more information, see [Reverting Changes](/refguide/reverting-changes/).
+* **Create Branch** – This allows you to create a new branch line from the selected revision, enabling parallel development. For more information, see [Creating a New Branch](/refguide/managing-branches/#new-feature).
 
 ### Comparing Revisions
 

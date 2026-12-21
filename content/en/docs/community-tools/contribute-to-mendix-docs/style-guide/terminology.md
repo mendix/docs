@@ -52,7 +52,7 @@ In development and project management contexts, use "project" instead of "app" w
 
 ## app owner
 
-This is not a formal Mendix term, so do not assume users know what it means. Define it in general terms and make clear through context that each team must define and interpret "app owner" for their own app. For an example, see the *Copyright* section in the [Insights Hub module documentation](/partners/siemens/mindsphere-module-details/#configuring-the-os-bar).
+This is not a formalized/Mendix term, so we cannot assume the user knows what this is. This should be defined in general terms and made clearer via context (for example, via the "Copyright" example in the [Insights Hub module documentation](/appstore/industry/mindsphere/mindsphere-module-details/#configuring-the-os-bar)) that it is the user's responsibility to define and interpret what an app owner is for their app.
 
 ## article, document, page
 
@@ -149,7 +149,7 @@ Write as one word.
 
 ## deploy
 
-The act of putting a Mendix app into an environment where it has access to all the resources it needs to run. This is triggered in Apps, or in Studio Pro by clicking **Run** or **Run Locally**.
+The act of putting a Mendix app into an environment where it has access to all the resources it needs to run. This is triggered in Projects, or in Studio Pro by clicking **Run** or **Run Locally**.
 
 Use *deploy to* when referring to a cloud environment.
 
@@ -325,11 +325,11 @@ Use lower-case unless it is part of a term like "Mendix Native Mobile Builder".
 
 ## navigation pane
 
-Use to refer to the navigation interface on the left side of the screen in Apps.
+Use to refer to the navigation interface on the left side of the screen in Projects.
 
 Do not capitalize.
 
-> Select your app in Apps, then click **Backups** in the navigation pane.
+> Select your app in Projects, then click **Backups** in the navigation pane.
 
 ## no-code, no code
 
@@ -369,7 +369,7 @@ Refer to parentheses – "()" – rather than "round brackets" or just "brackets
 
 "Persistable" is a property that is used in the UI of the Modeler, where you can choose to make an entity "persistable" or "non-persistable."
 
-"Persistable" can be used in this context to describe both the property and the entity. "Persistent" does not need to be used in this context, in order to avoid confusion.
+Use "persistable" and "non-persistable" to describe both the property and the entity. Do not use "persistent" or "non-persistent" to describe entities, objects, or attributes, as this causes confusion with the property name in Studio Pro. "Persistent" is acceptable only in its general sense, for example, a persistent connection.
 
 > The persistable property of an entity in the domain model defines…
 >
@@ -390,6 +390,17 @@ Never use just "pop-up" on its own to describe a UI entity.
 ## Postgres
 
 Capitalize, as this is the name of a product.
+
+## prefixes
+
+Generally, write words with a prefix as one word, without a hyphen (for example, autofill, multiline, predefined, rerun, subfolder), following Merriam-Webster's spelling conventions.
+
+Keep the hyphen in these cases:
+
+* Names and UI labels that use a hyphen
+* The Mendix terms "sub-microflow," "sub-nanoflow," "sub-process," and "sub-workflow"
+* Words whose meaning changes without it, such as "re-sign" and "resign"
+* Before a capitalized proper noun
 
 ## pronouns & gender identity
 
@@ -415,6 +426,10 @@ Spell as two words without a hyphen.
 
 Spelling of this doc type varies in the industry, but the decision to go with two words is based on usage from [Siemens](https://cache.industry.siemens.com/dl/files/923/109739923/att_890063/v1/A5E31805656-06_SIPROCESS_GA700_KBA_en_en-US.pdf), [AWS](https://aws.amazon.com/quickstart/?solutions-all.sort-by=item.additionalFields.sortDate&solutions-all.sort-order=desc&awsf.filter-content-type=content-type%23quick-start&awsf.filter-tech-category=*all&awsf.filter-industry=*all), and [Microsoft](https://support.microsoft.com/en-au/office/microsoft-365-quick-starts-25f909da-3e76-443d-94f4-6cdf7dedc51e).
 
+## read-only
+
+Hyphenate (following the *Microsoft Style Guide*).
+
 ## recommend
 
 Use "Mendix recommends" rather than "we recommend".
@@ -437,7 +452,7 @@ Hyphenate for the verb.
 
 ## role
 
-Do not capitalize job roles (for example, "business developer") unless they are Mendix user roles (for example, "Business Engineer," "SCRUM Master") or Mendix-internal titles (for example, "Product Manager" and "Customer Success Manager" for referring to communication between the Mendix community and Mendix).
+Do not capitalize job roles (for example, "business developer") unless they are Mendix user roles (for example, "Business Engineer," "SCRUM Master") or Mendix-internal titles (for example, "Product Manager" and "Technical Account Manager" for referring to communication between the Mendix community and Mendix).
 
 ## SQL
 
@@ -461,7 +476,7 @@ When referring to an action which is taking place, use "sign in" and "sign out" 
 
 When referring to a button or other element of the UI, refer to the UI text.
 
-> Sign out of Apps by clicking **Log out** in the menu under your avatar.
+> Sign out of Projects by clicking **Log out** in the menu under your avatar.
 
 ## single sign-on
 
@@ -497,11 +512,15 @@ Spell as two words unless referencing code where it is one word (like in "`timez
 
 Can use as a noun.
 
-You may notice an **Enable dev mode** toggle on the app home page.
+> You may notice an **Enable dev mode** toggle on the app home page.
 
 Can use as a verb.
 
 > Click this to toggle the protection level for the content.
+
+## tooltip
+
+Write as one word (following the *Microsoft Style Guide*).
 
 ## upper left/upper right {#upperlowercase}
 

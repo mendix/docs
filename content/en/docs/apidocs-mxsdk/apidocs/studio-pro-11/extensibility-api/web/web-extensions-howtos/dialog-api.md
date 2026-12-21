@@ -28,11 +28,12 @@ To open a modal dialog, create a menu item inside the `loaded` event in the main
 In the `menuItemActivated` listener event, call `studioPro.ui.dialogs.showModal(<dialogInfo>, <uiSpec>)` to open a new dialog. The parameters are:
 
 * `<dialogInfo>` – An object containing the `title` of the dialog (shown in the title bar of your dialog in Studio Pro) and the `contentSize` object, where you can provide `height` and `width` dimensions for the dialog.
-* `<uiSpec>` – An object containing two required properties and one optional property:
+* `<uiSpec>` – An object containing two required properties and two optional properties:
 
     * `componentName` – The name of the extension prefixed with `extension/`. For example, `extension/myextension`.
     * `uiEntryPoint` – The name mapped from the `manifest.json` file.
-    * `queryParams` (optional) – A key-value pair object for passing data to your web content inside the dialog.
+    * `componentInput` (optional) – An object for passing data to your web content inside the dialog. This property is available in Studio Pro 11.18 and above. For more information, see [UI Spec](/apidocs-mxsdk/apidocs/web-extensibility-api-11/uispec/).
+    * `queryParams` (optional) – A key-value pair object for passing data to your web content inside the dialog. This property will be deprecated; use `componentInput` instead.
 
 {{% alert color="info" %}}
 When the `showModal` method is called, it returns a `Promise` of `unknown` or `null`. This return value represents anything the web content determines should be returned when the dialog closes. The API cannot determine the type in advance, since it can be anything. 
@@ -195,7 +196,7 @@ In the previous example, the `uiEntryPoint` property of the `<uispec>` object ha
       };
     ```
 
-The `dialogId` property is retrieved from the query parameters of the web page. This value is generated when the dialog API is first called. It is then passed back to the web content so the `close` or `closeWithResult` methods can be called successfully. The dialog API needs this ID to close the correct dialog.
+The `dialogId` property is retrieved from the query parameters of the web page. This value is generated when the dialog API is first called. It is then passed back to the web content so the `close`, `closeWithResult`, or `update` methods can be called successfully. The dialog API needs this ID to identify the correct dialog.
 
 This form contains two text boxes for `firstName` and `lastName`. When you submit the form, it closes the dialog and passes the content of the object modified by the form. The form also contains a **Close** button, which calls the `close` method without any extra data, except the required `dialogId`.
 
@@ -230,6 +231,7 @@ To show a progress dialog, call the method `studioPro.ui.dialogs.showProgressDia
     * `title` – The title of the step, which is highlighted when the step runs.
     * `description` – The description of the step, which shows at the bottom of the dialog next to the progress bar.
     * `action` – The action the step performs that returns `Promise<true | string>`, where `string` indicates the reason for failure if the step fails, and `true` is returned otherwise.
+* `<resolveImmediatelyOnCancel>` – An optional boolean that, if provided, can only be `true`. By default, the canceled step finishes and the dialog returns the state that exists when the step completes. Pass `true` to instead return the state at the exact moment of cancellation.
 
 A checkmark icon appears next to the step title when the step completes successfully. If one of the steps fails, the dialog closes and the remaining steps do not run.
 
@@ -238,8 +240,10 @@ The `showProgressDialog` method returns a `Promise<ProgressDialogResult>`. `Prog
 * `result` – A string that is either `Success`, `Failure`, or `UserCancelled`:
     * `Success` – Returned when all steps return `true`.
     * `Failure` – Returned when one step fails, causing the dialog to close.
-    * `UserCancelled` – Returned when the user closes the dialog and interrupts the process.
+    * `UserCancelled` – Returned when the user closes the dialog and interrupts the process. By default, the canceled step finishes and the result reflects the state when it completes; if `resolveImmediatelyOnCancel` is `true`, the result reflects the state at the moment of cancellation.
 * `failedStep` (optional) – An object of type `FailedProgressStepResult` that describes the step that failed.
+
+If the last step is canceled but completes successfully, the overall result is `Success`.
 
 The `FailedProgressStepResult` object contains the following properties:
 
@@ -311,6 +315,60 @@ export const component: IComponent = {
         });
     }
 };
+```
+
+To see how `resolveImmediatelyOnCancel` influences the result, consider a modified version of the example above that sets a value twice per step into a dictionary called `state`. By default (when `resolveImmediatelyOnCancel` is omitted), the canceled step finishes executing and the result has a value of `2` for the dictionary entry set at that step.
+
+To capture the state before the canceled step completes, pass `true` for `resolveImmediatelyOnCancel`. The `state` dictionary then contains a value of `1` instead of `2` for the canceled step.
+
+```typescript
+const state: { [step: string]: number } = {};
+
+        const step1: ProgressDialogStep = {
+            title: "Step 1",
+            description: "Executing Step 1",
+            action: async () => {
+                // perform action
+                state["step1"] = 1;
+                // other things happening...
+                await sleep(5000);
+                state["step1"] = 2;
+                return true;
+            }
+        };
+
+        const step2: ProgressDialogStep = {
+            title: "Step 2",
+            description: "Executing Step 2",
+            action: async () => {
+                // perform action
+                state["step2"] = 1;
+                // other things happening...
+                await sleep(5000);
+                state["step2"] = 2;
+
+                return true;
+            }
+        };
+
+        const step3: ProgressDialogStep = {
+            title: "Step 3",
+            description: "Executing Step 3",
+            action: async () => {
+                // perform action
+                state["step3"] = 1;
+                // other things happening...
+                await sleep(5000);
+                state["step3"] = 2;
+                return true;
+            }
+        };
+
+        const resolveImmediatelyOnCancel = true;
+        const result = await studioPro.ui.dialogs.showProgressDialog("Cancel This Progress", [step1, step2, step3], resolveImmediatelyOnCancel);
+
+        if (result.result === "Success") await studioPro.ui.messageBoxes.show("info", "Process completed successfully");
+        if (result.result === "UserCancelled") await studioPro.ui.messageBoxes.show("info", "Process was cancelled. Result: " + JSON.stringify(state));
 ```
 
 Mendix recommends wrapping your step action body in a `try/catch` block so you can control the error that is returned to the user:

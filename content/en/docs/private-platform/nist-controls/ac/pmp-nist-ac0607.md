@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-06 (07) control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-06 (07) |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -29,7 +33,7 @@ The need for certain assigned user privileges may change over time reflecting ch
 
 The following controls are related to this control: 
 
-* CA-7
+* [CA-07](/private-mendix-platform/nist-controls/ca-07/)
 
 ## Responsibility
 

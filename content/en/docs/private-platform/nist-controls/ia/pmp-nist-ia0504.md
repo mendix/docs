@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the IA-05 (04) control.
 
+{{< expandable-table >}}
+
 | Control ID | IA-05 (04) |
 | --- | --- |
 | Control category | IA -  Identification and Authentication |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Operator, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control {#control}
 
@@ -26,9 +30,9 @@ This control enhancement focuses on the creation of strong passwords and the cha
 
 The following controls are related to this control:
 
-* CA-2
-* CA-7
-* RA-5
+* CA-02
+* [CA-07](/private-mendix-platform/nist-controls/ca-07/)
+* [RA-05](/private-mendix-platform/nist-controls/ra-05/)
 
 ## Responsibility
 

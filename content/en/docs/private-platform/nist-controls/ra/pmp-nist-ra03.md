@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the RA-03 control.
 
+{{< expandable-table >}}
+
 | Control ID | RA-03 |
 | --- | --- |
 | Control category | RA - Risk Assessment |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -36,8 +40,8 @@ first two steps in the Risk Management Framework. Risk assessments can play an i
 
 The following controls are related to this control:
 
-* RA-2
-* PM-9
+* [RA-02](/private-mendix-platform/nist-controls/ra-02/)
+* PM-09
 
 For more information, refer to OMB Memorandum 04-04; NIST Special Publication 800-30, and 800-39; [IDManagement](https://www.idmanagement.gov/).
 

@@ -31,9 +31,9 @@ More information on using SAP Fiori design in your Mendix app is available in th
 
 * [Widgets](#widgets) – Mendix core widgets having SAP Fiori styling
 * [Building Blocks](#building-blocks) – groups of widgets which can be used to quickly create SAP Fiori styled pages
-* [Layouts](#layouts) – different styles of page which can be used in your app — for example, Master/detail or Pop-Up
+* [Layouts](#layouts) – different styles of page which can be used in your app, for example, Master/detail or Pop-Up
 * [Page Templates](#page-templates) – readily-available page templates which are already styled ready for you to use in your Mendix app
-* [Theme Selector](#theme-selector) – switch between different theme — for example *light* and *dark*
+* [Theme Selector](#theme-selector) – switch between different theme, for example, *light* and *dark*
 
 ## Widgets{#widgets}
 
@@ -53,6 +53,8 @@ Most widgets work the same way as they do in other Mendix styles based on Atlas 
 
 You can choose different types of button by setting the appropriate **Button style**. The SAP Fiori styles are mapped as follows:
 
+{{< expandable-table >}}
+
 | **SAP Fiori Style** | **Mendix Button Style** |
 | --- | --- |
 | Default | Default |
@@ -61,6 +63,8 @@ You can choose different types of button by setting the appropriate **Button sty
 | Negative | Danger |
 | Attention | Warning |
 | Transparent | *this can be added using a building block* |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/appstore/platform-supported-content/modules/ui-resources/sap-fiori-3-0/button-styles.png" alt="SAP Fiori Button Styles"   width="75%"  class="no-border" >}}
 
@@ -92,6 +96,8 @@ Standard Mendix **List view** widgets can be used on your pages. However, these 
 
 Some SAP Fiori styling requires you to add some additional CSS classes manually for the styles to be implemented correctly. These cases are described in the following tables.
 
+{{< expandable-table >}}
+
 | SAP Component Style | Mendix Class |
 | --- | --- |
 | Disabled Link | link-disabled |
@@ -99,6 +105,8 @@ Some SAP Fiori styling requires you to add some additional CSS classes manually 
 | Inverted Link | link-inverted |
 | Right Icon Link | link right icon |
 | Left Icon Link | *this is the default* |
+
+{{< /expandable-table >}}
 
 ### Unsupported SAP Fiori Components{#unsupported-components}
 

@@ -6,14 +6,11 @@ description: "Agents Kit 2: Describes how to configure and use the OpenAI connec
 weight: 20
 aliases:
     - /agents/reference-guide/external-connectors/openai/
-    - /appstore/connectors/openai-connector/
-    - /appstore/modules/genai/openai/
-    - /appstore/modules/genai/reference-guide/external-connectors/openai/
 ---
 
 ## Introduction {#introduction}
 
-The [OpenAI connector](https://marketplace.mendix.com/link/component/220472) lets you generative AI capabilities into Mendix apps. It is compatible with [OpenAI's platform](https://platform.openai.com/) and [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-ai-foundry), where you can access OpenAI models. 
+The [OpenAI connector](https://marketplace.mendix.com/link/component/220472) lets you integrate generative AI capabilities into Mendix apps. It is compatible with [OpenAI's platform](https://platform.openai.com/) and [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-ai-foundry), where you can access OpenAI models. 
 
 ### Features {#features}
 
@@ -68,58 +65,95 @@ After installing the OpenAI connector, you can find it in the **Marketplace Modu
 
 OpenAI configuration requires the following inputs: 
 
-| Parameter   | Value                                                        |
-| ----------- | ------------------------------------------------------------ |
-| Display name | The name identifier of a configuration (for example, *MyConfiguration*). |
-| API type    | Select `OpenAI`. |
-| Endpoint    | The API endpoint (for example, `https://api.openai.com/v1`). |
-| Token     | The access token to authorize your API call. <br />To get an API key, follow these steps:<ol><li>Create an account and sign in at [OpenAI](https://platform.openai.com/).</li><li> Go to the [API key page](https://platform.openai.com/account/api-keys) to create a new secret key. </li><li>Copy the API key and save this somewhere safe.</li></ol> |
+{{< expandable-table >}}
+
+| Parameter | Value |
+| ----------- | ------ |
+| Display name | The name identifier of a configuration (for example, *MyConfiguration*). | 
+| API type | Select `OpenAI`. |
+| Endpoint | The API endpoint (for example, `https://api.openai.com/v1`). |
+| Authentication type | The way your API calls are authorized. Select **API Key** to use a stored API key, or **Microflow** to get the credentials from a microflow before each request. For more information, see the [Authenticating with a Microflow](#get-credentials-microflow) section below. |
+| Token | Only for the **API Key** authentication type. The access token to authorize your API call. <br />To get an API key, follow these steps:<ol><li>Create an account and sign in at [OpenAI](https://platform.openai.com/).</li><li> Go to the [API key page](https://platform.openai.com/account/api-keys) to create a new secret key. </li><li>Copy the API key and save this somewhere safe.</li></ol> |
+| Get credentials microflow | Only for the **Microflow** authentication type. The microflow that returns the HTTP headers to authorize your API call. For more information, see the [Authenticating with a Microflow](#get-credentials-microflow) section below. |
+
+{{< /expandable-table >}}
 
 #### Microsoft Foundry Configuration {#azure-openai-configuration}
 
 Microsoft Foundry configuration requires the following inputs: 
+
+{{< expandable-table >}}
 
 | Parameter | Value |
 | -------------- | ------------------------------------------------------------ |
 | Display name | The name identifier of a configuration (for example, *MyConfiguration*). |
 | API type | Select `AzureOpenAI` for Microsoft Foundry deployments. |
 | Endpoint | The API endpoint (for example, `https://your-resource-name.openai.azure.com/openai/deployments/`).<br />For details on how to obtain `your-resource-name`, see the [Obtaining Resource Name](#azure-resource-name) section below. |
-| Azure key type | The type of token entered in the API key field. For Azure OpenAI, two types of keys are currently supported: Microsoft Entra token and API key. <br />For details on generating a Microsoft Entra access token, see [How to Configure Azure OpenAI Service with Managed Identities](https://learn.microsoft.com/en-gb/azure/ai-services/openai/how-to/managed-identity). Alternatively, if your organization allows it, you can use the Azure `api-key` authentication mechanism. For details on obtaining an API key, see the [Obtaining API Keys](#azure-api-keys) section below. For more information, see the [Technical Reference](#technical-reference) section. |
-| Token / API key | The access token to authorize your API call. |
+| Authentication type | The way your API calls are authorized. The following authentication types are supported:<ul><li>**Microsoft Entra token** – A Microsoft Entra access token entered in the **Token / API key** field. For details on generating a Microsoft Entra access token, see [How to Configure Azure OpenAI Service with Managed Identities](https://learn.microsoft.com/en-gb/azure/ai-services/openai/how-to/managed-identity). Because the token is short-lived and is not refreshed automatically, this authentication type is mostly useful for testing.</li><li>**API key** – The Azure `api-key` authentication mechanism, if your organization allows it. For details on obtaining an API key, see the [Obtaining API Keys](#azure-api-keys) section below.</li><li>**Microflow** – A microflow that returns the credentials before each request, for example, a Microsoft Entra token that your app requests from Microsoft Entra ID. For more information, see the [Authenticating with a Microflow](#get-credentials-microflow) section below.</li></ul>For more information, see the [Technical Reference](#technical-reference) section. |
+| Token / API key | Only for the **Microsoft Entra token** and **API key** authentication types. The access token to authorize your API call. |
+| Get credentials microflow | Only for the **Microflow** authentication type. The microflow that returns the HTTP headers to authorize your API call. |
 
-##### Obtaining the Resource Name {#azure-resource-name}
+{{< /expandable-table >}}
+
+##### Obtaining the Project Endpoint and Resource Name {#azure-resource-name}
+
+The steps below are intended for the Microsoft Foundry portal (released in 2026). If you are using an older version, see the [Microsoft Documentation](https://learn.microsoft.com/en-us/azure/foundry/how-to/upgrade-azure-openai?tabs=portal) for guidance on upgrading.
 
 1. Sign in to the [Microsoft Foundry portal](https://ai.azure.com/).
-2. In the upper-right corner, select the resource.
-3. On the home page, go to **Resource configuration** to find the **Microsoft Foundry endpoint**.
-4. Click **Copy** ({{% icon name="copy" %}}) and use it as your resource name in the endpoint URL.
+2. In some cases this brings you to the resource page directly. If this is not the case, select the correct Azure resource of type "Project".
+3. On the resource page, **Project endpoint** is shown. The URL has the following structure: `https://{your-resource-name}.services.ai.azure.com/api/projects/{your-project-name}`. 
+4. If you use the Agent Editor in Studio Pro, you need the full project endpoint. Refer to the [Agent editor](/agents/agents-kit-2/reference-guide/agent-editor/#define-model-azure) documentation for more information.
+5. If you use the configuration page of the connector in the running app, extract the resource name and use it to construct the requested URL format as mentioned in the instruction on the page in the app. 
 
 ##### Obtaining API Keys {#azure-api-keys}
 
-1. On the same page where the resource name is located, find your API key information.
-2. View ({{% icon name="view" %}}) and copy ({{% icon name="copy" %}}) the value of the **key1** or **key2** field as your API key while setting up the configuration. Note that these keys might not be visible for everyone in the portal, depending on your organization's security settings. 
+1. On the same page where the **Project endpoint** is located, find your **API key** information.
+2. Copy the **API key** and use it while setting up the configuration. Note that these keys might not be visible for everyone in the portal, depending on your organization's security settings. 
 
 ##### Adding Azure AI Search Resources {#azure-ai-search}  
+
+{{< expandable-table >}}
 
 | Parameter | Value |
 | -------------- | ------------------------------------------------------------ |
 | Display name | The name identifier of an Azure AI Search Resource (for example, *MySearchResource*). |
 | Endpoint URL | The API endpoint (for example, `https://your-resource-name.search.windows.net`).<br />For details on how to obtain `your-resource-name`, see [Azure AI Search service in the Azure portal](https://learn.microsoft.com/en-us/azure/search/search-create-service-portal). |
 | API version | The version of the REST API. |
-| API key | The access token to authorize your API call. |
+| Authentication type | The way your API calls are authorized. Select **API Key** to use a stored API key, or **Microflow** to get the credentials from a microflow before each request. For more information, see the [Authenticating with a Microflow](#get-credentials-microflow) section below. |
+| API key | Only for the **API Key** authentication type. The access token to authorize your API call. |
+| Get credentials microflow | Only for the **Microflow** authentication type. The microflow that returns the HTTP headers to authorize your API call. |
+
+{{< /expandable-table >}}
 
 After saving, the indexes in this resource are automatically synced and displayed in the configuration page. All indexes can be added to the request when using Chat completions.
 
-{{% alert color="warning" %}}
-Currently, the only supported authorization method for Azure AI Search resources is the API key.
+#### Authenticating with a Microflow {#get-credentials-microflow}
+
+API keys work well for testing, but production apps often need other credentials, such as short-lived tokens from Microsoft Entra ID or another identity provider, tokens that are specific to the current user, or additional headers for an API gateway. These credentials change more often than an administrator can update a configuration. To provide them at runtime, set **Authentication type** to **Microflow** and select a microflow in the **Get credentials microflow** field.
+
+You can use a get credentials microflow for OpenAI configurations, Microsoft Foundry configurations, and Azure AI Search resources. Connectors that build on the OpenAI connector, such as the [Google Gemini connector](/agents/agents-kit-2/reference-guide/external-connectors/gemini/) and the [Mistral connector](/agents/agents-kit-2/reference-guide/external-connectors/mistral/), support it as well.
+
+The connector runs the microflow before every request to the API, for example, for chat completions, embeddings, image generation, and Azure AI Search calls. It adds the HTTP headers that the microflow returns to the request, instead of using a stored API key. This way, the credentials are valid at the moment the request is sent.
+
+The microflow must meet the following requirements:
+
+* It returns a list of `System.HttpHeader` objects. Each object contains the header name in the `Key` attribute and the header value in the `Value` attribute, for example, `Authorization` with the value `Bearer <your-token>`.
+* It has either no input parameters or a single input parameter that accepts the corresponding configuration object. For model resources, use `OpenAIConnector.Configuration` or a specialization, such as `GoogleGeminiConnector.GeminiConfiguration`. For Azure AI Search resources, use `OpenAIConnector.AzureAISearchResource`.
+
+The **Get credentials microflow** field only lists microflows that meet these requirements. If the microflow fails or returns no headers, the operation fails and the error is logged.
+
+{{% alert color="info" %}}
+Because the microflow runs before every request, keep its logic fast. If you request tokens from an identity provider, consider reusing a token until it expires instead of requesting a new one for every call. Do not hard-code secrets in the microflow. Store them, for example, in constants or encrypted using the [Encryption module](/appstore/modules/encryption/).
 {{% /alert %}}
 
 #### Configuring the OpenAI Deployed Models
 
 A [deployed model](/agents/agents-kit-2/reference-guide/commons/#deployed-model) represents a GenAI model instance that the app can use to generate text, embeddings, or images. For each model you want to invoke from your app, create an `OpenAIDeployedModel` record (a specialization of `DeployedModel`). In addition to the model display name and a technical name or identifier, an OpenAI deployed model contains a reference to the connection details configured in the previous step. For OpenAI, a set of common models can be created automatically using the designated button. To use additional models made available by OpenAI, configure additional OpenAI deployed models in your Mendix app. For Microsoft Foundry, the model names can be different. The technical model names depend on the deployment names chosen while deploying the models in the [Microsoft Foundry portal](https://ai.azure.com/). In this case, always configure the deployed models manually in your Mendix app.
 
-1. If needed, click the three dots ({{% icon name="three-dots-menu-horizontal" %}}) icon for an OpenAI configuration to open the **Manage Deployed Models** dialog box.
+1. If needed, click **More Options** ({{% icon name="three-dots-menu-horizontal-filled" %}}) on an OpenAI configuration to open the **Manage Deployed Models** dialog box.
 2. For each additional model, add a record. The following fields are required:
+
+    {{< expandable-table >}}
 
     | Field | Description |
     | -------------- | ------------------------------------------------------------ |
@@ -128,6 +162,8 @@ A [deployed model](/agents/agents-kit-2/reference-guide/commons/#deployed-model)
     | Output modality | The output of the model. This connector supports text, embeddings, and images.
     | Input modality | The input modalities accepted by the model. This connector supports text and images.
     | Azure API version | Azure OpenAI only. The API version to use for this operation. It follows the `yyyy-MM-dd` format. For supported versions, see [Azure OpenAI documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/reference). The supported versions can vary depending on the type of model, so make sure to look for the right section (such as Chat Completions, Image Generation, or Embeddings) on that page. |
+
+    {{< /expandable-table >}}
 
 3. Close the dialog box and test the configuration with the newly created deployed models.
 
@@ -158,7 +194,7 @@ JSON mode instructs the model to return valid JSON. To use JSON mode with OpenAI
 
 Function calling enables LLMs to connect with external tools to gather information, run actions, convert natural language into structured data, and more. Function calling enables the model to intelligently decide when to let the Mendix app call one or more predefined function microflows to gather additional information for the assistant's response.
 
-OpenAI does not call the function. The model returns a tool called JSON structure that builds the input of the function (or functions) so they can run as part of the chat completions operation. Functions in Mendix are essentially microflows that can be registered within the request to the LLM. The OpenAI connector handles the tool call response and runs the function microflows until the API returns the assistant's final response. 
+OpenAI does not call the function. The model returns a tool call JSON structure that builds the input of the function (or functions) so they can run as part of the chat completions operation. Functions in Mendix are essentially microflows that can be registered within the request to the LLM. The OpenAI connector handles the tool call response and runs the function microflows until the API returns the assistant's final response. 
 
 The GenAI Commons chat completions operations mentioned earlier run this implementation. As a developer, you must make the system aware of your functions and their purposes by registering the functions to the request. To do so, use the GenAI Commons operation [Tools: Add Function to Request](/agents/agents-kit-2/reference-guide/commons/#add-function-to-request) once per function before passing the request to the chat completions operation.
 
@@ -176,11 +212,11 @@ For more information, see [Function Calling](/agents/function-calling/).
 
 Adding Azure indexes to a call enables LLMs to retrieve information when related topics are mentioned. By including these indexes in the request object along with a name and description, the model can intelligently decide when to let the Mendix app call one or more predefined indexes, allowing the assistant to include additional information in its response.
 
-OpenAI does not directly connect to the Azure AI Search resource. The model returns a tool called JSON structure that builds the input of the retrievals so they can run as part of the chat completions operation. The OpenAI connector handles the tool call response and runs the function microflows until the API returns the assistant's final response.
+OpenAI does not directly connect to the Azure AI Search resource. The model returns a tool call JSON structure that builds the input of the retrievals so they can run as part of the chat completions operation. The OpenAI connector handles the tool call response and runs the function microflows until the API returns the assistant's final response.
 
 The GenAI Commons chat completions operations mentioned earlier run this functionality. As a developer, make the system aware of your indexes and their purpose by registering them with the request. Use the GenAI Commons operation [Tools: Add Knowledge Base](/agents/agents-kit-2/reference-guide/commons/#add-knowledge-base-to-request), which must be called once per index before passing the request to the chat completions operation.
 
-Note that the retrieval process is independent of the model provider and can be used with any model that supports function calling, as it relies on the generalized `GenAICommons.ConsumedKnowledgeBase`entity. For Azure indexes specifically, as part of this module, when collection identifiers need to be passed to operations, the `Name` of the `Index` should be used. 
+Note that the retrieval process is independent of the model provider and can be used with any model that supports function calling, as it relies on the generalized `GenAICommons.ConsumedKnowledgeBase` entity. For Azure indexes specifically, as part of this module, when collection identifiers need to be passed to operations, the `Name` of the `Index` should be used. 
 
 #### Vision {#chatcompletions-vision}
 
@@ -280,12 +316,16 @@ The **Documentation** pane displays the documentation for the currently selected
 
 All [tool choice types](/agents/agents-kit-2/reference-guide/commons/#enum-toolchoice) from GenAI Commons for the [Tools: Set Tool Choice](/agents/agents-kit-2/reference-guide/commons/#set-toolchoice) action are supported. For API mapping reference, see the table below:
 
+{{< expandable-table >}}
+
 | GenAI Commons (Mendix) | OpenAI  |
 | -----------------------| ------- |
 | auto                   | auto    |
 | any                    | required|
 | none                   | none    |
 | tool                   | tool    |
+
+{{< /expandable-table >}}
 
 ### Knowledge Base Retrieval
 

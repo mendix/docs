@@ -17,7 +17,7 @@ Once designed and activated from the **Pipelines** page, you can enable automate
 Mendix Pipelines is only available for licensed Mendix apps that are deployed to Mendix Cloud, Mendix on Kubernetes or Mendix on Azure.
 {{% /alert %}}
 
-To access the **Pipelines** page, open your app in [Apps](https://sprintr.home.mendix.com/). Then select **Pipelines** in the navigation pane. (To view this page, you must have a [role](/developerportal/general/team/) with cloud access.)
+To access the **Pipelines** page, open your app in [Projects](https://projects.home.mendix.com/). Then select **Pipelines** in the navigation pane. (To view this page, you must have a [role](/developerportal/access-management/app-roles/) with cloud access.)
 
 The **Pipelines** page has four tabs: **Runs**, **Designs**, **Variables**, and **Settings**. You can see all four tabs as soon as your app has its first Mendix Pipeline saved.
 
@@ -139,6 +139,14 @@ To add a step, launch the **Pipeline Steps** dialog box by clicking **Add Step**
 Some steps are specific to particular target environments (Mendix Public Cloud or Mendix on Kubernetes and Azure), while others apply universally.
 {{% /alert %}}
 
+Your Mendix Pipeline can contain multiple instances of the same step, so you can perform the same operation multiple times in a single pipeline. For example, you can deploy the same deployment package to multiple environments sequentially, send notifications to multiple services, make API requests to different endpoints, or run the same tests against different configurations.
+
+To add another instance of a step, click **Add Step** ({{% icon name="add" %}}) and select the step you want to add, even if the pipeline already contains that step. Each new instance is automatically assigned a unique name with a numeric suffix. For example, if the pipeline already contains a **Deploy** step, the next one you add is named **Deploy copy 1**, followed by **Deploy copy 2**. The names identify each instance and preserve the execution order.
+
+{{% alert color="info" %}}
+The **Build**, **Checkout**, and **Publish** steps can be used only once in a Mendix Pipeline, because each represents a unique stage in the build process. You can add all other steps multiple times, with no limit.
+{{% /alert %}}
+
 Your Mendix Pipeline can include the following steps:
 
 {{% alert color="info" %}}
@@ -165,7 +173,7 @@ Check out a branch. To configure this step, use the drop-down menu to select the
 
 ##### Build
 
-Build a deployment package based on the latest major, minor, or patch version of the branch you checked out. The highest version is incremented based on the increment settings specified in this step.
+Build a deployment package based on the latest major, minor, or patch version of the branch you checked out. The highest version is incremented based on the increment settings specified in this step. The deployment package name is generated automatically from the branch, the new version, and the short revision (for example, main-1.2.3.a1b2c3d4), so it no longer needs to be entered manually.
 
 ##### GET Request
 
@@ -224,6 +232,20 @@ Deploy to a selected environment that is running on Mendix Cloud or Mendix on Ku
 
 Promote a deployment package from a source environment to a target environment that is running on Mendix Cloud or Mendix on Kubernetes/Azure. To configure this step, specify a source environment and a target environment.
 
+#### Renaming a Mendix Pipeline Step {#renaming-a-mendix-pipeline-step}
+
+When you add multiple instances of the same step to a Mendix Pipeline, each additional instance receives a default name with a numeric suffix, such as **POST Request copy 1** or **GET Request copy 1**. These names do not describe what each step does, making larger Mendix Pipelines harder to read.
+
+You can rename any step to describe its purpose. For example, you can use the name of the API endpoint that a Request step calls. Meaningful step names make pipelines easier to read, navigate, and maintain.
+
+Step names must follow these rules:
+
+* **Required** – The name cannot be empty.
+* **Unique** – Each step in a Mendix Pipeline must have a different name.
+* **Maximum length** – The name can contain up to 50 characters.
+* **Allowed characters** – Only alphanumeric characters and single spaces are allowed. Do not use special characters or underscores (`_`).
+* **Reserved name** – You cannot use `Mendix` as a step name.
+
 #### Branch Expression{#branch-expression}
 
 If you select **Teamserver push (Git)** as the trigger in the Start Pipeline step, you need to specify the relevant branch (or branches) in the **Branch expression** field.
@@ -256,7 +278,7 @@ There are two types of variables:
 
 1. Mendix-defined variables
 
-    * These are provided by Mendix. Every Mendix Pipeline step results in some outputs which can be referenced in subsequent steps. For example, Publish uses the output of Build as `$Build.DeploymentPackage`. Similarly, Deploy uses `$Publish.DeploymentPackage` to deploy to the selected environment. Click **Outputs** inside a Mendix Pipeline **Designs** tab to view a step’s output variables. Step outputs are always written in the format `$StepName.OutputName` for easy reference across other steps.
+    * These are provided by Mendix. Every Mendix Pipeline step results in some outputs which can be referenced in subsequent steps. For example, Publish uses the output of Build as `{{Build.DeploymentPackage}}`. Similarly, Deploy uses `{{Publish.DeploymentPackage}}` to deploy to the selected environment. Click **Outputs** inside a Mendix Pipeline **Designs** tab to view a step’s output variables. Step outputs are always written in the format `{{StepName.OutputName}}` for easy reference across other steps.
     * The scope of these variables is specific to a particular Mendix Pipeline design within a Mendix app.
 
 2. User-defined variables
@@ -303,9 +325,13 @@ Click **More Options** ({{% icon name="three-dots-menu-horizontal-filled" %}}) >
 
 ### Masked Variables
 
-Select **Mask > Yes** for confidential values. It will never be printed in the logs or error messages.
+Select **Mask > Yes** for confidential values. Once a variable is masked, you cannot unmask it by changing **Mask > No**. This prevents the saved value from being exposed.
 
-While editing a saved variable, selecting **Mask > No** will allow you to verify the value. Make sure to set it back to **Mask > Yes** before saving the variable.
+When you create a masked variable, enter the value and save it. The UI displays the value as `********`.
+
+To update an existing masked variable, replace the displayed `********` with the new value and save the variable. The UI continues to display the updated value as `********`.
+
+Masked values are never printed in logs or error messages.
 
 ## The Settings Tab{#settings-tab}
 
@@ -354,8 +380,6 @@ Mendix Pipelines time out if they run for more than three hours. In other words,
 ### Known Issues and Limitations
 
 * **Mendix Pipelines maintenance behavior** – Mendix Pipeline runs are not picked up and executed if the Mendix Pipelines functionality is undergoing maintenance.
-
-* **Duplicate pipeline steps not supported** – It is not currently possible to add the same Mendix Pipeline step more than once in a Mendix Pipeline. This will be improved in the future.
 
 * **System outages prevent pipeline execution** – In case of a system outage, Mendix Pipelines triggered during that time are not executed.
 

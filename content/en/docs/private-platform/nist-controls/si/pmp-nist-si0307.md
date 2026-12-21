@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SI-03 (07) control.
 
+{{< expandable-table >}}
+
 | Control ID | SI-03 (07) |
 | --- | --- |
 | Control category | SI - System and Information Integrity |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -100,7 +104,6 @@ For more information, see [Read-only RootFS](/developerportal/deploy/private-clo
 ### Service Account Token Automounting Disabled by Default
 
 The Private Mendix Platform operator sets `automountServiceAccountToken: false` on Mendix app pods by default:
-
 
 * *`runtimeAutomountServiceAccountToken` - Specify if Mendix app pods should get a Kubernetes Service Account token; defaults to false*
 

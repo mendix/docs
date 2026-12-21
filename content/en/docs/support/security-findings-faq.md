@@ -30,7 +30,7 @@ You can find our best practices on how to make your app secure in [How To Implem
 
 ### Compliance Reports
 
-Compliance reports for Mendix, such as SOC, ISO, and PCI, are available to Mendix customers and prospects in the [Mendix profile in Conveyor](https://app.conveyor.com/profile/mendix). Request access using the email address you use for your Mendix account and you will be granted access. It can help speed up approval if you mention in the comments the name of your CSM and what document(s) you are looking for.
+Compliance reports for Mendix, such as SOC, ISO, and PCI, are available to Mendix customers and prospects in the [Mendix profile in Conveyor](https://app.conveyor.com/profile/mendix). Request access using the email address you use for your Mendix account and you will be granted access. It can help speed up approval if you mention in the comments the name of your Technical Account Manager, Specialized Account Executive, or Partner Contact and what document(s) you are looking for.
 
 {{% alert color="info" %}}
 Mendix does not make compliance reports available publicly, you will need to be a Mendix customer or prospect to have your access approved.
@@ -172,7 +172,7 @@ See [Cache Control – Directives](https://developer.mozilla.org/en-US/docs/Web/
 
 ## Why Are Static Files Publicly Accessible in My App?{#static-content}
 
-Mendix apps use two types of content: static content and dynamic content. Static content consists mainly of page templates (for example, `*.xml` and `*.xml.gz`), images (for example, `*.png`), icons (for example, `*.svg`), JavaScript files (for example, `*.js`), and styling (for example, `*.css`). The dynamic content is the data that is shown on the page. This dynamic data is retrieved from the database. 
+Mendix apps use two types of content: static content and dynamic content. Static content consists mainly of page templates (for example, `*.xml` and `*.xml.gz`), images (for example, `*.png`), icons (for example, `*.svg`), JavaScript files (for example, `*.js`), styling (for example, `*.css`), and `metadata.json`. The dynamic content is the data that is shown on the page. This dynamic data is retrieved from the database. 
 
 By default, the static content of your app is publicly available. This means you can make a directory listing and access files on the web server. The Mendix Client expects this and will not work properly if it is not. You can request the static content without signing in. This is not an issue, as the static content doesn't usually contain any sensitive data. It provides the framework within which data is displayed and logic applied. You should not add sensitive data to your static files (for example in a text widget on a page); Mendix apps provide more secure ways to store sensitive data.
 

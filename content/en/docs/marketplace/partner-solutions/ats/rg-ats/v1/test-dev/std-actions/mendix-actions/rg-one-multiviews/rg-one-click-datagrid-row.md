@@ -17,10 +17,14 @@ If you want to click/doubleclick a row in a DataGrid, use this action. You have 
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
----- | -------- | -------- | ---------------
-Widget Name | String | yes | The name of the DataGrid
-Column Name | String | yes | The name of the column in which the column value is located
-Column Value | String | yes | The column value which defines the row
-Doubleclick | Boolean | no | If true perform doubleclick
-Search Context | WebElement | no | Limit the search for the DataGrid row to the given WebElement
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Widget Name | String | yes | The name of the DataGrid |
+| Column Name | String | yes | The name of the column in which the column value is located |
+| Column Value | String | yes | The column value which defines the row |
+| Doubleclick | Boolean | no | If true perform doubleclick |
+| Search Context | WebElement | no | Limit the search for the DataGrid row to the given WebElement |
+
+{{< /expandable-table >}}

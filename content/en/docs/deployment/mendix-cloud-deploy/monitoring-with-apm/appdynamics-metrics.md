@@ -30,16 +30,18 @@ To use AppDynamics and send data to AppDynamics from your Mendix app, you need t
 * The following information about AppDynamics
     * The account name and access key for your AppDynamics account
     * The hostname or IP address of your AppDynamics controller
-* A licensed Mendix app of which you are the [Technical Contact](/developerportal/general/app-roles/#technical-contact)
+* A licensed Mendix app of which you are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact)
 
 ## Connecting Your Node to AppDynamics{#connect-node}
 
 To send your runtime information to AppDynamics, you must set it up using environment variables in the Mendix Portal.
 
-1. From [Apps](https://sprintr.home.mendix.com), go to the **Environments** page of your app.
+1. From [Projects](https://projects.home.mendix.com), go to the **Environments** page of your app.
 1. Click **Details** on the environment you wish to monitor with AppDynamics. 
 1. Switch to the [**Runtime** tab](/developerportal/deploy/environments-details/#runtime-tab).
 1. Add the following **Custom Environment Variables**.
+
+    {{< expandable-table >}}
 
     | Variable | Description | Default |
     | -------- | ----------- | ------- |
@@ -52,6 +54,8 @@ To send your runtime information to AppDynamics, you must set it up using enviro
     | `APPDYNAMICS_AGENT_ACCOUNT_ACCESS_KEY` | The secret key used to authenticate your AppDynamics account. | |
     | `APPDYNAMICS_AGENT_NODE_NAME` | This is how you will identify which node the metrics are coming from. The value of the `CF_INSTANCE_ID` variable will be appended to the node name. For example, if `APPDYNAMICS_AGENT_NODE_NAME` is set to `node` and the node has multiple instances, the AppDynamics agent will be configured as `node-0`, `node-1`, … for the different instances. | `"node"` |
     | `APPDYNAMICS_AGENT_TIER_NAME` | This allows you to classify different environments of your app. Mendix recommends using the **Environment ID** to distinguish between Test, Acceptance, and Production environments. You can find this on the **General** tab of the [Environment Details](/developerportal/deploy/environments-details/) page of your app environment. | Environment ID of the app |
+
+    {{< /expandable-table >}}
 
     For more information on Nodes and Tiers in AppDynamics, see the [Overview of Application Monitoring](https://docs.appdynamics.com/appd/22.x/22.1/en/application-monitoring/overview-of-application-monitoring) in the AppDynamics documentation.
 

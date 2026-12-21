@@ -7,6 +7,10 @@ description: "Describes the configuration and usage of the Unit Testing module, 
 
 ## Introduction
 
+{{% alert color="info" %}}
+Studio Pro 11.18 introduces [testflows](/refguide/testflows/) in beta. Testflows let you test your microflow logic in Studio Pro, without installing a module, and they are intended to replace the Unit Testing module. For more information, see [Testflows](/refguide/testflows/).
+{{% /alert %}}
+
 The [Unit Testing](https://marketplace.mendix.com/link/component/390/) module enables developers to implement, run, and manage unit tests within Mendix applications. You can test your microflows, Java actions, and other logic by implementing test microflows and JUnit (Java) tests. Use the module to automate testing, detect issues early, and improve code quality. 
 
 ### Limitations
@@ -51,7 +55,7 @@ The following Java dependencies are shipped with the module. For Mendix versions
 1. In the runtime settings of your app, configure the **Startup** microflow for the [after startup property](/refguide/runtime-tab/#after-startup). If there is already an after startup microflow set, add the **Startup** microflow as an action in the existing microflow.
 1. Add the **UnitTestOverview** microflow to your navigation structure, or include the **UnitTestOverview** snippet on a custom page.
 
-    {{% alert color="info" %}}When using the snippet in your own page, the snippet should be placed on the top level of the page (not in a layout grid or container), to enable independent scrolling for the left and right panels.S{{% /alert %}}
+    {{% alert color="info" %}}When using the snippet in your own page, the snippet should be placed on the top level of the page (not in a layout grid or container), to enable independent scrolling for the left and right panels.{{% /alert %}}
 
 1. Optionally, perform the following steps:
     1. Run unit tests in a deployed environment by setting the **UnitTesting.Enabled** constant to true.
@@ -208,4 +212,4 @@ The `completed` value will be `false` as long as the test run is not finished. T
 
 ## Read More
 
-* [Testing Microflows with the Unit Testing Module](/refguide/testing-microflows-with-unit-testing-module/)
+* [Testing Microflows](/refguide/testing-microflows/)

@@ -15,6 +15,8 @@ To create a secure environment it is important to make a clear distinction betwe
 * **Create an administrator:** Create a user with the administrator role, for example 'MendixAdmin'.
 * **Set the server roles for the administrator:** Depending on the tasks this user has to execute the administrator role should be connected to the following database roles:
 
+    {{< expandable-table >}}
+
     | | Create Databases | Create Users | Database Maintenance | Complete Maintenance |
     | --- | --- | --- | --- | --- |
     | `dbcreator` | **X** |  |  | |
@@ -24,6 +26,8 @@ To create a secure environment it is important to make a clear distinction betwe
     | `serveradmin` |  |  | **X** | |
     | `setupadmin` |  |  |  | |
     | `sysadmin` |  |  |  | **X** |
+
+    {{< /expandable-table >}}
 
 * **Define the user mapping for the administrator:** Associate all the databases related to Mendix with the administrator. The template for these databases should be `dbo` and the role of the administrator should be: `db_owner`.
 * **Create (a) database user(s) for each Mendix application:** Each Mendix application should have its own database user (or users).

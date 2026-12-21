@@ -11,7 +11,7 @@ aliases:
 
 For both [import](/refguide/import-mappings/) and [export mappings](/refguide/export-mappings/), you need to specify the elements structure you want to map. You do this in the **Select schema elements** window. An example of this screen is shown below:
 
-{{< figure src="/attachments/refguide/modeling/integration/mapping-documents/select--elements/schema-elements-window.png" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/integration/mapping-documents/select--elements/select-schema-elements.png" >}}
 
 Perform the following steps in the **Select schema elements** window:
 
@@ -47,6 +47,8 @@ You may encounter element selection checkboxes that are greyed out. If you hover
 
 ## Convenience Functions
 
+{{< expandable-table >}}
+
 | Function | Description |
 | --- | --- |
 | Filter | Expand and filter the tree nodes based on whether the name contains the filter text. Because the filtering behavior relies on the **Expand all** behavior, in very big schemas, all elements matching the filter are not guaranteed to be found. |
@@ -54,3 +56,5 @@ You may encounter element selection checkboxes that are greyed out. If you hover
 | Collapse all | Collapses the entire tree so only the root node remains visible. |
 | Check all | Checks the box next to every expanded node and visible leaf node. Collapsed nodes and their children are not affected. |
 | Uncheck all | Unchecks the box next to every expanded node and visible leaf node. Collapsed nodes and their children are not affected. |
+
+{{< /expandable-table >}}

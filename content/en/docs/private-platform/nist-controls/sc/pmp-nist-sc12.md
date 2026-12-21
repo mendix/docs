@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-12 control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-12 |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -26,8 +30,8 @@ Cryptographic key management and establishment can be performed using manual pro
 
 The following controls are related to this control:
 
-* SC-13
-* SC-17
+* [SC-13](/private-mendix-platform/nist-controls/sc-13/)
+* [SC-17](/private-mendix-platform/nist-controls/sc-17/)
 
 For more information, refer to the NIST Special Publications 800-56, and 800-57.
 

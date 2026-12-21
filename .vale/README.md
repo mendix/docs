@@ -6,7 +6,7 @@
 
 It applies in the following contexts:
 
-* **GitHub PRs**: Runs automatically on PRs marked "Ready for review" and posts inline comments on changed lines. Only shows errors (warnings and suggestions are hidden).
+* **GitHub PRs**: Runs automatically on PRs marked "Ready for review" and posts inline comments on changed lines. Only shows errors (warnings and suggestions are hidden). To see all errors and warnings in the changed files, including lines the PR didn't change, select the **Vale** check on the PR, then open the job summary.
 * **Local**: Install Vale for immediate, offline feedback in VS Code while editing. Shows all levels: suggestions, warnings, and errors.
 
 Need to install Vale? See [SETUP.md](/.vale/SETUP.md) for installation steps.

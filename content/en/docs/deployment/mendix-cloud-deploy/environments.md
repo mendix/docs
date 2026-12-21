@@ -10,7 +10,7 @@ aliases:
 
 You can use the **Environments** page to access information about your environments, deployment packages, manage certificates and access restrictions, and more.
 
-To access your app's **Environments** page, go to [Apps](https://sprintr.home.mendix.com/) and click **Environments** on your app. You can also directly visit the **Environments** page using this link: `https://cloud.home.mendix.com/link/deploy/`*`APP_ID`*, with *`APP_ID`* replaced by your [project ID](/developerportal/deploy/environments-details/#general-tab).
+To access your app's **Environments** page, go to [Projects](https://projects.home.mendix.com/) and click **Environments** on your app. You can also directly visit the **Environments** page using this link: `https://cloud.home.mendix.com/link/deploy/`*`APP_ID`*, with *`APP_ID`* replaced by your [project ID](/developerportal/deploy/environments-details/#general-tab).
 
 ## Available Tabs
 
@@ -49,12 +49,12 @@ You can see the following details for each environment shown in the **Overview**
 You can perform the following actions on your environments:
 
 * **Deploy** ({{< icon name="deploy" >}}) – Launch the [Deploy wizard](#deploy-wizard), where you can configure and start a new deployment for the selected environment.
-* **View Details** ({{< icon name="notes-paper-edit" >}}) – Access the [Environment Details](/developerportal/deploy/environments-details/) page.
+* **Re-Start** ({{< icon name="environment-start" >}}) – Stop the running app and restart. Restarting your app is required for applying new constant values or scheduled events to the environment.
+* **Start** ({{< icon name="environment-start" >}}) – Start a stopped app.
+* **Details** ({{< icon name="notes-paper-edit" >}}) – Access the [Environment Details](/developerportal/deploy/environments-details/) page.
 * **View App** {{< icon name="external" >}} – Launch the app in a new browser tab.
 * **More Options** ({{< icon name="three-dots-menu-horizontal" >}}):
-    * **Restart** – Stop the running app and restart. Restarting your app is required for applying new constant values or scheduled events to the environment.
-    * **Start** – Start a stopped app.
-    * **Live Log** – Display a live log for your app. This option performs the same action as the **View Live Log** button on the [Logs](/developerportal/operate/logs/) page.
+    * **Live Logs** – Display a live log for your app. This option performs the same action as the **View Live Log** button on the [Logs](/developerportal/operate/logs/) page.
     * **Debugger Info** – Display the settings needed to connect the debugger in Studio Pro to your app. For more information on debugging in the cloud, see [How To Debug Microflows Remotely](/refguide/debug-microflows-remotely/).
     * **Running Now** – Monitor all actions that are currently running in your environment. For more information, see [Running Now](/developerportal/deploy/mxcloud-runningnow/).
     * **Logged In Users** – Display all users who are logged in to your app.
@@ -87,7 +87,7 @@ You can promote the package to another environment by clicking **Promote**.
 
 #### Environment Settings
 
-If you are the [Technical Contact](/developerportal/general/app-roles/#technical-contact), you can use **Environment Settings** ({{< icon name="cog" >}}) to choose the default target for the deployment package. If you do not select a target, the `.mda` packages is built and uploaded without being deployed.
+If you are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact), you can use **Environment Settings** ({{< icon name="cog" >}}) to choose the default target for the deployment package. If you do not select a target, the `.mda` packages is built and uploaded without being deployed.
 
 ### Deployment Packages Tab{#deployment-packages-tab}
 
@@ -156,7 +156,7 @@ Follow these steps to deploy packages to selected environments using the **Deplo
 
 ### Permissions Tab{#permissions-tab}
 
-On the **Permissions** tab, the [Technical Contact](/developerportal/general/app-roles/#technical-contact) and other team members who have **Manage Permissions** enabled can manage various environment permissions for each team member. Team members who have a role with **Cloud Access** can view the permissions.
+On the **Permissions** tab, the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) and other team members who have **Manage Permissions** enabled can manage various environment permissions for each team member. Team members who have a role with **Cloud Access** can view the permissions.
 
 For details on managing node permissions, refer to [Node Permissions](/developerportal/deploy/node-permissions/).
 
@@ -168,7 +168,7 @@ On the **Activity** tab, you can view a log of deployment, backup, and permissio
 Operations performed on a customer's behalf through an authorized Mendix Support ticket are not logged in the activity log.
 {{% /alert %}}
 
-If you are the [Technical Contact](/developerportal/general/app-roles/#technical-contact), you can download a copy of the activity log by following these steps:
+If you are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact), you can download a copy of the activity log by following these steps:
 
 1. Click **Download to CSV**. This button is only visible if you are the Technical Contact.
 2. Select the period for which you want to download log entries.
@@ -176,7 +176,11 @@ If you are the [Technical Contact](/developerportal/general/app-roles/#technical
 
 ### Change Requests Tab {#change-requests}
 
-On the **Change Requests** tab, the Technical Contact can view details of all past and current [Plan](/developerportal/deploy/change-plan/) and [Connection](/developerportal/deploy/connecting-to-external-resource/) requests and perform actions based on each request's current status.
+On the **Change Requests** tab, the Technical Contact can view details of all past and current requests of the following types, and perform actions based on each request's current status:
+
+* [Plan](/developerportal/deploy/change-plan/)
+* [Connection](/developerportal/deploy/connecting-to-external-resource/)
+* [Database Repack](/developerportal/deploy/repack-database/)
 
 For each submitted request, the following information is available:
 

@@ -87,6 +87,12 @@ To troubleshoot issues related to the Make it Native app, see the sections below
 
 Mendix recommends keeping the **Runtime port** in your [configuration](/refguide10/configuration/#server) on **8080**. If you change it, do not change it to **8083**, because that is designated for app packaging.
 
+##### Edge Case - Firewall Allow Edge Traversal Rule
+
+If you have completed all the set up guidance for your app and Make It Native (setting up ports, resolving errors in your app, etc.) and it still does not load on your device, it might be due to a setting regarding edge traversal: **Allow Edge traversal**.
+
+To fix this issue, please ensure after you confirm ports `8080` and `8083` are set up for Mendix per our generic [Firewall Settings requirements](/refguide10/system-requirements/#firewall-settings) or our Mac-specific [Paralells](/refguide10/using-mendix-studio-pro-on-a-mac/) requirements, then click the **Advanced** tab for those ports. There you can select the **Allow Edge Traversal** option for both ports so that your mobile testing app opens as expected.
+
 #### Wifi Network Settings
 
 If you are using Windows, make sure your WiFi network is set to **Private**. Windows often sets WiFi to **Public** by default, which blocks incoming connections.
@@ -115,7 +121,7 @@ For the Windows Defender firewall, the most common firewall, do the following:
     1. For each Node.js entry, note their values in the **Program** column. They should all have a green check mark in front of them.<br /> 
     1. If the **Program** column shows a Mendix installation directory, then there should be a green icon in front of the entry. If this is not the case, double-click the entry and select **Allow the connection**:
 
-    {{< figure src="/attachments/howto10/mobile/native-mobile/get-started/common-issues/inboundrules.png" alt="inbound rules"   width="350"  class="no-border" >}}
+        {{< figure src="/attachments/howto10/mobile/native-mobile/get-started/common-issues/inboundrules.png" alt="inbound rules"   width="350"  class="no-border" >}}
 
 1. Windows distinguishes between two types of networks: private and public. Windows Defender Firewall applies stricter regulations for public networks. If, and only if, you are connected to a trusted network, configure the network as **Private** on your computer.
 
@@ -143,6 +149,11 @@ The latest version of Make It Native 9 is only compatible with versions of Mendi
 ### Configure Parallels
 
 To use Studio Pro on a Mac device, you will first need to install and configure Parallels. For more information, see [Configuring Parallels](/refguide10/using-mendix-studio-pro-on-a-mac/).
+
+If the Make It Native app cannot connect when you use Parallels, check the following:
+
+* Enter your Mac's IP address in the Make It Native app's **Host** field, not the IP address of the Windows virtual machine that Studio Pro shows. For instructions on finding your Mac's IP address, see the [Viewing Your App on Your Testing Device](/refguide10/using-mendix-studio-pro-on-a-mac/#viewing-your-app-on-your-testing-device) section of *Configuring Parallels*.
+* Make sure port forwarding is enabled for ports 8080, 8083, and 8100 in your Parallels network preferences. For setup steps, see the [Configuring Your Windows Virtual Machine for Mendix Studio Pro](/refguide10/using-mendix-studio-pro-on-a-mac/#configuring) section of *Configuring Parallels*.
 
 ### Avoid Network or Cloud Folders
 

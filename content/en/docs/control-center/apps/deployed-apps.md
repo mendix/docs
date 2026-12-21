@@ -24,7 +24,7 @@ The **Deployed Apps Overview** page has the following tabs: [Mendix Cloud](#mend
 
 The **Mendix Cloud** tab gives you an overview of all the apps that are deployed on Mendix Cloud and allows you to manage your cloud resources using the self-service tool.
 
-To activate this capability for your company, contact your Customer Success Manager.
+To activate this capability for your company, contact your Technical Account Manager, Specialized Account Executive, or Partner Contact.
 
 The list on this tab shows the following information:
 
@@ -186,10 +186,8 @@ Yes, the Technical Contact of the app needs to manually apply new license keys t
 
 #### What Happens If We Do Not Update Our License Keys After the License Key End Date? Will We Lose Our Data?
 
-After the end date of the license key has passed, your apps enter a 30-day grace period. During this grace period, the app will continue to run normally using the expired license. However, you may notice extra warning messages in the app logs during this period.
-
-If the Technical Contact of the app does not update the license keys by the end of this period, the app may be forcefully stopped by the Mendix runtime. Upon restart, the app will switch to trial mode and will follow the limitations of trial mode. For details of license limitations, see [Licensing Apps](/developerportal/deploy/licensing-apps-outside-mxcloud/).
+If the Technical Contact of the app does not update the license keys, the app may be forcefully stopped by the Mendix runtime. Upon restart, the app will switch to trial mode and will follow the limitations of trial mode. For details of license limitations, see [Licensing Apps](/developerportal/deploy/licensing-apps-outside-mxcloud/).
 
 #### Our App Stopped Working Because the License Key Expired. What Should We Do?
 
-Contact your Customer Success Manager (CSM) to renew your contract.
+Contact your Technical Account Manager, Specialized Account Executive, or Partner Contact to renew your contract.

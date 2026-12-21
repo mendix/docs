@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SA-02 control.
 
+{{< expandable-table >}}
+
 | Control ID | SA-02 |
 | --- | --- |
 | Control category | SA - System and Services Acquisition |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -30,7 +34,7 @@ Resource allocation for information security includes funding for the initial in
 
 The following controls are related to this control:
 
-* PM-3
+* PM-03
 * PM-11
 
 For more information, refer to the NIST Special Publication 800-65.

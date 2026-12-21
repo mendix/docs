@@ -8,7 +8,7 @@ weight: 50
 
 The **Preferences** option in the menu opens a dialog box where you can set user-specific preferences that apply to the whole of Studio Pro:
 
-{{< figure src="/attachments/refguide/modeling/menus/edit-menu/preferences-dialog/preferences.png" alt="Preferences" width="600" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/menus/edit-menu/preferences-dialog/preferences.jpg" alt="Preferences" width="600" class="no-border" >}}
 
 ## General Tab {#general}
 
@@ -108,14 +108,14 @@ You can specify which repositories to use for Gradle. The content of this field 
 
 #### Generative AI
 
-* **Enable Maia** - When enabled, you can access all Maia capabilities in Studio Pro. It is enabled by default.
 * **Enable web tools** (in Studio Pro 11.11 and above) - When enabled, you can use the [Maia Web Fetch](/refguide/maia-web-fetch/) feature to fetch and read content from public websites and APIs. It is enabled by default. Restart Studio Pro for the change to take effect. For Studio Pro 11.12 and above, the changes take effect immediately and do not require restart. 
+* **Show a Maia button to edit the hovered or selected widget in the page editor** – this allows you to enable and disable the Maia button that lets you change a widget with Maia directly from the page editor. For more information, see [Editing Elements with Maia](/refguide/page/#edit-with-maia). This feature is enabled by default.
 
 In Studio Pro 11.7 and below, the **Generative AI** section contains the following settings:
 
 * **Enable Start with Maia** – when enabled, you can use the **Start with Maia** starting point in Studio Pro to help you create an app. For more information on how to use this feature, see [Start with Maia](/refguide/start-with-maia/). It is enabled by default.
 * **Enable Maia Explain** – when enabled, you can use it to explain a microflow or a nanoflow in the logic editors. For more information, see [Maia Explain](/refguide/maia-explain/). It is enabled by default.
-* **Enable Maia for Domain Model** – when enabled, you can use it to generate a new domain model or to explain and improve an existing one. For more information, see [Maia for Domain Model](/refguide/maia-for-domain-model/). It is enabled by default.
+* **Enable Maia for Domain Model** – when enabled, you can use it to generate a new domain model or to explain and improve an existing one. For more information, see [Domain Models in Maia Make](/refguide/maia-for-domain-model/). It is enabled by default.
 * **Enable Maia for OQL Generation** – when enabled, you can use it to generate and manage OQL (Object Query Language) queries through an intuitive interface. For more information, see [Maia for OQL](/refguide/maia-for-oql/). It is disabled by default.
 * **Enable Maia for Pages** – when enabled, you can use it to generate a new page or to explain and improve an existing one. For more information, see [Maia for Pages](/refguide/maia-for-pages/). It is disabled by default.
 * **Enable Maia for Workflows** – when enabled, you can use it to generate workflows by adding and configuring activities. For more information, see [Maia for Workflows](/refguide/maia-for-workflows/). It is disabled by default.
@@ -233,7 +233,19 @@ This option sets the default page editor mode that your page opens in: **Structu
 
 ### Language {#language}
 
-This option allows you to change the user interface language you work in while using Studio Pro. At this time, English, Japanese, Chinese, Korean, and Brazilian Portuguese (Beta) are supported. You must restart Studio Pro in order to use this feature.
+This option allows you to change the user interface language you work in while using Studio Pro. At this time, English, Japanese, Chinese, Korean, German (Beta), and Brazilian Portuguese (Beta) are supported. You must restart Studio Pro in order to use this feature.
+
+{{< expandable-table >}}
+
+| Language | Introduced | General Availability |
+| -------- | ---------- | -------------------- |
+| Chinese | 10.17 | 10.24 |
+| Japanese | 10.17 | 10.24 |
+| Korean | 10.17 | 10.24 |
+| Portuguese (Brazilian) | 10.23 | TBD |
+| German | 11.13 | TBD       
+
+{{< /expandable-table >}}
 
 ### Editor Tabs Closing Policy {#closing-policy}
 
@@ -265,7 +277,7 @@ Sometimes the computer running Studio Pro cannot access the internet directly bu
 
 ### Usage Data {#usage-data}
 
-When the **Send Studio Pro usage data to Mendix** setting is enabled, Studio Pro sends usage data to Mendix that allows Mendix to identify issues and improve the user experience. The usage data does not contain sensitive information. You can disable this feature, but it may affect the behavior of some features, prevent Mendix from identifying issues reported by the user, or affect tracking issues that are not reported yet. This setting is machine-specific, and changing this feature does not affect any existing installed version.
+When the **Send Studio Pro usage data to Mendix** setting is enabled, Studio Pro sends usage data to Mendix that allows Mendix to identify issues and improve the user experience. The usage data we store for analytics purposes does not contain sensitive information. You can disable this feature, but it may affect the behavior of some features, prevent Mendix from identifying issues reported by the user, or affect tracking issues that are not reported yet. This setting is machine-specific, and changing this feature does not affect any existing installed version.
 
 ### XPath {#visual-builder}
 
@@ -288,6 +300,14 @@ When **Extension Development** mode is enabled, you can start Studio Pro without
 ### App Explorer
 
 Select this option to use the modernized version of the App Explorer. You must restart Studio Pro to use this feature.
+
+### Running Locally
+
+Select this option to restart your app inside the running JVM, instead of restarting the whole JVM. This helps reduce the time to restart. For more information, see the [Restart Inside the Running JVM](/deployment/#restart-in-jvm) section in *Deploying Apps*.
+
+{{% alert color="info" %}}
+This option is available for Studio Pro 11.18.0 and above.
+{{% /alert %}}
 
 ### Console
 
@@ -317,6 +337,10 @@ You can publish data as a GraphQL service. When you enable this feature, you can
 
 Select this option to use the modernized version of the JavaScript action editor. You must close all open JavaScript actions to use this feature.
 
+{{% alert color="info" %}}
+This option is no longer available in Studio Pro 11.17 and above. In Studio Pro 11.12, the modernized editor became generally available, replacing this option with **Use the legacy JavaScript Action editor**. When the legacy editor was removed in Studio Pro 11.17, the option was removed as well. For more information, see [JavaScript Actions](/refguide/javascript-actions/).
+{{% /alert %}}
+
 ### Maia
 
 Select this option to use a custom AI provider for Maia.
@@ -324,6 +348,12 @@ Select this option to use a custom AI provider for Maia.
 ### Mapping Editor
 
 This setting allows you to set the beta version as the default editor.
+
+### Microflow, Nanoflow, and Rule Editor {#microflow-nanoflow-rule-editor}
+
+In Studio Pro 11.15 and above, select **Enable orthogonal flows in the microflow, nanoflow, and rule editor** to allow rendering sequence flows as orthogonal (right-angled) lines in the microflow, nanoflow, and rule editors. When enabled, you can convert flow types between curved and orthogonal through the context menu. In Studio Pro 11.18 and above, this setting is enabled by default. For more information, see the [Flow Type](/refguide/sequence-flow/#flow-type) section in *Sequence Flow*.
+
+In Studio Pro 11.17 and above, select **Enable auto layout for microflows (Experimental)** to add an **Auto layout** option to the context menu of the microflow, nanoflow, and rule editors, which automatically arranges activities on the canvas. This setting is enabled by default. For more information, see the [Auto Layout](/refguide/microflows-and-nanoflows/#auto-layout) section in *Microflows, Nanoflows, and Testflows*.
 
 ### Project Loading
 
@@ -334,6 +364,10 @@ Select this option to enable optimizations during project loading.
 This option allows you to use the web version of the system texts editor. It is enabled by default.
 
 If Translation Generator is also enabled, you can use it in this editor. For more information, see the [Generating Translation for System Texts](/refguide/translation-generator/#translate-system-text) section in *Translation Generator*.
+
+### Workflow {#workflow}
+
+In Studio Pro 11.18 and above, select **Enable the ad-hoc sub-process in the workflow editor (public Beta)** to add ad-hoc sub-processes to your workflows. When disabled, existing ad-hoc sub-processes give a consistency error. For more information, see [Ad-Hoc Sub-Processes](/refguide/workflow-ad-hoc-sub-processes/).
 
 ## Read More
 

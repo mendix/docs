@@ -15,11 +15,15 @@ You can also deploy apps without a license to another public or private cloud of
 
 Unlicensed apps, running outside Mendix Cloud, have some restrictions. These restrictions are listed in the table below.
 
+{{< expandable-table >}}
+
 | Feature | Unlicensed App | Licensed App |
 | --- | --- | --- |
 | **Number of Concurrent Users** | 6 | Depends on your pricing plan.¹ ² |
 | **Time limitation** | Runtime stops after 2-4 hours (randomly chosen) regardless of user activity.³ | Does not have a time limitation. |
 | **Number of Named Users** | No limit | Depends on your pricing plan.¹ |
+
+{{< /expandable-table >}}
 
 ¹ More information on the capabilities of different license options is available on [Mendix Platform Pricing](https://www.mendix.com/pricing).
 
@@ -53,7 +57,7 @@ For more information on legal definitions, refer to [Order Form Definitions](htt
 ## Obtaining a Mendix License{#get-license}
 
 {{% alert color="info" %}}
-If you want to create a new licensed node in Mendix Cloud but your contract does not allow for more licensed nodes, contact your Customer Success Manager (CSM) first.
+If you want to create a new licensed node in Mendix Cloud but your contract does not allow for more licensed nodes, contact your Technical Account Manager, Specialized Account Executive, or Partner Contact first.
 {{% /alert %}}
 
 You can obtain a Mendix license from Mendix Support, as described below. If you want to deploy to SAP BTP or Mendix on Kubernetes, you can also use this process to obtain a subscription secret. Follow these steps:

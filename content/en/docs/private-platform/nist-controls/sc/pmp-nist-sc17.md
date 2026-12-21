@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-17 control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-17 |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -26,7 +30,7 @@ For all certificates, organizations manage information system trust stores to en
 
 The following controls are related to this control:
 
-* SC-12
+* [SC-12](/private-mendix-platform/nist-controls/sc-12/)
 
 For more information, refer to the NIST Special Publications 00-32, and 800-57.
 

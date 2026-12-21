@@ -1,19 +1,101 @@
 ---
 title: "Native Template 19"
 url: /releasenotes/mobile/nt-19-rn/
-weight: 6
+weight: 80
 description: "Native Template 19"
 ---
+
+## 19.1.10
+
+**Release date: Dec 17, 2026**
+
+### Fixes
+
+- We fixed an issue on Android where the splash screen was stretched. The splash image now keeps its aspect ratio and center position on all screen sizes.
+- We fixed an issue on iOS where text inputs were not moved above the on-screen keyboard, so the keyboard could cover the input being edited.
+- We fixed an issue on Android where building the app module directly (for example `./gradlew :app:assembleAppstoreRelease`) failed at the CMake configure step for most native libraries. We removed `org.gradle.configureondemand=true` from `android/gradle.properties`.
+
+## 19.1.9
+
+**Release date: Nov 23, 2026**
+
+### Improvements
+
+* We updated `react-native-video` from v6.19.2 to v6.19.3.
+
+### Fixes
+
+* We excluded `react-native-vision-camera-barcode-scanner` from iOS. The Barcode Scanner widget only uses it on Android; on iOS it uses Apple's built-in scanner from `react-native-vision-camera`.
+* We removed the unused `react-native-track-player` library and its patch.
+* We pinned the Hermes compiler (`hermes-compiler`) to 0.15.1 so it matches the Hermes V0 engine. Previously the Android build compiled the Developer App bundle with the Hermes V1 compiler, causing a `"Wrong bytecode version. Expected 96 but got 98"` error on launch.
+
+### Breaking Changes
+
+* This version of Native Template is required for the Barcode Scanner widget version 4.6.0 or above (Native Mobile Resources version 12.7.0 or above).
+
+## 19.1.8
+
+**Release date: Oct 28, 2026**
+
+### Fixes
+
+* We fixed an issue on Android where the **Clear data** checkbox on the **Developer App** starting page was hidden behind the bottom navigation bar due to edge-to-edge display.
+
+## 19.1.7
+
+**Release date: Sep 23, 2026**
+
+### Fixes
+
+* We removed unused Android permissions coming in from manifest mergers.
+
+## 19.1.6
+
+**Release date: Sep 16, 2026**
+
+### Improvements
+
+* We migrated iOS to the UIKit scene delegate lifecycle.
+
+## 19.1.5
+
+**Release date: Sep 1, 2026**
+
+### Fixes
+
+* We addressed a random scenario where Gradle would resolve to using the Hermes v1 compiler instead of the old Hermes override in `gradle.properties`. This threw issues with `"...bytecode mismatch..."`.
+
+## 19.1.4
+
+**Release date: Aug 24, 2026**
+
+### Improvements
+
+* We hardened the Android main screen against overlay and tapjacking attacks, and removed the unused `SYSTEM_ALERT_WINDOW` permission.
+
+## 19.1.3
+
+**Release date: Aug 7, 2026**
+
+### Fixes
+
+* We fixed an issue that could cause iOS apps to restart repeatedly after an OTA update.
+* We replaced `@notifee/react-native` with the `react-native-notify-kit` library.
+* We addressed an issue on iOS where a iOS-system dialog would open during app startup and request a password. This was identified as part of Keychain read queries when a one-time keychain migration occurred.
 
 ## 19.1.1
 
 **Release date: Jul 3, 2026**
 
-- We fixed an issue that could cause iOS apps to restart repeatedly after an OTA update.
+### Fixes
+
+* We fixed an issue that could cause iOS apps to restart repeatedly after an OTA update.
 
 ## 19.0.5
 
 **Release date: May 12, 2026**
+
+### Fixes
 
 * We fixed the CocoaPods installation issue that was caused by `xcodeproj object version` 70.
 

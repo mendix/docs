@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-20 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-20 (01) |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -29,7 +33,7 @@ This control enhancement recognizes that there are circumstances where individua
 
 The following controls are related to this control:
 
-* CA2
+* CA-02
 
 ## Responsibility
 

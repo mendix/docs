@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-06 (02) control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-06 (02) |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -26,7 +30,7 @@ This control enhancement limits exposure when operating from within privileged a
 
 The following controls are related to this control: 
 
-* PL-4
+* PL-04
 
 ## Responsibility
 

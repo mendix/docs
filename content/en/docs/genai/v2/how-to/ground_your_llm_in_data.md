@@ -6,24 +6,21 @@ weight: 50
 description: "Agents Kit 2: Use Mendix Cloud GenAI to ground your large language model in data within your Mendix app."
 aliases:
     - /agents/how-to/howto-groundllm/
-    - /appstore/modules/genai/how-to/howto-groundllm/
 ---
 
 ## Introduction
 
-This document explains how to add data to your smart app to integrate with a large language model (LLM). You learn how to ground your LLM in data within your Mendix application using the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/) and integrate GenAI capabilities with a [knowledge base](/agents/glossary/#knowledge-base) to address specific business requirements.
+This document explains how to add data to your smart app to integrate with a [large language model](/agents/glossary/#large-language-model) (LLM). You learn how to ground your LLM in data within your Mendix application using the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/) and integrate GenAI capabilities with a [knowledge base](/agents/glossary/#knowledge-base) to address specific business requirements.
 
-### Prerequisites
+## Prerequisites
 
-Before implementing this capability into your app, ensure you meet the following requirements:
+Before starting this how-to, complete the following:
 
-* Be on Mendix Studio Pro 11.12 or higher
-* Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI Starter App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built.
+* Use Mendix Studio Pro 11.12 or above
+* Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
     * If you are not using an Agents Kit starter app, install the [Mendix GenAI Connector](https://marketplace.mendix.com/link/component/239449) and [GenAICommons](https://marketplace.mendix.com/link/component/239448) modules from Mendix Marketplace. The starter apps have these dependencies preinstalled.
-* Set up a knowledge base resource within the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/).
-* Set up data to add to your LLM. This example uses a modified and streamlined version of the demo data. This data is available in the [GenAI Showcase App](https://marketplace.mendix.com/link/component/220475) and located in the **ExampleMicroflows** module > **Ground in data - Mendix Cloud** > **Example data set**. If you need to create the demo data yourself, you need a basic understanding of import mappings and JSON structures.
-* Intermediate understanding of GenAI concepts: See [Getting Started](/agents/#getting-started).
-* Basic understanding of [prompt engineering](/agents/get-started/#prompt-engineering).
+* Set up a knowledge base resource within the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/)
+* Set up data to add to your LLM. This example uses a modified and streamlined version of the demo data. This data is available in the [GenAI Showcase App](https://marketplace.mendix.com/link/component/220475) and located in the **ExampleMicroflows** module > **Ground in data - Mendix Cloud** > **Example data set**. If you need to create the demo data yourself, you need to know how to create [import mappings](/refguide/import-mappings/) and work with JSON structures.
 
 ## Grounding Your LLM in a Data Use Case
 
@@ -31,7 +28,7 @@ Before implementing this capability into your app, ensure you meet the following
 
 ### Choosing the Infrastructure
 
-This document focuses on the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/). Follow the instructions in [Navigate through the Mendix Cloud GenAI Portal](/agents/mx-cloud-genai/Navigate-MxGenAI/) to collect the resources keys and configure the connector within your application. The keys bridge the gap between your app and the resources, enabling you to access models and add to or retrieve data from a Mendix Cloud GenAI knowledge base.
+This document focuses on the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/). Follow the instructions in [Navigate through the Mendix Cloud GenAI Portal](/agents/mx-cloud-genai/Navigate-MxGenAI/) to collect the resource keys and configure the connector within your application. The keys bridge the gap between your app and the resources, enabling you to access models and add to or retrieve data from a Mendix Cloud GenAI knowledge base.
 
 While this documentation focuses on adding data to your knowledge base from a Mendix application, you can also fill the knowledge base directly within the portal, for example, by uploading files.
 
@@ -174,7 +171,7 @@ Leave the remaining actions as they are currently set. Now that everything is im
 
 ### Navigation Setup
 
-Add a way to call the following microflows from your navigation menu or homepage:
+Add a way to call the following microflows from your navigation menu or home page:
 
 * **Chatbot** – The `MyFirstModule.ACT_FullScreenChat_Open` microflow created in the [Chat Setup](#chatsetup) section.
 * **Create Demo Data and Populate KB** – The `MyFirstModule.ACT_CreateDemoData_LoadAllIntoKnowledgeBase` created in the [Joining the Microflows](#joining-microflows) section.

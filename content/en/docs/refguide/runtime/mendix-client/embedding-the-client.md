@@ -17,12 +17,13 @@ The embedded client lets you use a Mendix web app as a component inside another 
 This page describes how to do the following:
 
 * Configure an Embedded navigation profile in your Mendix app
+* Size the embedded app from the host application
 * Load the embedded client from a host application
 * Pass page parameters to the embedded home page
 * Understand how CSS styling behaves in an embedded app
 * Understand how navigation behaves in an embedded app
 * Understand authentication options for an embedded app
-* Configure host app requirements such as Cross-Origin Resource Sharing(CORS) and Content Security Policy(CSP)
+* Configure host app requirements such as Cross-Origin Resource Sharing (CORS) and Content Security Policy (CSP)
 * Mount and unmount the client at the correct lifecycle moment
 
 {{% alert color="info" %}}
@@ -92,6 +93,20 @@ Or in a framework component:
 
 The host only needs to provide a real DOM node.
 
+### Sizing the Embedded App
+
+The embedded app takes the height of its host element. If the host element has no height, the embedded app takes the height of its content.
+
+To control the size of the embedded app, set a height on the host element with CSS. For example:
+
+```html
+<div id="embedded-mendix-host" style="height: 800px;"></div>
+```
+
+{{% alert color="info" %}}
+In Mendix versions below 11.17.0, pass a `minHeight` value in the `render(…)` configuration, for example `minHeight: "620px"` (see [Loading and Rendering the Embedded Client](#loading), below). Otherwise, scroll containers in the embedded app can collapse to a height of 0 pixels, even if you have set a height. In Mendix 11.17.0 and above, the embedded client ignores `minHeight`.
+{{% /alert %}}
+
 ## Loading and Rendering the Embedded Client{#loading}
 
 The embedded bundle exposes a `render(…)` function. A minimal framework-agnostic integration looks like this:
@@ -104,7 +119,6 @@ export async function mountEmbeddedMendix(container) {
 
     return embeddedModule.render(container, {
         remoteUrl: REMOTE_URL,
-        minHeight: "620px",
         parameters: {
             customerId: "12345"
         }
@@ -168,6 +182,26 @@ An embedded app does not react to changes in the browser address bar or to the b
 
 The embedded Mendix app can still navigate internally. For example, it can open other pages by using [Show Page](/refguide/show-page/) actions or buttons that open a page. When the browser reloads, the Mendix app restarts as well, and the home page is shown.
 
+## Cross-Site Cookies
+
+When the Mendix app and the host app are on different sites, the browser must allow the Mendix session cookie in a cross-site context. This is not always necessary just because the origins are different. Different origins can still belong to the same site—for example, embedding `https://app.example.com` in `https://portal.example.com` are on the same site and so do not need cross-site cookies to be allowed. However, different origins will still require CORS configuration. See [Configuring CORS in the Mendix Runtime](/refguide/configure-cors/) for more information.
+
+For cross-site embedding, the session cookie needs both `SameSite=None` and `Secure`.
+
+For information on how to set `SameSite=None`, see the [Settings to Configure](/refguide/configure-cors/#settings) section in *Configuring CORS in the Mendix Runtime*.
+
+The Mendix runtime automatically sets the `Secure` attribute on its cookies when the app is served over HTTPS. However, when you run the Mendix app locally, it is not served over HTTPS. To make the runtime set the attribute anyway, see the [Setting Secure Cookies](/developerportal/deploy/reverse-proxy/#local-secure-cookies) section in *Configuring a Reverse Proxy*.
+
+### Partitioned Cookies {#partitioned-cookies}
+
+{{% alert color="info" %}}
+Partitioned cookies were introduced in Mendix version 11.18.0.
+{{% /alert %}}
+
+To maintain a session when the browser blocks unpartitioned third-party cookies, set the [ServerResponse.PartitionedCookies](/refguide/custom-settings/#ServerResponsePartitionedCookies) custom runtime setting to `true` and serve the app over HTTPS. The Mendix runtime then sets its HttpOnly cookies, including the session cookie, as [Cookies Having Independent Partitioned State (CHIPS)](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Third-party_cookies/Partitioned_cookies) with `SameSite=None`. In browsers that support CHIPS, the app can maintain a separate session for each top-level site. Signing in on one site does not share that session with another site that embeds the same app.
+
+The name of a partitioned cookie ends in `_Partitioned`. Cookies that are not HttpOnly, such as `originURI`, `OfflineLogout`, and `clear_cache`, are not partitioned and keep their name. This does not affect embedded apps. The `originURI` cookie has no effect in an embedded app, because the embedded client disables redirects and does not redirect the host app. The `OfflineLogout` and `clear_cache` cookies are only used by offline apps, which are not supported as embedded apps.
+
 ## Cross-Origin Requests
 
 If the host app and the Mendix runtime use different origins, make sure the Mendix runtime accepts requests from the host origin. This enables the host app to load the embedded bundle and subsequent client resources from the Mendix runtime. For more information, see [Configure CORS](/refguide/configure-cors/).
@@ -175,16 +209,6 @@ If the host app and the Mendix runtime use different origins, make sure the Mend
 ## Content Security Policy(CSP)
 
 If the host app uses CSP, make sure its policy allows JavaScript to load from the Mendix runtime domain. This enables the host app to load the embedded bundle and other client resources from that domain. For more information, see [Content Security Policy](/howto/security/csp/).
-
-## Cross-Site Cookies
-
-Cross-site cookies must be enabled in the browser when the Mendix application is hosted on a different domain from the host application.
-
-## Known Issues
-
-### Optional Parameters
-
-Omitting a parameter that is marked as optional from the `parameters` object will result in the fallback page being shown instead of the default value being passed.
 
 ## Read More
 

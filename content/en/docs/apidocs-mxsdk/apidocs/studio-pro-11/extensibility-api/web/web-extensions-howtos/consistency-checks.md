@@ -102,7 +102,7 @@ export const component: IComponent = {
 }
 ```
 
-Every `errorCode` returned by your check function must be listed in `reservedErrorCodes`. You cannot use the Mendix reserved prefixes `cw`, `ce`, or `ci`during registration or the check will fail and a generic error message will appear in the **Errors** pane.
+Every `errorCode` returned by your check function must be listed in `reservedErrorCodes`. You cannot use the Mendix reserved prefixes `cw`, `ce`, or `ci` during registration, or the check will fail and a generic error message will appear in the **Errors** pane. In addition, error codes reserved by another extension cannot be reused, or the API will fail.
 
 {{< figure src="/attachments/apidocs-mxsdk/apidocs/extensibility-api/web/consistencyChecks/generic_error.png" alt="" >}}
 
@@ -118,6 +118,8 @@ The check function is async, so you can use `await` when loading other model ele
 
 ## ConsistencyError Properties
 
+{{< expandable-table >}}
+
 | Property           | Required | Description                                 |
 |--------------------|----------|---------------------------------------------|
 | `errorCode`        | Yes      | Unique code                                 |
@@ -125,6 +127,8 @@ The check function is async, so you can use `await` when loading other model ele
 | `severity`         | Yes      | `"error"`, `"warning"`, or `"deprecation"`  |
 | `elementText`      | No       | Text shown in the Element column            |
 | `propertyName`     | No       | Name of the property with the error         |
+
+{{< /expandable-table >}}
 
 ## Checking References to Other Documents
 
@@ -279,7 +283,6 @@ export const component: IComponent = {
 };
 ```
 
-
 Replace your `src/model/PersonInfo.ts` file with the following:
 
 ```typescript {hl_lines=["6-10"]}
@@ -416,7 +419,6 @@ export const component: IComponent = {
 };
 ```
 
-
 Return `dependentElementIds` to tell Studio Pro which elements your document depends on. When those elements change, your checks rerun automatically.
 
 {{% alert color="info" %}}
@@ -486,7 +488,6 @@ async function checkDependencyWasChanged(dependencies: Dependency[], documents: 
 ```
 
 By checking whether any of the changed documents from the event payload are included in your dependencies, you can trigger the consistency checks to run again by updating the content of your blob document using `studioPro.app.model.customBlobDocuments.updateDocumentContent`. This ensures your checks run again whenever one of your dependencies is modified in Studio Pro.
-
 
 ### Renamed Elements
 

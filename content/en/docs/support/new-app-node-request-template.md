@@ -37,16 +37,16 @@ To request your node from Mendix Support, complete the following steps:
 3. **Follow-up** – Mendix Support will contact you via a ticket in the [Mendix Support Portal](https://support.mendix.com/) if additional information is needed or to provide keys for apps deployed on-premises or using a virtual Mendix on Kubernetes.
 
 {{% alert color="info" %}}
-By default, all developers in your organization can create node requests. To restrict this ability to Mendix Admins only, contact your Customer Success Manager or submit a support ticket.
+By default, all developers in your organization can create node requests. To restrict this ability to Mendix Admins only, contact your Technical Account Manager, Specialized Account Executive, or Partner Contact or submit a support ticket.
 {{% /alert %}}
 
 ## Resizing an Existing Environment{#resize}
 
 If your environment needs resizing, for example, due to insufficient database storage, you can do so using one of the following methods:
 
-* **Self-service** – If your application's tenant is self-service enabled and you are the [Technical Contact](/developerportal/general/app-roles/#technical-contact), you can resize the environment by changing its plan. For details, refer to [Changing Your Plan in Mendix Cloud](/developerportal/deploy/change-plan/).
+* **Self-service** – If your application's tenant is self-service enabled and you are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact), you can resize the environment by changing its plan. For details, refer to [Changing Your Plan in Mendix Cloud](/developerportal/deploy/change-plan/).
 
-* **Request from Mendix Support** – Fill in the required details on the [Resize Environment](https://resize.mendix.com/index.html) page. Afterwards, Mendix Support will contact the application's [Technical Contact](/developerportal/general/app-roles/#technical-contact) through a ticket in the [Mendix Support Portal](https://support.mendix.com) to discuss the request's priority and timing.
+* **Request from Mendix Support** – Fill in the required details on the [Resize Environment](https://resize.mendix.com/index.html) page. Afterwards, Mendix Support will contact the application's [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) through a ticket in the [Mendix Support Portal](https://support.mendix.com) to discuss the request's priority and timing.
 
 {{% alert color="warning" %}}
 Resizing operations requires your app to be restarted and it will be offline for some time while it is being resized. The downtime usually lasts for approximately 30-120 minutes.

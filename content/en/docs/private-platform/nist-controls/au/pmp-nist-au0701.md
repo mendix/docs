@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AU-07 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | AU-07 (01) |
 | --- | --- |
 | Control category | AU - Audit and Accountability |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -26,8 +30,8 @@ Events of interest can be identified by the content of specific audit record fie
 
 The following controls are related to this control:
 
-* AU-2
-* AU-12
+* [AU-02](/private-mendix-platform/nist-controls/au-02/)
+* [AU-12](/private-mendix-platform/nist-controls/au-12/)
 
 ## Responsibility
 
@@ -47,5 +51,5 @@ Private Mendix Platform does not currently support automatically processing audi
 
 For more information, see the following documents:
 
-* [Private Mendix Platform Functionalities - Activity Logs](/private-mendix-platform/reference-guide/admin/company/#activity-logs)
-* [Private Mendix Platform Functionalities - Log Settings](/private-mendix-platform/reference-guide/admin/company/#log-settings)
+* [Private Mendix Platform Functionalities - Activity Logs](/private-mendix-platform/admin-company/platform/)
+* [Private Mendix Platform Functionalities - Log Settings](/private-mendix-platform/admin-company/platform/#log-settings)

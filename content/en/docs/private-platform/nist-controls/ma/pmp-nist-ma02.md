@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the MA-02 control.
 
+{{< expandable-table >}}
+
 | Control ID | MA-02 |
 | --- | --- |
 | Control category | MA - Maintenance |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -43,13 +47,13 @@ The level of detail included in maintenance records can be informed by the secur
 
 The following controls are related to this control:
 
-* CM-3
-* CM-4
-* MA-4
-* MP-6
+* CM-03
+* [CM-04](/private-mendix-platform/nist-controls/cm-04/)
+* MA-04
+* MP-06
 * PE-16
 * SA-12
-* SI-2.
+* [SI-02](/private-mendix-platform/nist-controls/si-02/).
 
 ## Responsibility
 

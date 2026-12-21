@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-07 (11) control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-07 (11) |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -35,7 +39,7 @@ Safeguards implemented by organizations to prevent unauthorized exfiltration of 
 
 The following controls are related to this control:
 
-* SI-3
+* SI-03
 
 ## Responsibility
 

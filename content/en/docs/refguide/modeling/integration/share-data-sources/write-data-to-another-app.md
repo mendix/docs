@@ -8,7 +8,7 @@ aliases:
     - /catalog/write-data/
     - /howto/integration/write-data/
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
-# SB: The images on this page are created using the Lato-LandscapeDemoApp (https://sprintr.home.mendix.com/link/project/1b515494-d818-4358-8c91-6c3d54e9cae5)
+# SB: The images on this page are created using the Lato-LandscapeDemoApp (https://projects.home.mendix.com/link/project/1b515494-d818-4358-8c91-6c3d54e9cae5)
 ---
 
 ## Introduction
@@ -25,12 +25,16 @@ The OData protocol allows data to be read, created, updated, and deleted. Studio
 
 Note the following terminology differences described in the table below:
 
+{{< expandable-table >}}
+
 | Catalog | Studio Pro |
 | -------- | ---------- |
 | Create   | Insertable |
 | Read     | Readable   |
 | Update   | Updatable  |
 | Delete   | Deletable  |
+
+{{< /expandable-table >}}
 
 ## Prerequisites
 

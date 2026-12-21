@@ -23,7 +23,7 @@ You must have **Manage Apps Backups** permission for the namespace to use this f
 
 ## Creating a Backup {#creating-backup}
 
-1. On the [Apps](https://sprintr.home.mendix.com) page, select your app.
+1. On the [Projects](https://projects.home.mendix.com) page, select your app.
 2. Click **Backups** in the navigation pane.
 3. Choose the environment to back up from the environment dropdown.
 
@@ -48,6 +48,8 @@ Tables are locked during backup creation, so if you attempt to start the environ
 
 Click **More Options** ({{% icon name="three-dots-menu-horizontal" %}}) > **Details** to view:
 
+{{< expandable-table >}}
+
 | Backup Detail | Description |
 | --- | --- |
 | **Status** | Backup status: **Processing**, **Failed**, or **Finished** |
@@ -55,6 +57,8 @@ Click **More Options** ({{% icon name="three-dots-menu-horizontal" %}}) > **Deta
 | **Created on** | Date and time created |
 | **Deployment Package** | Version at backup creation |
 | **Comment** | User-added comment |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/deployment/mx-azure/backups/backup-details.png" alt="Backup Details" max-width=60% class="no-border" >}}
 
@@ -124,12 +128,16 @@ Backup archives are compatible with Mendix Cloud backups allowing migration from
 
 ## Automated Backups Schedule
 
+{{< expandable-table >}}
+
 | Frequency | Timing | Type | Retention Period |
 | --- | --- | --- | --- |
 | Nightly | Every night | Automatic| 14 days (from previous day) |
 | Weekly | Every Sunday | Automatic| 3 months (from previous day) |
 | Monthly | First Sunday of each month | Automatic| 1 year (on that Sunday) |
 | On demand | When triggered | Manual | 14 days (from previous day) |
+
+{{< /expandable-table >}}
 
 Backups older than retention are deleted automatically but can be manually removed earlier. To keep backups longer, download them locally.
 

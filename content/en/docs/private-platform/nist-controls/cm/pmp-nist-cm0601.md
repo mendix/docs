@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the CM-06 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | CM-06 (01) |
 | --- | --- |
 | Control category | CM - Configuration Management |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -24,8 +28,8 @@ The organization employs automated mechanisms to centrally manage, apply, and ve
 
 The following controls are related to this control:
 
-* CA-7
-* CM-4
+* [CA-07](/private-mendix-platform/nist-controls/ca-07/)
+* [CM-04](/private-mendix-platform/nist-controls/cm-04/)
 
 ## Responsibility
 

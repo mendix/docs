@@ -46,8 +46,8 @@ Running in the background is done in so called **Task Queues**. They can be crea
 3. Click **Task queue** and give it a name.
 4. Enter the value for **Threads** for the Task Queue.
 5. Select the **Scope** for the threads:
-    * **Per node** — the maximum thread count will be limited per node. When this option is selected, adding new nodes to the cluster will also increase the total thread count in overall cluster.
-    * **Cluster-wide** — the maximum thread count will be limited cluster-wide. When this option is selected, total thread count in the cluster will be fixed and adding/removing new nodes will not have any impact on the thread count.
+    * **Per node** – the maximum thread count will be limited per node. When this option is selected, adding new nodes to the cluster will also increase the total thread count in overall cluster.
+    * **Cluster-wide** – the maximum thread count will be limited cluster-wide. When this option is selected, total thread count in the cluster will be fixed and adding/removing new nodes will not have any impact on the thread count.
 
 Task queues have a number of threads. Each of these threads can process one task at a time. That is, a queue will pick up as many concurrent tasks as it has threads. Whenever a task is finished, the next one will be picked up.
 
@@ -73,8 +73,8 @@ In Studio Pro, a [Call Microflow](/refguide/microflow-call/) activity can start 
 2. Check the box **Execute this Microflow in a Task Queue**.
 3. Set **Select Task Queue** to the Task Queue in which the microflow should be initiated.
 4. (Optional) Select an automatic retry strategy:
-    * **Fixed retry** — the retries will be performed after the given delay, up to the given number of attempts.
-    * **Exponential retry** — the length of the delay between the retries is doubled for each retry, up to the given maximum interval.
+    * **Fixed retry** – the retries will be performed after the given delay, up to the given number of attempts.
+    * **Exponential retry** – the length of the delay between the retries is doubled for each retry, up to the given maximum interval.
 
 #### Through the API
 
@@ -155,11 +155,15 @@ Retries can also be combined with [scheduling](#scheduling) using the API.
 
 The period for a graceful shutdown of queues can be configured as a [custom runtime](/refguide/custom-settings/) setting in Studio Pro. 
 
+{{< expandable-table >}}
+
 | Configuration option                       | Example value | Explanation                                                                             |
 |--------------------------------------------|---------------|-----------------------------------------------------------------------------------------|
 | `TaskQueue.ShutdownGracePeriod`            |          10000| Time in milliseconds (ms) to wait for task to finish when shutting down.                               |
 | `com.mendix.core.ProcessedTasksCleanupAge` |       86400000| Time in ms after which `ProcessedQueueTask` are deleted automatically (by default, this is 365 days for projects migrated from Mendix 9 and seven days for new projects or projects with an empty database.). |
 | `com.mendix.core.ProcessedTasksCleanupBatchSize` |       10000| Specifies how many System.<wbr>ProcessedQueueTask objects will be removed from the database each time the ProcessedTask cleanup action runs. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 This grace period is applied twice during the [shutdown](#shutdown) (described below) so the maximum time that the runtime will wait for tasks to end is twice this value.
@@ -195,13 +199,13 @@ There is one exception to the above rules:
 
 The **Status** attribute of `System.QueuedTask` and `System.ProcessedQueueTask` reflects the state that a background task is in. The values are:
 
-* `Idle` — The task was created and is waiting to be run.
-* `Running` — The task is being run.
-* `Completed` — The task ran successfully. A `System.ProcessedQueueTask` is added to reflect this.
-* `Failed` — The task is no longer running because an exception occurred. A `System.ProcessedQueueTask` containing the exception is added to reflect the failure. The task will not be retried.
-* `Retrying` — Same as `Failed` but the task will be retried.
-* `Aborted` — The task is no longer running because the cluster node that was running it went down. A `System.ProcessedQueueTask` is added to reflect this. The task will be retried on another cluster node.
-* `Incompatible` — The task never ran because the model changed in such a way that it cannot be run anymore. This could be because the microflow was removed/renamed, the arguments were changed, or the Task Queue was removed.
+* `Idle` – The task was created and is waiting to be run.
+* `Running` – The task is being run.
+* `Completed` – The task ran successfully. A `System.ProcessedQueueTask` is added to reflect this.
+* `Failed` – The task is no longer running because an exception occurred. A `System.ProcessedQueueTask` containing the exception is added to reflect the failure. The task will not be retried.
+* `Retrying` – Same as `Failed` but the task will be retried.
+* `Aborted` – The task is no longer running because the cluster node that was running it went down. A `System.ProcessedQueueTask` is added to reflect this. The task will be retried on another cluster node.
+* `Incompatible` – The task never ran because the model changed in such a way that it cannot be run anymore. This could be because the microflow was removed/renamed, the arguments were changed, or the Task Queue was removed.
 
 ### Model Changes
 

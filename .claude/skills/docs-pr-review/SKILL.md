@@ -9,6 +9,8 @@ Compare changes between the current branch and the base branch (typically `devel
 
 Analyze all the changes in the current pull request or branch and return a list of suggestions or questions about any points to clarify, potential inconsistencies, and sections to restructure, add, or remove. Read the whole of each document modified in the pull request to ensure the changes do not make inconsistencies.
 
+Also read the images in the added or modified content, and flag any that don't match the surrounding text.
+
 Follow links to other documents in the repo to check for inconsistencies if they seem to provide important related information.
 
 Do not worry about possible invalid internal links to anchors in the repo as these will be picked up by a separate testing tool after the site has been built.

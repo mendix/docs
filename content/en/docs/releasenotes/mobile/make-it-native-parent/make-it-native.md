@@ -19,6 +19,42 @@ Depending on the Mendix version your app is developed in and the device you want
 * We upgraded `@op-engineering/op-sqlite` to 18.2.5, `react-native-gesture-handler` to 2.33.0, `react-native-reanimated` to 4.7.1, `react-native-worklets` to 0.13.0, `react-native-screens` to 4.28.0, `react-native-nitro-modules` to 0.36.2, `react-native-blob-util` to 0.24.11, `react-native-safe-area-context` to 5.8.1, and the `@react-native-vector-icons/*` family to 13.x (to match `appdev/client`, which uses `@react-native-vector-icons/common` 13.0.3).
 * We removed `react-native-track-player`, since the **Play sound** action of Native Mobile Resources now uses `react-native-sound`. This also fixes a crash on Android when opening the Video Player widget, caused by `react-native-track-player` bringing in an older ExoPlayer version alongside the one used by `react-native-video`.
 
+## Android 11.12.3 / iOS 11.12.3
+
+**Release date: Nov 19, 2026**
+
+### Breaking Changes / Improvements
+
+* We updated `react-native-vision-camera` from v4.7.3 to v5.2.3 and added `react-native-vision-camera-barcode-scanner` v5.2.3 and `react-native-nitro-image` v0.15.2. We also updated `react-native-nitro-modules to v0.37.0.`react-native-vision-camera-barcode-scanner` is only used on Android; on iOS the Barcode Scanner widget uses Apple's built-in scanner from `react-native-vision-camera`.
+* Because of this update, the [Barcode Scanner](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/barcode-scanner-native) widget is required to be version 4.6.0 or above (Native Mobile Resources version 12.7.0 or above) for compatibility. Older versions of the widget will not work in this version or above of Make It Native.
+* We updated `react-native-video` from v6.19.2 to v6.19.3.
+* We removed the unused `react-native-track-player` library and its patch.
+
+### Fixes
+
+* We fixed the behavior of the Android back button closing the app instead of navigating back within a Mendix app.
+
+## Android 11.12.2 / iOS 11.12.2
+
+**Release date: September 18, 2026**
+
+### Improvements 
+
+* We migrated iOS to the UIKit scene delegate lifecycle.
+* We migrated from the deprecated `@react-native-community/geolocation` to `react-native-nitro-geolocation`.
+
+### Fixes
+
+* We fixed scenarios where the Android splash screen was stretched. The Mendix logo is now centered and displayed with the correct proportions on all screen sizes.
+
+## Android 11.12.1 / iOS 11.12.1
+
+**Release date: August 12, 2026**
+
+### Improvements 
+
+* We replaced `@notifee/react-native` with the `react-native-notify-kit` library.
+
 ## Android 11.12.0 / iOS 11.12.0
 
 **Release date: July 6, 2026**
@@ -70,6 +106,14 @@ Depending on the Mendix version your app is developed in and the device you want
 ### Improvements 
 
 * This new version is compatible with Mendix 11.7.0
+
+## Android 11.6.7 / iOS 11.6.7
+
+**Release date: August 12, 2026**
+
+### Fixes
+
+* We replaced `@notifee/react-native` with the `react-native-notify-kit` library.
 
 ## Android 11.6.6
 

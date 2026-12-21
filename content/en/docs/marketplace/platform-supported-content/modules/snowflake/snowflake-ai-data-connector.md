@@ -10,7 +10,7 @@ weight: 20
 
 The [Snowflake AI Data Connector](https://marketplace.mendix.com/link/component/225717) allows you to use data from Snowflake in your Mendix application and enrich your app with the AI capabilities that Snowflake provides.
 
-### Typical Use Cases
+### Typical Use Cases {#use-cases}
 
 The Snowflake AI Data Connector supports the following:
 
@@ -37,8 +37,9 @@ The Snowflake AI Data Connector supports the following:
         * [EMBED_TEXT_1024](https://docs.snowflake.com/en/sql-reference/functions/embed_text_1024-snowflake-cortex) – Given a piece of text, returns a vector embedding of 1024 dimensions that represents that text.
           
     * Use [Snowflake Cortex Analyst](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst) – This Snowflake Cortex feature is used to get information/insights out of structured data sets using natural language instead of sql. Cortex Analyst works with semantic models or semantic model views that define how your data should be interpreted.
-    * Synchronous execution of calls
-    * Query your Cortex Search services
+    * Invoke the [Snowflake Cortex Agent](/appstore/connectors/snowflake/cortex-agent/) - Snowflake Cortex Agent is a fully managed, LLM-powered feature that enables you to build intelligent conversational applications capable of answering business questions by orchestrating across multiple tools - including structured data queries, document search, custom Snowflake procedures, and web search.
+    * Execute synchroneous calls.
+    * Query your Cortex Search services.
 
 For more use cases and examples for [Snowflake Cortex LLM functions](https://docs.snowflake.com/en/user-guide/snowflake-cortex/llm-functions), written by the Head of Snowflake Tech Consulting, see [Karthik S Raman's Medium profile](https://medium.com/@karthiksraman).
 
@@ -74,6 +75,8 @@ To use the capabilities of Snowflake in a Mendix app with the Snowflake AI Data 
 * RSA key-pair authentication (KEYPAIR_JWT)
 * Programmatic Access Token (PAT)
 
+With the Snowflake AI Data Connector, authentication can be done either on system or on end-user level, and the connector supports role-based access control (RBAC) per end-user as well.
+
 #### Configuring OAUTH Authentication {#setup-OAUTH-snowflake}
 
 To find out how configure the OAUTH Authentication method, see [Role-based Access Control](/appstore/modules/snowflake/snowflake-rbac/).
@@ -81,6 +84,8 @@ To find out how configure the OAUTH Authentication method, see [Role-based Acces
 When using an OAuth token to authenticate REST calls, use the **BearerToken_GetCreate** microflow from the *Utils* folder to get or create a **BearerToken** object. Set your OAuth token and expiration date on the **Token** and **ExpirationDate** attributes of the returned object.
 
 In the **POST_v1_ExecuteStatement** and **CortexAnalyst** operations, the token is retrieved from the **ConnectionDetails** and used for authentication. Be aware that **GET_v1_RetrievePartition** should be edited when using OAuth for authentication. Further instructions on what to change are included in the microflow annotations.
+
+When specifying the **Host name** for OAuth, make sure to provide a URL that starts with `https`.
 
 #### Configuring Programmatic Access Token (PAT) Authentication {#setup-pat-snowflake}
 
@@ -95,6 +100,8 @@ The token is retrieved from **ConnectionDetails** during execution of operations
 Because this limit is defined by Snowflake and may change over time, you should always verify the current maximum supported token lifetime in the official Snowflake documentation. For more information, see the Snowflake documentation on [Authenticating to the SQL API](https://docs.snowflake.com/en/developer-guide/sql-api/authenticating). {{% /alert %}}
 
 When configuring the **ExpirationDate** of a **BearerToken**, make sure it aligns with the token lifetime supported by Snowflake to avoid authentication failures caused by expired tokens.
+
+When specifying the **Host name** for PAT, make sure to provide a URL that starts with `https`.
 
 #### Configuring Key-Pair Authentication in Snowflake {#setup-key-pair-snowflake}
 
@@ -120,7 +127,7 @@ To configure the authentication, perform the following steps:
 3. Run the application and go to the page where you added the snippet.
 4. Click **New**. 
 5. On the **Connection details** page, fill out all fields with the details of your Snowflake account.
-6. In the Snowflake console, click **Copy account URL**. This URL will be used as the **Account URL** parameter for **Connection details**.
+6. In the Snowflake console, click **Copy account URL**. This URL will be used as the **Account URL** parameter for **Connection details**. Make sure that the URL which you enter starts with `https`.
 
     {{< figure src="/attachments/appstore/platform-supported-content/modules/snowflake-ai-data-connector/snowsight-account-url.png" >}}
 
@@ -171,7 +178,7 @@ Instead of putting values directly into your SQL, you can use `?` placeholders a
 
 In Mendix, you do this by creating a `Statement` entity with a SQL query that includes `?`. Then, you add `Binding` entities to provide the values for those placeholders.
 
-Each `Binding` is linked to the `Statement`. The order of the bindings matters — the first binding fills the first `?`, the second fills the second `?`, and so on.
+Each `Binding` is linked to the `Statement`. The order of the bindings matters—the first binding fills the first `?`, the second fills the second `?`, and so on.
 
 Make sure the number of bindings matches the number of `?` placeholders in your SQL. Otherwise, the execution will fail due to mismatched parameters.
 
@@ -217,6 +224,8 @@ The following values are provided separately in a bindings structure:
 
 This table maps Mendix attribute types to Snowflake data types, along with common binding types and usage notes.
 
+{{< expandable-table >}}
+
 | Mendix Attribute Type | Snowflake Data Type | Typical Binding Type | Notes |
 | --- | --- | --- | --- |
 | Integer | `INT` / `NUMBER` | FIXED | Maps from Snowflake *INT* or *NUMBER*, depending on the range. |
@@ -229,6 +238,8 @@ This table maps Mendix attribute types to Snowflake data types, along with commo
 | DateTime | `TIMESTAMP_TZ` | TIMESTAMP_TZ / TEXT | Time zone-aware; stored in UTC. |
 | DateTime | `TIMESTAMP_LTZ` | TIMESTAMP_LTZ / TEXT | Local time zone; stored in UTC. |
 | DateTime | `TIMESTAMP_NTZ` | TIMESTAMP_NTZ / TEXT | No time zone; stored in UTC. |
+
+{{< /expandable-table >}}
 
 ## Proxy Usage
 
@@ -257,9 +268,13 @@ The `ExecuteStatement` activity allows you to execute a command in Snowflake usi
 
 The input and output for this service are shown in the table below:
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `Statement` | `{HttpResponseList}` |
+
+{{< /expandable-table >}}
 
 #### TransformResponsesToMxObjects {#transform-response-to-mx-object}
 
@@ -267,11 +282,17 @@ The `TransformResponsesToMxObjects` activity allows you to transform the list of
 
 It requires a list of `HttpResponse` objects and the entity of the objects that you would like to create with the received information. It returns a list of Mendix objects of the entity given in the input.
 
+{{< expandable-table >}}
+
 | Input | Output |
 | --- | --- |
 | `HttpResponseList`, `EntityType` | `{EntityType}ObjectList` |
 
+{{< /expandable-table >}}
+
 To showcase this, we have created an example entity in the domain model of the connector:
+
+{{< expandable-table >}}
 
 | ExampleObject |
 | --- |
@@ -282,6 +303,8 @@ To showcase this, we have created an example entity in the domain model of the c
 | `ATTR_DECI` (decimal) |
 | `ATTR_ENUM` (enumeration) |
 | `ParsedDate` (date and time)|
+
+{{< /expandable-table >}}
 
 This entity is only an example. You must review properties such as the naming of the attributes, what datatypes they have or in which order they are added, and configure them according to your needs. This information is important after the entity has been decided on and the data will be received from a Snowflake account. The order in which you receive the columns from a Snowflake table, the name of these columns as well as the datatypes of these values must match the entity that you have selected.
 

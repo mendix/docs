@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the MA-06 control.
 
+{{< expandable-table >}}
+
 | Control ID | MA-06 |
 | --- | --- |
 | Control category | MA - Maintenance |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -26,11 +30,11 @@ Organizations specify the information system components that result in increased
 
 The following controls are related to this control:
 
-* CM-8
-* CP-2
-* CP-7
+* CM-08
+* [CP-02](/private-mendix-platform/nist-controls/cp-02/)
+* CP-07
 * SA-14
-* SA-15.
+* SA-15
 
 ## Responsibility
 

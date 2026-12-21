@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-17 (02) control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-17 (02) |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -26,9 +30,9 @@ The encryption strength of mechanism is selected based on the security categoriz
 
 The following controls are related to this control:
 
-* SC-8
-* SC-12
-* SC-13
+* [SC-08](/private-mendix-platform/nist-controls/sc-08/)
+* [SC-12](/private-mendix-platform/nist-controls/sc-12/)
+* [SC-13](/private-mendix-platform/nist-controls/sc-13/)
 
 ## Responsibility
 

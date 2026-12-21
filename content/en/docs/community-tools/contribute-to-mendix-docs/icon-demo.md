@@ -22,7 +22,7 @@ To see more information about the pipeline, click **Details** ({{% icon name="no
 
 This shortcode has two attributes:
 
-* `name` (required) — This must exactly match the name of the file in the *docs/static/mx-icons* library.
+* `name` (required) – This must exactly match the name of the file in the *docs/static/mx-icons* library.
 * `color` (optional) – By default, the icon has the same color as the surrounding text. You can override this by specifying an optional `color` attribute, like this: {{% icon name="alert-circle" color="red" %}}. You can set the color to green, red, blue, gray, yellow, or purple.
 
 {{% alert color="info" %}}For details on the icon style guidance, see the [Documentation Style Guide](https://mendix.atlassian.net/wiki/spaces/RNDHB/pages/2510061889/Images+and+Icons#Icons).{{% /alert %}}
@@ -61,6 +61,7 @@ Here are some icons that might be particularly useful for the docs. In the list 
 * remove: **Remove** ({{% icon name="remove" %}})
 * remove-circle-filled: **Error** ({{% icon name="remove-circle-filled" color="red" %}})
 * search: **Search** ({{% icon name="search" %}})
+* sparkles: **Maia** ({{% icon name="sparkles" %}})
 * star: **Favorite** ({{% icon name="star" %}})
 * subtract-circle-filled: **Not Running** ({{% icon name="subtract-circle-filled"  color="gray" %}})
 * three-dots-menu-horizontal: **More Options** ({{% icon name="three-dots-menu-horizontal" %}})

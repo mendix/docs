@@ -21,6 +21,8 @@ The status of your app is a summary of all the changes in your working copy when
 
 The **App Explorer** shows an icon in front of items (such as documents, folders, and modules) to present that are changed in some way. The different icons indicate the different kinds of changes which have been made.
 
+{{< expandable-table >}}
+
 | Icon | Meaning |
 | --- | --- |
 | {{< figure src="/attachments/refguide/version-control/using-version-control-in-studio-pro/no-changes.png" class="no-border" >}} | Nothing happened to this item. It is unchanged with the respect to the original. |
@@ -29,6 +31,8 @@ The **App Explorer** shows an icon in front of items (such as documents, folders
 | {{< figure src="/attachments/refguide/version-control/using-version-control-in-studio-pro/item-moved.png" class="no-border" >}} | You moved this item to another position in the app tree. |
 | {{< figure src="/attachments/refguide/version-control/using-version-control-in-studio-pro/item-deleted.png" class="no-border" >}} | You deleted this item. |
 | {{< figure src="/attachments/refguide/version-control/using-version-control-in-studio-pro/item-conflicting.png" class="no-border" >}} | You and somebody else made conflicting changes to this item. For more information, see [Combining Changes and Resolving Conflicts](/refguide/resolving-conflicts/). |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 In the **App Explorer**, there is only room for one icon for each item. If an item is both modified and moved, it is shown as modified with a yellow icon.
@@ -60,7 +64,7 @@ Git only creates a local commit. To submit your local commit (or commits) to the
 
 {{< figure src="/attachments/refguide/version-control/using-version-control-in-studio-pro/local-repo-and-team-server.png" alt="Local Repository and Team Server" class="no-border" >}}
 
-For example, you are developing a feature together with another developer on the same branch. You both have the same starting point (3). When your colleague commits a change, you can choose to retrieve these changes and integrate them. To enable this, developers first need to commit existing changes locally (6), so that the changes can be automatically merged when they are retrieved by other developers. After this, you commit the merged result, and optionally push the merged result (7) to be used by your colleague. Because changes are already explicitly committed, you can always see what you changed and you cannot accidentally override your local changes when you are resolving conflicts.
+For example, you are developing a feature together with another developer on the same branch. You both have the same starting point (3). When your colleague pushes their changes (4 and 5) to the branch, you can retrieve and integrate them. To do this safely, you first need to commit your own local changes (6), this prepares them for merging but does not yet share them with others. Once your changes are committed locally, you can pull your colleague's work, which automatically merges with your committed changes. After reviewing the merged result, you push it (7) back to the branch, making it available to your colleague. This approach ensures a clear history: your work is always committed before merging, so you can see exactly what changed and prevent accidental overwrites during conflict resolution.
 
 {{< figure src="/attachments/refguide/version-control/using-version-control-in-studio-pro/incoming-changes.png" alt="Incoming changes in Git"  >}}
 

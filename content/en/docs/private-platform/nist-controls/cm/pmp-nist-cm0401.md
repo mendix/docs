@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the CM-04 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | CM-04 (01) |
 | --- | --- |
 | Control category | CM - Configuration Management |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -27,8 +31,8 @@ Separate test environment in this context means an environment that is physicall
 The following controls are related to this control:
 
 * SA-11 
-* SC-3
-* SC-7
+* SC-03
+* SC-07
 
 ## Responsibility
 

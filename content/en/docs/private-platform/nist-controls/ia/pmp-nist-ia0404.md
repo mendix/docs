@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the IA-04 (04) control.
 
+{{< expandable-table >}}
+
 | Control ID | IA-04 (04) |
 | --- | --- |
 | Control category | IA -  Identification and Authentication |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -27,7 +31,7 @@ Characteristics identifying the status of individuals include, for example, cont
 
 The following controls are related to this control:
 
-* AT-2
+* AT-02
 
 ## Responsibility
 

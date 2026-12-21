@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-18 (03) control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-18 (03) |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -24,7 +28,7 @@ The organization disables, when not intended for use, wireless networking capabi
 
 The following controls are related to this control:
 
-* AC-19
+* [AC-19](/private-mendix-platform/nist-controls/ac-19/)
 
 ## Responsibility
 

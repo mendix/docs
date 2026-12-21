@@ -36,7 +36,7 @@ You can refine search results using the following filters:
 * **Compatibility** – Choose between Studio Pro major versions.
 * **Rating** – Display components based on their ratings in user [reviews](#my-reviews).
 
-For details on finding and installing Marketplace content in Studio Pro, see the [Finding and Downloading Content in Studio Pro](/appstore/use-content/#downloading) section of *Using Marketplace Content*.
+For details on finding and installing Marketplace content in Studio Pro, refer to the [Finding and Downloading Content in Studio Pro](/appstore/use-content/#downloading) section of *Using Marketplace Content*.
 
 ## Manage Components
 
@@ -44,7 +44,9 @@ The **Manage Components** category contains the items described in the following
 
 ### Published {#published}
 
-The **Published** page includes all the components you can manage, based on your role. For an overview of who can manage components based on their role, refer to the [Company Groups](#content-groups) section on this page.    
+Clicking **Published** opens the **Manage Components** page. This page lists all the components for which you have maintenance access due to being the component owner, a contributor selected during the component development flow, a member of the component group, or a company admin.    
+For an overview of who can manage components based on their role, refer to the [Company Groups](#content-groups) section on this page.    
+
 The following details are displayed for each component:
 
 * **Name** – The component's name. Clicking the name of a component in the list opens its [details page](/appstore/component-details/).
@@ -52,6 +54,15 @@ The following details are displayed for each component:
     If a component is marked as private, that means the component is your company's private Marketplace content. For details on how this is configured, refer to the [Adding New Marketplace Content](/appstore/submit-content/#adding) section of *Uploading to the Marketplace*. This content can be shared with [guests](#guests).
 * **Support Type** – The category of support Mendix offers for the component.
 * **Component Type** – The type of component. For details, refer to the [Types of Marketplace Components](/appstore/#components-type) section in *Marketplace*.
+* **Status** – This columns shows badges for the following scenarios:
+
+    * If the component has vulnerabilities, it shows a **Vulnerable** badge.
+    * If the component is not compatible with React, it shows an **Incompatible** badge.
+    
+    For components which have vulnerabilities, and which are also not compatible with React, the **Vulnerable** badge is displayed.
+
+    Click **View Findings** in the **Actions** menu to open a page with details.
+
 * **Company Group** – The [company groups](#content-groups) that the component belongs to, if any.
 * **Last Updated On** – The date when the component was last updated.
 * **Latest Version** – The latest version of the component.
@@ -68,6 +79,12 @@ The following details are displayed for each component:
 
         For details on editing, refer to the [Adding New Marketplace Content](/appstore/submit-content/#adding) section of *Uploading to the Marketplace*.
 
+    * **Manage Guests** – Add guests who can download private components. A guest is a Mendix Platform user from outside your organization who can download the selected private [content](#group-content) of this group.     
+        When you click **Manage Guests**, the **Guests** window is displayed for that component. Click **Add Guests**, and add the email addresses of the guests you want to invite in the **Guest Email Address** field. The guests you added receive the download link via email.    
+        The guests can then see all the private Marketplace content shared with them on their [Shared with Me](#shared-with-me) page.
+
+    * **View Findings** – This option is only displayed if the component has vulnerabilities, as indicated in the **Status** field. It opens the findings window for that component, which displays details about vulnerabilities and compatibility findings. From this window, you can publish a new release of the component to fix any identified issues.
+   
     * **Deprecate Component** – Deprecate the component, and select alternatives.    
         For details on deprecating components, refer to [Deprecating Marketplace Content](/appstore/deprecate-content/).
 
@@ -135,14 +152,17 @@ You can configure content groups for various levels of access to your company co
 
 This table breaks down the roles and permissions for content groups:
 
+{{< expandable-table >}}
+
 | Roles                                       | Manage groups (create & delete) | Manage group members | Assign content to group | Manage content (Add new release, manage releases) | View & download group content | View group list | Manage drafts |
 | ------------------------------------------- | ------------------------------- | -------------------- | ----------------------- | -------------------------------------------------- | ----------------------------- | --------------- | ------------------ |
 | Mendix Admin                                | ✔                               | ✔                    | ✔                       | ✔                                                  | ✔                             | ✔               | ✘          |
 | Group Admin                                 | ✘                               | ✔                    | ✔                       | ✔                                                  | ✔                             | ✔               |    ✔      |
 | Group Member                                | ✘                               | ✘                    | ✘                       | ✔                                                  | ✔                             | ✔               |      ✔     |
 | Organization member (not part of any group) | ✘                               | ✘                    | ✘                       | ✘                                                  | ✔                             | ✔               |      ✘     |
-| Guest                                       | ✘                               | ✘                    | ✘                       | ✘                                                  | ✔                             | ✘               |      ✘    |
 | Developer (not part of any group)           |       ✘                  |   ✘              |      ✘          |   ✔       |    ✔  | ✔ | ✔ |
+
+{{< /expandable-table >}}
 
 ### Content Tab {#group-content}
 
@@ -168,7 +188,10 @@ To remove a member, click **Remove** next to their name.
 
 A guest is a Mendix Platform user from outside your organization who can download the selected private [content](#group-content) of this group. 
 
-To add a guest, enter their email address in the box and click **Add Guest**. They will receive an email notifying them of access to the private content. 
+You can add guests by using the **Manage Guests** option available in the following places:
+
+* In the **Actions** menu of the component on the **Manage Components** window
+* In the component's details page in Mendix Marketplace
 
 The guest can then see all the private Marketplace content shared with them on their [Shared with Me](#shared-with-me) page.
 

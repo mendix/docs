@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the IA-04 control.
 
+{{< expandable-table >}}
+
 | Control ID | IA-04 |
 | --- | --- |
 | Control category | IA -  Identification and Authentication |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -34,11 +38,11 @@ This control also addresses individual identifiers not necessarily associated wi
 
 The following controls are related to this control:
 
-* AC-2
-* IA-2
-* IA-3
-* IA-5
-* IA-8
+* [AC-02](/private-mendix-platform/nist-controls/ac-02/)
+* IA-02
+* IA-03
+* [IA-05](/private-mendix-platform/nist-controls/ia-05/)
+* [IA-08](/private-mendix-platform/nist-controls/ia-08/)
 * SC-37
 
 For more information, refer to the FIPS Publication 201 and NIST Special Publications 800-73, 800-76, and 800-78.
@@ -89,4 +93,4 @@ Session timeout can be configured.
 
 {{< figure src="/attachments/private-platform/nist-ia/nist-ia-04-3.png" class="no-border" >}}
 
-For more information about connecting to the customer's IdP, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/reference-guide/admin/system/#identity--access).
+For more information about connecting to the customer's IdP, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/integrations/#identity).

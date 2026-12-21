@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-20 (02) control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-20 (2) |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -31,8 +35,8 @@ In accordance with federal laws, Executive Orders, directives, policies, regulat
 
 The following controls are related to this control:
 
-* AC-3
-* AC-4
+* [AC-03](/private-mendix-platform/nist-controls/ac-03/)
+* [AC-04](/private-mendix-platform/nist-controls/ac-04/)
 * AT-2
 * AT-3
 * AU-13

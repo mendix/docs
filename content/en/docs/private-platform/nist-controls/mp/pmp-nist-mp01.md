@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the MP-01 control.
 
+{{< expandable-table >}}
+
 | Control ID | MP-01 |
 | --- | --- |
 | Control category | MP - Media Protection |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -40,7 +44,7 @@ The policy can be included as part of the general information security policy fo
 
 The following controls are related to this control:
 
-* PM-9
+* PM-09
 
 For more information, refer to the NIST Special Publications 800-12 and 800-100.
 

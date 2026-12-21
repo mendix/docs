@@ -27,12 +27,16 @@ This document will place the Augmented Reality (AR) widgets into context, as wel
 
 There are seven total AR widgets. They can be grouped into two types:
 
+{{< expandable-table >}}
+
 | [Structure Widgets](#structure-widgets) | [Visual Widgets](#visual-widgets) |
 | --------------------------------------- | --------------------------------- |
 | [Container (AR)](#container)            | [3D Object (AR)](#3d-object)      |
 | [Image Tracker (AR)](#image-tracker)    | [Cube (AR)](#cube)                |
 | [Node (AR)](#node)                      | [Sphere (AR)](#sphere)            |
 |                                         | [Square (AR)](#square)            |
+
+{{< /expandable-table >}}
 
 ## Structure Widgets {#structure-widgets}
 

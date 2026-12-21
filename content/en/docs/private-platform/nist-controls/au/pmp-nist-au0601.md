@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AU-06 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | AU-06 (01) |
 | --- | --- |
 | Control category | AU - Audit and Accountability |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -26,8 +30,8 @@ Organizational processes benefiting from integrated audit review, analysis, and 
 
 The following controls are related to this control:
 
-* AU-12
-* PM-7
+* [AU-12](/private-mendix-platform/nist-controls/au-12/)
+* PM-07
 
 ## Responsibility
 

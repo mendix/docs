@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-01 control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-01 |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -38,7 +42,7 @@ The organizational risk management strategy is a key factor in establishing poli
 
 The following controls are related to this control:
 
-* PM-9.
+* PM-09
 
 For more information, refer to the NIST Special Publications 800-12 and 800-100.
 

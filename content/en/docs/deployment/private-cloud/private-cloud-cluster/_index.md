@@ -19,6 +19,10 @@ Once you have created your namespace, you can invite additional team members who
 You can also create clusters and namespaces using the [Mendix on Kubernetes Deploy API](/apidocs-mxsdk/apidocs/private-cloud-deploy-api/).
 {{% /alert %}}
 
+{{% alert color="warning" %}}
+Install the Mendix Operator in connected mode. Mendix on Kubernetes Standalone, where you use the Mendix Operator without connecting it to Mendix Portal or to Private Mendix Platform, is being deprecated and will not support Mendix 12 and future Runtime versions. For more information, see [Mendix on Kubernetes Standalone Deprecation FAQ](/developerportal/deploy/private-cloud/standalone-deprecation-faq/).
+{{% /alert %}}
+
 ## Prerequisites for Creating a Cluster {#prerequisites}
 
 To create a cluster in your OpenShift context, you need the following:
@@ -38,12 +42,26 @@ Should you consider using a connected environment, the following URLs should be 
 All services listed in the table below use the HTTPS protocol (port 443).
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | URL | Description |
 |-----|-------------|
 | `https://interactor-bridge.private-cloud.api.mendix.com` | Websocket based main communication API |
 | `https://package-store-prod-2.s3-accelerate.amazonaws.com/` | Registry for downloading MDA artifacts |
-| `https://private-cloud.registry.mendix.com` | Docker registry for downloading Runtime base images |
+| `https://registry.mendix.com` | OCI registry with Mendix Operator container images |
+| `https://private-cloud.registry.mendix.com` | Legacy OCI registry with Mendix Operator container images |
 | `https://subscription-api.mendix.com` | Service to verify call-home license |
+| `https://privatecloud.mendixcloud.com` | Private Cloud Portal (used to register names of Storage Plans) |
+
+{{< /expandable-table >}}
+
+{{% alert color="info" %}}
+The `private-cloud.registry.mendix.com` container registry will be decommissioned on August 1, 2027.
+
+Starting from Mendix Operator version 2.29.0, new namespaces will use `registry.mendix.com/private-cloud` by default. If your network blocks access to `https://registry.mendix.com`, you can manually switch to the legacy registry by running the `mxpc-cli` **Configuration Tool** with a `--registry private-cloud.registry.mendix.com` flag.
+
+In Helm chart installations, you can switch to the `private-cloud.registry.mendix.com` registry by using the **Custom OCI Registry** configuration option.
+{{% /alert %}}
 
 ## Creating a Cluster and Namespace {#create-cluster-namespace}
 
@@ -90,43 +108,13 @@ To add a namespace, do the following:
 
     {{< figure src="/attachments/deployment/private-cloud/private-cloud-cluster/namespace-details.PNG" class="no-border" >}}
 
-3. Enter the following details:
-    * **Namespace** – this is the namespace in your platform; this must conform to the namespace naming conventions of the cluster: all lower-case with hyphens allowed within the name
-    * **Installation type** – if you want to create environments and deploy your app from the [Mendix Portal](/developerportal/deploy/private-cloud-deploy/), choose **Connected**, but if you only want to control your deployments through the Mendix Operator using the [CLI](/developerportal/deploy/private-cloud-operator/), choose **Standalone**
+3. Enter the **Namespace** name. This is the namespace in your platform. It must conform to the namespace naming conventions of the cluster: all lower-case with hyphens allowed within the name.
 
 4. Click **Done** to create the namespace.
 
 {{< figure src="/attachments/deployment/private-cloud/private-cloud-cluster/add-namespace.png" class="no-border" >}}
 
-{{% alert color="warning" %}} If you have selected a *Connected Installation Type* please verify that the [Connected Environment Pre-requisites](#prerequisites-connected) are configured. {{% /alert %}}
-
-### Adding a Namespace for Standalone Cluster {#add-standalone-namespace}
-
-If you would like to add a namespace to be added in the Standalone cluster, do the following:
-
-1. Click **Details** ({{% icon name="notes-paper-text" %}}) on the top right of the page:
-
-    {{< figure src="/attachments/deployment/private-cloud/private-cloud-cluster/empty-cluster.png" class="no-border" >}}
-
-    {{< figure src="/attachments/deployment/private-cloud/private-cloud-cluster/ClusterDetails.png" class="no-border" >}}
-
-2. Click **Add Namespace**.
-
-    {{< figure src="/attachments/deployment/private-cloud/private-cloud-cluster/namespace-details-standalone.png" class="no-border" >}}
-
-3. Enter the following details:
-
-    * **Namespace** – This is the namespace in your platform; this must conform to the namespace naming conventions of the cluster: all lower-case with hyphens allowed within the name.
-    * **Installation type** – Choose **Standalone**.
-
-4. Click **Next**.
-5. Once you click on **Next**, you will be redirected to the Installation pop up page from where you can download the mxpc-cli and get the command to install the namespace in the cluster.
-
-    {{< figure src="/attachments/deployment/private-cloud/private-cloud-cluster/standalone_downloadcli.png" class="no-border" >}}  
-
-    For existing namespaces, if you would like to download the executables for mxpc-cli, you can go [here](https://privatecloud.mendixcloud.com/rest/internal/v1/mxpc-cli?operatorVersion=latest)
-
-    In above page, once you do a JSON format, you will get the links for mxpc-cli for different available versions.
+{{% alert color="warning" %}} Please verify that the [Connected Environment Pre-requisites](#prerequisites-connected) are configured. {{% /alert %}}
 
 ## Installing and Configuring the Mendix Operator {#install-operator}
 
@@ -204,15 +192,33 @@ spec:
 
 At the moment, the `baseOSImageTagTemplate` can be set to one of the following values:
 
-* `ubi8-1-jre{{.JavaVersion}}-entrypoint` - to use Red Hat UBI 8 Micro images; this option can be used for some cases where backward compatibility is needed.
+* `ubi8-1-jre{{.JavaVersion}}-entrypoint` - to use Red Hat UBI 8 Micro images; this is a legacy option and will no longer be supported after March 1, 2027.
 * `ubi9-1-jre{{.JavaVersion}}-entrypoint` - to use Red Hat UBI 9 Micro images; this is the default option.
+* `hi-1-jre{{.JavaVersion}}-entrypoint` - to use [Red Hat Hardened Images](https://www.redhat.com/en/products/hardened-images)
 
 {{% alert color="info" %}}
+If an app's MDA was built using a newer Java version, Mendix Operator 2.15.0 (and newer versions) will detect this and use a base image with the same major Java version that was used to build the MDA. Because of that, Java 17, Java 21 or Java 25-based applications should use the Operator in version 2.15.0 or above.
+{{% /alert %}}
 
-Future Studio Pro releases will have an option to use alternative (newer) LTS versions of Java, such as Java 17 or Java 21.
+{{% alert color="info" %}}
+Red Hat Hardened Images do not provide images for Java 8, 11, or 17. Only Java 21 and 25 are supported at the moment.
 
-If an app's MDA was built using a newer Java version, Mendix Operator 2.15.0 (and newer versions) will detect this and use a base image with the same major Java version that was used to build the MDA. Because of that, Java 17 or Java 21-based applications should use the Operator in version 2.15.0 or above.
+To use Hardened Images, upgrade to Mendix 11, or any supported LTS version of Mendix.
+{{% /alert %}}
 
+{{% alert color="info" %}}
+At this time, to improve security and remove unnecessary components, Hardened Images for Mendix apps are shipped without Bash or other standard UNIX tools.
+
+The recommended way to run diagnostics is using [ephemeral debug containers](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#ephemeral-container).
+
+Any non-root container can be attached to a Mendix app pod and can have access to the Mendix app's filesystem and processes.
+For example, this command can be used to attach a curl container to a pod (replace `$POD_NAME` with the name of the target pod):
+
+```shell
+kubectl debug $POD_NAME --target mendix --image registry.access.redhat.com/hi/curl:latest-builder --profile restricted -it -- /bin/bash
+```
+
+This debug container will share the process space with the Mendix app, and the Mendix app container's filesystem will be mounted into `/proc/1/root`.
 {{% /alert %}}
 
 ### Endpoint (network) Configuration {#advanced-network-settings}
@@ -223,9 +229,9 @@ For information on using advanced network configuration settings, see [Network I
 When switching between Ingress and OpenShift Routes, you need to [restart the Mendix Operator](#restart-after-changing-network-cr) for the changes to be fully applied.
 {{% /alert %}}
 
-### Mendix App Deployment settings {#advanced-deployment-settings}
+### Mendix App Deployment Settings {#advanced-deployment-settings}
 
-The OperatorConfiguration contains the following user-editable options for configuring Mendix app Deployments (Pods):
+Users can edit the following `OperatorConfiguration` options for configuring Mendix app deployments (pods):
 
 ```yaml
 apiVersion: privatecloud.mendix.com/v1alpha1
@@ -245,8 +251,8 @@ spec:
 
 You can change the following options:
 
-* **runtimeAutomountServiceAccountToken**: – specify if Mendix app Pods should get a Kubernetes Service Account token; defaults to `false`; should be set to `true` when using Linkerd [Automatic Proxy Injection](https://linkerd.io/2.10/features/proxy-injection/)
-* **runtimeDeploymentPodAnnotations**: – specify default annotations for Mendix app Pods
+* **runtimeAutomountServiceAccountToken** – specify if Mendix app Pods should get a Kubernetes Service Account token; defaults to `false`; should be set to `true` when using Linkerd [Automatic Proxy Injection](https://linkerd.io/2.10/features/proxy-injection/)
+* **runtimeDeploymentPodAnnotations** – specify default annotations for Mendix app Pods
 
 ### Mendix App Resource Customization {#advanced-resource-customization}
 
@@ -817,8 +823,6 @@ spec:
       azure.workload.identity/use: "true"
 ```
 
-Alternatively, for Standalone clusters, pod labels can be specified in the `MendixApp` CR for a specific app.
-
 {{% alert color="warning" %}}
 The Mendix Operator uses some labels for internal use. To avoid conflicts with these internal pod labels, please avoid using labels starting with the `privatecloud.mendix.com/` prefix.
 {{% /alert %}}
@@ -843,8 +847,6 @@ spec:
       kubernetes.azure.com/set-kube-service-host-fqdn: "true"
 ```
 
-Alternatively, for Standalone clusters, pod annotations for an app can be specified in the `MendixApp` CR.
-
 {{% alert color="warning" %}}
 The Mendix Operator uses some annotations for internal use. To avoid conflicts with these internal pod annotations, please avoid using labels starting with the `privatecloud.mendix.com/` prefix.
 {{% /alert %}}
@@ -868,8 +870,6 @@ spec:
       # Example: use Amazon EKS Auto Mode
       eks.amazonaws.com/compute-type: auto
 ```
-
-Alternatively, for Standalone clusters, pod `nodeSelector` configuration can be specified in the `MendixApp` CR for a specific app.
 
 ### Delaying App Shutdown {#termination-delay}
 
@@ -901,7 +901,7 @@ Mendix app container images are locked down by default - they run as a non-root 
 
 Starting from Mendix Operator version 2.21.0, all system containers and pods use `readOnlyRootFilesystem` by default. It is possible to specify if an environment's app container should also have a read-only filesystem. For Mendix apps, the `readOnlyRootFilesystem` option is off by default, as some Java actions in marketplace modules might expect some paths to be writable.
 
-If you enable the `runtimeReadOnlyRootFilesystem` option in the MendixApp CRD (for standalone clusters) or in the Mendix on Kubernetes Portal, the Mendix app container also uses a read-only root filesystem. As Mendix apps needs certain paths to be writable, an [emptyDir](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir) is used for writable paths. Each path is mounted as a separate `subPath` to keep data separated. The `emptyDir` size is set to the `ephemeral-storage` [resource limit](#advanced-resource-customization).
+If you enable the `runtimeReadOnlyRootFilesystem` option in the Mendix on Kubernetes Portal, the Mendix app container also uses a read-only root filesystem. As Mendix apps needs certain paths to be writable, an [emptyDir](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir) is used for writable paths. Each path is mounted as a separate `subPath` to keep data separated. The `emptyDir` size is set to the `ephemeral-storage` [resource limit](#advanced-resource-customization).
 
 In addition to internal Mendix Runtime paths, `/tmp` is mounted for any temporary files that might be created through Java actions. For Java actions to work correctly, ensure that they only create files in `/tmp`, for example, by using the `File.createTempFile` or `File.createTempDirectory` Java methods.
 
@@ -997,7 +997,7 @@ When you add a cluster manager, the user will have most of the access which the 
 
 The only limitations are that:
 
-* An added cluster manager will not be able to operate on or manage the environments created in the namespaces which are already in the cluster — they need to be added as a member of the application if they want to manage existing environments in the namespaces.
+* An added cluster manager will not be able to operate on or manage the environments created in the namespaces which are already in the cluster—they need to be added as a member of the application if they want to manage existing environments in the namespaces.
 * Cluster managers who are added to the cluster cannot remove the cluster manager who created the cluster.
 {{% /alert %}}
 
@@ -1331,7 +1331,7 @@ You can change the access rights for, or completely remove, existing members.
 
 #### Operate {#operate}
 
-The **Operate** tab allows you to add a set of links which are used when users request an operations page for their app in [Apps](https://sprintr.home.mendix.com/).
+The **Operate** tab allows you to add a set of links which are used when users request an operations page for their app in [Projects](https://projects.home.mendix.com/).
 The following pages can be configured:
 
 * Metrics

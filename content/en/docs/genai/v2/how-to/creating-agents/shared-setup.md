@@ -5,7 +5,6 @@ weight: 60
 description: "Agents Kit 2: Describes how to set up your app with the required modules, data, domain model, and function microflows for the example IT helpdesk agent."
 aliases:
     - /agents/how-to/creating-agents/shared-setup/
-    - /appstore/modules/genai/how-to/creating-agents/shared-setup/
 ---
 
 ## Introduction
@@ -27,15 +26,12 @@ After you complete these steps, continue to one of the implementation approach g
 
 ## Prerequisites {#prerequisites}
 
-Before you build an agent in your app, make sure your scenario meets the following requirements:
+Before starting this how-to, complete the following:
 
-* Be on Mendix Studio Pro 11.12 or higher
-* An existing app – Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI Starter App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
-* Intermediate understanding of Mendix – Knowledge of simple page building, microflow modeling, domain model creation, and import/export mappings
-* Basic understanding of GenAI concepts – Review [Enrich Your Mendix App with Agentic Capabilities](/agents/) for foundational knowledge and familiarize yourself with the [concepts of GenAI](/agents/get-started/) and [agents](/agents/agents/)
-* Basic understanding of function calling and prompt engineering – Learn about [Function Calling](/agents/function-calling/) and [Prompt Engineering](/agents/get-started/#prompt-engineering) to use them within the Mendix ecosystem
+* Use Mendix Studio Pro 11.12 or above
+* Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
 * Optional – If you are not yet familiar with implementing specific GenAI concepts with Agents Kit, follow these GenAI documents: [Grounding Your LLM in Data](/agents/agents-kit-2/how-to/howto-groundllm/), [Prompt Engineering at Runtime](/agents/agents-kit-2/how-to/howto-prompt-engineering/), and [Integrate Function Calling into Your Mendix App](/agents/agents-kit-2/how-to/howto-functioncalling/)
-* Optional – Basic understanding of the [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) and the related Mendix modules: [MCP Server module](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-server/) and [MCP Client module](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-client/)
+* Optional – Review the [Model Context Protocol](/agents/glossary/#model-context-protocol) and the related Mendix modules: [MCP Server module](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-server/) and [MCP Client module](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-client/)
 
 ## Setting Up Your Application
 
@@ -70,6 +66,7 @@ The agent interacts with data from a knowledge base and the Mendix app. To make 
 Each of these steps is described in the following sections.
 
 To define the agent and generate responses, the steps differ based on your chosen approach and are covered in separate documents.
+
 ### Ingesting Data Into Knowledge Base {#ingest-knowledge-base}
 
 Ingest Mendix ticket data into the knowledge base. For a detailed guide, see [Grounding Your LLM in Data](/agents/agents-kit-2/how-to/howto-groundllm/#demodata). The following steps explain the process at a higher level by modifying logic imported from the [GenAI Showcase App](https://marketplace.mendix.com/link/component/220475). You can find the sample data used in this document in the GenAI Showcase App or use your own data.
@@ -115,7 +112,7 @@ Ingest Mendix ticket data into the knowledge base. For a detailed guide, see [Gr
  
 9. Add the admin role under **Allowed Roles** in the `ACT_CreateDemoData_LoadAllIntoKnowledgeBase` microflow properties.
 
-10. Add the new microflow to your navigation or homepage.
+10. Add the new microflow to your navigation or home page.
 
 When the microflow is called, the demo data is created and ingested into the knowledge base for later use. This needs to be called only once at the beginning. Make sure to first add a knowledge base resource. For more details, see [Configuration](/agents/agents-kit-2/mx-cloud-genai/mxgenai-connector/#configuration).
 
@@ -147,7 +144,7 @@ Create a user interface to test and use the agent. It will look like this:
 
 7. In the page properties, add your user and admin role to the **Visible for** selection.
 
-8. Add a button to your navigation or homepage with the caption *Show agent*. For the **On click** event, select `Create object`, select the `TicketHelper` entity, and set the **On click page** to **TicketHelper_Agent**.
+8. Add a button to your navigation or home page with the caption *Show agent*. For the **On click** event, select `Create object`, select the `TicketHelper` entity, and set the **On click page** to **TicketHelper_Agent**.
 
 You have now successfully added a page that allows users to ask an agent questions. You can verify this in the running app by opening the page and entering text into the **User input** field. However, the button does not do anything yet. You will add logic to the microflow behind the button in your chosen implementation approach.
 
@@ -202,7 +199,7 @@ You have now successfully created your first function microflow to link to the a
 #### Get Ticket by Identifier
 
 1. Create a new microflow named `Ticket_GetTicketByID`.
-2. In the new microflow, Add a *String* input parameter called `Identifier`.
+2. In the new microflow, add a *String* input parameter called `Identifier`.
 
 3. Add a `Retrieve` action to retrieve the ticket of the given identifier:
 

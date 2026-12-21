@@ -84,6 +84,8 @@ To archive or delete multiple stories, select these stories, then click the corr
 
 For Windows, you can use the following keyboard shortcuts to select stories on the **Planning** page:
 
+{{< expandable-table >}}
+
 | Action                              | Windows                        | Mac                               |
 | ----------------------------------- | ------------------------------ | --------------------------------- |
 | Select all stories                  | <kbd>Ctrl</kbd> + <kbd>A</kbd> | <kbd>Ctrl</kbd> + <kbd>A</kbd>    |
@@ -91,9 +93,11 @@ For Windows, you can use the following keyboard shortcuts to select stories on t
 | Select multiple stories             | <kbd>Ctrl</kbd> + click        | <kbd>Command</kbd> + click        |
 | Select a range of stories           | <kbd>Shift</kbd> + click       | <kbd>Shift</kbd> + click          |
 
+{{< /expandable-table >}}
+
 ## Scrum Planning vs Kanban Planning {#different-plannings}
 
-The **Planning** page offers different features to accommodate two different workflows: Scrum or Kanban. Depending on your choice of board type — Scrum or Kanban —, the **Board** page looks a bit different.
+The **Planning** page offers different features to accommodate two different workflows: Scrum or Kanban. Depending on your choice of board type—Scrum or Kanban—the **Board** page looks a bit different.
 
 {{% alert color="info" %}}You can select your board type on the [Planning](/developerportal/project-management/epics/planning/#board-type) page.{{% /alert %}}
 

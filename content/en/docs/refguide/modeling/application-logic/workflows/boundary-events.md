@@ -69,7 +69,7 @@ In the latter two cases, the **Select Event** dialog appears where you choose th
 
 {{< figure src="/attachments/refguide/modeling/application-logic/workflows/boundary-events/select-event.png" alt="Select Event dialog" max-width=80%  >}}
 
-To configure the properties of a boundary event, double-click the event to open its properties dialog box. For more information on how to configure boundary event properties, see the [Boundary Properties](/refguide/timer/#boundary-properties) section in *Timer* or the [Boundary Properties](/refguide/notification/#boundary-properties) in *Notification*.
+To configure the properties of a boundary event, double-click the event to open its properties dialog box. For more information on how to configure boundary event properties, see the [Interrupting Behavior](/refguide/timer/#boundary-properties) section in *Timer* or the [Interrupting Behavior](/refguide/notification/#boundary-properties) section in *Notification*.
 
 #### Adding a Boundary Event to an Ongoing Activity
 
@@ -80,7 +80,7 @@ When a boundary event is added to an ongoing activity, any workflow instances cu
 You can change the type of an existing boundary event using the context menu without having to delete and re-add it. To do this:
 
 1. Right-click the boundary event to open its context menu.
-2. Click **Change event**.
+2. Click **Change type**.
 3. Select one of the available options:
 
     {{< figure src="/attachments/refguide/modeling/application-logic/workflows/boundary-events/context-menu-change-event.png" alt="Changing boundary event type through context menu" width="450" >}}
@@ -102,7 +102,7 @@ After you confirm the change:
 
 * The boundary event is re-created with the specified interrupting behavior. The new boundary event will be scheduled after the workflow is redeployed and becomes in progress.
 * The workflow will become incompatible if the changed boundary event has already been executed. The workflow becomes incompatible for the following reasons:
-    * If the changed boundary event was non-interrupting, you will get the [Non-interrupting Boundary Event Path Removed](/refguide/workflow-versioning/#non-interrupting-boundary-event-path-removed) conflict.
+    * If the changed boundary event was non-interrupting, you will get the [Concurrent Path Removed](/refguide/workflow-versioning/#concurrent-path-removed) conflict.
     * If the changed boundary event was interrupting, you will get the [Current Activity Removed](/refguide/workflow-versioning/#current-activity-removed) conflict.
 
 Boundary events are re-created upon interrupting behavior change because in-place conversion can result in invalid states. An interrupting boundary event must abort its parent activity when triggered, meaning an activity cannot have more than one active interrupting boundary event.
@@ -111,9 +111,7 @@ Converting an already-triggered non-interrupting boundary event to interrupting 
 
 #### Implications of Changing the Boundary Event Type
 
-When you change the type of an ongoing **non-interrupting** boundary event (for example, from Timer to Notification), this causes a partially resolvable [Current Activity Moved out of Path](/refguide/workflow-versioning/#current-activity-moved-out-of-path) conflict. Affected workflow instances cannot be continued. This does not apply to interrupting boundary events.
-
-For more information on how to handle such conflicts, see [Workaround for Non-resolvable and Partially Resolvable Conflicts](/refguide/workflow-versioning/#workaround-for-non-resolvable-and-partially-resolvable-conflicts).
+In Studio Pro 11.16 and below, when you change the type of an ongoing **non-interrupting** boundary event (for example, from Timer to Notification), this causes a partially resolvable [Current Activity Moved out of Path](/refguide/workflow-versioning/#current-activity-moved-out-of-path) conflict. Affected workflow instances cannot be continued. This does not apply to interrupting boundary events. For more information on how to handle such conflicts, see [Workaround for Non-resolvable and Partially Resolvable Conflicts](/refguide/workflow-versioning/#workaround-for-non-resolvable-and-partially-resolvable-conflicts).
 
 ### Rearranging Boundary Events
 

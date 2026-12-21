@@ -17,7 +17,7 @@ Mendix highly recommends that you upgrade to the latest available version to ens
 
 When deploying your Mendix app for production use, it needs to be licensed. This removes the restrictions which are placed on unlicensed apps. For more information, see [Licensing Mendix on Kubernetes](/developerportal/deploy/private-cloud/#licensing) in the *Private Cloud* documentation.
 
-Apps which are deployed to Mendix Cloud have access to the internet and have licenses which work on a subscription basis, contacting the Mendix license server to validate the license. This method is not appropriate for apps which are deployed using Mendix on Kubernetes, and may even be in standalone mode and not connected to the internet (air-gapped).
+Apps which are deployed to Mendix Cloud have access to the internet and have licenses which work on a subscription basis, contacting the Mendix license server to validate the license. This method is not appropriate for apps which are deployed using Mendix on Kubernetes that are not connected to the internet (air-gapped).
 
 Rather than having to apply and update licenses for each environment individually, the Mendix **Mendix on Kubernetes License Manager** (PCLM) provides a repository of offline Mendix licenses to enable you to manage these centrally. This reduces the possibility of errors, and enables the production of license usage reports.
 
@@ -27,7 +27,7 @@ The PCLM runs as a Kubernetes service on your cluster. This means that it can be
 
 To install and use the PCLM, you need the following prerequisites:
 
-* A Mendix on Kubernetes **Standalone** cluster 
+* A Mendix on Kubernetes cluster
 * Mendix Operator in version 2.11.0 or above
 * Administrative rights to a Kubernetes namespace to install PCLM server (a dedicated namespace is recommended). This can be within your Mendix on Kubernetes cluster, or in another cluster which is accessible over HTTP
 * A Postgres or SQLServer database server and within it:
@@ -341,10 +341,14 @@ To get a full list of licenses with one command, use `--page 0 --limit 10000` to
 
 You will receive the result in the following format:
 
+{{< expandable-table >}}
+
 | LICENSE-ID                           | TYPE       | EXPIRATION-DATE      | CREATED-AT           | PRODUCTS |
 |--------------------------------------|------------|----------------------|----------------------|----------|
 | 5025defa-a442-47c3-ae2e-2ac6628926e3 | mx-runtime | 2024-05-02T14:38:39Z | 2023-05-02T14:38:39Z | standard |
 | c823eeb1-7eb2-471c-a818-7be132c9cdb1 | mx-runtime | 2024-05-02T14:38:39Z | 2023-05-02T14:38:39Z | standard |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The **PRODUCTS** field represents the product type requested for the runtime license. If the requested license is any value other than standard, then this product type needs to be specified in the Mendix app CR. For more information, see how *runtimeLicenseProduct* is configured in [Edit MendixApp CR](/developerportal/deploy/private-cloud-operator/#edit-cr).
@@ -374,9 +378,13 @@ To get a full list of licenses with one command, use `--page 0 --limit 10000` to
 
 You will receive the result in the following format:
 
+{{< expandable-table >}}
+
 | LICENSE-ID                           | TYPE       | EXPIRATION-DATE      | CREATED-AT           | PRODUCTS |
 |--------------------------------------|------------|----------------------|----------------------|----------|
 | c97ecdae-0376-42ab-9d91-22a45a88a3e4 | mx-operator| 2024-05-02T14:38:39Z | 2023-05-02T14:38:39Z | standard |
+
+{{< /expandable-table >}}
 
 ## Applying Licenses to Your Operator and Apps
 
@@ -502,10 +510,14 @@ To get a full list of licenses with one command, use `--page 0 --limit 10000` to
 
 Which would reply with something similar to this:
 
+{{< expandable-table >}}
+
 | LICENSE-ID | NAMESPACE | APP-ID | TYPE | CREATED-AT |
 | --- | --- | --- | --- | --- |
 | `<license-id>` | `<namepace>` | `<app-ID>` | mx-operator | yyyy-mm-dd hh:mm:ss |
 | `<license-id>` | `<namepace>` | `<app-ID>` | mx-runtime  | yyyy-mm-dd hh:mm:ss |
+
+{{< /expandable-table >}}
 
 #### From Mendix Application Custom Resources Installed in the Namespace
 
@@ -571,10 +583,14 @@ mx-pclm-cli license list-usage -s <pclm-http-url> \
 
 This will indicate that licenses have been applied to the operator and apps in the selected namespace:
 
+{{< expandable-table >}}
+
 | License-ID                           | Namespace  | App-ID   | Type        |
 | ------------------------------------ | ---------- | -------- | ----------- |
 | `<license-id>` | `<namepace>` | `<app-ID>` | mx-operator |
 | `<license-id>` | `<namepace>` | `<app-ID>` | mx-runtime  |
+
+{{< /expandable-table >}}
 
 ## Upgrade PCLM Server
 

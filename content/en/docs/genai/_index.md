@@ -25,6 +25,7 @@ Some typical use cases include the following:
 * Create AI agents that autonomously interact with your Mendix app's data, logic, and external systems.
 * Build conversational UIs with human-in-the-loop controls and embed AI-powered interactions directly into your Mendix apps.
 * Connect app data and enterprise knowledge bases to provide grounded, context-aware AI responses.
+* Register and discover agents and MCP servers across your company, and track who is accountable for each, with the [Agent Registry](/agents/agent-registry/).
 
 [Agents Kit 2](/agents/agents-kit-2/) is available for Mendix Studio Pro 11.12 and above and provides Mendix's newest agentic features and improvements. [Agents Kit 1](/agents/agents-kit-1/) is available for Studio Pro 10.24 and above. Older versions of some modules and the GenAI Showcase App are available in Studio Pro 9.24.2.
 
@@ -34,12 +35,13 @@ Start exploring how to integrate agentic and generative AI into your Mendix apps
 
 * **New to generative AI?**
     * Familiarize yourself with [core concepts](/agents/get-started/), including prompt engineering, retrieval augmented generation (RAG), and function calling (ReAct).
-    * Follow the Academy learning path [Introduction to AI and GenAI](https://academy.mendix.com/link/paths/168/Introduction-to-AI-and-GenAI).
+    * Follow the Academy learning paths [Introduction to AI and GenAI](https://academy.mendix.com/link/paths/168/Introduction-to-AI-and-GenAI) and [Create your First Agent](https://academy.mendix.com/link/paths/175/Create-Your-First-Agent).
 
 * **Already familiar with generative AI?**
     * Browse the [Agents Kit guides](/agents/agents-kit-2/) for available components, step-by-step how-tos, and reference documentation.
     * Download and run the [GenAI Showcase App](https://marketplace.mendix.com/link/component/220475) to see working examples, including multi-agent patterns, exposing and consuming tools via MCP, interactive chatbots, RAG, function calling, image generation, and semantic search.
     * Select the [LLM provider and model](#models) and [Agents Kit components](/agents/agents-kit-2/#components) that fit your use case, then start building.
+    * Use the [Agent Registry](/agents/agent-registry/) to see all agents and MCP servers across your company, register assets built on other platforms, and assign owners. The Agent Registry is currently in private beta.
 
 ## Available Models {#models}
 
@@ -47,12 +49,18 @@ Mendix [connectors](/agents/agents-kit-2/#connectors) offer direct support for t
 
 ### Mendix Cloud GenAI
 
+{{< expandable-table >}}
+
 | Models | Category | Input | Output | Additional Capabilities |
 | --- | --- | --- | --- | --- |
-| [Anthropic Claude Sonnet Models](/agents/mx-cloud-genai/resource-packs/#supported-models) | Chat completions | text, image, document | text | Function calling |
+| [Anthropic Claude Models](/agents/mx-cloud-genai/resource-packs/#supported-models) | Chat completions | text, image, document | text | Function calling |
 | [Cohere Embed Models](/agents/mx-cloud-genai/resource-packs/#supported-models) | Embeddings | text | embeddings | |
 
+{{< /expandable-table >}}
+
 ### Microsoft Foundry (OpenAI) / OpenAI
+
+{{< expandable-table >}}
 
 | Models | Category | Input | Output | Additional Capabilities |
 | --- | --- | --- | --- | --- |
@@ -60,33 +68,47 @@ Mendix [connectors](/agents/agents-kit-2/#connectors) offer direct support for t
 | gpt-image-1, gpt-image-1.5, gpt-image-2 | Image generation | text | image | |
 | text-embedding-ada-002, text-embedding-3-small, text-embedding-3-large | Embeddings | text | embeddings | |
 
+{{< /expandable-table >}}
+
 For a list of all OpenAI models, see [Models](https://developers.openai.com/api/docs/models) in the OpenAI documentation.
 
 ### Mistral
+
+{{< expandable-table >}}
 
 | Models | Category | Input | Output | Additional Capabilities |
 | --- | --- | --- | --- | --- |
 | Mistral's generalist models such as Mistral Small 4, Mistral Medium 3.5, Mistral Large 3, and Ministral 3 (3B, 8B, 14B) | Chat completions | text, image | text | Function calling |
 | Codestral, Devstral | Chat completions | text | text | Function calling |
-| (Open) Mistral Nemo 12B | Chat completions | text | text |  |
+| (Open) Mistral Nemo 12B | Chat completions | text | text | |
 | Mistral Embed, Codestral Embed | Embeddings | text | embeddings | |
+
+{{< /expandable-table >}}
 
 For a list of all Mistral models, see [Models Overview](https://docs.mistral.ai/models/overview) in the Mistral documentation.
 
 ### Google Gemini
+
+{{< expandable-table >}}
 
 | Models | Category | Input | Output | Additional Capabilities |
 | --- | --- | --- | --- | --- |
 | Gemini 2.5 Flash, Gemini 2.5 Flash-Lite, Gemini 2.5 Pro, Gemini Flash Latest, Gemini Flash-Lite Latest, Gemini Pro Latest | Chat completions | text, image | text | Function calling |
 | Gemini 3 Flash Preview, Gemini 3.1 Flash-Lite, Gemini 3.1 Pro Preview, Gemini 3.5 Flash | Chat completions | text, image | text | |
 
+{{< /expandable-table >}}
+
 ### Amazon Bedrock
+
+{{< expandable-table >}}
 
 | Models | Category | Input | Output | Additional Capabilities |
 | --- | --- | --- | --- | --- |
-| Native support for models that support the Converse API, with providers including Anthropic Claude, DeepSeek, Meta, and OpenAI (OSS models). | Chat completions | text, document, image  | text | Function calling |
-| Native support for [models by Cohere](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-cohere.html), and configurable support for all other models that support the Invoke API. | Embeddings  | text | embeddings | |
-| Native support for Titan Image Generator G1 v2 (availability varies by region), and configurable support for all other models that support the Invoke API. | Image generation  | text | image | |
+| Native support for models that support the Converse API, with providers including Anthropic Claude, DeepSeek, Meta, and OpenAI (OSS models). | Chat completions | text, document, image | text | Function calling |
+| Native support for [models by Cohere](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-cohere.html), and configurable support for all other models that support the Invoke API. | Embeddings | text | embeddings | |
+| Native support for Titan Image Generator G1 v2 (availability varies by region), and configurable support for all other models that support the Invoke API. | Image generation | text | image | |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 For embeddings and image generation, models that support the Invoke API but lack native support can be supported after minor configuration changes.

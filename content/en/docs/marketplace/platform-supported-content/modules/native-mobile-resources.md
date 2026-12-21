@@ -23,6 +23,8 @@ Native Mobile Resources v3.1.4 and above will indicate their version inside *the
 
 These are the native widgets included in these resources along with links to the GitHub repositories where they are stored (with further documentation as necessary):
 
+{{< expandable-table >}}
+
 | Widget | Description |
 | --- | --- |
 | [Accordion](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/accordion-native) | Allows users to toggle the display of groups of content. |
@@ -58,12 +60,14 @@ These are the native widgets included in these resources along with links to the
 | [Rating](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/rating-native) | Gives a rating by selecting stars. |
 | [Repeater](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/repeater-native) | Iterates over a data source or nanoflow and repeats the content while changing the values assigned to it. |
 | [Safe Area View](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/safe-area-view-native) | Prevents content from being rendered in unsafe areas (iOS only). |
-| [Signature](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/signature-native) | Creates a canvas on which a user can draw. The drawing will be saved as a *base64* string. |
+| [Signature](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/signature-native) | Creates a canvas on which a user can draw.</br>From version 12.5.0 of **Native Mobile Resources**, the drawing is saved as a `System.Image` specialization.</br>In versions below 12.5.0, the drawing is saved as a *base64* string.</br>This is a breaking change. See the [Signature widget readme](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/signature-native#signature-widget) in the *Native Mobile Resources* repo for more information. |
 | [Slider](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/slider-native) | Changes a numeric value using a slider. |
 | [Switch](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/switch-native) | Changes a Boolean value using a switch. |
 | [Toggle Buttons](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/toggle-buttons-native) | Changes an enumeration value using a group of buttons. |
 | [Video Player](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/video-player-native) | Plays a video loaded from a URL. |
 | [Web View](https://github.com/mendix/native-widgets/tree/main/packages/pluggableWidgets/web-view-native) | Displays an external web page or loads custom HTML. |
+
+{{< /expandable-table >}}
 
 ## Nanoflow Actions
 

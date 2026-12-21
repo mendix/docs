@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SI-11 control.
 
+{{< expandable-table >}}
+
 | Control ID | SI-11 |
 | --- | --- |
 | Control category | SI - System and Information Integrity |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Studio Pro/Runtime, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -29,9 +33,9 @@ Organizations carefully consider the structure and content of error messages. Th
 
 The following controls are related to this control:
 
-* AU-2
-* AU-3
-* SC-31.
+* [AU-02](/private-mendix-platform/nist-controls/au-02/)
+* [AU-03](/private-mendix-platform/nist-controls/au-03/)
+* SC-31
 
 ## Responsibility
 

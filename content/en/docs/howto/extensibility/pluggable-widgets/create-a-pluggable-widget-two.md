@@ -1,6 +1,6 @@
 ---
 title: "Build a Pluggable Web Widget: Part 2 (Advanced)"
-linktitle: "2. Build Pluggable Web Widget"
+linktitle: "Build a Pluggable Web Widget: Part 2 (Advanced)"
 url: /howto/extensibility/create-a-pluggable-widget-two/
 weight: 20
 description: "This how-to teaches you how to add advanced features to your TextBox input widget."
@@ -112,7 +112,7 @@ To add these restrictions, follow the instructions below:
 
     Explaining the code:
 
-    * The property `disabled` in an input element will behave according to the HTML's specifications — it will not respond to user actions, cannot be focused, is removed from the tab order, and will not fire any events
+    * The property `disabled` in an input element will behave according to the HTML's specifications—it will not respond to user actions, cannot be focused, is removed from the tab order, and will not fire any events
 
 5. When you select **Never** for your TextBox widget's `Editable` property in Studio Pro, the widget will function like this: 
 
@@ -205,7 +205,7 @@ This section teaches you how to add validation to your TextBox widget. Using mic
 
     Explaining the code:
 
-    * React nodes each require a root element — to create a non-rendering element and group the container elements, a `Fragment` can be used
+    * React nodes each require a root element—to create a non-rendering element and group the container elements, a `Fragment` can be used
     * When there is no error the validation will be empty, the `Alert` will not show, and the component will return `null`
 
     Now, your widget will show validation feedback from its microflow:
@@ -270,8 +270,8 @@ Validation can come from a modeled microflow or nanoflow, but can also be widget
     Explaining the code:
 
     * The `useEffect` is a hook used in a React component, and is only called once
-    * The custom validator is registered to the attribute, and is called after each `setValue` call — the new value is only accepted when the validator returns no string
-    * When the validator returns an error message, it will passed to the attribute, and a re-render is triggered — the standard `this.props.textAttribute.validation` will get the message and display it in the same way as the validation feedback
+    * The custom validator is registered to the attribute, and is called after each `setValue` call—the new value is only accepted when the validator returns no string
+    * When the validator returns an error message, it will passed to the attribute, and a re-render is triggered—the standard `this.props.textAttribute.validation` will get the message and display it in the same way as the validation feedback
 
 3. When entering text and removing all characters, the following error is shown:
 
@@ -406,7 +406,7 @@ Until now the components did not keep any state. Each keystroke passed through t
     * The `useEffect` is a React hook that allows running code whenever its dependencies are changed
     * The `useState` is another React hook that provides a read-only object for accessing the widget's state, and a function that can be used to update it (and hence trigger a component update)
     * The state `editedValue` will be empty until the input value is changed by the user
-    * The `onBlur` function will set the new value in the attribute through the container component — the state is reset, and the new value is received by an update of the attribute (which will propagate as a new property value)
+    * The `onBlur` function will set the new value in the attribute through the container component—the state is reset, and the new value is received by an update of the attribute (which will propagate as a new property value)
     * The `onLeave` function will set the value. The `setValue` function will automatically call the onChange action, as this is connected with the XML configuration
 
 ### Adding Accessibility
@@ -492,7 +492,7 @@ To make the input widget more accessible for people using screen readers, you wi
     Then add the `id` and `aria` attributes to be rendered:
 
     ```tsx
-    export function TextInput({ value, onLeave, tabIndex, style, className, disabled }: TextInputProps): ReactElement {
+    export function TextInput({ id, value, onLeave, tabIndex, style, className, disabled, hasError, required }: TextInputProps): ReactElement {
         const [state, setState] = useState<TextInputState>({ editedValue: undefined });
         useEffect(() => setState({ editedValue: undefined }), [value]);
         
@@ -516,9 +516,9 @@ To make the input widget more accessible for people using screen readers, you wi
                 disabled={disabled}
                 style={style}
                 tabIndex={tabIndex}
-                aria-labelledby={`${props.id}-label`}
-                aria-invalid={props.hasError}
-                aria-required={props.required}
+                aria-labelledby={`${id}-label`}
+                aria-invalid={hasError}
+                aria-required={required}
             />
         );
     }

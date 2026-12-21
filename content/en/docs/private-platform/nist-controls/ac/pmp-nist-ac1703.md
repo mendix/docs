@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-17 (03) control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-17 (03) |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -26,7 +30,7 @@ Limiting the number of access control points for remote accesses reduces the att
 
 The following controls are related to this control:
 
-* SC-7
+* SC-07
 
 ## Responsibility
 

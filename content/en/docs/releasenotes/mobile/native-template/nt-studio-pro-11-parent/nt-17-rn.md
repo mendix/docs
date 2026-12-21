@@ -1,13 +1,54 @@
 ---
 title: "Native Template 17"
 url: /releasenotes/mobile/nt-17-rn/
-weight: 8
+weight: 90
 description: "Native Template 17"
 ---
+
+## 17.4.4
+
+**Release date: Dec 17, 2026**
+
+### Fixes
+
+- We fixed an issue on Android where the splash screen was stretched. The splash image now keeps its aspect ratio and center position on all screen sizes.
+- We fixed an issue on iOS where text inputs were not moved above the on-screen keyboard, so the keyboard could cover the input being edited.
+- We fixed an issue on Android where building the app module directly (for example `./gradlew :app:assembleAppstoreRelease`) failed at the CMake configure step for most native libraries. We removed `org.gradle.configureondemand=true` from `android/gradle.properties`.
+
+## 17.4.3
+
+**Release date: Dec 9, 2026**
+
+## Fixes
+
+- We fixed an issue on iOS where a deep link that cold started the app was not delivered to React Native, causing `Linking.getInitialURL()` to return `null`.
+
+## 17.4.2
+
+**Release date: Aug 24, 2026**
+
+### Improvements
+
+* We hardened the Android main screen against overlay and tapjacking attacks, and removed the unused `SYSTEM_ALERT_WINDOW` permission.
+
+## 17.4.1
+
+**Release date: Aug 7, 2026**
+
+### Improvememnts
+
+* We upgraded Android SDK version to 36.
+* We replaced `@notifee/react-native` with the `react-native-notify-kit` library.
+
+### Fixes
+
+* We fixed an issue that could cause apps to restart repeatedly after an OTA update on iOS.
 
 ## 17.4.0 {#1740}
 
 **Release date: June 23, 2026**
+
+### Fixes
 
 * We fixed an issue that caused iOS apps to restart repeatedly after an OTA update.
 
@@ -15,11 +56,15 @@ description: "Native Template 17"
 
 **Release date: June 3, 2026**
 
+### Fixes
+
 * We fixed an issue that caused Android apps to restart repeatedly after an OTA update.
 
 ## 17.2.1 {#1721}
 
 **Release date: May 12, 2026**
+
+### Fixes
 
 * We fixed the CocoaPods installation issue that was caused by `xcodeproj object version` 70.
 

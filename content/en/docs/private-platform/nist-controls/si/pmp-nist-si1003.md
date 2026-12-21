@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SI-10 (03) control.
 
+{{< expandable-table >}}
+
 | Control ID | SI-10 (03) |
 | --- | --- |
 | Control category | SI - System and Information Integrity |
 | Requirement baseline | DOD IMPACT LEVEL 4 |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Studio Pro/Runtime, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -26,7 +30,7 @@ A common vulnerability in organizational information systems is unpredictable be
 
 The following controls are related to this control:
 
-* AC-3.
+* [AC-03](/private-mendix-platform/nist-controls/ac-03/).
 
 ## Responsibility
 

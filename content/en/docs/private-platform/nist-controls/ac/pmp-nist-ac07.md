@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-07 control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-07 |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership |  Mendix - Private Mendix Platform, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -29,10 +33,10 @@ This control applies regardless of whether the login occurs via a local or netwo
 
 The following controls are related to this control: 
 
-* AC-2
-* AC-9
-* AC-14
-* IA-5
+* [AC-02](/private-mendix-platform/nist-controls/ac-02/)
+* AC-09
+* [AC-14](/private-mendix-platform/nist-controls/ac-14/)
+* [IA-05](/private-mendix-platform/nist-controls/ia-05/)
 
 ## Responsibility
 

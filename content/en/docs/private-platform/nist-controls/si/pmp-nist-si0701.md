@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SI-07 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | SI-07 (01) |
 | --- | --- |
 | Control category | SI - System and Information Integrity |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Studio Pro/Runtime, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -30,7 +34,7 @@ Security-relevant events include the identification of a new threat to which org
 
 The following controls are related to this control:
 
-* AC-4. 
+* [AC-04](/private-mendix-platform/nist-controls/ac-04/). 
 
 ## Responsibility
 

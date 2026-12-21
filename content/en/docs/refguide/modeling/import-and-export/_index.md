@@ -35,6 +35,7 @@ Current undesired locations:
 * deployment/
 * nativemobile/builds/
 * vendorlib/temp/
+* mprcontents/
 {{% /alert %}}
 
 {{% alert color="warning" %}}
@@ -102,6 +103,8 @@ To import module packages through the App Explorer in Studio Pro, follow these s
 5. Click **OK**. 
 
 You see a new or replaced module in the **App Explorer**. You also see your changes in the **Changes** pane.
+
+If your app contains an add-on or solution module with the same name as the module in the package, Studio Pro asks whether you want to replace it instead of showing the **Import Module** dialog box. For more information, see the [Replacing an Add-on or Solution Module with an App Module](/refguide/consume-add-on-modules-and-solutions/#replace-with-app-module) section in *Consuming Add-on Modules and Solutions*.
 
 If you are importing a module with the *.mxmodule* extension, a dialog informing you about the imported add-on module is also displayed:
 {{< figure src="/attachments/refguide/modeling/import-and-export/mxmodule-notification.png" class="no-border" >}}
@@ -233,6 +236,22 @@ The app package is created and exported.
 ### Exporting Modules
 
 To export a module, right-click a module in the **App Explorer**, and select **Export module package**.
+
+If your module contains files with paths that are not allowed in module packages, Studio Pro shows a warning that lists the affected paths before you choose where to save the package. Studio Pro cannot import packages that contain these paths, so review and correct the file paths before distributing the module. If you need assistance, contact Mendix Support.
+
+The following paths are not allowed. The list includes the paths described above for importing, as well as path-traversal patterns (for example, `../../`):
+
+* directories starting with '.'
+* releases/
+* packages/
+* deployment/
+* nativemobile/builds/
+* vendorlib/temp/
+* mprcontents/
+
+{{% alert color="warning" %}}
+In an upcoming version of Studio Pro, you will not be able to export a module that contains files with disallowed paths. Check and correct your file paths now to avoid problems when exporting packages in the future.
+{{% /alert %}}
 
 If your module refers to other modules in the app (that is, it is not self-contained), you will see a warning pop-up window.
 

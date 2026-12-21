@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-04 control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-04 |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Studio Pro/Runtime, Mendix - Operator, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -32,9 +36,9 @@ This control does not address:
 
 The following controls are related to this control:
 
-* AC-3
-* AC-4
-* MP-6
+* [AC-03](/private-mendix-platform/nist-controls/ac-03/)
+* [AC-04](/private-mendix-platform/nist-controls/ac-04/)
+* MP-06
 
 ## Responsibility
 

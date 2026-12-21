@@ -1,7 +1,9 @@
 ---
-title: "Tracing"
-url: /refguide/tracing-in-runtime/
-description: "Describes how to setup and use tracing in the Mendix Runtime."
+title: "OpenTelemetry"
+url: /refguide/opentelemetry-in-runtime/
+description: "Describes how to setup and use OpenTelemetry in the Mendix Runtime."
+aliases:
+   - /refguide/tracing-in-runtime/
 ---
 
 ## Introduction
@@ -34,6 +36,7 @@ The runtime generates spans for the following:
 * Microflow execution within the runtime, including sub-microflow calls
 * Microflow loops and loop iterations
 * Execution of task queue tasks
+* [Change Data Capture (CDC) publishing](/refguide/change-data-capture/#tracing)
 
 ## Configuration
 
@@ -65,6 +68,18 @@ You can filter out specific traces using the `mendix.tracing.filter` system prop
 ]
 ```
 
+### Minimal Tracing Mode {#minimal-tracing-mode}
+
+{{% alert color="info" %}}
+Minimal tracing mode was introduced in Mendix 11.15.0.
+{{% /alert %}}
+
+In a multi-app landscape, you might want to track how requests flow between applications rather than examining the detailed handling within a single app. Tracing can also generate an overwhelming number of spans.
+
+Minimal tracing mode helps reduce the number of spans by recording only incoming and outgoing spans.
+
+To enable minimal tracing mode, set the `OpenTelemetry.MinimalMode` [custom runtime setting](/refguide/custom-settings/#OpenTelemetryMinimalMode) to `true`.
+
 ### Testing
 
 You can test the tracing using [Jaeger](https://www.jaegertracing.io/) or [Grafana](https://grafana.com).
@@ -83,11 +98,13 @@ Alternatively, you can set up the [OpenTelemetry collector](https://opentelemetr
 
 The following settings are supported by the Mendix runtime. See [Configure the SDK](https://opentelemetry.io/docs/languages/java/configuration/#environment-variables-and-system-properties) for more information about the settings that are prefixed with `otel.`.
 
-You can configure the Java Agent through system properties which can be added to the **Extra JVM parameters** field (for example, `-Dotel.exporter.otlp.traces.endpoint`), or set through environment variables. 
+You can configure the Java Agent through system properties which can be added to the **Extra JVM parameters** field (for example, `-Dotel.exporter.otlp.traces.endpoint`), or set through environment variables.
+
+{{< expandable-table >}}
 
 | Name | Description | Default |
 | ---- | ----------- | ------- |
-| `otel.service.name` | The name of the service. | `runtimelauncher` |
+| `otel.service.name` | The name of the service. | `MendixApp` |
 | `otel.resource.attributes` | Extra resource attributes to include in every span. Example: `attribute1=value1,attribute2=value2` | |
 | `otel.traces.exporter` | Comma-separated list of span exporters. Supported values are: `otlp`, `console`, `logging-otlp`, and `none`. | `otlp` |
 | `otel.logs.exporter` | Comma-separated list of span exporters. Supported values are: `otlp`, `console`, `logging-otlp`, and `none`. | `otlp` |
@@ -98,6 +115,8 @@ You can configure the Java Agent through system properties which can be added to
 | `otel.exporter.otlp.traces.client.certificate` | The path to the file containing trusted certificates to use when verifying a trace client's TLS credentials. The file should contain one or more X.509 certificates in PEM format. | By default no certificate file is used. |
 | `mendix.tracing.max.microflow.depth` | Specifies the maximum nesting level of microflow calls for which the system will generate tracing spans. *Introduced in Mendix 11.2.0*. | 10 |
 | `mendix.tracing.max.loop.iteration` | Defines the maximum number of loop iterations for which individual tracing spans will be generated within a single microflow loop. *Introduced in Mendix 11.2.0*. | 10 |
+
+{{< /expandable-table >}}
 
 ## Enabling Tracing for Deployed Applications
 
@@ -143,9 +162,9 @@ Replace `MyServiceName` with a meaningful identifier for your service, and `coll
 
 ## Sending Traces to Datadog
 
-You can export OpenTelemetry traces to Datadog using one of the following two ways: 
+You can export OpenTelemetry traces to Datadog using one of the following two ways:
 
-* Datadog Distribution of OpenTelemetry (DDOT) 
+* Datadog Distribution of OpenTelemetry (DDOT)
 * OpenTelemetry Collector
 
 ### Datadog Distribution of OpenTelemetry (DDOT)
@@ -156,12 +175,12 @@ For installation instructions, refer to the official [DDOT documentation](https:
 
 ### OpenTelemetry Collector
 
-You can install the OpenTelemetry Collector on various operating systems, including Windows, macOS, and Linux. 
+You can install the OpenTelemetry Collector on various operating systems, including Windows, macOS, and Linux.
 
-To use the OpenTelemetry Collector with Datadog, follow these steps:  
+To use the OpenTelemetry Collector with Datadog, follow these steps:
 
 1. Install the OpenTelemetry Collector by following the official [installation guide](https://opentelemetry.io/docs/collector/installation/).
-2. Install the `otelcol_contrib` package instead of `otelcol` to include Datadog support. 
+2. Install the `otelcol_contrib` package instead of `otelcol` to include Datadog support.
 3. Run the collector with the [appropriate configuration](https://docs.datadoghq.com/opentelemetry/setup/collector_exporter/install/#2---configure-the-datadog-exporter-and-connector) adapted for Datadog.
 
 ## Sending Traces from Mendix on Kubernetes

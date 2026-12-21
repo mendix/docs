@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SA-12 control.
 
+{{< expandable-table >}}
+
 | Control ID | SA-12 |
 | --- | --- |
 | Control category | SA - System and Services Acquisition |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator,  Mendix - Studio Pro/Runtime, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -33,20 +37,20 @@ Organizations use the acquisition/procurement processes to require supply chain 
 
 The following controls are related to this control:
 
-* AT-3
-* CM-8
-* IR-4
+* AT-03
+* CM-08
+* IR-04
 * PE-16
-* PL-8
-* SA-3
-* SA-4
-* SA-8
-* SA-10
+* [PL-08](/private-mendix-platform/nist-controls/pl-08/)
+* [SA-03](/private-mendix-platform/nist-controls/sa-03/)
+* [SA-04](/private-mendix-platform/nist-controls/sa-04/)
+* [SA-08](/private-mendix-platform/nist-controls/sa-08/)
+* [SA-10](/private-mendix-platform/nist-controls/sa-10/)
 * SA-14
 * SA-15
 * SA-18
 * SA-19
-* SC-29
+* [SC-02](/private-mendix-platform/nist-controls/sc-02/)9
 * SC-30
 * SC-38
 
@@ -139,4 +143,4 @@ Mendix is certified with the following security certifications and Attestations.
 
 To know about other components customers are dependent on, and what licenses they make use of, customers can [generate the SBOM of the app](/refguide/sbom-generation/).
 
-The customers can additionally protect their supply chain by [scanning marketplace bundles](/private-mendix-platform/reference-guide/admin/company/#import-content) before importing them from the public Mendix Marketplace.
+The customers can additionally protect their supply chain by [scanning marketplace bundles](/private-mendix-platform/admin-company/marketplace/) before importing them from the public Mendix Marketplace.

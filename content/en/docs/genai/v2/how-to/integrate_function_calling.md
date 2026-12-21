@@ -6,8 +6,6 @@ weight: 40
 description: "Agents Kit 2: Integrate function calling in your Mendix app to enhance functionality."
 aliases:
     - /agents/how-to/howto-functioncalling/
-    - /appstore/modules/genai/using-genai/howto-functioncalling/
-    - /appstore/modules/genai/how-to/howto-functioncalling/
 ---
 
 ## Introduction
@@ -17,21 +15,15 @@ This document explains how to use [function calling](/agents/glossary/#tool-call
 Through this document, you will:
 
 * Understand how to implement function calling within your Mendix application.
-* Learn to integrate GenAI capabilities to address specific business requirements effectively.
+* Learn to integrate GenAI capabilities to address specific business requirements.
 
-### Prerequisites {#prerequisites}
+## Prerequisites {#prerequisites}
 
-Before integrating function calling into your app, make sure you meet the following requirements:
+Before starting this how-to, complete the following:
 
-* Be on Mendix Studio Pro 11.12 or higher
-* Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI Starter App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built.
+* Use Mendix Studio Pro 11.12 or above
+* Use an [Agents Kit starter app](/agents/agents-kit-2/#starter-apps) such as the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
     * If you are not using an Agents Kit starter app, install the [Mendix GenAI Connector](https://marketplace.mendix.com/link/component/239449) and [GenAICommons](https://marketplace.mendix.com/link/component/239448) modules from Mendix Marketplace. The starter apps have these dependencies preinstalled.
-
-* Intermediate knowledge of the Mendix platform: Familiarity with Mendix Studio Pro, microflows, and modules.
-
-* Basic understanding of GenAI concepts: Review the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page for foundational knowledge and familiarize yourself with the [concepts](/agents/get-started/).
-
-* Understanding Function Calling and Prompt Engineering: Learn about [Function Calling](/agents/function-calling/) and [Prompt Engineering](/agents/get-started/#prompt-engineering) to use them within the Mendix ecosystem.
 
 ## Function Calling Use Case {#use-case}
 
@@ -106,7 +98,7 @@ Create a new microflow with the name `GetCurrentUserName_Function`.
     * Location: `https://openholidaysapi.org/PublicHolidays?countryIsoCode=NL&validFrom=2025-01-01&validTo=2025-12-31&languageIsoCode=EN`
     * HTTP method: `GET`
     * Use timeout on request: `Yes`
-    * Timeout (s): You can choose the value, here we set it to `300`
+    * Timeout (s): You can choose the value, here it is set to `300`
     * The rest can be set to default.
 
     Response tab:
@@ -145,7 +137,7 @@ As shown in the image, two key steps must be completed to enable the execution o
 
 ### Optional: Changing the System Prompt {#edit-systemprompt}
 
-Optionally, you can change the [system prompt](/agents/glossary/#system-prompt) to provide the model with additional instructions, such as specifying its the tone.
+Optionally, you can change the [system prompt](/agents/glossary/#system-prompt) to provide the model with additional instructions, such as specifying the tone.
 
 1. Open the copied `ACT_FullScreenChat_Open` microflow from your `MyFirstBot` module.
 2. Locate the **New Chat** action.
@@ -159,7 +151,7 @@ When adding tools to a request, you can optionally set a [User Access Approval](
 
 ## Testing and Troubleshooting {#testing-troubleshooting}
 
-Before testing, ensure that you have completed the connector's configuration as described in its documentation. For example, if you are using Mendix Cloud GenAI, follow the intructions in the [Configuration](/agents/agents-kit-2/mx-cloud-genai/mxgenai-connector/#configuration) section of *Mendix Cloud GenAI Connector*.
+Before testing, ensure that you have completed the connector's configuration as described in its documentation. For example, if you are using Mendix Cloud GenAI, follow the instructions in the [Configuration](/agents/agents-kit-2/mx-cloud-genai/mxgenai-connector/#configuration) section of *Mendix Cloud GenAI Connector*.
 
 To test the chatbot, go to the **Home** icon to open the chatbot interface. Start interacting with your chatbot by typing in the chat box. For example, type `Write a message to my colleague Max asking about a meeting to discuss the content for our next GenAI how-to.` or `How many bank holidays do I have in December?`.
 

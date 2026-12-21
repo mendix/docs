@@ -23,10 +23,18 @@ The Private Mendix Platform Group API version 1 allows you to manage user groups
 * Update group member roles.
 * Add or remove members from a group.
 
+## Supported Private Mendix Platform Version
+
+This API is available in Private Mendix Platform 1.5 and newer.
+
 {{% alert color="info" %}}
 For information about Group API version 2, see [Group API - Version 2](/apidocs-mxsdk/apidocs/private-platform-group-api-v2/).
 {{% /alert %}}
 
 ## API Reference
+
+{{% alert color="info" %}}
+The server URL shown in the API reference below is a placeholder. You must replace it with the URL of your own Private Mendix Platform instance.
+{{% /alert %}}
 
 {{< swaggerui src="/openapi-spec/openapi-group-v1.yaml"  >}}

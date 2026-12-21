@@ -38,6 +38,8 @@ It is not possible to dynamically adjust the amount of **Heap** and **Non-Heap**
 
 Starting with Operator version 2.26, the default memory settings use the following rules:
 
+{{< expandable-table >}}
+
 | Container memory limit | JVM non-heap size |
 | --- | --- |
 | Less than 2 GB | Half of the limit (but at least 300 MB) |
@@ -46,6 +48,8 @@ Starting with Operator version 2.26, the default memory settings use the followi
 | Between 8 and 16 GB | 2 GB |
 | Between 16 and 32 GB | 3 GB |
 | 32 GB or more | 4 GB |
+
+{{< /expandable-table >}}
 
 All other memory is allocated to the heap.
 
@@ -63,7 +67,7 @@ For examples how to read JVM memory usage graphs, see [Java Memory Usage](/refgu
 
 ### Adjusting Memory in Mendix on Kubernetes
 
-In a [Standalone environment](/developerportal/deploy/private-cloud-operator/#edit-cr), the JVM heap size can be adjusted in the `jvmMemorySettings` section of the `MendixApp` CR.
+The JVM heap size can be adjusted in the `jvmMemorySettings` section of the [`MendixApp` CR](/developerportal/deploy/private-cloud-operator/#edit-cr).
 
 For example:
 

@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the MA-04 (03) control.
 
+{{< expandable-table >}}
+
 | Control ID | MA-04 (03) |
 | --- | --- |
 | Control category | MA - Maintenance |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -29,10 +33,10 @@ Comparable security capability on information systems, diagnostic tools, and equ
 
 The following controls are related to this control:
 
-* MA-3
+* MA-03
 * SA-12
-* SI-3
-* SI-7.
+* SI-03
+* SI-07
 
 ## Responsibility
 

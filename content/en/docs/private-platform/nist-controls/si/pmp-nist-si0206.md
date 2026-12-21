@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SI-02 (06) control.
 
+{{< expandable-table >}}
+
 | Control ID | SI-02 (06) |
 | --- | --- |
 | Control category | SI - System and Information Integrity |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -61,7 +65,7 @@ The customer is responsible for:
 
 ## Proof and Remarks
 
-For information about upgrading Private Mendix Platform, see [Upgrading the Private Mendix Platform](/private-mendix-platform/quickstart/#upgrade).
+For information about upgrading Private Mendix Platform, see [Upgrading the Private Mendix Platform](/private-mendix-platform/upgrade/).
 
 Helm is the package manager for Kubernetes which handles the deployment and management of applications within the environment. Whenever the Private Mendix Platform instance is upgraded, the old version is automatically removed by Helm, and there is no coexistence of new and old versions.
 

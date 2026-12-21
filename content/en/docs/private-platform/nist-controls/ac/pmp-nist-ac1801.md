@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-18 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-18 (01) |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -24,8 +28,8 @@ The information system protects wireless access to the system using authenticati
 
 The following controls are related to this control:
 
-* SC-8
-* SC-13
+* [SC-08](/private-mendix-platform/nist-controls/sc-08/)
+* [SC-13](/private-mendix-platform/nist-controls/sc-13/)
 
 ## Responsibility
 

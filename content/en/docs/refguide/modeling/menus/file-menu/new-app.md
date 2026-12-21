@@ -20,8 +20,11 @@ To create a new app, follow these steps:
     1. Open the **File** menu in the top bar > **New App**.
     2. Click **Create New App** on the Studio Pro landing page.
 
-2. In the **My Apps** tab, select a starting point (an app template).
-3. Click **Use this app**.
+2. In the **Create New App** dialog box, select a starting point:
+    * **Create a new app in the Mendix Portal**
+    * **Create a new app using a blank template**
+    * **Create a new app using Maia**
+3. Click **Finish**.
 4. In the **App Settings** dialog box, select the settings for your app and click **Create app**. For more information on app settings, see the [App Settings](#app-settings) section. 
 
 The new app is created and opened. 
@@ -38,7 +41,7 @@ The name of your new app. This name is used as the name of the app directory and
 
 ### Enable Online Services
 
-The Mendix Platform offers online services such as [version control](/refguide/version-control/) and [cloud deployment](/deployment/). When enabled, this creates an app in [Apps](https://sprintr.home.mendix.com/) in the Mendix Portal and a corresponding version control repository.
+The Mendix Platform offers online services such as [version control](/refguide/version-control/) and [cloud deployment](/deployment/). When enabled, this creates an app in [Projects](https://projects.home.mendix.com/) in the Mendix Portal and a corresponding version control repository.
 
 If you choose *No*, you create an app that is only stored on your local disk. You can still upload this local app to a version control server later.
 
@@ -50,7 +53,7 @@ The default language is the language of the user interface of your app. Choose t
 
 Specify the directory in which the files for your app are stored.
 
-If you enable online services for the new app, the suffix *-main* is added to the directory name automatically. This indicates that the directory contains the main branch line of your app. While working on your app, you can create new branches and download them to other directories. For more information on branch line management, see [Branch Line Manager](/refguide/branch-line-manager-dialog/).
+If you enable online services for the new app, the suffix *-main* is added to the directory name automatically. This indicates that the directory contains the main branch line of your app. While working on your app, you can create new branches and download them to other directories. For more information on branch line management, see [Branches Pane](/refguide/branches-pane/).
 
 You can change the default directory in which new apps are stored in the [Preferences](/refguide/preferences-dialog/#default-directory) dialog box.
 

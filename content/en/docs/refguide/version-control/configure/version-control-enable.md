@@ -18,7 +18,7 @@ To start a new app with version control, do the following:
 1. Open Studio Pro.
 2. In the **Select App** dialog box, click **Create New App**. 
 3. Select the starting point – an app template.
-4. In the **App Settings** dialog box, make sure that **Enable online services** is set to **Yes**. This option creates a remote (Team Server) repository and an app in [Apps](https://sprintr.home.mendix.com/) of the Mendix Portal.
+4. In the **App Settings** dialog box, make sure that **Enable online services** is set to **Yes**. This option creates a remote (Team Server) repository and an app in [Projects](https://projects.home.mendix.com/) of the Mendix Portal.
 5. Optionally, change the default **App directory** set by Studio Pro.
 6. Click **Create app**.
 
@@ -28,7 +28,7 @@ The app is created on the Team Server, and a working copy is created in the **Ap
 
 ## Joining an App
 
-If there is already a Team Server-enabled app, you can be invited to join it (see [Team](/developerportal/general/team/)).
+If there is already a Team Server-enabled app, you can be invited to join it (see [Access Management](/developerportal/access-management/)).
 
 Once you are a team member, provided that you have been given a role with sufficient rights, you can work on the app by doing the following:
 

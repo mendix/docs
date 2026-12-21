@@ -12,6 +12,34 @@ To see the current status of the Mendix Pipelines, see [Mendix Status](https://s
 
 ## 2026
 
+### Dec 17, 2026
+
+#### New Features
+
+* You can now rename steps in a Mendix Pipeline. Give each step a name that describes its purpose, especially when a Mendix Pipeline contains multiple instances of the same step. For more information, refer to [Renaming a Mendix Pipeline Step](/developerportal/deploy/mendix-pipelines/#renaming-a-mendix-pipeline-step).
+
+### Nov 19, 2026
+
+#### New Features
+
+* We have added support for duplicate steps in Mendix Pipelines. You can now add multiple instances of the same step, such as **Deploy**, **POST Request**, or **GET Request**, to a single pipeline. For more information, refer to [Mendix Pipeline Steps](/developerportal/deploy/mendix-pipelines/#pipeline-steps).
+
+### Oct 29, 2026
+
+#### New Features
+
+* POST and GET request steps now support [variable concatenation](/developerportal/deploy/configuring-post-get-request-steps/#variable-concatenation), allowing you to combine static text with one or more pipeline variables using the `{{variableName}}` syntax.
+
+#### Improvements
+
+* In POST and GET request steps, the **Request URL** field replaces **Base URL path** and **Additional URL path**.
+
+### Aug 06, 2026
+
+#### New Features
+
+* The variable selector now provides suggestions for Mendix-provided variables within the pipeline designer. Users can reference these variables directly in their pipelines instead of hardcoding their values. For more information, refer to the [Variable Selector](/developerportal/deploy/configuring-post-get-request-steps/#variable-selector) section of *Configuring POST and GET Request Steps*.
+  
 ### May 28, 2026
 
 #### New Features

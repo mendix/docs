@@ -71,6 +71,10 @@ Bitrise supports automatic provisioning via a constant connection with the App S
 
 If you prefer to manually set up provisioning, follow [this guide from Bitrise](https://devcenter.bitrise.io/en/code-signing/ios-code-signing/managing-ios-code-signing-files---manual-provisioning.html) instead.
 
+{{% alert color="info" %}}
+If it is your first time signing iOS certificates and provisioning profiles, please familiarize yourself with Bitrise's [Exporting iOS code signing files without codesigndoc](https://docs.bitrise.io/en/bitrise-ci/code-signing/ios-code-signing/exporting-ios-code-signing-files-without-codesigndoc). It explains multiple ways to accomplish these tasks based on your specific use-case.
+{{% /alert %}}
+
 ### Fixing Development Team Errors
 
 If you see the following error, then you need to specify your development team in the Xcode Archive step: 
@@ -182,7 +186,7 @@ Now, every time some runs **Build Native App** to update the application bundle,
 ## Additional Considerations
 
 {{% alert color="info" %}}
-When using pipelines, avoid manual commits to the repository that holds your native template. These can interfere with the build pipeline and cause errors in builds. Instead, use the configuration options provided by Build Native App and add dependencies by [declaring them in JavaScript Actions](/howto/extensibility/create-native-javascript-action/#declaring-native-dependencies) or pluggable widgets.
+When using pipelines, avoid manual commits to the repository that holds your native template. These can interfere with the build pipeline and cause errors in builds. Instead, use the configuration options provided by Build Native App, and declare dependencies by [adding them in JavaScript actions and pluggable widgets](/apidocs-mxsdk/apidocs/pluggable-widgets-native-dependencies/).
 {{% /alert %}}
 
 Our MVP Marcel Groeneweg has written a [Medium post](https://marcel-groeneweg.medium.com/mendix-native-builds-with-bitrise-6ce56f0bb8fc) about optimizing Mendix native mobile builds with Bitrise. Mendix cannot take responsibility for third-party recommendations.

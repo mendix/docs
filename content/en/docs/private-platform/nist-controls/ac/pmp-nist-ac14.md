@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-14 control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-14 |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Studio Pro/Runtime, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -33,8 +37,8 @@ This control does not apply to situations where identification and authenticatio
 
 The following controls are related to this control:
 
-* CP-2
-* IA-2
+* [CP-02](/private-mendix-platform/nist-controls/cp-02/)
+* IA-02
 
 ## Responsibility
 

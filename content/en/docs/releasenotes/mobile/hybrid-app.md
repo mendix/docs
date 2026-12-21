@@ -8,7 +8,7 @@ description: "Mendix Hybrid App Base and Hybrid App Template release notes."
 
 If you are building your hybrid mobile app using the regular PhoneGap Build approach from within the Mendix Developer Portal, you do not need to worry about these numbers. Downloading and building a new package will set you up with the latest version.
 
-If you are using the advanced flow, you can get the latest version of the Hybrid App Base by running `npm update` from your hybrid app directory. To upgrade to the latest version of the Hybrid App Template, either pull in the latest changes from GitHub, or download a new copy from [Mendix Developer Portal](https://sprintr.home.mendix.com/index.html) > **DEPLOY**.
+If you are using the advanced flow, you can get the latest version of the Hybrid App Base by running `npm update` from your hybrid app directory. To upgrade to the latest version of the Hybrid App Template, either pull in the latest changes from GitHub, or download a new copy from [Projects](https://projects.home.mendix.com/index.html) > **DEPLOY**.
 
 For more information on hybrid mobile app development in Mendix, see the [Hybrid Mobile](/refguide9/hybrid-mobile/) section of the *Studio Pro 9 Guide*.
 
@@ -115,7 +115,7 @@ With this release we updated all PhoneGap dependencies to the latest supported v
 **Release date: August 15, 2019**
 
 * We fixed an issue where Android devices with older WebView versions might get stack in a loading loop.
-* We fixed an unhandled exception with Secure Storage when using a PIN view. Users on devices with no OS-level security features enabled — like pin, password, biometrics — will now be prompted to enable any of them before proceeding to set their app's PIN.
+* We fixed an unhandled exception with Secure Storage when using a PIN view. Users on devices with no OS-level security features enabled—like pin, password, biometrics—will now be prompted to enable any of them before proceeding to set their app's PIN.
 
 ### Hybrid App Base 4.1.3 / Hybrid App Template 4.1.3
 
@@ -147,12 +147,16 @@ You now have more control over the target architecture for your Android apps. Th
 
 To enable more control over the target architecture, use the following variants:
 
+{{< expandable-table >}}
+
 | npm Command             |           Description                        |
 | --- | --- |
 |`$ npm run package:x86`    |           Prepares `build` directory for x86.|
 |`$ npm run package:x86_64` |           Prepares `build` directory for x86_64.|
 |`$ npm run package:arm`    |           Prepares `build` directory for arm.|
 |`$ npm run package:arm64`  |           Prepares `build` directory for arm64.|
+
+{{< /expandable-table >}}
 
 ### Hybrid App Base 4.0.5
 
@@ -233,13 +237,19 @@ The goal of this release is to upgrade all major dependencies to their latest ve
 
 ##### Framework
 
+{{< expandable-table >}}
+
 | Name            | Old Version | New Version |
 | --------------- | ----------- | ----------- |
 | PhoneGap CLI    | 7.1.0       | 8.1.1       |
 | Cordova Android | 6.3.0       | 7.1.2       |
 | Cordova iOS     | 4.5.4       | 4.5.5       |
 
+{{< /expandable-table >}}
+
 ##### Plugins
+
+{{< expandable-table >}}
 
 | Name                                                        | Old Version          | New Version          | Comments                                                     |
 | ----------------------------------------------------------- | -------------------- | -------------------- | ------------------------------------------------------------ |
@@ -282,6 +292,8 @@ The goal of this release is to upgrade all major dependencies to their latest ve
 | `@mendix/cordova-sqlite-storage`                            | No version specified | 2.0.4-mx.1.1.0       | Renamed from `cordova-sqlite-storage-pgb`                    |
 | `@mendix/phonegap-plugin-push`                              | 1.5.3                | 1.11.1-mx.1.0.0      | Renamed from `phonegap-plugin-push`                          |
 | `@mendix/uk.co.workingedge.phonegap.plugin.launchnavigator` | 2.9.11               | 4.2.2-mx.1.0.0       | Renamed from `uk.co.workingedge.phonegap.plugin.launchnavigator` |
+
+{{< /expandable-table >}}
 
 We have tested extensively against real-life projects and commonly used widgets from the [Mendix Marketplace](https://marketplace.mendix.com/).
 
@@ -338,7 +350,7 @@ Unfortunately, Crosswalk is not compatible with SDK versions 24 and above. There
 
 {{% alert color="info" %}}
 
-For this update, Mendix recommends downloading a fresh hybrid app package from the Mendix Developer Portal via [Developer Portal](https://sprintr.home.mendix.com/index.html) > **DEPLOY** > **Mobile App**.
+For this update, Mendix recommends downloading a fresh hybrid app package from [Projects](https://projects.home.mendix.com/index.html) > **DEPLOY** > **Mobile App**.
 
 {{% /alert %}}
 
@@ -391,7 +403,7 @@ This patch fixes an issue with an upstream dependency (`com.android.support:supp
 
 {{% alert color="info" %}}
 
-This is a major release, because it is not fully compatible with older versions of hybrid-app-template. For this update, Mendix recommends downloading a fresh hybrid app package from the Mendix Developer Portal via [Developer Portal](https://sprintr.home.mendix.com/index.html) > **DEPLOY** > **Mobile App**. We extended the **Mobile Apps** wizard with fields for the theming options described below. In addition, you can configure splash screens/icons by uploading a single base image.
+This is a major release, because it is not fully compatible with older versions of hybrid-app-template. For this update, Mendix recommends downloading a fresh hybrid app package from [Projects](https://projects.home.mendix.com/index.html) > **DEPLOY** > **Mobile App**. We extended the **Mobile Apps** wizard with fields for the theming options described below. In addition, you can configure splash screens/icons by uploading a single base image.
 
 {{% /alert %}}
 
@@ -407,7 +419,7 @@ This is a major release, because it is not fully compatible with older versions 
 
 {{% alert color="info" %}}
 
-For this update, Mendix recommends downloading a fresh hybrid app package from the Mendix Developer Portal ([Developer Portal](https://sprintr.home.mendix.com/index.html) > **DEPLOY** > **Mobile App**).
+For this update, Mendix recommends downloading a fresh hybrid app package from [Projects](https://projects.home.mendix.com/index.html) > **DEPLOY** > **Mobile App**).
 
 {{% /alert %}}
 

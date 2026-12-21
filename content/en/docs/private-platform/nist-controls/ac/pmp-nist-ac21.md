@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-21 control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-21 |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -29,7 +33,7 @@ This control applies to information that may be restricted in some manner (for e
 
 The following controls are related to this control:
 
-* AC-3
+* [AC-03](/private-mendix-platform/nist-controls/ac-03/)
 
 ## Responsibility
 
@@ -55,7 +59,7 @@ Customers should require app implementers and operators to make the data categor
 
 For more information, see the following documents:
 
-* Private Mendix Platform user identity and access integration (SAML/OIDC): [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/reference-guide/admin/system/#identity--access)
+* Private Mendix Platform user identity and access integration (SAML/OIDC): [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/integrations/#identity)
 * Mendix application security – user roles and module roles: [App Security](/refguide/app-security/)
 * Mendix entity data access rules (row-level and attribute-based security): [Mendix Entity Data Access](/refguide/security-overview/#entity-access)
 

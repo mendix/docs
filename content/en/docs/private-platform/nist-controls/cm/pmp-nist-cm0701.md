@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the CM-07 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | CM-07 (01) |
 | --- | --- |
 | Control category | CM - Configuration Management |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -29,9 +33,9 @@ The organization can either make a determination of the relative security of the
 
 The following controls are related to this control:
 
-* AC-18
-* CM-7
-* IA-2
+* [AC-18](/private-mendix-platform/nist-controls/ac-18/)
+* [CM-07](/private-mendix-platform/nist-controls/cm-07/)
+* IA-02
 
 ## Responsibility
 

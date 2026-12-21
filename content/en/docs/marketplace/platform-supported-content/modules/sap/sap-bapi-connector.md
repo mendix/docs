@@ -48,7 +48,7 @@ Depending on whether you plan to use the SAP Cloud Connector, you also need the 
 
 If you are using the SAP Cloud Connector to facilitate connection to the SAP backend system, you must install the *bapi-service* microservice component. The component minimizes the network complexity and helps make your application is compliant with the recommended SAP security standards.
 
-You can download the *bapi-service* component from the [Mendix Content Delivery Network](https://cdn.mendix.com/mcdep/bapi-service/bapi-service-1.0.5.zip) and use the extracted manifest file to deploy the *bapi-service.war* file to SAP BTP. To use the component, you must also define an RFC-type destination in SAP BTP.
+You can download the *bapi-service* component from the [Mendix Content Delivery Network](https://cdn.mendix.com/mcdep/bapi-service/bapi-service-1.0.6.zip) and use the extracted manifest file to deploy the *bapi-service.war* file to SAP BTP. To use the component, you must also define an RFC-type destination in SAP BTP.
 
 ### Required Only When Not Using the SAP Cloud Connector
 
@@ -108,10 +108,14 @@ To use the BAPI Connector, you have to first set up your environment and configu
 
 3. Download the following files from [SAP Support](https://support.sap.com/en/product/connectors/jco.html):
 
+    {{< expandable-table >}}
+
     | Deployment environment type | Required files |
     | --- | --- |
     | **Microsoft Windows** | sapjco3.dll, sapjco3.jar |
     | **Linux/Unix** | libsapjco3.so, sapjco3.jar |
+
+    {{< /expandable-table >}}
 
     You need the latest stable versions for your operating system. For more details on SAP JCo releases, please refer to official [SAP JCo release and support strategy](https://launchpad.support.sap.com/#/notes/2786882).
 
@@ -145,6 +149,8 @@ Please refer to [JCo Property Settings](https://help.sap.com/viewer/a33d7bdbf6b8
 
 The following JCo Properties map directly to these constants in the module:
 
+{{< expandable-table >}}
+
 | Constant Name | JCO Property  |
 | ------------- | ------------- |
 | Language   | jco.client.lang   |
@@ -155,18 +161,22 @@ The following JCo Properties map directly to these constants in the module:
 | SystemNumber  | jco.client.sysnr  |
 | RouterAddress | jco.client.saprouter |
 
+{{< /expandable-table >}}
+
 ##### Additional JCoProperties{#jco-properties}
 
 If you need to set additional JCoProperties for which a constant is not available, you can create a list of objects of the `Property` entity (see the domain model section, below) and use the [GetJCoDestination](#get-jco-destination) action. You need to set the following attributes in the `Property` object:
 
-* Name – the JCoProperty key — for example to set maximum pool size, Name would be `jco.pool.maxpoolsize`
-* Value – the value to be assigned to this property
+* **Name** – The JCoProperty key—for example to set maximum pool size, Name would be `jco.pool.maxpoolsize`.
+* **Value** – The value to be assigned to this property.
 
 #### Connecting Using an SNC Connection
 
 Alternatively, you can configure **GetJCoDestination** to use an SNC connection by setting up the properties listed below (using the method described in [Additional JCoProperties](#jco-properties), above), and then passing the list of properties using the [GetJCoDestination](#get-jco-destination) action.
 
 The values for the properties can be found in the **Connection Properties** of the SAP server you want to connect to. You can see these in the SAP GUI. The options from the **Expert Settings** can be found in the **Advanced** tab as a string which will resemble a list of HTTP parameters: `conn=/R/DA1/G/PUBLIC&sncname=p:CN=xxxx.xxxxxxx.com,C=US,0=xxxxxxx,OU=xxxxxxx&sncon=true&sncqop=9&cpg=9999&dcpg=9999&clnt=999&lang=EN&systemName=DA1`.
+
+{{< expandable-table >}}
 
 | Property | Value | Source |
 | --- | --- | --- |
@@ -177,6 +187,8 @@ The values for the properties can be found in the **Connection Properties** of t
 | jco.client.snc_lib | The path and file name for the SAP Cryptography library | Usually `C:\Program Files\SAP\FrontEnd\SecureLogin\lib\` |
 | jco.client.mshost | Message Server | System Tab |
 | jco.client.r3name | System | System Tab  |
+
+{{< /expandable-table >}}
 
 ## Configuring XSUAA Security When Using the SAP Cloud Connector
 
@@ -348,6 +360,8 @@ This microflow action is used to call a BAPI function.
 
 {{< figure src="/attachments/appstore/platform-supported-content/modules/sap-bapi-connector/call-bapi-properties-2.png" alt="The CallBAPI action" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Parameters  | Description   |
 | --- | --- |
 | Destination  | `JCoDestination` object. |
@@ -355,17 +369,23 @@ This microflow action is used to call a BAPI function.
 | Response type | Type of the `BAPIResponseObject` having export parameters set.<br>The entity type is defined in your BAPI module domain model. |
 | Commit transaction  | Setting this `true` will call `BAPI_COMMIT_TRANSACTION` to commit changes. Not required for Get calls. |
 
+{{< /expandable-table >}}
+
 ### CallBAPISequence
 
 Use this microflow action when you want to call more than one BAPI in a given order. This microflow action is only required when you want to call more than one BAPI in a single [JCoContext](https://javadoc.io/doc/com.sap.cloud/neo-java-web-api/2.35.9/com/sap/conn/jco/JCoContext.html). After the calls have been made, this executes an additional call to `BAPI_COMMIT_TRANSACTION` to commit all the changes made in this JCOContext.
 
 {{< figure src="/attachments/appstore/platform-supported-content/modules/sap-bapi-connector/execute-bapi-sequence.png" alt="The CallBAPISequence action" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Parameters | Description |
 | --- | --- |
-| Destination | `JCoDestination` object.  |
-| List of BAPI requests | A list of `BAPIRequest` objects.   |
+| Destination | `JCoDestination` object. |
+| List of BAPI requests | A list of `BAPIRequest` objects. |
 | Output | A Boolean indicating the success or failure of the BAPI call sequence. If you use the return value, the result will be returned as `Variable name`. |
+
+{{< /expandable-table >}}
 
 ### GetBAPIResponse
 
@@ -373,11 +393,15 @@ This microflow action is used together with `CallBAPISequence`. It returns the r
 
 {{< figure src="/attachments/appstore/platform-supported-content/modules/sap-bapi-connector/get-bapi-response.png" alt="The GetBAPIResponse action" class="no-border" >}}
 
-| Parameters | Description
+{{< expandable-table >}}
+
+| Parameters | Description |
 | --- | --- |
-| BAPI request | One `BAPIRequest` object specialization which was supplied to the `CallBAPISequence` action.   |
+| BAPI request | One `BAPIRequest` object specialization which was supplied to the `CallBAPISequence` action. |
 | Return entity type | The `BAPIResponse` specialization entity associated with the `BAPIRequest` entity given in request. <br>This entity will be defined in your BAPI module domain model. |
 | Output | An object of the entity type mentioned in **Return entity type** |
+
+{{< /expandable-table >}}
 
 ### TestDestinationConnection {#test-connection}
 

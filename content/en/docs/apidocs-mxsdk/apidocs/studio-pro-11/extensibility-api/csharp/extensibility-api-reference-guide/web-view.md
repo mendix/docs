@@ -7,6 +7,10 @@ weight: 12
 
 ## Introduction
 
+{{% alert color="warning" %}}
+C# Extensibility is no longer being actively developed and will receive only critical fixes going forward. For new, modern extensions, use the TypeScript [Web Extensibility APIs](/apidocs-mxsdk/apidocs/web-extensibility-api-11/) instead.
+{{% /alert %}}
+
 Wherever the Studio Pro Extensibility API allows you to add custom UI, you can implement it using web technologies.
 
 Studio Pro includes a built-in web view for displaying your web-based UI. It also provides a built-in web server that can be used to serve both the web UI and the data it requires.
@@ -21,12 +25,16 @@ Typically, the Extensibility API requires you to return a view model for your UI
 
 The table below lists the APIs that support custom UI and the corresponding view model base class:
 
+{{< expandable-table >}}
+
 | UI element                     | API for adding UI                        | Base class for view model      |
 |--------------------------------|------------------------------------------|--------------------------------|
 | Tab (in working area)          | `IDockingWindowManager.OpenTab(...)`     | `WebViewTabViewModel`          |
 | Document tab (in working area) | `AppExplorerExtension.EditDocument(...)` | `WebViewDocumentTabViewModel`  |
 | Dockable pane                  | `DockablePaneExtension.Open(...)`        | `WebViewDockablePaneViewModel` |
 | Modal dialog                   | `IDialogService.ShowDialog(...)`         | `WebViewModalDialogViewModel`  |
+
+{{< /expandable-table >}}
 
 The view model base classes are `abstract`, so you are required to create your own view model class that derives from the base class.
 

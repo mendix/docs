@@ -65,9 +65,9 @@ This defines a property's type. A `type` must be one of the following:
 
 ### XML Elements
 
-`<caption>` (required) — This defines the property name visible for the user (not the end-user) while configuring the widget in Studio Pro.
+`<caption>` (required) – This defines the property name visible for the user (not the end-user) while configuring the widget in Studio Pro.
 
-`<description>` (required) — This is a description which explains a property's purpose.
+`<description>` (required) – This is a description which explains a property's purpose.
 
 ## Static Types
 
@@ -79,6 +79,8 @@ The string property type is represented as a simple text input in Studio Pro. It
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                                                           |
 |----------------|----------|----------------|-----------------------------------------------------------------------|
 | `type`         | Yes      | String         | Must be `string`                                                      |
@@ -86,6 +88,8 @@ The string property type is represented as a simple text input in Studio Pro. It
 | `defaultValue` | No       | String         | Default value for the property                                        |
 | `multiline`    | No       | Boolean        | `true` to enable multiline input, `false` otherwise          |
 | `required`     | No       | Boolean        | Whether the property must be specified by the user, `true` by default |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -121,11 +125,15 @@ Properties of type Boolean are represented as a toggle in Studio Pro. They are p
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute | Required | Attribute Type | Description |
 | - | - | - | - |
 | `type` | Yes | String | Must be `boolean` |
 | `key` | Yes | String | See [key](#key) |
 | `defaultValue` | Yes | Boolean | Default value for the property, `true` or `false` |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -148,11 +156,15 @@ Integer is represented as a number input in Studio Pro. It is passed as a `numbe
 
 #### XML Attributes 
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                    |
 |----------------|----------|----------------|--------------------------------|
 | `type`         | Yes      | String         | Must be `integer`              |
 | `key`          | Yes      | String         | See [key](#key)                |
 | `defaultValue` | Yes      | Integer        | Default value for the property |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -175,11 +187,15 @@ Properties of type decimal are represented as a number input in Studio Pro. They
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                    |
 |----------------|----------|----------------|--------------------------------|
 | `type`         | Yes      | String         | Must be `decimal`              |
 | `key`          | Yes      | String         | See [key](#key)                |
 | `defaultValue` | Yes      | Integer        | Default value for the property |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -202,15 +218,19 @@ The enumeration property type allows a user to select one out of multiple option
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                    |
 |----------------|----------|----------------|--------------------------------|
 | `type`         | Yes      | String         | Must be `enumeration`          |
 | `key`          | Yes      | String         | See [key](#key)                |
 | `defaultValue` | Yes      | Integer        | Default value for the property |
 
+{{< /expandable-table >}}
+
 #### XML Elements
 
-`<enumerationValues>` (required) — One `<enumerationValues>` element must be declared with multiple `<enumerationValue>` elements inside in order to define possible enumeration values. A `key` attribute is required for every enumeration value as well as a caption. Enter enumeration values like this:
+`<enumerationValues>` (required) – One `<enumerationValues>` element must be declared with multiple `<enumerationValue>` elements inside in order to define possible enumeration values. A `key` attribute is required for every enumeration value as well as a caption. Enter enumeration values like this:
 
 ```xml
 <enumerationValue key="myEnumOption">My enum option caption</enumerationValue>
@@ -246,11 +266,15 @@ Properties of type icon allows a user to configure an icon similar to one used b
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute  | Required | Attribute Type | Description                                                           |
 |------------|----------|----------------|-----------------------------------------------------------------------|
 | `type`     | Yes      | String         | Must be `icon`                                                        |
 | `key`      | Yes      | String         | See [key](#key)                                                       |
 | `required` | No       | Boolean        | Whether the property must be specified by the user, `true` by default |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -275,12 +299,16 @@ The user can use the optional attribute [`allowUpload`](#allow-upload) with defa
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                                                           |
 |---------------|----------|----------------|-----------------------------------------------------------------------|
 | `type`         | Yes      | String         | Must be `image`                                                       |
 | `key`          | Yes      | String         | See [key](#key)                                                       |
 | `required`     | No       | Boolean        | Whether the property must be specified by the user, `true` by default |
 | `allowUpload` | No       | Boolean        | See [allowUpload](#allow-upload)                                      |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -307,12 +335,16 @@ Some widgets are not yet supported inside pluggable widgets. Placing unsupported
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute    | Required | Attribute Type | Description                                                                                    |
 |--------------|----------|----------------|------------------------------------------------------------------------------------------------|
 | `type`       | Yes      | String         | Must be `widgets`                                                                              |
 | `key`        | Yes      | String         | See [key](#key)                                                                                |
 | `dataSource` | No       | Property Path  | Specifies the path to a [`datasource`](#datasource) property linked to this `widgets` property |
 | `required`   | No       | Boolean        | Whether a user must provide at least one widget, `true` by default                             |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -356,6 +388,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type      | Description                                                                                     |
 |----------------|----------|---------------------|-------------------------------------------------------------------------------------------------|
 | `type`         | Yes      | String              | Must be `expression`                                                                            |
@@ -364,20 +398,28 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 | `required`     | No       | Boolean             | Whether the property must be specified by the user, `true` by default                           |
 | `dataSource`   | No       | Property Path       | Specifies the path to a [`datasource`](#datasource) property linked to this expression property |
 
+{{< /expandable-table >}}
+
 #### XML Elements
 
-`<returnType>` (required) — An expression property must contain a `<returnType>` element in order to define the return type of the expression. The Mendix Platform will ensure the that configured expression returns the correct data type.
+`<returnType>` (required) – An expression property must contain a `<returnType>` element in order to define the return type of the expression. The Mendix Platform will ensure the that configured expression returns the correct data type.
 
 The return type of the expression must be defined using either the `type` or the `assignableTo` attribute. It is not allowed to specify both.
+
+{{< expandable-table >}}
 
 | Attribute      | Required | Attribute Type | Description                                                                                                      |
 |----------------|----------|----------------|------------------------------------------------------------------------------------------------------------------|
 | `type`         | No       | String         | A fixed return type, which must be one of the supported fixed return types                                       |
 | `assignableTo` | No       | Property Path  | Specifies the path to an [`attribute`](#attribute) property which will determine the return type when configured |
 
+{{< /expandable-table >}}
+
 ##### Fixed Return Type
 
 You can set a fixed return type for your expression property with one of the supported types from below.
+
+{{< expandable-table >}}
 
 | Supported Return Types | Corresponding Types Client Components Receive                                           |
 |------------------------|-----------------------------------------------------------------------------------------|
@@ -386,6 +428,8 @@ You can set a fixed return type for your expression property with one of the sup
 | `Decimal`              | `DynamicValue<BigJS>`                                                                   |
 | `Integer`              | `DynamicValue<BigJS>`                                                                   |
 | `String`               | `DynamicValue<string>`                                                                  |
+
+{{< /expandable-table >}}
 
 ##### Return Type Assignable to an Attribute
 
@@ -444,6 +488,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute    | Required | Attribute Type | Description                                                                                        |
 |--------------|----------|----------------|----------------------------------------------------------------------------------------------------|
 | `type`       | Yes      | String         | Must be `textTemplate`                                                                             |
@@ -452,9 +498,11 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 | `required`   | No       | Boolean        | Whether the property must be specified by the user, `true` by default                              |
 | `dataSource` | No       | Property Path  | Specifies the path to a [`datasource`](#datasource) property linked to this text template property |
 
+{{< /expandable-table >}}
+
 #### XML Elements
 
-`<translations>` — Allows a user to set a default value for text templates for different languages using `<translation>` elements with a `lang` attribute representing [ISO 639](https://en.wikipedia.org/wiki/ISO_639) code of the language. Available languages are listed in the [Languages Tab](/refguide/languages-tab/) in Studio Pro.
+`<translations>` – Allows a user to set a default value for text templates for different languages using `<translation>` elements with a `lang` attribute representing [ISO 639](https://en.wikipedia.org/wiki/ISO_639) code of the language. Available languages are listed in the [Languages Tab](/refguide/languages-tab/) in Studio Pro.
 
 #### Studio Pro UI
 
@@ -488,6 +536,8 @@ Action properties can be preconfigured using the `defaultValue` and `defaultType
 
 #### XML Attributes {#xml-attributes}
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                                                                                             |
 |----------------|----------|----------------|---------------------------------------------------------------------------------------------------------|
 | `type`         | Yes      | String         | Must be `action`                                                                                        |
@@ -496,15 +546,19 @@ Action properties can be preconfigured using the `defaultValue` and `defaultType
 | `defaultValue` | No       | String         | Default value for the property, the format should be `<ModuleId>.<DocumentId>`                          |
 | `defaultType`  | No       | String         | Default type for the property, supported values are `None`, `OpenPage`, `CallNanoflow`, `CallMicroflow` |
 
+{{< /expandable-table >}}
+
 #### XML Elements {#action-xml-elements}
 
-`<actionVariables>` — Defines variables a widget provides when calling [execute() on an ActionValue](/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis/#execute). The variables are made available in Studio Pro when configuring [Call a Microflow](/refguide/on-click-event/#call-microflow) and [Call a Nanoflow](/refguide/on-click-event/#call-nanoflow) actions. Action variables are automatically mapped to parameters of the same name (`key`) and type.
+`<actionVariables>` – Defines variables a widget provides when calling [execute() on an ActionValue](/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis/#execute). The variables are made available in Studio Pro when configuring [Call a Microflow](/refguide/on-click-event/#call-microflow) and [Call a Nanoflow](/refguide/on-click-event/#call-nanoflow) actions. Action variables are automatically mapped to parameters of the same name (`key`) and type.
 
-`<actionVariable>` (required one or more) — Represents a primitive value provided by the widget as an argument when calling `ActionValue.execute()`. The variable is defined by the following attributes:
+`<actionVariable>` (required one or more) – Represents a primitive value provided by the widget as an argument when calling `ActionValue.execute()`. The variable is defined by the following attributes:
 
-* `key` (required) — The identifier of the variable used in Studio Pro and the Pluggable Widgets API.
-* `type` (required) — The type of the value that the variable represents. Supported types and their corresponding Typescript type are listed in the table below.
-* `caption` (required) — A short description of the variable that is displayed in Studio Pro.
+* `key` (required) – The identifier of the variable used in Studio Pro and the Pluggable Widgets API.
+* `type` (required) – The type of the value that the variable represents. Supported types and their corresponding Typescript type are listed in the table below.
+* `caption` (required) – A short description of the variable that is displayed in Studio Pro.
+
+{{< expandable-table >}}
 
 | Action Variable Type | Client Type  |
 | -------------------- | --------- |
@@ -513,6 +567,8 @@ Action properties can be preconfigured using the `defaultValue` and `defaultType
 | `Decimal`            | `Big`  |
 | `DateTime`           | `Date`    |
 | `Boolean`            | `boolean` |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -555,6 +611,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute    | Required | Attribute Type | Description                                                                                                                      |
 |--------------|----------|----------------|----------------------------------------------------------------------------------------------------------------------------------|
 | `type`       | Yes      | String         | Must be `attribute`                                                                                                              |
@@ -564,11 +622,15 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 | `dataSource` | No       | Property Path  | Specifies the path to a [`datasource`](#datasource) property linked to this attribute property                                   |
 | `setLabel`   | No       | Boolean        | `true` to enable setting [`Label`](#setLabel) value automatically with configured attribute, false `otherwise`                   |
 
+{{< /expandable-table >}}
+
 #### XML Elements
 
-`<attributeTypes>` (required) — This element encapsulates `<attributeType>` elements which declare supported attribute types available while configuring the attribute property in Studio Pro.
+`<attributeTypes>` (required) – This element encapsulates `<attributeType>` elements which declare supported attribute types available while configuring the attribute property in Studio Pro.
 
-`<attributeType>` (required one or more) — this element defines the allowed attribute type in the `name` attribute.
+`<attributeType>` (required one or more) – This element defines the allowed attribute type in the `name` attribute.
+
+{{< expandable-table >}}
 
 | Supported Attribute Types | Corresponding Types Client Components Receive |
 |---------------------------|-----------------------------------------------|
@@ -582,6 +644,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 | `Long`                    | `EditableValue<BigJS>`                        |
 | `String`                  | `EditableValue<string>`                       |
 | `Decimal`                 | `EditableValue<BigJS>`                        |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -617,6 +681,8 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 
 #### XML Attributes {#xml-attributes}
 
+{{< expandable-table >}}
+
 | Attribute           | Required | Attribute Type | Description                                                                                                                      |
 |---------------------|----------|----------------|----------------------------------------------------------------------------------------------------------------------------------|
 | `type`              | Yes      | String         | Must be `association`                                                                                                            |
@@ -627,16 +693,22 @@ When a `dataSource` attribute is specified and configured by the user, it is pas
 | `dataSource`        | No       | Property Path  | Specifies the path to a [`datasource`](#datasource) property linked to this association property                                 |
 | `setLabel`          | No       | Boolean        | `true` to enable setting [`Label`](#setLabel) value automatically with configured entity, false `otherwise`                      |
 
+{{< /expandable-table >}}
+
 #### XML Elements
 
-`<associationTypes>` (required) — This element encapsulates `<associationType>` elements which declare supported association types available while configuring the association property in Studio Pro.
+`<associationTypes>` (required) – This element encapsulates `<associationType>` elements which declare supported association types available while configuring the association property in Studio Pro.
 
-`<associationType>` (required one or more) — this element defines the allowed association type in the `name` attribute.
+`<associationType>` (required one or more) – This element defines the allowed association type in the `name` attribute.
+
+{{< expandable-table >}}
 
 | Supported Attribute Types | Corresponding Types Client Components Receive |
 |---------------------------|-----------------------------------------------|
 | `Reference`               | `ReferenceValue`                              |
 | `ReferenceSet`            | `ReferenceSetValue`                           |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -668,6 +740,8 @@ The object property type allows to create an arbitrary list of properties.
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute  | Required | Attribute Type | Description                                                                          |
 |------------|----------|----------------|--------------------------------------------------------------------------------------|
 | `type`     | Yes      | String         | Must be `object`                                                                     |
@@ -675,9 +749,11 @@ The object property type allows to create an arbitrary list of properties.
 | `isList`   | Yes      | Boolean        | Must be `true`                                                                       |
 | `required` | No       | Boolean        | This decides if the user is required to specify items in the list, `true` by default |
 
+{{< /expandable-table >}}
+
 #### XML Elements
 
-`<properties>` (required) — This encapsulates the list or properties to be configured. For more information on property groups, see the [Property Groups](/apidocs-mxsdk/apidocs/pluggable-widgets/#property-groups) section of *Pluggable Widgets API*. Properties must be grouped by `<propertyGroup>` elements. Nested object properties are not supported.
+`<properties>` (required) – This encapsulates the list or properties to be configured. For more information on property groups, see the [Property Groups](/apidocs-mxsdk/apidocs/pluggable-widgets/#property-groups) section of *Pluggable Widgets API*. Properties must be grouped by `<propertyGroup>` elements. Nested object properties are not supported.
 
 #### Studio Pro UI
 
@@ -714,11 +790,15 @@ The user can use the optional attribute [`allowUpload`](#allow-upload) with defa
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute     | Required | Attribute Type | Description                      |
 |---------------|----------|----------------|----------------------------------|
 | `type`        | Yes      | String         | Must be `file`                   |
 | `key`         | Yes      | String         | See [key](#key)                  |
 | `allowUpload` | No       | Boolean        | See [allowUpload](#allow-upload) |
+
+{{< /expandable-table >}}
 
 #### Studio Pro UI
 
@@ -744,6 +824,8 @@ If no data source has been configured by the user, any properties that are linke
 
 #### XML Attributes
 
+{{< expandable-table >}}
+
 | Attribute      | Required | Attribute Type | Description                                                                                                |
 |----------------|----------|----------------|------------------------------------------------------------------------------------------------------------|
 | `type`         | Yes      | String         | Must be `datasource`                                                                                       |
@@ -753,16 +835,22 @@ If no data source has been configured by the user, any properties that are linke
 | `defaultType`  | No       | String         | Default type for the property, see [Default Data Sources](#data-source-defaults)                           |
 | `defaultValue` | No       | String         | Default value for the property, see [Default Data Sources](#data-source-defaults)                          |
 
+{{< /expandable-table >}}
+
 ##### Data Source Defaults {#data-source-defaults}
 
 You can use the `defaultType` and `defaultValue` attributes to configure default data sources for your widget. Unless overridden in Studio Pro, the widget will attempt to configure the data source according to its defaults. Both attributes need to be set for the defaults to be applied.
 
 The format of `defaultValue` depends on the chosen `defaultType`:
 
+{{< expandable-table >}}
+
 | Data source type         | Format      | Example                                                               | Supported For                      |
 |--------------------------|-------------|-----------------------------------------------------------------------|------------------------------------|
 | `Database` `Association` | Entity Path | `ModuleName.EntityName` or `ModuleName.A/ModuleName.A_B/ModuleName.B` | List data source                   |
 | `Microflow` `Nanoflow`   | Document ID | `ModuleName.DocumentName`                                             | List and object data source |
+
+{{< /expandable-table >}}
 
 #### List Data Source {#list-datasource}
 
@@ -795,10 +883,14 @@ A widget may have, at maximum, **one** object data source property.
 
 The available source types differ from list data sources:
 
+{{< expandable-table >}}
+
 | Platform | Available Source Types                                    |
 |----------|-----------------------------------------------------------|
 | Web      | Context, Microflow, Nanoflow, Listen to widget            |
 | Native   | Context, Microflow, Nanoflow                              |
+
+{{< /expandable-table >}}
 
 ##### Studio Pro UI
 
@@ -819,6 +911,8 @@ Then the Studio Pro UI for the property appears like this:
 
 The [`action`](#action), [`attribute`](#attribute), [`association`](#association), [`expression`](#expression), [`text template`](#texttemplate), [`widgets`](#widgets), and [`selection`](#selection) properties can be linked to a data source using the `dataSource` attribute on those properties. The client type received by the component depends on the data source type:
 
+{{< expandable-table >}}
+
 | Property type  | List data source client type | Object data source client type |
 |:---------------|:-----------------------------|:--------------------------------------|
 | `action`       | [`ListActionValue`](/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis-list-values/#listactionvalue) | [`ActionValue`](/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis/#actionvalue) |
@@ -829,11 +923,15 @@ The [`action`](#action), [`attribute`](#attribute), [`association`](#association
 | `widgets`      | [`ListWidgetValue`](/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis-list-values/#listwidgetvalue) | `ReactNode` |
 | `selection`    | `SelectionSingleValue` or `SelectionMultiValue` | *Not supported* |
 
+{{< /expandable-table >}}
+
 ### Selection {#selection}
 
 The selection property allows a widget to read and set a selection that can be used in actions, expressions, or a `Listen to` data source of a data view.
 
 #### XML Attributes
+
+{{< expandable-table >}}
 
 | Attribute      | Required | Attribute Type      | Description                                                                                                                     |
 |----------------|----------|---------------------|---------------------------------------------------------------------------------------------------------------------------------|
@@ -843,21 +941,27 @@ The selection property allows a widget to read and set a selection that can be u
 | `defaultValue` | No       | String (Expression) | Default value for the property                                                                                                  |
 | `onChange`     | No       | Property Path       | The path to an [`action`](#action) property that will be run by the Mendix Platform when the selection is changed by the widget |
 
+{{< /expandable-table >}}
+
 {{% alert color="warning" %}}
 The `dataSource` attribute must refer to a [list data source](#list-datasource). Linking a selection property to an object data source is not supported.
 {{% /alert %}}
 
 #### XML Elements
 
-`<selectionTypes>` (required) — This element encapsulates `<selectionType>` elements which declare supported selection types available while configuring the selection property in Studio Pro.
+`<selectionTypes>` (required) – This element encapsulates `<selectionType>` elements which declare supported selection types available while configuring the selection property in Studio Pro.
 
-`<selectionType>` (required one or more) — This element defines the selection type in the `name` attribute.
+`<selectionType>` (required one or more) – This element defines the selection type in the `name` attribute.
+
+{{< expandable-table >}}
 
 | Supported Selection Types | Corresponding Types Client Components Receive |
 |---------------------------|-----------------------------------------------|
 | `None`                    | `undefined`                                   |
 | `Single`                  | `SelectionSingleValue`                        |
 | `Multi`                   | `SelectionMultiValue`                         |
+
+{{< /expandable-table >}}
 
 For more information, see the [SelectionValue](/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis/#selection-value) section of *Client APIs Available to Pluggable Widgets*.
 
@@ -893,11 +997,39 @@ System properties is a way for a pluggable widget to adopt extended widget funct
 
 ### Label {#label}
 
-Label property allows a pluggable widget to have labeling functionality similar to a [core input widget](/refguide/text-box/#label). This allows a user to set a label, a label position, and a label width. If a widget has a label configured, its client component will automatically be wrapped into a correct markup.
+Label property allows a pluggable widget to have labeling functionality similar to a [core input widget](/refguide/text-box/#label). This allows a user to set a label, a label orientation, and a label width. If a widget has a label configured, its client component will automatically be wrapped into a correct markup.
 
 ```xml
 <systemProperty key="Label"/>
 ```
+
+{{% alert color="info" %}}
+Overriding the label orientation and width was introduced in Mendix [11.18](/releasenotes/studio-pro/11.18/).
+{{% /alert %}}
+
+In Studio Pro, the **Label orientation** property of the widget controls how the label is placed. For the first two values, Studio Pro adds the resulting orientation in parentheses, for example **Based on data view (Horizontal)** or **Not enclosed by a data view (Vertical)**.
+
+| Value | Description |
+| --- | --- |
+| Based on data view | The label follows the [form orientation](/refguide/data-view/#orientation) of the data view around the widget. It is placed next to the widget when a horizontal data view surrounds the widget: and is placed above the widget in all other cases. *(Default value for widgets inside a data view)* |
+| Not enclosed by a data view | The label is placed above the widget. *(Default value for widgets outside a data view)* |
+| Inherited from snippet call | The label follows the data view around the snippet call, and is placed above the widget when the snippet call is not enclosed by a data view. *(Default value for widgets outside a data view inside a snippet)* |
+| Horizontal | The label is placed next to the widget. You set the width of the label in **Label width (weight)**, using column weights from 1 to 11. The default is 3. |
+| Vertical | The label is placed above the widget, even when inside a data view with a horizontal orientation. |
+
+#### DefaultShown (Optional) {#defaultShown}
+
+{{% alert color="info" %}}
+`defaultShown` was introduced in Mendix [11.18](/releasenotes/studio-pro/11.18/).
+{{% /alert %}}
+
+When a user adds a widget with the `Label` system property to a page, Studio Pro shows the label by default. Set the `defaultShown` attribute to `false` to add new instances of the widget without a label:
+
+```xml
+<systemProperty key="Label" defaultShown="false"/>
+```
+
+Users can still turn on the label by setting **Show label** to **Yes** in the properties of the widget. The default value of `defaultShown` is `true`. You can use this attribute only on the `Label` system property.
 
 #### setLabel {#setLabel}
 
@@ -907,7 +1039,7 @@ Configuring the value of a property with the `setLabel` attribute will automatic
 
 Only attribute and association properties can use the `setLabel` attribute. 
 
-The `Label` value is set only if it lacks a non-default value when you set it. If a property become hidden, the `Label` value is reverted back to default. More than one property can set the label. However if multiple properties with the `setLabel` attribute are visible simultaneously, the first one updated sets the label. For example, when properties are defined as follows:
+The `Label` value is set only if it lacks a non-default value when you set it. If a property become hidden, the `Label` value is reverted back to default. More than one property can set the label. However if multiple properties with the `setLabel` attribute are visible simultaneously, the first one updated sets the label. This occurs, for example, when properties are defined as follows:
 
 ```xml
 <property key="myAttribute" setLabel="true" type="attribute">
@@ -932,7 +1064,7 @@ The `Label` value is set only if it lacks a non-default value when you set it. I
 </property>
 ```
 
-Then the `Label` property will be set by the first property configured. 
+In the above example, the `Label` property will be set by the first property configured. 
 
 ### Name {#name}
 
@@ -966,9 +1098,154 @@ The editability property allows a pluggable widget to have an editable configura
 <systemProperty key="Editability"/>
 ```
 
+### Text {#text}
+
+The system text property allows a pluggable widget to define and use translatable texts. The translations are made available through a `texts` property added to the widget's container props with a [SystemTextsValue](/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis/#systemtexts).
+
+The widget may define [its own texts](#widget-texts), or declare the use of [external texts](#external-texts).
+
+{{% alert color="info" %}}
+The text system property was introduced in Mendix [11.15](/releasenotes/studio-pro/11.15/).
+{{% /alert %}}
+
+#### XML Elements
+
+##### Text {#widget-texts}
+
+A `<text>` element represents a single translatable string. Each text is identified by its `key` attribute.
+
+{{< expandable-table >}}
+
+| Attribute      | Required | Attribute Type  | Description                   |
+|----------------|----------|---------------------|------------------------------|
+| `key`          | Yes      | String              | Identifier of the text.         |
+| `replaces`     | No       | String              | Key of a removed `textTemplate` property that [this text replaces](#replacing-text-templates). |
+
+{{< /expandable-table >}}
+
+###### Caption
+
+The `<caption>` element defines the caption used in Studio Pro.
+
+###### Translations
+
+The `<translations>` element takes a list of `<translation>` elements, which define the default translations for the text.
+
+{{< expandable-table >}}
+
+| Attribute      | Required | Attribute Type      | Description     |
+|----------------|----------|---------------------|----------------|
+| `lang`         | Yes   | String  | Code of the language for the translation. Must be `en_US` or `nl_NL`.     |
+
+{{< /expandable-table >}}
+
+###### Parameters
+
+The `<parameters>` element takes a list of `<parameter>` elements. Each parameter defines a variable that can be used in the text.
+
+System text parameters are positional. Numbered placeholders indicate where the parameter is substituted in a translation. For example, `{2}` would get substituted by the value of the second parameter. Parameter values are [passed by the widget](/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis/#parameters).
+
+{{< expandable-table >}}
+
+| Attribute      | Required | Attribute Type      | Description |
+|----------------|----------|---------------------|------------------------|
+| `caption` | Yes | String  | Caption of the parameter. Displayed in Studio Pro and used to generate types for the `translate()` method.  |
+
+{{< /expandable-table >}}
+
+##### External Texts {#external-texts}
+
+The `<externalTexts>` element declares a set of texts that the widget uses which belong to a different namespace.
+
+By adding `<text>` elements as children, the set of texts is restricted to those texts. If no `<text>` elements are added, the full namespace is imported for the widget. The benefit of restricting the set of texts is more precise type and consistency checking.
+
+```xml
+<systemProperty key="Text">
+  <externalTexts namespace="example.widgeta.widgetA" />
+  <externalTexts namespace="example.widgetb.widgetB">
+      <text key="greeting" />
+      <text key="goodbye" />
+  </externalTexts>
+</systemProperty>
+```
+
+The example above would import all texts from the `example.widgeta.widgetA` namespace, but only the texts `greeting` and `goodbye` from the `example.widgetb.widgetB` namespace.
+
+{{< expandable-table >}}
+
+| Attribute      | Required | Attribute Type      | Description  |
+|----------------|----------|---------------------|------------|
+| `namespace`  | Yes | String | Identifier of the namespace. May be any system text namespace, including other widget IDs. |
+
+{{< /expandable-table >}}
+
+###### Text
+
+A `<text>` element represents a single translatable string that belongs to the namespace defined by `<externalTexts>`.
+
+{{< expandable-table >}}
+
+| Attribute      | Required | Attribute Type      | Description |
+|----------------|----------|--------|-----------|
+| `key`          | Yes      | String              | Identifier of the text. |
+| `replaces`     | No       | String              | Key of a removed `textTemplate` property that [this text replaces](#replacing-text-templates). |
+
+{{< /expandable-table >}}
+
+#### Studio Pro UI
+
+When the property is defined as follows:
+
+```xml
+<systemProperty key="Text">
+    <text key="greeting">
+        <caption>Greeting</caption>
+        <translations>
+            <translation lang="en_US">Welcome, {1}!</translation>
+            <translation lang="nl_NL">Welkom, {1}!</translation>
+        </translations>
+        <parameters>
+            <parameter caption="Username" />
+        </parameters>
+    </text>
+    <text key="notification_count">
+        <caption>Notification Count</caption>
+        <translations>
+            <translation lang="en_US">You have {1} unread notifications.</translation>
+            <translation lang="nl_NL">Je hebt {1} ongelezen berichten.</translation>
+        </translations>
+        <parameters>
+            <parameter caption="Count" />
+        </parameters>
+    </text>
+    <externalTexts namespace="mxui.common">
+        <text key="true" />
+        <text key="false" />
+    </externalTexts>
+</systemProperty>
+```
+
+Then the Studio Pro UI for the property appears like this:
+
+{{< figure src="/attachments/apidocs-mxsdk/apidocs/pluggable-widgets/pluggable-widgets-property-types/widget-system-texts-properties-dialog.png" alt="The Studio Pro properties dialog box showing the widget's system texts" class="no-border" >}}
+
+The overview lists both the widget's own texts and its external texts. When an `<externalTexts>` element has no `<text>` elements, all texts of that namespace are listed.
+
+From this overview, the user can [override a system text](/refguide/common-widget-properties/#override-system-texts) for a single widget instance. When a text is overridden, `translate()` returns the override instead of the system text. This is transparent to the widget.
+
+{{% alert color="info" %}}
+Overriding system texts was introduced in Mendix 11.17.
+{{% /alert %}}
+
+Clicking **Go to system texts** opens the system texts editor, where the texts appear categorized under the widget's name:
+
+{{< figure src="/attachments/apidocs-mxsdk/apidocs/pluggable-widgets/pluggable-widgets-property-types/widget-system-texts-editor.png" alt="The system texts editor showing the widget's texts categorized under the widget's name" class="no-border" >}}
+
 ## Converting Properties {#converting-properties}
 
 When a pluggable widget's property type changes, the Mendix Platform will automatically migrate the value of the property to the new type. The following table lists the property type changes that are supported:
+
+{{< expandable-table >}}
 
 | From           | To             |
 |----------------|----------------|
@@ -987,10 +1264,70 @@ When a pluggable widget's property type changes, the Mendix Platform will automa
 | `Attribute`    | `Expression`   |
 | `Attribute`    | `TextTemplate` |
 
+{{< /expandable-table >}}
+
 {{% alert color="warning" %}}
 When converting from `decimal` to `integer`, the value will be rounded to the closest integer.
 
 When converting from `TextTemplate` to `Expression`, only the text template of the active language is migrated; fallback texts are not included.
+{{% /alert %}}
+
+### Replacing Text Template Properties with System Texts {#replacing-text-templates}
+
+A widget can replace a [text template](#texttemplate) property with a [system text](#text). This allows translations to be managed centrally in the app. The conversion is performed when the user updates the widget.
+
+The conversion will create [overrides](/refguide/common-widget-properties/#override-system-texts) for text template translations that do not match the system text translation. The conversion may update the system text if it did not have a translation for that language yet.
+
+To replace a text template property, do the following:
+
+1. Add a system text to the widget definition.
+1. Set the `replaces` attribute of the `text` element to the key of the text template property it is replacing.
+1. Remove the text template property from the widget definition.
+1. Update your widget code to use the new system text instead of the removed property.
+
+In the example below, version 1 of the widget defines a `pageLabel` text template property:
+
+```xml
+<property key="pageLabel" type="textTemplate">
+    <caption>Page label</caption>
+    <description>Label of the current page</description>
+    <translations>
+        <translation lang="en_US">Page %d</translation>
+        <translation lang="nl_NL">Pagina %d</translation>
+    </translations>
+</property>
+```
+
+Version 2 of the widget removes the property and replaces it with the `page_label` system text:
+
+```xml
+<systemProperty key="Text">
+    <text key="page_label" replaces="pageLabel">
+        <caption>Page label</caption>
+        <translations>
+            <translation lang="en_US">Page {1}</translation>
+            <translation lang="nl_NL">Pagina {1}</translation>
+        </translations>
+        <parameters>
+            <parameter caption="Page number" />
+        </parameters>
+    </text>
+</systemProperty>
+```
+
+Update the widget's code to use the new system text instead of the text template property:
+
+```diff
+- <span>{props.pageLabel.value?.replace("%d", pageNumber) ?? ""}</span>
++ <span>{props.texts.translate("page_label", [ pageNumber.toString() ])}</span>
+```
+
+{{% alert color="warning" %}}
+When the system text has parameters, `%d` placeholders are mapped to the first system text parameter.
+{{% /alert %}}
+
+{{% alert color="info" %}}
+Replacing text template properties with system texts was introduced in Mendix 11.18.
 {{% /alert %}}
 
 ## Read More

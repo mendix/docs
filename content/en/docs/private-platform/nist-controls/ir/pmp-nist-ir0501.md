@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the IR-05 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | IR-05 (01) |
 | --- | --- |
 | Control category | IR - Incident Response |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Operator, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -26,8 +30,8 @@ Automated mechanisms for tracking security incidents, and collecting and analyzi
 
 The following controls are related to this control:
 
-* AU-7
-* IR-4
+* [AU-07](/private-mendix-platform/nist-controls/au-07/)
+* IR-04
 
 ## Responsibility
 

@@ -1,9 +1,9 @@
 ---
 title: "API Documentation"
 url: /apidocs-mxsdk/apidocs/
-description: "Presents an overview of the Mendix Platform API documentation, for Studio Pro, Frontend, Apps, Deployment, Governance, Marketplace, Catalog, and Private Mendix Platform APIs."
+description: "Presents an overview of the Mendix Platform API documentation, for Studio Pro, Frontend, Projects, Deployment, Governance, Maia, Marketplace, Catalog, and Private Mendix Platform APIs."
 weight: 1
-no_list: false 
+no_list: false
 description_list: true
 aliases:
     - /apidocs/

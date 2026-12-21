@@ -29,6 +29,35 @@ To fix this issue, do the following:
 4. Remove **config.json**.
 5. Reopen the Mendix Native Mobile Builder.
 
+## Release 1.0.149 {#10149}
+
+**Release date: December 10, 2026**
+
+## Fixes
+
+* We fixed an issue in version [1.0.148](#10148) that prevented the Native Mobile Builder from rendering. The window opened blank, so no apps could be built.
+
+## Release 1.0.148 {#10148}
+
+**Release date: December 8, 2026**
+
+## Changes
+
+* We added app transport security (ATS) exceptions for iOS apps that use an HTTP Runtime URL (in preparation for iOS 27 requirements).
+
+## Fixes
+
+* We removed unnecessary React Native push notification entries that were added during `npm run configure`.
+* We corrected the URL of the release notes documentation page that the Native Mobile Builder links to.
+
+## Release 1.0.147 {#10147}
+
+**Release date: August 12, 2026**
+
+## Changes
+
+* We replaced `@notifee/react-native` with `react-native-notify-kit` as the local notifications library for Studio Pro 11 and above.
+
 ## Release 1.0.146 {#10146}
 
 **Release date: June 29, 2026**
@@ -161,7 +190,6 @@ After these steps, run the installer again. You can start Studio Pro again, and 
 
 * We resolved an issue where remote JavaScript debugging failed in custom-built Mendix Native Developer Apps. This happened in cases of improper initialization of Firebase services during the build process. Our fix ensures Firebase dependencies are only included when explicitly required by the application.
   
-
 {{% alert color="warning" %}}
 Please note that this is a breaking change, and thus, requires a mandatory update. You must use the latest Native Template version to implement this fix, as older versions may cause errors in your application. Failure to update could lead to potential app instability and functionality issues.
 {{% /alert %}}

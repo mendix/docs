@@ -25,13 +25,19 @@ To enable CORS, configure the following custom runtime settings. For general inf
 
 ### Runtime Settings
 
+{{< expandable-table >}}
+
 | Name | Value | Description |
 | --- | --- | --- |
 | `com.mendix.core.SameSiteCookies` | `None` | Allows cookie sharing between the runtime origin and the client origin. This is required for cross-origin authentication to work correctly. The value needs to be set to "None", not left with no value. |
 
+{{< /expandable-table >}}
+
 ### Custom HTTP Response Headers
 
 In addition to the runtime settings above, you need to set the following custom HTTP response headers via the `Headers` setting:
+
+{{< expandable-table >}}
 
 | Header | Value | Description |
 | --- | --- | --- |
@@ -39,6 +45,8 @@ In addition to the runtime settings above, you need to set the following custom 
 | `Access-Control-Allow-Headers` | `Content-Type, x-csrf-token` | Specifies which HTTP headers can be used in the actual request. Expand this list if your application uses additional custom headers. |
 | `Access-Control-Allow-Methods` | `POST, GET, OPTIONS` | Specifies the HTTP methods allowed when accessing the resource. Expand this list if your application uses additional methods (for example, `PUT` or `DELETE`). |
 | `Access-Control-Allow-Origin` | Your client domain (for example, `https://my-app.example.com`) | The origin from which the client application is served. This must match the exact domain, including the scheme and port. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 If you change these settings, you need to restart your app to apply the changes.
@@ -62,7 +70,7 @@ mxruntime:
 
 If CORS is not working as expected, check the following:
 
-* **Browser console errors** — Look for CORS-related error messages in the browser developer tools console. These typically indicate which header is missing or misconfigured.
-* **Origin mismatch** — Ensure the value of `Access-Control-Allow-Origin` exactly matches the origin shown in the browser error, including the scheme (`https://`) and port number (if applicable).
-* **Missing `SameSiteCookies` setting** — Without `com.mendix.core.SameSiteCookies` set to `None`, cookies will not be sent on cross-origin requests, which can cause authentication failures.
-* **HTTPS requirement** — When `SameSiteCookies` is set to `None`, the `Secure` attribute is automatically added to cookies, meaning both the runtime and the client must be served over HTTPS.
+* **Browser console errors** – Look for CORS-related error messages in the browser developer tools console. These typically indicate which header is missing or misconfigured.
+* **Origin mismatch** – Ensure the value of `Access-Control-Allow-Origin` exactly matches the origin shown in the browser error, including the scheme (`https://`) and port number (if applicable).
+* **Missing `SameSiteCookies` setting** – Without `com.mendix.core.SameSiteCookies` set to `None`, cookies will not be sent on cross-origin requests, which can cause authentication failures.
+* **HTTPS requirement** – Browsers only accept cookies with `SameSite=None` if the cookies also have the `Secure` attribute. The Mendix Runtime sets this attribute when the app is served over HTTPS, meaning both the runtime and the client must be served over HTTPS. If you run the app locally, see the [Setting Secure Cookies](/developerportal/deploy/reverse-proxy/#local-secure-cookies) section in *Configuring a Reverse Proxy*.

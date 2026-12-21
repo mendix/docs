@@ -14,28 +14,22 @@ Looking for Mendix's newest agentic and generative AI features? [This page has b
 
 ## Introduction
 
-This document explains how to add data to your smart app to integrate with a Large Language Model (LLM). To do this, you can use your existing app or follow the [Build a Smart App from a Blank GenAI App](/agents/agents-kit-1/how-to/blank-app/) guide to start from scratch.
+This document explains how to add data to your smart app to integrate with a [large language model](/agents/glossary/#large-language-model) (LLM). To do this, you can use your existing app or follow the [Build a Chatbot Using the Blank GenAI App](/agents/agents-kit-1/how-to/blank-app/) guide to start from scratch.
 
 In this document, you will:
 
 * Learn how to ground your LLM in data within your Mendix application using the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/).
-* Discover how to integrate GenAI capabilities with a knowledge base to effectively address specific business requirements.
+* Discover how to integrate GenAI capabilities with a [knowledge base](/agents/glossary/#knowledge-base) to address specific business requirements.
 
-### Prerequisites
+## Prerequisites
 
-Before implementing this capability into your app, make sure you meet the following requirements:
+Before starting this how-to, complete the following:
 
-* Start from scratch: to simplify your first use case, start building from a preconfigured setup [Blank GenAI Starter App](https://marketplace.mendix.com/link/component/227934). For more information, see [Build a Chatbot from Scratch Using the Blank GenAI App](/agents/agents-kit-1/how-to/blank-app/). 
-
-* Install the [Mendix GenAI Connector](https://marketplace.mendix.com/link/component/239449) and [GenAICommons](https://marketplace.mendix.com/link/component/239448) modules (version 2.2.0 and above) from Mendix Marketplace. If you start with the Blank GenAI App, you can skip this installation.
-
-* Set up a Knowledge Base resource within the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/). 
-
-* Set up data to add to your LLM. In this example, a modified and streamlined version of the demo data is used. This data is available in the [GenAI Showcase App](https://marketplace.mendix.com/link/component/220475) and located in the **ExampleMicroflows** module > **Ground in data - Mendix Cloud** > **Example data set**. If you need to create the demo data yourself, a basic understanding of import mappings and JSON structures is required.
-
-* Intermediate understanding of GenAI concepts: See the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page for foundational knowledge and familiarize yourself with the [concepts](/agents/get-started/).
-
-* Basic understanding of [Prompt Engineering](/agents/get-started/#prompt-engineering).
+* Use Mendix Studio Pro 10.12.4 or above
+* Use a GenAI starter app such as the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934), or add to an app that you have already built
+    * If you are not using a GenAI starter app, install the [Mendix GenAI Connector](https://marketplace.mendix.com/link/component/239449) and [GenAICommons](https://marketplace.mendix.com/link/component/239448) modules (version 2.2.0 and above) from Mendix Marketplace
+* Set up a knowledge base resource within the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/)
+* Set up data to add to your LLM. In this example, a modified and streamlined version of the demo data is used. This data is available in the [GenAI Showcase App](https://marketplace.mendix.com/link/component/220475) and located in the **ExampleMicroflows** module > **Ground in data - Mendix Cloud** > **Example data set**. If you create the demo data yourself, you need to know how to create [import mappings](/refguide/import-mappings/) and work with JSON structures.
 
 ## Grounding Your LLM in a Data Use Case
 
@@ -45,7 +39,7 @@ Before implementing this capability into your app, make sure you meet the follow
 
 Since this document focuses on the [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/), ensure that you have the [Mendix Cloud GenAI Connector](https://marketplace.mendix.com/link/component/239449) installed.
 
-Follow the instructions in the [Navigate through the Mendix Cloud GenAI Portal](/agents/mx-cloud-genai/Navigate-MxGenAI/) guide to collect the resources keys and configure the connector within your application. The keys bridge the gap between your app and the resources, enabling you to access models and add to or retrieve data from a Mendix Cloud GenAI knowledge base.
+Follow the instructions in the [Navigate through the Mendix Cloud GenAI Portal](/agents/mx-cloud-genai/Navigate-MxGenAI/) guide to collect the resource keys and configure the connector within your application. The keys bridge the gap between your app and the resources, enabling you to access models and add to or retrieve data from a Mendix Cloud GenAI knowledge base.
 
  While this documentation focuses on adding data to your knowledge base from a Mendix application, you can also fill the knowledge base directly within the portal, for example, by uploading files.
 
@@ -144,7 +138,7 @@ This microflow first checks whether a list of tickets already exists in the data
     * **Store in variable**: `No` (optional, not needed here)
     * **Variable name**: (optional) only when stored in a variable
 
-With both microflows created, they must be combined and added to the homepage to populate the knowledge base.
+With both microflows created, they must be combined and added to the home page to populate the knowledge base.
 
 #### Joining the Microflows {#joining-microflows}
 
@@ -180,7 +174,7 @@ To use the knowledge in a chat interface, create and adjust certain microflows a
 
 4. Open your `MyFirstBot.ChatContext_ChatWithHistory_ActionMicroflow` microflow in your **MyFirstBot** module.
 
-5. After the `Request found` decision, add a `Retrieve` action. In this example, we retrieve the same as in the insertion microflow.
+5. After the `Request found` decision, add a `Retrieve` action. In this example, you retrieve the same as in the insertion microflow.
     
     * **Source**: `From database`
     * **Entity**: `GenAICommons.ConsumedKnowledgeBase`
@@ -195,7 +189,7 @@ The rest of the actions can remain as they are currently set. Now that everythin
 
 ### Navigation Setup
 
-For the application to function as expected, ensure that the following microflows can be called from the navigation menu or homepage:
+For the application to function as expected, ensure that the following microflows can be called from the navigation menu or home page:
 
 * Chatbot: Add the `MyFirstModule.ACT_FullScreenChat_Open` microflow which was created in the [Chat Setup](#chatsetup) section.
 

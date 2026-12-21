@@ -24,7 +24,7 @@ Mendix recommends to combine a migration to Git with an upgrade to Studio Pro ve
 
 {{% alert type="info" %}}
 
-Only a user with the Scrum Master role can migrate an app. For more information, see [App Roles](/developerportal/general/app-roles/). 
+Only a user with the Scrum Master role can migrate an app. For more information, see [App Roles](/developerportal/access-management/app-roles/). 
 
 {{% /alert %}}
 
@@ -75,7 +75,7 @@ If your app is not eligible for migration the reason(s) will be listed on a page
 
 ##### MPR File Size
 
-When the size of the *.mpr* file exceeds the threshold, migration is blocked to prevent rapid repository growth after migrating to Git. To get your app approved for migration, you have to agree on the following steps with Support or your Customer Success Manager:
+When the size of the *.mpr* file exceeds the threshold, migration is blocked to prevent rapid repository growth after migrating to Git. To get your app approved for migration, you have to agree on the following steps with Support or your Technical Account Manager, Specialized Account Executive, or Partner Contact:
 
 1. [Migrate without history](#without-history). This requires converging all branches which you want to retain.
 2. Update your app to Studio Pro version 10.24 LTS to automatically convert to [MPRv2](/refguide10/troubleshoot-repository-size/#mprv2).

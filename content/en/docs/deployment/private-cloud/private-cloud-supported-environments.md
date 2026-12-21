@@ -10,6 +10,10 @@ weight: 100
 Mendix on Kubernetes depends on external services to deploy and run Mendix apps.
 This document covers which providers and services are officially supported by the Mendix Operator.
 
+{{% alert color="warning" %}}
+Mendix on Kubernetes Standalone, where you use the Mendix Operator without connecting it to Mendix Portal or to Private Mendix Platform, does not support Mendix 12 and future Runtime versions. For more information, see [Mendix on Kubernetes Standalone Deprecation FAQ](/developerportal/deploy/private-cloud/standalone-deprecation-faq/).
+{{% /alert %}}
+
 ## Kubernetes Cluster Types
 
 ### Supported Cluster Types{#supported-clusters}
@@ -17,10 +21,7 @@ This document covers which providers and services are officially supported by th
 We currently support deploying to the following Kubernetes cluster types:
 
 * [Amazon Elastic Kubernetes Service](https://aws.amazon.com/eks/) (EKS)
-{{% alert color="info" %}}
-If you want to deploy your app to Amazon EKS, consider using the Mendix for Amazon EKS Reference Deployment. For more information, see [Mendix for Amazon EKS—Terraform module](https://registry.terraform.io/modules/aws-ia/mendix-private-cloud/aws/latest).
-{{% /alert %}}
-* [Azure Kubernetes Service](https://azure.microsoft.com/en-us/services/kubernetes-service/)
+* [Azure Kubernetes Service](https://azure.microsoft.com/en-us/services/kubernetes-service/) (both Azure Commercial and Azure US Government)
 * [Red Hat OpenShift Container Platform](https://www.openshift.com/)
 * [MicroK8s](https://microk8s.io/)
 * [k3s](https://k3s.io/)
@@ -29,20 +30,30 @@ If you want to deploy your app to Amazon EKS, consider using the Mendix for Amaz
 * [Google Kubernetes Engine- Autopilot](https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview). For more information, see [Mendix on Kubernetes Cluster: GKE Autopilot Workarounds](/developerportal/deploy/private-cloud-cluster/#gke-autopilot-workarounds)
 * [STACKIT Kubernetes Engine](https://stackit.com/en/products/runtime/stackit-kubernetes-engine)
 
-For STACKIT Kubernetes Engine, customers provision the SKE cluster, PostgreSQL Flex database(s), and Object Storage bucket(s) themselves before deploying Mendix.
-
-Any Kubernetes version offered by SKE that falls within the [Supported Versions](#supported-versions) range is supported.
+#### Provider Notes
 
 {{% alert color="warning" %}}
 If deploying to Red Hat OpenShift, you need to specify that specifically when creating your deployment. All other cluster types use generic Kubernetes operations.
 {{% /alert %}}
 
+**STACKIT Kubernetes Engine**
+
+Any Kubernetes version offered by SKE that falls within the [Supported Versions](#supported-versions) range is supported.
+
+Mendix on Kubernetes on STACKIT is also available as a managed offering from LINKIT. For more information, see [Mendix on STACKIT](https://www.linkit.nl/en/expertises/mendix-on-stackit/) on the LINKIT website.
+
+**Azure Government Cloud**
+
+[Microsoft Azure Government](https://azure.microsoft.com/en-us/explore/global-infrastructure/government/) (also known as Azure US Government Cloud) is a fully supported deployment environment for Mendix on Kubernetes, using Azure Kubernetes Service (AKS) provisioned in Azure Government regions.
+
+The Mendix Operator automatically detects when it is running in Azure Government and uses the corresponding Government service endpoints (for Azure Resource Manager, Azure Blob Storage, and Azure Database for PostgreSQL) - no additional configuration is required.
+
 #### Supported Versions{#supported-versions}
 
 Mendix on Kubernetes Operator `v2.*.*` is the latest version which officially supports:
 
-* Kubernetes versions 1.19 through 1.36
-* OpenShift 4.6 through 4.21
+* Kubernetes versions 1.19 through 1.37
+* OpenShift 4.6 through 4.22
 
 {{% alert color="warning" %}}
 Kubernetes 1.22 is a [new release](https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/) which removes support for several deprecated APIs and features.
@@ -173,12 +184,16 @@ When used together with an [Azure Kubernetes Service](https://azure.microsoft.co
 
 The following databases are supported, and provide the features listed.
 
+{{< expandable-table >}}
+
 | Database | Data Persists | Provisioned by Operator |
 | --- | --- | --- |
 | Ephemeral | No | Yes |
 | Standard PostgreSQL | Yes | Yes |
 | Microsoft SQL Server | Yes | Yes |
 | Dedicated JDBC | Yes | No |
+
+{{< /expandable-table >}}
 
 ### Ephemeral Database
 
@@ -387,7 +402,7 @@ The following configuration options are available in OpenShift:
 * Provide the name of an existing TLS certificate secret to use instead of the default router certificate
 * Provide a custom domain name (for example, mendix.example.com) to use instead of the default OpenShift route domain
 
-It is also possible to provide a custom TLS configuration for individual environments, overriding the default configuration (only available in **Standalone** Mendix Operator installations):
+It is also possible to provide a custom TLS configuration for individual environments via the `MendixApp` CR, overriding the default configuration:
 
 * Turn TLS on and off
 * Specify the name of an existing TLS certificate secret to use
@@ -420,7 +435,7 @@ For example, if the domain name is set to mendix.example.com, then apps will hav
 
 The DNS server should be configured to route all subdomains (the `*` subdomain, for example, `*.mendix.example.com`) to the ingress/load balancer.
 
-It is also possible to provide a custom TLS configuration for individual environments, overriding the default configuration (only available in **Standalone** Mendix Operator installations):
+It is also possible to provide a custom TLS configuration for individual environments via the `MendixApp` CR, overriding the default configuration:
 
 * Turn TLS on and off
 * Specify the name of an existing TLS certificate secret to use

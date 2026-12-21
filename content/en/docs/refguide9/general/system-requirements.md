@@ -16,23 +16,26 @@ Mendix Studio Pro has the requirements listed in the following sections.
 
 ### Software Specifications
 
-Mendix [Studio Pro](/refguide9/modeling/) version 9 is supported on 64-bit versions of Windows 10 release 1809 and above. This also includes Windows 11. MTS versions starting from Mendix Studio Pro 9.6.5 are enabled and tested to run on Apple Silicon Macs such as the M1, which requires [Parallels 17](https://www.parallels.com/) and Windows 11.
+Mendix [Studio Pro](/refguide9/modeling/) version 9 is supported on actively serviced versions of Windows 11. MTS versions starting from Mendix Studio Pro 9.6.5 are enabled and tested to run on Apple Silicon Macs such as the M1, which requires [Parallels 17](https://www.parallels.com/) and Windows 11.
 
 The following frameworks are required. They will be installed automatically by the Studio Pro installer if necessary:
 
 * Microsoft .NET desktop runtime (x64) and all applicable Windows security patches
 
+    {{< expandable-table >}}
+
     | Studio Pro 9.0.0 - 9.24.33 | Studio Pro 9.24.34 - 9.24.41 | Studio Pro 9.24.42 and above |
     | --- | --- | --- |
     | .NET 6 Desktop Runtime | .NET 8 Desktop Runtime | .NET 10 Desktop Runtime |
+
+    {{< /expandable-table >}}
     
-* Microsoft Visual C++ 2015 Redistributable Package (x64)
-* Microsoft Visual C++ 2019 Redistributable Package (x64)
-* A Java Developer Kit (JDK) version 11, 17, or 21 - the flavor which will be installed if the correct version of Java is not already installed on your machine—this depends on which version of Studio Pro you are installing
-    * AdoptOpenJDK 11 (x64) – for Mendix 9.13 and below
-    * Adoptium Temurin JDK 11 (x64) – for Mendix 9.14 to 9.17
-    * Eclipse Temurin JDK 11 (x64)– for Mendix between 9.18.1 and 9.18.15
-    * Eclipse Temurin JDK 17 (x64)– for Mendix 9.18.16 and above
+* Microsoft Visual C++ 2015-2022 Redistributable (x64) for Studio Pro 9.24.47 and above
+    * For Studio Pro 9.24.46 and below, Microsoft Visual C++ 2015 Redistributable Package (x64) and Microsoft Visual C++ 2019 Redistributable Package (x64) are required
+* A Java Developer Kit (JDK) version 11, 17, or 21 - the flavor which will be installed if the correct version of Java is not already installed on your machine; this depends on which version of Studio Pro you are installing:
+    * Eclipse Temurin JDK 11, 17, or 21 (x64) – for Mendix 9.24.23 and above
+    * Eclipse Temurin JDK 11 or 17 (x64) – for Mendix between 9.24.19 and 9.24.22
+    * Eclipse Temurin JDK 11 (x64) – for Mendix 9.24.18 and below
 * Git for Windows (x64)
 * Mendix Native Mobile Builder
 * Microsoft Edge WebView2 Evergreen Runtime (x64)
@@ -40,9 +43,13 @@ The following frameworks are required. They will be installed automatically by t
 
 If you are running Studio Pro on an ARM64 device (for example, an M1 Mac), you need the following version of .NET in addition to the x64 version listed above:
 
+{{< expandable-table >}}
+
 | Studio Pro 9.0.0 - 9.24.33 | Studio Pro 9.24.34  - 9.24.41 | Studio Pro 9.24.42 and above |
 | --- | --- | --- |
 | .NET 6 Desktop Runtime (arm64) | .NET 8 Desktop Runtime (arm64) | .NET 10 Desktop Runtime (arm64) |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 You can choose which JDK is used for building and running locally via the **Edit** > **Preferences** menu item in Studio Pro.
@@ -54,10 +61,10 @@ Please note the limitation that the database viewer built into Studio Pro (as de
 
 ### Hardware Specifications
 
-Mendix Studio Pro will run on any machine which can run the [minimum requirements for running Windows 10 64-bit](https://www.microsoft.com/en-gb/windows/windows-10-specifications#primaryR2) with the following additional requirement:
+Mendix Studio Pro will run on any machine which can run the [minimum requirements for running Windows 11](https://www.microsoft.com/en-gb/windows/windows-11-specifications#table1) with the following additional requirement:
 
 * **Disk Space** – Studio Pro requires 2GB disk space to install, and each app you create will vary in size depending on the functionality, but will take a minimum of around 150MB.
-* **RAM** – 4GB
+* **RAM** – 8GB or more depending on the size of your app and how many instances of Studio Pro you want to have open at the same time
 * **Display Resolution** – 1080p (1920x1080)
 
 ### Firewall Settings {#firewall-settings}
@@ -99,12 +106,16 @@ Studio Pro does not support Large File Storage (LFS) for any provider.
 
 You can find a list of known limitations below, however, we advise you to check the most up-to-date limitations on respective web sites before considering using a certain service provider.
 
+{{< expandable-table >}}
+
 | Vendor      | Repository Size Limit                      | Push Limit      | Non-LFS File Size Limit | LFS File Size Limit |
 | ----------- | ------------------------------------------ | --------------- | ----------------------- | ------------------- |
 | GitHub      | Warnings on 5 GB, 100 GB theoretical limit | Information n/a | 100 MB¹ (warning 50 MB)  | 5 GB                |
 | GitLab      | 5 GB (free) and 250 GB (enterprise)        | 5 GB            | None                    | 5 GB                |
 | Azure Repos | 250 GB                                     | 5 GB            | None                    | 50 GB               |
 | Bitbucket   | 4 GB                                       | 3.5 GB          | None                    | 10 + 100 GB         |
+
+{{< /expandable-table >}}
 
 ¹ You will not be able to work with GitHub, and other providers with a file size limitation, if your .mpr file exceeds the limit. 
 
@@ -204,12 +215,12 @@ Mendix tries to support the most recent and patched database server versions fro
 Current support:
 
 * [IBM DB2](/refguide9/db2/) 11.5 for Linux, Unix, and Windows
-* [MariaDB](/refguide9/mysql/): 10.6, 10.11, 11.4, 11.8
+* [MariaDB](/refguide9/mysql/): 10.11, 11.4, 11.8, 12.3
 * [Microsoft SQL Server](/developerportal/deploy/mendix-on-windows-microsoft-sql-server/): 2022, 2025
 * [Azure SQL](https://docs.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-compatibility-level?view=sql-server-2017): v12 compatibility mode 140 or higher
-* [MySQL](/refguide9/mysql/): 8.4
+* [MySQL](/refguide9/mysql/): 8.4, 9.7
 * [Oracle Database](/refguide9/oracle/): 19, 21c, 23ai (including 26ai)
-* PostgreSQL: 13, 14, 15, 16, 17, 18
+* PostgreSQL: 14, 15, 16, 17, 18, 19
 * [SAP HANA](/refguide9/saphana/): 2.00.076.00.1705400033
 
 {{% alert color="warning" %}}
@@ -262,6 +273,10 @@ For native and hybrid apps built with Mendix, the following operating system ver
 * Latest three versions of Android
 
 Only devices running on these operating system versions receive up-to-date security fixes from their vendors and thus minimize being vulnerable to known exploits.
+
+{{% alert color="warning" %}}
+If a new iOS or Android version is released less than 3 months before your Mendix version reaches end of native mobile support, that OS version is not covered for your native mobile app. To support the new OS version, you must upgrade to a newer Mendix version. See [Native Mobile Support Guidelines](/releasenotes/mobile/native-support/) for details.
+{{% /alert %}}
 
 You can build native and hybrid apps with Mendix that run on older operating system versions than the ones we support. However, to receive official Mendix support you must demonstrate that your problem also occurs on a supported operating system version.
 

@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the PL-08 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | PL-08 (01) |
 | --- | --- |
 | Control category | PL - Planning |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -30,7 +34,7 @@ Organizations strategically allocate security safeguards (procedural, technical,
 
 The following controls are related to this control:
 
-* SC-29
+* [SC-02](/private-mendix-platform/nist-controls/sc-02/)9
 * SC-36
 
 ## Responsibility

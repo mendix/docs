@@ -24,6 +24,14 @@ The Private Mendix Platform Build API allows you to manage app packages in Priva
 * Download a specified package in SBOM format.
 * Lock or unlock a specified package.
 
+## Supported Private Mendix Platform Version
+
+This API is available in Private Mendix Platform 2.7 and newer.
+
 ## API Reference
+
+{{% alert color="info" %}}
+The server URL shown in the API reference below is a placeholder. You must replace it with the URL of your own Private Mendix Platform instance.
+{{% /alert %}}
 
 {{< swaggerui src="/openapi-spec/openapi-build-v1.yaml"  >}}

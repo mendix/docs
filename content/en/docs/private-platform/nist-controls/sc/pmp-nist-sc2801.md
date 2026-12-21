@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-28 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-28 (01) |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Studio Pro/Runtime, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -26,8 +30,8 @@ Selection of cryptographic mechanisms is based on the need to protect the confid
 
 The following controls are related to this control:
 
-* AC-19
-* SC-12
+* [AC-19](/private-mendix-platform/nist-controls/ac-19/)
+* [SC-12](/private-mendix-platform/nist-controls/sc-12/)
 
 ## Responsibility
 
@@ -141,6 +145,7 @@ The Mendix Operator supports externalizing environment-level secrets (database c
 with each provider's native cryptographic mechanisms at rest.
 
 The following stores are supported:
+
 * HashiCorp Vault
 * AWS Secrets Manager
 * Azure Key Vault

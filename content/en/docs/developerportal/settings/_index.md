@@ -14,7 +14,7 @@ aliases:
 
 ## Introduction
 
-The **Settings** page in the [navigation pane](/developerportal/#navigation-pane) of **Apps** presents an overview of your app.
+The **Settings** page in the **Projects** [navigation pane](/developerportal/#navigation-pane) presents an overview of your app.
 
 The **Settings** page always contains the following tabs:
 
@@ -49,7 +49,7 @@ On this tab, you can find the following items:
 * Logo of the project
 * **Description** of the project
 * **Project ID**
-* [Technical Contact](/developerportal/general/app-roles/#technical-contact) of the app
+* [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) of the app
 * **Categories**
 * **Danger Zone**
     * **Leave Project**
@@ -118,7 +118,7 @@ If an app user has been granted access to an app environment through a [group](/
 To invite new app users to your app, click **Invite Users** within that environment or in the **Manage Users** window, and follow these steps:
 
 1. Enter the email addresses of the end-users you want to invite.
-2. Click **Include your app team** to include invitations to all the members of your [Team](/developerportal/general/team/). This may be useful, because people invited to join your team are not added as app users automatically.
+2. Click **Include your app team** to include invitations to all the members of your team. This may be useful, because people invited to join your team are not added as app users automatically.
 3. Click **Add to invitee list**.
 4. Select the role for the app user (for example, **User** or **Administrator**). Permissions for these roles correspond to what you have configured for your app's user roles in [App Security](/refguide/app-security/#user-roles) in Mendix Studio Pro. If you have created a customized role, you need to publish the app before you are able to see and assign it here.
 5. Click **Next** to send the invitation.
@@ -133,7 +133,7 @@ Only users with the **App Settings** permission can manage these settings.
 
 On the **Project Management** tab, you can select your team's planning tool for the app. By default, [Epics](/developerportal/project-management/epics/) is the selected tool.
 
-If you manage your projects in Jira, you can connect your apps in **Apps** to Jira. For more information, see [Jira Connector](/developerportal/project-management/jira-connector/).
+If you manage your projects in Jira, you can connect your apps in **Projects** to Jira. For more information, see [Jira Connector](/developerportal/project-management/jira-connector/).
 
 ## Maia Settings {#maia-settings}
 

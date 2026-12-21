@@ -4,6 +4,48 @@ url: /releasenotes/sdk/model-sdk-4/
 weight: 97
 ---
 
+## 4.119.0 {#4119}
+
+**Release date: December 11th, 2026**
+
+* We added support for Mendix [11.18.0](/releasenotes/studio-pro/11.18/).
+* We added support for Mendix Metamodel [11.18.0](/releasenotes/sdk/metamodel-11.18/).
+
+## 4.118.0 {#4118}
+
+**Release date: November 20th, 2026**
+
+* We added support for Mendix [11.17.0](/releasenotes/studio-pro/11.17/).
+* We added support for Mendix Metamodel [11.17.0](/releasenotes/sdk/metamodel-11.17/).
+
+## 4.117.0 {#4117}
+
+**Release date: October 22nd, 2026**
+
+* We added support for Mendix [11.16.0](/releasenotes/studio-pro/11.16/).
+* We added support for Mendix Metamodel [11.16.0](/releasenotes/sdk/metamodel-11.16/).
+
+## 4.116.0 {#4116}
+
+**Release date: September 25th, 2026**
+
+* We added support for Mendix [11.15.0](/releasenotes/studio-pro/11.15/).
+* We added support for Mendix Metamodel [11.15.0](/releasenotes/sdk/metamodel-11.15/).
+
+## 4.115.0 {#4115}
+
+**Release date: August 20th, 2026**
+
+* We added support for Mendix [11.14.0](/releasenotes/studio-pro/11.14/).
+* We added support for Mendix Metamodel [11.14.0](/releasenotes/sdk/metamodel-11.14/).
+
+## 4.114.0 {#4114}
+
+**Release date: July 21st, 2026**
+
+* We added support for Mendix [11.13.0](/releasenotes/studio-pro/11.13/).
+* We added support for Mendix Metamodel [11.13.0](/releasenotes/sdk/metamodel-11.13/).
+
 ## 4.113.0 {#4113}
 
 **Release date: June 26th, 2026**
@@ -646,6 +688,8 @@ weight: 97
 
 **Release date: October 31, 2018**
 
+{{< expandable-table >}}
+
 | Story | Impact | Description |
 |---|---|---|
 | MS-1144 | None | Upgraded to TypeScript 3.1. |
@@ -654,9 +698,13 @@ weight: 97
 | MS-1162 | None | Removed the `utils.serializeToJs(unit)` method, which has been replaced by `JavaScriptSerializer.serializeToJs(unit)`. |
 | MS-1172 | None | Added support for Mendix 7.20.0. |
 
+{{< /expandable-table >}}
+
 ## 4.15.0
 
 **Release date: October 3, 2018**
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -666,7 +714,11 @@ weight: 97
 | WMC-1409 | None | Added an `Edit-Lock-Id` header to `importModuleMpk`. |
 | MS-891 | None | Added retries. |
 
+{{< /expandable-table >}}
+
 ## 4.14.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -676,13 +728,21 @@ weight: 97
 | MS-1040 | None | Fixed an issue where units did not load when stopping receiving changes. |
 | MS-947 | None | Process unit creation and deletion when receiving changes. |
 
+{{< /expandable-table >}}
+
 ## 4.13.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
 | MS-1018 | None | We added support for Mendix 7.17. |
 
+{{< /expandable-table >}}
+
 ## 4.12.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -691,7 +751,11 @@ weight: 97
 | MS-937   | None | Upgraded TypeScript dependency to v2.9.1. |
 | MS-972   | None | Added support for Mendix 7.16.0. |
 
+{{< /expandable-table >}}
+
 ## 4.11.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -700,7 +764,11 @@ weight: 97
 | MS-886   | None | Removed the Lodash dependency from Model SDK. |
 | MS-911 | None | Added support for Desktop Modeler version 7.15.0. |
 
+{{< /expandable-table >}}
+
 ## 4.10.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -713,7 +781,11 @@ weight: 97
 | WMC-1165 | None | Expose `lockId` and `duration` for edit locks. |
 | WMC-1105 | None | Upgrade to MobX 4. |
 
+{{< /expandable-table >}}
+
 ## 4.9.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -721,7 +793,11 @@ weight: 97
 | MS-814 | None | Exported `ILockWorkingCopyResponse` in the Model SDK. |
 | MS-802 | None | Added a force option to allow users to set an edit lock with one API call. |
 
+{{< /expandable-table >}}
+
 ## 4.8.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -729,7 +805,11 @@ weight: 97
 | MS-726 | None | Added support for Desktop Modeler version 7.12.0. |
 | MS-708 | None | Upgraded to TypeScript version 2.7.1. |
 
+{{< /expandable-table >}}
+
 ## 4.7.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -737,7 +817,11 @@ weight: 97
 | MS-674 | Low | Added support for Modeler version 7.11.0. |
 | MS-464 | Medium | For models created in Mendix 7.11.0 and above, all the properties that used to refer to entities and attributes using a `string` value have been replaced by properties that use the newly introduced types `domainmodels.EntityRef` and `domainmodels.AttributeRef`. An example is property `pages.MemberWidget.attributePath`, which has been replaced by the new property `attributeRef` from 7.11.0 onwards. |
 
+{{< /expandable-table >}}
+
 ## 4.6.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -745,20 +829,32 @@ weight: 97
 | MS-621 | None | Fixed the error message from `element.containerAs*` when the container type is not correct. |
 | MS-628 | None | Introduced a new document type called `Nanoflow` and a new base class called `ServerSideMicroflow`, from which `Microflow` and `Rule` now both inherit. |
 
+{{< /expandable-table >}}
+
 ## 4.5.1
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
 | MS-461 | None | Made the `EntityType.entity` and `EnumerationType.enumeration` properties in the new DataType Metamodel public, so that they can be read without loading the model unit that contains the DataType instance. |
 
+{{< /expandable-table >}}
+
 ## 4.5.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |------|-----|---|
 | MS-461 | Medium | Defined the new Metamodel for DataType. From Mendix 7.9.0 onwards, the new properties of the DataType type should be used instead of the old properties of the String type. |
 | MS-328 | None | Defined the new Metamodel for microflow expressions (experimental). |
 
+{{< /expandable-table >}}
+
 ## 4.4.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |------|-----|---|
@@ -767,13 +863,21 @@ weight: 97
 | MS-477 | None | Experimental classes and properties are now marked as such in the TypeScript documentation. |
 | MS-519 | None | Added support for Modeler version 7.8.0. |
 
+{{< /expandable-table >}}
+
 ## 4.3.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |------|-----|---|
 | MS-471 | None | Added support for Modeler version 7.7.0. |
 
+{{< /expandable-table >}}
+
 ## 4.2.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |------|-----|---|
@@ -781,6 +885,8 @@ weight: 97
 | MS-377 | Medium | Added optional `locktype` parameter to the lockWorkingCopy method. |
 | MS-359 | None | Added support for Modeler version 7.6.0. |
 | MS-352 | Low | Fixed the initialization of default values. |
+
+{{< /expandable-table >}}
 
 The code snippet below is an example of what was broken in **MS-352**. The default value of `layoutCall` should be `null`, but it used to be (incorrectly) set to a new instance of `LayoutCall`. This is no longer the case, and it can be fixed by initializing `layout.layoutCall` to a new `LayoutCall` instance before assigning the `layout` property.
 
@@ -792,6 +898,8 @@ layout.layoutCall.layout = this.masterLayout;
 
 ## 4.1.0
 
+{{< expandable-table >}}
+
 | Story | Impact | Description |
 |---|---|---|
 | MS-287 | Low | From now on, we disallow deleting detached elements. Either delete the element directly, or re-attach it before deleting it. |
@@ -800,7 +908,11 @@ layout.layoutCall.layout = this.masterLayout;
 | MS-216 | None | We removed the `getEditorData` internal API. |
 | MS-296 | None | We added support for Modeler versions 7.4.0 and 7.5.0. |
 
+{{< /expandable-table >}}
+
 ## 4.0.0
+
+{{< expandable-table >}}
 
 | Story | Impact | Description |
 |---|---|---|
@@ -830,3 +942,5 @@ layout.layoutCall.layout = this.masterLayout;
 | 1052744 | None | Assigning a false value such as `undefined` to a property now results in the property value actually becoming `null` instead. |
 | 1026781 | None | We replaced Restler with Request. |
 | 1126173 | None | Added support for Modeler version 7.3.0. |
+
+{{< /expandable-table >}}

@@ -73,7 +73,7 @@ To allow the module to send and receive document generation requests on your Men
     1. Go to the **Environments** page for the app as follows:
 
        * Go to the [Nodes](https://cloud.home.mendix.com/) page, then, in the **Public Cloud - Nodes** list, find the desired app, then click **Environments**.
-       * Alternatively, go to [Apps](https://sprintr.home.mendix.com), then in the **My Apps** list, find the desired app, then click **Environments**.
+       * Alternatively, go to [Projects](https://projects.home.mendix.com), then in the **My Projects** list, find the desired app, then click **Environments**.
 
         The app's **Environments** page opens. The **Overview** tab shows a list of available environments for your app.
     
@@ -168,10 +168,14 @@ The user account that is used to execute the Mendix runtime needs read access to
 
 In case you deploy on [Microsoft Windows](/developerportal/deploy/deploy-mendix-on-microsoft-windows/), you need to add the following rules when configuring the [reverse proxy inbound rules](/developerportal/deploy/deploy-mendix-on-microsoft-windows/#reverse-proxy-rules):
 
-Rule | Name | Pattern | Rewrite URL
----- | ---- | ------- | -----------
-1 | p | `^(p/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
-2 | docgen | `^(docgen/)(.*)` | `http://localhost:8080/{R:1}{R:2}`
+{{< expandable-table >}}
+
+| Rule | Name | Pattern | Rewrite URL |
+| ---- | ---- | ------- | ----------- |
+| 1 | p | `^(p/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+| 2 | docgen | `^(docgen/)(.*)` | `http://localhost:8080/{R:1}{R:2}` |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}Rule 1 is based on the default URL prefix (`p`) for page/microflow URLs. If you configured a different prefix in the runtime settings of your app, adjust the rule accordingly.{{% /alert %}}
 

@@ -63,7 +63,7 @@ Using a terminal or command line, navigate to your new Mendix app's folder, crea
 ```shell
 mkdir myPluggableWidgets
 cd myPluggableWidgets
-npx @mendix/generator-widget TextBox
+npx @mendix/generator-widget@10.24-latest TextBox
 ```
 
 The generator will ask you a few questions during setup. Answer the questions by specifying the following information:
@@ -364,6 +364,7 @@ Continue with the next tutorial to learn how to add validation feedback, custom 
 ## Read More
 
 * [Build a Pluggable Web Widget: Part 2 (Advanced)](/howto10/extensibility/create-a-pluggable-widget-two/)
+* [Build a Pluggable Widget (Release Version)](/howto10/extensibility/build-a-release-version-of-a-pluggable-widget/)
 * [Pluggable Widgets API](/apidocs-mxsdk/apidocs/pluggable-widgets/)
 * [Client APIs Available to Pluggable Widgets](/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis/)
 * [Pluggable Widget Property Types](/apidocs-mxsdk/apidocs/pluggable-widgets-property-types/)

@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SA-04 (10) control.
 
+{{< expandable-table >}}
+
 | Control ID | SA-04 (10) |
 | --- | --- |
 | Control category | SA - System and Services Acquisition |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator,  Mendix - Studio Pro/Runtime, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -24,8 +28,8 @@ The organization employs only information technology products on the FIPS 201-ap
 
 The following controls are related to this control:
 
-* IA-2
-* IA-8
+* IA-02
+* [IA-08](/private-mendix-platform/nist-controls/ia-08/)
 
 ## Responsibility
 

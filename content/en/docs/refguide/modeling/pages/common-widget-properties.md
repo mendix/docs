@@ -89,6 +89,39 @@ Dynamic classes do not require a data container.
 
 Some widgets, for example snippets and building blocks, have a **Documentation** property which can be used to store developer documentation. This can be used to explain to other developers how to use these widgets. End-users will never see this documentation.
 
+### System Texts {#texts}
+
+Widgets that include translatable texts display an overview of their [system texts](/refguide/system-texts/) in the **System texts** property. The overview lists the texts that the widget defines and the texts it uses from other widgets or from the app. For each text, the overview shows the **Caption** and the **Text** in the current language.
+
+{{< figure src="/attachments/refguide/modeling/pages/common-widget-properties/system-text-grid.png" alt="The Studio Pro properties dialog box showing the widget's system texts. Some texts have overrides, indicated by bold text." class="no-border" >}}
+
+To manage the translations for all widgets in the app, click **Go to system texts** to open the system text editor.
+
+#### Overriding System Texts {#override-system-texts}
+
+A system text applies to all widgets in the app that use it. To use a different text for a single widget, override the system text for that widget:
+
+1. Select the row of the system text you want to override.
+1. Click **Override** to open the **Edit system text override** dialog box. The dialog box shows the **Category**, **Item**, **Original text**, and **Parameters** of the system text.
+1. Click **Edit** to open the [text template](/refguide/text/#caption-template) editor for the override.
+1. Click **OK** to save the override.
+
+{{< figure src="/attachments/refguide/modeling/pages/common-widget-properties/system-text-override.png" alt="The Studio Pro dialog showing the selected system text and its override." class="no-border" >}}
+
+Texts that have an override in the current language are shown in bold in the overview.
+
+You add an override per language. To add an override in another language, change the [current language](/refguide/translatable-texts/#current-language) and repeat the steps above. In languages without an override, the widget shows the system text.
+
+The parameter values of an override can use the parameters of the system text, as well as other variables on the page or snippet.
+
+To remove an override in the current language, select the text and click **Clear override**.
+
+Versions of Studio Pro 11.18 and above show warning CW7291 when an override is identical to the system text. Right-click the warning to remove the override, or to remove all redundant overrides in the app.
+
+{{% alert color="info" %}}
+Overrides for system texts per widget were introduced in Studio Pro 11.17.
+{{% /alert %}}
+
 ## Data Source Section{#data-source}
 
 {{< figure src="/attachments/refguide/modeling/pages/common-widget-properties/data-source-section.png" alt="Data Source Section" class="no-border" >}}
@@ -152,7 +185,7 @@ The attribute can be of one of the following [data types](/refguide/data-types/)
 A label can be used to described the purpose of the widget to the user. The label is shown next to the widget in the user interface. If a label is configured, the widget will be rendered in the browser wrapped in a form group. See [Bootstrap documentation](https://getbootstrap.com/css/#forms).
 
 {{% alert color="info" %}}
-The position of the label in relation to the widget is configured in the **Form orientation** and **Label width (weight)** properties of the data container.
+The position of the label in relation to the widget is configured in the **Form orientation** and **Label width (weight)** properties of the data container. A [pluggable widget](/apidocs-mxsdk/apidocs/pluggable-widgets-property-types/#label) can override this with its own **Label orientation** and **Label width (weight)** properties, as of Mendix [11.18](/releasenotes/studio-pro/11.18/).
 {{% /alert %}}
 
 ### Show Label
@@ -189,9 +222,9 @@ The expression provided is evaluated in the browser and, currently, does not sup
 
 This property can be configured in the following ways:
 
-* **Default** — The position of the label is determined by the read-only style configuration. In the control case, the label is positioned after the control; in the text case, it is positioned before the control.
-* **Before control** — The label is placed before the check box.
-* **After control** — The label is placed after the check box.
+* **Default** – The position of the label is determined by the read-only style configuration. In the control case, the label is positioned after the control; in the text case, it is positioned before the control.
+* **Before control** – The label is placed before the check box.
+* **After control** – The label is placed after the check box.
 
 ## Editability Section{#editability}
 
@@ -201,6 +234,8 @@ This property can be configured in the following ways:
 
 The editable property indicates whether the end-user will be able to change the value displayed by the widget. The possible values are:
 
+{{< expandable-table >}}
+
 | Value                                             | Description                                                                                                                                                                                                                            |
 |---------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Default                                           | The value is editable if the containing data container is editable and if security allows it. For example, if the user that is signed in has write access to the selected attribute (the default value for widgets outside a snippet). |
@@ -208,6 +243,8 @@ The editable property indicates whether the end-user will be able to change the 
 | Never                                             | The value is never editable.                                                                                                                                                                                                           |
 | Conditionally                                     | The value is editable if the specified condition holds (see below).                                                                                                                                                                    |
 | Conditionally (combined with inherited condition) | The value is editable if the specified condition holds and the conditions for all conditional editable data containers also hold.                                                                                                      |
+
+{{< /expandable-table >}}
 
 ### Condition
 
@@ -239,13 +276,18 @@ As the expression is evaluated in the browser, we advise against using secret va
 
 This property determines how the widget is rendered if it is read-only. 
 
-| Value                            | Description                                                                                                                                                                                                                   |
-|----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Based on data view               | Set to `Control` or `Text` by the containing data container. *(Default value for widgets inside a data container)*                                                                                                            |
-| Not enclosed by a data container | Defaults to `Text`. *(Default value for widgets outside a data container)*                                                                                                                                                    |
-| Inherited from snippet call      | Set to `Control` or `Text` by the containing data container of the snippet call, or `Text` when the snippet call is not enclosed by a data container. *(Default value for widgets outside a data container inside a snippet)* |
-| Control                          | Widget is displayed but disabled so the value cannot be modified.                                                                                                                                                             |
-| Text                             | Widget is replaced by a textual representation of the value.                                                                                                                                                                  |
+{{< expandable-table >}}
+
+| Value | Description |
+| ----------------- | ----------- |
+| Based on data view | Set to `Control` or `Text` by the containing data container. *(Default value for widgets inside a data container*) |
+| Not enclosed by a data container | Defaults to `Text`. *(Default value for widgets outside a data container)* |
+| Inherited from snippet call | Set to `Control` or `Text` by the containing data container of the snippet call, or `Text` when the snippet call is not enclosed by a data container. *(Default value for widgets outside a data container inside a snippet)* |
+| Control | Widget is displayed but disabled so the value cannot be modified. |
+| Text | Widget is replaced by a textual representation of the value. |
+
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 Read-only style is not supported on native mobile pages.
 {{% /alert %}}
@@ -282,6 +324,8 @@ Default: *Fixed*
 
 **Examples**
 
+{{< expandable-table >}}
+
 | Value    | Fixed (2) | Fixed (4) | Auto     |
 |----------|-----------|-----------|----------|
 | 19.0     | 19.00     | 19.0000   | 19       |
@@ -289,6 +333,8 @@ Default: *Fixed*
 | 19.9944  | 19.99¹    | 19.9944   | 19.9944  |
 | 19.9999  | 20.00¹    | 19.9999   | 19.9999  |
 | 19.99999 | 20.00¹    | 20.0000¹  | 19.99999 |
+
+{{< /expandable-table >}}
 
 <small>¹ The value is rounded to the nearest decimal with the defined number of decimal places.</small>
 
@@ -344,8 +390,8 @@ The possible values of a predefined validation are the following:
 * **Required** – Can be used for values of *all* data types.
 * **E-mail** – Applies to *String* values.
 * **Positive number** – Applies to *Decimal*, *Integer*, and *Long* values.
-* **Date in the future** – Applies to *Date and time* values — compares the date *and time* to `[%CurrentDateTime%]`.
-* **Date in the past** – Applies to *Date and time* values — compares the date *and time* to `[%CurrentDateTime%]`.
+* **Date in the future** – Applies to *Date and time* values—compares the date *and time* to `[%CurrentDateTime%]`.
+* **Date in the past** – Applies to *Date and time* values—compares the date *and time* to `[%CurrentDateTime%]`.
 
 #### Custom Validation{#custom-validation}
 
@@ -437,8 +483,12 @@ Dynamic classes do not require a data container.
 
 The widget can be made visible to a specific of the user roles available in your application. When activated, this setting will render the widget invisible to all users that are not linked to one of the selected user roles.
 
+{{< expandable-table >}}
+
 | Value            | Description                                                                                                                                                 |
 |------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Applicable roles | The widget is visible if access rules allow it (for example if the user that is signed in has a role for which the target is set to be visible/accessible). |
 | All roles        | The widget is always visible.                                                                                                                               |
 | Selected roles   | This setting will render the widget as invisible to all users that are not linked to one of the selected user roles.                                        |
+
+{{< /expandable-table >}}

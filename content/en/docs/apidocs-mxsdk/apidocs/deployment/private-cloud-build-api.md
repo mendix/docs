@@ -44,6 +44,8 @@ Store the `{GENERATED_PAT}` in a safe location, so you can use it to authorize y
 
 #### Scopes Explanation
 
+{{< expandable-table >}}
+
 | Operation                    | Scopes                                                        |
 |-----------------------------|---------------------------------------------------------------|
 | Build deployment package   | `mx:privatecloud-build:write` and `mx:modelrepository:write`  |
@@ -52,6 +54,8 @@ Store the `{GENERATED_PAT}` in a safe location, so you can use it to authorize y
 | Get deployment package      | `mx:privatecloud-build:read` or `mx:privatecloud-build:write` |
 | Get deployment package list | `mx:privatecloud-build:read` or `mx:privatecloud-build:write` |
 | Get Job                     | `mx:privatecloud-build:read` or `mx:privatecloud-build:write` |
+
+{{< /expandable-table >}}
 
 #### Using the PAT {#using-the-pat}
 
@@ -112,4 +116,4 @@ Follow the steps below to upload a deployment package by using the API.
 
 ## API Reference
 
-{{< swaggerui src="/openapi-spec/private-cloud-build-api.yaml"  >}}
+{{< swaggerui src="/openapi-spec/privatecloud-build-v4.yaml"  >}}

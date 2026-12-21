@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-21 control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-21 |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -26,7 +30,7 @@ Each client of name resolution services either performs this validation on its o
 
 The following controls are related to this control:
 
-* SC-20
+* [SC-20](/private-mendix-platform/nist-controls/sc-20/)
 * SC-22
 
 For more information, refer to the NIST Special Publication 800-81.

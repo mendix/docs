@@ -38,10 +38,12 @@ To make use of New Relic, you need a New Relic API key. To find an existing key 
 
 To send your runtime information to New Relic, you must provide the New Relic API key to your environment.
 
-1. From [Apps](https://sprintr.home.mendix.com), go to the **Environments** page of your app.
+1. From [Projects](https://projects.home.mendix.com), go to the **Environments** page of your app.
 1. Click **Details** on the environment you wish to monitor with New Relic.
 1. Switch to the **Runtime** tab.
 1. Add the following **Custom Environment Variables**:
+
+    {{< expandable-table >}}
 
     | Variable | Description                                                                                                                                                                                                            | Default |
     | --- |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| --- |
@@ -53,6 +55,8 @@ To send your runtime information to New Relic, you must provide the New Relic AP
     | `FLUENTBIT_LOGS_BUFFER_SIZE` | Sets the maximum amount of data (in KB) that the TCP input plugin reads from the socket per read operation. Increasing this value can help to get rid of data flow delay, and errors related to queue buffer overflow. | `128` |
     | `FLUENTBIT_LOGS_MEM_BUF_LIMIT` | Defines the maximum total memory an input plugin can use for buffering log records before they are processed or flushed to storage/output. Limits memory which can be consumed by the Fluentbit agent                  | `50MB` |
     | `APM_ENABLE_ACCESS_LOGS`       | Sends access logs to New Relic when it's set to `true`.Disabled by default.                                                                                                                                            | `false` |
+
+    {{< /expandable-table >}}
 
 1. Return to the **Environments** page for your app and **Deploy** or **Transport** your app into the selected environment.
 
@@ -88,7 +92,7 @@ Mendix recommends using the following tags:
 
 To set these tags, do the following:
 
-1. From [Apps](https://sprintr.home.mendix.com), go to the **Environments** page of your app.
+1. From [Projects](https://projects.home.mendix.com), go to the **Environments** page of your app.
 1. Click **Details** on an environment you are monitoring with New Relic.
 1. On the **Tags** tab, add a tag. This is the string that is sent to New Relic as a tag.
 1. Restart the app.

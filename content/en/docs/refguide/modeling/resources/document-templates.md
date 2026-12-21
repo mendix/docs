@@ -1,5 +1,5 @@
 ---
-title: "Document Templates (Deprecated)"
+title: "Document Templates"
 url: /refguide/document-templates/
 weight: 100
 aliases:
@@ -24,16 +24,17 @@ aliases:
     - /refguide/table-document-template/
     - /refguide/row-document-template/
     - /refguide/cell-document-template/
+deprecated: true
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
 ---
 
 {{% alert color="warning" %}}
-The use of **Document Templates** and the **Generate Document** microflow action is deprecated and will be removed in a future version of Mendix.
+The use of **Document Templates** and the **Generate Document** microflow action is deprecated and will be removed in Mendix 12.
 {{% /alert %}}
 
 ## Introduction
 
-Document Templates, previously used to design templates for exporting documents based on application data in Mendix, along with the **Generate Document** microflow action, are now deprecated and will be removed in a future Mendix release. This guide outlines the recommended alternatives for document generation.
+Document Templates, previously used to design templates for exporting documents based on application data in Mendix, along with the **Generate Document** microflow action, are now deprecated and will be removed in Mendix 12. This guide outlines the recommended alternatives for document generation.
 
 To view the documentation of Document Templates, please refer to the [Mendix 10 documentation](/refguide10/document-templates/) instead.
 
@@ -51,7 +52,7 @@ To generate HTML documents, create the HTML manually and use the token replaceme
 
 ### Microsoft Word
 
-Generating Microsoft Word documents is no longer supported by Mendix. However, there are several alternative solutions available — both free and paid — maintained by Mendix partners and the community that support Word document generation. These can be found in the [Mendix Marketplace](https://marketplace.mendix.com/link/search/word).
+Generating Microsoft Word documents is no longer supported by Mendix. However, there are several alternative solutions available—both free and paid—maintained by Mendix partners and the community that support Word document generation. These can be found in the [Mendix Marketplace](https://marketplace.mendix.com/link/search/word).
 
 ### Other Formats
 

@@ -33,11 +33,11 @@ This guide does not give insights into the product roadmap or internal company o
 
 These are branded Mendix product names. However, they do not always need "Mendix" in front of them in the documentation.
 
-### Apps
+### Projects
 
 Refers to a section of the Mendix Portal. Capitalize in all instances (when used in this context rather than as the plural of "app").
 
-This term replaces "Developer Portal", "Sprintr", "Platform Portal," and "Mendix App Platform." These terms are not to be used in the product UI or documentation.
+This term replaces "Developer Portal", "Sprintr", "Platform Portal," "Mendix App Platform", and "Apps". These terms are not to be used in the product UI or documentation.
 
 ### Mendix on Kubernetes
 
@@ -93,7 +93,7 @@ This is a product name, so don't add a definite article.
 
 ### Mendix Platform
 
-Describes Mendix as a product and encompasses all the products released by Mendix (as in, Studio Pro, Apps, etc.).
+Describes Mendix as a product and encompasses all the products released by Mendix (as in, Studio Pro, Projects, etc.).
 
 Capitalize "Platform" when used in "Mendix Platform."
 
@@ -105,7 +105,7 @@ It is fine to use "the Mendix Platform," but do not use "the Platform" (or "the 
 
 ### Mendix Portal
 
-The Mendix Portal includes Apps (which replaces "Developer Portal"), Control Center, the Mendix Community, Mendix Marketplace, Catalog, and Mendix Support.
+The Mendix Portal includes Projects (which replaces "Developer Portal" and "Apps"), Control Center, the Mendix Community, Mendix Marketplace, Catalog, and Mendix Support.
 
 ### Mendix Studio Pro
 
@@ -142,7 +142,7 @@ Does not need to be capitalized, and "team" should be used without the qualifier
 
 ### app template
 
-This is the term to use to reflect the create-new-app flow UI in Apps.
+This is the term to use to reflect the create-new-app flow UI in Projects.
 
 Do not use "starter app."
 
@@ -151,10 +151,6 @@ Do not use "starter app."
 Capitalize in all instances.
 
 Do not use just "Atlas."
-
-### Basic package
-
-Capitalize "Basic" but not package. Use "Basic package" rather than "Basic license".
 
 ### Build Server
 
@@ -250,7 +246,7 @@ For specific Maia features, use the feature name directly: Logic Recommender, Wo
 
 It is okay to include "Maia" as part of the feature name if it is introduced for the first time or if no near context about Maia is given: Maia Logic Recommender, Maia Workflow Recommender, Maia Translation Generator, for instance.
 
-Maia Chat is an exception: use "Maia Chat" instead of "Chat". Only use "Chat" in very rare cases: as a page title in the left navigation menu under the [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) category.
+As of Studio Pro 11.8, Maia Make replaces Maia's individual features. Refer to "Maia" or "Maia Make" as a set of capabilities. Do not refer to older individual tools, such as "Maia Chat", "Maia for Domain Models", or "Maia for Pages" unless referring to Studio Pro 11.7 and below.
 
 Capitalize in all instances.
 
@@ -420,7 +416,7 @@ This is a generic term, so do not capitalize.
 
 ### Product Owner
 
-Capitalize in all instances of the [team role](/developerportal/general/app-roles/#team-roles).
+Capitalize in all instances of the [team role](/developerportal/access-management/app-roles/#team-roles).
 
 ### production, acceptance, and test environments
 
@@ -450,17 +446,13 @@ Do not use SBoM.
 
 Capitalize in all instances.
 
-### sub-microflow
-
-Spell with a hyphen.
-
 ### Team Server
 
 Capitalize in all instances. Use "the Team Server" or "Mendix Team Server".
 
 ### Technical Contact
 
-Capitalize in all instances of this [role](/developerportal/general/app-roles/#technical-contact).
+Capitalize in all instances of this [role](/developerportal/access-management/app-roles/#technical-contact).
 
 ### Theme Customizer
 

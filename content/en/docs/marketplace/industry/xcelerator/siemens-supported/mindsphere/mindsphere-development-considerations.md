@@ -18,7 +18,7 @@ When you develop a Mendix app that runs on Insights Hub, you need to consider se
 * [Authorizing Insights Hub REST Calls](#mstoken)
 * [Licensing Your App](#licensing)
 * [Local Testing](#localtesting)
-* [Multi-Tenancy](#multitenancy)
+* [Multitenancy](#multitenancy)
 * [Validation](#validation)
 
 The [Limitations](#limitations) section describes limitations that apply to Mendix apps deployed to Insights Hub.
@@ -80,7 +80,7 @@ To license your app, obtain a license key from [Mendix Support](https://support.
 
 If you need to use a corporate web proxy, apply the following settings in Mendix Studio Pro to allow communication with Insights Hub during local development.
 
-{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-development-considerations/proxy-settings.png" alt="Custom tab of the Edit Configuration dialog with http.proxyHost and http.proxyPort settings" width="50%" >}}
+{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-development-considerations/proxy-settings.png" alt="Custom tab of the Edit Configuration dialog with http.proxyHost and http.proxyPort settings" >}}
 
 Contact your local IT department for the `proxyHost` and `proxyPort` values you need.
 
@@ -94,7 +94,7 @@ The SSO module helps you get a valid Insights Hub token locally through **Applic
 
 When you run your app locally, you cannot use SSO to get your credentials. Instead, you are signed in as MxAdmin, and a sign-in screen appears on app startup if the constant **AskForCredentialsOnStartUp** is true. Otherwise, communication with Insights Hub is not possible.
 
-{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-development-considerations/requestapplicationcredentials.png" alt="" width="50%" >}}
+{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-development-considerations/requestapplicationcredentials.png" alt="App requesting Client Id and Client secret" >}}
 
 The app uses the credentials you set up for this application under **App Credentials** in the **Authorization Management** tab of the Insights Hub Developer Cockpit.
 
@@ -103,7 +103,7 @@ The app uses the credentials you set up for this application under **App Credent
 
 Storing the **Client Secret** inside the app is not secure. Use a local environment variable instead. Create a user-specific environment variable with **Variable name** equal to your **Client ID** value and **Variable value** equal to your **Client Secret** value. See step 6 below for information on how to get these values.
 
-{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-development-considerations/envvariables.png" alt="New User Variable dialog with the client ID as variable name and the client secret as variable value" width="50%" >}}
+{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-development-considerations/envvariables.png" alt="New User Variable dialog with the client ID as variable name and the client secret as variable value" >}}
 
 On startup, the system checks for an environment variable whose name equals your **Client ID** value and uses its value as *ClientSecret*. The *ClientID* is built from the following combination:
 
@@ -135,21 +135,21 @@ To create the app credentials:
 
 For more information about creating app credentials, see [Self-Hosted Application – Access Insights Hub APIs](https://developer.mindsphere.io/howto/howto-selfhosted-api-access.html) on the Insights Hub website.
 
-To ensure that the correct application credentials are requested, you must set the following constants in the **LocalDevelopment** folder of the **SiemensInsightsHubSingleSignOn** module in addition to the other configuration constants.
+To ensure that the correct application credentials are requested, you must set the constants in the **LocalDevelopment** folder of the **SiemensInsightsHubSingleSignOn** module in addition to the other configuration constants. These are described in [Configuration](#configuration), below.
 
 {{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-development-considerations/image23.png" alt="LocalDevelopment folder in the SiemensInsightsHubSingleSignOn module containing the local configuration constants" >}}
 
-### Configuration
+### Configuration {#configuration}
 
 **AskForCredentialsOnStartUp**
-
-Set this to *True* to make your app ask for credentials as soon as it starts, before it displays the first page. If you set this to *False*, the app does not ask for credentials, and no token is available for calling Insights Hub APIs.
-
-If you trigger microflows that consume Insights Hub APIs on the home page, setting this to *True* ensures that they work the first time the page is displayed.
 
 {{% alert color="info" %}}
 This setting has no effect on apps that are deployed to the cloud. The credentials page appears only for local deployments.
 {{% /alert %}}
+
+Set this to *True* to make your app ask for credentials as soon as it starts, before it displays the first page. If you set this to *False*, the app does not ask for credentials, and no token is available for calling Insights Hub APIs.
+
+If you trigger microflows that consume Insights Hub APIs on the home page, setting this to *True* ensures that they work the first time the page is displayed.
 
 **CockpitApplicationVersion**
 
@@ -185,7 +185,9 @@ Specify the email used for the local **MxAdmin** user account. If you provide no
 
 ### User Roles
 
+{{% alert color="info" %}}
 If you test different roles in your app, do not use the demo users. Switching between demo users does not correctly populate the tenant and role information from Insights Hub. To test different roles, assign the role to MxAdmin, redeploy, and sign in again.
+{{% /alert %}}
 
 You can find the MxAdmin role in the **Administrator** tab of the **Security** settings of your app.
 
@@ -201,7 +203,7 @@ When SSO identifies a new user, the SSO process generates a random password for 
 This policy is the default in the Insights Hub starter and example apps. Do not change it.
 {{% /alert %}}
 
-## Multi-Tenancy {#multitenancy}
+## Multitenancy {#multitenancy}
 
 In Insights Hub, apps are usually designed to be multitenant, meaning that a single instance of the app serves multiple tenants. A tenant is a representation of a real-world organization. It groups users, data, assets, entities, and many kinds of other properties. The authorization management system controls access to these resources for users of the same tenant.
 
@@ -261,14 +263,14 @@ In this example, limits are set for the user's tenant and applied to a time seri
 
 1. Create the domain model with the **LimitConfig** entity as a specialization of **SiemensInsightsHubSingleSignOn.TenantObject**.
 
-    {{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-development-considerations/image26.png" alt="Limit entity as a specialization of SiemensInsightsHubSingleSignOn.TenantObject" >}}
+    {{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-development-considerations/image26.png" alt="Domain model with the Limit entity as a specialization of SiemensInsightsHubSingleSignOn.TenantObject. Limit has the attributes AssetId (String), Name (String), Limit (Decimal), and AssetTypeFilter (String)" >}}
 
 2. Write a sub-microflow that returns a list of all limits.
-3. Apply the XPath constraint to the **Retrieve Objects** action.
+3. Apply the XPath constraint `[SiemensInsightsHubSingleSignOn.TenantObject_Tenant/SiemensInsightsHubSingleSignOn.Tenant/SiemensInsightsHubSingleSignOn.Account_Tenant='$currentUser']` to the **Retrieve Objects** action.
 
-    {{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-development-considerations/image27.png" alt="Retrieve Objects action for Tutorial.Limit with an XPath constraint on the tenant" width="75%" >}}
+    {{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-development-considerations/image27.png" alt="Retrieve Objects action for Tutorial.Limit with the XPath constraint on the tenant" width="75%" >}}
 
-4. To retrieve the list of limits, call this microflow instead of using the **Retrieve Objects** action. This ensures that tenant-based security is always applied.
+4. To retrieve the list of limits, call this sub-microflow instead of using the **Retrieve Objects** action. This ensures that tenant-based security is always applied.
 
 ## Validation {#validation}
 

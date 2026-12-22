@@ -112,7 +112,7 @@ The example app has two Mendix user roles, *Admin* and *User*. These roles map t
 
 This means that when you give an Insights Hub user the **Admin Role** for the app, that user receives the *admin* scope and therefore has the Mendix user role *admin*.
 
-{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-example-app/roles-and-scopes.png" alt="Relationship of Insights Hub App user roles with Mendix App user roles" >}}
+{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-example-app/roles-and-scopes.png" alt="Relationship of Insights Hub App user roles to Mendix App user roles" >}}
 
 For more information, see [Roles and Scopes for Applications](https://developer.mindsphere.io/concepts/concept-roles-scopes.html#available-roles-of-mindsphere-apis) in the Insights Hub documentation.
 

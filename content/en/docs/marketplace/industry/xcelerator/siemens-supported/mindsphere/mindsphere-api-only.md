@@ -17,7 +17,7 @@ If you have your own user management or SSO solution but want to gather insights
 
 This approach is not a full integration with Insights Hub and has the following limitations:
 
-* You cannot make your app multitenant. For more information, see [Multi-tenancy](/appstore/industry/mindsphere/mindsphere-development-considerations/#multitenancy) in *Insights Hub Development Considerations*.
+* You cannot make your app multitenant. For more information, see [Multitenancy](/appstore/industry/mindsphere/mindsphere-development-considerations/#multitenancy) in *Insights Hub Development Considerations*.
 * You cannot add your app to the Insights Hub Developer Cockpit.
 * End-users cannot use Insights Hub credentials to sign in to your app, so Insights Hub does not know anything about individual app end-users. You must design your app to handle any required security for each end-user.
 * You cannot use fine-grained access control on asset level via SDS.
@@ -43,17 +43,17 @@ You make calls to Insights Hub through REST calls, using the standard Mendix [Ca
 
 To authenticate a call, add an **Access token** action before each **Call REST** action in your microflows. You can find the **Access token** action in the toolbox on the right side.
 
-{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-api-only/AccessTokenToolbox.png" alt="Authentication" >}}
+{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-api-only/AccessTokenToolbox.png" alt="Access token action" >}}
 
 The **Access token** action returns a string that contains an access token, which you can use in the **Call REST** action. In the following example, the token string is named *Token*.
 
-{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-api-only/AccessToken.png" alt="Authentication" >}}
+{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-api-only/AccessToken.png" alt="Microflow with an Access token action that returns a string named Token, followed by a Call REST (GET) action that returns an AssetCount page" >}}
 
 In the REST call, add an HTTP header called *Authorization* and set its value to the access token.
 
-{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-api-only/CallRest.png" alt="Authentication" >}}
+{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-api-only/CallRest.png" alt="Add HTTP header called Authorization" >}}
 
-Authentication succeeds only if you provide the correct credentials to the **Access token** action. To do this, set the following in the **_Use me** folder of the *InsightsHubIIotAuthenticator* module:
+Authentication succeeds only if you provide the correct credentials to the **Access token** action. To do this, set the following constants in the **_Use me** folder of the *InsightsHubIIotAuthenticator* module:
 
 * **ClientID** – the *clientID* from the **Technical User** you generated
 * **ClientSecret** – the *clientSecret* from the **Technical User** you generated
@@ -69,11 +69,11 @@ Authentication succeeds only if you provide the correct credentials to the **Acc
 
         Replace `tenantName`, `region`, and `mindsphere-domain` with the values for your destination tenant. For example, `https://demo.piam.eu1.mindsphere.io/oauth/token?grant_type=client_credentials`.
 
-{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-api-only/ModuleConfiguration.png" alt="Authentication" >}}
+{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-api-only/ModuleConfiguration.png" alt="Location of constants" >}}
 
 Add the **Siemens Insights Hub API Authenticator** module role **User** to all your app's user roles. This ensures that the localized session expired message and title can be loaded during app startup.
 
-{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-api-only/ModuleRole.png" alt="Authentication" >}}
+{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-api-only/ModuleRole.png" alt="Setting module role User in Siemens Insights Hub API Authenticator" >}}
 
 ## Authentication Considerations
 
@@ -91,7 +91,9 @@ Storing the client secret inside the app is not a good idea from a security pers
 Restart Studio Pro after you change or add the environment variable.
 {{% /alert %}}
 
+{{% alert color="warning" %}}
 For security, do not include the **ClientSecret** value when you deploy or commit the app.
+{{% /alert %}}
 
 ### Authenticating for Deployment
 
@@ -108,4 +110,4 @@ To enable the reverse proxy, follow these steps:
 1. Set the constant **EnableMindSphereApiReverseProxy** to *true*.
 2. Add the microflow **RegisterApiReverseProxy** to the [After Startup](/refguide/runtime-tab/#after-startup) microflow (or microflows) that run when the app starts.
 
-{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-api-only/AfterStartup.png" alt="AfterStartup" >}}
+{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-api-only/AfterStartup.png" alt="Adding SiemensInsightsHubAPIAuthenticator.RegisterApiReverseProxy to After startup" >}}

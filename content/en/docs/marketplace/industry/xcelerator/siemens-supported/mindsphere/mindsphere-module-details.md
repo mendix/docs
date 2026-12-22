@@ -19,7 +19,7 @@ aliases:
 This information is for apps that are fully integrated into Insights Hub. It does not apply to apps that only call Insights Hub APIs.
 {{% /alert %}}
 
-This page describes the content of the Insights Hub modules for Mendix apps and what they are used for. To deploy a Mendix app to Insights Hub, see [Deployment on Siemens Insights Hub](/developerportal/deploy/deploying-to-mindsphere/).
+This page describes the content of the Insights Hub modules for Mendix apps and what they are used for. To deploy a Mendix app to Insights Hub, see [ Siemens Insights Hub](/developerportal/deploy/deploying-to-mindsphere/) in the *Deployment* section.
 
 Use this page to troubleshoot deployment issues or to customize your app further.
 
@@ -91,7 +91,7 @@ In addition, Insights Hub SSO uses **IsSubTenantUser** to identify whether the c
 If the same user signs in using a different tenant, Mendix treats them as a different user and uses a user ID instead of a user name.
 {{% /alert %}}
 
-For advice on making your apps multitenant, see [Multi-Tenancy](/appstore/industry/mindsphere/mindsphere-development-considerations/#multitenancy) in *Insights Hub Development Considerations*.
+For advice on making your apps multitenant, see [Multitenancy](/appstore/industry/mindsphere/mindsphere-development-considerations/#multitenancy) in *Insights Hub Development Considerations*.
 
 ### Roles and Scopes {#rolesscopes}
 

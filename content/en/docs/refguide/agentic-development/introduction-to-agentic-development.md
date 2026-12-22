@@ -43,6 +43,20 @@ Your first choice is whether you work in Studio Pro or without it. The following
 
 Work in Studio Pro when you want to see and review each change in the Studio Pro editors as the agent makes it. Work without Studio Pro when you want to use an external AI agent in your usual development environment, on any operating system, or in an automated pipeline. You can open an app that the agent changed with Mendix CLI in Studio Pro to review it.
 
+### Comparing Mendix CLI with Other Tools {#comparing-tools}
+
+Some tools have similar names or overlapping uses. The following table compares them:
+
+| Tool | What It Is | How It Works on Your App | Status |
+| --- | --- | --- | --- |
+| [Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) | A pane in Studio Pro where you run your own coding agent, such as Claude Code. Studio Pro connects the agent to the open app. This is the recommended way to bring your own agent (BYO Agent). | You see each change in the Studio Pro editors as the agent makes it. | Studio Pro 11.18 and above |
+| [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) | A server in Studio Pro. An external AI agent that runs outside Studio Pro connects to it. | You see each change in the Studio Pro editors as the agent makes it. | Part of Studio Pro |
+| [Mendix CLI](/refguide/mendix-cli/) | The recommended tool for working on Mendix apps without Studio Pro. It is a command-line tool and MCP server from Mendix, and you run it with the `mendix` command. | Works without Studio Pro. It writes nothing to your app until you, or the agent, save. | Public Beta |
+| MxCLI | An open-source command-line tool, and the predecessor of Mendix CLI. You run it with the `mxcli` command. | Works without Studio Pro. It reads and changes your app with commands in the Mendix Definition Language (MDL). | Alpha. It is not platform supported. |
+| [mx command-line tool](/refguide/mx-command-line-tool/) | A command-line tool that comes with Studio Pro. | Runs single commands, such as `check` and `convert`, in scripts. | Part of Studio Pro |
+
+To work on Mendix apps without Studio Pro, use Mendix CLI instead of MxCLI.
+
 ## How Agentic Development Changes Software Delivery {#agentic-changes-delivery}
 
 In traditional software delivery, a large part of the effort goes into producing the app, such as writing code and modeling each element by hand. Agentic development changes where the effort goes:

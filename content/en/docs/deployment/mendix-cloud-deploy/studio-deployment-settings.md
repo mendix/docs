@@ -25,7 +25,7 @@ To select a target environment for Studio Pro deployment, do the following:
 
 2. <a id="target"></a>In the **Overview** tab, click **Environment Settings** ({{% icon name="cog" %}}) .
 
-    {{% alert color="info" %}} Only the [Technical Contact](/developerportal/general/app-roles/#technical-contact) can see and click the **Environment Settings**.{{% /alert %}}
+    {{% alert color="info" %}} Only the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) can see and click the **Environment Settings**.{{% /alert %}}
 
 3. In the **Environment Settings** page, select your desired Studio Pro target environment from the environments list.
 

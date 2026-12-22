@@ -18,7 +18,7 @@ Mendix Studio Pro has the requirements listed in the following sections.
 
 [Mendix Studio Pro](/refguide/modeling/) 11 is supported on actively serviced versions of Windows 11. We support running on Windows locally, or locally virtualized.
 
-Mendix Studio Pro 11 can run in beta mode on Apple Silicon (ARM64) Macs running macOS Sonoma 14.0 and above. Starting with Studio Pro 11.12, the native macOS version of Studio Pro supports only Apple Silicon. Intel-based (x64) Macs are no longer supported. This shift allows Mendix to focus on a single native architecture for macOS, improving performance, efficiency, and overall compatibility. For information on known limitations, see the [Known Limitations for Mac](#mac-limitations) section below.
+Mendix Studio Pro 11 can run in beta mode on Apple Silicon (ARM64) Macs running macOS Tahoe 26.0 and above. Starting with Studio Pro 11.12, the native macOS version of Studio Pro supports only Apple Silicon. Intel-based (x64) Macs are no longer supported. This shift allows Mendix to focus on a single native architecture for macOS, improving performance, efficiency, and overall compatibility. For information on known limitations, see the [Known Limitations for Mac](#mac-limitations) section below.
 
 {{% alert color="info" %}}
 While Studio Pro on Mac is in [public beta](/releasenotes/release-status/), Mendix can only verify support for the latest macOS version available. Support for earlier versions is not guaranteed and it is best to update macOS to the newest version when using Studio Pro. 
@@ -38,15 +38,21 @@ The following frameworks are required. They will be installed automatically by t
 
 * Microsoft .NET Desktop Runtime (x64) and all applicable Windows security patches
 
+    {{< expandable-table >}}
+
     | Studio Pro 11.0.0 - 11.6.2 | Studio Pro 11.6.3 and above |
     | --- | --- |
     | .NET 8 Desktop Runtime | .NET 10 Desktop Runtime |
 
-* Microsoft Visual C++ 2019 Redistributable Package (x64)
+    {{< /expandable-table >}}
+
+* Microsoft Visual C++ 2015-2022 Redistributable (x64) for Studio Pro MTS version 11.6 patch versions 14 and above, LTS version 11.12 patch versions 10 and above, and 11.18 and above
+    * For earlier versions of Studio Pro 11, Microsoft Visual C++ 2019 Redistributable Package (x64) is required
 * A Java Developer Kit (JDK) - if not yet installed on your machine, Mendix will install Eclipse Temurin (x64 or ARM64) - see [Java](#java) for the exact version required.
 * Gradle version 9.1 or above - if Gradle is not yet installed on your machine, Mendix will install Gradle version 9.5.1
     * For Studio Pro 11.13 and below, Gradle version 8.5 or above is required
-* Git for Windows (x64) version 2.48.1 or above (for more information, see the [Prerequisites](/refguide/install/#prerequisites) section in *Installing Mendix Studio Pro*)
+* Git for Windows (x64) version 2.56 or above for Studio Pro LTS version 11.12 patch versions 9 and above, and 11.17 and above (for more information, see the [Prerequisites](/refguide/install/#prerequisites) section in *Installing Mendix Studio Pro*)
+    * For Studio Pro 11.16 and below, Git version 2.48.1 or above is required
 * Mendix Native Mobile Builder
 * Microsoft Edge WebView2 Evergreen Runtime (x64)
 
@@ -54,10 +60,15 @@ When you are running Studio Pro on a Parallels virtual machine on an ARM64 devic
 
 * .NET Desktop Runtime (ARM64)
 
+    {{< expandable-table >}}
+
     | Studio Pro 11.0.0 - 11.6.2 | Studio Pro 11.6.3 and above |
     | --- | --- |
     | .NET 8 Desktop Runtime | .NET 10 Desktop Runtime |
 
+    {{< /expandable-table >}}
+
+* Microsoft Visual C++ Redistributable (ARM64) – installed together with the x64 version listed above
 * Microsoft Edge WebView2 Evergreen Runtime (ARM64)
 
 {{% alert color="info" %}}
@@ -91,7 +102,7 @@ Mendix Studio Pro will run on any machine which can run the [minimum requirement
 * **RAM** – recommended 16GB or more depending on the size of your app and how many instances of Studio Pro you want to have open at the same time
 * **Display Resolution** – 1080p (1920x1080)
 
-Mendix Studio Pro on Mac (Beta) runs on any Apple Silicon Mac compatible with [macOS Sonoma](https://support.apple.com/en-us/105113).
+Mendix Studio Pro on Mac (Beta) runs on any Apple Silicon Mac compatible with [macOS Tahoe](https://support.apple.com/en-us/122867).
 
 These requirements also need to be taken into account when using a virtual machine.
 
@@ -140,12 +151,16 @@ Studio Pro does not support Large File Storage (LFS) for any provider.
 
 You can find a list of known limitations below, however, we advise you to check the most up-to-date limitations on respective web sites before considering using a certain service provider.
 
+{{< expandable-table >}}
+
 | Vendor      | Repository Size Limit                      | Push Limit      | Non-LFS File Size Limit | LFS File Size Limit |
 | ----------- | ------------------------------------------ | --------------- | ----------------------- | ------------------- |
 | GitHub      | Warnings on 5 GB, 100 GB theoretical limit | Information n/a | 100 MB¹ (warning 50 MB) | 5 GB                |
 | GitLab      | 5 GB (free) and 250 GB (enterprise)        | 5 GB            | None                    | 5 GB                |
 | Azure Repos | 250 GB                                     | 5 GB            | None                    | 50 GB               |
 | Bitbucket   | 4 GB                                       | 3.5 GB          | None                    | 10 + 100 GB         |
+
+{{< /expandable-table >}}
 
 ¹ You will not be able to work with GitHub, and other providers with a file size limitation, if your .mpr file exceeds the limit. 
 
@@ -217,7 +232,7 @@ The Mendix Docker buildpack supports the following Kubernetes versions:
 ### Operating System {#server-os}
 
 * Microsoft Windows Server 2012 and above
-* Linux: [Debian 10 (Buster)](https://www.debian.org/releases/buster/)
+* Linux: Any Linux distribution capable of running the Java versions listed below. [Debian 10 (Buster)](https://www.debian.org/releases/buster/) is supported exclusively for [m2ee](/developerportal/deploy/linux-m2ee/).
 
 ### Web Server
 
@@ -245,7 +260,7 @@ Current support:
 * [Azure SQL](https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-compatibility-level?view=sql-server-ver17): v12 compatibility mode 160 or higher
 * [MySQL](/refguide/mysql/): 8.4, 9.7
 * [Oracle Database](/refguide/oracle/): 19, 21c, 23ai (including 26ai)
-* PostgreSQL: 14, 15, 16, 17, 18
+* PostgreSQL: 14, 15, 16, 17, 18, 19
 * [SAP HANA](/refguide/saphana/): 2.00.076.00.1705400033
 
 {{% alert color="warning" %}}
@@ -322,9 +337,13 @@ MxBuild is a Windows, Linux, and macOS command-line tool that can be used to bui
 
 * .NET
 
+    {{< expandable-table >}}
+
     | Studio Pro 11.0.0 - 11.6.2 | Studio Pro 11.6.3 and above |
     | --- | --- |
     | .NET 8 | .NET 10 |
+
+    {{< /expandable-table >}}
 
 * JDK 25 (for Studio Pro 11.14 and above) or JDK 21 (for Studio Pro 11.13 and below)
 

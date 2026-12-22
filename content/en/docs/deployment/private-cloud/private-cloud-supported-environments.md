@@ -10,6 +10,10 @@ weight: 100
 Mendix on Kubernetes depends on external services to deploy and run Mendix apps.
 This document covers which providers and services are officially supported by the Mendix Operator.
 
+{{% alert color="warning" %}}
+Mendix on Kubernetes Standalone, where you use the Mendix Operator without connecting it to Mendix Portal or to Private Mendix Platform, does not support Mendix 12 and future Runtime versions. For more information, see [Mendix on Kubernetes Standalone Deprecation FAQ](/developerportal/deploy/private-cloud/standalone-deprecation-faq/).
+{{% /alert %}}
+
 ## Kubernetes Cluster Types
 
 ### Supported Cluster Types{#supported-clusters}
@@ -35,6 +39,8 @@ If deploying to Red Hat OpenShift, you need to specify that specifically when cr
 **STACKIT Kubernetes Engine**
 
 Any Kubernetes version offered by SKE that falls within the [Supported Versions](#supported-versions) range is supported.
+
+Mendix on Kubernetes on STACKIT is also available as a managed offering from LINKIT. For more information, see [Mendix on STACKIT](https://www.linkit.nl/en/expertises/mendix-on-stackit/) on the LINKIT website.
 
 **Azure Government Cloud**
 
@@ -178,12 +184,16 @@ When used together with an [Azure Kubernetes Service](https://azure.microsoft.co
 
 The following databases are supported, and provide the features listed.
 
+{{< expandable-table >}}
+
 | Database | Data Persists | Provisioned by Operator |
 | --- | --- | --- |
 | Ephemeral | No | Yes |
 | Standard PostgreSQL | Yes | Yes |
 | Microsoft SQL Server | Yes | Yes |
 | Dedicated JDBC | Yes | No |
+
+{{< /expandable-table >}}
 
 ### Ephemeral Database
 

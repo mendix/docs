@@ -118,6 +118,7 @@ The OIDC SSO module also has the following limitations:
 * If you use both the [SAML](/appstore/modules/saml/) module and the OIDC SSO module in the same app, each end-user can only authenticate using one IdP.
 * If OIDC SSO is used for API security, it does not validate the value of the `aud` claim, as suggested by [RFC 9068](https://datatracker.ietf.org/doc/html/rfc9068#section-4). Customers should prevent cross-JWT confusion by using unique scope values.
 * The Admin screens have separate tabs for configuring clients that use the Client Credential grant for API security and for situations where your app is used for both SSO and API security. If the first version of your app uses only OIDC SSO for API security and you want to introduce SSO in a later version, the IdP configuration needs to be re-entered on the other tab.
+* If your app uses the OIDC SSO module for both interactive sign-in and API security (access tokens), API calls and SSO sessions for the same end-user can overwrite each other's roles. This can result in missing or excessive privileges. To avoid this, host your APIs in a separate app from the one used for interactive sign-in. This limitation does not apply if API clients use the client credentials grant.
 
 ## Dependencies
 

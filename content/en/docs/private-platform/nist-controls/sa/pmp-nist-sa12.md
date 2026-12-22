@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SA-12 control.
 
+{{< expandable-table >}}
+
 | Control ID | SA-12 |
 | --- | --- |
 | Control category | SA - System and Services Acquisition |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator,  Mendix - Studio Pro/Runtime, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -139,4 +143,4 @@ Mendix is certified with the following security certifications and Attestations.
 
 To know about other components customers are dependent on, and what licenses they make use of, customers can [generate the SBOM of the app](/refguide/sbom-generation/).
 
-The customers can additionally protect their supply chain by [scanning marketplace bundles](/private-mendix-platform/reference-guide/admin/company/#import-content) before importing them from the public Mendix Marketplace.
+The customers can additionally protect their supply chain by [scanning marketplace bundles](/private-mendix-platform/admin-company/marketplace/) before importing them from the public Mendix Marketplace.

@@ -2,7 +2,7 @@
 title: "Upgrading Teamcenter Extension"
 url: /appstore/industry/teamcenter-extension/upgrading-teamcenter-extension/
 description: "Describes Teamcenter Extension from the Mendix Marketplace. Teamcenter Extension facilitates a low-code approach to integrating with Siemens Teamcenter."
-weight: 3
+weight: 40
 aliases:
     - /appstore/modules/siemens-plm/teamcenter-extension/upgrading-teamcenter-extension/
 ---
@@ -42,8 +42,12 @@ Perform the following steps:
 
 Follow the instructions in the table below:
 
+{{< expandable-table >}}
+
 | Error message                                           | How to Solve the Error                                       |
 | ------------------------------------------------------- | ------------------------------------------------------------ |
 | `TeamcenterToolkit.BOMWindow` no longer exists          | <ol><li>Update all references to <br/>`TcConnector.BOMWindow`.</li><li>Search for `TeamcenterToolkit.BOMWindow` to find `BOMapping` parameters where the entity is used, and change it to `TcConnector.BOMWindow`.</li></ol> |
 | `TeamcenterToolkit.top_line` no longer exists           | Update all associations to `TcConnector.top_line`.           |
 | The selected Java action parameter […] no longer exists | Set all the Java action parameters again.                    |
+
+{{< /expandable-table >}}

@@ -33,8 +33,6 @@ paths:
       parameters:
         - $ref: "#/components/parameters/eventOutcome"
         - $ref: "#/components/parameters/resourceId"
-        - $ref: "#/components/parameters/contextId"
-        - $ref: "#/components/parameters/contextType"
         - $ref: "#/components/parameters/resourceType"
         - $ref: "#/components/parameters/searchQuery"
         - $ref: "#/components/parameters/fromDate"
@@ -104,22 +102,6 @@ components:
         type: string
       description: The unique identifier for the affected resource
       example: "resource-123"
-    contextId:
-      name: contextId
-      in: query
-      required: false
-      schema:
-        type: string
-      description: The unique identifier for the affected resource context
-      example: "context-456"
-    contextType:
-      name: contextType
-      in: query
-      required: false
-      schema:
-        type: string
-      description: The type of Context
-      example: "Environment"
     resourceType:
       name: resourceType
       in: query
@@ -427,12 +409,6 @@ components:
     Context:
       type: object
       properties:
-        contextId:
-          type: string
-          description: Unique identifier for the affected resource context
-        contextType: 
-          $ref: "#/components/schemas/ContextAndResourceType"
-          description: Type of Context
         name:
           type: string
           description: Name of the resource context

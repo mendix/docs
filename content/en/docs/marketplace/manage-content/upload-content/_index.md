@@ -72,8 +72,8 @@ Some fields only apply to specific component types, so follow the on-screen prom
 
 6. Select the **Studio Pro Version** on which you built the content.  
 
-7. If you are uploading a widget, select the **Compatible with Mendix React Client** checkbox to indicate compatibility.    
-   This checkbox is mandatory starting with Studio Pro 11.
+7. Mendix scans the component during upload, and shows whether it is compatible with Mendix React Client. If it is not, an alert is displayed, prompting you to ensure support for Mendix React Client.     
+    For Studio Pro versions below 12, findings are non-blocking, so you can proceed with publishing your package. You can click **View Findings** to access the findings window. You can then address the issues and upload a new source file before proceeding to the next step.      
    
 8. Add a version for your component in the **Release Version** section.     
     {{% alert color="warning" %}}Starting with Studio Pro 11.12.0, you need to add the module version in the Studio Pro module settings before exporting the package. The version is stored in the `manifest.json` file which is included in the exported package. Marketplace picks up the version from the `manifest.json` file, so the **Studio Pro Version** and **Release Version** fields cannot be edited while uploading the module. For details, refer to the [Module Version](/refguide/module-settings/#module-version) section of the **Module Settings** page in the Studio Pro guide. {{% /alert %}}  
@@ -122,6 +122,8 @@ The following table describes the open-source software license options available
 Open-source software licenses must abide by a set of compliance rules to ensure the safety of the Mendix ecosystem. Refer to [OSS Compliance for External Developers](/appstore/submit-content/oss-compliance/) for details.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | | **Notes** | **Commercial use allowed?** | **Component code needs to be in public repo?** | **License text required with copyright info in code and distribution artifact?** | **Can modify?** (Mention modifications to code) | **Can consuming apps use without making their code public?** | **Notice files should be distributed with artifact?** | **Original component source code to be distributed with consuming app?** | **Can sub-license?** |
 | --- | --- | --- | --- | --- | --- | --- |  --- | --- | --- |
 | [MIT](https://opensource.org/licenses/MIT) | Add a specific *license.txt* file in your artifacts, i.e. in the *.mpk* package. | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} |
@@ -129,6 +131,8 @@ Open-source software licenses must abide by a set of compliance rules to ensure 
 | **Apache 1.0** | N/A | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} |
 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Add a specific *license.txt* file in your artifacts, i.e. in the *.mpk* package. | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="checkmark-circle-filled" color="green" >}}  |
 | **Creative Commons CC0 1.0 Universal (CC-0)** (Public Domain) | N/A | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="remove-circle-filled" color="red" >}} | {{< icon name="checkmark-circle-filled" color="green" >}} |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The [GNU General Public License (GPL), version 3](https://www.gnu.org/licenses/gpl-3.0.en.html) is not available to use, as everything licensed under GNU GPL is public.    

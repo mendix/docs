@@ -6,16 +6,13 @@ description: "Agents Kit 2: Reference documentation for the GenAI Commons module
 aliases:
     - /agents/reference-guide/commons/
     - /agents/genai-for-mx/commons/
-    - /appstore/modules/genai-commons/
-    - /appstore/modules/genai/commons/
-    - /appstore/modules/genai/genai-for-mx/commons/
 ---
 
 ## Introduction {#introduction}
 
 The [GenAI Commons](https://marketplace.mendix.com/link/component/239448) module combines common generative AI patterns found across various models on the market. Platform-supported GenAI connectors use the underlying data structures and their operations. This makes it easier to develop vendor-agnostic AI-enhanced apps with Mendix, for example by using one of the connectors or the [Conversational UI](/agents/agents-kit-2/reference-guide/conversational-ui/) module.
 
-Connectors that adhere to the GenAI Commons module can be easily swapped, reducing dependency on model providers. The connectors provide a drag-and-drop experience for implementing AI capabilities and help you get started quickly. The module exposes useful operations for building requests to a large language model (LLM) and handling responses.
+Connectors that adhere to the GenAI Commons module can be swapped, reducing dependency on model providers. The connectors provide a drag-and-drop experience for implementing AI capabilities and help you get started quickly. The module exposes useful operations for building requests to a large language model (LLM) and handling responses.
 
 If you want to connect to another LLM provider or your own service, Mendix recommends using the GenAI Commons module in this case too. This speeds up development and ensures that common principles are taken into account. Other developers or consumers of the connector can also adapt to it more quickly.
 
@@ -73,6 +70,8 @@ The `DeployedModel` represents a GenAI model that can be invoked by the Mendix a
 
 The `DeployedModel` entity replaces the capabilities that the `Connection` entity covered for model invocations in earlier versions of GenAI Commons. For knowledge base interactions, the `DeployedKnowledgeBase` entity is used.
 
+{{< expandable-table >}}
+
 | Attribute | Description |
 | --- | --- |
 | `DisplayName` | The display name of the deployed model. |
@@ -85,6 +84,24 @@ The `DeployedModel` entity replaces the capabilities that the `Connection` entit
 | `SupportsStreaming` | Enum to specify if the model supports calling the streaming API. |
 | `SupportsSystemPrompt` | Enum to specify if the model supports system prompts. |
 | `IsActive` | Boolean to specify if the model is active/usable with the current authentication settings and user preference. |
+| `ModelDocumentID` | The ID of the model document for models created in Studio Pro. This is empty if the model was created in the running app. |
+| `_QualifiedName` | The qualified name of the model document for models created in Studio Pro. |
+
+{{< /expandable-table >}}
+
+#### `ConsumedModelResource` {#consumed-model-resource}
+
+The `ConsumedModelResource` represents the connection details of a model provider, such as endpoints and credentials. Each connector module implements its own specialization, for example, the `Configuration` entity of the [OpenAI connector](/agents/agents-kit-2/reference-guide/external-connectors/openai/). Admins configure these objects at runtime, or they are created from model documents defined in Studio Pro.
+
+{{< expandable-table >}}
+
+| Attribute | Description |
+| --- | --- |
+| `ModelDocumentID` | The ID of the model document for resources created in Studio Pro. This is empty if the resource was created in the running app. |
+| `_QualifiedName` | The qualified name of the model document for resources created in Studio Pro. |
+| `GetCredentialsMicroflow` | The name of an optional microflow that returns the credentials for calling the provider's API as a list of `System.HttpHeader` objects. If the microflow has an input parameter, it accepts the specialization. Whether and when the microflow is run depends on the connector. For the OpenAI connector, see [Authenticating with a Microflow](/agents/agents-kit-2/reference-guide/external-connectors/openai/#get-credentials-microflow). |
+
+{{< /expandable-table >}}
 
 #### `ConsumedKnowledgeBase` {#consumed-knowledge-base}
 
@@ -96,21 +113,42 @@ As these objects are created as a specialization by the logic in connectors them
 
 The `ConsumedKnowledgeBase` entity was introduced in module version 6.0.0. To migrate data from earlier versions, refer to the [GenAI migration guide](/agents/agents-kit-1/reference-guide/migration-guide/#march-2026).
 
+{{< expandable-table >}}
+
 | Attribute | Description |
 | --- | --- |
 | `DisplayName` | The display name of the consumed knowledge base. | 
 | `Architecture` | The architecture of the consumed knowledge base, for example, Mendix Cloud or Amazon Bedrock. |
 | `CollectionIdentifierLabel` | The name of a deployed knowledge base (collection) in the language of the provider (for example, **Index** for Azure Search Resources). This is used in the front end when building agents. |
 | `RetrievalMicroflow` | The microflow to retrieve information for the specified knowledge base resource. |
-| `GetCollectionsMicroflow` | The microflow to run to retrieve selectable options for collections present in the specified consumed knowledge base. |
-| `GetDeployedKnowledgeBaseMicroflow` | The microflow to retrieve selectable options for collections present in the specified consumed knowledge base. |
+| `GetCollectionsMicroflow` | The microflow to run to retrieve selectable options for collections present in the specified consumed knowledge base. The microflow returns a list of [CollectionOption](#collection-option) objects. |
+| `GetDeployedKnowledgeBaseMicroflow` | The microflow to retrieve the connector-specific specialization of `DeployedKnowledgeBase` based on the chosen collection identifier. |
 | `IsSelectable` | Boolean to specify if the knowledge base resource is active or usable when defining agents. |
+| `ModelDocumentID` | The ID of the model document for knowledge bases created in Studio Pro. This is empty if the knowledge base was created in the running app. |
+| `_QualifiedName` | The qualified name of the model document for knowledge bases created in Studio Pro. |
+
+{{< /expandable-table >}}
+
+#### `CollectionOption` {#collection-option}
+
+A `CollectionOption` represents a selectable collection of data (for example, an index) inside a [ConsumedKnowledgeBase](#consumed-knowledge-base). The microflow stored in the `GetCollectionsMicroflow` attribute of the consumed knowledge base returns a list of these objects, which are shown as options in the front end, for example, when building agents.
+
+{{< expandable-table >}}
+
+| Attribute | Description |
+| --- | --- |
+| `Identifier` | The technical identifier of the collection. |
+| `DisplayName` | The display name of the collection. |
+
+{{< /expandable-table >}}
 
 #### `DeployedKnowledgeBase` {#deployed-knowledge-base}
 
 The `DeployedKnowledgeBase` represents a GenAI knowledge base collection that can be added to the request when calling an LLM. It refers to a discrete dataset as part of the [ConsumedKnowledgeBase](#consumed-knowledge-base). It contains a display name, a technical name (or identifier), the name of the microflow to be run for the specified knowledge base specialization, and other relevant information to connect to the knowledge base. These objects are created by the connectors themselves (see their specializations), allowing admins to configure them at runtime.
 
 The `DeployedKnowledgeBase` entity replaces the capabilities covered by the `Connection` entity for knowledge base interaction in earlier versions of GenAI Commons. 
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -120,13 +158,19 @@ The `DeployedKnowledgeBase` entity replaces the capabilities covered by the `Con
 | `Microflow` |  The microflow to run to retrieve information for the specified knowledge base. |
 | `IsActive` | Boolean to specify if the knowledge base is active and usable with the current authentication settings and user preference. |
 
-#### `InputModality` {#Usage}
+{{< /expandable-table >}}
+
+#### `InputModality` {#input-modality}
 
 Accepted input modality of the associated deployed model.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
 | `ModelModality` | The type of information the model accepts as input. |
+
+{{< /expandable-table >}}
 
 #### `Usage` {#Usage}
 
@@ -135,6 +179,8 @@ This entity represents usage statistics of a call to an LLM. It refers to a comp
 Following the principles of GenAI Commons, it must be stored based on the response for every successful call to a system of an LLM provider. This applies only to text and file operations and embedding operations.
 
 The data stored in this entity is to be used later on for token consumption monitoring.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -148,10 +194,14 @@ The data stored in this entity is to be used later on for token consumption moni
 | `_DeploymentIdentifier` | Internal object used to identify the DeployedModel used. |
 | `EndTime` | The end time after the final model invocation is completed. |
 
+{{< /expandable-table >}}
+
 #### `Trace` {#trace}
 
 A trace represents the whole LLM interaction from the first user message until the final assistant's response was returned, including tool calls.
 The data stored in this entity is to be used later on for traceability use cases.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -165,10 +215,16 @@ The data stored in this entity is to be used later on for traceability use cases
 | `HasError` | Indicates if any span call has failed. |
 | `_AgentVersionId` | The ID of the agent version (if applicable) as sent via the request. |
 | `_ConversationId` | The ID of the conversation (if applicable) as sent via the request. Usually created by the model provider. |
+| `_AgentName` | The name of the agent (if applicable) as sent via the request. |
+| `_AgentVersionNumber` | The version number of the agent (if applicable) as sent via the request. |
+
+{{< /expandable-table >}}
 
 #### `Span` {#span}
 
 A span is created for each interaction between Mendix and the LLM (such as chat completions, tool calling, etc.). The generalized object is typically not used; instead, its specializations are used.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -180,9 +236,13 @@ A span is created for each interaction between Mendix and the LLM (such as chat 
 | `Output` | The output of the span. |
 | `IsError` | Indicates if the call failed. If so, the span's output will contain the error message that was also logged. |
 
+{{< /expandable-table >}}
+
 #### `ModelSpan` {#model-span}
 
 A model span is created for each interaction between Mendix and the LLM where content is generated (sent as the assistant's message). Typically, this is a request for text generation. In addition to the [Span's](#span) attributes, it also contains the following:
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -190,20 +250,30 @@ A model span is created for each interaction between Mendix and the LLM where co
 | `OutputTokens` | Number of tokens in the generated response. |
 | `_DeploymentIdentifier` | Internal object used to identify the `DeployedModel` that was used. |
 
+{{< /expandable-table >}}
+
 #### `ToolSpan` {#tool-span}
 
 A tool span is created for each tool call requested by the LLM. The tool call is processed in GenAI Commons, and the result is sent back to the model. In addition to the [Span's](#span) attributes, it also contains the following:
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
 | `ToolName` | The name of the tool that was called. |
 | `ToolDescription` | The description of the tool. |
 | `_ToolCallId` | The ID of the tool call used by the model to map an assistant message containing a tool call with the output of the tool call (tool message). |
-| `ToolCallStatus` | The current status of the tool call. |
+| `ToolCallStatus` | The current status of the tool call. For more information, see the [ENUM_ToolCallStatus](#enum-toolcallstatus) section. |
+| `DisplayName` | The name of the tool as shown to users. This is the `DisplayTitle` of the [Tool](#tool), or its `Name` if no display title is set. |
+| `DisplayDescription` | The description of the tool as shown to users. This is the `DisplayDescription` of the [Tool](#tool), or its `Description` if no display description is set. |
+
+{{< /expandable-table >}}
 
 #### `KnowledgeBaseSpan` {#knowledge-base-span}
 
 A knowledge base span is created for each knowledge base retrieval tool call requested by the LLM. The tool call is processed in GenAI Commons, and the result is sent back to the model. In addition to the [ToolSpan's](#tool-span) attributes, it also contains the following:
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -212,34 +282,49 @@ A knowledge base span is created for each knowledge base retrieval tool call req
 | `MaxNumberOfResults` | The maximum number of results that was specified during the retrieval. |
 | `KBDisplayName` | The display name of the deployed knowledge base that was specified during the retrieval. |
 
+{{< /expandable-table >}}
+
 #### `MCPSpan` {#mcp-span}
 
 An MCP span is created for each tool invocation over the Model Context Protocol via the [MCP Client module](/agents/agents-kit-2/reference-guide/mcp-modules/mcp-client/). The tool call is processed on the MCP server, usually outside of this application, and the result is sent back to the model. In addition to the [ToolSpan's](#tool-span) attributes, it also contains the following:
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
 | `ServerName` | The name of the server where the tool resides. |
 
+{{< /expandable-table >}}
+
 #### `Request` {#request} 
 
 The `Request` is an input object for the chat completions operations defined in the platform-supported GenAI-connectors and contains all content-related input needed for an LLM to generate a response for the given chat conversation. 
 
+{{< expandable-table >}}
+
 | Attribute | Description |
 | --- | --- |
-| `_Id` | The unique identifier of the session. Reuse the same value to continue the same session. |
+| `_ID` | The unique identifier of the session. Reuse the same value to continue the same session. |
 | `SystemPrompt` | Provides the model with context, instructions, or guidelines. |
 | `MaxTokens` | Maximum number of tokens per request. |
 | `Temperature` | Controls the randomness of the model response. Low values generate a more predictable output, while higher values allow creativity and diversity. Mendix recommends steering either the temperature or `TopP`, but not both. |
 | `TopP` | An alternative to temperature for controlling the randomness of the model response. `TopP` defines a probability threshold so that only words with probabilities greater than or equal to the threshold will be included in the response. Mendix recommends steering either the temperature or `TopP`, but not both. |
 | `ToolChoice` | Controls which (if any) tool is called by the model. For more information, see the [ENUM_ToolChoice](#enum-toolchoice) section containing a description of the possible values. |
 | `_AgentVersionId` | The `AgentVersionId`, set if the execution of the request was called from an Agent. |
+| `_AgentName` | The name of the agent, set if the execution of the request was called from an Agent. |
+| `_AgentVersionNumber` | The version number of the agent, set if the execution of the request was called from an Agent. |
+| `_IsStudioProPlaygroundCall` | Set to *true* for requests created from the Agent Editor playground in Studio Pro to bypass certain features, such as human-in-the-loop settings. Do not set this manually. |
 | `SaveToolCallHistory` | Indicates if the tool calls are stored for later continuation (must be implemented). |
 | `UseStreamingAPI` | Indicates whether the LLM call uses streaming. |
 | `StreamingResponseWriterId` | Indicates whether streaming data is pushed to the UI. Do not set this manually. It is set in the backend only when a Conversational UI chat interface is used with an agent that has streaming enabled. |
 
+{{< /expandable-table >}}
+
 #### `Message` {#message}
 
 A message that is part of the request or the response. Each instance contains data (text, file collection) that needs to be taken into account by the model when processing the completion request. 
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -248,6 +333,8 @@ A message that is part of the request or the response. Each instance contains da
 | `MessageType` | The type of the message can be either text or file. File means that the associated FileCollection is taken into account. For more information, see the [ENUM_MessageType](#enum-messagetype) section.|
 | `ToolCallId` | The ID of the tool call proposed by the model that this message is responding to. Only applicable for messages with the role `tool`. |
 
+{{< /expandable-table >}}
+
 #### `FileCollection` {#filecollection}
 
 This is an optional collection of files that is part of a Message. It is used for patterns like *vision*, where image files are sent along with the user message for the model to process. It functions as a wrapper entity for files and has no attributes.
@@ -255,6 +342,8 @@ This is an optional collection of files that is part of a Message. It is used fo
 #### `FileContent` {#filecontent}
 
 This is a file in a collection of files that belongs to a message. Each instance represents a single file. Currently, only files of the type *image* and *document* are supported.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -265,6 +354,8 @@ This is a file in a collection of files that belongs to a message. Each instance
 | `FileExtension` | Extension of the file, for example, *png* or *pdf*. Note that this attribute may only be filled if the ContentType equals *Base64* and can be empty. | 
 | `FileName` | If a FileDocument is added, the `Filename` is extracted automatically. | 
 
+{{< /expandable-table >}}
+
 #### `ToolCollection` {#toolcollection}
 
 This is an optional collection of tools to be sent along with the `Request`. Using tool call capabilities (also known as function calling) may not be supported by certain AI providers or models. This entity functions as a wrapper entity for tools and has no attributes.
@@ -272,6 +363,8 @@ This is an optional collection of tools to be sent along with the `Request`. Usi
 #### `Tool` {#tool}
 
 A tool in the tool collection. This is sent along with the request to expose a list of available tools. In the response, the model can suggest calling a certain tool (or multiple tools in parallel) to retrieve additional data or perform certain actions.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -285,6 +378,8 @@ A tool in the tool collection. This is sent along with the request to expose a l
 | `DisplayTitle` | (Optional) A title meant for users if tools are shown in the UI. |
 | `UserAccessApproval` | Controls how the tool calling should behave. <br/>HiddenForUser (Default): automatic tool approval, tools are not shown to users.<br/>VisibleForUser: automatic tool approval, tools are visible to users.<br/>UserConfirmationRequired: user decides if tools are called or not. |
 
+{{< /expandable-table >}}
+
 #### `Function` {#function}
 
 A tool of the type *function*. This is a specialization of [Tool](#tool) and represents a microflow in the same Mendix app. The return value of this microflow when run as a function is sent to the model in the next iteration and hence must be of type String.
@@ -297,26 +392,40 @@ Since this microflow runs in the context of the user, you can make sure that it 
 
 A tool of the type *function*. This is a specialization of [Tool](#tool) and represents a microflow in the same Mendix app. It is typically used internally inside connector operations to enable the model with a knowledge base retrieval.
 
+{{< expandable-table >}}
+
 | Attribute | Description |
 | --- | --- |
 | `MinimumSimilarity` | The minimum similarity score (usually 0-1) of the passed chunk and the knowledge chunks in the knowledge base. |
 | `MaxNumberOfResults` | The maximum number of results to retrieve from the knowledge base. |
 
+{{< /expandable-table >}}
+
+#### `Computer` {#computer}
+
+A tool of the type *computer*. This is a specialization of [Tool](#tool) and represents a microflow that can communicate with a virtual machine to enable computer use. Computer use is a beta capability that is not supported by all providers and models.
+
 #### `StopSequence` {#stopsequence}
 
 For many models, `StopSequence` can pass a list of character sequences (for example, a word) along with the request. The model stops generating content when a word from that list occurs next.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
 | `Sequence` | A sequence of characters that prevents the model from generating further content. |
 
+{{< /expandable-table >}}
+
 #### `Response` {#response}
 
 The response returned by the model contains usage metrics and a response message.
 
+{{< expandable-table >}}
+
 | Attribute | Description |
 | --- | --- |
-| `_ID_` | The unique identifier of the session. Reuse the same value to continue the same session. If no ID was set by the LLM connector, an internal ID is created. | 
+| `_ID` | The unique identifier of the session. Reuse the same value to continue the same session. If no ID was set by the LLM connector, an internal ID is created. | 
 | `RequestTokens` | Number of tokens in the request. | 
 | `ResponseTokens` | Number of tokens in the generated response. |
 | `TotalTokens` | Total number of tokens (request + response). |
@@ -324,9 +433,13 @@ The response returned by the model contains usage metrics and a response message
 | `StopReason` | The reason why the model stopped generating further content. For possible values, see the provider's documentation. | 
 | `ResponseText` | The text content of the response message. | 
 
+{{< /expandable-table >}}
+
 #### `ToolCall` {#toolcall}
 
 A tool call object may be generated by the model in certain scenarios, such as a function call pattern. This entity is only applicable for messages with role `assistant`.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -334,13 +447,18 @@ A tool call object may be generated by the model in certain scenarios, such as a
 | `ToolType` | The type of the tool. View AI provider documentation for supported types. |
 | `ToolCallId` | A model-generated ID of the proposed tool call. It is used by the model to map an assistant message containing a tool call with the output of the tool call (tool message). |
 | `Input` | The raw tool JSON input generated by the model, usually passed for external tools where no mapping to a microflow is required. |
-| `Status` | The current status of the ToolCall to determine next steps and UI display. |
+| `Status` | The current status of the ToolCall to determine next steps and UI display. For more information, see the [ENUM_ToolCallStatus](#enum-toolcallstatus) section. |
 | `ToolResult` | The result of the tool call. |
 | `IsError` | Indicates if the tool call failed. |
+| `InternalToolType` | Internal attribute that helps to determine the type of tool. Do not use. |
+
+{{< /expandable-table >}}
 
 #### `Reference` {#reference}
 
 An optional reference for a response message.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -348,11 +466,15 @@ An optional reference for a response message.
 | `Content` | The content of the reference. |
 | `Source` | The source of the reference (for example, a URL). | 
 | `SourceType` | The type of the source. For more information, see [ENUM_SourceType](#enum-sourcetype). |
-| `Index` | Used to make references identifiable and sortable.| 
+| `_Index` | Used to make references identifiable and sortable.| 
+
+{{< /expandable-table >}}
 
 #### `Citation` {#citation}
 
 An optional citation. This entity can visualize the link between a part of the generated text and the actual text in the source on which the generated text was based.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -360,6 +482,8 @@ An optional citation. This entity can visualize the link between a part of the g
 | `EndIndex` | An index that marks the end of a citation in a larger document. | 
 | `Text` | The part of the generated text that contains a citation. | 
 | `Quote` | Contains the cited text from the reference. |
+
+{{< /expandable-table >}}
 
 #### `ChunkCollection` {#chunkcollection}
 
@@ -371,15 +495,21 @@ This entity represents a collection of chunks. It is a wrapper entity for [Chunk
 
 A piece of information (InputText) and the corresponding embeddings vector retrieved from an Embeddings API. This is the relevant entity if you need to generate embedding vectors but do not need to store them in a knowledge base.
 
+{{< expandable-table >}}
+
 | Attribute | Description |
 | --- | --- |
 | `InputText` | The input text to create the embedding for. |
 | `EmbeddingVector` | The corresponding embedding vector of the input text. |
 | `_Index` | Internal attribute. Do not use. |
 
+{{< /expandable-table >}}
+
 #### `KnowledgeBaseChunk` {#knowledgebasechunk-entity}
 
 This entity represents a discrete piece of knowledge that can be used for embedding and storage operations. As a specialization of [Chunk](#chunk-entity), it is the appropriate entity to use when both generating embedding vectors and storing them in a knowledge base.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -389,6 +519,8 @@ This entity represents a discrete piece of knowledge that can be used for embedd
 | `MxEntity` | If the KnowledgeBaseChunk was based on a Mendix object during creation, this contains its full entity name at the time of creation. |
 | `Similarity` | If the chunk was retrieved from the knowledge base as part of a similarity search (for example, nearest neighbors retrieval), this contains the cosine similarity to the input vector for the retrieval that was executed. |
 
+{{< /expandable-table >}}
+
 #### `MetadataCollection` {#metadatacollection-entity}
 
 An optional collection of metadata. This is a wrapper entity for one or more [Metadata](#metadata-entity) objects for a [KnowledgeBaseChunk](#knowledgebasechunk-entity).
@@ -397,22 +529,32 @@ An optional collection of metadata. This is a wrapper entity for one or more [Me
 
 This entity represents additional information to be stored with the [KnowledgeBaseChunk](#knowledgebasechunk-entity) in the knowledge base. At the insertion stage, you can link multiple metadata objects to a KnowledgeBaseChunk as needed. These metadata objects consist of key-value pairs used for custom filtering during retrieval. Retrieval operates on an exact string-match basis for each key-value pair, returning records only if they match all metadata records specified in the search criteria.
 
+{{< expandable-table >}}
+
 | Attribute | Description |
 | --- | --- |
 | `Key` | The name of the metadata and typically indicates how to interpret the value. |
 | `Value` | The value of the metadata that provides additional information about the chunk in the context of the given key. |
 
+{{< /expandable-table >}}
+
 #### `EmbeddingsOptions` {#embeddingsoptions-entity}
 
 An optional input object for the embedding operations to set optional request attributes.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
 | `Dimensions`| The number of dimensions the resulting output embeddings should have. |
 
+{{< /expandable-table >}}
+
 #### `EmbeddingsResponse` {#embeddingsresponse-entity}
 
 The response returned by the model contains token usage metrics. Not all connectors or models might support token usage metrics.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -420,9 +562,13 @@ The response returned by the model contains token usage metrics. Not all connect
 | `TotalTokens` | Total number of tokens used in the request. |
 | `DurationMilliseconds` | Duration in milliseconds for the call to be finished. |
 
+{{< /expandable-table >}}
+
 #### `ImageOptions` {#imageoptions-entity}
 
 An optional input object for the image generation operations to set optional request attributes.
+
+{{< expandable-table >}}
 
 | Attribute | Description |
 | --- | --- |
@@ -433,38 +579,50 @@ An optional input object for the image generation operations to set optional req
 | `CfgScale` | Can be used to influence the randomness of the generation. Adjusts the balance between adherence to the prompt and creative randomness in the image generation process. |
 | `ImageGenerationType` | The type of image generation. Currently, only text to image is supported. For more information, see [ENUM_ImageGenerationType](#enum-imagegenerationtype). |
 
+{{< /expandable-table >}}
+
 ### Microflow Activities {#microflows}
 
 Use the exposed microflows and Java Actions to map the required information for GenAI operations from your custom app implementation to the GenAI model and vice versa. 
 
 #### GenAI (Generate) {#genai-generate}
 
-Chat completions, embeddings, and image generation operations can be used by passing a [DeployedModel](#deployed-model) object of the desired connector. The action calls the internally assigned microflow of the connector and returns the response. Operations from different connectors can be exchanged very easily without much additional development effort.
+Chat completions, embeddings, and image generation operations can be used by passing a [DeployedModel](#deployed-model) object of the desired connector. The action calls the internally assigned microflow of the connector and returns the response. Operations from different connectors can be exchanged without much additional development effort.
 
 It is recommended that you adapt to the same interface when developing custom chat completions or image generation operations, such as integration with different AI providers. The generic interfaces are described below. For more detailed information, refer to the documentation of the connector that you want to use, since it may expect specializations of the generic GenAI common entities as an input.
 
 ##### Chat Completions (With History) {#chat-completions-with-history}
 
-The `Chat Completions (with history)` operation supports more complex use cases where a list of (historical) messages (for example, comprising the conversation or context so far) is sent as part of the request to the LLM. Note that the response might not be complete if tools with [UserAccessApproval](#enum-useraccessapproval) other than `HiddenForUser` are added or the request specifies that the tool messages should be stored ([SaveToolCallHistory](#request)). In such cases, implement the logic to call the action again, with [toolcalls](#toolcall) appended to the assistant's message as well as messages of role tool to the request. If you are using the [ConversationalUI](/agents/agents-kit-2/reference-guide/conversational-ui/#human-in-the-loop) module, this is automatically handled.
+The `Chat Completions (with history)` operation supports more complex use cases where a list of (historical) messages (for example, comprising the conversation or context so far) is sent as part of the request to the LLM. Note that the response might not be complete if tools with [UserAccessApproval](#enum-useraccessapproval) other than `HiddenForUser` are added or the request specifies that the tool messages should be stored ([SaveToolCallHistory](#request)). In such cases, implement the logic to call the action again, with [tool calls](#toolcall) appended to the assistant's message as well as messages of role tool to the request. If you are using the [ConversationalUI](/agents/agents-kit-2/reference-guide/conversational-ui/#human-in-the-loop) module, this is automatically handled.
 
 ###### Input Parameters
+
+{{< expandable-table >}}
 
 | Name | Type | Notes | Description |
 | --- | --- | --- |--- |
 | `DeployedModel` | [DeployedModel](#deployed-model) | mandatory | The DeployedModel entity replaces the Connection entity. It contains the name of the microflow to run for the specified model and other information relevant to connect to a model. The OutputModality of the DeployedModel needs to be Text. |
 | `Request` | [Request](#request) | mandatory | An object that contains messages, optional attribute, and an optional [ToolCollection](#toolcollection). |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `Response` | [Response](#response) | A `Response` object that contains the assistant's response. |
 
+{{< /expandable-table >}}
+
 ##### Chat Completions (Without History) {#chat-completions-without-history}
 
-The `Chat Completions (without history)` operation supports scenarios where there is no need to send a list of (historic) messages comprising the conversation so far as part of the request. Note that the response might not be complete if tools with [UserAccessApproval](#enum-useraccessapproval) other than `HiddenForUser` are added or the request specifies that the tool messages should be stored ([SaveToolCallHistory](#request)). In such cases, implement a logic to call the action again, with [toolcalls](#toolcall) appended to the assistant's message as well as messages of role tool to the request. For more information, refer to [Human in the loop](/agents/agents-kit-2/reference-guide/conversational-ui/#human-in-the-loop).
+The `Chat Completions (without history)` operation supports scenarios where there is no need to send a list of (historic) messages comprising the conversation so far as part of the request. Note that the response might not be complete if tools with [UserAccessApproval](#enum-useraccessapproval) other than `HiddenForUser` are added or the request specifies that the tool messages should be stored ([SaveToolCallHistory](#request)). In such cases, implement a logic to call the action again, with [tool calls](#toolcall) appended to the assistant's message as well as messages of role tool to the request. For more information, refer to [Human in the loop](/agents/agents-kit-2/reference-guide/conversational-ui/#human-in-the-loop).
 
 ###### Input Parameters
+
+{{< expandable-table >}}
 
 | Name | Type | Notes | Description |
 | --- | --- | ---| --- |
@@ -473,11 +631,17 @@ The `Chat Completions (without history)` operation supports scenarios where ther
 | `OptionalRequest` | [Request](#request) | optional | An optional object that contains optional attributes and an optional [ToolCollection](#toolcollection). If no Request is passed, one is created. |
 | `OptionalFileCollection` | [FileCollection](#filecollection) | optional | An optional collection of files to be sent along with the request to use vision or document chat. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `Response` | [Response](#response) | A `Response` object that contains the assistant's response.|
+
+{{< /expandable-table >}}
 
 ##### Generate Embeddings (Chunk Collection) {#embeddings-chunk-collection}
 
@@ -485,17 +649,25 @@ The `Generate Embeddings (Chunk Collection)` operation allows the invocation of 
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 | --- | --- | ---| --- |
 | `ChunkCollection` | [ChunkCollection](#chunkcollection) | mandatory | A ChunkCollection with Chunks for which an embedding vector should be generated. Use operations from GenAI commons to create a ChunkCollection and add Chunks or KnowledgeBaseChunks to it. |
 | `DeployedModel` | [DeployedModel](#deployed-model) | mandatory | The DeployedModel entity replaces the Connection entity. It contains the name of the microflow to run for the specified model and other information relevant to connecting to a model. The OutputModality needs to be Embeddings. |
 | `EmbeddingOptions` | [EmbeddingsOptions](#embeddingsoptions-entity) | optional | Can be used to pass optional request attributes. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `EmbeddingsResponse` | [EmbeddingsResponse](#embeddingsresponse-entity) | An response object that contains the token usage statistics and the corresponding embedding vector as part of a ChunkCollection. |
+| `EmbeddingsResponse` | [EmbeddingsResponse](#embeddingsresponse-entity) | A response object that contains the token usage statistics and the corresponding embedding vector as part of a ChunkCollection. |
+
+{{< /expandable-table >}}
 
 ##### Generate Embeddings (String) {#embeddings-string}
 
@@ -503,17 +675,25 @@ The `Generate Embeddings (String)` operation allows the invocation of the embedd
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 | --- | --- | ---| --- |
 | `InputText` | String | mandatory | Input text to create the embedding vector. |
 | `DeployedModel` | [DeployedModel](#deployed-model) | mandatory | The DeployedModel entity replaces the Connection entity. It contains the name of the microflow to run for the specified model and other information relevant to connecting to a model. The OutputModality needs to be Embeddings. |
 | `EmbeddingOptions` | [EmbeddingsOptions](#embeddingsoptions-entity) | optional | Can be used to pass optional request attributes.|
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `EmbeddingsResponse` | [EmbeddingsResponse](#embeddingsresponse-entity) | A response object that contains the token usage statistics and the corresponding embedding vector as part of a ChunkCollection |
+
+{{< /expandable-table >}}
 
 ##### Generate Image {#generate-image}
 
@@ -521,17 +701,25 @@ The `Generate Image` operation supports the generation of images based on a `Use
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 | --- | --- | --- |--- |
 | `DeployedModel` | [DeployedModel](#deployed-model) | mandatory | The DeployedModel entity replaces the Connection entity. It contains the name of the microflow to run for the specified model and other information relevant to connect to a model. The OutputModality needs to be Image. |
 | `UserPrompt` | String | mandatory | The description the image will be based on. |
 | `ImageOptions` | [ImageOptions](#imageoptions-entity) | optional | Can be used to pass optional request attributes. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `Response` | [Response](#response) | A `Response` object that contains the assistant's response including a `FileContent` which needs to be used in [Get Generated Image (Single)](#image-get-single) or [Get Generated Images (List)](#image-get-list).|
+
+{{< /expandable-table >}}
 
 #### GenAI (Request Building) {#genai-request-building}
 
@@ -543,6 +731,8 @@ This microflow can add a new [Message](#message) to the [Request](#request) obje
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 | --- | --- | --- | --- |
 | `Request` | [Request](#request) | mandatory | The request object that contains the functional input for the model to generate a response. |
@@ -550,17 +740,25 @@ This microflow can add a new [Message](#message) to the [Request](#request) obje
 | `FileCollection` | [FileCollection](#filecollection) | optional | An optional collection of files that are part of the message. |
 | `ContentString` | String | mandatory | The textual content of the message. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `Message` | [Message](#message) | The message that was created and added to the request. |
+
+{{< /expandable-table >}}
 
 ##### Create Request {#chat-create-request}
 
 Use this microflow to create a request for a chat completion operation. This is the request object that contains the top-level functional input for the language model to generate a response.
 
 ###### Input Parameters
+
+{{< expandable-table >}}
 
 | Name | Type | Notes | Description |
 | --- | --- | --- | --- |
@@ -569,11 +767,17 @@ Use this microflow to create a request for a chat completion operation. This is 
 | `MaxTokens` | Integer/Long | Depends on AI provider or model | The maximum number of tokens to generate in the chat completion. The total length of input tokens and generated tokens is limited by the model's context length. This attribute is optional. |
 | `TopP` | Decimal | optional | An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with Top_p probability mass. Mendix recommends altering Top_p or Temperature but not both. This attribute is optional. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `Request` | [Request](#request) | The created request object. |
+
+{{< /expandable-table >}}
 
 ##### Files: Add File to Collection {#add-file-to-collection}
 
@@ -581,13 +785,17 @@ Use this microflow to add a file to an existing [FileCollection](#filecollection
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 | --- | --- | --- | --- |
 | `FileCollection` | [FileCollection](#filecollection) | mandatory | The wrapper object for Files. The File Collection is an optional part of a [Message](#message). |
 | `URL` | String | Either URL or FileDocument is required. | The URL of the file. |
 | `FileDocument` | `System.FileDocument` | Either URL or FileDocument is required. | The file for which the contents are part of a message. |
 | `ENUM_FileType` | [ENUM_FileType](#enum-filetype) | mandatory | The type of the file. |
-| `TextContent` | String | mandatory | An optional text content describing the file content or giving it a specific name. |
+| `TextContent` | String | optional | An optional text content describing the file content or giving it a specific name. |
+
+{{< /expandable-table >}}
 
 ###### Return Value
 
@@ -599,6 +807,8 @@ To include files within a message, you must provide them in the form of a file c
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 | --- | --- | --- | --- |
 | `URL` | String | Either URL or FileDocument is required. | The URL of the file. |
@@ -606,17 +816,25 @@ To include files within a message, you must provide them in the form of a file c
 | `ENUM_FileType` | [ENUM_FileType](#enum-filetype) | mandatory | The type of the file. |
 | `TextContent` | String | optional | An optional text content describing the file content or giving it a specific name. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `FileCollection` | [FileCollection](#filecollection) | The created file collection with the new file associated with it. |
 
+{{< /expandable-table >}}
+
 ##### Tools: Add Function to Request {#add-function-to-request}
 
-Adds a new Function to a [ToolCollection](#toolcollection) that is part of a Request. Use this action to expose microflows as tools to the LLM via [function calling](/agents/function-calling/). If supported by the LLM connector, the chat completion operation calls the right functions based on the LLM response and continues the process until the assistant's final response is returned.
+Adds a new Function to a [ToolCollection](#toolcollection) that is part of a Request. Use this action to expose microflows as tools to the LLM via [function calling](/agents/glossary/#tool-calling). If supported by the LLM connector, the chat completion operation calls the right functions based on the LLM response and continues the process until the assistant's final response is returned.
 
 ###### Input Parameters
+
+{{< expandable-table >}}
 
 | Name | Type | Notes | Description |
 | --- | --- | --- | --- |
@@ -628,6 +846,8 @@ Adds a new Function to a [ToolCollection](#toolcollection) that is part of a Req
 | `DisplayTitle` | String | optional | A title meant for users if tools are shown in the UI. |
 | `DisplayDescription` | String | optional | A description meant for users if tools are shown in the UI. |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 Since this microflow runs in the context of the user, you can make sure that it only shows data that is relevant to the current user.
 The microflow can have none, a single, or multiple primitive input parameters such as Boolean, Datetime, Decimal, Enumeration, Integer, or String. Additionally, they may accept the [Request](#request) or [Tool](#tool) objects as inputs. The microflow can only return a String value. 
@@ -636,9 +856,13 @@ Note that calling the microflow may fail if the model passes parameters in the w
 
 ###### Return Value
 
+{{< expandable-table >}}
+
 | Name | Type | Description |
 | --- | --- | --- |
 | `Function` | [Function](#function) | The function object that was added to [ToolCollection](#toolcollection) which is part of the request. This object can be used optionally as input for controlling the tool choice of the [Request](#request), see [Tools: Set Tool Choice](#set-toolchoice). |
+
+{{< /expandable-table >}}
 
 ##### Tools: Set Tool Choice {#set-toolchoice}
 
@@ -646,11 +870,15 @@ Use this microflow to control how the model determines which function to use (ty
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 | --- | --- | --- | --- |
 | `Request` | [Request](#request) | mandatory | The request for which to set a tool choice. |
 | `Tool` | [Tool](#tool) | Required if `ENUM_ToolChoice` equals `tool`. | Specifies the tool to be used. Required if the `ENUM_ToolChoice` equals `tool`; ignored for all other enumeration values. |
 | `ENUM_ToolChoice` | [ENUM_ToolChoice](#enum-toolchoice) | mandatory | Determines the tool choice. For more information, see the [ENUM_ToolChoice](#enum-toolchoice) section for a list of the available values. |
+
+{{< /expandable-table >}}
 
 ###### Return Value
 
@@ -658,11 +886,13 @@ This microflow does not have a return value.
 
 ##### Tools: Add Knowledge Base {#add-knowledge-base-to-request}
 
-This tool adds a function that performs a retrieval from a knowledge base to a [ToolCollection](#toolcollection) that is part of a Request. Use this microflow when you have knowledge bases in your application that may be called to retrieve the required information as part of a GenAI interaction. If you want the model to be aware of these knowledge base, you can use this operation to add them as functions to the request. If supported by the LLM connector, the chat completion operation calls the appropriate knowledge base function based on the LLM response and continue the process until the assistant's final response is returned.
+This tool adds a function that performs a retrieval from a knowledge base to a [ToolCollection](#toolcollection) that is part of a Request. Use this microflow when you have knowledge bases in your application that may be called to retrieve the required information as part of a GenAI interaction. If you want the model to be aware of these knowledge bases, you can use this operation to add them as functions to the request. If supported by the LLM connector, the chat completion operation calls the appropriate knowledge base function based on the LLM response and continues the process until the assistant's final response is returned.
 
 `ConsumedKnowledgeBase` objects have provider-specific specializations, for example, `MxCloudKnowledgeBaseResource` for Mendix Cloud.
 
 ###### Input Parameters
+
+{{< expandable-table >}}
 
 | Name | Type | Notes | Description |
 | --- | --- | --- | --- |
@@ -676,6 +906,8 @@ This tool adds a function that performs a retrieval from a knowledge base to a [
 | `MetadataCollection` | Object | optional | Optional: Contains a list for additional filtering in the retrieve. Only chunks that comply with the metadata labels will be returned. |
 | `DisplayTitle` | String | optional | A title meant for users if knowledge base retrievals are shown in the UI. |
 | `IsVisible` | Boolean | optional | If set to true, the knowledge base is visible for the user in chat. | 
+
+{{< /expandable-table >}}
 
 ###### Return Value
 
@@ -691,16 +923,24 @@ This operation processes a response that was created by an image generation oper
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 |---|---|---|---|
 | `ResponseImageEntity` | Entity | mandatory | Specifies the entity of the returned image. Must be of type `System.Image` or its specializations. |
 | `Response` | [Response](#response) | mandatory | The response that was returned by an image generation operation. It points to a message with the FileContent to create the image. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 |---|---|---|
 | `GeneratedImageList` | List of type determined by `ResponseImageEntity` | The list of generated images. |
+
+{{< /expandable-table >}}
 
 ##### Get Generated Image (Single) {#image-get-single}
 
@@ -708,16 +948,24 @@ This operation processes a response that was created by an image generation oper
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 |---|---|---|---|
 | `ResponseImageEntity` | Entity | mandatory | Specifies the entity of the returned image. Must be of type `System.Image` or its specializations. |
 | `Response` | [Response](#response) | mandatory | The response that was returned by an image generation operation. It points to a message with the FileContent to create the image. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 |---|---|---|
 | `GeneratedImage` | Object of type determined by `ResponseImageEntity` | The generated image. |
+
+{{< /expandable-table >}}
 
 ##### Get References {#chat-get-references}
 
@@ -725,15 +973,23 @@ Use this microflow to get the list of references that may be included in the mod
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 |---|---|---|---|
 | `Response` | [Response](#response) | mandatory | The response object. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 |---|---|---|
-| `ReferenceList` | List of [Reference](#reference) | The references with optional citations were part of the response message. |
+| `ReferenceList` | List of [Reference](#reference) | The references with optional citations that were part of the response message. |
+
+{{< /expandable-table >}}
 
 ##### Get Response Text {#chat-get-model-response-text}
 
@@ -741,15 +997,23 @@ This microflow can get the content from the latest assistant message over associ
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 |---|---|---|---|
 | `Response` | [Response](#response) | mandatory | The response object. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 |---|---|---|
 | `ResponseText` | String | The string `Content` of the message with role `assistant` that was generated by the model as a response to a user message. |
+
+{{< /expandable-table >}}
 
 #### GenAI (Request Building, Expert)
 
@@ -759,10 +1023,14 @@ This microflow can be used to add an optional [StopSequence](#stopsequence) to t
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 |---|---|---|---|
 | `Request` | [Request](#request) | mandatory | The request object that contains the functional input for the model to generate a response. |
 | `StopSequence` | String | mandatory | The stop sequence string, which is used to make the model stop generating tokens at a desired point. |
+
+{{< /expandable-table >}}
 
 ###### Return Value
 
@@ -774,17 +1042,25 @@ This microflow creates new [ImageOptions](#imageoptions-entity).
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 |--- |--- |--- |--- |
-| `Height` | Integer/Long | optional | To set Width. |
-| `Width` | Integer/Long | optional | To set Height. |
+| `Height` | Integer/Long | optional | To set Height. |
+| `Width` | Integer/Long | optional | To set Width. |
 | `NumberOfImages` | Integer/Long | optional | To set NumberOfImages to create. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 |--- |--- |--- |
 | `ImageOptions` | [ImageOptions](#imageoptions-entity) | The newly created ImageOptions object. |
+
+{{< /expandable-table >}}
 
 #### GenAI Knowledge Base (Content) {#genai-knowledgebase-content}
 
@@ -796,22 +1072,32 @@ This microflow adds a new [Chunk](#chunk-entity) to the [ChunkCollection](#chunk
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 |--- |--- |--- |--- |
 | `InputText` | String | mandatory | Input text to generate an embedding vector. |
 | `ChunkCollection` | [ChunkCollection](#chunkcollection) | mandatory | The ChunkCollection to add the new Chunks to. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 |--- |--- |--- |
 | `Chunk` | [Chunk](#chunk-entity) | The added Chunk object. |
+
+{{< /expandable-table >}}
 
 ##### Chunks: Add KnowledgeBaseChunk to ChunkCollection{#chunkcollection-add-knowledgebasechunk}
 
 This Java action adds a new [KnowledgeBaseChunk](#knowledgebasechunk-entity) to the ChunkCollection to create the input for embeddings or knowledge base operations. Optionally, a MetadataCollection can be added for more advanced filtering. Use [Initialize MetadataCollection with Metadata](#knowledgebase-initialize-metadatacollection) to instantiate a MetadataCollection first, if needed.
 
 ###### Input Parameters
+
+{{< expandable-table >}}
 
 | Name | Type | Notes | Documentation |
 |--- |--- |--- |--- |
@@ -821,11 +1107,17 @@ This Java action adds a new [KnowledgeBaseChunk](#knowledgebasechunk-entity) to 
 | `MxObject` | Type parameter | optional | This parameter is used to capture the Mendix object to which the chunk refers. This can be used for finding the record in the Mendix database later on after the retrieval step. |
 | `MetadataCollection` | [MetadataCollection](#metadatacollection-entity) | optional | An optional MetadataCollection that contains extra information about the KnowledgeBaseChunk. Any key-value pairs can be stored. In the retrieval operations, it is possible to filter on one or multiple metadata key-value pairs. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 |--- |--- |--- |
 | `KnowledgeBaseChunk` | [KnowledgeBaseChunk](#knowledgebasechunk-entity) | The added KnowledgeBaseChunk object. |
+
+{{< /expandable-table >}}
 
 ##### Chunks: Initialize ChunkCollection {#chunkcollection-create}
 
@@ -837,9 +1129,13 @@ This microflow has no input parameters.
 
 ###### Return Value
 
+{{< expandable-table >}}
+
 | Name | Type | Description |
 |--- |--- |--- |
 | `ChunkCollection` | [ChunkCollection](#chunkcollection) | The newly created ChunkCollection object. |
+
+{{< /expandable-table >}}
 
 ##### Embeddings: Create EmbeddingsOptions {#embeddingsoptions-create}
 
@@ -847,15 +1143,23 @@ This microflow creates new [EmbeddingsOptions](#embeddingsoptions-entity).
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 |--- |--- |--- |--- |
 | `Dimensions` | Integer/Long | optional | The number of dimensions the resulting output embedding vectors should have. See connector documentation for supported values and models. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 |--- |--- |--- |
 | `EmbeddingsOptions` | [EmbeddingsOptions](#embeddingsoptions-entity) | The newly created EmbeddingsOptions object. |
+
+{{< /expandable-table >}}
 
 ##### Embeddings: Get First Vector from Response {#embeddings-get-first-vector}
 
@@ -863,15 +1167,23 @@ This microflow gets the first embedding vector from the response of an embedding
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 |--- |--- |--- |--- |
 | `EmbeddingsResponse` | [EmbeddingsResponse](#embeddingsresponse-entity) | mandatory | Response object that gets returned by the embeddings operations. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 |--- |--- |--- |
 | `Vector` | String | The first vector from the response. |
+
+{{< /expandable-table >}}
 
 ##### Knowledge Base: Add Metadata to MetadataCollection {#knowledgebase-add-metadata}
 
@@ -879,11 +1191,15 @@ This microflow adds a new [Metadata](#metadatacollection-entity) object to a giv
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 |--- |--- |--- |--- |
 | `Key` | String | mandatory | The name of the metadata; typically indicates how to interpret the value. |
 | `Value` | String | mandatory | The value of the metadata that provides additional information about the chunk in the context of the given key. |
 | `MetadataCollection` | [MetadataCollection](#metadatacollection-entity) | mandatory | The MetadataCollection to which the new Metadata object will be added. |
+
+{{< /expandable-table >}}
 
 ###### Return Value
 
@@ -895,22 +1211,32 @@ This microflow creates a new [MetadataCollection](#metadatacollection-entity) an
 
 ###### Input Parameters
 
+{{< expandable-table >}}
+
 | Name | Type | Notes | Description |
 |--- |--- |--- |--- |
 | `Key` | String | mandatory | The name of the metadata; typically indicates how to interpret the value. |
 | `Value` | String | mandatory | The value of the metadata that provides additional information about the chunk in the context of the given key. |
 
+{{< /expandable-table >}}
+
 ###### Return Value
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 |--- |--- |--- |
 | `MetadataCollection` | [MetadataCollection](#metadatacollection-entity) | The newly created MetadataCollection object. |
+
+{{< /expandable-table >}}
 
 ### Enumerations {#enumerations} 
 
 #### `ENUM_MessageRole` {#enum-messagerole}
 
 `ENUM_MessageRole` provides a list of message author roles. 
+
+{{< expandable-table >}}
 
 | Name | Caption | Description |
 | --- | --- | --- |
@@ -919,36 +1245,52 @@ This microflow creates a new [MetadataCollection](#metadatacollection-entity) an
 | `system` | **System** | A system message can be used to specify the assistant persona or give the model more guidance and context. This is typically specified by the developer to steer the model response. | 
 | `tool` | **Tool** | A tool message contains the return value of a tool call as its content. Additionally, a tool message has a `ToolCallId` that is used to map it to the corresponding previous assistant response which provides the tool call input. | 
 
+{{< /expandable-table >}}
+
 #### `ENUM_MessageType` {#enum-messagetype}
 
 `ENUM_MessageType` provides a list of ways of interpreting a message object.
+
+{{< expandable-table >}}
 
 | Name | Caption | Description |
 | --- | --- | --- |
 | `Text` | **Text** | The message represents a normal message and contains text content in the `Content` attribute. | 
 | `File` | **File** | The message contains file data and the files in the associated [FileCollection](#filecollection) should be taken into account. |
 
+{{< /expandable-table >}}
+
 #### `ENUM_ContentType` {#enum-contenttype}
 
 `ENUM_ContentType` provides a list of possible file content types, which describe how the file data is encoded in the `FileContent` attribute on the [FileContent](#filecontent) object that is part of the Message.
 
+{{< expandable-table >}}
+
 | Name | Caption | Description |
 | --- | --- | --- |
-| `URL` | **Url** | The content of the file can be found on a (publicly available) URL which is provided in the `FileContent` attribute. |
+| `Url` | **Url** | The content of the file can be found on a (publicly available) URL which is provided in the `FileContent` attribute. |
 | `Base64` | **Base64** | The content of the file can be found as a base64-encoded string in the `FileContent` attribute. |
+
+{{< /expandable-table >}}
 
 #### `ENUM_FileType` {#enum-filetype}
 
 `ENUM_FileType` provides a list of file types. Currently, only *image* and *document* are supported file types. Not all file types might be supported by all AI providers or models.
+
+{{< expandable-table >}}
 
 | Name | Caption | Description |
 | --- | --- | --- |
 | `image` | **Image** | The file represents an image (for example, a *.png* file). | 
 | `document` | **Document** | The file represents a document (for example, a *.pdf* file). | 
 
+{{< /expandable-table >}}
+
 #### `ENUM_ToolChoice` {#enum-toolchoice}
 
 `ENUM_ToolChoice` provides a list of ways to control which (if any) tool is called by the model. Not all tool choices might be supported by all AI providers or models.
+
+{{< expandable-table >}}
 
 | Name | Caption | Description |
 | --- | --- | --- |
@@ -957,35 +1299,69 @@ This microflow creates a new [MetadataCollection](#metadatacollection-entity) an
 | `any` | **Any** | Any function will be called. Not available for all providers and might be changed to auto. |
 | `tool` | **Tool** | A particular tool needs to be called, which is the one specified over association `ToolCollection_ToolChoice`. |
 
+{{< /expandable-table >}}
+
 #### `ENUM_UserAccessApproval` {#enum-useraccessapproval}
 
 `ENUM_UserAccessApproval` provides a list of ways to control how tool calling should behave in relation to user visibility and approval.
 
+{{< expandable-table >}}
+
 | Name | Caption | Description |
 | --- | --- | --- |
-| `HiddenForUser` | **HiddenForUser** | Automatic tool approval; tools are not shown to users. (default value) |
-| `VisibleForUser` | **VisibleForUser** | Automatic tool approval; tools are visible to users. |
-| `UserConfirmationRequired` | **UserConfirmationRequired** | User decides if tools are called or not. |
+| `HiddenForUser` | **Hidden for User** | Automatic tool approval; tools are not shown to users. (default value) |
+| `VisibleForUser` | **Visible for User** | Automatic tool approval; tools are visible to users. |
+| `UserConfirmationRequired` | **User Confirmation Required** | User decides if tools are called or not. |
+
+{{< /expandable-table >}}
+
+#### `ENUM_ToolCallStatus` {#enum-toolcallstatus}
+
+`ENUM_ToolCallStatus` provides a list of statuses of a [ToolCall](#toolcall). The status determines whether a tool is executed and how the tool call is shown to users. The final status after execution depends on the `UserAccessApproval` of the [Tool](#tool). For more information, see the [ENUM_UserAccessApproval](#enum-useraccessapproval) section.
+
+{{< expandable-table >}}
+
+| Name | Caption | Description |
+| --- | --- | --- |
+| `Pending` | **Pending** | The tool call has not been approved or declined yet. Tool calls that require user confirmation keep this status until the user decides. (default value) |
+| `Approved` | **Approved** | The tool call was approved, either automatically or by the user, and the tool can be executed. |
+| `Declined` | **Declined** | The user declined the tool call. The tool is not executed. |
+| `ExecutedHidden` | **ExecutedHidden** | The tool was executed automatically and is not shown to users. |
+| `ExecutedVisible` | **ExecutedVisible** | The tool was executed automatically and is shown to users. |
+| `ExecutedApproved` | **ExecutedApproved** | The tool was executed after the user approved the tool call. |
+| `ExecutedDeclined` | **ExecutedDeclined** | The user declined the tool call, and the model was informed that the tool call was declined. |
+
+{{< /expandable-table >}}
 
 #### `ENUM_SourceType` {#enum-sourcetype}
 
 `ENUM_SourceType` provides a list of source types, which describes how the pointer to the `Source` attribute on the [Reference](#reference) object should be interpreted to get the source location. Currently, only `Url` is supported.
 
+{{< expandable-table >}}
+
 | Name | Caption | Description |
 | --- | --- | --- |
 | `Url` | **Url** | The `Source` attribute contains the URL to the source on the internet. |
+
+{{< /expandable-table >}}
 
 #### `ENUM_ImageGenerationType` {#enum-imagegenerationtype}
 
 `ENUM_ImageGenerationType` describes how the image generation operation is to be used. Currently, only text to image is supported.
 
+{{< expandable-table >}}
+
 | Name | Caption | Description |
 | --- | --- | --- |
 | `TEXT_TO_IMAGE` | **TEXT_TO_IMAGE** | The LLM will generate an image (or multiple images) based on a text description. |
 
+{{< /expandable-table >}}
+
 #### `ENUM_ModelModality` {#enum-modalmodality}
 
-`ENUM_ModelModality` describes the modalities that the model supports input or output.
+`ENUM_ModelModality` describes the modalities that the model supports as input or output.
+
+{{< expandable-table >}}
 
 | Name | Caption | Description |
 | --- | --- | --- |
@@ -997,15 +1373,21 @@ This microflow creates a new [MetadataCollection](#metadatacollection-entity) an
 | `Video` | **Video** | The model supports video. |
 | `Other` | **Other** | The model supports another modality. |
 
+{{< /expandable-table >}}
+
 #### `ENUM_ModelSupport` {#enum-modalsupport}
 
 `ENUM_ModelSupport` describes if the model supports certain functionality.
+
+{{< expandable-table >}}
 
 | Name | Caption | Description |
 | --- | --- | --- |
 | `_True` | **True** | The model supports the functionality. |
 | `_False` | **False** | The model does not support the functionality. |
 | `Unknown` | **Unknown** | The support is currently unknown. |
+
+{{< /expandable-table >}}
 
 ## Troubleshooting
 

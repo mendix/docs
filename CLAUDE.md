@@ -17,7 +17,7 @@ When instructions conflict, follow this order of precedence:
 
 ### Critical Constraints
 
-* Edit existing files in place using the Edit tool. Do not create new files unless explicitly requested.
+* Edit existing files in place using the Edit tool. Do not create new files unless explicitly requested. When a new file is requested, suggest that the user run `/docs-draft`.
 * Preserve meaning and intent. Make the smallest set of edits that fully resolves the request.
 * Never add product claims, technical behavior, ticket numbers, or release facts unless explicitly requested and sourced from provided content.
 
@@ -33,11 +33,17 @@ Make these changes autonomously without asking:
 
 Ask for confirmation before making these changes:
 * Deleting substantial content (more than a sentence)
-* Changing URLs or anchor IDs that may be referenced elsewhere (always use Grep to check for references first)
+* Changing URLs or anchor IDs that may be referenced elsewhere (always search for references first)
 * Major structural reorganization or moving content between files
 * Changing the meaning or technical accuracy of content
 * Adding new sections, examples, or substantial content not explicitly requested
 * Making changes that could affect functionality or user workflows
+
+## Tool Use
+
+Default to the dedicated file tools (Read, Edit, Write, and Glob or Grep when available) over shell commands, which usually need extra approvals. For example, use Read with offset and limit instead of `cat`, `head`, `tail`, or `sed -n`, and Edit instead of `sed` or `awk`. Use Bash or a script when it's clearly the better choice, such as for bulk changes or counting.
+
+To resolve a documentation URL (for example, `/community-tools/contribute-to-mendix-docs/`) to its source Markdown file, run `bash .claude/scripts/resolve-doc-url.sh "/url/path/"` instead of spawning an agent.
 
 ## Project Overview
 
@@ -52,7 +58,7 @@ The canonical tree is **`/content/en/docs`**. Top‑level directories correspond
 * **Index files (`_index.md`)** define landing pages or categories. They often use `cascade` to pass metadata to children and may set `type`, `layout`, `no_list`, `description_list`, etc.
 * Other `.md` files represent individual articles, how‑tos, reference topics, release notes, etc. File names must be simple, lowercase, and hyphen‑separated.
 
-Before creating a new file, use Glob to explore the directory structure and understand where the topic belongs.
+Before creating a new file, explore the directory structure and understand where the topic belongs.
 
 ## Style Standards
 
@@ -62,6 +68,7 @@ Before creating a new file, use Glob to explore the directory structure and unde
 * **Terminology** – Capitalize product names (Mendix Portal, Studio Pro, Team Server); use "microflow", "nanoflow", etc. consistently. Never use e.g. or i.e.
 * **Text formatting** – Reserve bold for UI labels, button names, menu items, or other interface text, or for introductions in list items. Don't use italics except to refer to titles and sections. Use wording or alert shortcodes for emphasis; don't use text formatting for emphasis. Use code font only to wrap literal code, filenames, paths, or command-line input. Use `<kbd>` for keyboard shortcuts.
 * **Headings** – H1 is generated from the front‑matter title. Subsequent headings increment by one level at a time. Don't use bold or italics as a replacement for headings. Use title case. Never start headings with numerals.
+* **Subsections** – A subsection is the content under a heading one level below its section, such as an H3 under an H2. Add one only for two or more parts that each need a paragraph or more. For a set of options or components that contain figures or tables, use one subsection per member instead of a list or table. Keep procedure steps in a numbered list, even with figures. A linked part can be shorter or stand alone if it has an anchor ID.
 * **Lists and tables** – Bullet lists use asterisks; ordered lists use numbers followed by a period. If there are more than three data points per item, use a table instead. Use the same syntax and structure for all list items in a given list. Use complete sentences to introduce lists and tables, not partial sentences completed with the list items.
 * **Indentation** – Four spaces for sub-lists and nested content. Alerts in lists are an exception:  don't indent alert lines but do omit preceding blank line.
 * **Links** – Link using the target page's `url` front matter field, not its file system path (e.g., `/deployment/` from front matter, not `content/en/docs/deployment/_index.md`). Use descriptive link text such as the page title, not "click here". To link to a heading, add an anchor ID (`{#anchor-id}`) next to the heading and use that ID in the URL (for example, `[Prerequisites](/deployment/mendix-cloud/#prerequisites)` to link to a heading in another page or `[Prerequisites](#prerequisites)` to link to a heading in the same page).
@@ -80,17 +87,11 @@ When encountering style questions not covered in this file, read the relevant st
 
 Project‑specific preferences are also documented in the templates; consult them for tricky formatting cases.
 
-## URL Resolution and Modification
-
-To resolve a documentation URL (for example, `/community-tools/contribute-to-mendix-docs/`) to its source Markdown file, run `bash .claude/scripts/resolve-doc-url.sh "/url/path/"` instead of spawning an agent.
-
-When modifying URLs or anchor IDs, search for the old value across all documentation files and update every reference in the same change to prevent broken links.
-
 ## Technical Implementation Details
 
 ### Front Matter
 
-All Markdown files begin with YAML metadata.
+All Markdown files begin with YAML metadata. For all pages, the required sections are front matter and the introduction; other sections vary by content type.
 
 * `title` – Human‑readable page title. (Required)
 * `url` – Page URL. Start and end with `/`, use only lowercase letters, numbers, and hyphens. Doesn't need to match the file path. Must be unique. (Required)
@@ -113,14 +114,15 @@ Hugo shortcodes start with `{{`. Some common ones:
   {{< figure src="/attachments/quickstarts/part1/3.login.png" alt="Sign in to Studio Pro" max-width="80%" >}}
   ```
 
-* `alert` – Callouts of `color` (required) `info` or `warning`.
+* `alert` – Callouts of `color` (required) `info` or `warning`. Use one for information that doesn't fit the flow of text: `info` for context, such as a version-specific behavior, and `warning` for risk, such as data loss, an action that can't be undone, or a beta feature. Keep alerts to one or two short paragraphs.
+
   ```md
   {{% alert color="warning" %}}
   This action cannot be undone.
   {{% /alert %}}
   ```
 
-* `icon` – Inline SVG icons stored in `static/mx-icons` (`name` required, optional `color`) for use in UI descriptions.
+* `icon` – Inline SVG icons (`name` required, optional `color`). Choose `name` from the file names in `static/mx-icons`, without `.svg`. For common icons and their standard tooltips, see `content/en/docs/community-tools/contribute-to-mendix-docs/icon-demo.md`. Show an icon in parentheses after its bold tooltip text, like this:
 
   ```md
   Click **Delete** ({{< icon name="trash-can" >}}).
@@ -134,17 +136,6 @@ Less common shortcodes (`button`, `expandable-table`, `youtube`, `vidyard`, `swa
 2. **Check front matter** - Confirm the required fields (`title`, `url`, `description`) are present and follow the Front Matter rules above.
 3. **Proofread and edit** - Apply style, clarity, terminology, accessibility (alt text, `figure` shortcode), and structure fixes. Keep the meaning unless the user asks otherwise. Stop and ask before any change listed under "Ask for confirmation".
 4. **Verify links** - Link by page `url`, not file path, and confirm each target exists. If you changed or removed a `url` or anchor ID, search all docs for the old value and update every reference.
-
-## Content Creation Workflow
-
-If asked to create new content:
-
-1. Read the appropriate template from `templates/`: `how-to-template.md`, `reference-template.md`, `marketplace-component-page-template.md`, or `release-notes-template.md`.
-2. Use Write tool to create the new file based on the template.
-3. Remove comment lines (`#`) from the template.
-4. Follow the editorial workflow above.
-
-For all pages, required sections are front matter and the introduction; other sections vary by content type.
 
 ## Safety Rules
 

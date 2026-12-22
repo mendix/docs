@@ -25,12 +25,16 @@ Typically, the Extensibility API requires you to return a view model for your UI
 
 The following table lists the APIs that allow you to add custom UI and the corresponding view model base class:
 
+{{< expandable-table >}}
+
 | UI element                     | API for adding UI                        | Base class for view model      |
 |--------------------------------|------------------------------------------|--------------------------------|
 | Tab (in working area)          | `IDockingWindowManager.OpenTab(...)`     | `WebViewTabViewModel`          |
 | Document tab (in working area) | `AppExplorerExtension.EditDocument(...)` | `WebViewDocumentTabViewModel`  |
 | Dockable pane                  | `DockablePaneExtension.Open(...)`        | `WebViewDockablePaneViewModel` |
 | Modal dialog                   | `IDialogService.ShowDialog(...)`         | `WebViewModalDialogViewModel`  |
+
+{{< /expandable-table >}}
 
 The view model base classes are `abstract`, so you are required to create your own view model class that derives from the base class.
 

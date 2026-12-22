@@ -5,8 +5,6 @@ linktitle: "Agent Commons"
 description: "Agents Kit 2: Reference documentation for the Agent Commons module, which enables building, testing, and refining agents at runtime."
 aliases:
     - /agents/reference-guide/agent-commons/
-    - /agents/genai-for-mx/commons/
-    - /appstore/modules/genai/genai-for-mx/agent-commons/
 ---
 
 ## Introduction
@@ -33,7 +31,7 @@ Typical use cases for Agent Commons include:
 
 The Agent Commons module offers the following features:
 
-* Agent Builder UI components and data model for managing, storing, and rapidly iterating on agent versions at runtime. No app deployment is required to update an agent.
+* Agent Builder UI components and data model for managing, storing, and iterating on agent versions at runtime. No app deployment is required to update an agent.
 
 * Drag-and-drop operations for calling both task and chat agents from microflows and workflows.
 
@@ -174,16 +172,20 @@ After a few quick iterations, the first version of the agent is typically ready 
 
 #### Creating a Version
 
-New agents will be created in the draft status by default, meaning they are still being worked on and can be tested using the agent commons module only. Once an agent is ready to be integrated into the app logic (that is, logic triggered by end-users), it must be saved as a version. This will store a snapshot of the prompt texts and the configured microflows as tools and knowledge bases. To select the active version for the agent, use the three-dot ({{% icon name="three-dots-menu-horizontal" %}}) menu option on the agent overview and click  **Select Version in use**.
+New agents will be created in the draft status by default, meaning they are still being worked on and can be tested using the Agent Commons module only. Once an agent is ready to be integrated into the app logic (that is, logic triggered by end-users), it must be saved as a version. This will store a snapshot of the prompt texts and the configured microflows as tools and knowledge bases. To select the active version for the agent, use the three-dot ({{% icon name="three-dots-menu-horizontal" %}}) menu option on the agent overview and click  **Select Version in use**.
 
 #### Calling the Agent from a Microflow {#call-agent-microflow}
 
 For most use cases, a `Call Agent` microflow activity can be used. You can find these actions in Studio Pro **Toolbox**, under the **Agents Kit** category while editing a microflow. Take a look at the table below if you are unsure which action to use based on your [agent type](#define-agent):
 
+{{< expandable-table >}}
+
 | Toolbox action name | Supported agent types | Description |
 |---|---|---|
 | [Call Agent (Runtime) w/ History](#call-agent-with-history) | Task, Chat | This action returns the assistant response for a single user message or based on a conversation history. The user message or an alternating chat history of the user and assistant message needs to be added to the request before calling this action. See [Add Message to Request](/agents/agents-kit-2/reference-guide/commons/#chat-add-message-to-request) <br> This operation is designed for chat agents, but will work for task agents as well; note that in that case, the user prompt defined on the agent version is ignored. |
 | [Call Agent (Runtime) w/o History](#call-agent-without-history) | Task | This action returns the assistant response for a single user message. For Task agents, the user message is already part of the agent version and thus does not need to be passed explicitly or added to the optional request. |
+
+{{< /expandable-table >}}
 
 ##### Call Agent (Runtime) w/ History {#call-agent-with-history}
 

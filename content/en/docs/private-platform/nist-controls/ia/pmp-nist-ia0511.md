@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the IA-05 (11) control.
 
+{{< expandable-table >}}
+
 | Control ID | IA-05 (11) |
 | --- | --- |
 | Control category | IA -  Identification and Authentication |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -52,7 +56,7 @@ It is the responsibility of the Infra Operator and App Operator to ensure ongoin
 
 ## Proof and Remarks
 
-For more information about identity and access, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/reference-guide/admin/system/#identity--access).
+For more information about identity and access, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/integrations/#identity).
 
 {{< figure src="/attachments/private-platform/nist-ia/nist-ia-0511-1.png" class="no-border" >}}
 

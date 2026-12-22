@@ -34,10 +34,14 @@ For more information, see the [Caption](/refguide9/microflow-element-common-prop
 
 **Decision type** defines whether an expression or a rule is used to define conditions of the decision. Possible decision types are described in the table below:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | [Expression](#expression) | Expressions can be used to create or change an object or a variable based on logic. |
 | [Rule](#rule) | A rule is a special kind of microflow, the outcomes of which can be used in a decision instead of calling a sub-microflow and using the return variable of that sub-microflow. The idea is that complicated decisions can be consolidated in rules and reused in various places. |
+
+{{< /expandable-table >}}
 
 ### Error Handling Type
 
@@ -49,9 +53,13 @@ The **Expression** section is shown in the decision properties pane if the [Deci
 
 The expression should result in a Boolean or an [enumeration](/refguide9/enumerations/). 
 
-### Boolean Result
+### Boolean Result {#boolean-result}
 
 For an expression resulting in a Boolean, two flows are possible: **true** and **false**. For example, you can use an expression resulting in a Boolean to decide if a customer can get a discount by checking their membership status. The expression in this example is `$Customer/Membership`.
+
+{{% alert color="warning" %}}
+If `$Customer` is empty, `$Customer/Membership` is also empty instead of `true` or `false`. Because a decision has no flow for an empty Boolean, an error occurs. To avoid this, check that the object is not empty before the decision, for example with a decision that has the expression `$Customer != empty`. Alternatively, use the expression `$Customer/Membership = true`, which follows the **false** flow when `$Customer` is empty. For more information, see [Empty Boolean Values](/refguide9/data-types/#empty-boolean) in *Data Types*.
+{{% /alert %}}
 
 {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/decisions/decision/decision-boolean.png" width="500" class="no-border" >}}
 

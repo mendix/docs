@@ -13,6 +13,10 @@ Use this action to get the current page or current form title as a string.
 
 ## Return Value
 
-Name | Datatype | Description
---- | --- | ---
-Page Title | String | Title of the current page.
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Page Title | String | Title of the current page. |
+
+{{< /expandable-table >}}

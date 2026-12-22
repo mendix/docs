@@ -65,6 +65,8 @@ Attributes marked as `FC_KeepInContent=false` cannot be used.
 
 The most commonly used attribute types can be used in your app. The types of the attributes in your app will be based on the types of the attributes in the OData metadata, as given in the following table:
 
+{{< expandable-table >}}
+
 | OData Type                     | Mendix Type                           |
 | ---                            | ---                                   |
 | Binary                         | Binary (but see 3.4) |
@@ -76,6 +78,8 @@ The most commonly used attribute types can be used in your app. The types of the
 | Int64                          | Long |
 | String, Guid                   | String |
 | (Other)                        | (Ignored) |
+
+{{< /expandable-table >}}
 
 {{% alert type="info" %}}
 Support for enumerations was introduced in Studio Pro [9.24.0](/releasenotes/studio-pro/9.24/).

@@ -39,6 +39,8 @@ You can see available and used Mendix Cloud Tokens on the **Entitlements** page.
 
 These tables show how many Mendix Cloud Tokens each CRP requires:
 
+{{< expandable-table >}}
+
 | Standard Resource Packs | Mendix Cloud Tokens |
 | --- | --: |
 | XS21 | 10 |
@@ -51,6 +53,10 @@ These tables show how many Mendix Cloud Tokens each CRP requires:
 | XXXXL21 | 1280 |
 | XXXXL-5XLDB | 2240 |
 
+{{< /expandable-table >}}
+
+{{< expandable-table >}}
+
 | Premium Resource Packs | Mendix Cloud Tokens |
 | --- | --- |
 | S21 | 30 |
@@ -62,6 +68,10 @@ These tables show how many Mendix Cloud Tokens each CRP requires:
 | XXXXL21 | 1920 |
 | XXXXL-5XLDB | 3360 |
 
+{{< /expandable-table >}}
+
+{{< expandable-table >}}
+
 | Premium Plus Resource Packs | Mendix Cloud Tokens |
 | --- | --: |
 | XL21 | 400 |
@@ -69,6 +79,10 @@ These tables show how many Mendix Cloud Tokens each CRP requires:
 | XXXL21 | 1600 |
 | XXXXL21 | 3200 |
 | XXXXL-5XLDB | 5600 |
+
+{{< /expandable-table >}}
+
+{{< expandable-table >}}
 
 | Legacy Resource Packs | Mendix Cloud Tokens |
 | --- | --: |
@@ -89,6 +103,8 @@ These tables show how many Mendix Cloud Tokens each CRP requires:
 | XXL | 167 |
 | XXXL | 640 |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}} 
 
 * You can no longer purchase legacy CRPs. You can now only purchase and provision Standard, Premium, and Premium Plus CRPs. Any legacy CRPs that you have already purchased will be converted into Mendix Cloud Tokens if they are deprovisioned. This will use the rate specified in the previous tables, and the Mendix Cloud Tokens will be added to your Token pool.
@@ -100,17 +116,25 @@ These tables show how many Mendix Cloud Tokens each CRP requires:
 
 GenAI Resource Packs provide turn-key access to Generative AI technology, delivered through Mendix Cloud. For text generation and embeddings resources, one Mendix Cloud Token equals 100 GenAI Units. You choose any Cloud Token amount when provisioning a resource. There are no fixed plan sizes. For technical details, GenAI Unit exchange rates, and model pricing, see [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/).
 
+{{< expandable-table >}}
+
 | GenAI Knowledge Base Resource Packs | Mendix Cloud Tokens |
 | --- | -- |
 | Standard | 48 |
+
+{{< /expandable-table >}}
 
 ## Maia Units {#maia-units}
 
 Maia Units allow you to use Maia Make in Studio Pro and are managed through [Maia Resources](/control-center/maia-resources/). Admins can provision, upgrade, downgrade, and deprovision Maia Units for their company. For technical details, see [Maia Resources](/control-center/maia-resources/).
 
+{{< expandable-table >}}
+
 | Maia Units per Month | Mendix Cloud Tokens |
-| --- | --: |
+| --- | -- |
 | 100 | 1 |
+
+{{< /expandable-table >}}
 
 ## Key Takeaways
 

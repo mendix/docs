@@ -45,12 +45,16 @@ The microflow uses the [Insights Hub Application Credentials](#app-creds) functi
 
 2. Developer/Operator Tenant – The following environment variables must be set for the app:
 
+    {{< expandable-table >}}
+
     | Developer/Operator Tenant | Description |
     | ----- | ----- |
     | `MDSP_KEY_STORE_CLIENT_ID` | Enable Application Credentials in the Developer Cockpit for your app and use the Client ID |
     | `MDSP_KEY_STORE_CLIENT_SECRET` | Enable Application Credentials in the Developer Cockpit for your app and use the Client Secret |
     | `MDSP_OS_VM_APP_NAME` | Enter the name of your app in Developer Cockpit |
     | `MDSP_OS_VM_APP_VERSION` | Enter the version of your app in Developer Cockpit |
+
+    {{< /expandable-table >}}
 
 Make sure these environment variables exist. Use the returned token as usual in your REST calls to Insights Hub. Do not delete the token after use, because it is not transferred to the client and the SiemensInsightsHubSingleSignOn module caches it.
 

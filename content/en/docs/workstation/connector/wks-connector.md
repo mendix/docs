@@ -21,7 +21,10 @@ Since version 4.0, the Workstation Connector connects with Workstation Client us
 
 ## Prerequisites
 
-* Mendix Workstation 3.0.0 or newer
+* Mendix Workstation 4.0.0 or newer
+
+    The Workstation Connector is backward-compatible with pre-GA Workstation Client 3.0 and newer, except for the `SendDeviceRequest` action, which requires Workstation Client 4.0 or later.
+
 * Mendix Studio Pro 9.24.11 or newer
 
 ## Installing the Workstation Connector {#install-connector}
@@ -38,3 +41,18 @@ To install and configure the Workstation Connector, perform the following steps:
     For more information, see [Registering Workstation Clients](/mendix-workstation/register/).
 
 4. Configure your application. For more information, see [Authenticating your App with Mendix Studio Pro](/mendix-workstation/configure-connector/).
+
+## Using Your App as a Bridge {#bridge}
+
+Stations can share devices with each other through an app that uses the Workstation Connector. The app acts as a *bridge*: the Workstation Clients connect to it, and it forwards the encrypted traffic between them without being able to read it. For more information, see [Configuring Devices: Shared Devices](/mendix-workstation/management-devices/#shared-devices).
+
+To use your app as a bridge, perform the following steps:
+
+1. In Studio Pro, edit or create an [After Startup](/refguide/runtime-tab/#after-startup) microflow for your app.
+2. Call the `ASU_StationConnector_Initialize` microflow from the After Startup microflow. You can find it in the `_USE_ME` folder of the Workstation Connector module.
+3. Deploy the app.
+4. In Workstation Management, set a **Bridge Priority** for the app. For more information, see [Managing Apps: Authorizing Apps](/mendix-workstation/management-apps/#authorizing-apps).
+
+{{% alert color="info" %}}
+The bridge has built-in limits on connections, sessions, message size, and throughput to protect the app runtime. For the default values and the API to change them, see the `Limits` class and the `setLimits` method in `javasource/stationconnector/WorkstationClientEndpoint.java` in your app.
+{{% /alert %}}

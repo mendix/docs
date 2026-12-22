@@ -550,10 +550,14 @@ the toolkit will look in the *assets/firebase* folder for the appropriate config
 
 The files are looked up by name. The expected names per platform are the following: 
 
+{{< expandable-table >}}
+
 | Platform | Expected Name            |
 | -------- | ------------------------ |
 | Android  | *google-services.json*     |
 | iOS      | *GoogleService-Info.plist* |
+
+{{< /expandable-table >}}
 
 The Native Mobile Toolkit does not verify the validity of the provided configuration files. It only moves them to the correct 
 location when configuring the app. 

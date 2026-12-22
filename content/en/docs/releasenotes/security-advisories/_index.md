@@ -1,7 +1,7 @@
 ---
 title: "Security Advisories"
 url: /releasenotes/security-advisories/
-weight: 50
+weight: 55
 numberless_headings: true
 #layout: wide
 ---
@@ -18,8 +18,13 @@ Siemens publishes their common vulnerabilities and exposures (CVE) as soon as a 
 
 ## Security Advisory Details {#details}
 
+{{< expandable-table >}}
+
 | CVE ID | CVSS v3.1 Base Score | Siemens Security Advisory (SSA) Description | Notes |
 | --- | --- | ---  | --- |
+| <a id="152677">CVE-2026-152677 | 8.1 | [Insufficiently Protected Credential Vulnerability in Mendix Forgot Password Module](https://cert-portal.siemens.com/productcert/html/ssa-282898.html) | See the SSA description for remediation details. |
+| <a id="135278">CVE-2026-135278 | 5.4 | [Insufficient Session Expiration Vulnerability in Mendix Runtime](https://cert-portal.siemens.com/productcert/html/ssa-579716.html) | See the SSA description for remediation details. |
+| <a id="124981">CVE-2026-124981| 8.7 | [Improper Token Verification Vulnerability in Mendix OIDC Provider Module](https://cert-portal.siemens.com/productcert/html/ssa-545865.html) | See the SSA description for remediation details. |
 | <a id="112137">CVE-2026-112137 | 5.4 | [Multiple Vulnerabilities in Mendix Studio Pro's MCP Server](https://cert-portal.siemens.com/productcert/html/ssa-710379.html) | See the SSA description for remediation details. |
 | <a id="112136">CVE-2026-112136 | 8.8 | [Multiple Vulnerabilities in Mendix Studio Pro's MCP Server](https://cert-portal.siemens.com/productcert/html/ssa-710379.html) | See the SSA description for remediation details. |
 | <a id="80465">CVE-2026-80465 | 8.7 | [Account Hijacking Vulnerability in Mendix SAML module](https://cert-portal.siemens.com/productcert/html/ssa-887643.html) | See the SSA description for remediation details. |
@@ -67,8 +72,10 @@ Siemens publishes their common vulnerabilities and exposures (CVE) as soon as a 
 | CVE-2021-27394 | 8.1 | [Privilege Escalation Vulnerability in Mendix](https://cert-portal.siemens.com/productcert/pdf/ssa-875726.pdf) | See the SSA description for remediation details. |
 | CVE-2021-25672 | 6.8 | [Mendix Forgot Password App Store Module](https://cert-portal.siemens.com/productcert/pdf/ssa-917115.pdf) | See the SSA description for remediation details. |
 
+{{< /expandable-table >}}
+
 ## More Information
 
 * [Siemens ProductCERT and Siemens CERT](https://new.siemens.com/global/en/products/services/cert.html)
     * [Search](https://new.siemens.com/global/en/products/services/cert.html#SecurityPublications) for relevant security advisories with the keyword "Mendix"
-* Mendix-specific security advisories can be read using an [Atom feed](https://cert-portal.siemens.com/productcert/rss/advisories_mendix_products.atom) and an [RSS feed](https://cert-portal.siemens.com/productcert/rss/advisories_mendix_products.rss)
+* Mendix-specific security advisories can be read using an [Atom feed](https://cert-portal.siemens.com/productcert/rss/advisories_mendix_products.atom)

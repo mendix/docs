@@ -36,6 +36,7 @@ The runtime generates spans for the following:
 * Microflow execution within the runtime, including sub-microflow calls
 * Microflow loops and loop iterations
 * Execution of task queue tasks
+* [Change Data Capture (CDC) publishing](/refguide/change-data-capture/#tracing)
 
 ## Configuration
 
@@ -99,9 +100,11 @@ The following settings are supported by the Mendix runtime. See [Configure the S
 
 You can configure the Java Agent through system properties which can be added to the **Extra JVM parameters** field (for example, `-Dotel.exporter.otlp.traces.endpoint`), or set through environment variables.
 
+{{< expandable-table >}}
+
 | Name | Description | Default |
 | ---- | ----------- | ------- |
-| `otel.service.name` | The name of the service. | `runtimelauncher` |
+| `otel.service.name` | The name of the service. | `MendixApp` |
 | `otel.resource.attributes` | Extra resource attributes to include in every span. Example: `attribute1=value1,attribute2=value2` | |
 | `otel.traces.exporter` | Comma-separated list of span exporters. Supported values are: `otlp`, `console`, `logging-otlp`, and `none`. | `otlp` |
 | `otel.logs.exporter` | Comma-separated list of span exporters. Supported values are: `otlp`, `console`, `logging-otlp`, and `none`. | `otlp` |
@@ -112,6 +115,8 @@ You can configure the Java Agent through system properties which can be added to
 | `otel.exporter.otlp.traces.client.certificate` | The path to the file containing trusted certificates to use when verifying a trace client's TLS credentials. The file should contain one or more X.509 certificates in PEM format. | By default no certificate file is used. |
 | `mendix.tracing.max.microflow.depth` | Specifies the maximum nesting level of microflow calls for which the system will generate tracing spans. *Introduced in Mendix 11.2.0*. | 10 |
 | `mendix.tracing.max.loop.iteration` | Defines the maximum number of loop iterations for which individual tracing spans will be generated within a single microflow loop. *Introduced in Mendix 11.2.0*. | 10 |
+
+{{< /expandable-table >}}
 
 ## Enabling Tracing for Deployed Applications
 

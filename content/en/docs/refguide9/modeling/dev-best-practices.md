@@ -129,6 +129,8 @@ For example, an attribute **TotalOrderAmount** is automatically filled based on 
 
 The microflows related to such an event handler should have the following prefixes:
 
+{{< expandable-table >}}
+
 | Event Type      | Prefix               |
 |-----------------|----------------------|
 | Before commit   | BCO\_{Entity name} |
@@ -140,17 +142,25 @@ The microflows related to such an event handler should have the following prefix
 | Before rollback | BRO\_{Entity name} |
 | After rollback  | ARO\_{Entity name} |
 
+{{< /expandable-table >}}
+
 #### Calculated Attribute Microflows
 
 For attributes, you can choose to store the value in the database or to calculate the value based on a microflow. For the microflow that does the calculation, you should use **CAL_** as a prefix and refer to the entity and attribute which is being calculated. The calculation is triggered when you show the entity on a page or use it in a microflow. On a page, the object's calculation attribute refreshes if you navigate away from the object and back to it in any way (via pagination buttons or tabs or by re-entering the page).
+
+{{< expandable-table >}}
 
 | Event Type      | Prefix               |
 |-----------------|----------------------|
 | Calculation     | CAL\_{Entity name}\_{Attribute name}    |
 
+{{< /expandable-table >}}
+
 #### Page-Based Microflows
 
 [Pages](/refguide9/pages/) have a number of events that can trigger a microflow. See the following list for the examples and prefixes:
+
+{{< expandable-table >}}
 
 | Event Type                | Prefix             | Used In |
 |---------------------------|--------------------|---- |
@@ -160,9 +170,13 @@ For attributes, you can choose to store the value in the database or to calculat
 | Data source               | DS\_{Purpose}    | Data view, list view, data grid, template grid |
 | Action button             | ACT\_{Purpose}   | Menu item, navigation item, microflow and action button, drop-down button<br />(“IVK\_” is used historically) |
 
+{{< /expandable-table >}}
+
 #### Workflow Microflows
 
 You can call a microflow from a [workflow](/refguide9/workflows/). See the list of examples and prefixes in the table below:
+
+{{< expandable-table >}}
 
 | Event Type       | Prefix | Description                                                  |
 | ---------------- | ------ | ------------------------------------------------------------ |
@@ -170,25 +184,37 @@ You can call a microflow from a [workflow](/refguide9/workflows/). See the list 
 | System action    | WFS_   | Accepts a workflow object and returns a workflow task result. |
 | On Created Event | WFC_   | Starts when a user task is created, accepts a workflow object. |
 
+{{< /expandable-table >}}
+
 #### Validation Microflows
 
 Microflows that are used for [data validation](/refguide9/setting-up-data-validation/) use the prefix **VAL_**.
+
+{{< expandable-table >}}
 
 | Event Type      | Prefix               |
 |-----------------|----------------------|
 | Validation      | VAL\_                 |
 
+{{< /expandable-table >}}
+
 #### Scheduled Event Microflows
 
 For the microflow that you use in your [scheduled events](/refguide9/scheduled-events/), use the prefix **SCE_**. The event itself should have a descriptive name since it will be shown in the cloud configuration portal. The scheduled event and the microflow should have the same name.
+
+{{< expandable-table >}}
 
 | Event Type      | Prefix               |
 |-----------------|----------------------|
 | Scheduled Event | SCE\_                 |
 
+{{< /expandable-table >}}
+
 #### App Microflows
 
 Your [app settings](/refguide9/app-settings/) provide three events that can trigger a microflow. In these cases we advise writing out the purpose as a microflow name. These microflows are defined only once per app and should preferably call sub-microflows to do the actual processing. These sub-microflows should have a prefix indicated below:
+
+{{< expandable-table >}}
 
 | Event Type      | Microflow Name | Sub-Microflow Prefix |
 |-----------------|----------------|----------------------|
@@ -196,17 +222,25 @@ Your [app settings](/refguide9/app-settings/) provide three events that can trig
 | Before shutdown | BeforeShutDown | BSD\_                 |
 | Health check    | HealthCheck    | HCH\_                 |
 
+{{< /expandable-table >}}
+
 #### Unit Test Microflows
 
 Microflows containing unit tests should have the prefix **TEST_** or **UT_** (case-insensitive). For more information about the Unit Testing module, see [Unit Testing](/appstore/modules/unit-testing/).
+
+{{< expandable-table >}}
 
 | Event Type      | Prefix               |
 |-----------------|----------------------|
 | Unit Test       | TEST\_ or UT_ |
 
+{{< /expandable-table >}}
+
 #### Integration Microflows
 
 For integrations, you have the following types of microflow:
+
+{{< expandable-table >}}
 
 | Event Type                                | Prefix |
 |-------------------------------------------|--------|
@@ -215,6 +249,8 @@ For integrations, you have the following types of microflow:
 | Published REST service operation microflow | PRS\_  |
 | Published OData service operation microflow | POS\_  |
 
+{{< /expandable-table >}}
+
 You can also use the [Find Advanced](/refguide9/find-and-find-advanced/#find-advanced) option in Studio Pro to search for microflows by service type.
 
 ### Other Document Types
@@ -222,6 +258,8 @@ You can also use the [Find Advanced](/refguide9/find-and-find-advanced/#find-adv
 #### Layouts and Snippets
 
 [Layouts](/refguide9/layout/) and [snippets](/refguide9/snippet/) should be identified with prefixes.
+
+{{< expandable-table >}}
 
 | Document Type                             | Prefix    |
 |-------------------------------------------|-----------|
@@ -233,13 +271,19 @@ You can also use the [Find Advanced](/refguide9/find-and-find-advanced/#find-adv
 | Layout Atlas specific                     | Atlas\_  |
 | Snippet                                   | SNIP\_ |
 
+{{< /expandable-table >}}
+
 #### Enumerations
 
 [Enumerations](/refguide9/enumerations/) should be identified with a prefix.
 
+{{< expandable-table >}}
+
 | Document Type                             | Prefix    |
 |-------------------------------------------|-----------|
 | Enumeration                               | ENUM\_ |
+
+{{< /expandable-table >}}
 
 #### Pages
 
@@ -255,6 +299,8 @@ Pages that are used as a tooltip page should have the suffix **_Tooltip**.
 
 Pages that are called when a [user task](/refguide9/user-task/) in a workflow is executed, have suffix **_Workflow**. There is one task page per user task. These pages always have a WorkflowUserTask data view and are specific to performing workflow tasks. 
 
+{{< expandable-table >}}
+
 | Page Purpose                             | Suffix |
 |-------------------------------------------|--------|
 | List objects of a single entity type  | \_Overview |
@@ -267,9 +313,13 @@ Pages that are called when a [user task](/refguide9/user-task/) in a workflow is
 | Tooltip | \_Tooltip |
 | Interact with a user task | _Workflow |
 
+{{< /expandable-table >}}
+
 #### Integration Documents
 
 Documents used to support integration should have the prefixes listed below.
+
+{{< expandable-table >}}
 
 | Document Type                             | Prefix |
 |-------------------------------------------|--------|
@@ -279,9 +329,13 @@ Documents used to support integration should have the prefixes listed below.
 | JSON structure                            | JSON\_ |
 | Deeplink                                  | DL\_   |
 
+{{< /expandable-table >}}
+
 ### Home Pages
 
 You can define the [home pages](/refguide9/show-home-page/) per device and role in your navigation. The recommended page names are listed below:
+
+{{< expandable-table >}}
 
 | Event Type           | Device  | Page Name                   |
 |----------------------|---------|-----------------------------|
@@ -291,6 +345,8 @@ You can define the [home pages](/refguide9/show-home-page/) per device and role 
 | Role based home page | Desktop | Home_Desktop\_{Userrole} |
 | Role based home page | Tablet  | Home_Tablet\_{Userrole}  |
 | Role based home page | Mobile  | Home_Phone\_{Userrole}   |
+
+{{< /expandable-table >}}
 
 ## General Guidelines and Best Practices
 

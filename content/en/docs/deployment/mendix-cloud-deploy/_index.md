@@ -22,6 +22,8 @@ There are several options for deployment with Mendix Cloud:
 
 Free Apps make it possible to start creating and deploying apps with Mendix for free. Free Apps have several limitations compared to licensed apps. The main limitations are summarized in the table below:
 
+{{< expandable-table >}}
+
 | Feature | Free App | Licensed App |
 | ------- | -------- | ------------ |
 | Number of users | Unlimited users for regular Free Apps; six concurrent users for an unlicensed app running on another cloud platform (such as SAP BTP) | Depends on your [pricing plan](#plans) |
@@ -43,6 +45,8 @@ Free Apps make it possible to start creating and deploying apps with Mendix for 
 | Backups | Performed daily and cannot be triggered manually; stored for up to two weeks | Performed daily and can also be created manually; kept for up to one year, depending on your plan |
 | Support | No support | Depends on your license option |
 
+{{< /expandable-table >}}
+
 #### Sleep Mode
 
 Due to the limitations of a Free App, it enters sleep mode after about an hour of inactivity. If you access the app during this time, it displays the following message: 
@@ -59,7 +63,7 @@ This section outlines the different ways Free Apps can be deleted from the Mendi
 
 ##### Manually Deleting Free Apps {#free-apps-manual-deletion}
 
-As a [Technical Contact](/developerportal/general/app-roles/#technical-contact) you can manually delete a Free App after publishing it from Studio Pro by following these steps:
+As a [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) you can manually delete a Free App after publishing it from Studio Pro by following these steps:
 
 1. From [Projects](https://projects.home.mendix.com), go to the **Environments** page of your app.
 2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) on the **Sandbox** environment.
@@ -69,7 +73,7 @@ Deleting a Free App deletes the running app, its database, files, and backups. H
 
 ##### Automatic Archiving of Free Apps {#free-apps-archival}
 
-If a Free App has been in sleep mode for three months or longer, it may be archived. For Free Apps that are going to be archived, the [Technical Contact](/developerportal/general/app-roles/#technical-contact) is informed two weeks beforehand. 
+If a Free App has been in sleep mode for three months or longer, it may be archived. For Free Apps that are going to be archived, the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) is informed two weeks beforehand. 
 
 Upon archiving, the project on the Mendix Platform and repository on the [Team Server](/developerportal/repository/team-server/) are retained and will remain active and accessible, but the running app, database, files, and backups for the Free App are deleted.
 
@@ -97,7 +101,7 @@ You can prevent this clean up by performing one of the following actions:
 
 * Make changes and commit them to the Team Server
 * [Pin your app](/developerportal/#project-tiles)
-* [Invite someone](/developerportal/general/team/#inviting) to collaborate with you on your app
+* [Invite someone](/developerportal/access-management/#inviting) to collaborate with you on your app
 
 Pinning a project that has been marked for deletion unmarks it immediately. Changes to the other criteria do not affect the mark-for-deletion immediately, but are verified before the actual deletion.
 
@@ -123,11 +127,15 @@ If you need to use a different database, consider deploying your app to a differ
 
 Apps that run on Mendix Cloud are automatically assigned their own URLs. The format of the URL depends on the license and environment type, and can be one of the following:
 
+{{< expandable-table >}}
+
 | License Type | Environment | URL Format | Example URL |
 | ------------ | ----------- | ---------- | ----------- |
 | Licensed app | Production  | Depends on the region:<br /> `{app-name}.mendixcloud.com`<br />or<br />`{app-name}.apps.{region}.mendixcloud.com` | `myappname.mendixcloud.com`, <br /> `myappname.apps.ap-3a.mendixcloud.com` |
 | Licensed app | Test, acceptance, flexible environments | Depends on the region:<br /> `{app-name}-{environment-type}.mendixcloud.com`<br />or<br />`{app-name}-{environment-type}.apps.{region}.mendixcloud.com` | `myappname-accp.mendixcloud.com`, <br /> `myappname-accp.apps.ap-3a.mendixcloud.com` |
 | Free App     | N/A         | `{app-name}-sandbox.mxapps.io`<br />or<br />`{app-name}.mxapps.io` | `myfreeappname.mxapps.io` |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}Licensed apps run in clusters deployed on AWS. You can select the region for your app, but not for the cluster. Note that there can be multiple clusters in a region, and the URL of an app on some clusters in a region contains `apps.{region}`.{{% /alert %}}
 
@@ -170,6 +178,8 @@ If you have a Standard, Premium, or Premium Plus plan, you can redeem virtual cr
 
 The technical details for the cloud resource packs are listed below.
 
+{{< expandable-table >}}
+
 | Pack                                                                   | App RAM | App vCPU | DB RAM  | DB vCPU | DB Storage | File Storage |
 | ---------------------------------------------------------------------- | ------- | -------- | ------- | ------- | ---------- | ------------ |
 | XS21 Standard                                                                   | 1 GiB   | 0.25     | 1 GiB   | 2       | 5 GiB      | 10 GiB       |
@@ -182,9 +192,13 @@ The technical details for the cloud resource packs are listed below.
 | XXXXL21 Standard,<br>XXXXL21 Premium,<br>XXXXL21 Premium Plus                   | 128 GiB | 32       | 128 GiB | 16      | 640 GiB    | 1280 GiB     |
 | XXXXL21-5XLDB Standard,<br>XXXXL21-5XLDB Premium,<br>XXXXL21-5XLDB Premium Plus | 128 GiB | 32       | 256 GiB | 32      | 1280 GiB   | 1280 GiB     |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}Premium plans provide multi-AZ fallback, and Premium Plus plans provide multi-region fallback. For more details, see [Additional Resources](#additional-resources), below.{{% /alert %}}
 
 The legacy cloud resource packs listed below are still being used but are not available to new customers. 
+
+{{< expandable-table >}}
 
 | Legacy Pack | App RAM | App vCPU | DB RAM | DB vCPU | DB Storage | File Storage |
 | ----------- | ------- | -------- | ------ | ------- | ---------- | ------------ |
@@ -203,6 +217,8 @@ The legacy cloud resource packs listed below are still being used but are not av
 | L           | 4 GiB   | 1        | 4 GiB  | 2       | 20 GiB     | 20 GiB       |
 | XL          | 8 GiB   | 2        | 8 GiB  | 2       | 40 GiB     | 40 GiB       |
 | XXL         | 16 GiB  | 4        | 16 GiB | 4       | 80 GiB     | 80 GiB       |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 You can have a pack using a fraction of a vCPU. This is because several environments can run, completely isolated from each other, on a single virtual machine.
@@ -251,4 +267,4 @@ If you want to deploy your Mendix apps to other environments, you can add these 
 * [Deploying an App to Mendix Cloud](/developerportal/deploy/mendix-cloud-deploy/deploying-an-app/)
 * [Custom Domains](/developerportal/deploy/custom-domains/)
 * [Licensing Mendix Cloud Apps](/developerportal/deploy/licensing-apps/)
-* [App Roles](/developerportal/general/app-roles/)
+* [App Roles](/developerportal/access-management/app-roles/)

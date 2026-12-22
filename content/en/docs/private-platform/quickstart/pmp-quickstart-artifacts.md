@@ -43,6 +43,8 @@ The following reference document presents a list of required and optional compon
 
 ## Charts
 
+{{< expandable-table >}}
+
 | Component | Description | Namespace | Required | ServiceAccount |
 | --- | --- | --- | --- | --- |
 | `mx-privatecloud-operator-installer` | Mendix Operator installer | Independent | Required | created by chart |
@@ -56,6 +58,8 @@ The following reference document presents a list of required and optional compon
 | `maia-llm-gateway` | Maia LLM Gateway service for routing LLM requests | Shared | Optional | `maia-llm-gateway` (created by chart) |
 | `mx-private-document-generation` | PDF document generation service | Independent | Optional | `mx-private-document-generation` (created by chart) |
 | `svix-server` | Webhook delivery service | Shared | Optional | `svix` (created by chart) |
+
+{{< /expandable-table >}}
 
 ### Pull Command
 
@@ -72,9 +76,13 @@ helm pull oci://registry.mendix.com/private-cloud/charts/<chart> --version <vers
 
 ## Custom Artifacts
 
+{{< expandable-table >}}
+
 | Artifact | Description | Required |
 | --- | --- | --- |
 | `installer-helmfile` | Tarball containing the helmfile and `helmfile-config` sample values | Required |
+
+{{< /expandable-table >}}
 
 ### Address
 
@@ -90,6 +98,8 @@ This is the Private Cloud License Manager (PCLM) component. It is required for P
 
 #### Basic Configuration
 
+{{< expandable-table >}}
+
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `enable` | Boolean | Yes | Enable PCLM deployment |
@@ -98,7 +108,11 @@ This is the Private Cloud License Manager (PCLM) component. It is required for P
 | `image.tag` | string | Yes | Image tag (version) |
 | `jwt_secret` | string | No | The JWT secret for license token signing (auto-generated if empty) |
 
+{{< /expandable-table >}}
+
 #### Database Configuration
+
+{{< expandable-table >}}
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -106,9 +120,13 @@ This is the Private Cloud License Manager (PCLM) component. It is required for P
 | `db.strict_tls` | Boolean | No (default: `false`) | Enable strict TLS for database connection |
 | `db.ssl_root_cert` | string | Conditional | The SSL root certificate in PEM format; required when `strict_tls` is set to `true` |
 
+{{< /expandable-table >}}
+
 ##### PostgreSQL Configuration
 
 The following settings are used when `db.type` is set to `postgres`.
+
+{{< expandable-table >}}
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -118,9 +136,13 @@ The following settings are used when `db.type` is set to `postgres`.
 | `db.postgres.user` | string | Yes | The PostgreSQL username |
 | `db.postgres.password` | string | Conditional | The PostgreSQL password; required only when not using Azure Workload Identity (when `azureWorkloadIdentity.enable` is set to `false`) or AWS IRSA (when `awsIRSA.enable` is set to `false`) for IAM-based database authentication |
 
+{{< /expandable-table >}}
+
 ##### SQL Server Configuration
 
 The following settings are used when `db.type` is set to `sqlserver`.
+
+{{< expandable-table >}}
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -129,6 +151,8 @@ The following settings are used when `db.type` is set to `sqlserver`.
 | `db.sqlserver.name` | string | Yes | The SQL Server database name |
 | `db.sqlserver.user` | string | Yes | The SQL Server username |
 | `db.sqlserver.password` | string | Conditional | The SQL Server password; required only when not using Azure Workload Identity (when `azureWorkloadIdentity.enable` is set to `false`) or AWS IRSA (when `awsIRSA.enable` is set to `false`) for IAM-based database authentication |
+
+{{< /expandable-table >}}
 
 ##### Bootstrap User Configuration
 
@@ -140,6 +164,8 @@ Operator user credentials (`operator_user` and `operator_password`) must exactly
 Admin user credentials (`admin_user` and `admin_password`) must exactly match the `pclm.username` and `pclm.password` in your `mxplatform` configuration. A mismatch will prevent `mxplatform` from obtaining licenses.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `bootstrap_users.admin_user` | string | Yes | The Administrator user name |
@@ -148,7 +174,11 @@ Admin user credentials (`admin_user` and `admin_password`) must exactly match th
 | `bootstrap_users.operator_user` | string | Yes | The Operator username; must match the Mendix Operator configuration |
 | `bootstrap_users.operator_password` | string | Yes | The Operator password; must match the Mendix Operator configuration |
 
+{{< /expandable-table >}}
+
 ##### Ingress Configuration
+
+{{< expandable-table >}}
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -158,12 +188,18 @@ Admin user credentials (`admin_user` and `admin_password`) must exactly match th
 | `ingress.annotations` | object | No | Additional ingress annotations |
 | `ingress.labels` | object | No | Additional ingress labels |
 
+{{< /expandable-table >}}
+
 ##### TLS Configuration for Ingress
+
+{{< expandable-table >}}
 
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `ingress.enableTLS` | Boolean | No | `false` | Set to `true` to enable TLS termination at ingress. |
 | `ingress.tlsSecretName` | string | Conditional | "" | Kubernetes Secret name containing TLS certificate. Required if `ingress.enableTLS: true`. |
+
+{{< /expandable-table >}}
 
 ##### Workload Identity Configuration
 
@@ -171,17 +207,25 @@ For passwordless database authentication using cloud-native identity, configure 
 
 ###### Azure Workload Identity
 
+{{< expandable-table >}}
+
 | Field | Type | Description |
 | --- | --- | --- |
 | `azureWorkloadIdentity.enable` | Boolean | Enable Azure Workload Identity |
 | `azureWorkloadIdentity.clientID` | string | Azure Managed Identity Client ID |
 
+{{< /expandable-table >}}
+
 ###### AWS IRSA (IAM Roles for Service Accounts)
+
+{{< expandable-table >}}
 
 | Field | Type | Description |
 | --- | --- | --- | 
 | `awsIRSA.enable` | Boolean | Enable AWS IRSA |
 | `awsIRSA.roleArn` | string | AWS IAM Role ARN |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Component-level workload identity configuration overrides global settings.
@@ -348,10 +392,14 @@ Refer to the following list for a quick summary of the supported deployment scen
 
 #### Basic Configuration
 
+{{< expandable-table >}}
+
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `enable` | Boolean | Yes | Enable `mx-privatecloud` deployment |
 | `nats.server_addr` | string | Yes | The NATS server address, for example, `nats://nats.nats.svc:4222` |
+
+{{< /expandable-table >}}
 
 This chart deploys 4 components (Authenticator, Collector, Interactor, and Interactor-Bridge).
 
@@ -372,6 +420,8 @@ The following configurations apply to databases.
 
 The Authenticator and Collector database have the same structure.
 
+{{< expandable-table >}}
+
 | Field | Required | Description |
 | --- | --- | --- |
 | `authenticator.database.host` | Conditional | Database host name; not required when `secretProviderclass.enable` is set to `true` |
@@ -382,7 +432,11 @@ The Authenticator and Collector database have the same structure.
 | `authenticator.database.dbssl` | No | Enables SSL/TLS |
 | `authenticator.database.dbca` | Conditional | CA certificate; required if `dbssl` is set to `true` |
 
+{{< /expandable-table >}}
+
 #### RSA Keys and Internal Credentials
+
+{{< expandable-table >}}
 
 | Field | Default | Recommendation |
 | --- | --- | --- |
@@ -392,6 +446,8 @@ The Authenticator and Collector database have the same structure.
 | `credentials.authenticator_standard_pass` | Auto-generated | It is recommended to set this value explicitly |
 | `credentials.collector_api_pass` | Auto-generated | It is recommended to set this value explicitly |
 | `credentials.interactor_api_pass` | Auto-generated | It is recommended to set this value explicitly |
+
+{{< /expandable-table >}}
 
 ##### Generate RSA Keys
 
@@ -539,6 +595,8 @@ mx-privatecloud:
 
 When using Azure Key Vault (with `provider` set to `azure`), you must create the following secrets in your Key Vault:
 
+{{< expandable-table >}}
+
 | Secret Name | Description | Example Value |
 | --- | --- | --- |
 | `authenticator-db-name` | Authenticator database name | `authenticator` |
@@ -551,6 +609,8 @@ When using Azure Key Vault (with `provider` set to `azure`), you must create the
 | `collector-db-port` | Collector database port | `5432` |
 | `collector-db-user` | Collector database username | `collector_user` |
 | `collector-db-pass` | Collector database password | `StrongPassword456` |
+
+{{< /expandable-table >}}
 
 ##### With Ingress for External Agents
 
@@ -575,10 +635,18 @@ This component provides the Maia AI AppGen service for AI-powered application ge
 
 #### Basic Configuration
 
+{{< expandable-table >}}
+
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `enable` | Boolean | Yes | Enables Maia AppGen deployment |
+| `image.name` | string | Yes | Image name, for example, `maia/maia-appgen` when you use `registry.mendix.com` as `global.imageRegistry.url` |
+| `image.tag` | string | Yes | Image tag of your Private Mendix Platform release, for example, `0.39.7` for 2.8.3 |
+| `image.registry` | string | No | Overrides `global.imageRegistry.url` for this component |
 | `env` | array | Yes | Must include the `MXASSIST_COPILOT_MXID3_URL` |
+| `ingress` | object | No | `enable`, `className`, `hostName`, and `certSecret` for the Maia AppGen host name |
+
+{{< /expandable-table >}}
 
 #### Environment Variables
 
@@ -592,11 +660,17 @@ env:
 
 ##### ServiceAccount
 
+{{< expandable-table >}}
+
 | Field | Type | Must Stay |
 | --- | --- | --- |
 | `serviceAccount.create` | `true` | Yes - required for RBAC |
-| `serviceAccount.name` | `maia-appgen` | Used for IRSA/Workload Identity |
+| `serviceAccount.name` | `maia-appgen` | No |
 | `serviceAccount.automount` | `true` | Yes - needs K8s API access |
+
+{{< /expandable-table >}}
+
+Maia components do not support AWS IRSA or Azure Workload Identity. They read their configuration Secret through Kubernetes RBAC only, and the Helmfile ignores identity settings in `global` or in the component values. The LLM API key is entered in Private Mendix Platform, not in the values file. For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/).
 
 #### Example Configurations
 
@@ -609,22 +683,12 @@ The code samples are intended to show the range of available options. No rights 
 ```text
 maia-appgen:
   enable: true
+  image:
+    name: "maia/maia-appgen"
+    tag: "0.39.7"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
-```
-
-##### With Azure Workload Identity
-
-```text
-maia-appgen:
-  enable: true
-  env:
-    - name: MXASSIST_COPILOT_MXID3_URL
-      value: "https://pmp.example.com/oidc/"
-  azureWorkloadIdentity:
-    enable: true
-    clientID: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 ```
 
 ##### With Ingress
@@ -632,6 +696,9 @@ maia-appgen:
 ```text
 maia-appgen:
   enable: true
+  image:
+    name: "maia/maia-appgen"
+    tag: "0.39.7"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -648,10 +715,18 @@ The Maia LLM Gateway service is used for routing LLM requests to various AI mode
 
 #### Basic Configuration
 
+{{< expandable-table >}}
+
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `enable` | Boolean | Yes | Enables Maia LLM Gateway deployment |
+| `image.name` | string | Yes | Image name, for example, `maia/maia-llm-gateway` when you use `registry.mendix.com` as `global.imageRegistry.url` |
+| `image.tag` | string | Yes | Image tag of your Private Mendix Platform release, for example, `0.15.10` for 2.8.3 |
+| `image.registry` | string | No | Overrides `global.imageRegistry.url` for this component |
 | `env` | array | Yes | Must include `MXASSIST_COPILOT_MXID3_URL`; optional for `MXASSIST_COPILOT_MXID3_SSL_CA_CERT` |
+| `ingress` | object | No | `enable`, `className`, `hostName`, and `certSecret` for the Maia LLM Gateway host name |
+
+{{< /expandable-table >}}
 
 #### Environment Variables
 
@@ -681,11 +756,17 @@ env:
 
 #### ServiceAccount
 
+{{< expandable-table >}}
+
 | Field | Type | Must Stay |
 | --- | --- | --- |
 | `serviceAccount.create` | `true` | Yes - required for RBAC |
-| `serviceAccount.name` | `maia-llm-gateway` | Used for IRSA/Workload Identity |
+| `serviceAccount.name` | `maia-llm-gateway` | No |
 | `serviceAccount.automount` | `true` | Yes - needs K8s API access |
+
+{{< /expandable-table >}}
+
+Maia components do not support AWS IRSA or Azure Workload Identity. They read their configuration Secret through Kubernetes RBAC only, and the Helmfile ignores identity settings in `global` or in the component values. The LLM API key is entered in Private Mendix Platform, not in the values file. For more information, see [Maia in Private Mendix Platform](/private-mendix-platform/maia/).
 
 #### Example Configurations
 
@@ -698,6 +779,9 @@ The code samples are intended to show the range of available options. No rights 
 ```text
 maia-llm-gateway:
   enable: true
+  image:
+    name: "maia/maia-llm-gateway"
+    tag: "0.15.10"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -708,6 +792,9 @@ maia-llm-gateway:
 ```text
 maia-llm-gateway:
   enable: true
+  image:
+    name: "maia/maia-llm-gateway"
+    tag: "0.15.10"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -723,6 +810,9 @@ maia-llm-gateway:
 ```text
 maia-llm-gateway:
   enable: true
+  image:
+    name: "maia/maia-llm-gateway"
+    tag: "0.15.10"
   env:
     - name: MXASSIST_COPILOT_MXID3_URL
       value: "https://pmp.example.com/oidc/"
@@ -735,14 +825,23 @@ maia-llm-gateway:
 
 #### Integration with Mxplatform
 
-When `maia-llm-gateway` is enabled, `mxplatform` automatically configures the following microflow constants. You do not need to configure anything yourself - the integration happens automatically when you enable the component.
+When `maia-appgen` or `maia-llm-gateway` is enabled, `mxplatform` automatically configures the following microflow constants. You do not need to configure anything yourself - the integration happens automatically when you enable the component. Because `mxplatform` finds the Maia Secrets by label when it is applied, the Maia components must be installed first. Helmfile applies them in this order.
+
+{{< expandable-table >}}
 
 | Constant | Value | Description |
 | --- | --- | --- |
-| `Maia.Enable` | `true | Set when `maia-llm-gateway` or `maia-appgen` is enabled |
-| `Maia.Config_Secret_Name_LLM_GW` | Secret name | Auto-discovered through label lookup |
-| `Maia.Config_Secret_Namespace_LLM_GW` | Namespace | Same as thw `mxplatform` namespace |
-| `Maia.LLM_GW_URL` | `https://<hostname>` | Set when Ingress is enabled with host name |
+| `Maia.Enable` | `true` | Set when `maia-llm-gateway` or `maia-appgen` is enabled |
+| `Maia.Config_Secret_Name` | Secret name | Set when `maia-appgen` is enabled. Auto-discovered through label lookup |
+| `Maia.Config_Secret_Namespace` | Namespace | Same as the `mxplatform` namespace |
+| `Maia.Appgen_URL` | `https://<hostname>` | Set when the `maia-appgen` Ingress is enabled with a host name |
+| `Maia.Config_Secret_Name_LLM_GW` | Secret name | Set when `maia-llm-gateway` is enabled. Auto-discovered through label lookup |
+| `Maia.Config_Secret_Namespace_LLM_GW` | Namespace | Same as the `mxplatform` namespace |
+| `Maia.LLM_GW_URL` | `https://<hostname>` | Set when the `maia-llm-gateway` Ingress is enabled with a host name |
+
+{{< /expandable-table >}}
+
+After the installation, configure the LLM provider, the models, and the API key on the **Maia** settings page. For more information, see [Configuring a Custom LLM for Maia](/private-mendix-platform/maia/#configuring-a-custom-llm-for-maia).
 
 ### Svix-server
 
@@ -770,11 +869,15 @@ Refer to the following list for a quick summary of the supported deployment scen
 
 #### Basic Configuration
 
+{{< expandable-table >}}
+
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `enable` | Boolean | Yes | Enables svix-server deployment |
 | `postgres` | string | Conditional | The PostgreSQL DSN. Required when `secretProviderclass.enable` is set to `false` |
 | `secretKey` | string | Recommended | The JWT secret key; auto-generated if empty |
+
+{{< /expandable-table >}}
 
 #### Database and Cache
 
@@ -843,10 +946,14 @@ svix-server:
 
 When using Azure Key Vault (with `provider` set to `azure`), you must create the following secrets in your Key Vault:
 
+{{< expandable-table >}}
+
 | Secret Name | Description | Example Value |
 | --- | --- | --- |
 | `svix-db-dsn` | The PostgreSQL connection string | `postgresql://user:pass@host:5432/svix` |
 | `svix-redis-dsn` | The Redis connection string (optional, used when `useRedis` is set to `true`) | `redis://host:6379/0` |
+
+{{< /expandable-table >}}
 
 ### Mxplatform
 
@@ -854,13 +961,19 @@ The `mxplatform` component is used for Mendix application platform deployment.
 
 #### Basic Configuration
 
+{{< expandable-table >}}
+
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `enable` | Boolean | Yes | Enables `mxplatform` deployment |
 | `name` | string | No (default: `mxplatform`) | The name of the MendixApp CR and ServiceAccount, if created |
-| `UseStoragePlanwithIRSA` | Boolean | No (default: `false`) | Set to `true` when using StoragePlans with Workload Identity |
+| `useStoragePlanwithIRSA` | Boolean | No (default: `false`) | Set to `true` when a storage plan with workload identity creates the ServiceAccount. Leave `false` when the secret store is enabled, so the chart creates the ServiceAccount |
+
+{{< /expandable-table >}}
 
 #### PCLM Integration (Required)
+
+{{< expandable-table >}}
 
 | Field | Required | Description |
 | --- | --- | --- |
@@ -868,26 +981,51 @@ The `mxplatform` component is used for Mendix application platform deployment.
 | `pclm.username` | Conditional | The PCLM username; not required when `secretProviderclass.enable` is set to `true` (for credentials injected from a secret manager) |
 | `pclm.password` | Conditional | The PCLM password; not required when `secretProviderclass.enable` is set to `true` (for credentials injected from a secret manager) |
 
+{{< /expandable-table >}}
+
 #### Spec Configuration
+
+{{< expandable-table >}}
 
 | Field | Required | Description |
 | --- | --- | --- |
 | `spec.appURL` | Yes | A public domain for the app |
 | `spec.sourceURL` | Yes | The OCI image path in the following format: `oci-image://<registry>/<image>:<tag>` |
-| `spec.database.servicePlan` | Conditional | The database service plan name; not required when `secretProviderclass.enable` is set to `true` (for credentials injected from a secret manager) |
-| `spec.storage.servicePlan` | Conditional | The storage service plan name; not required when `secretProviderclass.enable` is set to `true` (for credentials injected from a secret manager) |
-| `spec.runtime.mxAdminPassword` | Conditional | The admin password not required when `secretProviderclass.enable` is set to `true` (for credentials injected from a secret manager) |
+| `spec.database.servicePlan` | Conditional | The database service plan name. Required when the secret store is off. Optional when the secret store is on. Leave it unset to create the database yourself and store its settings in the secret store. A plan name makes the operator create the database |
+| `spec.storage.servicePlan` | Conditional | The storage service plan name. Required when the secret store is off. Optional when the secret store is on. Leave it unset to create the file storage yourself and store its settings in the secret store. A plan name makes the operator create the file storage |
+| `spec.runtime.mxAdminPassword` | Conditional | The MxAdmin password. Leave empty when `secretProviderclass.enable` is `true`. The app reads `mx-admin-password` from the secret store |
+
+{{< /expandable-table >}}
+
+#### Secret Store
+
+The `secretProviderclass.database.passwordless` and `secretProviderclass.create` properties are available starting from Private Mendix Platform 2.8.2. They are not included in the `mxplatform` charts shipped with 2.8.0 and 2.8.1. For more information, see [Enabling the Secret Store](/private-mendix-platform/helmfile-installation/#enable-secret-store).
+
+{{< expandable-table >}}
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `secretProviderclass.database.passwordless` | Conditional | Available starting from Private Mendix Platform 2.8.2. Set to `true` to leave `database-password` out of the SecretProviderClass. The database is accessed with the pod identity. Requires `azureWorkloadIdentity.enable` or `awsIRSA.enable`, no database plan, and `secretProviderclass.create` left at `true` |
+| `secretProviderclass.create` | No (default: `true`) | Available starting from Private Mendix Platform 2.8.2. Set to `false` to supply your own SecretProviderClass, for example to add app constants such as `Encryption.EncryptionKey`. The chart still sets `allowOverrideSecretsWithSecretStoreCSIDriver`. See [Overriding App Constants](/private-mendix-platform/helmfile-installation/#override-constants) |
+| `secretProviderclass.azureparameters.useManagedIdentityForBlob` | No (default: `false`) | Set to `true` when Azure Blob Storage uses the workload identity. The chart then omits `storage-azure-account-name` and `storage-azure-account-key` |
+
+{{< /expandable-table >}}
 
 #### Automatic Integration Detection
 
 `Mxplatform` automatically integrates with enabled components. You only need to enable or disable components. Do not configure integration flags manually.
 
+{{< expandable-table >}}
+
 | Auto-detected Flag | When Used | Purpose |
 | --- | --- | --- |
 | `privatecloudEnabled` | Set when `mx-privatecloud.enable` is set to `true` | Connects to Private Cloud services |
 | `maiaEnabled` | Set when `maia-appgen.enable` is set to `true` | Enables the Maia AI assistant |
+| `maiaLlmEnabled` | Set when `maia-llm-gateway.enable` is set to `true` | Enables the Maia LLM Gateway |
 | `svixEnabled` | Set when `svix-server.enable` is set to `true` | Enables webhook delivery |
 | `kubeAgentEnabled` | Set when `mxplatform-kube-agent.enable` is set to `true` | Enables build agent |
+
+{{< /expandable-table >}}
 
 #### Example Configurations
 
@@ -929,62 +1067,68 @@ mxplatform:
 ```text
 mxplatform:
   enable: true
-  # PCLM credentials from Secret Provider
+  useStoragePlanwithIRSA: false
+  azureWorkloadIdentity:
+    enable: true
+    clientID: "<client-id>"
+    tenantID: "<tenant-id>"
   pclm:
     serviceUrl: "http://mx-privatecloud-license-manager"
-    username: ""  # Empty - injected from Secret Provider
-    password: ""  # Empty - injected from Secret Provider
   secretProviderclass:
     enable: true
     provider: "azure"
+    database:
+      passwordless: true
     azureparameters:
-      clientID: "..."
-      tenantID: "..."
       keyvaultName: "my-keyvault"
+      useManagedIdentityForBlob: true
   spec:
     appURL: "app.example.com"
     sourceURL: "oci-image://registry/app:1.0"
-    # Leave empty when using Secret Provider
-    database:
-      servicePlan: ""
-    storage:
-      servicePlan: ""
-    runtime:
-      mxAdminPassword: ""  # Empty - injected from Secret Provider
 ```
 
-When using Azure Key Vault (with `provider` set to `azure`), you must create the following secrets in your Key Vault:
+The secret store can be used with a database plan or a storage plan. The operator creates a resource that has a plan. When the plan is left unset, the operator does not create the database, the file container, or the identity. You create them, and the role assignments, before installation. The procedure is in [Using a Secret Store for the Platform App](/private-mendix-platform/helmfile-installation/#disable-provisioners).
+
+When `provider` is set to `azure`, create the following secrets in Key Vault. The chart's SecretProviderClass requests each key in the **When required** column. A missing key causes the volume mount to fail.
+ 
+{{< expandable-table >}}
 
 | Secret Name | Description | Example Value | When Required |
 | --- | --- | --- | --- |
-| `mx-admin-password` | The Mendix application admin password | `AdminPassword123` | Always |
-| `pclm-admin-username` | The PCLM administrator username | `administrator` | Always |
-| `pclm-admin-password` | The PCLM administrator password | `PCLMPassword123` | Always |
-| `database-type` | Database type | `PostgreSQL` | Database secrets; required when `spec.database.servicePlan` is empty |
-| `database-host` | Database host | `postgres.example.com` | Database secrets; required when `spec.database.servicePlan` is empty |
-| `database-name` | Database name | `mxplatform` | Database secrets; required when `spec.database.servicePlan` is empty |
-| `database-username` | Database username | `mxplatform_user` | Database secrets; required when `spec.database.servicePlan` is empty |
-| `database-password` | Database password | `DBPassword123` | Database secrets; required when `spec.database.servicePlan` is empty |
-| `database-jdbc-url` | JDBC connection URL | `jdbc:postgresql://postgres.example.com:5432/mxplatform` | Database secrets; required when `spec.database.servicePlan` is empty |
-| `storage-service-name` | Storage service name | `azure` | Azure Blob Storage secrets; required when `spec.storage.servicePlan is empty` |
-| `storage-azure-container` | Azure Blob container name | 
-`mxplatform-files` | Storage service name | `azure` | Azure Blob Storage secrets; required when `spec.storage.servicePlan is empty` |
-| `storage-azure-blob-endpoint` | Azure Blob endpoint | `https://mystorageaccount.blob.core.windows.net` | Azure Blob Storage secrets; required when `spec.storage.servicePlan is empty` |
-| `storage-azure-use-default-azure-credential` | Use Azure Workload Identity | `true` | Azure Blob Storage secrets; required when `spec.storage.servicePlan is empty` |
-| `storage-perform-delete` | Allow delete operations | `true` | Azure Blob Storage secrets; required when `spec.storage.servicePlan is empty` |
-| `storage-use-ca-certificates` | Use CA certificates | `false` | Azure Blob Storage secrets; required when `spec.storage.servicePlan is empty` |
-| `storage-azure-use-https` | Use HTTPS for Blob access | `true` | Azure Blob Storage secrets; required when `spec.storage.servicePlan is empty` |
+| `mx-admin-password` | MxAdmin password | A password of 12 or more characters, with uppercase, lowercase, a digit, and a symbol | Always |
+| `pclm-admin-username` | License-manager administrator username. Mounted as the constant `Common.PCLM_USERNAME` | `administrator` | Always |
+| `pclm-admin-password` | License-manager administrator password. Mounted as the constant `Common.PCLM_PASSWORD` | The password that administrator was created with | Always |
+| `database-type` | Database type | `PostgreSQL` | Secret store enabled |
+| `database-host` | Database host and port | `postgres.example.com:5432` | Secret store enabled |
+| `database-name` | Database name | `mxplatform` | Secret store enabled |
+| `database-username` | Database user. For passwordless Azure PostgreSQL this is the role bound to the app identity | `mxplatform` | Secret store enabled |
+| `database-password` | Database password | A password | Secret store enabled and `secretProviderclass.database.passwordless` is `false`. Do not create this secret when `passwordless` is `true`. Key Vault rejects an empty value, and any value you store is used instead of an Entra token |
+| `database-jdbc-url` | JDBC connection URL | `jdbc:postgresql://postgres.example.com:5432/mxplatform?sslmode=require` | Secret store enabled |
+| `storage-service-name` | Storage service name. Use `com.mendix.storage.azure` for Azure Blob Storage | `com.mendix.storage.azure` | Secret store enabled |
+| `storage-azure-container` | Blob container for the app's own files | `mxplatform-files` | Secret store enabled |
+| `storage-azure-blob-endpoint` | Blob endpoint | `https://mystorageaccount.blob.core.windows.net/` | Secret store enabled |
+| `storage-azure-use-default-azure-credential` | Use the workload identity for blob access | `true` | Secret store enabled. Set `true` when `useManagedIdentityForBlob` is `true`, and `false` when you store an account key |
+| `storage-perform-delete` | Delete blobs when the app deletes the file | `true` | Secret store enabled |
+| `storage-use-ca-certificates` | Use the app trust store for the storage endpoint | `true` | Secret store enabled |
+| `storage-azure-use-https` | Use HTTPS for blob access | `true` | Secret store enabled |
+| `storage-azure-account-name` | Storage account name | `mystorageaccount` | Secret store enabled and `useManagedIdentityForBlob` is `false` |
+| `storage-azure-account-key` | Storage account key | `<account-key>` | Secret store enabled and `useManagedIdentityForBlob` is `false` |
 
-Azure Blob Storage Secrets (with static credentials - when useManagedIdentityForBlob: false):
+{{< /expandable-table >}}
 
-| `storage-azure-account-name` | Azure Storage account name | `mystorageaccount` | Azure Blob Storage secrets with static credentials; required when `useManagedIdentityForBlob` is set to `false` |
-| `storage-azure-account-key` | Azure Storage account key | `base64encodedkey==` | Azure Blob Storage secrets with static credentials; required when `useManagedIdentityForBlob` is set to `false` |
+For S3 and for HashiCorp Vault, use the same database and admin keys. The S3 storage keys are listed in [SecretProviderClass Keys](/developerportal/deploy/secret-store-credentials/#keys).
 
+##### App Constants
+
+To override an app constant, mount an object named `mx-const-<Module.Constant>`. The chart's SecretProviderClass does not list extra constants. Starting from Private Mendix Platform 2.8.2, set `secretProviderclass.create` to `false` and add the object on a SecretProviderClass you maintain. Azure Key Vault names cannot contain a period or an underscore, so the vault name uses hyphens and `objectAlias` keeps the constant name. For `Encryption.EncryptionKey` the vault name is `encryption-key` and the alias is `mx-const-Encryption.EncryptionKey`. Runtime custom settings use `mx-runtime-<setting>`. The steps and a full object are in [Overriding App Constants](/private-mendix-platform/helmfile-installation/#override-constants).
+ 
 ### Mxplatform-kube-agent
 
 Mxplatform-kube-agent is the Build agent for `mxplatform` app deployments.
 
 #### Basic Configuration
+
+{{< expandable-table >}}
 
 | Field | Type | Required |
 | --- | --- | --- |
@@ -992,6 +1136,8 @@ Mxplatform-kube-agent is the Build agent for `mxplatform` app deployments.
 | `namespace` | string | Yes |
 | `config.buildUser` | string | No (default: `pmpbuilder`) |
 | `config.buildPassword` | string | No (auto-generated) |
+
+{{< /expandable-table >}}
 
 ##### Example
 
@@ -1013,10 +1159,14 @@ The wervice URL for Mendix apps is `http://document-generation.<namespace>:8085`
 
 #### Basic Configuration
 
+{{< expandable-table >}}
+
 | Field | Type | Required |
 | --- | --- | --- |
 | `enable` | Boolean | Yes |
 | `namespace` | string | Yes |
+
+{{< /expandable-table >}}
 
 ##### Example
 
@@ -1030,6 +1180,6 @@ mx-private-document-generation:
   namespace: "document-generation"
   image:
     registry: "registry.mendix.com"
-    name: "mendix/document-generation-service"
-    tag: "1.0.0"
+    name: "docgen/document-generation-service"
+    tag: "2.0.0"
 ```

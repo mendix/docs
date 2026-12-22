@@ -3,7 +3,7 @@ title: "Mendix 11 Feature Release Calendar"
 linktitle: "Mx11 Feature Release Calendar"
 url: /releasenotes/feature-release-calendar/
 description: "Describes the calendar of expected release dates for new features in Mendix 11."
-weight: 45
+weight: 55
 ##layout: wide
 ---
 
@@ -21,6 +21,8 @@ General Availability means that a feature is available for all users. This type 
 
 ## Agentic Apps and Orchestration
 
+{{< expandable-table >}}
+
 | Capability or Feature | Expected Release |
 | --- | --- |
 | Mendix Agents Kit 1 | General Availability: Mx 11.0 + Mx 10.24 |
@@ -31,11 +33,15 @@ General Availability means that a feature is available for all users. This type 
 | Mendix Cloud GenAI Resource Packs Guardrails | General Availability: H2 2026 |
 | Agent Editor in Studio Pro<sup>1</sup> | General Availability: Mx 11.9 |
 | Agent Observability | General Availability: Mx 11.5 + Mx 10.24 |
-| Dynamic Case Management | Private Beta: Mx 11.3 <br/>Limited Availability: Q3 2026 |
-| Global Inbox Other Tasks | General Availability: Q4 2026 |
-| Workflow Interrupting Event Subprocesses (Timer trigger) | General Availability: Mx 11.13 |
-| Workflow Event Subprocesses Recurrence (Timer trigger) | General Availability: Mx 11.15 |
-| Workflow Easily Call and Wait for external Workflows | General Availability: Q4 2026 |
+| Dynamic Case Management | Limited Availability: Q3 2026 |
+| Workflow Event Sub-Processes | General Availability: Q3 2026 |
+| Workflow Easily Call and Wait for External Workflows | General Availability: Q4 2026 |
+| Workflow Ad-hoc Sub-processes | General Availability: Q1 2027 |
+| Work with a current workflow definition as default (Versioning) | General Availability: Q2 2027 |
+| Workflows: Automatically retry Call Microflows on failure | General Availability: Q2 2027 |
+| Global Inbox Other Tasks | General Availability: Q3 2027 |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 ¹Limitations: Initially only Mendix Cloud GenAI Resources as provider, and only design-time modification of prompts and other agent settings. Incrementally, we will remove these limitations.
@@ -43,18 +49,26 @@ General Availability means that a feature is available for all users. This type 
 
 ## Agentic Development 
 
+{{< expandable-table >}}
+
 | Capability or Feature | Expected Release |
 | --- | --- |
-| Maia Plan <ul><li>Starter app support</li><li>Marketplace recommendations</li></ul> | Public Beta: Mx 11.8 <br/>General Availability: Mx 11.9 |
-| Maia Plan <ul><li>Versioning, iterations and multi-user collaboration</li><li>Jira integration</li></ul> | General Availability: Mx 11.12 |
+| Maia Spec <ul><li>Starter app support</li><li>Marketplace recommendations</li></ul> | Public Beta: Mx 11.8 <br/>General Availability: Mx 11.9 |
+| Maia Spec <ul><li>Versioning, iterations and multi-user collaboration</li><li>Jira integration</li></ul> | General Availability: Mx 11.12 |
 | Maia: Text to OQL | Public Beta: Q2 2025 <br/>General Availability: Q4 2025 |
 | Maia: Generate test data | Private Beta: 2026 |
 | Maia: Convert Feedback to story | General Availability: Mx 11.9 |
 | Maia for Pipeline Logs | General Availability: Mx 11.9 |
 | Maia Learn | General Availability: Mx 11.12 |
 | Maia Make (see separate table for capabilities) | General Availability: Mx 11.8 |
+| Maia Operate <ul><li>Status summary</li><li>Root cause analysis</li><li>Fix recommendations</li></ul> | Public Beta: Mx 11.17 <br/>General Availability: Mx 11.21 |
+| BYO Agent (use your own coding agent in the Studio Pro terminal) | Private Beta: Mx 11.16 <br/>Public Beta: Mx 11.17 <br/>General Availability: Mx 11.18 |
+
+{{< /expandable-table >}}
 
 ### Maia Make
+
+{{< expandable-table >}}
 
 | Capability or Feature | Expected Release |
 | --- | --- |
@@ -70,13 +84,28 @@ General Availability means that a feature is available for all users. This type 
 | Maia Make: MCP Client | General Availability: Mx 11.8 |
 | Maia Make: MCP Server | General Availability: Mx 11.12 |
 | Maia Make: Modules | General Availability: Mx 11.9 |
-| Maia Make: editing/work with existing Microflows and Workflows | General Availability: Mx 11.9 |
+| Maia Make: Editing/working with existing Microflows and Workflows | General Availability: Mx 11.9 |
+| Maia Make: Custom AI provider (BYO LLM) | Public Beta: Mx 11.12 <br/>General Availability: Mx 11.16 |
+| Maia Make: Translations | General Availability: Mx 11.15 |
+| Maia Make: Task Queues, App Settings, and Security | General Availability: Mx 11.15 |
+| Maia Make: Run the app and read its logs | General Availability: Mx 11.15 |
+| Maia Make: Plan Mode | General Availability: Mx 11.16 |
+| Maia Make: UI testing with Playwright | General Availability: Mx 11.16 |
+| Maia Make: Java actions | General Availability: Mx 11.16 |
+| Maia Make: Import and Export Mappings | General Availability: Mx 11.16 |
+| Maia Make: Claude Sonnet 5.5 | General Availability: Mx 11.17 |
+| Maia Make: Sign in with Microsoft Entra ID to a custom AI provider | General Availability: Mx 11.17 |
+| Maia Make: XML Schemas | General Availability: Mx 11.17 |
 | Maia Make: Integrations | General Availability: Mx 11.24 |
 | Maia Make: Rules | General Availability: Q4 2026 |
+
+{{< /expandable-table >}}
 
 ## Enterprise-Grade Platform
 
 ### Experience 
+
+{{< expandable-table >}}
 
 | Capability or Feature | Expected Release |
 | --- | --- |
@@ -114,7 +143,11 @@ General Availability means that a feature is available for all users. This type 
 | Primitive parameters for pages | General Availability: Mx 11.6 |
 | Primitive parameters for snippets | General Availability: Mx 11.18 |
 
+{{< /expandable-table >}}
+
 ### Governance
+
+{{< expandable-table >}}
 
 | Capability or Feature | Expected Release |
 | --- | --- |
@@ -134,7 +167,11 @@ General Availability means that a feature is available for all users. This type 
 | Partner profiles extended with validated skills and projects | General Availability: Q3 2026 |
 | Teams: Multi-resource access | Public Beta: Q4 2026 |
 
+{{< /expandable-table >}}
+
 ### Flexible Deployment
+
+{{< expandable-table >}}
 
 | Capability or Feature | Expected Release |
 | --- | --- |
@@ -143,7 +180,11 @@ General Availability means that a feature is available for all users. This type 
 | Mendix on Azure | General Availability: Mx 11.4 |
 | Workstation Client | General Availability: Mx 11.3 + Mx 10.24 |
 
+{{< /expandable-table >}}
+
 ### Private Mendix Platform
+
+{{< expandable-table >}}
 
 | Capability or Feature | Expected Release |
 | --- | --- |
@@ -165,10 +206,16 @@ General Availability means that a feature is available for all users. This type 
 | Enhanced Logging, Events, and Metrics | General Availability: Private Mendix Platform 2.8.1 (September 2026) |
 | Azure DevOps Server support | Private Mendix Platform 2.8.2 (November 2026) |
 
+{{< /expandable-table >}}
+
 ## Siemens Xcelerator (Integrations)
+
+{{< expandable-table >}}
 
 | Capability or Feature | Expected Release |
 | --- | --- |
 | Enrich MAIA with more Teamcenter relevant knowledge | General Availability: Mx 11.18 |
 | Easily Call and Wait for Teamcenter Workflows via Mendix Workflows as part of the Teamcenter Connector | General Availability: Q3-Q4 2026 |
 | Siemens Design System (SDS) | General Availability: Q2 2026 |
+
+{{< /expandable-table >}}

@@ -9,23 +9,21 @@ aliases:
     - /appstore/modules/genai/how-to/blank-app
 ---
 
+{{% alert color="info" %}}
+Looking for Mendix's newest agentic and generative AI features? [This page has been updated for Agents Kit 2](/agents/agents-kit-2/how-to/blank-app/), which is available for Studio Pro 11.12 and above.
+{{% /alert %}}
+
 ## Introduction
 
 This document guides you on building a smart app from scratch using a blank GenAI app template. Alternatively, you can use a starter app template to begin your build. For more details, see [Build a Smart App Using a Starter Template](/agents/agents-kit-1/how-to/starter-template/).
 
-### Prerequisites
+## Prerequisites
 
-Before starting this guide, make sure you have completed the following prerequisites:
+Before starting this how-to, complete the following:
 
-* Be on **Mendix Studio Pro 10.12.4 or higher**
+* Use Mendix Studio Pro 10.12.4 or above
 
-* Intermediate knowledge of the Mendix platform: Familiarity with Mendix Studio Pro, microflows, and modules is required.
-
-* Basic understanding of GenAI concepts: Review the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page to gain foundational knowledge and become familiar with the key [concepts](/agents/get-started/).
-
-* Understanding Large Language Models (LLMs) and Prompt Engineering: Learn about [LLMs](/agents/get-started/#llm) and [prompt engineering](/agents/get-started/#prompt-engineering) to effectively use these within the Mendix ecosystem.
-
-### Learning Goals
+## Learning Goals
 
 By the end of this document, you will:
 
@@ -49,13 +47,13 @@ The [Blank GenAI App Template](https://marketplace.mendix.com/link/component/227
 
 * The [Conversational UI](/agents/agents-kit-1/reference-guide/conversational-ui/) module: offers UI elements for chat interfaces and usage data monitoring.
 
-* The [Mendix Cloud GenAI Resources Packs](/agents/mx-cloud-genai/resource-packs/) connector: supports the usage of LLMs in your applications.
+* The [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/) connector: supports the usage of LLMs in your applications.
 
 ### Choosing the Infrastructure
 
 Selecting the infrastructure for integrating GenAI into your Mendix application is the first step. Depending on your use case and preferences, you can choose from the following options:
 
-* [Mendix Cloud GenAI Resources Packs](/agents/mx-cloud-genai/resource-packs/): The [Mendix Cloud GenAI Connector](https://marketplace.mendix.com/link/component/239449) integrates LLMs by dragging and dropping common operations from its toolbox in Studio Pro.
+* [Mendix Cloud GenAI Resource Packs](/agents/mx-cloud-genai/resource-packs/): The [Mendix Cloud GenAI Connector](https://marketplace.mendix.com/link/component/239449) integrates LLMs by dragging and dropping common operations from its toolbox in Studio Pro.
 * [OpenAI](/agents/agents-kit-1/reference-guide/external-connectors/openai/): The [OpenAI Connector](https://marketplace.mendix.com/link/component/220472) supports both OpenAI's platform and Microsoft Foundry.
 
 * [Amazon Bedrock](/agents/agents-kit-1/reference-guide/external-connectors/bedrock/): The [Amazon Bedrock Connector](https://marketplace.mendix.com/link/component/215042) allows you to leverage Amazon Bedrock’s fully managed service to integrate foundation models from Amazon and leading AI providers. 
@@ -79,7 +77,7 @@ Since the **ConversationalUI_FullScreenChat** page contains a **Data View** usin
 
 #### Customizing the System Prompt (Optional)
 
-To tailor your application's behavior, you can customize the [System Prompt](/agents/prompt-engineering/#system-prompt) to make it more specific to your use case:
+To tailor your application's behavior, you can customize the [System Prompt](/agents/glossary/#system-prompt) to make it more specific to your use case:
 
 ##### Changing the System Prompt {#changing-system-prompt}
 
@@ -106,7 +104,7 @@ You may encounter an error about allowed roles. To resolve this, go to the **Pro
 
 #### Mendix Cloud GenAI Configuration
 
-Follow these steps to configure the Mendix Cloud GenAI Resources Packs for your application and more background information, look at the [Mendix Cloud GenAI Configuration](/agents/agents-kit-1/mx-cloud-genai/mxgenai-connector/#configuration) documentation:
+Follow these steps to configure the Mendix Cloud GenAI Resource Packs for your application and more background information, look at the [Mendix Cloud GenAI Configuration](/agents/agents-kit-1/mx-cloud-genai/mxgenai-connector/#configuration) documentation:
 
 1. Run the application locally.
 
@@ -120,37 +118,34 @@ Follow these steps to configure the Mendix Cloud GenAI Resources Packs for your 
 
 #### OpenAI Configuration
 
-Follow the steps below to configure OpenAI for your application. For more information, see the [Configuration](/agents/agents-kit-1/reference-guide/external-connectors/openai/#configuration) section of the *OpenAI*.
+Follow the steps below to configure OpenAI for your app. For more information, see the [Configuration](/agents/agents-kit-1/reference-guide/external-connectors/openai/#configuration) section of *OpenAI*.
 
-1. Run the application locally.
+1. Run the app locally.
 
-2. Configure OpenAI Settings:
-
+2. Configure the OpenAI settings:
    * In the chatbot-like application interface, go to the **Administration** ({{% icon name="cog" %}}) icon, and find the **OpenAI Configuration**.
-   * Click **New** and provide the following details:
-     * **Display Name**: A reference name to identify this configuration (for example, "My OpenAI Configuration").
-     * **API Type**: Choose between **OpenAI** or **Azure OpenAI**.
-     * **Endpoint**: Enter the endpoint URL for your selected API type.
-     * **API key**: Provide the API key for authentication.
-         * If using Microsoft Foundry, add the **Azure key type** by choosing between **OpenAI** or **Azure OpenAI**.
+    * Click **New** and provide the following details:
+        * **Display name** – A reference name to identify this configuration (for example, "My OpenAI Configuration").
+        * **API type** – Choose **Azure OpenAI** or **OpenAI**.
+        * **Endpoint** – The endpoint URL of your selected API type.
+        * **Authentication type** – The way your API calls are authorized, if the selected API type offers a choice.
+        * **Token / API key** – The credential for your API call.
+    * Click **Save**. A dialog box opens for adding deployed models.
+    * Click **Add new model** and provide the following details (optional for the OpenAI API type):
+        * **Display name** – A reference name for the deployed model (for example, "GPT-4 Conversational").
+        * **Deployment name** – The deployed model (for example, `gpt-4o` or `gpt-3.5-turbo`).
+        * **Output modality** – The type of output (for example, Text, Embeddings, or Image).
+        * **Support system prompt** – Whether the model supports system prompts.
+        * **Support conversations with history** – Whether the model can use earlier messages in the chat as context.
+        * **Support function calling** – Whether the model can call functions during the conversation based on the user input.
+        * **Azure API Version** – The version of the API you use (for example, `2024-06-01` or `2024-10-21`).
+        * **Is active** – Whether the deployed model is active and available in the app.
+    * Click **Save** to store your configuration.
 
-     * After saving the changes, a new pop-up will appear to add the deployment models. Select **Add deployed model** and provide the following details (optional for the OpenAI API Type):
-         * **Display name**: A reference name for the deployed model (for example, "GPT-4 Conversational").
-         * **Deployment Name**: Specify the deployed model (for example, *gpt-4o*, *gpt-3.5-turbo*, etc.)
-         * **Output modality**: Indicate the type of output (for example, Text, Embeddings, Image).
-         * **Support system prompt**: Indicate whether the model supports system prompts.
-         * **Support conversations with history**: Indicate whether the model can remember and use previous interactions in a conversation by referring back to earlier messages in the chat.
-         * **Support function calling**: Indicate whether the model can invoke different functions during the conversation based on the user input.
-         * **Azure API Version**: Provide the version of the API you are using (for example, *2024-06-01*, *2024-10-21*, etc.)
-         * **Is active**: Indicate whether the deployment model should be active to be used in the app.
-
-   * Click **Save** to store your configuration.
-
-3. Test the Configuration:
-
-   * Find the configuration you created, click the three dots on the right side, and select **Test**.
-   * In the **Test configuration**, select the deployed model and press **Test**.
-   * If an error occurs, check the **Mendix Console** for more details on resolving the issue.
+3. Test the configuration:
+    * Find the configuration you created, click **More Options** ({{< icon name="three-dots-menu-horizontal-filled" >}}) on the right side, and select **Test**.
+    * In the **Test configuration** dialog box, select the deployed model and click **Test**.
+    * If an error occurs, check the **Mendix Console** for more details on resolving the issue.
 
 #### Amazon Bedrock Configuration
 

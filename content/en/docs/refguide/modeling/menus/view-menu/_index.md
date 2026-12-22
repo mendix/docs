@@ -55,6 +55,10 @@ The [App Explorer](/refguide/app-explorer/) pane displays the complete structure
 
 For details on this virtual AI assistant, see [Best Practice Recommender](/refguide/best-practice-recommender/).
 
+### Branches
+
+For version-controlled apps, the [Branches pane](/refguide/branches-pane/) lists the branches of your app. You can create, delete, and switch branches from here.
+
 ### Call Hierarchy
 
 The **Call Hierarchy** pane displays the call hierarchy of a document (for example, a page, a microflow, or a nanoflow). This pane helps you understand the application connections and visualize both incoming and outgoing calls. For more information, see [Call Hierarchy Pane](/refguide/call-hierarchy-pane/). 
@@ -143,6 +147,18 @@ The **Properties** pane displays the properties of the currently selected elemen
 
 For [Team Server](/developerportal/repository/team-server/) apps, the **Stories** pane shows the [stories](/developerportal/project-management/epics/planning/) of the current [Sprint](/developerportal/project-management/epics/planning/). For more information, see [Stories Pane](/refguide/stories-pane/). 
 
+### Terminal {#terminal}
+
+In Studio Pro 11.18 and above, the **Terminal** pane is a command-line terminal in Studio Pro. You can use it on its own as a regular command-line terminal, or to run your own coding agent, such as Claude Code. When you run an agent, Studio Pro connects it to your app. For more information, see the [Running an Agent in the Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) section of *Studio Pro MCP Server*.
+
+### Test Runner {#test-runner}
+
+{{% alert color="info" %}}
+This feature was introduced in beta in Studio Pro 11.18.0. For more information, see [Release Status](/releasenotes/release-status/).
+{{% /alert %}}
+
+The **Test Runner** pane shows the [testflows](/refguide/testflows/) in your app. You can use it to run testflows and view their results. For more information, see [Test Runner](/refguide/test-runner/).
+
 ### Toolbox {#toolbox}
 
 The **Toolbox** pane displays the tools that can be used in the current editor. For example, in a page you can insert all kinds of widgets (for example, [data containers](/refguide/data-widgets/)) by dragging them from the **Toolbox** onto your page.
@@ -155,7 +171,7 @@ The **Toolbox** has a tile view showing larger icons and a list view showing a l
 This feature is currently in beta. For more information, refer to [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 
-The **Update Assistant** pane scans the Java code in your app for deprecated APIs. For more information, see [Update Assistant](/refguide/update-assistant/).
+The **Update Assistant** pane scans the Java and JavaScript code in your app for deprecated Mendix APIs. For more information, see [Update Assistant](/refguide/update-assistant/).
 
 ### Widget Developer Console
 

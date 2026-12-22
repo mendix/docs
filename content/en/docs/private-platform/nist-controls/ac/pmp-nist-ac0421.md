@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-04 (21) control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-04 (21) |
 | --- | --- |
 | Control category | AC - Information Flow Enforcement |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

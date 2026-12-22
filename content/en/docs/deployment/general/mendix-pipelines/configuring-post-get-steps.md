@@ -32,6 +32,8 @@ Before running a request step in Mendix Pipelines, Mendix recommends testing the
 
 The following table summarizes the available configuration fields:
 
+{{< expandable-table >}}
+
 | Field | Required? | Description | Example |
 | ---------------------- | ---: | ----------------------------------------------------------------------------------------------- | --------- |
 | **Request URL** | Yes | The complete URL of the external endpoint to call. Must start with the protocol. | `https://api.com/1/JobID/` or `https://api.com/1/{{JobID}}/` |
@@ -42,6 +44,8 @@ The following table summarizes the available configuration fields:
 | **Polling delay** | Yes (GET only) | Time in seconds before the first GET request runs. Range: 0–10800. | `30` |
 | **Polling interval** | Yes (GET only) | Time in seconds between GET retries. Range: 5–300. | `10` |
 | **Polling duration** | Yes (GET only) | Maximum time in seconds to poll before timing out and failing. Range: 0–10800. | `600` |
+
+{{< /expandable-table >}}
 
 ### Variable Concatenation{#variable-concatenation}
 
@@ -175,7 +179,6 @@ If the response format changes or does not match expectations, extracted values 
 
 POST and GET request steps currently support the following constraints:
 
-* A pipeline can contain at most one POST request step and one GET request step.
 * Up to five HTTP headers can be configured.
 * The **Request Body** field does not support the Variable Selector. You must enter variable references manually.
 * For GET request steps, header values are resolved once and are not re-evaluated during polling.

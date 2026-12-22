@@ -105,10 +105,14 @@ During sign-in, Insights Hub application scopes are mapped to Mendix roles autom
 
 The mapping in the app template is:
 
+{{< expandable-table >}}
+
 | **Insights Hub application scope** | **is mapped to Mendix User role** |
 | -------------------------------- | --------------------------------- |
 | {app_name}.admin                | Admin                             |
 | {app_name}.user                 | User                              |
+
+{{< /expandable-table >}}
 
 In Insights Hub, these roles look like this:
 

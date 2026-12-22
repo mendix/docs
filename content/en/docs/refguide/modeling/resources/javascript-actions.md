@@ -26,7 +26,9 @@ To learn how to create, configure, and use a JavaScript action, see these [Build
 
 {{% alert color="info" %}}
 
-In Studio Pro 11.12, the new modernized JavaScript action editor was released in general availability (GA). To use the old legacy JavaScript Action Editor, go to **Preferences** > **New Features** > **Use the legacy JavaScript Action editor**.
+In Studio Pro 11.17, the legacy JavaScript action editor was removed, along with the **Use the legacy JavaScript Action editor** preference. All JavaScript actions now open in the modernized editor.
+
+In Studio Pro 11.12, the new modernized JavaScript action editor was released in general availability (GA). In Studio Pro 11.12 through 11.16, you can switch back to the old legacy JavaScript action editor in **Preferences** > **New Features** > **Use the legacy JavaScript Action editor**.
 
 In Studio Pro 11.9, the new modernized JavaScript action editor was released in beta. Enable it via **New Features** in the Studio Pro **Preferences**.
 
@@ -66,6 +68,8 @@ This setting handles the parameter's name. A name is required. Names must start 
 
 #### Type
 
+{{< expandable-table >}}
+
 |   Name   |   Description   |
 | ---- | ---- |
 |  Object    |   The object parameter type allows you to pass a Mendix object to a JavaScript action. You must also select its entity type, which can be either a specific entity or a type parameter. In the generated JavaScript action template code, this type is represented as an MxObject. |
@@ -79,6 +83,8 @@ This setting handles the parameter's name. A name is required. Names must start 
 |   Enumeration   |  The enumeration parameter type allows you to pass an enumeration value to a JavaScript action. In the generated JavaScript action code, this type will be represented as a string.  |
 |   Integer/Long   |  The integer/long parameter type allows you to pass a decimal value to a JavaScript action. In the generated JavaScript action code, this type will be represented as a [Big](https://www.npmjs.com/package/big-js) object.  |
 |   String   |  The string parameter type allows you to pass a string value to a JavaScript action. |
+
+{{< /expandable-table >}}
 
 #### Category
 

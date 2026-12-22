@@ -70,7 +70,7 @@ You can filter the results by the following properties:
 
 ## Webhooks {#webhooks}
 
-Webhooks allow you to send information about your licensed Mendix app deployed to Private Mendix Platform to an external app or workflow. You can use them to trigger a step in an automated [Build](/private-mendix-platform/reference-guide/admin/system/#build-steps) or [Deployment](/private-mendix-platform/reference-guide/admin/system/#deploy-steps) pipeline.
+Webhooks allow you to send information about your licensed Mendix app deployed to Private Mendix Platform to an external app or workflow. You can use them to trigger a step in an automated [Build](/private-mendix-platform/admin-system/integrations/#build-steps) or [Deployment](/private-mendix-platform/admin-system/integrations/#deploy-steps) pipeline.
 
 ### Creating a New Webhook {#setting-up}
 
@@ -82,7 +82,7 @@ To set up a webhook, do the following:
     * **Webhook Name** – This is a name which you can use to identify the webhook.
     * **URL** – This is the endpoint that will receive the payload when one of the event types selected in **Available Events** occurs.
     * **Validation Secret** – This is a secret that is shared with the endpoint to verify that it has been triggered by this webhook. If you leave this blank, a secret is generated automatically. You can see the generated value any time you return to edit the webhook.
-    * **Available Events** – This is the event (or events) that triggers the webhook to send information to the endpoint. Company administrators can activate or deactivate specific event types in the **Webhooks > Event Management** tab of administrator menu. For more information, see [Company Administrators: Webhooks](/private-mendix-platform/reference-guide/admin/company/#webhooks).
-    * **Custom Headers** – This is a key-value pair that is sent as an HTTP header to the endpoint. Company administrators can configure a predefined custom header in the **Webhooks > Preset Headers** tab of administrator menu. For more information, see [Company Administrators: Webhooks](/private-mendix-platform/reference-guide/admin/company/#webhooks).
+    * **Available Events** – This is the event (or events) that triggers the webhook to send information to the endpoint. Company administrators can activate or deactivate specific event types in the **Webhooks > Event Management** tab of administrator menu. For more information, see [Company Administrators: Webhooks](/private-mendix-platform/admin-company/platform/#webhooks).
+    * **Custom Headers** – This is a key-value pair that is sent as an HTTP header to the endpoint. Company administrators can configure a predefined custom header in the **Webhooks > Preset Headers** tab of administrator menu. For more information, see [Company Administrators: Webhooks](/private-mendix-platform/admin-company/platform/#webhooks).
 
 You can edit or delete an existing webhook by clicking **More Options** ({{% icon name="three-dots-menu-horizontal" %}}) in the **Action** column for the webhook you want to change, and then selecting **Edit** or **Delete**.

@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-08 control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-08 |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | FedRAMP Moderate |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -86,7 +90,7 @@ For more information, see [Supported Providers](/developerportal/deploy/private-
 
 {{< figure src="/attachments/private-platform/nist-sc/nist-sc-08-1.png" class="no-border" >}}
 
-The customer can enable TLS during PMP installation so that all traffic in transit is encrypted using TLS. For more information, see [Private Mendix Platform Quick Start Guide](/private-mendix-platform/quickstart/).
+The customer can enable TLS during PMP installation so that all traffic in transit is encrypted using TLS. For more information, see [Install Private Mendix Platform](/private-mendix-platform/quickstart/).
 
 {{< figure src="/attachments/private-platform/nist-sc/nist-sc-08-2.png" class="no-border" >}}
 

@@ -22,10 +22,14 @@ This integration requires the [Teamcenter Connector](/appstore/industry/teamcent
 
 The following versions are required:
 
+{{< expandable-table >}}
+
 | | Mendix | Teamcenter | Teamcenter Connector |
 | --- | --- | --- | --- |
 | **Beta** | 11.12 or above | 2512 | 2606.0.0 or above |
 | **GA (planned)** | 11.18 | 2612 | TBD |
+
+{{< /expandable-table >}}
 
 Currently, only on-premises Teamcenter deployments are supported.
 
@@ -64,13 +68,19 @@ The Mendix app must allow cross-origin resource sharing (CORS) from Active Works
 
 Configure the following [custom runtime setting](/refguide/custom-settings/). 
 
+{{< expandable-table >}}
+
 | Name | Value |
 | --- | --- |
 | `com.mendix.core.SameSiteCookies` | `None` |
 
+{{< /expandable-table >}}
+
 #### Custom HTTP Response Headers
 
 Configure the following HTTP Response Headers in your [local runtime configuration](/refguide/configurations-tab/#headers) or your cloud environment. Replace `https://your-teamcenter.example.com` with the actual origin of your Active Workspace deployment, including scheme and port if applicable.
+
+{{< expandable-table >}}
 
 | Header | Value |
 | --- | --- |
@@ -78,6 +88,8 @@ Configure the following HTTP Response Headers in your [local runtime configurati
 | `Access-Control-Allow-Headers` | `Content-Type, x-csrf-token` |
 | `Access-Control-Allow-Methods` | `POST, GET, OPTIONS` |
 | `Access-Control-Allow-Origin` | `https://your-teamcenter.example.com` |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 For the Mendix public cloud do not use the HTTP Header configuration in the cloud portal. Instead set the custom runtime configuration setting `Headers` to the following:
@@ -95,8 +107,10 @@ See [custom settings](/refguide/custom-settings/#Headers) for details.
 {{% /alert %}}
 
 {{% alert color="info" %}}
-Both the Mendix runtime and the Active Workspace server must be served over HTTPS. When `SameSiteCookies` is set to `None`, the `Secure` attribute is automatically added to cookies, which requires HTTPS on both origins.
+Both the Mendix runtime and the Active Workspace server must be served over HTTPS. Browsers only accept cookies with `SameSite=None` if the cookies also have the `Secure` attribute, and the Mendix runtime sets this attribute when the app is served over HTTPS.
 {{% /alert %}}
+
+When you run the Mendix app locally, it is not served over HTTPS. In that case, put a reverse proxy in front of the app that sets the `X-Forwarded-Proto` header to `https`, so that the Mendix runtime sets its cookies as `Secure`. For more information, see the [Setting Secure Cookies](/developerportal/deploy/reverse-proxy/#local-secure-cookies) section in *Configuring a Reverse Proxy*. Use the URL of the reverse proxy as the URL of your Mendix runtime everywhere you consume the Mendix app.
 
 #### CORS for TcSSO Published REST Service
 

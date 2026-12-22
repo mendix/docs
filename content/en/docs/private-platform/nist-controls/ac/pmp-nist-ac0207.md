@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-02 (07) control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-02 (07) |
 | --- | --- |
 | Control category | AC - Access Control |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -60,7 +64,7 @@ When a user's group membership or role claim is modified or removed in the custo
 
 ## Proof and Remarks
 
-For more information on how Private Mendix Platform manages dynamic roles and groups, see [Dynamic Role Management in Private Mendix Platform](/private-mendix-platform/dynamic-role-management/#role-editing).
+For more information on how Private Mendix Platform manages dynamic roles and groups, see [Access Management in Private Mendix Platform](/private-mendix-platform/access-management/).
 
 {{< figure src="/attachments/private-platform/nist-ac/nist-ac-0207-1.png" class="no-border" >}}
 

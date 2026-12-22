@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-23 (03) control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-23 (03) |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Studio Pro/Runtime |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -122,7 +126,7 @@ adversaries from reusing previously valid session IDs.
 
 ### Admin: Concurrent Session Enforcement per User
 
-* Documentation: [Private Mendix Platform - System Admin](https://docs.mendix.com/private-mendix-platform/reference-guide/admin/system/#preferences-1)
+* Documentation: [Private Mendix Platform - System Admin](https://docs.mendix.com/private-mendix-platform/admin-system/preferences/)
 * Location: Admin Reference Guide → System → Preferences
 
 Private Mendix Platform adds an admin-configurable layer on top of Runtime session management:

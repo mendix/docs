@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the IA-07 control.
 
+{{< expandable-table >}}
+
 | Control ID | IA-07 |
 | --- | --- |
 | Control category | IA -  Identification and Authentication |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -59,7 +63,7 @@ It is the responsibility of the Infra Operator and the App Operator to ensure on
 
 ## Proof and Remarks
 
-For more information about identity and access, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/reference-guide/admin/system/#identity--access).
+For more information about identity and access, see [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/integrations/#identity).
 
 IdP OICD configuration in Private Mendix Platform:
 

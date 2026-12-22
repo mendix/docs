@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the IA-05 (02) control.
 
+{{< expandable-table >}}
+
 | Control ID | IA-05 (02) |
 | --- | --- |
 | Control category | IA -  Identification and Authentication |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control {#control}
 
@@ -63,6 +67,6 @@ Jointly maintain ongoing compliance with the customer's IdP and PKI infrastructu
 
 For more information, refer to the following documents:
 
-* [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/reference-guide/admin/system/#identity--access)
+* [Private Mendix Platform Functionalities - System Administrators](/private-mendix-platform/admin-system/integrations/#identity)
 * [OIDC SSO](/appstore/modules/oidc/)
 * [SAML](/appstore/modules/saml/)

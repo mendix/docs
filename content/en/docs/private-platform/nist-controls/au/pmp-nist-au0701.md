@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AU-07 (01) control.
 
+{{< expandable-table >}}
+
 | Control ID | AU-07 (01) |
 | --- | --- |
 | Control category | AU - Audit and Accountability |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Infra |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -47,5 +51,5 @@ Private Mendix Platform does not currently support automatically processing audi
 
 For more information, see the following documents:
 
-* [Private Mendix Platform Functionalities - Activity Logs](/private-mendix-platform/reference-guide/admin/company/#activity-logs)
-* [Private Mendix Platform Functionalities - Log Settings](/private-mendix-platform/reference-guide/admin/company/#log-settings)
+* [Private Mendix Platform Functionalities - Activity Logs](/private-mendix-platform/admin-company/platform/)
+* [Private Mendix Platform Functionalities - Log Settings](/private-mendix-platform/admin-company/platform/#log-settings)

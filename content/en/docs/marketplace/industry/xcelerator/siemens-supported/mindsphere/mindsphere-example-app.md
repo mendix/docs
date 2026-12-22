@@ -72,6 +72,8 @@ Create a new app in [Developer Cockpit](/developerportal/deploy/deploying-to-min
 
 Add the following Insights Hub API roles to your app and assign them to the correct application roles, **admin** and **user**, as shown in the following table:
 
+{{< expandable-table title="Insights Hub API Roles" >}}
+
 | **Insights Hub application role** | **Admin** | **User** |
 | ------------------------------- | --------- | -------- |
 | mdsp:core:assetmanagement.standarduser | X |  X |
@@ -89,6 +91,8 @@ Add the following Insights Hub API roles to your app and assign them to the corr
 | mdsp:core:tsm.read-only | X |  X |
 | mdsp:core:rules.full-access | X |   |
 | mdsp:core:rules.read-only | X |  X |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-example-app/devcockpit-mdsp-api-roles.png" alt="API Roles list in Developer Cockpit with admin and user role assignments selected" >}}
 

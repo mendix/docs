@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SC-23 (05) control.
 
+{{< expandable-table >}}
+
 | Control ID | SC-23 (05) |
 | --- | --- |
 | Control category | SC - System and Communications Protection |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Studio Pro/Runtime, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -62,7 +66,7 @@ It is the customer's responsibility to:
 The following evidence demonstrates compliance with SC-23 (05):
 
 * The Mendix Operator used by Private Mendix Platform [supports custom CA trust store—enforces org-defined CAs for all runtime/app TLS](/developerportal/deploy/standard-operator/#custom-tls).
-* The Admin mode of Private Mendix Platform [explicitly instructs](/private-mendix-platform/reference-guide/admin/system/#configure-import) configuring CA trust for internal HTTPS.
+* The Admin mode of Private Mendix Platform [explicitly instructs](/private-mendix-platform/admin-system/preferences/#configure-import) configuring CA trust for internal HTTPS.
 * The Runtime [CACertificates setting pins CA trust for apps' outbound TLS](https://docs.mendix.com/refguide/custom-settings/#cacertificates).
 * Ingress TLS through `cert-manager/secretName` [restricts inbound sessions to approved CA certs](/developerportal/deploy/private-cloud-cluster/private-cloud-ingress-settings/advanced/) 
 * The [storage-use-ca-certificates flag](/developerportal/deploy/secret-store-credentials/) enforces CA trust for storage-tier TLS.

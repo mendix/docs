@@ -24,6 +24,7 @@ An example of the association properties is represented in the image below:
 Associations have the following properties:
 
 * [Name](#name) 
+* [Import visibility](#export-level)
 * [Documentation](#documentation)
 * [Multiplicity](#multiplicity)
 * [Navigability](#navigability)
@@ -34,20 +35,24 @@ Associations have the following properties:
 
 The name used to refer to the association. For example, in forms or microflows.
 
-### Export Level 
+### Import Visibility {#export-level}
 
-{{% alert color="info" %}}
+**Import visibility** defines whether the association is meant to be used outside its module. For more information, see [Import Visibility](/refguide/import-visibility/).
 
-This property is only available for add-on and solution modules. For more information on types of modules, see the [Module Types](/refguide/modules/#module-types) section in *Modules*. 
-
-{{% /alert %}}
-
-**Export level** allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution. 
+{{< expandable-table >}}
 
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
-| Hidden *(default)* | The document/element content is hidden from a consumer.      |
-| Usable             | Consumers can see the association in the domain model and use it in their app. |
+| Public *(default)* | Other modules can use the association. In an add-on or solution module, consumers can see the association in the domain model and use it in their app. |
+| Private            | The association is internal to its module. It is not suggested in other modules, and it is hidden from consumers of an add-on or solution module. |
+
+A new association is private by default when one of the entities it connects is private.
+
+{{% alert color="info" %}}
+In Studio Pro 11.17 and below, this property is called **Export level** and is only available for add-on and solution modules. Its values are **Hidden** (the default) and **Usable**.
+{{% /alert %}}
+
+{{< /expandable-table >}}
 
 ### Documentation {#documentation}
 
@@ -57,20 +62,28 @@ You can write notes and documentation in the **Documentation** property.
 
 Multiplicity can be of the following types:
 
+{{< expandable-table >}}
+
 | Multiplicity | Meaning | Equivalent of |
 | --- | --- | --- |
 | One-to-one | One X object is associated with one Y object | An association of type **Reference** with owner set to **Both** |
 | One-to-many *(default)*| One X object is associated with multiple Y object | An association of type **Reference** with owner set to **Default** |
 | Many-to-many | Multiple X objects are associated with multiple Y objects |  An association of type **Reference set** – in this case ownership is set by the **Navigability** property |
 
+{{< /expandable-table >}}
+
 For more information about association types, see the [Type](/refguide/association-member-properties/#type) section in *Association Tab Properties*, and for information on ownership, see the [Owner](/refguide/association-member-properties/#owner) section in *Association Tab Properties*.
 
 ### Navigability {#navigability}
+
+{{< expandable-table >}}
 
 | Navigability | Meaning | Equivalent of |
 | --- | --- | --- |
 | X objects refer to Y objects *(default)* | The owner of the association is X | An association of type **Reference set** with owner set to **Default** |
 | X and Y objects refer to each other | Both entities are owners | An association of type **Reference set** with owner set to **Both** |
+
+{{< /expandable-table >}}
 
 This corresponds to the **Owner** property for **Reference sets**. See the [Owner](/refguide/association-member-properties/#owner) section of *Association Tab Properties* for a more detailed discussion of the impact of changing navigability.
 
@@ -126,10 +139,14 @@ This option is not available for an external entity that is the [child](/refguid
 
 You can choose to store associations directly in the owning entity, thus removing the need for an extra association table. For more information, see [Association Storage Options](/refguide/association-storage/).
 
+{{< expandable-table >}}
+
 | Association storage | Description | Notes |
 | --- | --- | --- |
 | Direct associations | The associations to other entities are stored as columns in the table of the owner entity | Not available for many-to-many associations |
 | Association tables | Associations are stored in separate association tables | *Default* |
+
+{{< /expandable-table >}}
 
 ## Read More
 

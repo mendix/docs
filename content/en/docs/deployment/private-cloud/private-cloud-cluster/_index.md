@@ -19,6 +19,10 @@ Once you have created your namespace, you can invite additional team members who
 You can also create clusters and namespaces using the [Mendix on Kubernetes Deploy API](/apidocs-mxsdk/apidocs/private-cloud-deploy-api/).
 {{% /alert %}}
 
+{{% alert color="warning" %}}
+Install the Mendix Operator in connected mode. Mendix on Kubernetes Standalone, where you use the Mendix Operator without connecting it to Mendix Portal or to Private Mendix Platform, is being deprecated and will not support Mendix 12 and future Runtime versions. For more information, see [Mendix on Kubernetes Standalone Deprecation FAQ](/developerportal/deploy/private-cloud/standalone-deprecation-faq/).
+{{% /alert %}}
+
 ## Prerequisites for Creating a Cluster {#prerequisites}
 
 To create a cluster in your OpenShift context, you need the following:
@@ -38,6 +42,8 @@ Should you consider using a connected environment, the following URLs should be 
 All services listed in the table below use the HTTPS protocol (port 443).
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | URL | Description |
 |-----|-------------|
 | `https://interactor-bridge.private-cloud.api.mendix.com` | Websocket based main communication API |
@@ -46,6 +52,8 @@ All services listed in the table below use the HTTPS protocol (port 443).
 | `https://private-cloud.registry.mendix.com` | Legacy OCI registry with Mendix Operator container images |
 | `https://subscription-api.mendix.com` | Service to verify call-home license |
 | `https://privatecloud.mendixcloud.com` | Private Cloud Portal (used to register names of Storage Plans) |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The `private-cloud.registry.mendix.com` container registry will be decommissioned on August 1, 2027.

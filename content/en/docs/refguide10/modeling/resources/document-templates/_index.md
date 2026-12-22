@@ -24,11 +24,12 @@ aliases:
     - /refguide10/table-document-template/
     - /refguide10/row-document-template/
     - /refguide10/cell-document-template/
+deprecated: true
 #If moving or renaming this doc file, implement a temporary redirect and let the respective team know they should update the URL in the product. See Mapping to Products for more details.
 ---
 
 {{% alert color="warning" %}}
-The use of **Document Templates** and the **Generate Document** microflow action is deprecated and will be removed in a future version of Mendix. If you wish to use non-deprecated solutions, see the [Alternatives](#alternatives) section below.
+The use of **Document Templates** and the **Generate Document** microflow action is deprecated and will be removed in Mendix 12. If you wish to use non-deprecated solutions, see the [Alternatives](#alternatives) section below.
 {{% /alert %}}
 
 ## Introduction

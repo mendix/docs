@@ -20,10 +20,10 @@ In Studio Pro 11.18 and above, you can also run your agent in the Studio Pro ter
 
 It has the following highlights:
 
-* Full Maia feature parity – The MCP Server exposes the same capabilities that Maia offers within Studio Pro.
+* Full Maia feature parity – The MCP Server exposes the same capabilities that Maia offers within Studio Pro. The exception is [Maia Plan Mode](/refguide/maia-plan-mode/). Use the planning features of your own agent instead.
 * Live updates – Any changes made through Maia via the MCP Server are reflected in real time within Studio Pro.
 
-For an overview of how Maia works with external AI tools, see [Using Maia with External AI Agents](/refguide/maia-external-agents/).
+For an overview of how Maia works with external AI tools, see [Using Maia with External AI Agents](/refguide/maia-external-agents/). To use your own agent without Studio Pro, see [Agentic Development with Mendix CLI](/refguide/mendix-cli/).
 
 {{% alert color="info" %}}
 When you connect external agents or AI tools to Studio Pro's MCP Server, those tools consume tokens from your own LLM provider account each time they interact with Maia. Because these requests occur outside of the Mendix environment, usage and billing details are managed through your LLM provider's dashboard rather than within Mendix.
@@ -78,13 +78,13 @@ The agent uses your own agent subscription or LLM provider account, not Maia Uni
 
 When you start an agent in the Studio Pro terminal, Studio Pro starts the agent in protected mode by default. Protected mode uses the most restrictive sandbox and approval settings that the agent supports.
 
-## Enabling the MCP Server
+## Enabling the MCP Server {#enabling-the-mcp-server}
 
 The MCP Server must be enabled for every agent, both for agents in the [Studio Pro terminal](#terminal) and for agents that run outside Studio Pro.
 
 To enable the MCP Server, go to **Preferences** > **AI** > **MCP Server** and select **Enable MCP Server**. You can also configure the port in this menu.
 
-### Connecting External Clients
+### Connecting External Clients {#connecting-external-clients}
 
 Once enabled, you can connect external MCP clients to the MCP Server. You can use any AI coding assistant, agent, or other tool that supports MCP servers over HTTP.
 

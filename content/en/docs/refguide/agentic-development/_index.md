@@ -2,18 +2,19 @@
 title: "Agentic Development"
 url: /refguide/agentic-development/
 weight: 17
-description: "Describes how to work with AI agents in Mendix, either in Studio Pro with Maia or an external agent, or without Studio Pro using an external agent and Mendix CLI."
+description: "Describes how to develop Mendix apps with AI agents: with Mendix CLI, with Maia, or with your own agent in Studio Pro."
 no_list: false
 description_list: true
 ---
 
 ## Introduction
 
-In agentic development, you give an AI agent a development goal, and the agent carries out the work. You can work with agents in the following ways:
+In agentic development, you give an AI agent a development goal, and the agent carries out the work. You direct the agent and review the result. Mendix offers three ways to work with agents:
 
-* **With Studio Pro** – Use Maia, the agent built into Studio Pro, or connect an external AI agent to Studio Pro through the Studio Pro MCP server. For more information, see [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) and [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/).
-* **With Mendix CLI** – Without Studio Pro, connect an external AI agent to Mendix CLI through the Mendix CLI MCP server. For more information, see [Agentic Development with Mendix CLI](/refguide/mendix-cli/).
+* **Mendix CLI** (Public Beta) – Use your own AI agent, such as Claude Code or GitHub Copilot, to create, change, check, and build apps without Studio Pro. For more information, see [Agentic Development with Mendix CLI](/refguide/mendix-cli/).
+* **Maia** – Use the agent built into Studio Pro. Maia uses the Mendix platform AI service by default, and you can also connect it to your own LLM. For more information, see [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/).
+* **Your own agent in Studio Pro** – Run your own AI agent in the built-in Studio Pro terminal, or connect it from another tool through MCP. For more information, see [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/).
 
-To decide which way fits your work, see the [Choosing Your Approach](/refguide/introduction-to-agentic-development/#choosing-your-approach) section of *Introduction to Agentic Development*.
+If you are new to agentic development in Mendix, start with Maia when you work in Studio Pro, and with Mendix CLI when you work in an AI agent of your own. To compare all three, see the [Choosing Your Approach](/refguide/introduction-to-agentic-development/#choosing-your-approach) section of *Introduction to Agentic Development*.
 
 ## Documents in This Category

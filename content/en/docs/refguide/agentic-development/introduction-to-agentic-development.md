@@ -3,7 +3,7 @@ title: "Introduction to Agentic Development"
 linktitle: "Introduction"
 url: /refguide/introduction-to-agentic-development/
 weight: 10
-description: "Describes agentic development, how agentic development and model-driven development reinforce each other in Mendix, and how Maia and other agents work with professional developers."
+description: "Describes agentic development in Mendix, and how to choose between and develop apps with Mendix CLI, Maia, and your own agent in Studio Pro."
 ---
 
 ## Introduction
@@ -15,7 +15,7 @@ AI changes how teams build software. AI agents can now take a development goal, 
 * How do you review its work? 
 * What is the role of the developer?
 
-This document describes what agentic development is, why model-driven development and agentic development reinforce each other, and how Mendix AI Assistance (Maia) and other agents work with professional developers. For an overview of all Maia capabilities, see [Maia Make Capabilities](/refguide/maia-make/).
+This document describes what agentic development is, how to develop apps with Mendix CLI, Mendix AI Assistance (Maia), and your own agent in Studio Pro, and why model-driven development and agentic development reinforce each other. For an overview of all Maia capabilities, see [Maia Make Capabilities](/refguide/maia-make/).
 
 ## What Is Agentic Development {#what-is-agentic-development}
 
@@ -29,19 +29,127 @@ In agentic development, you give an AI agent a goal, and the agent carries out t
 
 The developer directs the agent, provides context, and reviews the results, while the agent handles the actual implementation work.
 
-In Mendix, Maia is the agent built into the platform. In Studio Pro, [Maia Make](/refguide/maia-make/) works as an agent: it uses your app model as context, considers its built-in capabilities and your enabled MCP tools, and creates and changes regular Mendix documents. You can also use your own agent with Studio Pro through the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/).
+Maia is the agent built into the Mendix Platform. In Studio Pro, [Maia Make](/refguide/maia-make/) works as an agent: it uses your app model as context, considers its built-in capabilities and your enabled MCP tools, and creates and changes regular Mendix documents. You can also use your own agent, either without Studio Pro through [Mendix CLI](/refguide/mendix-cli/), or in Studio Pro through the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/).
 
 ## Choosing Your Approach {#choosing-your-approach}
 
-Your first choice is whether you work in Studio Pro or without it. The following table describes the options:
+You can develop Mendix apps with agents in three ways:
 
-| Where You Work | Agent | How the Agent Works on Your App | Read More |
+* [Mendix CLI](/refguide/mendix-cli/) – Your own AI agent works on your app files through Mendix CLI, without Studio Pro.
+* [Maia](/refguide/mendix-ai-assistance/) – The agent built into Studio Pro works on the app that you have open. You can use Maia with the Mendix platform AI service or with [your own LLM](/refguide/maia-external-agents/#byo-llm).
+* [Your own agent in Studio Pro](/refguide/maia-external-agents/#byo-agent) – Your own AI agent works on the app that you have open in Studio Pro. You run it in the built-in [Studio Pro terminal](/refguide/studio-pro-mcp-server/#terminal), or connect it from another tool through the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/).
+
+All three create and change regular Mendix documents. You can switch between them, because the result is always an app that you can open in Studio Pro.
+
+{{% alert color="warning" %}}
+Mendix CLI is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
+{{% /alert %}}
+
+### When to Use Each Approach {#when-to-use}
+
+Use the following table to choose a starting point:
+
+| Situation | Recommended Approach |
+| --- | --- |
+| You work in Studio Pro and want to start without extra setup. | Maia |
+| Your organization requires a specific LLM provider, or you need an alternative to Maia Units, and you work in Studio Pro. | Maia with your own LLM |
+| You already work in an AI agent, and do not need to see each change in Studio Pro as it happens. | Mendix CLI |
+| You work on Linux, or want to check, upgrade, or build apps in a script or CI/CD pipeline. | Mendix CLI |
+| You want to use your own AI agent, and see its changes in the Studio Pro editors as it makes them. | Your own agent in the Studio Pro terminal |
+| Your own AI agent runs in another tool, such as your IDE, and you have the app open in Studio Pro. | Your own agent through the Studio Pro MCP Server |
+
+### Comparing the Approaches {#compare}
+
+The following table shows how the approaches differ:
+
+{{< expandable-table >}}
+
+| Aspect | Mendix CLI | Maia | Your Own Agent in Studio Pro |
 | --- | --- | --- | --- |
-| In Studio Pro | Maia | Maia is built into Studio Pro and changes your app in the Studio Pro editors. | [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) |
-| In Studio Pro | External AI agent | The agent, such as Claude Code or GitHub Copilot, connects to Studio Pro through the Studio Pro MCP server. | [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) |
-| Without Studio Pro | External AI agent | The agent connects to Mendix CLI through the Mendix CLI MCP server, and works on your app files. You can also use Mendix CLI in scripts and CI/CD pipelines. | [Agentic Development with Mendix CLI](/refguide/mendix-cli/) |
+| Where you work | In your AI agent, on macOS, Linux, or Windows | In the **Maia** pane of Studio Pro | In the Studio Pro terminal, or in another tool with the app open in Studio Pro |
+| Setup | [Install Mendix CLI](/refguide/mendix-cli/install/) and register it with your agent | Sign in to Studio Pro. For your own LLM, [configure a custom AI provider](/refguide/maia-make/#custom-provider). | [Enable the MCP Server](/refguide/studio-pro-mcp-server/#enabling-the-mcp-server). Studio Pro connects agents in the terminal for you. You connect other agents yourself. |
+| How changes reach your app | Changes stay in memory until you or the agent saves them | Changes appear in the open app. In Studio Pro 11.15 and above, Maia saves the documents it changes. | Changes appear in the open app in real time |
+| Planning | Ask your agent for a plan | [Maia Plan Mode](/refguide/maia-plan-mode/) | Use the planning features of your agent. Maia Plan Mode is not available. |
+| Review | Differences and check results in your agent, then the app in Studio Pro | Studio Pro editors, the **Errors** pane, and the list of changed documents in the **Maia** pane | Studio Pro editors and the **Errors** pane |
+| LLM usage | Your agent subscription or LLM provider account | Maia Units, or your own LLM provider account | Your agent subscription or LLM provider account |
+| Availability | Public Beta, for apps of Mendix 9.0 and above | Studio Pro 11.8 and above. Your own LLM: Studio Pro 11.12 and above. | MCP Server: Studio Pro 11.10 and above. Terminal: Studio Pro 11.18 and above. |
 
-Work in Studio Pro when you want to see and review each change in the Studio Pro editors as the agent makes it. Work without Studio Pro when you want to use an external AI agent in your usual development environment, on any operating system, or in an automated pipeline. You can open an app that the agent changed with Mendix CLI in Studio Pro to review it.
+{{< /expandable-table >}}
+
+## How Agents Change the Way You Work in Studio Pro {#changes-in-studio-pro}
+
+With agents, you spend less time building each document by hand in Studio Pro, and more time directing and reviewing. The editors stay the same, and you can still model any part of your app yourself. The following table shows what agents add to each step:
+
+{{< expandable-table >}}
+
+| Step | What You Can Do | Available From |
+| --- | --- | --- |
+| Start | Type your first prompt for Maia on the **Welcome** page, and attach files or a story. The **Start with Maia** starting point is no longer available. | Studio Pro 11.18 |
+| Plan | Let Maia write an implementation plan that you review before it changes your app. For an unclear request, Maia first writes an intent and a spec. | Studio Pro 11.16 (plans), Studio Pro 11.18 (intents and specs) |
+| Build | Give one goal that affects several documents, such as the domain model, pages, and microflows. Use Maia or your own agent. | Studio Pro 11.8 (Maia), Studio Pro 11.10 (your own agent) |
+| Refine | Hover over or select a widget on a page, and use the button that appears to change that widget with Maia. | Studio Pro 11.18 |
+| Run and test | Ask Maia to run your app and read its logs, and to test the running app in the browser. | Studio Pro 11.15 (run), Studio Pro 11.16 (browser tests) |
+| Review | See what Maia changed inside each document in the **Changes** pane before you commit. | Studio Pro 11.16 |
+
+{{< /expandable-table >}}
+
+An agent of your own that you connect to Studio Pro can use the same capabilities as Maia, except for Plan Mode. For the document types that Maia supports, see the [Supported Document Types](/refguide/maia-make/#supported-document-types) section of *Maia Make Capabilities*.
+
+Mendix CLI adds a way of working in which you do not need Studio Pro while the agent builds. Studio Pro is then the place where you review the app, refine it, and confirm that it is valid.
+
+## Developing an App with Each Approach {#develop-with-each}
+
+The steps below describe a development cycle for each approach. In each cycle, you work on one feature at a time, on a version control branch. For practices that apply to all approaches, see [Working Practices for Agentic Development](#working-practices).
+
+### Developing with Mendix CLI {#develop-mendix-cli}
+
+To develop a feature with Mendix CLI, follow these steps:
+
+1. [Install Mendix CLI](/refguide/mendix-cli/install/), run `mendix agents setup`, and restart your agent.
+2. Close the app in Studio Pro.
+3. Start your agent in the folder of your app. Ask it to use Mendix CLI to explore the app and to propose a plan for the feature.
+4. Ask the agent to make the changes, and to show you the differences and the check results before it saves.
+5. When you agree with the changes, ask the agent to save them.
+6. Ask the agent to build and run the app against a development or test database, and test the feature.
+7. Open the app in Studio Pro, review the changed documents, and check the **Errors** pane. The checks of Mendix CLI do not yet cover everything that Studio Pro checks.
+8. Commit the changes.
+
+For example requests, see [Get Started with Mendix CLI](/refguide/mendix-cli/get-started/).
+
+### Developing with Maia {#develop-maia}
+
+To develop a feature with Maia, follow these steps:
+
+1. Open your app in Studio Pro and open the **Maia** pane. To use your own LLM, first [configure a custom AI provider](/refguide/maia-make/#custom-provider).
+2. For a large feature, turn on [Plan Mode](/refguide/maia-plan-mode/), and review the plan before Maia implements it. For a small change, describe the change directly.
+3. Add context, such as a user story, a design, or the documents to change.
+4. Let Maia apply the changes, and answer its clarifying questions.
+5. Review the changed documents and the **Errors** pane. Undo or refine what you do not want.
+6. Ask Maia to run the app and test the feature in the browser, and test it yourself.
+7. Review the **Changes** pane and commit the changes.
+
+### Developing with Your Own Agent in Studio Pro {#develop-own-agent}
+
+To develop a feature with your own agent in Studio Pro, follow these steps:
+
+1. Open your app in Studio Pro and [enable the MCP Server](/refguide/studio-pro-mcp-server/#enabling-the-mcp-server).
+2. Go to **View** > **Terminal** and start your agent. If your agent runs in another tool, [connect it to the MCP Server](/refguide/studio-pro-mcp-server/#connecting-external-clients) instead.
+3. Use the planning features of your agent to agree on a plan for the feature.
+4. Ask the agent to implement the plan, one part at a time. Follow the changes in the Studio Pro editors.
+5. Check the changed documents and the **Errors** pane after each part.
+6. Run the app and test the feature.
+7. Commit the changes.
+
+### Combining the Approaches {#combine}
+
+You can use different approaches for different parts of the work. For example, you can create a first version of an app from a requirements document with Mendix CLI, and then open the app in Studio Pro to refine its pages with Maia.
+
+Keep the following points in mind when you combine approaches:
+
+* Use one at a time on the same app. Do not change an app in Studio Pro and through Mendix CLI at the same time. This also applies to an agent in the Studio Pro terminal that has access to Mendix CLI.
+* Commit before you switch. This gives you a clear point to return to.
+* Check the Mendix version. If your release of Mendix CLI does not support the version of your app, the first save upgrades the app. After that, you can open the app only in Studio Pro of the new version or above. For more information, see the [Supported Mendix Versions](/refguide/mendix-cli/#supported-versions) section of *Agentic Development with Mendix CLI*.
+* Give every agent the same conventions. For Studio Pro, project-level [agent instructions](/refguide/maia-agent-instructions/) are in `skillssource/AGENTS.md`. For Mendix CLI, add an `AGENTS.md` file to your app folder.
 
 ## How Agentic Development Changes Software Delivery {#agentic-changes-delivery}
 
@@ -67,6 +175,8 @@ Model elements describe an app at a higher level than code. For example, a [Retr
 Studio Pro continuously checks the model for [consistency errors](/refguide/consistency-errors/). This check applies to every document, whether you or an agent created it. For example, if a generated microflow refers to an attribute that does not exist, the **Errors** pane shows the error immediately. You do not have to run the app to find this type of mistake. 
 
 In Studio Pro 11.12.1 and above, you can ask Maia to explain or solve a consistency error from the **Errors** pane.
+
+Mendix CLI also reports the consistency errors of each change, so an agent can check its work without Studio Pro. These checks do not yet cover everything Studio Pro checks, so open the app in Studio Pro to confirm the result.
 
 ### Visual Review
 
@@ -121,7 +231,7 @@ Maia offers a range of capabilities, from assistance with single steps to agenti
 | Guidance | Answers questions and explains concepts or existing documents. Maia does not change your app. | <ul><li>[Chat with Maia](/refguide/maia-chat/)</li><li>[Maia Learn](/refguide/maia-learn/)</li><li>[Maia Explain](/refguide/maia-explain/)</li></ul> |
 | Recommendation | Suggests the next step in the editor that you have open, or detects issues in your app model. You decide which suggestion to apply. | <ul><li>[Logic Recommender](/refguide/logic-recommender/)</li><li>[UI Recommender](/refguide/ui-recommender/)</li><li>[Workflow Recommender](/refguide/workflow-recommender/)</li><li>[Best Practice Recommender](/refguide/best-practice-recommender/)</li></ul> |
 | Generation | Creates or changes one or more documents based on your request. | <ul><li>[Start with Maia](/refguide/start-with-maia/)</li><li>[Maia Make](/refguide/maia-make/)</li></ul> |
-| Agentic development | Carries out a goal that involves several steps or documents. It can ask clarifying questions and use tools, such as external MCP servers or web content. | <ul><li>[Maia Make](/refguide/maia-make/) with [Maia MCP Client](/refguide/maia-mcp/) and [Maia Web Fetch](/refguide/maia-web-fetch/)</li><li>External agents through the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/)</li></ul> |
+| Agentic development | Carries out a goal that involves several steps or documents. It can ask clarifying questions and use tools, such as external MCP servers or web content. | <ul><li>[Maia Make](/refguide/maia-make/) with [Maia MCP Client](/refguide/maia-mcp/) and [Maia Web Fetch](/refguide/maia-web-fetch/)</li><li>Your own agent with [Mendix CLI](/refguide/mendix-cli/)</li><li>Your own agent in the [Studio Pro terminal](/refguide/studio-pro-mcp-server/#terminal) or through the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/)</li></ul> |
 
 {{< /expandable-table >}}
 
@@ -161,7 +271,7 @@ After Maia completes a request, review the result:
 3. Check the **Errors** pane for consistency errors.
 4. If a change is not what you want, ask Maia to fix it. You can also undo the change per document or for all documents, and refine your request.
 
-You can also ask Maia to explain its changes. Review changes from an external agent in the same way, in the Studio Pro editors and the **Errors** pane.
+You can also ask Maia to explain its changes. Review changes from your own agent in Studio Pro in the same way, in the Studio Pro editors and the **Errors** pane. When you use Mendix CLI, ask the agent to show you the differences and the check results before it saves, and then review the app in Studio Pro.
 
 ### Use Version Control as a Safety Net
 
@@ -177,7 +287,9 @@ When you correct an agent for the same reason more than once, write the correcti
 
 ## Read More
 
+* [Agentic Development with Mendix CLI](/refguide/mendix-cli/)
 * [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/)
+* [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/)
 * [Maia Across the Development Lifecycle](/refguide/maia-development-lifecycle/)
 * [Using Maia with External AI Agents](/refguide/maia-external-agents/)
 * [Maia Make Capabilities](/refguide/maia-make/)

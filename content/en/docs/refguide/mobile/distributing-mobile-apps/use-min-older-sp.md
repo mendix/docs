@@ -232,7 +232,7 @@ As a last resort, delete the following folders relative to the project's directo
 
 #### Windows Long Path Limitation
 
-When building on Windows, the NDK build step generates extremely long paths that might break the build. A possible indication of this problem is errors in the form of "can't find directory or file in `c:\<extremely long path name>`".
+When building on Windows, the NDK build step generates extremely long paths that might break the build. A possible indication of this problem is errors in the form of `can't find directory or file in c:\{LONG_PATH_NAME_HERE}`.
 
 To fix this issue, do the following:
 

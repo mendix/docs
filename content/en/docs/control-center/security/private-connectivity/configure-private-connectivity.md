@@ -42,7 +42,7 @@ On the **Networks** tab of the **Private Connectivity** page, you can see all th
     * **Add Agent**    
     * **Add Domain**
     <!-- * **Edit**-->
-	* **Delete**
+    * **Delete**
 
 ### Adding a Network {#private-connectivity-networks-add}
 
@@ -78,58 +78,70 @@ To view and edit an existing network, follow these steps:
 
 4. Click **Save** to save any changes you have made.
 
-### Configuring DNS for your Network {#private-connectivity-networks-dns}
+### Configuring DNS for Your Network {#private-connectivity-networks-dns}
 
-If your Mendix app connects to external resources, you probably want to do this using host names. DNS (Domain Name System) servers, also known as nameservers, translate a host name, like `www.mendix.com` to an IP address, like `192.168.1.1`. If the DNS record with that translation is on a public nameserver, Mendix apps can access those by default with no issues. However, if you want to connect to a private host name, like `mydatabase.myinternalnetwork.net`, where the DNS record for this host name is stored on a private nameserver, your Mendix app will not be able to resolve the host name to an IP address, thus making the host inaccessible for the Mendix application.
+If your Mendix app connects to external resources, you probably want to use host names. DNS (Domain Name System) servers, also known as nameservers, translate a host name, such as `www.mendix.com`, to an IP address, such as `192.168.1.1`.
 
-With Mendix Cloud Private Connectivity, you can configure your network to use restricted nameservers for specific domains. Using a restricted nameserver is also known as split DNS. If you configure an internal nameserver for a domain, for example `myinternalnetwork.net`, any DNS request for host names within that domain, for example `mydatabase.myinternalnetwork.net`, will be forwarded to the configured nameserver. There, the host name will be resolved to an IP address. This will allow you to use internal host names to connect to resources on your internal infrastructure, without having to add the DNS records for those internal resources on a public DNS server.
+If the DNS record for a host name is on a public nameserver, Mendix apps can resolve the host name by default. However, if the DNS record for a private host name, such as `mydatabase.myinternalnetwork.net`, is on a private nameserver, your Mendix app cannot resolve the host name to an IP address. The host is then inaccessible to your app.
+
+With Mendix Cloud Private Connectivity, you can configure your network to use restricted nameservers for specific domains. Using a restricted nameserver is also known as split DNS. If you configure an internal nameserver for a domain, for example `myinternalnetwork.net`, any DNS request for host names within that domain, for example `mydatabase.myinternalnetwork.net`, is forwarded to the configured nameserver. The nameserver then resolves the host name to an IP address.
+
+This allows you to use internal host names to connect to resources on your internal infrastructure, without adding the DNS records for those resources to a public DNS server.
 
 To configure split DNS for a new domain on your network, follow these steps:
 
-1. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for a network, then select **Add Domain**.
-2. In the **Add Domain** dialog box, click **Add a new nameserver**.
-3. Provide the following information:
+1. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for a network.
+2. Select **Add Domain**.
+3. In the **Add Domain** dialog box, click **Add a new nameserver**.
+4. Provide the following information:
 
     * **Domain** – Provide the domain for which the nameservers should be used, such as `myinternalnetwork.net`.
     * **Nameservers** – Provide the IP address of the nameserver to use to resolve DNS queries for the provided domain. You can add multiple nameserver IP addresses for high availability.
 
-4. Click **Save** to save changes.
+5. Click **Save** to save changes.
 
 {{% alert color="warning" %}}
-If you're using a private name server server, that is only accessible from your private infrastructure, you will need to expose this name server as a resource as well. You will need an active connection from your app environment to be able to use it from the app environment.
+If you use a private nameserver that is only accessible from your private infrastructure, you must also expose this nameserver as a resource. To use it from an app environment, that environment must have an active connection to it.
 {{% /alert %}}
 
 To remove split DNS for a domain on your network, follow these steps:
 
-1. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for a network, then select **Details**.
-2. In the **Details** dialog box, under **DNS settings**, click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for the domain for which you want to remove split DNS, then click **Delete**.
-3. Confirm that you want to delete the domain.
+1. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for a network.
+2. Select **Details**.
+3. In the **Details** dialog box, under **DNS Settings**, click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for the domain for which you want to remove split DNS.
+4. Click **Delete**.
+5. Confirm that you want to delete the domain.
 
 To add a nameserver for a domain that you have already added to your network, follow these steps:
 
-1. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for a network, then select **Details**.
-2. In the **Details** dialog box, under **DNS settings**, click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for the domain you want to add a nameserver for, then click **Edit**.
-3. In the **Edit Domain** dialog box, click **Add a new nameserver**.
-4. Provide the following information:
+1. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for a network.
+2. Select **Details**.
+3. In the **Details** dialog box, under **DNS Settings**, click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for the domain you want to add a nameserver for.
+4. Click **Edit**.
+5. In the **Edit Domain** dialog box, click **Add a new nameserver**.
+6. Provide the following information:
 
     * **Nameservers** – Provide the IP address of the nameserver to use to resolve DNS queries for the provided domain. You can add multiple nameserver IP addresses for high availability.
 
-5. Click **Save** to save changes.
+7. Click **Save** to save changes.
 
 To remove a nameserver for a domain that you have already added to your network, follow these steps:
 
-1. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for a network, then select **Details**.
-2. In the **Details** dialog box, under **DNS settings**, click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for the domain you want to add a nameserver for, then click **Edit**.
-3. Click **Delete Nameserver** {{< icon name="trash-can" >}}) for the nameserver you want to delete.
-4. Confirm that you want to delete the nameserver.
+1. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for a network.
+2. Select **Details**.
+3. In the **Details** dialog box, under **DNS Settings**, click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for the domain you want to remove a nameserver from.
+4. Click **Edit**.
+5. Click **Delete Nameserver** ({{< icon name="trash-can" >}}) for the nameserver you want to delete.
+6. Confirm that you want to delete the nameserver.
 
 ### Deleting Networks {#private-connectivity-networks-delete}
 
 To delete a network, follow these steps:
 
 1. On the **Networks** tab, find the network that you want to delete.
-2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}), then select **Delete**.
-3. Confirm that you want to delete the network.
+2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}).
+3. Select **Delete**.
+4. Confirm that you want to delete the network.
 
 When you delete a network, the following actions also occur:
 
@@ -139,8 +151,7 @@ When you delete a network, the following actions also occur:
 * Approved connections are broken immediately. 
 
 {{% alert color="warning" %}}
-When you delete a network, agents that are connected to your infrastructure are not uninstalled.    
-Refer to the instructions for [uninstalling an agent](#private-connectivity-agents-uninstall). 
+Deleting a network does not uninstall the agents from your infrastructure. Refer to the instructions for [uninstalling an agent](#private-connectivity-agents-uninstall). 
 {{% /alert %}}
 
 ## Agents {#private-connectivity-agents}
@@ -159,7 +170,7 @@ On the **Agents** tab of the **Private Connectivity** page, you can see all the 
     * Date and time – The last time the agent was connected to the network.
 * **Actions** – A list of actions that you can take on the agent:
     * **Details**
-	* **Delete**
+    * **Delete**
 
 ### Adding an Agent {#private-connectivity-agents-add}
 
@@ -181,7 +192,8 @@ To add a new agent to a network, follow these steps:
 To view and edit an existing agent, follow these steps:
 
 1. On the **Agents** tab, find the agent for which you want to view details, or that you want to edit.
-2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}), then select **Details**. The details of that agent are displayed:
+2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}).
+3. Select **Details**. The details of that agent are displayed:
 
     * **Agent Name** – The name you gave to the agent. This field is editable.
     * **Agent ID** – The internal ID of your agent. You can copy this if, for example, you want to provide it in a support ticket for any issues with the agent.
@@ -194,15 +206,16 @@ To view and edit an existing agent, follow these steps:
     * **Resource Details** – A list of the resources exposed via the agent.
     <!-- * **DERP Details** – Information on the preferred Tailscale [Designated Encrypted Relay for Packets (DERP) server](https://tailscale.com/kb/1232/derp-servers). -->
 
-3. Click **Save** to save any changes you have made.
+4. Click **Save** to save any changes you have made.
 
 ### Deleting an Agent {#private-connectivity-agents-delete}
 
 To delete an existing agent, follow these steps:
 
 1. On the **Agents** tab, find the agent that you want to delete.
-2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}), then select **Delete**.
-3. Confirm that you want to delete the agent.
+2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}).
+3. Select **Delete**.
+4. Confirm that you want to delete the agent.
 
 When you delete an agent, the following actions occur automatically:
 
@@ -211,8 +224,7 @@ When you delete an agent, the following actions occur automatically:
 * Approved connections are broken immediately.
 
 {{% alert color="warning" %}}
-Deleting an agent does not uninstall the agent from your own infrastructure.    
-Refer to the instructions for [uninstalling an agent](#private-connectivity-agents-uninstall). 
+Deleting an agent does not uninstall the agent from your own infrastructure. Refer to the instructions for [uninstalling an agent](#private-connectivity-agents-uninstall). 
 {{% /alert %}}
 
 ### Installing an Agent on your Infrastructure {#private-connectivity-agents-install}
@@ -252,8 +264,9 @@ You need to replace `AUTH_KEY` with the authentication key of your agent.
 tailscale up --auth-key=<AUTH_KEY>
 ```
 
-### Stopping an Agent on your infrastructure  {#private-connectivity-agents-stop}
-To stop an agent after starting it, run the following script on the machine where the agent is installed.
+### Stopping an Agent on Your Infrastructure {#private-connectivity-agents-stop}
+
+To stop an agent after starting it, run the following script on the machine where the agent is installed:
 
 ```
 tailscale down
@@ -268,7 +281,7 @@ Uninstalling an agent is typically done by your internal IT department, Infra de
 Tailscale for Windows can be uninstalled like any Windows app, by using the Windows Control Panel:
 
 1. Go to **Settings**, then to **Apps**.
-2. Find **Tailscale**, then press the **Uninstall** button.
+2. Find **Tailscale**, then click the **Uninstall** button.
 
 If you want to completely delete Tailscale, destroying any state or local information, you can also remove the files at the following paths:
 
@@ -326,16 +339,17 @@ The page displays the following information for each resource:
 * **Number of Environments** – The number of app environments on Mendix Cloud that have an approved connection to the resource.
 * **Actions** – A list of actions that you can take on the resource:
     * **Enable**
-	* **Disable**
-	* **Details**
-	* **Delete**
+    * **Disable**
+    * **Details**
+    * **Delete**
 
 ### Viewing and Editing Resources {#private-connectivity-resources-details}
 
 To view and edit a resource, follow these steps:
 
 1. On the **Resources** tab, find the resource for which you want to view details, or that you want to edit.
-2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}), then select **Details**. 
+2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}).
+3. Select **Details**. 
    The details of that resource are displayed:
 
     * **Resource** – The name you gave to the resource. This field is editable.
@@ -354,7 +368,7 @@ To view and edit a resource, follow these steps:
 
     * **Environment Details** – A list of app environments that have an approved connection to the resource.
 
-3. Click **Save** to save any changes you have made.
+4. Click **Save** to save any changes you have made.
 
 ### Exposing Resources {#private-connectivity-resources-expose}
 
@@ -413,7 +427,7 @@ To stop exposing a subnet route, remove it from `IP_RANGE` and re-run the script
 
 To stop exposing any subnet route, leave `IP_RANGE` empty:
 
-```shell Lunix
+```shell Linux
 sudo tailscale set --advertise-routes=
 ```
 
@@ -431,19 +445,20 @@ To disable a resource, follow these steps:
 1. On the **Resources** tab, find the resource you want to disable.
 2. Click **Disable**.
 
-A resource can only be disabled if the following conditions are met:
-* The resource doesn't have any active connections.
+You can disable a resource only if it does not have any active connections.
 
 ### Deleting Resources {#private-connectivity-resources-delete}
 
 To delete a resource, follow these steps:
 
-1. On the **Resources** tab, find the network that you want to delete.
-2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}), then select **Delete**.
-3. Confirm that you want to delete the resource.
+1. On the **Resources** tab, find the resource that you want to delete.
+2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}).
+3. Select **Delete**.
+4. Confirm that you want to delete the resource.
 
-A resource can only be deleted if the following conditions are met:
-* The resource doesn't have any active connections.
+You can delete a resource only if the following conditions are met:
+
+* The resource does not have any active connections.
 * The resource is no longer exposed via the agent.
 
 ## Connections {#private-connectivity-connections}
@@ -471,7 +486,8 @@ On the **Connections** tab of the **Private Connectivity** page, you can see all
 To view an existing connection, follow these steps:
 
 1. On the **Connections** tab, find the connection for which you want to view details.
-2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}), then select **Details**. The details of that connection are displayed:
+2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}).
+3. Select **Details**. The details of that connection are displayed:
 
     * **Request Details** – The details of the connections request:
 
@@ -496,14 +512,14 @@ To view an existing connection, follow these steps:
 
 ### Deleting Connections {#private-connectivity-connections-delete}
 
-To delete a connections, follow these steps:
+To delete a connection, follow these steps:
 
-1. On the **Connections** tab, find the network that you want to delete.
-2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}), then select **Delete**.
-3. Confirm that you want to delete the network.
+1. On the **Connections** tab, find the connection that you want to delete.
+2. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}).
+3. Select **Delete**.
+4. Confirm that you want to delete the connection.
 
-A connection can only be deleted if the following conditions are met:
-* The connection isn't active.
+You can delete a connection only if it is not active.
 
 ## Approving and Rejecting Connections {#private-connectivity-connections}
 

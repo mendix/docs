@@ -2,12 +2,12 @@
 title: "Use MIN With Older Studio Pro Versions"
 url: /refguide/mobile/distributing-mobile-apps/use-min-older-sp/
 weight: 45
-description: "How to build your own Make It Native app for older Studio Pro versions."
+description: "How to build your own Make It Native app for older Studio Pro versions (such as non-LTS versions)."
 ---
 
 ## Introduction
 
-The Make It Native (MIN) app lets you test native apps during development. Check [Getting the Make It Native App](/refguide/mobile/getting-started-with-mobile/prerequisites/#get-min-app) for downloads compatible with your Studio Pro version. If a compatible download isn't available, you can build the open-source app yourself.
+The Make It Native (MIN) app lets you test native apps during development. To assess which version of MIN you should use based on your Studio Pro version, see [Getting the Make It Native App](/refguide/mobile/getting-started-with-mobile/prerequisites/#get-min-app). If a compatible version is not available for your use case, you can build the open-source app yourself.
 
 If you need to test app-specific native dependencies, you can also [create a custom developer app](/refguide/mobile/distributing-mobile-apps/building-native-apps/how-to-devapps/).
 
@@ -15,7 +15,7 @@ If you need to test app-specific native dependencies, you can also [create a cus
 Mendix does not support self-built Make It Native apps for older Studio Pro versions. If you use one, you are responsible for building and maintaining it.
 {{% /alert %}}
 
-This page is kept for reference. For current build instructions and future updates, use the README for your Studio Pro release line in the open-source Make It Native repository:
+This page is kept for reference. For current build instructions and future updates, use the following *README* files for your Studio Pro release line in the open-source Make It Native repository:
 
 * [Studio Pro 10.24 LTS](https://github.com/mendix/make-it-native/blob/mx/10.24/README.md)
 * [Studio Pro 11.12 LTS](https://github.com/mendix/make-it-native/blob/mx/11.12/README.md)

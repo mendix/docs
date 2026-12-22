@@ -12,6 +12,17 @@ These release notes cover changes made to the Private Mendix Platform Download P
 
 ## 2026
 
+### December 22, 2026
+
+#### Portal Improvements
+
+We have updated the UI of the Mendix on Kubernetes portal to use the Siemens design.
+
+#### Fixes
+
+* We have improved the error handling in bundle creation.
+* We fixed several dark mode, tooltip, and layout display issues.
+
 ### December 15, 2026
 
 #### Improvements

@@ -155,15 +155,15 @@ The following keys work in the input field:
 
 | Key | Action |
 | --- | --- |
-| <kbd>Down Arrow</kbd> | Opens the calendar and moves focus to the selected date, or to today if no date is selected. |
+| <kbd>↓</kbd> | Opens the calendar and moves focus to the selected date, or to today if no date is selected. |
 | <kbd>Enter</kbd> | Confirms the typed date. |
 
 The following keys work in the calendar:
 
 | Key | Action |
 | --- | --- |
-| <kbd>Left Arrow</kbd> / <kbd>Right Arrow</kbd> | Moves to the previous or next day. In right-to-left languages, the direction is reversed. |
-| <kbd>Up Arrow</kbd> / <kbd>Down Arrow</kbd> | Moves to the same day in the previous or next week. |
+| <kbd>←</kbd> / <kbd>→</kbd> | Moves to the previous or next day. In right-to-left languages, the direction is reversed. |
+| <kbd>↑</kbd> / <kbd>↓</kbd> | Moves to the same day in the previous or next week. |
 | <kbd>Page Up</kbd> / <kbd>Page Down</kbd> | Moves to the same day in the previous or next month. |
 | <kbd>Alt</kbd> + <kbd>Page Up</kbd> / <kbd>Alt</kbd> + <kbd>Page Down</kbd> | Moves to the same day in the previous or next year. |
 | <kbd>Home</kbd> / <kbd>End</kbd> | Moves to the first or last day of the month. |

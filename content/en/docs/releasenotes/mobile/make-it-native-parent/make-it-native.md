@@ -12,10 +12,10 @@ Depending on the Mendix version your app is developed in and the device you want
 
 **Release date: December 21, 2026**
 
-### Changes
+### Improvements
 
 * We upgraded React Native to 0.88.0. On iOS the app now uses the scene-based lifecycle (`SceneDelegate`).
-* The app now uses Hermes V1 (HBC bytecode version 99). JavaScript bundles compiled with Hermes 0.16.0 (bytecode version 96) can no longer be loaded and must be compiled with `hermes-compiler` 260318099.0.4.
+* The app now uses Hermes V1 (HBC bytecode version 99). JavaScript bundles compiled with Hermes 0.16.0 (bytecode version 96) can no longer be loaded, and thus must be compiled with `hermes-compiler` 260318099.0.4.
 * We upgraded `@op-engineering/op-sqlite` to 18.2.5, `react-native-gesture-handler` to 2.33.0, `react-native-reanimated` to 4.7.1, `react-native-worklets` to 0.13.0, `react-native-screens` to 4.28.0, `react-native-nitro-modules` to 0.36.2, `react-native-blob-util` to 0.24.11, `react-native-safe-area-context` to 5.8.1, and the `@react-native-vector-icons/*` family to 13.x (to match `appdev/client`, which uses `@react-native-vector-icons/common` 13.0.3).
 * We removed `react-native-track-player`, since the **Play sound** action of Native Mobile Resources now uses `react-native-sound`. This also fixes a crash on Android when opening the Video Player widget, caused by `react-native-track-player` bringing in an older ExoPlayer version alongside the one used by `react-native-video`.
 

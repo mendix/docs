@@ -144,8 +144,8 @@ The tables in the following sub-sections present the shortcut keys that can be u
 | Windows | Mac | Description |
 | --- | --- | --- |
 | Arrow Keys | Arrow Keys | Select nearby element (activity, event, loop or parameter) in the direction of the arrow. |
-| <kbd>Home</kbd> | <kbd>Fn</kbd> + Left arrow | Select the start event. |
-| <kbd>End</kbd> | <kbd>Fn</kbd> + Right arrow | Cycle through the end events. |
+| <kbd>Home</kbd> | <kbd>Fn</kbd> + <kbd>←</kbd> | Select the start event. |
+| <kbd>End</kbd> | <kbd>Fn</kbd> + <kbd>→</kbd> | Cycle through the end events. |
 | <kbd>Ctrl</kbd> + <kbd>A</kbd> | <kbd>Command</kbd> + <kbd>A</kbd> | Select all elements. |
 | <kbd>Ctrl</kbd> | <kbd>Command</kbd> | When pressing <kbd>Ctrl</kbd>/<kbd>Command</kbd>, you can select additional elements. Clicking a selected element or selecting it with a selection rectangle while holding <kbd>Ctrl</kbd>/<kbd>Command</kbd> will deselect it. |
 | <kbd>Tab</kbd> | <kbd>Tab</kbd> | If a loop is selected, the first element inside the loop will be selected. |
@@ -197,7 +197,7 @@ The following shortcut keys are available in the workflow editor:
 |<kbd>Ctrl</kbd> + Mouse scroll wheel | <kbd>Command</kbd> + Mouse scroll wheel | Zoom in or out. |
 | <kbd>Ctrl</kbd> + <kbd>Plus&nbsp;sign</kbd>/<kbd>Minus&nbsp;sign</kbd> | <kbd>Command</kbd> + <kbd>Plus&nbsp;sign</kbd>/<kbd>Minus&nbsp;sign</kbd> | Zoom in or out.  |
 | <kbd>Ctrl</kbd> + <kbd>0</kbd> | <kbd>Command</kbd> + <kbd>0</kbd> | Reset zoom level to 100%. |
-| <kbd>Ctrl</kbd> + Left/Right arrow | <kbd>Command</kbd> + Left/Right arrow | Move a [boundary event](/refguide/workflow-boundary-events/) left or right. |
+| <kbd>Ctrl</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | <kbd>Command</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Move a [boundary event](/refguide/workflow-boundary-events/) left or right. |
 
 {{< /expandable-table >}}
 

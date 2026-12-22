@@ -22,7 +22,7 @@ OpenAI provides market-leading LLM capabilities with GPT-4:
 
 Mendix supports [OpenAI](https://platform.openai.com/) and [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-ai-foundry) (formerly known as Azure OpenAI or Cognitive Services). Microsoft Foundry is Microsoft's unified AI platform that streamlines the creation and management of AI agents and models, including the OpenAI models.
 
-With the current version, Mendix supports the Chat Completions API for [text generation](https://platform.openai.com/docs/guides/text-generation), the Image Generations API for [images](https://platform.openai.com/docs/guides/images), the Embeddings API for [vector embeddings](https://platform.openai.com/docs/guides/embeddings/what-are-embeddings), and indexes via [Azure AI Search](https://learn.microsoft.com/en-us/azure/search/) for knowledge base retrieval.
+With the current version, Mendix supports the Chat Completions API and the Responses API for [text generation](https://platform.openai.com/docs/guides/text-generation) (see [Selecting the Text Generation API](#text-gen-api)), the Image Generations API for [images](https://platform.openai.com/docs/guides/images), the Embeddings API for [vector embeddings](https://platform.openai.com/docs/guides/embeddings/what-are-embeddings), and indexes via [Azure AI Search](https://learn.microsoft.com/en-us/azure/search/) for knowledge base retrieval.
 
 #### Knowledge Base
 
@@ -71,6 +71,7 @@ OpenAI configuration requires the following inputs:
 | ----------- | ------ |
 | Display name | The name identifier of a configuration (for example, *MyConfiguration*). | 
 | API type | Select `OpenAI`. |
+| Text generation API | The API used for text generation requests: **Responses** or **Chat Completions**. For more information, see the [Selecting the Text Generation API](#text-gen-api) section below. |
 | Endpoint | The API endpoint (for example, `https://api.openai.com/v1`). |
 | Authentication type | The way your API calls are authorized. Select **API Key** to use a stored API key, or **Microflow** to get the credentials from a microflow before each request. For more information, see the [Authenticating with a Microflow](#get-credentials-microflow) section below. |
 | Token | Only for the **API Key** authentication type. The access token to authorize your API call. <br />To get an API key, follow these steps:<ol><li>Create an account and sign in at [OpenAI](https://platform.openai.com/).</li><li> Go to the [API key page](https://platform.openai.com/account/api-keys) to create a new secret key. </li><li>Copy the API key and save this somewhere safe.</li></ol> |
@@ -88,6 +89,7 @@ Microsoft Foundry configuration requires the following inputs:
 | -------------- | ------------------------------------------------------------ |
 | Display name | The name identifier of a configuration (for example, *MyConfiguration*). |
 | API type | Select `AzureOpenAI` for Microsoft Foundry deployments. |
+| Text generation API | The API used for text generation requests: **Responses** or **Chat Completions**. For more information, see the [Selecting the Text Generation API](#text-gen-api) section below. |
 | Endpoint | The API endpoint (for example, `https://your-resource-name.openai.azure.com/openai/deployments/`).<br />For details on how to obtain `your-resource-name`, see the [Obtaining Resource Name](#azure-resource-name) section below. |
 | Authentication type | The way your API calls are authorized. The following authentication types are supported:<ul><li>**Microsoft Entra token** – A Microsoft Entra access token entered in the **Token / API key** field. For details on generating a Microsoft Entra access token, see [How to Configure Azure OpenAI Service with Managed Identities](https://learn.microsoft.com/en-gb/azure/ai-services/openai/how-to/managed-identity). Because the token is short-lived and is not refreshed automatically, this authentication type is mostly useful for testing.</li><li>**API key** – The Azure `api-key` authentication mechanism, if your organization allows it. For details on obtaining an API key, see the [Obtaining API Keys](#azure-api-keys) section below.</li><li>**Microflow** – A microflow that returns the credentials before each request, for example, a Microsoft Entra token that your app requests from Microsoft Entra ID. For more information, see the [Authenticating with a Microflow](#get-credentials-microflow) section below.</li></ul>For more information, see the [Technical Reference](#technical-reference) section. |
 | Token / API key | Only for the **Microsoft Entra token** and **API key** authentication types. The access token to authorize your API call. |
@@ -146,6 +148,29 @@ The **Get credentials microflow** field only lists microflows that meet these re
 Because the microflow runs before every request, keep its logic fast. If you request tokens from an identity provider, consider reusing a token until it expires instead of requesting a new one for every call. Do not hard-code secrets in the microflow. Store them, for example, in constants or encrypted using the [Encryption module](/appstore/modules/encryption/).
 {{% /alert %}}
 
+#### Selecting the Text Generation API {#text-gen-api}
+
+The OpenAI connector can send text generation requests to one of two OpenAI APIs. Select the API per configuration in the **Text generation API** field:
+
+* **Responses** – The [Responses API](https://platform.openai.com/docs/api-reference/responses) is OpenAI's current API for text generation and the successor of Chat Completions. Newer OpenAI models require it for some capabilities, for example, function calling. New configurations use the Responses API by default.
+* **Chat Completions** – The [Chat Completions API](https://platform.openai.com/docs/api-reference/chat) is the established API for text generation. Use it if your model, deployment, or API gateway does not support the Responses API. Configurations created with an earlier version of the connector keep using Chat Completions.
+
+The selection only changes how the connector communicates with the API. You keep using the same [GenAI Commons operations](#genai-commons-operations), such as **Chat Completions (with history)**, and requests and responses are mapped to the same GenAI Commons objects. Note the following differences when you use the Responses API:
+
+* [Document chat](#chatcompletions-document) supports more file types: PDF, Word, Excel, PowerPoint, text, Markdown, HTML, XML, and CSV files. Chat Completions supports PDF files only.
+* For Microsoft Foundry, requests always use the Azure OpenAI v1 API (`/openai/v1/responses`). The **Azure API version** of a deployed model is not used for text generation.
+
+{{% alert color="warning" %}}
+The setting applies to all deployed models of the configuration and to all agents that use them. After changing it, test the affected models and agents. If a request fails because the model or deployment does not support the selected API, switch back to the other API.
+{{% /alert %}}
+
+For details on the differences between the two APIs and which models support them, see the following documentation:
+
+* [Migrate to the Responses API – OpenAI Documentation](https://platform.openai.com/docs/guides/migrate-to-responses)
+* [Responses API – Microsoft Foundry Documentation](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
+
+Connectors that build on the OpenAI connector might offer the same selection, for example, the [Mistral connector](/agents/agents-kit-2/reference-guide/external-connectors/mistral/#mistral-configuration).
+
 #### Configuring the OpenAI Deployed Models
 
 A [deployed model](/agents/agents-kit-2/reference-guide/commons/#deployed-model) represents a GenAI model instance that the app can use to generate text, embeddings, or images. For each model you want to invoke from your app, create an `OpenAIDeployedModel` record (a specialization of `DeployedModel`). In addition to the model display name and a technical name or identifier, an OpenAI deployed model contains a reference to the connection details configured in the previous step. For OpenAI, a set of common models can be created automatically using the designated button. To use additional models made available by OpenAI, configure additional OpenAI deployed models in your Mendix app. For Microsoft Foundry, the model names can be different. The technical model names depend on the deployment names chosen while deploying the models in the [Microsoft Foundry portal](https://ai.azure.com/). In this case, always configure the deployed models manually in your Mendix app.
@@ -161,7 +186,7 @@ A [deployed model](/agents/agents-kit-2/reference-guide/commons/#deployed-model)
     | Deployment name / Model name | The technical reference of the model. For OpenAI, this equals the [model alias](https://platform.openai.com/docs/models#current-model-aliases). For Microsoft Foundry, this is the deployment name from the [Microsoft Foundry portal](https://ai.azure.com/).
     | Output modality | The output of the model. This connector supports text, embeddings, and images.
     | Input modality | The input modalities accepted by the model. This connector supports text and images.
-    | Azure API version | Azure OpenAI only. The API version to use for this operation. It follows the `yyyy-MM-dd` format. For supported versions, see [Azure OpenAI documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/reference). The supported versions can vary depending on the type of model, so make sure to look for the right section (such as Chat Completions, Image Generation, or Embeddings) on that page. |
+    | Azure API version | Azure OpenAI only. The API version to use for this operation. It follows the `yyyy-MM-dd` format. For supported versions, see [Azure OpenAI documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/reference). The supported versions can vary depending on the type of model, so make sure to look for the right section (such as Chat Completions, Image Generation, or Embeddings) on that page. Not used for text generation with the [Responses API](#text-gen-api), which always uses the v1 API. |
 
     {{< /expandable-table >}}
 
@@ -238,9 +263,11 @@ For more information on vision, see [OpenAI](https://platform.openai.com/docs/gu
 
 #### Document Chat {#chatcompletions-document}
 
-Document chat enables the model to interpret and analyze PDF documents, allowing it to answer questions and perform tasks based on the document content. To use document chat, send an optional [FileCollection](/agents/agents-kit-2/reference-guide/commons/#filecollection) containing one or more documents along with a single message.
+Document chat enables the model to interpret and analyze documents, allowing it to answer questions and perform tasks based on the document content. To use document chat, send an optional [FileCollection](/agents/agents-kit-2/reference-guide/commons/#filecollection) containing one or more documents along with a single message.
 
 For [Chat Completions (without history)](/agents/agents-kit-2/reference-guide/commons/#chat-completions-without-history), `OptionalFileCollection` is an optional input parameter. For [Chat Completions (with history)](/agents/agents-kit-2/reference-guide/commons/#chat-completions-with-history), a `FileCollection` can optionally be added to individual user messages using [Add Message to Request](/agents/agents-kit-2/reference-guide/commons/#chat-add-message-to-request).
+
+With the [Chat Completions API](#text-gen-api), only PDF files are supported. With the [Responses API](#text-gen-api), you can also send Word, Excel, PowerPoint, text, Markdown, HTML, XML, and CSV files.
 
 You can send up to 100 pages across multiple files, with a maximum combined size of 32 MB per conversation. Processing multiple files with OpenAI is not always guaranteed and can lead to unexpected behavior (for example, only one file being processed).
 
@@ -383,6 +410,7 @@ If you encounter an error caused by conflicting Java libraries, such as `java.la
 * [Introduction to Prompt Engineering – Microsoft Foundry Documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/prompt-engineering)
 * [Prompt Engineering Techniques – Microsoft Foundry Documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/advanced-prompt-engineering?pivots=programming-language-chat-completions)
 * [ChatGPT Prompt Engineering for Developers - DeepLearning.AI](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers)
+* [Migrate to the Responses API - OpenAI Documentation](https://platform.openai.com/docs/guides/migrate-to-responses)
 * [Function Calling - OpenAI Documentation](https://platform.openai.com/docs/guides/function-calling)
 * [Vision - OpenAI Documentation](https://platform.openai.com/docs/guides/vision)
 * [Vision - Microsoft Foundry Documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision)

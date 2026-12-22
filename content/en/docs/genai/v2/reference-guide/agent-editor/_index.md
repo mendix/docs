@@ -145,6 +145,8 @@ Model configuration is document-based and can be managed directly in Studio Pro:
 
 #### For Azure AI Foundry {#define-model-azure}
 
+Select the **Text generation API** that agents and evaluators use with this model: **Responses** (default for new models) or **Chat Completions**. Models created with an earlier version of the Agent Editor use Chat Completions. The setting applies to all agents and evaluators that use the model, so test them after changing it. For more information on the differences, see [Selecting the Text Generation API](/agents/agents-kit-2/reference-guide/external-connectors/openai/#text-gen-api) in the OpenAI connector documentation.
+
 Select the **Authentication** type and configure the fields for that type:
 
 * **API key** – Authenticate with an Azure API key.

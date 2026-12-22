@@ -14,7 +14,7 @@ The [Mistral connector](https://marketplace.mendix.com/link/component/248276) le
 
 ### Features {#features}
 
-The Mistral connector is commonly used for text generation based on the [Chat Completions API](https://docs.mistral.ai/api/endpoint/chat) and embeddings generation with the [Embeddings API](https://docs.mistral.ai/api/endpoint/embeddings).
+The Mistral connector is commonly used for text generation based on the [Chat Completions API](https://docs.mistral.ai/api/endpoint/chat) or the [Responses API](https://docs.mistral.ai/inference/conversations/responses), and embeddings generation with the [Embeddings API](https://docs.mistral.ai/api/endpoint/embeddings).
 
 For more information about the available models, see [Mistral models](https://docs.mistral.ai/getting-started/models).
 
@@ -65,6 +65,7 @@ The following inputs are required for the Mistral configuration:
 | Parameter   | Value                                                        |
 | ----------- | ------------------------------------------------------------ |
 | Display name | The name identifier of a configuration (for example, *MyConfiguration*). |
+| Text generation API | The API used for text generation requests: **Responses** or **Chat Completions**. The setting applies to all deployed models of the configuration and to all agents that use them. For details, see [Selecting the Text Generation API](/agents/agents-kit-2/reference-guide/external-connectors/openai/#text-gen-api) in the OpenAI connector documentation and [Responses](https://docs.mistral.ai/inference/conversations/responses) in the Mistral documentation. |
 | Endpoint | The API endpoint (for example, `https://api.mistral.ai/agents-kit-1/`). |
 | Authentication type | The way your API calls are authorized. Select **API Key** to use a stored API key, or **Microflow** to get the credentials from a microflow before each request. |
 | Token | Only for the **API Key** authentication type. The access token to authorize your API call. <br />To get an API key, see the [Quickstart](https://docs.mistral.ai/getting-started/quickstart). |
@@ -252,3 +253,4 @@ If you encounter an error caused by conflicting Java libraries, such as `java.la
 ## Read More {#read-more}
 
 * [Mistral AI Cookbooks](https://docs.mistral.ai/cookbooks)
+* [Responses – Mistral Documentation](https://docs.mistral.ai/inference/conversations/responses)

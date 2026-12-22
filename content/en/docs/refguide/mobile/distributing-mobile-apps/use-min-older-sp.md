@@ -214,24 +214,21 @@ We are trying to keep master working, but something might go wrong from time to 
 
 #### Android Studio Fails to Load NPM modules
 
-If the project explorer does not list any of the NPM modules imported, check for both of the following situations:
+If the project explorer does not list any of the NPM modules imported, confirm whether one of the following is true:
 
-* `npm i` has not been run yet
+* `npm i` has not been run yet.
+   * Fix: run `npm i` as directed above. 
 * Android Studio caches are not functioning as intended
+   * Fix: run the following commands:
+      * `File -> Invalidate Caches / Restart`
+      * `Build -> Clean Project`
 
-To solve in the first case, simply run `npm i` as directed above.
-
-For the second case, do the following:
-
-* `File -> Invalidate Caches / Restart`
-* `Build -> Clean Project`
-
-As a last resort, delete the following folders relatively to the project's directory:
+As a last resort, delete the following folders relative to the project's directory:
 
 1. Delete the `.gradle` folder.
-2. Delete the `.idea` folder.
-3. Delete both `build` folders in `/app` and `/mendixNative`.
-4. Restart Android Studio and open the project.
+1. Delete the `.idea` folder.
+1. Delete both `build` folders in `/app` and `/mendixNative`.
+1. Restart Android Studio and open the project.
 
 #### Windows Long Path Limitation
 

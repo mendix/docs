@@ -99,11 +99,11 @@ The SCIM module does not support the following features of the SCIM schema:
 
 * Sync password
 
+* Unknown users can be queried by their full user name using the filter `filter=userName eq "john"`.
+
 * User attributes other than a basic user profile. Mendix currently supports a limited set of user attributes from the SCIM user schema, including UserName, Email, FamilyName, GivenName, and Active status
 
 * Multi-valued attributes
-
-* Multi-tenancy
 
 The SCIM module does not support the following features of the SCIM protocol:
 
@@ -114,6 +114,12 @@ The SCIM module does not support the following features of the SCIM protocol:
 * Bulk operations `/bulk`
 
 * `/group` endpoint
+
+* Filtering other than `filter=Username eq "john"` is not supported
+
+* The SCIM module does not support returning multiple users in a single response
+
+* Pagination is not supported.
 
 * `PATCH` on the user endpoint has the following limitations:
 
@@ -152,7 +158,7 @@ If you are using Mendix version 10.21.1, use User Commons module version 2.1.0 o
 This section provides an overview of updates for the SCIM and UserCommons modules across different versions. It includes several key updates to ensure a smooth transition while migrating to higher module versions.
 
 {{% alert color="warning" %}}
-The SCIM module does not support UserCommons V3.0.0. If you use the SCIM module, do not upgrade UserCommons to V3.0.0, as it requires changes to the dependent SCIM module that are not yet available. 
+The SCIM module does not support UserCommons V3.0.0. If you use the SCIM module, do not upgrade UserCommons to V3.0.0, as it requires changes to the dependent SCIM module that are not yet available.
 {{% /alert %}}
 
 {{% alert color="info" %}}

@@ -55,6 +55,7 @@ Mendix CLI opens apps of Mendix 9.0 and above. It opens an app in the engine of 
 Mendix CLI has the following limitations:
 
 * The checks of Mendix CLI do not yet cover everything Studio Pro checks. A clean result does not prove your app is valid. Open your app in Studio Pro to confirm.
+* Mendix CLI does not support Studio Pro extensions yet, so results can differ from what you see in Studio Pro with extensions installed.
 * Model checks do not replace tests. Test the behavior of your app in a running app against a development or test database.
 * Mendix CLI does not search or download Marketplace modules. Download the module package (*.mpk*) yourself, and import it with `mendix legacy module-import`.
 * To build and run an app, Mendix CLI needs the Mendix build tools and a Java Development Kit (JDK). For more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*.

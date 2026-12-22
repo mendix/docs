@@ -51,6 +51,8 @@ For images downloaded from the Private Mendix Platform Download Portal or with t
         * **mxpc-cli** - Installation tools which can be used to manage or configure the Mendix Operator
         * **charts** - Charts, including Private Mendix Platform charts and Svix charts
 
+    Keep these files together and run all installer commands from this folder. In version 2.9.0 and above, the installer reads its release data from the *release-manifest.yaml* file in the same folder. If you copy only the `installer` file to another location and run it from there, it stops with a message that it carries no release data.
+
 4. On a Mac with Apple Silicon, make sure that Rosetta is installed before you run the installer binary. For more information, see [Quick Start Guide: Prerequisites](/private-mendix-platform/quickstart/).
 5. If your clusters can connect to a public registry with a passable network, skip to step 6 below, otherwise initialize the installation by performing the following steps:
 

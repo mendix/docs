@@ -45,7 +45,7 @@ Private Mendix Platform does not support direct upgrades from versions older tha
     ```
 
 4. Ensure that the number of replicas is no higher than 1. If you have manually changed the default value, make sure you revert it to 1 before attempting the upgrade.
-5. Run the command `./installer platform -n=<namespace name>`, where `-n` indicates the namespace where your Private Mendix Platform is installed.
+5. From the unzipped folder of the new release, run the command `./installer platform -n=<namespace name>`, where `-n` indicates the namespace where your Private Mendix Platform is installed.
 6. Click **Upgrade Namespace**.
 
     {{< figure src="/attachments/private-platform/pmp-upgrade1.png" class="no-border" >}}

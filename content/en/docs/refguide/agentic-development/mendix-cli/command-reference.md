@@ -47,7 +47,7 @@ In Mendix CLI, these commands are in the `legacy` group, so you run them as `men
 | `legacy convert -p <project>` | Upgrades the app in place to the current Mendix version, after a backup. Add `--dry-run` to only show the upgrade plan. Add `--to <version>` to upgrade to another supported version. |
 | `legacy convert <package>... <output>` | Converts app packages (*.mpk*). |
 | `legacy create-project [template]` | Creates an app, from the blank app or from a template. |
-| `legacy module-import <package.mpk> <project>` | Imports a module package into the app and saves it. Use `--import-mode add`, `replace`, or `update`. With `update`, add `--original-mpk <package>` to merge a newer version of the module and keep your changes to it. |
+| `legacy module-import <package.mpk> <project>` | Imports a module package into the app and saves it. Use `--import-mode add`or `update`. With `update`, add `--original-mpk <package>` to merge a newer version of the module and keep your changes to it. |
 | `legacy create-module-package`, `legacy create-project-package`, `legacy create-solution-package` | Exports a module, the app, or a solution as a package. |
 | `legacy show-version <project>` | Shows the version of Studio Pro that last saved the app. |
 | `legacy show-app-version`, `legacy set-app-version` | Shows or sets the version of the app. |

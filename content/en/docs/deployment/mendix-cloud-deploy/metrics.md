@@ -515,7 +515,7 @@ The size includes the table's data, indexes, and TOAST storage. Each data point 
 
 If the largest table changes over the period being viewed, the graph remains a single continuous line, but the tooltip for each data point identifies which table was the largest at that moment. A steadily growing largest-table value, combined with rising [Database Disk Usage](#Trends-dbdfabs) is a common indicator that a table may benefit from archiving, partitioning, or a review of its data retention policy.
 
-This graph is also relevant when repacking the database (see [Average Database Bloat Ratio](#Trends-dbavgbloatratio) above). The repack requires free database disk space of at least 1.7 times the size of the largest table. Compare this graph with [Database Disk Usage](#Trends-dbdfabs) to verify that sufficient free space is available before starting the repack. If there is not enough free space, the database storage must be resized first.
+This graph is also relevant when repacking the database (see [Average Database Bloat Ratio](#Trends-dbavgbloatratio) above). The repack requires free database disk space of at least twice the size of the largest table. For the reason, see the [Why a Repack Needs Free Disk Space](/developerportal/deploy/repack-database/#free-disk-space) section in *Repacking Your Database in Mendix Cloud*. Compare this graph with [Database Disk Usage](#Trends-dbdfabs) to verify that sufficient free space is available before starting the repack. If there is not enough free space, the database storage must be resized first.
 
 ## Read More
 

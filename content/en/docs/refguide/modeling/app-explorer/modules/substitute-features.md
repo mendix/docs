@@ -25,7 +25,7 @@ The following features and capabilities replace the deprecated add-on and soluti
     2. Module integrity check *(future release)* – An integrity check validates whether the current state of a module is still the same as the original package, provided that the original package is available for comparison. The check ignores the modifications that Studio Pro makes to the module when converting it to newer versions.
 
 {{% alert color="info" %}}
-There is no replacement for the intellectual property (IP) protection that add-on and solution modules provide. To protect your IP, use legal frameworks, traditional coding solutions (for example, Java), or both.
+No feature replaces the intellectual property (IP) protection that add-on and solution modules provide. To protect your IP, use legal frameworks, traditional coding solutions (for example, Java), or both.
 {{% /alert %}}
 
 ## Migration Steps and Dependencies

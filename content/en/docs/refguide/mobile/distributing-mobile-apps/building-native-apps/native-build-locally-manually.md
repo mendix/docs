@@ -124,7 +124,11 @@ When completed there should be a folder under the app's deployment folder **app-
 
 1. Move the **android** folder's content to *your-native-template-root/android/app/src/main*. Choose to overwrite if requested to do so.
 1. Open *your-native-template-root/android/app/src/main/res/raw/runtime_url* using a text editor.
-1. Replace the URL with the correct URL for your runtime.
+1. Replace the URL with the correct URL for your runtime. The runtime URL is the URL where your Mendix runtime is accessible:
+
+    * If you run your app against Studio Pro on your local machine, use your machine's local IP address.
+    * If you target a deployed runtime, use the environment URL shown in the Mendix Portal.
+
 1. Open *your-native-template-root/ios/Config/config.xcconfig*, then replace the value of `RUNTIME_URL=` with the correct URL for your runtime.
 
 Congratulations! You have successfully completed the basic setup of a Native Template with the latest bundle and assets of your Mendix app.

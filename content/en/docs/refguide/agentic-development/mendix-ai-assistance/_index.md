@@ -30,6 +30,8 @@ You can use the **Usage Data** setting on the **Advanced** tab of the Studio Pro
 This setting does not prevent data from being sent to third-party services used by certain Maia features and applies only to Maia capabilities in Studio Pro. It does not affect [Maia in Mendix Portal](/portal/maia/#maia-capabilities-in-mendix-portal).
 {{% /alert %}}
 
+Maia is one of three ways to develop Mendix apps with agents. You can also use your own agent, either without Studio Pro through [Mendix CLI](/refguide/mendix-cli/), or in Studio Pro. To compare them, see the [Choosing Your Approach](/refguide/introduction-to-agentic-development/#choosing-your-approach) section of *Introduction to Agentic Development*.
+
 For information on what third-party services Maia uses and what data are sent to the third-party services, see the [Maia Third-Party Services](#maia-third-party-services) section below.
 
 For more information on how to ensure optimal performance of Maia, see the [Best Practice for Maia Performance](#maia-performance-best-practice) section below.
@@ -53,7 +55,7 @@ Maia is available at each stage of the application lifecycle. In Studio Pro, Mai
 | Understand and get guidance | Explains existing documents and consistency errors, and applies your team conventions. |  <ul><li>[Maia Make](/refguide/maia-make/)</li><li>[Maia Explain](/refguide/maia-explain/)</li><li>[Agent Instructions](/refguide/maia-agent-instructions/)</li><li>[Agent Skills](/refguide/maia-agent-skills/)</li>|
 | Improve quality | Detects anti-patterns, explains their impact, and fixes some of them automatically. Explains and solves consistency errors. |  <ul><li>[Maia Make](/refguide/maia-make/)</li><li>[Best Practice Recommender](/refguide/best-practice-recommender/)  |
 | Localize | Creates and updates translations of the texts in your app (Studio Pro 11.15 and above). | <ul><li>[Maia Make](/refguide/maia-make/)</li><li>[Translation Generator](/refguide/translation-generator/)</li>  |
-| Work with external AI agents | Lets external AI agents use Maia capabilities, and lets Maia use your own AI provider. | <ul><li>[Studio Pro MCP Server](/refguide/studio-pro-mcp-server/)</li><li>[Custom AI provider](/refguide/maia-make/#custom-provider) (beta)</li>   |
+| Work with external AI agents | Lets external AI agents use Maia capabilities, and lets Maia use your own AI provider. | <ul><li>[Studio Pro terminal](/refguide/studio-pro-mcp-server/#terminal)</li><li>[Studio Pro MCP Server](/refguide/studio-pro-mcp-server/)</li><li>[Custom AI provider](/refguide/maia-make/#custom-provider)</li>   |
 | Operate and evolve | Summarizes application logs, organizes end-user feedback, and changes existing documents for new requirements. | <ul><li>[AI Log Summary](/developerportal/maia-operate/ai-log-summary/) (beta)</li><li>[Maia for Feedback](/portal/maia/#maia-capabilities-in-mendix-portal)</li><li> [Maia Make](/refguide/maia-make/)</li> |
 
 {{< /expandable-table >}}
@@ -66,7 +68,8 @@ You can work with Maia in different ways. Choose the way that fits your task:
 * In-editor recommendations in Studio Pro – Use the [in-editor recommenders](/refguide/preferences-dialog/#in-editor-recommender) while you model. They suggest the next activity, widget, or fix in the editor you have open. Most recommenders work offline and do not send data to third-party services.
 * Planning and collaboration in Mendix Portal – Use [Maia in Mendix Portal](/portal/maia/) to plan an app, write and refine user stories, and organize feedback.
 * Operations in Mendix Cloud – Use [Maia Operate](/developerportal/deploy/maia-operate/) to get AI-generated insights into apps that run on Mendix Cloud.
-* Your own agent or AI provider – Use the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) to work with Maia capabilities from your own agent, or [configure a custom AI provider](/refguide/maia-make/#custom-provider) for Maia. For an overview of these options, see [Using Maia with External AI Agents](/refguide/maia-external-agents/).
+* Your own LLM – [Configure a custom AI provider](/refguide/maia-make/#custom-provider) to use Maia with your own LLM provider, such as Amazon Bedrock or an OpenAI-compatible endpoint.
+* Your own agent in Studio Pro – Run your agent in the [Studio Pro terminal](/refguide/studio-pro-mcp-server/#terminal), or connect it from another tool through the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/). For an overview of these options, see [Using Maia with External AI Agents](/refguide/maia-external-agents/).
 
 ## Maia Capabilities in Mendix Studio Pro {#maia-capabilities-in-mendix-studio-pro}
 
@@ -135,7 +138,7 @@ In Studio Pro 11.8 and above, [Maia Make](/refguide/maia-make/) replaces Maia Ch
 
 ### External AI Agents and AI Providers
 
-* [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) – The Studio Pro MCP Server exposes Maia capabilities to external AI agents and AI coding assistants through the Model Context Protocol (MCP). This is also known as bring your own agent (BYO Agent).
+* [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) – The Studio Pro MCP Server exposes Maia capabilities to external AI agents and AI coding assistants through the Model Context Protocol (MCP). This is also known as bring your own agent (BYO Agent). In Studio Pro 11.18 and above, you can run your agent in the [Studio Pro terminal](/refguide/studio-pro-mcp-server/#terminal), and Studio Pro connects it for you.
 * Custom AI provider – A custom AI provider lets Maia use your own LLM provider instead of the Mendix platform AI service. This is also known as bring your own LLM (BYO LLM). This feature is available in Studio Pro 11.12 and above. For more information, see the [Configuring a Custom AI Provider](/refguide/maia-make/#custom-provider) section in *Maia Make Capabilities*.
 
 For an overview of how these options work together, see [Using Maia with External AI Agents](/refguide/maia-external-agents/).

@@ -171,9 +171,12 @@ Some teams use AI coding assistants or their own AI agents next to Studio Pro. S
 Maia supports these scenarios in the following ways:
 
 * [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) – The Studio Pro MCP Server exposes Maia capabilities to external AI agents through the Model Context Protocol (MCP). Changes appear in Studio Pro in real time.  
-* **Custom AI provider** – The Custom AI provider feature lets Maia use your own LLM provider. This feature is available in Studio Pro 11.12 and above as a beta feature. For more information, see the [Configuring a Custom AI Provider](/refguide/maia-make/#custom-provider) section of *Maia Make Capabilities*.
+* Studio Pro terminal – In Studio Pro 11.18 and above, you can run your own AI agent in the built-in terminal, and Studio Pro connects it to your open app. For more information, see the [Running an Agent in the Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) section of *Studio Pro MCP Server*.
+* Custom AI provider – The custom AI provider feature lets Maia use your own LLM provider. This feature is available in Studio Pro 11.12 and above. For more information, see the [Configuring a Custom AI Provider](/refguide/maia-make/#custom-provider) section of *Maia Make Capabilities*.
 
 For an overview of how these options work together, see [Using Maia with External AI Agents](/refguide/maia-external-agents/).
+
+To use your own agent without Studio Pro, see [Agentic Development with Mendix CLI](/refguide/mendix-cli/).
 
 ## Operate and Evolve {#operate-and-evolve}
 

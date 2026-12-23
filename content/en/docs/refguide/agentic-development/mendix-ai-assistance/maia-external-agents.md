@@ -8,7 +8,9 @@ description: "Describes how Maia works with external AI agents, AI coding assist
 
 ## Introduction
 
-Many development teams use AI tools alongside Studio Pro, such as AI coding assistants, their own AI agents, or a company-approved AI provider. Maia is designed to work with these tools by using open standards, including the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction), the [AGENTS.md](https://agents.md) format, and the [Agent Skills](https://agentskills.io/) format.
+Many development teams use AI tools alongside Studio Pro, such as AI coding assistants, their own AI agents, or a company-approved AI provider. Maia and Studio Pro are designed to work with these tools by using open standards, including the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction), the [AGENTS.md](https://agents.md) format, and the [Agent Skills](https://agentskills.io/) format.
+
+This document describes how to use these tools with Maia in Studio Pro. To use your own agent without Studio Pro, see [Agentic Development with Mendix CLI](/refguide/mendix-cli/). To compare Mendix CLI, Maia, and your own agent in Studio Pro, see the [Choosing Your Approach](/refguide/introduction-to-agentic-development/#choosing-your-approach) section of *Introduction to Agentic Development*.
 
 ## Integration Options {#integration-options}
 
@@ -40,7 +42,7 @@ You can bring your own agent in the following ways:
     
 * Connect an agent that runs outside Studio Pro – Enable the [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) and connect your agent to it. Use this option when your agent does not run in a terminal, for example, an agent in your IDE.
 
-{{% alert type="info" %}}
+{{% alert color="info" %}}
 In Studio Pro 11.10, the MCP Server cannot generate pages. For more information, see the [Limitations](/refguide/studio-pro-mcp-server/#limitations) section of *Studio Pro MCP Server*.
 {{% /alert %}}
 
@@ -61,9 +63,17 @@ To get started, see the [Running an Agent in the Studio Pro Terminal](/refguide/
 
 By default, Maia uses the Mendix platform AI service. This is the recommended option. It requires no configuration and includes Mendix platform optimizations.
 
-If you configure a custom AI provider, [Maia Make](/refguide/maia-make/) sends its requests to the provider you select, such as Amazon Bedrock or an OpenAI-compatible endpoint. Custom AI provider settings are per project and local to your workstation. They are not committed to version control. Some Mendix platform optimizations may not be available with a custom provider.
+If you configure a custom AI provider, [Maia Make](/refguide/maia-make/) sends its requests to the provider you select, such as Amazon Bedrock or an OpenAI-compatible endpoint. Custom AI provider settings are per developer and local to your workstation. You configure your provider once, and Maia uses it for all your apps. The settings are not committed to version control. Some Mendix platform optimizations may not be available with a custom provider.
 
 To configure a custom AI provider, see the [Configuring a Custom AI Provider](/refguide/maia-make/#custom-provider) section of *Maia Make Capabilities*.
+
+Bring your own LLM and bring your own agent are different options. With your own LLM, you keep working in the **Maia** pane, and only the model behind Maia changes. With your own agent, you work in the interface of that agent, and it uses its own model.
+
+## Use Your Own Agent Without Studio Pro {#mendix-cli}
+
+You can also use your own agent without Studio Pro. Mendix CLI, which is in Public Beta, has its own MCP server. Through it, an agent can explore, change, check, build, and run an app that is not open in Studio Pro.
+
+An agent can use both the Mendix CLI MCP server and the Studio Pro MCP Server. Tell the agent which of the two to use, and do not change the same app through both at the same time. For more information, see [Use Mendix CLI with External AI Agents](/refguide/mendix-cli/ai-agents/).
 
 ## Extend Maia with External Tools {#extend-maia}
 
@@ -78,13 +88,13 @@ The following example shows how you can combine the options.
 A team plans an app in Mendix Portal and uses an AI coding assistant to implement the stories in Studio Pro.
 
 1. Create a plan in [Maia Spec](/developerportal/maia-spec/). Review the generated scope and the specs, then connect to Jira or to the Mendix planning tool.
-2. Open the app in Studio Pro and [enable the Studio Pro MCP Server](/refguide/studio-pro-mcp-server/#enabling-the-mcp-server). Connect your AI coding assistant to it.
-3. Add an [AGENTS.md](/refguide/maia-agent-instructions/) file with your team conventions, such as naming rules and the modules that the agent must not change. Agent instructions guide the agent, but they do not enforce restrictions, so check the result in step 6.
+2. Open the app in Studio Pro and [enable the Studio Pro MCP Server](/refguide/studio-pro-mcp-server/#enabling-the-mcp-server). Start your AI coding assistant in the [Studio Pro terminal](/refguide/studio-pro-mcp-server/#terminal), or connect it to the MCP Server from another tool.
+3. Add an [AGENTS.md](/refguide/maia-agent-instructions/) file with your team conventions, such as naming rules and the modules that the agent must not change. Agent instructions guide the agent, but they do not enforce restrictions, so check the result in step 5.
 4. In your AI coding assistant, ask the agent to get one story from the plan and implement it in a specific module.
 5. Review the result in Studio Pro. Check the changed documents and the **Errors** pane, and run [Best Practice Recommender](/refguide/best-practice-recommender/).
 6. Test the functionality and commit the changes.
 
-Repeat steps 5 to 7 for each story. Implement one story at a time so each change stays small enough to review.
+Repeat steps 4 to 6 for each story. Implement one story at a time so each change stays small enough to review.
 
 ## Security and Control {#security-and-control}
 
@@ -101,6 +111,7 @@ Keep the following points in mind when you connect external AI tools:
 ## Read More
 
 * [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/)
+* [Agentic Development with Mendix CLI](/refguide/mendix-cli/)
 * [Maia MCP Client](/refguide/maia-mcp/)
 * [Introduction to Agentic Development](/refguide/introduction-to-agentic-development/)
 * [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/)

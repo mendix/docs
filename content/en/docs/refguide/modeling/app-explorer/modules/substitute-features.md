@@ -24,6 +24,10 @@ The following features and capabilities replace the deprecated add-on and soluti
     1. Retaining customizations on update *(available in Mendix LTS version 11.12 patch versions 3 and above)* – When you update a Marketplace module, a merge algorithm with conflict resolution automatically retains consumer customizations instead of overwriting them. Entities that publishers rename no longer cause data loss.
     2. Module integrity check *(future release)* – An integrity check validates whether the current state of a module is still the same as the original package, provided that the original package is available for comparison. The check ignores the modifications that Studio Pro makes to the module when converting it to newer versions.
 
+{{% alert color="info" %}}
+There is no replacement for the intellectual property (IP) protection that add-on and solution modules provide. To protect your IP, use legal frameworks, traditional coding solutions (for example, Java), or both.
+{{% /alert %}}
+
 ## Migration Steps and Dependencies
 
 ### Consumer

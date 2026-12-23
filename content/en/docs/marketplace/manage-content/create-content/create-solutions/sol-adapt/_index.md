@@ -94,4 +94,8 @@ This table describes the three main functional parts in more detail:
 
 To ensure that the intellectual property (IP) that is created while [building the solution core](#lifecycle) is not disclosed to implementation teams or to customers, you can [apply IP protection](/appstore/creating-content/sol-ip-protection/). This will also render those components immutable, and make it easier to upgrade, as there will never be any merge conflicts.
 
+{{% alert color="info" %}}
+Add-on and solution modules, which provide IP protection, are deprecated as of Mendix 11.18. There is no replacement for this IP protection. To protect your IP, use legal frameworks, traditional coding solutions (for example, Java), or both. For more information, see [Substitute Features for Add-On and Solution Modules](/refguide/substitute-features/).
+{{% /alert %}}
+
 ## Documents in This Section

@@ -21,7 +21,7 @@ Repack reclaims the disk space used by bloat. It uses the PostgreSQL extension `
 Before repacking the database, verify the following:
 
 * You are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) for the app.
-* The database has enough free disk space. The repack temporarily requires free database disk space approximately equal to the size of the largest table. Compare the [Largest Table Size](/developerportal/operate/metrics/#Trends-dblargesttablesize) and [Database Disk Usage](/developerportal/operate/metrics/#Trends-dbdfabs) graphs to verify this.
+* The database has enough free disk space. The repack requires free database disk space of at least 1.7 times the size of the largest table, including its indexes. For example, if the largest table is 10 GiB, at least 17 GiB must be free. If less space is available, the repack does not run. Compare the [Largest Table Size](/developerportal/operate/metrics/#Trends-dblargesttablesize) and [Database Disk Usage](/developerportal/operate/metrics/#Trends-dbdfabs) graphs to verify this.
 
 To decide whether a repack is needed, use the [Average Database Bloat Ratio](/developerportal/operate/metrics/#Trends-dbavgbloatratio) and [Maximum Table Bloat Ratio](/developerportal/operate/metrics/#Trends-dbmaxtablebloatratio) graphs.
 
@@ -53,7 +53,7 @@ To reduce the impact on your app, follow these recommendations:
 
 * [Schedule the repack](#scheduling-a-repack) to run during the maintenance window of the environment by selecting **Schedule for later**.
 * Avoid long-running transactions, because they delay the locks and the final swap.
-* Make sure enough free disk space is available. The rebuild needs about the size of [the largest table](/developerportal/operate/metrics/#Trends-dblargesttablesize) until the old copy is dropped.
+* Make sure enough free disk space is available, as described in [Prerequisites](#prerequisites). The rebuild needs this space until the old copy of the table is dropped.
 
 ## Tracking a Repack Request {#tracking}
 

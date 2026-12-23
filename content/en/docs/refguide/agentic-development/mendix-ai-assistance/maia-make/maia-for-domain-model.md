@@ -18,7 +18,7 @@ To use this capability, you need an internet connection and must be signed in to
 {{% /alert %}}
 
 {{% alert color="warning" %}}
-Maia for Domain Model will stop working in Studio Pro 11.6 (MTS) and 11.7 because the LLM it uses will be removed at the end of January 2027. To keep using it, upgrade to Studio Pro 11.8 or above. Maia for Domain Model continues to work in Studio Pro 10.24 (LTS).
+Maia for Domain Model will stop working in Studio Pro 11.6 (MTS) and 11.7 because the LLM it uses will be removed at the end of January 2027. To keep using the functionality, upgrade to Studio Pro 11.8 or above. Maia for Domain Model continues to work in Studio Pro 10.24 (LTS).
 {{% /alert %}}
 
 Maia can generate new [domain models](/refguide/domain-model/) and explain and improve existing domain models. You can work on the domain model in the same conversation in which you create pages, logic, and other parts of your app. For information on the current limitations, see the [Limitations](#limitation) section below.

@@ -31,7 +31,7 @@ This setting does not prevent data from being sent to third-party services used 
 {{% /alert %}}
 
 {{% alert color="warning" %}}
-[Maia for Domain Model](/refguide/maia-for-domain-model/), [Maia for Pages](/refguide/maia-for-pages/), and [Maia for Workflows](/refguide/maia-for-workflows/) will stop working in Studio Pro 11.6 (MTS) and 11.7 because the LLM they use will be removed at the end of January 2027. To keep using them, upgrade to Studio Pro 11.8 or above (11.9 or above for workflows). Maia for Domain Model and Maia for Pages continue to work in Studio Pro 10.24 (LTS).
+[Maia for Domain Model](/refguide/maia-for-domain-model/), [Maia for Pages](/refguide/maia-for-pages/), and [Maia for Workflows](/refguide/maia-for-workflows/) will stop working in Studio Pro 11.6 (MTS) and 11.7 because the LLM they use will be removed at the end of January 2027. To keep using the functionalities, upgrade to Studio Pro 11.8 or above (11.9 or above for workflows). Maia for Domain Model and Maia for Pages continue to work in Studio Pro 10.24 (LTS).
 {{% /alert %}}
 
 For information on what third-party services Maia uses and what data are sent to the third-party services, see the [Maia Third-Party Services](#maia-third-party-services) section below.

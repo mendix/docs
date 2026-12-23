@@ -13,7 +13,7 @@
     {{ end }}
 
     <!-- If the page has draft: true set, display the following text as a banner. -->
-    {{ with .Params.draft }}
+    {{ with .Draft }}
     <div class="pageinfo pageinfo-warning">
       <p>This page is a draft, so it will not render on the production Docs site.</p>
     </div>

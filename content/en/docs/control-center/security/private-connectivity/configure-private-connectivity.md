@@ -88,6 +88,8 @@ With Mendix Cloud Private Connectivity, you can configure your network to use re
 
 This allows you to use internal host names to connect to resources on your internal infrastructure, without adding the DNS records for those resources to a public DNS server.
 
+#### Adding a Domain {#private-connectivity-networks-dns-add-domain}
+
 To configure split DNS for a new domain on your network, follow these steps:
 
 1. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for a network.
@@ -104,6 +106,8 @@ To configure split DNS for a new domain on your network, follow these steps:
 If you use a private nameserver that is only accessible from your private infrastructure, you must also expose this nameserver as a resource. To use it from an app environment, that environment must have an active connection to it.
 {{% /alert %}}
 
+#### Removing a Domain {#private-connectivity-networks-dns-remove-domain}
+
 To remove split DNS for a domain on your network, follow these steps:
 
 1. Click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for a network.
@@ -111,6 +115,8 @@ To remove split DNS for a domain on your network, follow these steps:
 3. In the **Details** dialog box, under **DNS Settings**, click **More Options** ({{< icon name="three-dots-menu-horizontal" >}}) for the domain for which you want to remove split DNS.
 4. Click **Delete**.
 5. Confirm that you want to delete the domain.
+
+#### Adding a Nameserver {#private-connectivity-networks-dns-add-nameserver}
 
 To add a nameserver for a domain that you have already added to your network, follow these steps:
 
@@ -124,6 +130,8 @@ To add a nameserver for a domain that you have already added to your network, fo
     * **Nameservers** – Provide the IP address of the nameserver to use to resolve DNS queries for the provided domain. You can add multiple nameserver IP addresses for high availability.
 
 7. Click **Save** to save changes.
+
+#### Removing a Nameserver {#private-connectivity-networks-dns-remove-nameserver}
 
 To remove a nameserver for a domain that you have already added to your network, follow these steps:
 

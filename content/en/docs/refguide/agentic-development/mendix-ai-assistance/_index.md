@@ -95,13 +95,13 @@ The following pages explain how Maia Make works with each document type and desc
 * **Domain models** – Maia generates new [domain models](/refguide/domain-model/), and explains and suggests improvements for existing ones. For more information, see [Domain Models in Maia Make](/refguide/maia-for-domain-model/).
 
 {{% alert type="info" %}}
-For Private Mendix Platform, this feature is supported for version 11.6 and above.
+For Private Mendix Platform, this feature is supported in the Studio Pro 11 LTS versions: 11.12 and 11.18.
 {{% /alert %}}
 
 * **Pages** – Maia generates a [page](/refguide/page/) and adds and configures widgets based on text input and an optional image. You can continue in the same conversation to ask Maia for further improvements and explanations. For more information, see [Pages in Maia Make](/refguide/maia-for-pages/).
 
 {{% alert type="info" %}}
-For Private Mendix Platform, this feature is supported for version 11.6 and above.
+For Private Mendix Platform, this feature is supported in the Studio Pro 11 LTS versions: 11.12 and 11.18.
 {{% /alert %}}
 
 * **OQL** – Maia generates and manages [OQL (Object Query Language)](/refguide/oql/) queries. For more information, see [OQL in Maia Make](/refguide/maia-for-oql/).

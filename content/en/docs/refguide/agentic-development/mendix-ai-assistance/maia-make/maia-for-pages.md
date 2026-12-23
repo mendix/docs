@@ -17,6 +17,10 @@ In Studio Pro 11.8 and above, page generation is part of [Maia Make](/refguide/m
 To use this capability, you need an internet connection and must be signed in to Studio Pro.
 {{% /alert %}}
 
+{{% alert color="warning" %}}
+Maia for Pages will stop working in Studio Pro 11.6 (MTS) and 11.7 because the LLM it uses will be removed at the end of January 2027. To keep using the functionality, upgrade to Studio Pro 11.8 or above. Maia for Pages continues to work in Studio Pro 10.24 (LTS).
+{{% /alert %}}
+
 Maia can generate a [page](/refguide/page/) by adding and configuring widgets based on text input and optional image input. You can also ask Maia to edit or remove existing widgets, or to provide further improvements and explanations. You can work on pages in the same conversation in which you create the domain model, logic, and other parts of your app. For information on the current limitations, see the [Limitations](#limitation) section below.
 
 ## Working with Pages in Maia

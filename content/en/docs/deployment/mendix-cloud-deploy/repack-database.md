@@ -21,17 +21,17 @@ Repack reclaims the disk space used by bloat. It uses the PostgreSQL extension `
 Before repacking the database, verify the following:
 
 * You are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) for the app.
-* The database has enough free disk space. The repack requires free database disk space of at least twice the size of the largest table, including its indexes. For example, if the largest table is 10 GiB, at least 20 GiB must be free. For the reason, see the [Why a Repack Needs Free Disk Space](#free-disk-space) section below. Compare the [Largest Table Size](/developerportal/operate/metrics/#Trends-dblargesttablesize) and [Database Disk Usage](/developerportal/operate/metrics/#Trends-dbdfabs) graphs to verify this.
+* The database has enough free disk space. The repack requires free database disk space of at least twice the size of the largest table, including its indexes. For example, if the largest table is 10 GiB, you need at least 20 GiB of free space. For more information, see [Why a Repack Needs Free Disk Space](#free-disk-space). Compare the [Largest Table Size](/developerportal/operate/metrics/#Trends-dblargesttablesize) and [Database Disk Usage](/developerportal/operate/metrics/#Trends-dbdfabs) graphs to verify this.
 
 To decide whether a repack is needed, use the [Average Database Bloat Ratio](/developerportal/operate/metrics/#Trends-dbavgbloatratio) and [Maximum Table Bloat Ratio](/developerportal/operate/metrics/#Trends-dbmaxtablebloatratio) graphs.
 
 ## Why a Repack Needs Free Disk Space {#free-disk-space}
 
-To keep your app available, `pg_repack` does not rebuild a table in place. It builds a complete copy of the table and its indexes next to the original, and then swaps them. During this time, the database needs space for the new copy, for temporary files that are used to rebuild the indexes, and for the transaction logs of these changes.
+To keep your app available, `pg_repack` does not rebuild a table in place. It builds a complete copy of the table and its indexes next to the original, and then swaps them. During this time, the database needs space for the new copy, for the temporary files used to rebuild the indexes, and for the transaction logs of these changes.
 
-For this reason, the official [pg_repack documentation](https://reorg.github.io/pg_repack/#requirements) states that a full-table repack requires free disk space of about twice the size of the table and its indexes. Mendix Cloud follows this guideline.
+The official [pg_repack documentation](https://reorg.github.io/pg_repack/#requirements) recommends having free disk space of about twice the size of the table and its indexes for a full-table repack. Mendix Cloud follows this guideline and checks the free space before the repack starts.
 
-The free space is checked before the repack starts. If there is not enough, the repack does not run and your data is not changed. In that case, the database storage must be increased before you can repack the database. This check protects your app, because a database that runs out of disk space can become unavailable.
+If there is not enough free space, the repack does not run and your data is not changed. In that case, you must increase the database storage before you can repack the database. This check protects your app, because a database that runs out of disk space can become unavailable.
 
 When the repack is complete, the original copy is removed and the space it used is free again.
 

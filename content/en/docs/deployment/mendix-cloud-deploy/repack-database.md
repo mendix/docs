@@ -31,7 +31,7 @@ To keep your app available, `pg_repack` does not rebuild a table in place. It bu
 
 The official [pg_repack documentation](https://reorg.github.io/pg_repack/#requirements) recommends having free disk space of about twice the size of the table and its indexes for a full-table repack. Mendix Cloud follows this guideline and checks the free space before the repack starts.
 
-If there is not enough free space, the repack does not run and your data is not changed. In that case, you must increase the database storage before you can repack the database. This check protects your app, because a database that runs out of disk space can become unavailable.
+If there is not enough free space, the repack does not run, your data is unchanged, and the status of the request changes to [Ineligible](#repack-status). In that case, you must increase the database storage and submit a new repack request. This check protects your app, because a database that runs out of disk space can become unavailable.
 
 When the repack is complete, the original copy is removed and the space it used is free again.
 
@@ -90,6 +90,7 @@ A repack request can have the following statuses:
 * **Scheduled** – The repack is scheduled for the next maintenance window.
 * **In Progress** – The repack is actively being applied to the environment. The environment is in a maintenance state, but the app keeps running.
 * **Completed** – The repack was successfully applied to the environment.
+* **Ineligible** – The repack did not run because the environment did not pass the required checks, for example, because the database does not have enough free disk space. Your data is not changed. For more information, refer to [Why a Repack Needs Free Disk Space](#free-disk-space).
 * **Failed** – The repack did not complete successfully, for example because of an execution error.
 * **Canceled** – The Technical Contact canceled the request. You can cancel a request until it is **In Progress**, including after it is scheduled. You cannot cancel a request that is **In Progress** or **Completed**.
 
@@ -116,4 +117,4 @@ If the status of your request is **Pending Schedule**, follow these steps:
 2. In the **Request Details** dialog box, click **Schedule Change**.
 3. Select **Execute Now** to run the repack immediately, or select **Schedule for later** and choose a date, as described in [Repacking the Database](#repacking).
 
-After scheduling, the status changes to **Scheduled**. You can still click **Execute Now** at any time before the scheduled maintenance window to run the repack immediately instead. When the repack starts, the status changes to **In Progress**, and then to **Completed** or **Failed**.
+After scheduling, the status changes to **Scheduled**. You can still click **Execute Now** at any time before the scheduled maintenance window to run the repack immediately instead. When the repack starts, the status changes to **In Progress**, and then to **Completed**, **Ineligible**, or **Failed**.

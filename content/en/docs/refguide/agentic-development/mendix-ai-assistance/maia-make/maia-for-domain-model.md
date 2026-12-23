@@ -17,6 +17,10 @@ In Studio Pro 11.8 and above, domain model generation is part of [Maia Make](/re
 To use this capability, you need an internet connection and must be signed in to Studio Pro.
 {{% /alert %}}
 
+{{% alert color="warning" %}}
+Maia for Domain Model does not work in Studio Pro 11.6 (MTS) and 11.7. To use it, upgrade to Studio Pro 11.8 or above. Maia for Domain Model continues to work in Studio Pro 10.24 (LTS).
+{{% /alert %}}
+
 Maia can generate new [domain models](/refguide/domain-model/) and explain and improve existing domain models. You can work on the domain model in the same conversation in which you create pages, logic, and other parts of your app. For information on the current limitations, see the [Limitations](#limitation) section below.
 
 ## Working with Domain Models in Maia

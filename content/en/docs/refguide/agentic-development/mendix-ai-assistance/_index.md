@@ -30,6 +30,10 @@ You can use the **Usage Data** setting on the **Advanced** tab of the Studio Pro
 This setting does not prevent data from being sent to third-party services used by certain Maia features and applies only to Maia capabilities in Studio Pro. It does not affect [Maia in Mendix Portal](/portal/maia/#maia-capabilities-in-mendix-portal).
 {{% /alert %}}
 
+{{% alert color="warning" %}}
+[Maia for Domain Model](/refguide/maia-for-domain-model/), [Maia for Pages](/refguide/maia-for-pages/), and [Maia for Workflows](/refguide/maia-for-workflows/) do not work in Studio Pro 11.6 (MTS) and 11.7. To keep using them, upgrade to Studio Pro 11.8 or above (11.9 or above for workflows). Maia for Domain Model and Maia for Pages continue to work in Studio Pro 10.24 (LTS).
+{{% /alert %}}
+
 For information on what third-party services Maia uses and what data are sent to the third-party services, see the [Maia Third-Party Services](#maia-third-party-services) section below.
 
 For more information on how to ensure optimal performance of Maia, see the [Best Practice for Maia Performance](#maia-performance-best-practice) section below.

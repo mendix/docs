@@ -3,7 +3,6 @@ title: "Mendix Inside Teamcenter"
 url: /refguide/mendix-client/mendix-inside-teamcenter/
 description: "Describes how to embed a Mendix web app as a native component inside Siemens Teamcenter Active Workspace using the embedded client."
 weight: 40
-beta: true
 ---
 
 ## Introduction
@@ -24,10 +23,10 @@ The following versions are required:
 
 {{< expandable-table >}}
 
-| | Mendix | Teamcenter | Teamcenter Connector |
-| --- | --- | --- | --- |
-| **Beta** | 11.12 or above | 2512 | 2606.0.0 or above |
-| **GA** | 11.18 or above | 2612 | TBD |
+| | Mendix Inside Teamcenter Release | Mendix | Teamcenter | Teamcenter Connector |
+| --- | --- | --- | --- | --- |
+| **Beta** | [v0.1.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.1.0) | 11.12.1 or above | 2512 | 2606.0.0 or above |
+| **GA** | [v0.1.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.1.0) | 11.18.0 or above | 2512 | 2606.0.0 or above |
 
 {{< /expandable-table >}}
 
@@ -124,7 +123,7 @@ The Mendix-inside-Teamcenter Active Workspace component (`MendixEmbedded`) is a 
 
 ### Adding the Component to Active Workspace{#adding-component}
 
-1. Obtain the `mx-in-tc` kit (containing the `MendixEmbedded` component) from the [mendix-inside-teamcenter](https://github.com/mendixlabs/mendix-inside-teamcenter) repo on GitHub.
+1. Obtain the `mx-in-tc` kit (containing the `MendixEmbedded` component) from the [mendix-inside-teamcenter](https://github.com/mendixlabs/mendix-inside-teamcenter) repo on GitHub. Use the release listed in the [Prerequisites](#prerequisites) section.
 2. Install the kit in your Active Workspace stage repository under `src/repo`.
 3. Configure the `MendixEmbedded` component with the URL of your Mendix runtime.
 4. Optionally, configure context passing. For more information, see [Passing Context from Teamcenter](#passing-context).
@@ -235,10 +234,10 @@ If Teamcenter returns `HTTP 401 Unauthorized` with a JWT signature error after r
 
 ## Configuring Authentication {#authentication}
 
-While Mendix in Teamcenter is in Beta, authentication uses the Teamcenter Connector's Teamcenter Single Sign On (SSO) flow. Upon accessing the Mendix application, a pop-up window is opened automatically for authentication. After successful login (which will usually happen automatically), the pop-up window is closed and the Mendix application and Teamcenter Connector are authenticated.
+Authentication uses the Teamcenter Connector's Teamcenter Single Sign On (SSO) flow. Upon accessing the Mendix application, a pop-up window is opened automatically for authentication. After successful login (which will usually happen automatically), the pop-up window is closed and the Mendix application and Teamcenter Connector are authenticated.
 
 {{% alert color="info" %}}
-In the GA release an alternative authentication flow that is invisible to the end-user is planned.
+An alternative authentication flow that is invisible to the end-user will be released with Teamcenter Connector 2612.
 {{% /alert %}}
 
 Follow these steps to configure authentication.
@@ -253,7 +252,7 @@ Follow these steps to configure authentication.
 
 3. **Configure User Provisioning**:
 
-    Set up user provisioning based on the `EXAMPLE_UserProvisioningAnonymous` microflow so that Mendix accounts are matched to Teamcenter users on login. DO not allow anonymous users in the Mendix application. For instructions, see [User Provisioning for SSO](/appstore/industry/teamcenter-connector/configuring-connection-2512/#user-provisioning-for-sso).
+    Set up user provisioning based on the `EXAMPLE_UserProvisioningAnonymous` microflow so that Mendix accounts are matched to Teamcenter users on login. Do not allow anonymous users in the Mendix application. For instructions, see [User Provisioning for SSO](/appstore/industry/teamcenter-connector/configuring-connection-2512/#user-provisioning-for-sso).
 
 4. **Add the following required customizations**:
     
@@ -268,7 +267,7 @@ Follow these steps to configure authentication.
         ```
 
     2. Add a nanoflow that calls this JavaScript action.
-    3. Add an empty page called `AuthSuccess` to the application which contains an `Component load` event that calls this nanoflow.
+    3. Add an empty page called `AuthSuccess` to the application which contains a `Component load` event that calls this nanoflow.
     4. Change the `DL_HandleSSOLoginMicroflow` to show the `AuthSuccess` page instead of the home page as the last action in the microflow.
 
         For instructions, see the [Adding an SSO Login Button to Your Login Page](/appstore/industry/teamcenter-connector/configuring-connection-2512/#add-sso-login-button) section of *Configuring the Connection to Teamcenter with Teamcenter Connector 2512.0.0 and Above*.
@@ -308,9 +307,9 @@ For the full `render()` API, see [Embedding the Client](/refguide/mendix-client/
 * **Prefer `Item` IDs over `ItemRevision` IDs** where possible. `Item` IDs are context-independent and do not depend on the revision rule in effect.
 * **Discover available parameters** by referring to the Active Workspace documentation for a list of available context parameters.
 
-## Known Limitations (Beta)
+## Known Limitations
 
-* **Authentication pop-up:** During Beta, the Teamcenter Connector SSO flow opens a pop-up window. This can be automated to require zero additional clicks after the user is already authenticated with TcSS.
+* **Authentication pop-up:** The Teamcenter Connector SSO flow opens a pop-up window. This can be automated to require zero additional clicks after the user is already authenticated with TcSS.
 
 ## Read More
 

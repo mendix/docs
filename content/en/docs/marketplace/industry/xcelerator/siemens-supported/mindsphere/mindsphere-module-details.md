@@ -27,7 +27,7 @@ Use this page to troubleshoot deployment issues or to customize your app further
 
 When running on Insights Hub, users can sign in to your app with their Insights Hub credentials. This is called single sign-on (SSO). To use it, add the microflows and resources in the **SiemensInsightsHubSingleSignOn** module to your app. You also need the SSO module to get a valid user context during a local test session.
 
-The Siemens Insights Hub SSO module is included in the Siemens Insights Hub starter and example apps. You can also download it separately from the Marketplace: [Insights Hub SSO](https://marketplace.mendix.com/link/component/108805/).
+The Siemens Insights Hub SSO module is included in the Siemens Insights Hub starter and example apps. You can also download it separately from the Marketplace: [Siemens Insights Hub SSO](https://marketplace.mendix.com/link/component/108805/).
 
 {{% alert color="warning" %}}
 The SSO module also changes the app `index.html` file. For details, see [index.html Changes](#indexhtmlchanges).
@@ -45,7 +45,7 @@ These constants are only needed for local development and testing. For details o
 
 #### CockpitApplicationName
 
-This is the name of your app as registered in the Insights Hub Developer Cockpit. See [Siemens Insights Hub Deployment](/developerportal/deploy/deploying-to-mindsphere/) for more information.
+This is the name of your app as registered in the Insights Hub Developer Cockpit. See the relevant sections of [Siemens Insights Hub](/developerportal/deploy/deploying-to-mindsphere/) for more information.
 
 ### Microflows{#microflows}
 
@@ -53,7 +53,7 @@ The SiemensInsightsHubSingleSignOn module also provides microflows that support 
 
 You can use the microflows *DS_AccessToken* and *DS_GetAccessTokenForScheduledEvents* to get the user's access token or the technical access token. REST calls to Insights Hub need these tokens. The microflows are also available as actions in the **Insights Hub** toolbox.
 
-You can use the microflow *BuildCoreURL* to support dual-token-aware apps. This lets one Mendix app support both the Insights Hub and Xcelerator platforms at the same time.
+You can use the microflow *BuildCoreURL* to support dual-token-aware apps. This lets one Mendix app support both the Insights Hub and Xcelerator platforms.
 
 {{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-module-details/image3.png" alt="Folder structure showing microflows in the SiemensInsightsHubSingleSignOn module" >}}
 
@@ -77,7 +77,7 @@ Pass the token string as the *Authorization* header in REST calls to Insights Hu
 The token expires after a short time, so refresh it before each call to any Insights Hub API. To do this, use the *Access token* action, which returns the latest token.
 {{% /alert %}}
 
-{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-module-details/image6.png" alt="Section of a microflow showing the Access token action and the Edit Custom HTTP Header dialog in the Call REST action" >}}
+{{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-module-details/image6.png" alt="Microflow with an Access Token action that returns a string named Token, followed by a BuildCoreURL action and a Call REST (GET) action. In the Edit Call REST Service dialog, the HTTP Headers tab has a custom header with the key Authorization and the value $Token" >}}
 
 #### DS_Account
 
@@ -105,14 +105,10 @@ During sign-in, Insights Hub application scopes are mapped to Mendix roles autom
 
 The mapping in the app template is:
 
-{{< expandable-table >}}
-
 | **Insights Hub application scope** | **is mapped to Mendix User role** |
 | -------------------------------- | --------------------------------- |
 | {app_name}.admin                | Admin                             |
 | {app_name}.user                 | User                              |
-
-{{< /expandable-table >}}
 
 In Insights Hub, these roles look like this:
 
@@ -126,7 +122,7 @@ In the Mendix app, they are mapped to these roles:
 
 The [Siemens Insights Hub Starter Application](https://marketplace.mendix.com/link/component/109130), example apps, and Siemens Insights Hub Single Sign On have an updated `index.html` file that allows integration with Insights Hub.
 
-If you develop your app from a different app template, add the Siemens Insights Hub Single Sign On module to your app to get the updated `index.html` file. For details about the changes to the file, see [index.html](#indexhtml).
+If you develop your app from a different app template, add the [Siemens Insights Hub SSO](https://marketplace.mendix.com/link/component/108805/) module to your app to get the updated `index.html` file. For details about the changes to the file, see the appendix entry [index.html](#indexhtml).
 
 The changes are required to support the following:
 
@@ -147,7 +143,7 @@ The SiemensInsightsHubOSBarConfig module provides a constant **OSBarURL** for sp
 The SiemensInsightsHubOSBarConfig module creates an endpoint that the Insights Hub OS Bar uses to provide tenant context and information about the application. The module is included in the Insights Hub app template. You can also download it from the Mendix Marketplace: [Insights Hub OS Bar Connector](https://marketplace.mendix.com/link/component/108804/).
 
 {{% alert color="info" %}}
-To work, the Insights Hub OS Bar Connector also needs the Siemens Insights Hub Single Sign On module or manual configuration of the `index.html` file. For more information, see [Customizing an Existing App](/developerportal/deploy/deploying-to-mindsphere/#existingapp) in *Siemens Insights Hub – deploy* and [index.html Changes](#indexhtmlchanges).
+To work, the Insights Hub OS Bar Connector also needs the Siemens Insights Hub Single Sign On module or manual configuration of the `index.html` file. For more information, see [Customizing an Existing App](/developerportal/deploy/deploying-to-mindsphere/#existingapp) in *Siemens Insights Hub – deploy* and [index.html Changes](#indexhtmlchanges), above.
 {{% /alert %}}
 
 ### Configuring the OS Bar
@@ -160,7 +156,7 @@ You configure this information as a JSON object in the string constant **Config*
 
 {{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-module-details/image11.png" alt="Dialog for setting the Config constant for the OS Bar" >}}
 
-The JSON should contain the following information:
+The JSON contains the following information:
 
 * displayName – the display name of your app
 * appVersion – the version number of your app
@@ -193,9 +189,11 @@ This page appears if the provided Insights Hub application scopes do not match a
 
 ### index.html{#indexhtml}
 
-The standard Mendix `index.html` file has several changes to ensure compatibility with Insights Hub. These changes are included by default in the Siemens Insights Hub Starter Application, example apps, and Siemens Insights Hub Single Sign On.
+The standard Mendix `index.html` file must have several changes to ensure compatibility with Insights Hub. These changes are included by default in the Siemens Insights Hub Starter Application, example apps, and Siemens Insights Hub Single Sign On.
 
+{{% alert color="info" %}}
 You only need to make the changes below if you configure your existing Mendix app manually, without importing Siemens Insights Hub Single Sign On.
+{{% /alert %}}
 
 Run your app locally, copy `index.html` from the `/deployment` folder to the `/theme/web/public` folder of your app, and apply the changes described below.
 

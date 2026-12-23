@@ -111,7 +111,7 @@ The workflow uploads to Google Play with a Google Cloud service account. To set 
 
 The workflow reads the signing files and credentials from [GitHub Actions secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets). Secret values are encrypted and hidden in workflow logs. Binary files, such as the keystore, are stored as base64 text.
 
-Add the following repository secrets for the platforms you target. For Android, also add a repository variable named `ANDROID_KEY_ALIAS` with the key alias, for example `upload`. The alias is not sensitive, so it does not need to be a secret.
+Add the following repository secrets for the platforms you target.
 
 | Secret | Value | Used for |
 | --- | --- | --- |
@@ -126,7 +126,13 @@ Add the following repository secrets for the platforms you target. For Android, 
 | `APP_STORE_CONNECT_API_ISSUER_ID` | The issuer ID | TestFlight uploads |
 | `APP_STORE_CONNECT_API_KEY_BASE64` | The *.p8* key file, base64-encoded | TestFlight uploads |
 
-To add the secrets in the browser, go to your repository's **Settings** > **Secrets and variables** > **Actions** and click **New repository secret** for each one. For the base64-encoded values, first convert the file to base64 text. Add the variable on the **Variables** tab of the same page.
+For Android, also add the following repository variable. Variables are not encrypted, so use them only for values that are not sensitive.
+
+| Variable | Value | Used for |
+| --- | --- | --- |
+| `ANDROID_KEY_ALIAS` | The key alias, for example `upload` | Android builds |
+
+To add the secrets in the browser, go to your repository's **Settings** > **Secrets and variables** > **Actions** and click **New repository secret** for each one. For the base64-encoded values, first convert the file to base64 text. To add the variable, open the **Variables** tab of the same page and click **New repository variable**.
 
 With GitHub CLI, run the following commands in the folder with your files. Replace `OWNER/REPOSITORY` with your repository, and the file names with yours. Commands without a value prompt for it without showing what you type.
 

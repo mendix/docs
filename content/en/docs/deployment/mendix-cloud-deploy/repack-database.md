@@ -31,7 +31,7 @@ To keep your app available, `pg_repack` does not rebuild a table in place. It bu
 
 The official [pg_repack documentation](https://reorg.github.io/pg_repack/#requirements) recommends having free disk space of about twice the size of the table and its indexes for a full-table repack. Mendix Cloud follows this guideline and checks the free space before the repack starts.
 
-If there is not enough free space, the repack does not run, your data is not changed, and the status of the request changes to [Ineligible](#repack-status). In that case, you must increase the database storage and then submit a new repack request. This check protects your app, because a database that runs out of disk space can become unavailable.
+If there is not enough free space, the repack does not run, your data is unchanged, and the status of the request changes to [Ineligible](#repack-status). In that case, you must increase the database storage and submit a new repack request. This check protects your app, because a database that runs out of disk space can become unavailable.
 
 When the repack is complete, the original copy is removed and the space it used is free again.
 
@@ -90,7 +90,7 @@ A repack request can have the following statuses:
 * **Scheduled** – The repack is scheduled for the next maintenance window.
 * **In Progress** – The repack is actively being applied to the environment. The environment is in a maintenance state, but the app keeps running.
 * **Completed** – The repack was successfully applied to the environment.
-* **Ineligible** – The repack did not run because the environment did not pass the required checks, for example because the database does not have enough free disk space. Your data is not changed. For more information, see [Why a Repack Needs Free Disk Space](#free-disk-space).
+* **Ineligible** – The repack did not run because the environment did not pass the required checks, for example, because the database does not have enough free disk space. Your data is not changed. For more information, refer to [Why a Repack Needs Free Disk Space](#free-disk-space).
 * **Failed** – The repack did not complete successfully, for example because of an execution error.
 * **Canceled** – The Technical Contact canceled the request. You can cancel a request until it is **In Progress**, including after it is scheduled. You cannot cancel a request that is **In Progress** or **Completed**.
 

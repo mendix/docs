@@ -21,9 +21,19 @@ Repack reclaims the disk space used by bloat. It uses the PostgreSQL extension `
 Before repacking the database, verify the following:
 
 * You are the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) for the app.
-* The database has enough free disk space. The repack temporarily requires free database disk space approximately equal to the size of the largest table. Compare the [Largest Table Size](/developerportal/operate/metrics/#Trends-dblargesttablesize) and [Database Disk Usage](/developerportal/operate/metrics/#Trends-dbdfabs) graphs to verify this.
+* The database has enough free disk space. The repack requires free database disk space of at least twice the size of the largest table, including its indexes. For example, if the largest table is 10 GiB, you need at least 20 GiB of free space. For more information, see [Why a Repack Needs Free Disk Space](#free-disk-space). Compare the [Largest Table Size](/developerportal/operate/metrics/#Trends-dblargesttablesize) and [Database Disk Usage](/developerportal/operate/metrics/#Trends-dbdfabs) graphs to verify this.
 
 To decide whether a repack is needed, use the [Average Database Bloat Ratio](/developerportal/operate/metrics/#Trends-dbavgbloatratio) and [Maximum Table Bloat Ratio](/developerportal/operate/metrics/#Trends-dbmaxtablebloatratio) graphs.
+
+## Why a Repack Needs Free Disk Space {#free-disk-space}
+
+To keep your app available, `pg_repack` does not rebuild a table in place. It builds a complete copy of the table and its indexes next to the original, and then swaps them. During this time, the database needs space for the new copy, for the temporary files used to rebuild the indexes, and for the transaction logs of these changes.
+
+The official [pg_repack documentation](https://reorg.github.io/pg_repack/#requirements) recommends having free disk space of about twice the size of the table and its indexes for a full-table repack. Mendix Cloud follows this guideline and checks the free space before the repack starts.
+
+If there is not enough free space, the repack does not run and your data is not changed. In that case, you must increase the database storage before you can repack the database. This check protects your app, because a database that runs out of disk space can become unavailable.
+
+When the repack is complete, the original copy is removed and the space it used is free again.
 
 ## Repacking the Database {#repacking}
 
@@ -53,7 +63,7 @@ To reduce the impact on your app, follow these recommendations:
 
 * [Schedule the repack](#scheduling-a-repack) to run during the maintenance window of the environment by selecting **Schedule for later**.
 * Avoid long-running transactions, because they delay the locks and the final swap.
-* Make sure enough free disk space is available. The rebuild needs about the size of [the largest table](/developerportal/operate/metrics/#Trends-dblargesttablesize) until the old copy is dropped.
+* Make sure enough free disk space is available, as described in [Prerequisites](#prerequisites). The rebuild needs this space until the old copy of the table is dropped.
 
 ## Tracking a Repack Request {#tracking}
 

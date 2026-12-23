@@ -26,9 +26,13 @@ The following versions are required:
 | | Mendix Inside Teamcenter Release | Mendix | Teamcenter | Teamcenter Connector |
 | --- | --- | --- | --- | --- |
 | **Beta** | [v0.1.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.1.0) | 11.12.1 or above | 2512 | 2606.0.0 or above |
-| **GA** | [v0.1.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.1.0) | 11.18.0 or above | 2512 | 2606.0.0 or above |
+| **GA** | [v0.2.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.2.0) | 11.18.0 or above | 2606 or above | 2612.0.0 or above¹ |
 
 {{< /expandable-table >}}
+
+¹ This version is not yet published.
+
+GA is supported on Teamcenter 2606 and above. With Teamcenter 2612 and above, you can use [token authentication](#authentication) (without a pop-up window) and [partitioned cookies](#partitioned-cookies). With Teamcenter 2606, authentication uses the Teamcenter Connector SSO pop-up flow and unpartitioned cross-site cookies.
 
 Currently, only on-premises Teamcenter deployments are supported.
 
@@ -39,7 +43,7 @@ The following requirements must also be met:
 * The Teamcenter Active Workspace instance is customizable and can be rebuilt and redeployed.
 * The Teamcenter Content Security Policy (CSP) is configurable.
 * The Mendix app is registered with the identity provider used by Teamcenter Security Services (TcSS).
-* The browser allows cross-site cookies for the Mendix domain. This can be configured per-domain via organization policy (for example, using Intune).
+* The browser allows cross-site cookies for the Mendix domain, unless you use [partitioned cookies](#partitioned-cookies). This can be configured per-domain via organization policy (for example, using Intune).
 * There is bidirectional network connectivity between the user's browser and both the Mendix runtime and the Teamcenter server.
 
 For Teamcenter Connector prerequisites, see [Teamcenter Connector](/appstore/industry/teamcenter-connector/#prerequisites).
@@ -63,17 +67,20 @@ For more information about navigation profiles, see [Setting Up Navigation](/ref
 
 The Mendix app must allow cross-origin resource sharing (CORS) from Active Workspace. This allows the browser to load the Mendix client bundle from the Mendix runtime origin from a page that is served from the Teamcenter origin. You will need to set up the following:
 
-#### Runtime Settings
+#### Runtime Settings {#partitioned-cookies}
 
-Configure the following [custom runtime setting](/refguide/custom-settings/). 
+Configure one of the following [custom runtime settings](/refguide/custom-settings/), depending on how you handle cross-site cookies:
 
 {{< expandable-table >}}
 
-| Name | Value |
-| --- | --- |
-| `com.mendix.core.SameSiteCookies` | `None` |
+| Name | Value | When to Use |
+| --- | --- | --- |
+| [ServerResponse.PartitionedCookies](/refguide/custom-settings/#ServerResponsePartitionedCookies) | `true` | Use in Mendix 11.18.0 and above with Teamcenter 2612 and above ([token authentication](#authentication)) to maintain a session when the browser blocks unpartitioned third-party cookies. When enabled, `com.mendix.core.SameSiteCookies` is not needed. Not supported with the [SSO pop-up flow](#authentication), because the session created in the pop-up window is not available to the embedded app. |
+| [com.mendix.core.SameSiteCookies](/refguide/custom-settings/#commendixcoreSameSiteCookies) | `None` | Use when not using partitioned cookies (for example, with Teamcenter versions below 2612). |
 
 {{< /expandable-table >}}
+
+For more information about partitioned cookies, see the [Partitioned Cookies](/refguide/mendix-client/embedding-the-client/#partitioned-cookies) section in *Embedding the Client*.
 
 #### Custom HTTP Response Headers
 
@@ -123,7 +130,7 @@ The Mendix-inside-Teamcenter Active Workspace component (`MendixEmbedded`) is a 
 
 ### Adding the Component to Active Workspace{#adding-component}
 
-1. Obtain the `mx-in-tc` kit (containing the `MendixEmbedded` component) from the [mendix-inside-teamcenter](https://github.com/mendixlabs/mendix-inside-teamcenter) repo on GitHub. Use the release listed in the [Prerequisites](#prerequisites) section.
+1. Obtain the `mx-in-tc` kit (containing the `MendixEmbedded` component) from the [mendix-inside-teamcenter](https://github.com/mendixlabs/mendix-inside-teamcenter) repo on GitHub. Use the release that matches your Mendix version, as listed in the [Prerequisites](#prerequisites) section.
 2. Install the kit in your Active Workspace stage repository under `src/repo`.
 3. Configure the `MendixEmbedded` component with the URL of your Mendix runtime.
 4. Optionally, configure context passing. For more information, see [Passing Context from Teamcenter](#passing-context).
@@ -234,11 +241,10 @@ If Teamcenter returns `HTTP 401 Unauthorized` with a JWT signature error after r
 
 ## Configuring Authentication {#authentication}
 
-Authentication uses the Teamcenter Connector's Teamcenter Single Sign On (SSO) flow. Upon accessing the Mendix application, a pop-up window is opened automatically for authentication. After successful login (which will usually happen automatically), the pop-up window is closed and the Mendix application and Teamcenter Connector are authenticated.
+The authentication flow depends on your Teamcenter version:
 
-{{% alert color="info" %}}
-An alternative authentication flow that is invisible to the end-user will be released with Teamcenter Connector 2612.
-{{% /alert %}}
+* **Teamcenter 2612 and above** – With `mx-in-tc` kit v0.2.0 and above, authentication uses a Teamcenter user access token. The user is signed in to the Mendix app without a pop-up window.
+* **Teamcenter versions below 2612** – Authentication uses the Teamcenter Connector's Teamcenter Single Sign On (SSO) flow. Upon accessing the Mendix application, a pop-up window is opened automatically for authentication. After successful login (which will usually happen automatically), the pop-up window is closed and the Mendix application and Teamcenter Connector are authenticated.
 
 Follow these steps to configure authentication.
 
@@ -254,7 +260,7 @@ Follow these steps to configure authentication.
 
     Set up user provisioning based on the `EXAMPLE_UserProvisioningAnonymous` microflow so that Mendix accounts are matched to Teamcenter users on login. Do not allow anonymous users in the Mendix application. For instructions, see [User Provisioning for SSO](/appstore/industry/teamcenter-connector/configuring-connection-2512/#user-provisioning-for-sso).
 
-4. **Add the following required customizations**:
+4. **For Teamcenter versions below 2612 only, add the following required customizations**:
     
     1. Create a JavaScript action called JS_CloseWindow containing the following code:
 
@@ -309,7 +315,7 @@ For the full `render()` API, see [Embedding the Client](/refguide/mendix-client/
 
 ## Known Limitations
 
-* **Authentication pop-up:** The Teamcenter Connector SSO flow opens a pop-up window. This can be automated to require zero additional clicks after the user is already authenticated with TcSS.
+* **Authentication pop-up:** With Teamcenter versions below 2612, the Teamcenter Connector SSO flow opens a pop-up window. This can be automated to require zero additional clicks after the user is already authenticated with TcSS.
 
 ## Read More
 

@@ -118,9 +118,14 @@ Both the Mendix runtime and the Active Workspace server must be served over HTTP
 
 When you run the Mendix app locally, it is not served over HTTPS. In that case, put a reverse proxy in front of the app that sets the `X-Forwarded-Proto` header to `https`, so that the Mendix runtime sets its cookies as `Secure`. For more information, see the [Setting Secure Cookies](/developerportal/deploy/reverse-proxy/#local-secure-cookies) section in *Configuring a Reverse Proxy*. Use the URL of the reverse proxy as the URL of your Mendix runtime everywhere you consume the Mendix app.
 
-#### CORS for TcSSO Published REST Service
+#### CORS for the Published REST Service
 
-Configure the [CORS settings](/refguide/cors-settings/) for the TcSSO Published REST Service (Internal/Resources/ServiceHandlers/TCSSO) that is included in the Teamcenter Connector and add your Teamcenter host `https://your-teamcenter.example.com` to the **Allowed Origins**.
+The Teamcenter Connector includes a published REST service that Active Workspace calls to sign users in to the Mendix app. The service to configure depends on your Teamcenter Connector version:
+
+* **Teamcenter Connector 2612 and above** – `MxInAw` (in `Internal/Resources/ServiceHandlers/MxInAWC`)
+* **Teamcenter Connector 2606** – `TCSSO` (in `Internal/Resources/ServiceHandlers/TCSSO`)
+
+Configure the [CORS settings](/refguide/cors-settings/) for this service and add your Teamcenter host `https://your-teamcenter.example.com` to the **Allowed Origins**.
 
 Restart the Mendix app after changing these settings. For background on how CORS works in the Mendix runtime, see [Configuring CORS in the Mendix Runtime](https://docs.mendix.com/refguide/configure-cors/).
 
@@ -246,6 +251,18 @@ The authentication flow depends on your Teamcenter version:
 * **Teamcenter 2612 and above** – With `mx-in-tc` kit v0.2.0 and above, authentication uses a Teamcenter user access token. The user is signed in to the Mendix app without a pop-up window.
 * **Teamcenter versions below 2612** – Authentication uses the Teamcenter Connector's Teamcenter Single Sign On (SSO) flow. Upon accessing the Mendix application, a pop-up window is opened automatically for authentication. After successful login (which will usually happen automatically), the pop-up window is closed and the Mendix application and Teamcenter Connector are authenticated.
 
+In Teamcenter Connector 2612 and above, the `MxInAw` published REST service handles both flows. It has its own login and callback handlers, separate from the `TCSSO` service that handles SSO from the login page of your app:
+
+| Endpoint | Description |
+| --- | --- |
+| `/rest/mx-in-aw/v1/token-login` | Signs the user in with a Teamcenter user access token |
+| `/rest/mx-in-aw/v1/pop-up-login` | Starts the Teamcenter SSO flow in the pop-up window |
+| `/rest/mx-in-aw/v1/pop-up-callback` | Completes the Teamcenter SSO flow and redirects to a page that closes the pop-up window |
+| `/rest/mx-in-aw/v1/validate-session` | Checks whether the user has a valid session |
+| `/rest/mx-in-aw/v1/logout` | Signs the user out of the Mendix app when they sign out of Active Workspace |
+
+Make sure that the `/rest/mx-in-aw/v1/` path of your app is reachable from the browsers of your users.
+
 Follow these steps to configure authentication.
 
 1. **Register the Mendix App with Teamcenter Security Services**:
@@ -258,10 +275,12 @@ Follow these steps to configure authentication.
 
 3. **Configure User Provisioning**:
 
-    Set up user provisioning based on the `EXAMPLE_UserProvisioningAnonymous` microflow so that Mendix accounts are matched to Teamcenter users on login. Do not allow anonymous users in the Mendix application. For instructions, see [User Provisioning for SSO](/appstore/industry/teamcenter-connector/configuring-connection-2512/#user-provisioning-for-sso).
+    Set up user provisioning based on the `EXAMPLE_UserProvisioningAnonymous` microflow so that Mendix accounts are matched to Teamcenter users on login. In Teamcenter Connector 2612 and above, configure this in the `CUSTOM_MxInAwUserProvisioning` microflow, which calls `EXAMPLE_UserProvisioningAnonymous` by default. In Teamcenter Connector 2606, use the `CUSTOM_UserProvisioning` microflow. Do not allow anonymous users in the Mendix application. For instructions, see [User Provisioning for SSO](/appstore/industry/teamcenter-connector/configuring-connection-2512/#user-provisioning-for-sso).
 
-4. **For Teamcenter versions below 2612 only, add the following required customizations**:
-    
+4. **For Teamcenter Connector 2606 only, add the following required customizations**:
+
+    Teamcenter Connector 2612 and above closes the pop-up window automatically, so you can skip this step.
+
     1. Create a JavaScript action called JS_CloseWindow containing the following code:
 
         ```javascript

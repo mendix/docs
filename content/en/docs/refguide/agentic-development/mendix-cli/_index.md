@@ -27,6 +27,10 @@ Mendix CLI is available in the following forms:
 * **The `mendix` command** – Run commands in a terminal or a script. The `mendix legacy` group runs the commands of the Studio Pro [mx command-line tool](/refguide/mx-command-line-tool/) with the same output and exit codes, so you can use it in existing scripts.
 * **An MCP server** – Connect an AI agent, such as Claude Code, GitHub Copilot, Codex, or Cursor, to your Mendix apps through the Model Context Protocol (MCP). The agent starts the server with `mendix mcp serve`.
 
+{{% alert color="info" %}}
+Use Mendix CLI to work on Mendix apps without Studio Pro. MxCLI is an open-source command-line tool that uses the Mendix Definition Language (MDL). It is the predecessor of Mendix CLI, which is the Mendix platform version. MxCLI is not platform supported. For a comparison with MxCLI and other tools, see [Comparing Mendix CLI with Other Tools](/refguide/introduction-to-agentic-development/#comparing-tools).
+{{% /alert %}}
+
 ## What You Can Do with Mendix CLI {#capabilities}
 
 With Mendix CLI, you or your AI agent can do the following:
@@ -59,6 +63,7 @@ Mendix CLI has the following limitations:
 * Model checks do not replace tests. Test the behavior of your app in a running app against a development or test database.
 * Mendix CLI does not search or download Marketplace modules. Download the module package (*.mpk*) yourself, and import it with `mendix legacy module-import`.
 * To build and run an app, Mendix CLI needs the Mendix build tools and a Java Development Kit (JDK). For more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*.
+* Mendix CLI does not support changing the same app in Studio Pro and in Mendix CLI at the same time. This can lead to unexpected results. While an agent works on an app, close the app in Studio Pro, or use Studio Pro only to review it. Do not make changes in Studio Pro during this time.
 * Mendix CLI does not start or stop the apps of a multi-app solution together. For a workaround, see the [Running Several Apps at the Same Time](/refguide/mendix-cli/command-reference/#several-apps) section of *Mendix CLI Command Reference*.
 
 ## Documents in This Category

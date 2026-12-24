@@ -10,7 +10,12 @@ on:
       dry_run:
         description: 'Perform a dry run - do not upload any data'
         required: true
-        default: true
+        default: false
+        type: boolean
+      internal_build:
+        description: 'Internal build - use the internal.docs.sw.siemens.com URL (unchecked = external build URL)'
+        required: true
+        default: false
         type: boolean
 
 jobs:
@@ -36,8 +41,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Set BASE_URL
+        # Internal build uses the internal URL; the default is the external URL.
+        # The same value is used for the Hugo baseURL and the index.html link rewrite.
+        run: |
+          if [ "${{ inputs.internal_build }}" = "true" ]; then
+            SITE_ROOT="https://internal.docs.sw.siemens.com/documentation/internal"
+          else
+            SITE_ROOT="https://docs.sw.siemens.com/documentation/external"
+          fi
+          echo "BASE_URL=$SITE_ROOT/PL20261124532499526/en-US/Mendix-Docs/public/" >> "$GITHUB_ENV"
+
       - name: Report Hugo config
-        run: ./node_modules/.bin/hugo config --environment siemens-internal
+        run: ./node_modules/.bin/hugo config --environment siemens-internal --baseURL "$BASE_URL"
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -48,13 +64,12 @@ jobs:
         run: |
           mkdir -p Built/Mendix-Docs/public
           set -o pipefail
-          ./node_modules/.bin/hugo --environment siemens-internal 2>&1 | \
+          ./node_modules/.bin/hugo --environment siemens-internal --baseURL "$BASE_URL" 2>&1 | \
             sed 's/.*│  EN.*/```\n&/; s/.*Cleaned.*/&\n```/' | tee hugo.log
 
       - name: Add index.html to directory links
         run: |
-          bash _scripts/add-index-html-links.sh Built/Mendix-Docs/public \
-            https://internal.docs.sw.siemens.com/documentation/internal/PL20261124532499526/en-US/Mendix-Docs/public/
+          bash _scripts/add-index-html-links.sh Built/Mendix-Docs/public "$BASE_URL"
 
       - name: Run htmltest
         # htmltest errors are treated as warnings — build continues regardless (matches Travis behaviour)

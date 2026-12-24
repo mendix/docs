@@ -24,7 +24,7 @@ You have a module that manages the inventory and stock of your shop products. Yo
 
    {{< figure src="/attachments/refguide/modeling/domain-model/view-entities/abstracting-data/module-settings.png" width="500" >}}
 
-  With the add-on enabled, you should see an additional configurable property in the documents and other elements of your module called **Export level**. This is set to **Hidden** by default, which means users of your add-on cannot access them. 
+  With the add-on enabled, you see an additional configurable property called **Import visibility** in the documents and other elements of your module. In Studio Pro 11.18 and above, this is set to **Public** by default, which means users of your add-on can access them. Set the documents and elements that users should not access to **Private**. In Studio Pro 11.17 and below, the property is called **Export level** and is set to **Hidden** by default. 
 
    {{< figure src="/attachments/refguide/modeling/domain-model/view-entities/abstracting-data/export-level-hidden.png" width="500" >}}
 
@@ -47,7 +47,7 @@ You want to make an interface that shows products where you can filter the resul
       JOIN p/ShopAddOn.Product_Category/ShopAddOn.Category as c
     ```
 
-3. Double-click **ProductCategoryVE** and set the export level to **Usable**. 
+3. Double-click **ProductCategoryVE** and make sure its import visibility is **Public** (in Studio Pro 11.17 and below, set the export level to **Usable**). 
 
     {{< figure src="/attachments/refguide/modeling/domain-model/view-entities/abstracting-data/export-level-usable.png" width="500" >}}
 4. Export the add-on module by right-clicking it and selecting **Export add-on module package**.

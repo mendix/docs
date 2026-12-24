@@ -31,13 +31,15 @@ If you meet the above conditions, you can find the graphs by following these ste
 
 1. Open your app in [Projects](https://projects.home.mendix.com).
 
-1. In the navigation pane, click **Metrics**.
+2. In the **Monitoring** category, click **Metrics**.
 
-1. Use the drop-down menu in the upper-right corner to select the environment you want to monitor.
+3. Select the environment you want to monitor.
 
-1. Use the **Period** and **Group** drop-down menus to choose the time period (day, week, month, or quarter) and the group (application, database, or all) for the graphs that you want to view.
+4. Click **Filters** to open the filter options. Use the **Time Range** and **Group** drop-down menus to choose the time period, from the last hour to the last quarter, and the group (application, database, or all) for the graphs that you want to view.
 
-1. To view more information about any of the metrics, click **Metric Documentation** ({{% icon name="book-open" %}}) next to the relevant graph. To quickly scroll to the top of the page, click **Scroll to top** ({{% icon name="arrow-circle-up" %}}).
+    To view a specific time range, select **Specific Date/Time** from the **Time Range** drop-down menu and enter the **From** and **To** dates and times.
+
+5. To view more information about any of the metrics, click **Metric Documentation** ({{% icon name="book-open" %}}) next to the relevant graph. To quickly scroll to the top of the page, click **Scroll to top** ({{% icon name="arrow-circle-up" %}}).
 
 {{% alert color="info" %}}
 The **Metrics** page does not support multi-instance metrics. If you [horizontally scale](/developerportal/deploy/scale-environment/) your environment to multiple instances, you will be able to see metrics for only one of those instances. If you need data on multiple instances, consider using an [APM integration](/developerportal/operate/monitoring-with-apm/).
@@ -513,7 +515,7 @@ The size includes the table's data, indexes, and TOAST storage. Each data point 
 
 If the largest table changes over the period being viewed, the graph remains a single continuous line, but the tooltip for each data point identifies which table was the largest at that moment. A steadily growing largest-table value, combined with rising [Database Disk Usage](#Trends-dbdfabs) is a common indicator that a table may benefit from archiving, partitioning, or a review of its data retention policy.
 
-This graph is also relevant when repacking the database (see [Average Database Bloat Ratio](#Trends-dbavgbloatratio) above). The repack temporarily requires additional free database disk space approximately equal to the size of the largest table. Compare this graph with [Database Disk Usage](#Trends-dbdfabs) to verify that sufficient free space is available before starting the repack. If there is not enough free space, the database storage must be resized first.
+This graph is also relevant when repacking the database (see [Average Database Bloat Ratio](#Trends-dbavgbloatratio) above). The repack requires free database disk space of at least twice the size of the largest table. For more information, refer to [Why a Repack Needs Free Disk Space](/developerportal/deploy/repack-database/#free-disk-space). Compare this graph with [Database Disk Usage](#Trends-dbdfabs) to verify that sufficient free space is available before starting the repack. If there is not enough free space, the database storage must be resized first.
 
 ## Read More
 

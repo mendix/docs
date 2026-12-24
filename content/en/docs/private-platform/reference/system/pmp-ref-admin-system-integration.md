@@ -16,7 +16,7 @@ In this section, you can configure SSO authentication for your users logging in 
 
 ### IdP Integration (OIDC)
 
-You can configure SSO authentication with the OIDC protocol. For more information, see [Runtime Configuration of Your IdP at Your App](/appstore/modules/oidc/#runtime-idp-app).
+You can configure SSO authentication with the OIDC protocol. For more information, see [Configure OIDC for Private Mendix Platform](/private-mendix-platform/configure-oidc/).
 
 ### IdP Integration (SAML)
 

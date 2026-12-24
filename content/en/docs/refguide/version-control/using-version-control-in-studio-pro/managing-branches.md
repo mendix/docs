@@ -22,9 +22,7 @@ This section outlines how to create branches in Studio Pro. It also recommends s
 
 Development lines other than the main line are called branch lines. You can consider developing new features in the main line and using branch lines for fixing bugs in versions that have been deployed. This is the scenario Studio Pro makes easy but other scenarios for more complex apps are supported as well.
 
-You can create branch lines from the **Branch Line Manager** which you can find at **Version Control > Manage Branch Lines...**.
-
-{{< figure src="/attachments/refguide/version-control/using-version-control-in-studio-pro/create-branch-line.png" class="no-border" >}}
+You can create branch lines from the [Branches pane](/refguide/branches-pane/), which you can open with **View** > **Branches** or **Version Control** > **Manage Branch Lines...**. For more information on the settings for a new branch line, see [Create Branch Line](/refguide/create-branch-line-dialog/).
 
 The most common examples on using branch lines are [patching a deployed application](#patch) and [developing a new feature](#new-feature).
 
@@ -33,7 +31,7 @@ The most common examples on using branch lines are [patching a deployed applicat
 If you want to add some functionality to a deployed application or you want to fix a bug in it, you can do so without interfering with other development.
 
 1. Determine the version of the deployed application. This information is in the Mendix Portal. Alternatively, you can find the version in the *metadata.json* file in the **model** subfolder of your deployment package (mda) archive, for example, `"ModelVersion": "1.0.0.16"`.
-2. Choose **Version Control > Manage Branch Lines...** and create a branch based on the tag with the version number as its name.
+2. Open the [Branches pane](/refguide/branches-pane/) and create a branch based on the tag with the version number as its name.
 
     {{< figure src="/attachments/refguide/version-control/using-version-control-in-studio-pro/create-from-tag.png" class="no-border" >}}
 
@@ -51,7 +49,7 @@ Not all maintenance fixes need to be merged to the main line. Sometimes, it is a
 
 Another reason for creating a branch is to develop a big new feature without interfering with other development. This gives you the freedom to commit a half-implemented feature, possibly even with errors, while other people can still commit and update/pull on the main line. Without using a branch line, you would have to constantly make sure that your app is error free and does not break other parts of the system.
 
-Select **Version Control > Manage Branch Lines...** and create a branch from a revision of the main line.
+Open the [Branches pane](/refguide/branches-pane/) and create a branch from a revision of the main line.
 
 {{< figure src="/attachments/refguide/version-control/using-version-control-in-studio-pro/create-branch-line-dialog.png" class="no-border" >}}
 

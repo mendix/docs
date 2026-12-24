@@ -47,7 +47,7 @@ Each BPMN element is marked with a support level indicator:
 
 {{< /expandable-table >}}
 
-## Subprocesses {#subprocesses}
+## Sub-Processes {#subprocesses}
 
 {{< expandable-table >}}
 

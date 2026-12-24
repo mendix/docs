@@ -34,3 +34,9 @@ Mendix supports the following data types:
 If you want to change data from one type to another (for example, to display a number as part of a message in a text box) you will usually need to use an expression to do this. See [Expressions](/refguide10/expressions/) for more information on what is available.
 
 An exception is converting an Integer/Long to a Decimal, where conversion is done implicitly if you provide an Integer/Long where a Decimal is expected.
+
+### Empty Boolean Values {#empty-boolean}
+
+A Boolean is normally `true` or `false`. However, when you read a Boolean attribute of an empty object, the result is empty. For example, `$Customer/Membership` is empty when `$Customer` is empty.
+
+Comparisons with an empty Boolean still work: `$Customer/Membership = true` and `$Customer/Membership = false` both result in `false`. If you use the empty value as a Boolean, for example as the expression of a [decision](/refguide10/decision/#boolean-result) in a [flow](/refguide10/microflows-and-nanoflows/) or, in a microflow, as an operand of `and` or `or`, an error occurs. To avoid this, check that the object is not empty before you use the attribute.

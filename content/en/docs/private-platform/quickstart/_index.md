@@ -1,5 +1,5 @@
 ---
-title: "Private Mendix Platform Quick Start Guide"
+title: "Install Private Mendix Platform"
 url: /private-mendix-platform/quickstart/
 description: "Documents the installation and upgrade process for the Private Mendix Platform."
 weight: 20

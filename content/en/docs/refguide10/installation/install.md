@@ -8,7 +8,7 @@ aliases:
     - /howto10/general/install/
 ---
 
-{{% button color="info" href="https://marketplace.mendix.com/link/studiopro/" text="Go to Marketplace" title="Download Studio Pro from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/studiopro/" text="Go to Marketplace" title="Download Studio Pro from the Marketplace" %}}
 
 ## Introduction
 
@@ -70,10 +70,8 @@ The prerequisites are the following:
 
     {{< /expandable-table >}}
 
-* [Microsoft Visual C++ 2015 and 2019 Redistributable Package](https://aka.ms/vs/16/release/vc_redist.x64.exe)
-
+* [Microsoft Visual C++ Redistributable for Visual Studio 2015-2022 (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) – on ARM64, this package also installs the ARM64 version
 * [Mendix Native Mobile Builder one-click Installer](https://appdev-mx-cdn.s3.amazonaws.com/native-builders/latest.exe)
-
 * [Git for Windows (x64)](https://git-scm.com/download/win) using the versions described below. These are the versions of Git that Studio Pro installs if the Git version installed on the system is below the suggested one.
 
     {{< expandable-table >}}
@@ -133,11 +131,12 @@ It is possible to prepare the prerequisite installers beforehand so the setup pr
       * For Studio Pro versions 10.11.0 - 10.18.0, rename the Java Development Kit 21 (x64) *msi* 
         * For example, *OpenJDK21U-jdk_x64_windows_hotspot_21.0.4_7.msi* to *adoptiumjdk_21_x64.msi*
       * For Studio Pro versions 10.12.11 and 10.18.1 and above, rename the Java Development Kit 21 *msi*
-        * On x64, rename *OpenJDK21U-jdk_x64_windows_hotspot_21.0.13_9.msi* to *adoptiumjdk_21_x64.msi*
-        * On ARM64, rename *microsoft-jdk-21.0.13.0.2-windows-aarch64.msi* to *microsoftjdk_21_arm64.msi*
-   3. Visual C++ Redistributable for Visual Studio 2019 (x64)
-      * Rename the executable 
-        * For example, *VC_redist.x64.exe* to *vcredist2019_x64.exe*
+        * On x64, rename *OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.msi* to *adoptiumjdk_21_x64.msi*
+        * On ARM64, rename *microsoft-jdk-21.0.13.1-windows-aarch64.msi* to *microsoftjdk_21_arm64.msi*
+   3. Visual C++ Redistributable for Visual Studio 2015-2022 (x64)
+      * For Studio Pro versions 10.0.0 - 10.24.15, rename *VC_redist.x64.exe* to *vcredist2019_x64.exe*
+      * For Studio Pro versions 10.24.16 and above, rename *VC_redist.x64.exe* to *vcredist_x64.exe*
+      * On ARM64, use the same x64 package, as it also installs the ARM64 version
    4. Mendix Native Mobile Builder one-click installer
       * Rename the *latest.exe* executable to *mendix_native_mobile_builder.exe*
    5. Git for Windows (x64)

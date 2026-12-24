@@ -60,9 +60,10 @@ The Make It Native app allows developers to preview, test, and debug native mobi
 Depending on your app's Mendix version, you must use a different version of the Make It Native app:
 
 * Mendix 11:
-    * **11.11.0 - 11.x.x** – Use the latest version of Make It Native ([Android](https://play.google.com/store/apps/details?id=com.mendix.developerapp.mx10), [iOS](https://apps.apple.com/us/app/make-it-native/id6450037464))
-    * **11.6.x** - MTS version of Make It Native ([Android](https://play.google.com/apps/testing/com.mendix.developerapp.mx10), [iOS](https://testflight.apple.com/join/bQfLf27w))
-    * **Other** – [Creating a Custom Developer App](/refguide/mobile/distributing-mobile-apps/building-native-apps/how-to-devapps/) or [Building Your Own Make It Native App](https://github.com/mendix/make-it-native)
+    * **11.18.x** – Use the latest version of Make It Native from the ([Android](https://github.com/mendix/make-it-native/releases) GitHub repo or the [iOS](https://testflight.apple.com/join/bQfLf27w) Testflight program)
+    * **11.12.x** (LTS Version) – Get the LTS Make It Native version in the app stores: ([Android](https://play.google.com/store/apps/details?id=com.mendix.developerapp.mx10), [iOS](https://apps.apple.com/us/app/make-it-native/id6450037464))
+    * **11.6.x** (MTS Version) - Get the MTS Make It Native version from the following sources: ([Android](https://play.google.com/apps/testing/com.mendix.developerapp.mx10), [iOS](https://testflight.apple.com/join/bQfLf27w))
+    * **Other** – On Android, you can look for other versions in [GitHub Releases](https://github.com/mendix/make-it-native/releases), but not all versions are guaranteed to be available. For all platforms, see [Creating a Custom Developer App](/refguide/mobile/distributing-mobile-apps/building-native-apps/how-to-devapps/) or [Building Your Own Make It Native App](https://github.com/mendix/make-it-native)
 
 {{% alert color="info" %}}
 For builds in iOS Testflight, the displayed version number might look incorrect, for example `111.6.7` instead of `11.6.7`. This is to circumvent a limitation from Apple's versioning policy: `"...version of uploaded builds must be higher than the version currently released on production..."`.
@@ -72,38 +73,40 @@ For information on which mobile operating systems are supported by the Mendix na
 
 ### Direct Download Links {#direct-links}
 
-Download the latest version (current LTS 11.12) of Make It Native using these QR codes:
+Download Make It Native using these QR codes. The app stores currently provide version 11.12 (LTS) by default. To use the latest version, 11.18, get it from [GitHub Releases](https://github.com/mendix/make-it-native/releases) (Android) or [TestFlight](https://testflight.apple.com/join/bQfLf27w) (iOS) instead.
 
 {{< expandable-table >}}
 
 | Android | iOS |
 | -------- | --- |
 | {{< figure src="/attachments/refguide/mobile/native-mobile/getting-the-make-it-native-app/android-min-10.png" alt="Android QR Code" class="no-border" >}} | {{< figure src="/attachments/refguide/mobile/native-mobile/getting-the-make-it-native-app/ios-min-10.png" alt="iOS QR Code" class="no-border" >}} |
-| [Latest Version](https://play.google.com/store/apps/details?id=com.mendix.developerapp.mx10) | [Latest Version](https://apps.apple.com/us/app/make-it-native/id6450037464) |
+| [Version 11.12 (LTS)](https://play.google.com/store/apps/details?id=com.mendix.developerapp.mx10) | [Version 11.12 (LTS)](https://apps.apple.com/us/app/make-it-native/id6450037464) |
 
 {{< /expandable-table >}}
 
 ### Using the Versions of Make It Native
 
-The latest version of Make It Native app receives monthly updates, and is compatible exclusively with the latest minor release of Mendix. We recommend using this version only if you intend to update your application regularly.
+The latest version of Make It Native app (see [Getting the Make It Native App](#get-min-app) above) receives monthly updates, and is compatible exclusively with the latest minor release of Mendix. We recommend using this version only if you intend to update your application regularly. The app stores currently still provide version 11.12 by default. To get the latest version, use GitHub Releases for the Android APK and TestFlight for iOS. To do so, click the [relevant links above](#get-min-app) and follow the instructions.
 
-To access the MTS version of Make It Native, you must join our official beta testing programs on the Apple App Store and use Github Releases for the Android APK. To do so, click the [relevant links above](#get-min-app) and follow the instructions.
+To access the MTS version of Make It Native (see [Getting the Make It Native App](#get-min-app) above), you must join the open testing program on Google Play and the TestFlight beta testing program for iOS. To do so, click the [relevant links above](#get-min-app) and follow the instructions.
 
 Note that it is not possible to install both **LTS** and **MTS** versions on the same device.
 
 ### Recommendations
 
-When working with applications on a Long-Term Support (LTS) version of Mendix, use the corresponding LTS version of Make It Native. All patch versions of the Mendix LTS version can be used.
+When working with applications on a Long-Term Support (LTS) version of Mendix, use the corresponding LTS version of Make It Native. The current LTS versions are 11.12 and 11.18. All patch versions of the Mendix LTS version can be used.
 
 When working with applications on a Mid-Term Support (MTS) version, it is important to anticipate updating your application every 6 months. The MTS version of Make It Native exclusively supports the most recent MTS version of Mendix and receives updates one month after a new Mendix MTS version is released. We recommend performing the update during this month and using the latest version of Make It Native during the update process.
 
-Only use the latest version of Mendix if you are prepared to update your application every month. The latest version of Make It Native only supports the latest version of Mendix and is updated monthly.
+Only use the latest version of Mendix if you are prepared to update your application every month. The latest version of Make It Native (see [Getting the Make It Native App](#get-min-app) above) only supports the latest version of Mendix and is updated monthly. The app stores still provide version 11.12 by default.
 
 If you want to use a custom version of Mendix you can always [create a Custom Developer App](/refguide/mobile/distributing-mobile-apps/building-native-apps/how-to-devapps/) or [build your own Make It Native App](https://github.com/mendix/make-it-native) for that version of Mendix.
 
 ## Troubleshooting Common Mobile Issues {#troubleshooting}
 
 Mendix strives to make building and running native mobile apps as simple as possible. But because some complexity is inherent in making apps, problems can come up. If you are having issues while building or running native mobile apps, please consult the sections below to see if your issue has already been solved.
+
+When a request from a web or native app fails with an unexpected error, the error dialog shows an error ID (for example, **Error ID: a1b2c3d4**). In native apps, the ID appears below the error message. Error IDs makes it easier to find the log entry for an error that an end-user reports. 
 
 ### Make It Native App
 

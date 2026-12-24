@@ -10,7 +10,7 @@ description: "Provides the release notes for version 4 of Teamcenter Extension."
 
 **Release Date:** September 30, 2026
 
-{{% button color="info" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
 
 **Requirements:** Studio Pro 10.24.8 or higher
 
@@ -27,7 +27,7 @@ description: "Provides the release notes for version 4 of Teamcenter Extension."
 
 **Release Date:** February 16, 2026 (originally published October 2, 2025, and republished to include OSS license information)
 
-{{% button color="info" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
 
 **Requirements:** Studio Pro 10.24.8 or higher
 
@@ -61,7 +61,7 @@ description: "Provides the release notes for version 4 of Teamcenter Extension."
 
 **Release Date:** July 9, 2025
 
-{{% button color="info" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
 
 **Requirements:** Studio Pro 10.24.0 or higher
 
@@ -79,7 +79,7 @@ description: "Provides the release notes for version 4 of Teamcenter Extension."
 
 **Release Date:** July 9, 2025
 
-{{% button color="info" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
 
 **Requirements:** Studio Pro 10.12.6 or higher
 
@@ -117,7 +117,7 @@ We added Teamcenter X SSO support to the Teamcenter Extension. With this new fea
 
 **Release Date:** April 9, 2025
 
-{{% button color="info" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
 
 **Requirements:** Studio Pro 10.21.0 or higher
 
@@ -135,7 +135,7 @@ We added Teamcenter X SSO support to the Teamcenter Extension. With this new fea
 
 **Release Date:** April 9, 2025
 
-{{% button color="info" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
 
 **Requirements:** Studio Pro 10.12.6 or higher
 

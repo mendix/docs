@@ -6,13 +6,11 @@ weight: 60
 description: "Agents Kit 2: Introduces an example agent use case and describes three approaches for implementing it with Agents Kit using knowledge base retrieval and function calling."
 aliases:
     - /agents/how-to/creating-agents/
-    - /appstore/modules/genai/how-to/howto-single-agent/
-    - /appstore/modules/genai/how-to/creating-agents/
 ---
 
 ## Introduction
 
-This guide explains how to create an agent in your Mendix app that combines [knowledge base retrieval (RAG)](/agents/rag/) and [function calling](/agents/function-calling/) capabilities from Mendix Agents Kit. For a hands-on experience and a detailed explanation, see the [Create Your First Agent](https://academy.mendix.com/link/paths/175/Create-Your-First-Agent) learning path.
+This guide explains how to create an agent in your Mendix app that combines [knowledge base retrieval (RAG)](/agents/glossary/#retrieval-augmented-generation) and [function calling](/agents/glossary/#tool-calling) capabilities from Mendix Agents Kit. For a hands-on experience and a detailed explanation, see the [Create Your First Agent](https://academy.mendix.com/link/paths/175/Create-Your-First-Agent) learning path.
 
 ## Agent Use Case
 

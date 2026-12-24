@@ -104,7 +104,7 @@ You can configure the Java Agent through system properties which can be added to
 
 | Name | Description | Default |
 | ---- | ----------- | ------- |
-| `otel.service.name` | The name of the service. | `runtimelauncher` |
+| `otel.service.name` | The name of the service. | `MendixApp` |
 | `otel.resource.attributes` | Extra resource attributes to include in every span. Example: `attribute1=value1,attribute2=value2` | |
 | `otel.traces.exporter` | Comma-separated list of span exporters. Supported values are: `otlp`, `console`, `logging-otlp`, and `none`. | `otlp` |
 | `otel.logs.exporter` | Comma-separated list of span exporters. Supported values are: `otlp`, `console`, `logging-otlp`, and `none`. | `otlp` |

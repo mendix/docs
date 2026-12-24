@@ -72,7 +72,7 @@ In Mendix 10.19.0 and above, the Java Agent can be configured through system pro
 
 | Name | Description | Default |
 |------|-------------|---------|
-| `otel.service.name` | The name of the service. | `runtimelauncher` *(In Mendix 10.18 `unknown_service:java`)* |
+| `otel.service.name` | The name of the service. | `MendixApp` *(In Mendix 10.18 `unknown_service:java`)* |
 | `otel.resource.attributes` | Extra resource attributes to include in every span. Example: `attribute1=value1,attribute2=value2` | |
 | `otel.traces.exporter` | Comma-separated list of span exporters. Supported values are: `otlp`, `console`, `logging-otlp`, and `none`. | `otlp` |
 | `otel.exporter.otlp.traces.protocol` | The transport protocol to use on OTLP trace requests. Options include `grpc` and `http/protobuf`. | `http/protobuf` (Java Agent, Mendix 10.19 and higher), `grpc` (Mendix 10.18 only) |

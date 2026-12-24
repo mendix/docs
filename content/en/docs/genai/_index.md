@@ -25,6 +25,7 @@ Some typical use cases include the following:
 * Create AI agents that autonomously interact with your Mendix app's data, logic, and external systems.
 * Build conversational UIs with human-in-the-loop controls and embed AI-powered interactions directly into your Mendix apps.
 * Connect app data and enterprise knowledge bases to provide grounded, context-aware AI responses.
+* Register and discover agents and MCP servers across your company, and track who is accountable for each, with the [Agent Registry](/agents/agent-registry/).
 
 [Agents Kit 2](/agents/agents-kit-2/) is available for Mendix Studio Pro 11.12 and above and provides Mendix's newest agentic features and improvements. [Agents Kit 1](/agents/agents-kit-1/) is available for Studio Pro 10.24 and above. Older versions of some modules and the GenAI Showcase App are available in Studio Pro 9.24.2.
 
@@ -40,6 +41,7 @@ Start exploring how to integrate agentic and generative AI into your Mendix apps
     * Browse the [Agents Kit guides](/agents/agents-kit-2/) for available components, step-by-step how-tos, and reference documentation.
     * Download and run the [GenAI Showcase App](https://marketplace.mendix.com/link/component/220475) to see working examples, including multi-agent patterns, exposing and consuming tools via MCP, interactive chatbots, RAG, function calling, image generation, and semantic search.
     * Select the [LLM provider and model](#models) and [Agents Kit components](/agents/agents-kit-2/#components) that fit your use case, then start building.
+    * Use the [Agent Registry](/agents/agent-registry/) to see all agents and MCP servers across your company, register assets built on other platforms, and assign owners. The Agent Registry is currently in private beta.
 
 ## Available Models {#models}
 

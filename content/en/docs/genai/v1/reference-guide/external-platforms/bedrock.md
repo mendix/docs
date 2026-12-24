@@ -31,8 +31,6 @@ Typical use cases include the following:
 * Generating images based on text prompts and displaying them in the Mendix app.
 * Generating embedding vectors for text inputs.
 
-Typical use cases for generative AI are described in the [Typical LLM Use Cases](/agents/get-started/#llm-use-cases).
-
 ### Prerequisites {#prerequisites}
 
 The Amazon Bedrock connector requires Mendix Studio Pro version 10.24.0 or above.

@@ -19,7 +19,7 @@ Mendix Studio Pro has the requirements listed in the following sections.
 [Mendix Studio Pro](/refguide10/modeling/) 10 is supported on actively serviced versions of Windows 11. 
 We support running on Windows locally, or locally virtualized.
 
-Studio Pro 10.7 and above can run in beta mode on an ARM Mac and Intel Mac running macOS Sonoma 14.0 and above. For information on known limitation, see the [Known Limitations for Mac](#mac-limitations) section below. 
+Studio Pro 10.7 and above can run in beta mode on an ARM Mac and Intel Mac running macOS Tahoe 26.0 and above. For information on known limitation, see the [Known Limitations for Mac](#mac-limitations) section below. 
 
 {{% alert color="info" %}}
 While Studio Pro on Mac is in [public beta](/releasenotes/release-status/), Mendix can only verify support for the latest macOS version available. Support for earlier versions is not guaranteed and it is best to update macOS to the newest version when using Studio Pro. 
@@ -49,7 +49,8 @@ The following frameworks are required. They will be installed automatically by t
 
     {{< /expandable-table >}}
     
-* Microsoft Visual C++ 2019 Redistributable Package (x64)
+* Microsoft Visual C++ 2015-2022 Redistributable (x64) for Studio Pro 10.24.30 and above
+    * For Studio Pro 10.24.29 and below, Microsoft Visual C++ 2019 Redistributable Package (x64) is required
 * A Java Developer Kit (JDK) - if not yet installed on your machine, Mendix will install Eclipse Temurin (x64 or ARM64) - see [Java](#java) for the exact version required.
 * Gradle version 8.5 or above - if Gradle is not yet installed on your machine, Mendix will install Gradle version 8.5
 * Git for Windows (x64) version 2.56 or above (for more information, see the [Prerequisites](/refguide10/install/#prerequisites) section in *Installing Mendix Studio Pro*)
@@ -69,6 +70,7 @@ When you are running Studio Pro on a Parallels virtual machine on an ARM64 devic
 
     {{< /expandable-table >}}
 
+* Microsoft Visual C++ Redistributable (arm64) – installed together with the x64 version listed above
 * Microsoft Edge WebView2 Evergreen Runtime (arm64)
 
 {{% alert color="info" %}}
@@ -97,7 +99,7 @@ Mendix Studio Pro will run on any machine which can run the [minimum requirement
 * **RAM** – 8GB or more depending on the size of your app and how many instances of Studio Pro you want to have open at the same time
 * **Display Resolution** – 1080p (1920x1080)
 
-Mendix Studio Pro on Mac (Beta) runs on any machine compatible with [macOS Sonoma](https://support.apple.com/en-us/105113)
+Mendix Studio Pro on Mac (Beta) runs on any machine compatible with [macOS Tahoe](https://support.apple.com/en-us/122867)
 
 ### Firewall Settings {#firewall-settings}
 
@@ -228,7 +230,7 @@ The Mendix Docker buildpack supports the following Kubernetes versions:
 ### Operating System {#server-os}
 
 * Microsoft Windows Server 2012 and above
-* Linux: [Debian 10 (Buster)](https://www.debian.org/releases/buster/)
+* Linux: Any Linux distribution capable of running the Java versions listed below. [Debian 10 (Buster)](https://www.debian.org/releases/buster/) is supported exclusively for [m2ee](/developerportal/deploy/linux-m2ee/).
 
 ### Web Server
 

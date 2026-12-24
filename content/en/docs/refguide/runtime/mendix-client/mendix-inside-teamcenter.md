@@ -25,8 +25,8 @@ The following versions are required:
 
 | | Mendix Inside Teamcenter Release | Mendix | Teamcenter | Teamcenter Connector |
 | --- | --- | --- | --- | --- |
-| **Beta** | [v0.1.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.1.0) | 11.12.1 or above | 2512 | 2606.0.0 or above |
-| **GA** | [v0.1.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.1.0) | 11.18.0 or above | 2512 | 2606.0.0 or above |
+| Beta | [v0.1.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.1.0) | 11.12.1 or above | 2512 | 2606.0.0 or above |
+| GA | [v0.1.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.1.0) | 11.18.0 or above | 2512 | 2606.0.0 or above |
 
 {{< /expandable-table >}}
 
@@ -115,7 +115,7 @@ When you run the Mendix app locally, it is not served over HTTPS. In that case, 
 
 Configure the [CORS settings](/refguide/cors-settings/) for the TcSSO Published REST Service (Internal/Resources/ServiceHandlers/TCSSO) that is included in the Teamcenter Connector and add your Teamcenter host `https://your-teamcenter.example.com` to the **Allowed Origins**.
 
-Restart the Mendix app after changing these settings. For background on how CORS works in the Mendix runtime, see [Configuring CORS in the Mendix Runtime](https://docs.mendix.com/refguide/configure-cors/).
+Restart the Mendix app after changing these settings. For background on how CORS works in the Mendix runtime, see [Configuring CORS in the Mendix Runtime](/refguide/configure-cors/).
 
 ## Installing the Mendix Component in Active Workspace
 
@@ -237,7 +237,7 @@ If Teamcenter returns `HTTP 401 Unauthorized` with a JWT signature error after r
 Authentication uses the Teamcenter Connector's Teamcenter Single Sign On (SSO) flow. Upon accessing the Mendix application, a pop-up window is opened automatically for authentication. After successful login (which will usually happen automatically), the pop-up window is closed and the Mendix application and Teamcenter Connector are authenticated.
 
 {{% alert color="info" %}}
-An alternative authentication flow that is invisible to the end-user will be released with Teamcenter Connector 2612.
+An alternative authentication flow that is invisible to the end-user is planned to release with Teamcenter Connector 2612.
 {{% /alert %}}
 
 Follow these steps to configure authentication.

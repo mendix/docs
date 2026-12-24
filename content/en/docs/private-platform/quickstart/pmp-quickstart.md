@@ -28,6 +28,8 @@ Before you start the installation, download the required files by performing the
     
     {{< figure src="/attachments/private-platform/pmp-binary.png" class="no-border" >}}
 
+    Keep these files together and run all installer commands from this folder. In version 2.9.0 and above, the installer reads its release data from the *release-manifest.yaml* file in the same folder. If you copy only the `installer` file to another location and run it from there, it stops with a message that it carries no release data.
+
 3. On a Mac with Apple Silicon, make sure that Rosetta is installed before you run the installer binary. For more information, see [Quick Start Guide: Prerequisites](/private-mendix-platform/quickstart/).
 
 ## Optional: Initializing the Installation for Air-Gapped Environments

@@ -15,6 +15,10 @@ In Studio Pro 11.9 and above, workflow generation is part of [Maia Make](/refgui
 To use this capability, you need an internet connection and must be signed in to Studio Pro.
 {{% /alert %}}
 
+{{% alert color="warning" %}}
+Maia for Workflows will stop working in Studio Pro 11.6 (MTS) and 11.7 because the LLM it uses will be removed at the end of January 2027. To keep using the functionality, upgrade to Studio Pro 11.9 or above.
+{{% /alert %}}
+
 Maia can generate a [workflow](/refguide/workflows/). It can also provide explanations or suggest improvements to the generated elements. You can work on workflows in the same conversation in which you create the domain model, pages, logic, and other parts of your app. For information on the current limitations, see the [Limitations](#limitation) section below.
 
 ## Working with Workflows in Maia

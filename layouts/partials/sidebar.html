@@ -5,16 +5,32 @@
 {{ if $shouldCache -}}
   {{ $mid := printf "m-%s" (.RelPermalink | anchorize) }}
   <script>
-    $(function() {
-    $("#td-section-nav a").removeClass("active");
-    $("#td-section-nav #{{ $mid }}").addClass("active"); 
-    $("#td-section-nav #{{ $mid }}-li span").addClass("td-sidebar-nav-active-item"); 
-    $("#td-section-nav #{{ $mid }}").parents("li").addClass("active-path"); 
-    $("#td-section-nav li.active-path").addClass("show"); 
-    $("#td-section-nav li.active-path").children("input").prop('checked', true);
-    $("#td-section-nav #{{ $mid }}-li").siblings("li").addClass("show");  
-    $("#td-section-nav #{{ $mid }}-li").children("ul").children("li").addClass("show");
-    {{/* Remove `$("#td-sidebar-menu").toggleClass("d-none");` to ensure that navigation is shown for non-JS browsers - see related change in sidebar-tree.html which removes d-none from the td-sidebar-menu div*/ -}}      
+    document.addEventListener("DOMContentLoaded", function () {
+      const nav = document.getElementById("td-section-nav");
+      if (!nav) return;
+
+      const id = {{ $mid }};
+      const link = document.getElementById(id);
+      const item = document.getElementById(id + "-li");
+
+      nav.querySelectorAll("a").forEach(a => a.classList.remove("active"));
+      if (link && nav.contains(link)) {
+        link.classList.add("active");
+        for (let parent = link.parentElement; parent; parent = parent.parentElement) {
+          if (parent.matches("li")) parent.classList.add("active-path");
+        }
+      }
+      if (item && nav.contains(item)) {
+        item.querySelectorAll("span").forEach(span => span.classList.add("td-sidebar-nav-active-item"));
+        Array.from(item.parentElement.children).forEach(sibling => {
+          if (sibling !== item && sibling.matches("li")) sibling.classList.add("show");
+        });
+        item.querySelectorAll(":scope > ul > li").forEach(child => child.classList.add("show"));
+      }
+      nav.querySelectorAll("li.active-path").forEach(parent => {
+        parent.classList.add("show");
+        parent.querySelectorAll(":scope > input").forEach(input => { input.checked = true; });
+      });
     });
   </script>
   {{ partialCached "sidebar-tree.html" . .FirstSection.RelPermalink }}

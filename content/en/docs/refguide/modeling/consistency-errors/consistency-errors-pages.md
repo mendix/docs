@@ -511,6 +511,22 @@ You get CE1616 if there is more than one icon collection configured with the sam
 
 To fix CE1616, change the class name for one of the icon collections.
 
+## Pluggable Widget Consistency Errors
+
+Pluggable widgets can hide or show properties depending on other settings. The editor configuration of a widget decides which properties are visible. The error that occurs when the editor configuration fails, its cause, and ways to fix it are described in the following sub-section. For more information on the editor configuration, see [Configuration Module API](/apidocs-mxsdk/apidocs/pluggable-widgets-config-api/).
+
+### Error Code: CE0467
+
+CE0467 error message: *Applying the editor configuration of this widget failed with '{Reason}', so its visible properties could not be determined. Right-click this error and select 'Retry' to try again.*
+
+You get CE0467 if the editor configuration of a pluggable widget returns an error or takes too long to finish. The reason in the message shows what went wrong.
+
+To fix CE0467, do **one** of the following:
+
+* Right-click the error and select **Retry** to run the editor configuration of this widget again.
+* Right-click the error and select **Retry all** to run it again for all widgets.
+* Fix the reason shown in the message.
+
 ## Read More
 
 * [Pages](/refguide/pages/) 

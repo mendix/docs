@@ -1,5 +1,5 @@
 ---
-title: "Install Private Mendix Platform 2.8.0 for Air-Gapped Environments"
+title: "Install Private Mendix Platform for Air-Gapped Environments"
 linktitle: "Air-Gapped Installation"
 url: /private-mendix-platform/air-gapped-installation/
 description: "Documents the installation process for Private Mendix Platform for air-gapped environments."
@@ -12,6 +12,8 @@ This document describes how you can migrate artifacts (images and charts), in or
 
 * [Install Private Mendix Platform in GUI Mode](/private-mendix-platform/interactive-installation/)
 * [Install Private Mendix Platform with Helmfile](/private-mendix-platform/helmfile-installation/)
+
+The steps in this document apply to version 2.8.0 and newer. Starting with version 2.9.0, the installer references every image by its version tag, also in your own registry, so you can copy the images by tag with the tools you use today. The installer zip file also contains *release-manifest.yaml*, which lists every image, chart, and tool of the release.
 
 ## Image Migration for Private Mendix Platform 
 
@@ -48,6 +50,8 @@ For images downloaded from the Private Mendix Platform Download Portal or with t
 
         * **mxpc-cli** - Installation tools which can be used to manage or configure the Mendix Operator
         * **charts** - Charts, including Private Mendix Platform charts and Svix charts
+
+    Keep these files together and run all installer commands from this folder. In version 2.9.0 and above, the installer reads its release data from the *release-manifest.yaml* file in the same folder. If you copy only the `installer` file to another location and run it from there, it stops with a message that it carries no release data.
 
 4. On a Mac with Apple Silicon, make sure that Rosetta is installed before you run the installer binary. For more information, see [Quick Start Guide: Prerequisites](/private-mendix-platform/quickstart/).
 5. If your clusters can connect to a public registry with a passable network, skip to step 6 below, otherwise initialize the installation by performing the following steps:

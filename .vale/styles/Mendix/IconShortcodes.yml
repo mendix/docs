@@ -14,11 +14,11 @@ action:
   name: replace
 swap:
   'the play icon': '**Run** ({{% icon name="controls-play-filled" %}})'
-  'the ellipsis icon': '**More Options** ({{% icon name="three-dots-menu-horizontal" %}})'
-  'the three dots icon': '**More Options** ({{% icon name="three-dots-menu-horizontal" %}})'
-  'three dot icon': '**More Options** ({{% icon name="three-dots-menu-horizontal" %}})'
-  'the three-dot icon': '**More Options** ({{% icon name="three-dots-menu-horizontal" %}})'
-  'the three-dot menu': '**More Options** ({{% icon name="three-dots-menu-horizontal" %}})'
+  'the ellipsis icon': '**More Options** ({{% icon name="three-dots-menu-horizontal-filled" %}})'
+  'the three dots icon': '**More Options** ({{% icon name="three-dots-menu-horizontal-filled" %}})'
+  'three dot icon': '**More Options** ({{% icon name="three-dots-menu-horizontal-filled" %}})'
+  'the three-dot icon': '**More Options** ({{% icon name="three-dots-menu-horizontal-filled" %}})'
+  'the three-dot menu': '**More Options** ({{% icon name="three-dots-menu-horizontal-filled" %}})'
   'the edit icon': '**Edit** ({{% icon name="pencil" %}})'
   'the pencil icon': '**Edit** ({{% icon name="pencil" %}})'
   'the trash can icon': '**Delete** ({{% icon name="trash-can" %}})'

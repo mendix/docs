@@ -19,11 +19,15 @@ Use the following command pattern: `mx export-security-overview [OPTIONS] [MPR-F
 
  `OPTIONS` are presented in the table below:
 
+{{< expandable-table >}}
+
 | Option                    | Value             | Result |
 |---------------------------|-------------------|----------|
 | `-t, --export-format`     | `json` or *xlsx*  | The format to export to. |
 | `-e, --exclude-appstore`  | *-*               | When set, excludes Marketplace modules. |
 | `-o, --output-file`       | file path         | The path to the output file. |
+
+{{< /expandable-table >}}
 
 ### Examples
 
@@ -35,8 +39,12 @@ An example of the command can be the following:
 
 Return codes are presented in the table below:
 
+{{< expandable-table >}}
+
 | Return Code | Description                  |
 | ----------- | ---------------------------- |
 | 0           | Success.                     |
 | 200         | An internal error occurred.  |
 | 400         | The MPR could not be loaded. |
+
+{{< /expandable-table >}}

@@ -37,18 +37,26 @@ System variables can be used to obtain system or date related values. The availa
 
 ### Object-Related {#object-related}
 
+{{< expandable-table >}}
+
 | Token | Description |
 | --- | --- |
 | `[%CurrentUser%]` | The GUID of the user currently logged in. |
 | `[%CurrentObject%]` | The GUID of the active object (in the context). |
 
+{{< /expandable-table >}}
+
 ### User Roles
 
 These will be created for each user role in your app. Here is an example:
 
+{{< expandable-table >}}
+
 | Token | Description |
 | --- | --- |
 | `[%UserRole_Administrator%]` | The Administrator user role. |
+
+{{< /expandable-table >}}
 
 Here is an example for retrieving that user role: 
 
@@ -57,6 +65,8 @@ Here is an example for retrieving that user role:
 ### Time-Related
 
 The following tokens can be used to obtain a date and time value:
+
+{{< expandable-table >}}
 
 | Token | Description |
 | --- | --- |
@@ -94,11 +104,15 @@ The following tokens can be used to obtain a date and time value:
 | `[%EndOfCurrentYear%]` | The date and time at the end of the current year. |
 | `[%EndOfCurrentYearUTC%]` | The date and time at the end of the current year in UTC. |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 Do not use the UTC variants of these tokens (for example, `[%BeginOfCurrentDayUTC%]`) in client-side expressions if you want to assign the output to (or compare the output with) an attribute of type **Date and time** where **Localize** is disabled. In the client, the localization functionality is built into the attribute type itself, and using UTC functions causes the time zone conversion to be handled twice.
 {{% /alert %}}
 
 The following tokens can be used to add or subtract a period of time from a date and time token value:
+
+{{< expandable-table >}}
 
 | Token | Description |
 | --- | --- |
@@ -109,6 +123,8 @@ The following tokens can be used to add or subtract a period of time from a date
 | `[%WeekLength%]` | The length of one week (seven days). |
 | `[%MonthLength%]` | The length of one month. |
 | `[%YearLength%]` | The length of one year. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 These variables must be used as string values and placed between two quotes. Time-related tokens combined with period-related tokens must be placed within one string. See example 3.

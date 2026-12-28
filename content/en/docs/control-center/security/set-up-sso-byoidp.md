@@ -225,12 +225,16 @@ For more information on setting up a federation with a Microsoft Entra ID IdP, s
 
 For Entra ID, you can create a mapping between Entra ID and Mendix as described in [Mapping Between IdP and Mendix](#attribute-mapping), above. The most common mapping used for Entra ID is as follows:
 
+{{< expandable-table >}}
+
 | Identity Attribute | Entra ID Claim |
 | --- | --- |
 | **Foreign ID** | `oid` |
 | **Username** | `preferred_username` or `email` |
 | **First Name** | `given_name` |
 | **Last Name** | `family_name` |
+
+{{< /expandable-table >}}
 
 ## Considerations {#considerations}
 

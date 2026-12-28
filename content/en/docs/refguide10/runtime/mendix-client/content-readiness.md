@@ -15,6 +15,8 @@ If the Marketplace component you are interested in is not included on this list,
 
 The following table shows which of the more popular platform-supported Marketplace components are ready for the React client ({{< icon name="checkmark-circle-filled" color="green" >}}) or not ({{< icon name="remove-circle-filled" color="red" >}}). We will continuously update this table as we improve the compatibility of our Marketplace components.
 
+{{< expandable-table >}}
+
 | Marketplace Component | React Client Ready | Alternative |
 | --- | --- | --- |
 | [Administration Module](https://marketplace.mendix.com/link/component/23513) | {{< icon name="checkmark-circle-filled" color="green" >}} | |
@@ -58,3 +60,5 @@ The following table shows which of the more popular platform-supported Marketpla
 | [OpenAI Connector](https://marketplace.mendix.com/link/component/220472) | {{< icon name="checkmark-circle-filled" color="green" >}} | |
 | [GenAI For Mendix](https://marketplace.mendix.com/link/component/227931) | {{< icon name="checkmark-circle-filled" color="green" >}} | |
 | [PgVector Knowledge Base](https://marketplace.mendix.com/link/component/225063) | {{< icon name="checkmark-circle-filled" color="green" >}} | |
+
+{{< /expandable-table >}}

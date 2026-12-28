@@ -6,26 +6,23 @@ weight: 70
 description: "Agents Kit 2: Build your own GenAI connector to integrate alternative AI providers with Agents Kit."
 aliases:
     - /agents/how-to/byo-connector/
-    - /appstore/modules/genai/how-to/byo-connector/
 ---
 
 ## Introduction
 
-This guide explains how to build a custom connector that uses [GenAICommons](/agents/agents-kit-2/reference-guide/commons/) entities to integrate the large language model (LLM) of your choice with the [ConversationalUI](/agents/agents-kit-2/reference-guide/conversational-ui/) module.
+This guide explains how to build a custom connector that uses [GenAICommons](/agents/agents-kit-2/reference-guide/commons/) entities to integrate the [large language model](/agents/glossary/#large-language-model) (LLM) of your choice with the [ConversationalUI](/agents/agents-kit-2/reference-guide/conversational-ui/) module.
 
 Build a custom connector when you need to integrate an LLM provider that is not supported by the existing [Agents Kit connectors](/agents/agents-kit-2/#connectors). Building a connector that follows the [GenAICommons](/agents/agents-kit-2/reference-guide/commons/) interface means that your connector is compatible with other Agents Kit modules, so you can reuse chat UI components from [ConversationalUI](/agents/agents-kit-2/reference-guide/conversational-ui/), build agentic functionality with [Agent Commons](/agents/agents-kit-2/reference-guide/agent-commons/), and set up using [starter apps](/agents/agents-kit-2/#starter-apps) such as the Blank GenAI App.
 
 {{< figure src="/attachments/genai/howto-byo/connectors_diagram.png" alt="" >}}
 
-### Prerequisites
+## Prerequisites
 
-Before starting this guide, complete the following prerequisites:
+Before starting this how-to, complete the following:
 
-* Be on Mendix Studio Pro 11.12 or higher
-* Basic understanding of GenAI concepts – Review the [Enrich Your Mendix App with Agentic Capabilities](/agents/) page to gain foundational knowledge and become familiar with the key [concepts](/agents/get-started/).
-* Understanding Large Language Models (LLMs) and prompt engineering – Read about [LLMs](/agents/get-started/#llm) and [prompt engineering](/agents/get-started/#prompt-engineering).
+* Use Mendix Studio Pro 11.12 or above
 
-### GenAI for Mendix
+## GenAI for Mendix
 
 Before building your own connector, determine whether starting from scratch is necessary. If your provider’s API structure is similar to an existing connector, you can use that connector’s code as a foundation and modify it as needed.
 
@@ -131,9 +128,9 @@ Set the `Microflow` attribute in the generic `DeployedModel` entity when creatin
 
 When creating specialized `DeployedModel` objects, set the `Microflow` attribute to the microflow that handles requests for the model—in this case, the Echo model’s implementation. To set this attribute, use the `DeployedModel_Create` or `DeployedModel_SetMicroflow` Java actions available in the GenAICommons module.
 
-DeployedModel_Create       |  DeployedModel_SetMicroflow
-:-------------------------:|:-------------------------:
-{{< figure src="/attachments/genai/howto-byo/DeployedModel_Create.png" alt="" >}}  |  {{< figure src="/attachments/genai/howto-byo/DeployedModel_SetMicroflow.png" alt="" >}}
+| DeployedModel_Create | DeployedModel_SetMicroflow |
+| :---: | :---: |
+| {{< figure src="/attachments/genai/howto-byo/DeployedModel_Create.png" alt="" >}} | {{< figure src="/attachments/genai/howto-byo/DeployedModel_SetMicroflow.png" alt="" >}} |
 
 Define a microflow that handles the request and generates a response in the expected format. Use this microflow as the Microflow attribute for the `EchoDeployedModel` objects to ensure that when an Echo model is called, it follows the same structure required for chat interactions.
 

@@ -24,5 +24,7 @@ These are the actions you can take on the home page:
 
     * Click **Settings** ({{< icon name="cog" >}}), then select the sections that you want to display, or deselect the sections that you want to hide.
     * Click the three-dot icon ({{% icon name="three-dots-menu-horizontal" %}}) next to the sections that you want to hide.
-* Create an app.
+
+* [Create an app](/developerportal/#create-app).
+* [Interact with Maia Chat](/portal/maia-chat/).
 * Download Studio Pro. 

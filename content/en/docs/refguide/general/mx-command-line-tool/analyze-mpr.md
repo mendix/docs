@@ -21,11 +21,15 @@ The `TARGET-FILE` points to the location of the project file with the *.mpr* ext
 
 The `OPTIONS` are described in the table below:
 
+{{< expandable-table >}}
+
 | Option | Result |
 | --- | --- |
 | `--big-string-threshold` | The number of bytes from which to consider a String value `big` (for the `Content categories` section). Default: *1000* |
 | `--big-blob-threshold` | The number of bytes from which to consider a BLOB value `big` (for the `Content categories` section). Default: *1000* |
 | `--help` | Displays the help screen |
+
+{{< /expandable-table >}}
 
 ### Analysis
 

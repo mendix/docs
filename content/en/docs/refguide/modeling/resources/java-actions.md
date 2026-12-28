@@ -59,6 +59,10 @@ The **Import mapping** parameter type allows you to pass an import mapping into 
 
 The **Export mapping** parameter type allows you to pass an export mapping into a Java action. In the generated Java action template code, this type is represented as a string (the name of the export mapping).
 
+#### Authentication Type {#authentication-type}
+
+The **Authentication** parameter type allows you to pass an [authentication document](/refguide/authentication/) into a Java action. In the generated Java action template code, this type is represented as a String (the name of the authentication document).
+
 #### String Template Type {#string-template-type}
 
 The **String template** parameter type allows you to pass a string template into a Java action. In the generated Java action template code, this type is represented as a `IStringTemplate`.

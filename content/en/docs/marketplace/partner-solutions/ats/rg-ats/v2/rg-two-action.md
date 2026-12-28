@@ -39,6 +39,8 @@ An input parameter is a value that you use inside your action. The input paramet
 
 The following table describes the buttons under **Input Parameters**:
 
+{{< expandable-table >}}
+
 | Button Label | Description |
 | --- | --- |
 | New | Creates a new input parameter. This opens a dialog box where you give the input parameter a name and an optional description and then set the input parameter properties. |
@@ -47,9 +49,13 @@ The following table describes the buttons under **Input Parameters**:
 | Up | Swaps the order of the selected input parameter with the input parameter above. |
 | Down | Swaps the order of the selected input parameter with the input parameter below. |
 
+{{< /expandable-table >}}
+
 To create a new input parameter, click the **New** button below **Input Parameters**. This opens a dialog box where you give the input parameter a name and an optional description.
 
 Under **Properties**, you see the extra settings for the input parameter:
+
+{{< expandable-table >}}
 
 | Property Name | Description |
 | --- | --- |
@@ -57,17 +63,23 @@ Under **Properties**, you see the extra settings for the input parameter:
 | Show as password | If set to **Yes**, ATS displays the value of the input parameter as asterisks.  |
 | Required/Optional | If set to **Required**, the user must set the input parameter in the test step details. Otherwise, ATS does not execute the action. |
 
+{{< /expandable-table >}}
+
 #### Output Parameter
 
 An output parameter is the outcome of an action. Each action has a maximum of one output parameter. ATS uses output parameters to make the outcome of an action available to other actions or test steps.
 
 To set an output parameter, click **Set** under **Output Parameter**. The following input fields will appear:
 
+{{< expandable-table >}}
+
 | Name | Description |
 | --- | --- |
 | Name | The name for the output parameter. |
 | Description | An optional description for the output parameter. |
 | Datatype | The data type of the output parameter. |
+
+{{< /expandable-table >}}
 
 To pass the outcome of your action to the output parameter, you must use the **Set Return Value** action in your test case. ATS uses the input value of the Set Return Value action as the output parameter of the current action.
 

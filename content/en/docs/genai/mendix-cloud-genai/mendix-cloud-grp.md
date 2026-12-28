@@ -42,6 +42,8 @@ To use multiple models from a single resource, upgrade [Mendix Cloud GenAI Conne
 
 The Mendix Cloud GenAI Resource Packs provide access to the following models:
 
+{{< expandable-table >}}
+
 | Model | Model ID | Model Type | Regions | Available Only via Cross-Region Inference (CRI) | AWS Inference Regions | End of Life |
 | ----- | -------- | ---------- | --------- | ----------------------------------------------- | --------------------------- | ----------- |
 | Anthropic Claude Haiku 4.5 | `eu.anthropic.claude-haiku-4-5-20251001-v1:0` | Text | Mendix Cloud EU (Frankfurt, Germany) | YES | Europe (Stockholm),<br> Europe (Paris),<br> Europe (Milan),<br> Europe (Spain),<br> Europe (Ireland),<br> Europe (Frankfurt) | — |
@@ -59,6 +61,8 @@ The Mendix Cloud GenAI Resource Packs provide access to the following models:
 | Cohere Embed v4 | `eu.cohere.embed-v4:0` | Embeddings | Mendix Cloud EU (Frankfurt, Germany) | YES | Europe (Stockholm),<br> Europe (Paris),<br> Europe (Milan),<br> Europe (Spain),<br> Europe (Ireland),<br> Europe (Frankfurt) | — |
 | Cohere Embed v3 <br> English and multilingual | `cohere.embed-english-v3`<br> `cohere.embed-multilingual-v3` | Embeddings | Mendix Cloud EU (Frankfurt, Germany) <br> Mendix Cloud Canada (Montreal) | NO | Europe (Frankfurt),<br> Canada (Central) | — |
 
+{{< /expandable-table >}}
+
 The Model ID column lists the identifier that the [Mendix Cloud GenAI Connector](/agents/agents-kit-2/mx-cloud-genai/mxgenai-connector/) uses to address a specific model. End-of-life dates are region-specific. A dash (—) in the End of Life column indicates that no end-of-life date has been announced for the model in the listed regions. After a model reaches its end-of-life date, requests to that model fail. Switch to another supported model before the end-of-life date.
 
 The models are available through the Mendix Cloud, leveraging AWS's highly secure Amazon Bedrock multi-tenant architecture. This architecture employs advanced logical isolation techniques to segregate customer data, requests, and responses, ensuring a level of data protection that aligns with global security compliance requirements. Customer prompts, requests, and responses are neither stored nor used for model training. Your data remains your data.
@@ -74,6 +78,8 @@ If you have questions about upcoming regions or want to explore making models av
 Text generation and embeddings resources use a flexible consumption model based on [GenAI Units](/agents/mx-cloud-genai/Navigate-MxGenAI/#what-are-tokens-and-genai-units). When you provision a resource, you choose a monthly GenAI Unit capacity in Mendix Cloud Tokens. The system converts your selection to GenAI Units at a fixed rate of 100 GenAI Units per Cloud Token. All consumption is then deducted from this GenAI Units balance at a model-specific exchange rate. For more information, see [Provisioning GenAI Resources](/control-center/genai-resources-self-service/#provisioning-genai-resources).
 
 For example, if you allocate 50 Cloud Tokens per month, your resource receives 5,000 GenAI Units per month. You can use any combination of available models against this balance. The exchange rates are as follows:
+
+{{< expandable-table >}}
 
 | Model Family | GenAI Units per 1M Input Tokens | GenAI Units per 1M Output Tokens |
 | ------------ | ------------------------------- | -------------------------------- |
@@ -91,6 +97,8 @@ For example, if you allocate 50 Cloud Tokens per month, your resource receives 5
 | Cohere Embed V3 English | 30.23 | — |
 | Cohere Embed V3 Multilingual | 30.23 | — |
 | Cohere Embed V4 | 30.23 | — |
+
+{{< /expandable-table >}}
 
 There are no fixed capacity tiers. You choose any Cloud Token amount that matches your expected usage and adjust it at any time. For more information, see the [Adjusting Resource GenAI Unit Capacity](/control-center/genai-resources-self-service/#adjusting-resource-genai-unit-capacity) section of *GenAI Resources*.
 
@@ -110,10 +118,14 @@ An active guardrail consumes GenAI Units from the resource's balance, in additio
 
 The guardrail evaluates both the prompt and the model response. Each filter type that you configure is charged once for the text it evaluates, regardless of how many settings it has. For example, a sensitive information filter with two PII types is charged once at the sensitive information filter rate, not once per PII type. The prompt attacks filter is charged at the content filter rate. The rates are as follows:
 
+{{< expandable-table >}}
+
 | Guardrail Filter Type | GenAI Units per 1K Text Units |
 | --- | --- |
 | Content filters | 4.88 |
 | Sensitive information filters | 3.26 |
+
+{{< /expandable-table >}}
 
 ## Accessing GenAI Resources
 
@@ -144,11 +156,15 @@ Knowledge Bases are based on elastically scaling, serverless OpenSearch vector d
 
 ### Technical Details for Knowledge Base Resource Packs
 
+{{< expandable-table >}}
+
 | GenAI Knowledge Base Resource Pack    | Standard      | 
 | ------------------------------------- | ------------- |
 | Compute                               | Elastic       |
 | Memory                                | Elastic       |
 | Disk Space                            | 10 GB         |
+
+{{< /expandable-table >}}
 
 ## Understanding Third-Party Requirements
 

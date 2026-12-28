@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the SI-02 (03) control.
 
+{{< expandable-table >}}
+
 | Control ID | SI-02 (03) |
 | --- | --- |
 | Control category | SI - System and Information Integrity |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -41,13 +45,17 @@ This is a shared responsibility between Mendix (for Mendix product flaws) and th
 
 Vulnerability findings are handled based on priority. The priority of a finding is based on the vulnerability severity ratings CVSS v3.1 (Common Vulnerability Scoring System). For the remediation time, Mendix follows FedRAMP/NIST SP 800-53 guidelines.
 
+{{< expandable-table >}}
+
 | Base Score Range | Severity | Remediation time |
 | --- | --- | --- |
-| 9.0 – 10.0 | Critical Fix released as soon as possible but no later than 7 days |
+| 9.0 – 10.0 | Critical | Fix released as soon as possible but no later than 7 days |
 | 7.0 - 8.9 | High | Fix released within 30 days |
 | 4.0 - 6.9 | Medium | Fix released within 60 days |
 | 0.1 - 3.9 | Low | Fix released within 180 days |
 | 0.0 | None | None |
+
+{{< /expandable-table >}}
 
 #### Customer - Infrastructure and Organization
 

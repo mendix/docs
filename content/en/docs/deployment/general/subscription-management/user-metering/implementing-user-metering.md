@@ -115,12 +115,16 @@ If you are considering deactivating or removing user records for optimization of
 
 The improved user metering capabilities are introduced in Mendix 11. These capabilities in the platform apply to apps using any Mendix version. Mendix offers the following guidance on versioning.
 
+{{< expandable-table >}}
+
 | Classification Menthod | Mendix 9 LTS | Mendix 10 LTS, Mendix 11 |
 | --- | --- | --- |
 | IdP-based user classification | SAML 3.6.21 and above <br> OIDC 3.0.0 and above | SAML 4.0.0 and above <br> OIDC SSO v4.0.0 and above |
 | Userrole-based or custom user classification | User Classification v1.0.1 and above | User Classification v2.0.0 and above |
 | Multi-app user identification | `system.user.name` | `system.user.name` or `NamedUserIdentifier` in User Commons v2.2.0 and above |
 | SCIM-based user deactivation | SCIM v3.0.0 and above | SCIM v4.0.0 and above |
+
+{{< /expandable-table >}}
 
 ## Domain Model Entities {#domain-model-entities}
 

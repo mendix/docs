@@ -28,17 +28,14 @@ If you are developing or testing Workstation configurations, you can register a 
     {{< figure src="/attachments/workstation/wks-install7.png" class="no-border" >}}
 
 6. Open the Workstation Client and paste the copied registration token into the **Enter your registration token** field.
-7. Click **Register computer**.
+7. Optional: To allow other stations to use the devices of this computer without asking for approval, select **Allow unattended remote device access**. For more information, see [Using the Workstation Client: Remote Access](/mendix-workstation/use-client/#remote-access).
+8. Click **Register computer**.
 
     {{< figure src="/attachments/workstation/wks-install8.png" class="no-border" >}}
 
-8. In Workstation Management, in the **Computer Registration** dialog, click **Done**.
-
-    {{< figure src="/attachments/workstation/wks-install9.png" class="no-border" >}}
+9. In Workstation Management, in the **Computer Registration** dialog, click **Done**.
 
 The **Stations** page now shows your station's status as **Computer Registered**.
-
-    {{< figure src="/attachments/workstation/wks-install10.png" class="no-border" >}}
 
 ## Bulk-Registering Workstation Clients
 
@@ -63,6 +60,8 @@ To bulk-register Workstation Clients, perform the following steps:
     For example, on Windows machines, you can use the following script: `& {path where the Workstation Client is installed} --registration-token {bulk registration token}`.
 
     On Linux machines, you can use the following script: `mendix-workstation --registration-token {bulk registration token}`.
+
+    A Workstation Client that is registered from the command line allows all remote access to its devices without asking for approval. For more information, see [Using the Workstation Client: Remote Access](/mendix-workstation/use-client/#remote-access).
 
     {{% alert color="info" %}}
     The Client requires an unlocked keyring to encrypt its API key. If you run the script from an SSH session, the keyring may not be running or may be locked, and the Client does not start. In that case, unlock the keyring in the SSH session before you run the script. For more information, see [Troubleshooting the Workstation Client: Safe Storage Is Unavailable](/mendix-workstation/troubleshooting-workstation-client/#safe-storage-unavailable).

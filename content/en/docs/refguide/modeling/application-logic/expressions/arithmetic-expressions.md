@@ -16,10 +16,14 @@ Multiplies two numbers.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value         | Type                  |
 | ------------- | --------------------- |
 | First number  | Integer/Long, Decimal |
 | Second number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 
@@ -49,10 +53,14 @@ Divides two numbers. You can use either the `div` or colon ( `:` ) syntax, as ca
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value         | Type                  |
 | ------------- | --------------------- |
 | First number  | Integer/Long, Decimal |
 | Second number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 
@@ -136,10 +144,14 @@ Calculates the remainder of the division of one number by another. In other word
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value         | Type                  |
 | ------------- | --------------------- |
 | First number  | Integer/Long, Decimal |
 | Second number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 
@@ -171,10 +183,14 @@ For the use of the addition symbol for string concatenation, see [String functio
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value         | Type                  |
 | ------------- | --------------------- |
 | First number  | Integer/Long, Decimal |
 | Second number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 
@@ -204,10 +220,14 @@ Subtracts the second input from the first.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value         | Type                  |
 | ------------- | --------------------- |
 | First number  | Integer/Long, Decimal |
 | Second number | Integer/Long, Decimal |
+
+{{< /expandable-table >}}
 
 ### Output
 

@@ -24,11 +24,15 @@ For more general information on security, see [Security](/refguide10/security/).
 
 The security level defines if security is switched off or on for the app and which security settings need to be configured.
 
+{{< expandable-table >}}
+
 | Security level | The way security is applied | Security settings to be configured |
 | --- | --- | --- |
 | Off | No security is applied. Users do not have to sign in and can access everything. | None |
 | Prototype/demo | Security is applied to signing in, forms, and microflows. Users can access all data. | Administrator and anonymous access, user roles, security for forms and microflows. |
 | Production | Full security is applied. | Administrator and anonymous access, user roles, security for forms, microflows, entities, and reports. |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 For all licensed Mendix Cloud nodes, you need to use the **Production** security level and configure all security settings accordingly. Security levels **Off** and **Prototype/demo** are only allowed when testing locally, when deploying a Free App, and in cloud environments outside Mendix Cloud which are specifically set up with **Development mode**. 
@@ -37,6 +41,8 @@ For all licensed Mendix Cloud nodes, you need to use the **Production** security
 ### Settings Availability for Different Security Levels
 
 For different security levels different settings are available. Find the list of all security settings and their availability per security level in the table below: 
+
+{{< expandable-table >}}
 
 | Setting Name                                          | Security Off | Prototype/Demo Security                                         | Production Security                                                               |
 |-------------------------------------------------------|--------------|-----------------------------------------------------------------|-----------------------------------------------------------------------------------|
@@ -50,6 +56,8 @@ For different security levels different settings are available. Find the list of
 | [Demo users](#demo-users)                             | N/A          | Available, see the [Demo users](#demo-users) section.           | Available, see the [Demo users](#demo-users) section.                             |
 | [Anonymous users](#anonymous-users)                   | N/A          | Available, see the [Anonymous users](#anonymous-users) section. | Available, see the [Anonymous users](#anonymous-users) section.                   |
 | [Password policy](#password-policy)                   | N/A          | Available, see the [Password policy](#password-policy) section. | Available, see the [Password policy](#password-policy) section.                   |
+
+{{< /expandable-table >}}
 
 ### Check Security {#check-security}
 
@@ -73,10 +81,14 @@ In the React client, **strict mode** will make your app more secure when the acc
 
 The app status indicates the security status for the current app security level.
 
+{{< expandable-table >}}
+
 | App status | Description |
 | --- | --- |
 | Complete | All security settings for the current security level have been configured. |
 | Incomplete | Some security settings for the current security level need to be configured. For more information, see the [Module Status](#module-status) section. |
+
+{{< /expandable-table >}}
 
 ## Module Status {#module-status}
 

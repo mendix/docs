@@ -15,6 +15,8 @@ This document takes you through a use case of creating logic using the Teamcente
 
 This feature is designed specifically for generating microflows and domain models to retrieve and display simple BOM structures, be they configured on unconfigured. For other scenarios, consider alternative solutions. Refer to the following table:
 
+{{< expandable-table >}}
+
 | Scenario                                                 | Suggested Solution             |
 | -------------------------------------------------------- | ------------------------------ |
 | Work with large or complex BOM structures                | Use Active Workspace           |
@@ -23,6 +25,8 @@ This feature is designed specifically for generating microflows and domain model
 | Compare BOMs from different systems                      | Use Active Integration Gateway |
 | Author BOMs                                              | Use Active Workspace           |
 | Create BOM configurations                                | Use Active Workspace           |
+
+{{< /expandable-table >}}
 
 ## Step-by-Step Guide {#step-by-step-guide}
 

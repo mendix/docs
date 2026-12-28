@@ -327,6 +327,8 @@ Database-specific data types are converted to a Java type with the JDBC driver. 
 
 [Mendix primitive types](https://apidocs.rnd.mendix.com/10/runtime/com/mendix/systemwideinterfaces/core/meta/IMetaPrimitive.PrimitiveType.html) and supported mappings from Java objects are listed in the following table. Supported conversions are marked with *X*.
 
+{{< expandable-table >}}
+
 | Mendix Type / Java Type | Boolean | DateTime | Integer | AutoNumber / Long | Decimal | HashString / String / Enum | Binary |
 |:---------------------------:|:-------:|:--------:|:-------:|:--------------------:|:-------:|:-----------------------------:|:------:|
 |           Boolean           |    X    |          |         |                      |         |                               |        |
@@ -336,6 +338,8 @@ Database-specific data types are converted to a Java type with the JDBC driver. 
 |           Double            |    X    |          |    X    |          X           |    X    |                               |        |
 |         BigDecimal          |    X    |          |    X    |          X           |    X    |                               |        |
 |           String            |    X    |    X     |    X    |          X           |    X    |               X               |        |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 CLOBs (of Java type `java.sql.clob`) are not supported.

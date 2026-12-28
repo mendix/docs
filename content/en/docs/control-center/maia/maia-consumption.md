@@ -69,3 +69,7 @@ This action is processed in the background and may take some time to complete, e
 #### Export Data {#export-data}
 
 Export consumption data by clicking **Export**. This downloads an Excel file containing each user's monthly usage and limit. 
+
+## Read More
+
+* [Maia Admin Portal API](/apidocs-mxsdk/apidocs/maia-admin-portal-api/)

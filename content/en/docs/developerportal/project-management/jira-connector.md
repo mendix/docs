@@ -36,7 +36,7 @@ As we further develop this feature, we may lift these limitations with future re
 
 ## Prerequisites
 
-* You need to have the [Scrum Master](/developerportal/general/app-roles/#team-roles) role for the app.
+* You need to have the [Scrum Master](/developerportal/access-management/app-roles/#team-roles) role for the app.
 * You need to have an active subscription to Jira Software Cloud.
       {{% alert color="info" %}} Local or on-premises installations are not supported.{{% /alert %}}
 * You need to have a project in Jira with a Scrum board, a Kanban board, or a team-managed board.

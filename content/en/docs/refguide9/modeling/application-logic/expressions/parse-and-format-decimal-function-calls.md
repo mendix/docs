@@ -24,28 +24,40 @@ The functionality of `parseDecimal()` depends on whether it is used in a microfl
 
 The input parameters in microflows are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type             |
 | ------------------------------------------------------------ | ---------------- |
 | Value to parse                                               | String           |
 | Format for the input value based on the Java library `DecimalFormat` (for more information, see [Class DecimalFormat](https://docs.oracle.com/javase/8/docs/api/java/text/DecimalFormat.html)) | String           |
 | Default value **(optional)**                                 | Decimal or empty |
 
+{{< /expandable-table >}}
+
 #### Input Parameters in Nanoflows
 
 The input parameters in nanoflows are described in the table below:
+
+{{< expandable-table >}}
 
 | Value                                                        | Type             |
 | ------------------------------------------------------------ | ---------------- |
 | Value to parse                                               | String           |
 | Default value **(optional)**                                 | Decimal or empty |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type    |
 | ------------------------------------------------------------ | ------- |
 | The output is a decimal value that matches the supplied string value. If the value cannot be parsed (meaning, it does not match the format parameter or contains illegal characters), the default value will be returned. If no default value is provided, an error occurs. | Decimal |
+
+{{< /expandable-table >}}
 
 ### Examples
 
@@ -77,27 +89,39 @@ The functionality of `formatDecimal()` depends on whether it is used in a microf
 
 The input parameters in microflows are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type    |
 | ------------------------------------------------------------ | ------- |
 | Value to convert                                             | Decimal |
 | Format for the result based on the Java library `DecimalFormat` (for details, see [Class DecimalFormat](https://docs.oracle.com/javase/8/docs/api/java/text/DecimalFormat.html)) | String  |
 | Locale in which the results should be formatted **(optional)**. For the more information on supported values, see [forLanguageTag](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#forLanguageTag-java.lang.String-). When omitted, the user configured locale is used. | String  |
 
+{{< /expandable-table >}}
+
 #### Input Parameters in Nanoflows
 
 In nanoflows, this function only takes a single parameter described below:
+
+{{< expandable-table >}}
 
 | Value            | Type    |
 | ---------------- | ------- |
 | Value to convert | Decimal |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | A string representation of the decimal in the format specified by the `format` parameter. | String |
+
+{{< /expandable-table >}}
 
 Note that the exact output may depend on the Java version and user locale, depending on the passed format.
 

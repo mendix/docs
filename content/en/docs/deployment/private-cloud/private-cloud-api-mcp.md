@@ -99,6 +99,8 @@ Once connected, your AI assistant has access to the following capabilities.
 
 ### Apps and Environments
 
+{{< expandable-table >}}
+
 | Action | Example Prompt |
 | --- | --- |
 | Get namespace manifest           | `mx:deployment:read`  or `mx:deployment:write`   |
@@ -120,7 +122,11 @@ Once connected, your AI assistant has access to the following capabilities.
 | Get app manifest                | `mx:deployment:write` and `mx:app:metadata:read` |                              
 | Get job                          | `mx:deployment:read`  and `mx:deployment:write`  |
 
+{{< /expandable-table >}}
+
 ### Deployments and Packages
+
+{{< expandable-table >}}
 
 | Action | Example Prompt |
 | --- | --- |
@@ -131,15 +137,21 @@ Once connected, your AI assistant has access to the following capabilities.
 | Get deployment package list | `mx:privatecloud-build:read` or `mx:privatecloud-build:write` |
 | Get Job                     | `mx:privatecloud-build:read` or `mx:privatecloud-build:write` |
 
+{{< /expandable-table >}}
+
 ## Authentication {#authentication}
 
 Your credentials are passed directly to the Mendix on Kubernetes APIs and are not stored or inspected by the MCP gateway. Each user authenticates using their own credentials.
 
 Two authentication methods are used depending on the API:
 
+{{< expandable-table >}}
+
 | API Version | Headers Required |
 | --- | --- |
 | Deploy API v4, App Permissions | `Authorization: MxToken {GENERATED_PAT}` |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Include all three headers in your connection configuration to ensure all tools work correctly.

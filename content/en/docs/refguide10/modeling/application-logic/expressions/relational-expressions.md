@@ -17,11 +17,15 @@ This expression determines whether the first value is less than the second value
 
 Possible values are described in the table below: 
 
+{{< expandable-table >}}
+
 | Value      | Type                            |
 | ---------- | ------------------------------- |
 | Two values | String                          |
 | Two values | Numeric (Integer/Long, Decimal) |
 | Two values | Date and time                   |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The two values should be in the same category (for example, if one is numeric, the other should be numeric too).
@@ -31,9 +35,13 @@ The two values should be in the same category (for example, if one is numeric, t
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value              | Type    |
 | ------------------ | ------- |
 | `True` or `False`. | Boolean |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -57,11 +65,15 @@ This expression determines whether the first value is greater than the second va
 
 Possible values are described in the table below: 
 
+{{< expandable-table >}}
+
 | Value      | Type                            |
 | ---------- | ------------------------------- |
 | Two values | String                          |
 | Two values | Numeric (Integer/Long, Decimal) |
 | Two values | Date and time                   |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The two values should be in the same category (for example, if one is numeric, the other should be numeric too).
@@ -74,9 +86,13 @@ An error is raised if at least one value is `empty`.
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value              | Type    |
 | ------------------ | ------- |
 | `True` or `False`. | Boolean |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -100,11 +116,15 @@ This expression determines whether the first value is less than or equal to the 
 
 Possible values are described in the table below: 
 
+{{< expandable-table >}}
+
 | Value      | Type                            |
 | ---------- | ------------------------------- |
 | Two values | String                          |
 | Two values | Numeric (Integer/Long, Decimal) |
 | Two values | Date and time                   |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The two values should be in the same category (for example, if one is numeric, the other should be numeric too).
@@ -117,9 +137,13 @@ An error is raised if at least one value is `empty`.
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value              | Type    |
 | ------------------ | ------- |
 | `True` or `False`. | Boolean |
+
+{{< /expandable-table >}}
 
 ### Examples
 
@@ -157,11 +181,15 @@ Determines whether the first value is greater than or equal to the second.
 
 Possible values are described in the table below: 
 
+{{< expandable-table >}}
+
 | Value      | Type                            |
 | ---------- | ------------------------------- |
 | Two values | String                          |
 | Two values | Numeric (Integer/Long, Decimal) |
 | Two values | Date and time                   |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The two values should be in the same category (for example, if one is numeric, the other should be numeric too).
@@ -174,9 +202,13 @@ An error is raised if at least one value is `empty`.
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value              | Type    |
 | ------------------ | ------- |
 | `True` or `False`. | Boolean |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -200,12 +232,16 @@ This expression determines whether the two values are equal.
 
 Possible values are described in the table below: 
 
+{{< expandable-table >}}
+
 | Value      | Type                                                         |
 | ---------- | ------------------------------------------------------------ |
 | Two values | String                                                       |
 | Two values | Numeric (Integer/Long, Decimal)                              |
 | Two values | Date and time                                                |
 | Two values | Domain entity; equality is checked based on the ID of the object |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The two values should be in the same category (for example, if one is numeric, the other should be numeric too).
@@ -218,9 +254,13 @@ A comparison with an empty value evaluates as `true` if and only if the other va
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value              | Type    |
 | ------------------ | ------- |
 | `True` or `False`. | Boolean |
+
+{{< /expandable-table >}}
 
 ### Examples
 
@@ -260,12 +300,16 @@ The values be any of the following types, but the two values should be in the sa
 
 Possible values are described in the table below: 
 
+{{< expandable-table >}}
+
 | Value      | Type                                                      |
 | ---------- | --------------------------------------------------------- |
 | Two values | String                                                    |
 | Two values | Numeric (Integer/Long, Decimal)                           |
 | Two values | Date and time                                             |
 | Two values | Object; equality is checked based on the ID of the object |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The two values should be in the same category (for example, if one is numeric, the other should be numeric too).
@@ -278,9 +322,13 @@ A comparison with an empty value evaluates as `true` if and only if the other va
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value              | Type    |
 | ------------------ | ------- |
 | `True` or `False`. | Boolean |
+
+{{< /expandable-table >}}
 
 ### Example
 

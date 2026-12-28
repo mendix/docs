@@ -30,11 +30,15 @@ To configure the custom settings that are only used when you run your app locall
 2. Click **Edit** to open the **Edit Configuration** dialog box, and select the **Custom** tab.
 3. Add two custom settings to specify the paths to the certificates (ClientCertificates) and matching passwords (ClientCertificatePasswords). Also, add a third setting (ClientCertificateUsages) to specify which service should use which certificate if you use more than one certificate in your app.
 
-    Name | Value | Notes
-    --- | --- | ---
-    ClientCertificates | The paths to the certificate files. | Separate with commas if you have more than one file. Backslashes in the paths should not be doubled.
-    ClientCertificatePasswords | The password for each certificate file.  | In the same order as the **ClientCertificates**.
-    ClientCertificateUsages **(Optional)** | The description of which files to use for which service, in the format `"ModuleName.WebserviceName": "path"` (for web services) or `"www.server-to-contact.com": "path"` (for REST services). | If you have more than one service to configure, you can separate them with commas. Enclose the whole setting value in braces (`{ }`). Backslashes in the paths must be doubled. In addition, the paths you specify here should all appear in **ClientCertificates**.
+    {{< expandable-table >}}
+
+    | Name | Value | Notes |
+    | --- | --- | --- |
+    | ClientCertificates | The paths to the certificate files. | Separate with commas if you have more than one file. Backslashes in the paths should not be doubled. |
+    | ClientCertificatePasswords | The password for each certificate file. | In the same order as the **ClientCertificates**. |
+    | ClientCertificateUsages **(Optional)** | The description of which files to use for which service, in the format `"ModuleName.WebserviceName": "path"` (for web services) or `"www.server-to-contact.com": "path"` (for REST services). | If you have more than one service to configure, you can separate them with commas. Enclose the whole setting value in braces (`{ }`). Backslashes in the paths must be doubled. In addition, the paths you specify here should all appear in **ClientCertificates**. |
+
+    {{< /expandable-table >}}
 
 This is an example:
 

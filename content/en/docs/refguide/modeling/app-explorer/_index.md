@@ -33,6 +33,7 @@ In the **App Explorer**, you can do the following:
 * **Collapse all documents** – click the right arrow in the upper-left corner of the **App Explorer** to collapse all documents
 * **Expand or collapse an individual folder** – click the plus/minus icon or double-click the folder you want to expand or collapse 
 * **Perform actions specific to the selected folder** – right-click the selected folder to see what functions you can perform. The list of functions depends on the folder. For example, when right-clicking the **System** module, you can only find usages of this module, while when right-clicking **MyFirstModule** you can add a page, add a microflow, rename the module, export the module package, copy/paste documents, and much more.
+* **Show or hide private documents** – right-click a module and select **Show private documents** or **Hide private documents**. For more information, see the [Showing and Hiding Private Documents](/refguide/import-visibility/#show-private-documents) section in *Import Visibility*.
 
 ## Read More
 

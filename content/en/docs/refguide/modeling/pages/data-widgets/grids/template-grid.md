@@ -89,11 +89,15 @@ Default: *True*
 
 With this property, you can change the way the paging bar is shown.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Yes (with total count) | The paging bar is shown, including the **Go to last page** button and the total count of objects. |
 | Yes (without total count) | The paging bar is shown (except for the **Go to last page** button). Also, the total count of objects is not shown, as page numbers are shown instead. |
 | No | The paging buttons are not shown. |
+
+{{< /expandable-table >}}
 
 Default: *Yes (with total count)*
 
@@ -121,6 +125,8 @@ The style template property allows you to choose from three different styling of
 
 The selection mode determines whether and how the user can select items in the grid.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | No selection | The user cannot select items. |
@@ -128,6 +134,8 @@ The selection mode determines whether and how the user can select items in the g
 | Single selection and maintain | The user can select one item at a time by clicking on it. Users cannot deselect an item. By default the first item will be selected and removing a selected item will autoselect a subsequent item. |
 | Multi-selection | The user can select multiple items by clicking the first one and holding the 'Ctrl' key while clicking on other items. Simply clicking an item will deselect all items and make the clicked item the selection. |
 | Simple multi-selection | The user can select multiple items by simply clicking on them. |
+
+{{< /expandable-table >}}
 
 #### Select First {#select-first}
 
@@ -139,10 +147,14 @@ Default: *False*
 
 The default button can be triggered by single- or double-clicking a row.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Single click | A single click triggers the default button. This cannot be used in combination with allowing the user to select rows. |
 | Double click *(default)* | A double-click triggers the default button. |
+
+{{< /expandable-table >}}
 
 #### Refresh Time (in Seconds) {#refresh-time}
 

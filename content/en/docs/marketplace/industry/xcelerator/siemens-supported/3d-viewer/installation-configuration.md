@@ -54,6 +54,8 @@ The **ModelDocument** entity is a conceptual entity that incorporates all the in
 
 {{< figure src="/attachments/partners/siemens/3d-viewer/modeldocument.jpg" alt="modeldocument" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Attribute | Description |
 | --- | --- |
 | **ModelId** | A unique string to identify the model. |
@@ -66,15 +68,21 @@ The **ModelDocument** entity is a conceptual entity that incorporates all the in
 | **Status** | Used specifically for models uploaded and stored in Mendix file storage. The **Status** has three values: **Complete** (indicates the uploading of a model to Mendix file storage is complete), **InProgress** (indicates the uploading is in progress), and **Error** (indicates the uploading failed). |
 | **ErrorReason**  | The reason for the model upload error.|
 
+{{< /expandable-table >}}
+
 The **Pagination** entity serves as an input parameter of the **GetModelListFromMendix** nanoflow. This allows you to paginate the model list returned by the nanoflow. If the values of the **Pagination** attributes are not specifically set, **GetModelListFromMendix** will return a full list of the models.
 
 {{< figure src="/attachments/partners/siemens/3d-viewer/pagination.jpg" alt="pagination" class="no-border" >}}
+
+{{< expandable-table >}}
 
 | Attribute | Intended Use |
 | --- | --- |
 | Count | Indicates which page number to fetch. |
 | PageSize | The item size of one page. |
 | OffSet | The offset from the first item of the page. |
+
+{{< /expandable-table >}}
 
 The **Markup** entity is a **System.Image** type of entity and denotes a markup image.
 
@@ -254,6 +262,8 @@ For details on how this widget behaves in an application, refer to the [Setting 
 
 The **Toolbar** widgets do not require additional configuration. Simply place them within a [Container3D](#container3d) widget with the accompanying [Viewer](#viewer) widget.
 
+{{< expandable-table >}}
+
 | Widget | Description |
 | --- | --- |
 | Tool Bar Item Camera Mode | Provides the ability to control the appearance of surface objects displayed in the view. The option determines whether surface objects are represented on the display by facet geometry or edge geometry. |
@@ -263,6 +273,8 @@ The **Toolbar** widgets do not require additional configuration. Simply place th
 | Tool Bar Item Render Mode | Enables toggling between different model render modes. |
 | Tool Bar Item Selection Mode | Provides the ability to select a model part, edge, face, and body. |
 | Tool Bar Item Snapshot | Provides the ability to take a snapshot of the current Viewer and save the snapshot to a local machine. |
+
+{{< /expandable-table >}}
 
 ### Configuring the License Token {#configure-license-token}
 

@@ -21,10 +21,14 @@ Use the following command pattern for `mx diff`:
 
 These are the `OPTIONS`:
 
+{{< expandable-table >}}
+
 | Option | Shortcut | Result |
 | --- | --- | --- |
 | `--help` | | Shows help for the `mx diff` command and exits. |
 | `--loose-version-check` | `-l` | Makes the version check loose. This auto-converts files if possible before comparing them. |
+
+{{< /expandable-table >}}
 
 `BASE` is the first *.mpr* file, used as the base for comparison.
 
@@ -46,12 +50,16 @@ This is an example:
 
 This table shows the return codes and their description:
 
+{{< expandable-table >}}
+
 | Return Code | Meaning |
 | --- | --- |
 | `0` | OK. |
 | `2` | Conflicts were found during the diff. |
 | `4` | The version of either *.mpr* file is not supported. |
 | `129` | An error happened during the diff. |
+
+{{< /expandable-table >}}
 
 ## mx merge Command {#merge}
 
@@ -67,9 +75,13 @@ Use the following command pattern for `mx merge`:
 
 These are the `OPTIONS`:
 
+{{< expandable-table >}}
+
 | Option | Result |
 | --- | --- |
 | `--help` | Shows help for the `mx merge` command and exits. |
+
+{{< /expandable-table >}}
 
 `BASE` is the common base version of the app. If the app is version-controlled, this is the last common revision of the app (the revision present in the history of both branches).
 
@@ -122,12 +134,16 @@ Here is an example:
 
 This table shows the return codes and their description:
 
+{{< expandable-table >}}
+
 | Return Code | Description |
 | --- | --- |
 | `0` | The merge is successful with no conflicts. *MINE.mpr* contains the merge result. |
 | `2` | Conflicts are detected. Open *MINE.mpr* in Studio Pro to resolve them. |
 | `4` | The version is not supported. |
 | `129` | An error occurred during the merge. Error details are printed in the command line output. |
+
+{{< /expandable-table >}}
 
 ## mx merge as Git Merge Driver {#merge-git-driver}
 

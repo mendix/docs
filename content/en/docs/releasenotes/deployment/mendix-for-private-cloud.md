@@ -12,6 +12,12 @@ For information on the current status of deployment to Mendix on Kubernetes and 
 
 ## 2026
 
+### December 17, 2026
+
+#### Portal Improvements
+
+* We have updated the UI of the Mendix on Kubernetes portal to use the Siemens design.
+
 ### November 3, 2026
 
 #### Mendix Operator 2.29.0 {#2.29.0}

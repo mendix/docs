@@ -111,9 +111,13 @@ If your product is not licensed as an open-source component, and you would like 
 
   Below is a declaration template that you can use for terms and conditions.
 
+{{< expandable-table >}}
+
 | Software Name and Version | Software URL | What does the Software do? Why is it needed? | License |
 | ------------------------- | ------------ | -------------------------------------------- | ------- |
 | Pro Secure Net 5.0 | https://example.com/prosecurenet/9f86d081884c7d659a2feaa0c55ad915 | A network security software that protects systems from unauthorized access and cyber threats. The software is needed to ensure the safety and integrity of network data. | MIT |
+
+{{< /expandable-table >}}
 
 * Export control
 * Data Privacy, including a data processing agreement, as necessary 

@@ -241,6 +241,8 @@ If you have a Mendix application running on SAP BTP with PostgreSQL as the datab
 9. Navigate to the new application and go to **User-Provided Variables**.
 10. Set the following runtime properties by clicking **Add Variable**. Use the values from the PostgreSQL instance values that you noted above.
 
+    {{< expandable-table >}}
+
     | Key                                | Value               |
     | ---------------------------------- | ------------------- |
     | `MXRUNTIME_SourceDatabaseType`     | `POSTGRESQL`        |
@@ -248,6 +250,8 @@ If you have a Mendix application running on SAP BTP with PostgreSQL as the datab
     | `MXRUNTIME_SourceDatabaseName`     | `{dbname}`          |
     | `MXRUNTIME_SourceDatabaseUserName` | `{username}`        |
     | `MXRUNTIME_SourceDatabasePassword` | `{password}`        |
+
+    {{< /expandable-table >}}
 
 11. Start the application either from the Mendix Portal or from the SAP BTP Cockpit. 
 12. Once the application is started, verify the data in the application.

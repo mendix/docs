@@ -178,6 +178,8 @@ The browse action allows you to traverse from one node to others.  The request o
 * `IncludeSubTypes` – This indicates whether subtypes of the `ReferenceType` are included.
 * `NodeClassMask` – This specifies which `NodeClasses` will be returned. If no value is provided, no filter will be applied. This is an integer attribute. The interpretation is a set of bits as described in the table below. You need to sum up the values to create the mask. For example: browsing only `object`, `variable`, and `view` is represented in binary by `[1,1,0,0,0,0,0,1]`, which has to be set up as 1 + 2 + 128 = 131 for the integer value. 
   
+  {{< expandable-table >}}
+
   | Bit  | Node class    | Value |
   | ---- | ------------- | ----- |
   | 0    | Object        | 1     |
@@ -189,7 +191,11 @@ The browse action allows you to traverse from one node to others.  The request o
   | 6    | DataType      | 64    |
   | 7    | View          | 128   |
 
+  {{< /expandable-table >}}
+
 * `ResultMask` – This specifies the fields in the reference description structure that will be returned. This is an integer attribute. The interpretation is a set of bits as described in the table below. You need to sum up the values to create the mask. For example: requesting only the field `DisplayName` is represented in binary by `[0,0,0,0,1,0]`, which has to be set up as 16 for the integer value.
+
+  {{< expandable-table >}}
 
   | Bit  | Node class     | Value |
   | ---- | -------------- | ----- |
@@ -199,6 +205,8 @@ The browse action allows you to traverse from one node to others.  The request o
   | 3    | BrowseName     | 8     |
   | 4    | DisplayName    | 16    |
   | 5    | TypeDefinition | 32    |
+
+  {{< /expandable-table >}}
 
     The response of the `Browse` action returns a browse response object. There is a `StatusCode` associated to the response, which represents the status of the call. The response can contain one or more `BrowseNode` objects. These are the references from the response. `BrowseNode` contains the following fields:
 
@@ -231,6 +239,8 @@ To read the `VALUE` attribute on a `VariableNode`, set the `NodeId` on your `Rea
 
 The corresponding `DataValue` attributes depends on the type of the datatype, as shown in the table below:
 
+{{< expandable-table >}}
+
 | Data type                                | Example read response                                        | Example write request                  | Conversion                             |
 | ---------------------------------------- | ------------------------------------------------------------ | -------------------------------------- | -------------------------------------- |
 | Boolean                                  | {"value":true}                                               | "true"                                 |                                        |
@@ -247,6 +257,8 @@ The corresponding `DataValue` attributes depends on the type of the datatype, as
 | StatusCode                               | {"value" : {"value" : 0}}                                    | "0"                                    | Use the _Value attribute on StatusCode |
 | QualifiedName                            | {"value" : {"namespaceIndex" : {"value" : 1}, "name" : "string"}} | not supported                          |                                        |
 | LocalizedText                            | {"value" : {"locale" : "en", "text": "hello"}}               | "hello"                                | Currently always writes in "en" locale |
+
+{{< /expandable-table >}}
 
 #### Write Action {#write-action}
 

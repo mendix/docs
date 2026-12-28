@@ -77,6 +77,10 @@ The SCIM module has the following limitations:
 * Multiple clients can be configured only at runtime via the admin screen.
 * The SCIM module does not support full management of workflow groups using SCIM. However, starting from version 4.1.0, you can use attributes (`roles` or any other attributes) on the SCIM user to associate users with [workflow groups](#workflow-group-assignment). In Mendix 11.16 and above, when **Group definition** is set to **Runtime**, you can create [workflow groups](/refguide/workflow-groups/) in your app using custom provisioning logic. This mechanism creates workflow groups automatically when a provisioned user needs one. The SCIM module currently does not support updating or deleting existing groups.
 
+The following known issue applies to Microsoft Entra ID:
+
+* When you clear a user's manager in Entra ID, Entra ID sends a `remove` operation for the manager attribute. If Entra ID sends this operation in the same `PATCH` request as `active = false`, the request fails, and the user is not deactivated in your app. Entra ID retries the request on every provisioning cycle and can eventually quarantine the provisioning job. If you want the SCIM module to support this scenario, contact Mendix.
+
 ### SCIM Protocol Adherence
 
 This section provides clarity on the extent to which the SCIM module supports the SCIM protocol. It is targeted at readers who are familiar with the SCIM protocol.
@@ -85,23 +89,21 @@ This section provides clarity on the extent to which the SCIM module supports th
 
 * The SCIM module is a server-side implementation of the SCIM protocol; external systems act as SCIM clients when interacting with your app.
 
-* The supported features align with the requirements for integration with Entra ID.
+* The supported features align with the requirements for integration with Entra ID. However, using Microsoft’s SCIM validator reveals limitations on schema and protocol. Regarding SCIM schema, the restricted set of supported attributes and a few limitations in the `PATCH` method are listed below in this section.
 
 * SCIM module supports users via the `/users` endpoint. Known resources can be retrieved using a GET.
 
 * It is possible to have multiple SCIM clients for a single Mendix application. The tenancy model enables each client to create and access a private subset of users. For more information, see the [Multi-Tenancy](https://datatracker.ietf.org/doc/html/rfc7644#section-6) section.
 
-Currently, the SCIM module does not support the following features of the SCIM schema:
+The SCIM module does not support the following features of the SCIM schema:
 
 * Sync password
+
+* Unknown users can be queried by their full user name using the filter `filter=userName eq "john"`.
 
 * User attributes other than a basic user profile. Mendix currently supports a limited set of user attributes from the SCIM user schema, including UserName, Email, FamilyName, GivenName, and Active status
 
 * Multi-valued attributes
-
-* Multi-tenancy
-
-* Unknown users can be queried by their full user name using the filter `filter=userName eq "john"`.
 
 The SCIM module does not support the following features of the SCIM protocol:
 
@@ -118,6 +120,16 @@ The SCIM module does not support the following features of the SCIM protocol:
 * The SCIM module does not support returning multiple users in a single response
 
 * Pagination is not supported.
+
+* `PATCH` on the user endpoint has the following limitations:
+
+    * Only path-based `add` and `replace` operations are supported. Operations without a `path` (object-level updates, for example, `{ "op": "Replace", "value": { "displayName": "..." } }`) are not supported.
+    * The remove operation is not supported.
+    * Multiple operations on the same attribute within a single request are not possible.
+
+    {{% alert color="info" %}}
+If a `PATCH` request contains an unsupported operation, the module returns `HTTP 500`, and none of the operations in that request are applied, including supported ones.
+{{% /alert %}}
 
 ### Prerequisites
 
@@ -146,18 +158,22 @@ If you are using Mendix version 10.21.1, use User Commons module version 2.1.0 o
 This section provides an overview of updates for the SCIM and UserCommons modules across different versions. It includes several key updates to ensure a smooth transition while migrating to higher module versions.
 
 {{% alert color="warning" %}}
-The SCIM module does not support UserCommons V3.0.0. If you use the SCIM module, do not upgrade UserCommons to V3.0.0, as it requires changes to the dependent SCIM module that are not yet available. 
+The SCIM module does not support UserCommons V3.0.0. If you use the SCIM module, do not upgrade UserCommons to V3.0.0, as it requires changes to the dependent SCIM module that are not yet available.
 {{% /alert %}}
 
 {{% alert color="info" %}}
 When upgrading to version 4.0.0 of the SCIM module, ensure you are also using version 2.0.0 of the UserCommons module.
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Mendix Version | SCIM Module Version | UserCommons Version | SCIM Information |
 | --- | --- | --- | --- |
 | 10.24 LTS and above | 4.1.0 | 2.2.1 | Adds support for single-value attributes, multi-value/extension attributes, and role assignment via SCIM provisioning. |
 | 10.24 LTS and above | 4.0.1 | 2.2.0 | Compatible with 11.6 MTS. SCIM module is ready for the React client. |
 | 9.24 LTS and above | 3.0.0 | 1.0.2 | – |
+
+{{< /expandable-table >}}
 
 ## Configuration
 
@@ -171,9 +187,13 @@ Configure the **Administrator** module role to create/delete and read/write the 
 
 The following is a typical example of how you may want to include the SCIM module’s **Module Roles** to the **User roles** of your app.
 
+{{< expandable-table >}}
+
 | **User Role** | **SCIM Module Role** |
 | --- | --- |
 | Administrator | SCIM.Administrator |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/appstore/platform-supported-content/modules/scim/user_roles.png" class="no-border" >}}
 
@@ -210,6 +230,8 @@ If you wish to deviate from this default attribute mapping, you can create your 
 
 For reference, the table below gives an overview of attribute mapping when using the defaults in both Entra ID and the default microflow in the SCIM module. This information may be helpful to see where a custom user provisioning flow differs from the defaults.
 
+{{< expandable-table >}}
+
 | **SCIM payload** (IdP Attribute) | **Configured Entity Attribute** | **Typical value with Okta** (IdP Attribute) | **Typical value with EntraID** (IdP Attribute) |
 | --- | --- | --- | --- |
 | externalID | Name | 00ctc4pufr85d7 | ObjectID (configured, non-default) For example, `550e8400-e29b-41d4-a716-446655440000` |
@@ -230,6 +252,8 @@ For reference, the table below gives an overview of attribute mapping when using
 | userType | UserType | External | External |
 | locale | Locale | en-US | en-US |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 The SCIM module only supports the IdP attributes (claims) listed in the table above by default. Starting from version 4.1.0, you can handle additional attributes using single-value mapping or custom provisioning for multi-value/extension attributes. For more information, see [Advanced Attribute Mapping](#advanced-attribute-mapping) below.
 {{% /alert %}}
@@ -246,12 +270,16 @@ You can configure the `objectId` in SCIM using the steps below:
 
 The table below compares the primary user-identifying attribute used by SCIM (i.e., the External ID) with the identifying claims used by SSO modules.
 
+{{< expandable-table >}}
+
 | **IdP** | **SSO Module** | **Remark** |
 | --- | --- | --- |
 | Okta | OIDC SSO | SCIM.externalID and OIDC.sub contain the same value. |
 | EntraID | OIDC SSO | SCIM.externalID and OIDC.oid contain the same value. |
 | Okta | SAML | SCIM.externalID and SAML.Use Name ID contain the same value. <br> Note: Configure Application username to Custom with user.getInternalProperty("id"). |
 | EntraID | SAML | SCIM.externalID and SAML.Use Name ID contain the same value. <br> Note: Map Unique User Identifier as user.objectid in SSO Configuration. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 To ensure the SCIM module functions correctly, configure your Identity Provider (IdP) to:
@@ -406,6 +434,8 @@ In this configuration, you have several options to customize the Identity Provid
 
 The table below lists all supported constants. Mandatory constants must be set at deploy-time, while optional constants can typically be set at design time but, if necessary, can be overridden at deploy-time.
 
+{{< expandable-table >}}
+
 | Constants | Description | Mandatory/Optional | Default Value |
 | --- | --- | --- | --- |
 | `Default_APIKey_Value` | **API Key** (token) for the authentication | Mandatory | No default value |
@@ -425,6 +455,8 @@ The table below lists all supported constants. Mandatory constants must be set a
 | `DisableMxAdmin` | deactivates Mx admin | Optional | `True` |
 | `RefreshCustomModule` | synchronizes the specified module | Optional | |
 | `Default_NamedUserIdentifier` | a user identifier added to the IdP configuration so the Mendix platform can identify multi-app users | Optional | Email |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 You may have a requirement that users log in to your application only via SSO. However, when you deploy your app on the Mendix Cloud, the platform may still create an MxAdmin user with a local password. From version 2.1.0 of the UserCommons module, if the flag for the `DisableMxAdmin` constant is set to `True`, the MxAdmin user will be deactivated via the startup microflow `ASU_UserCommons_StartUp`.

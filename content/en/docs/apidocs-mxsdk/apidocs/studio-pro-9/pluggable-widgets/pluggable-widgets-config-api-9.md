@@ -203,11 +203,15 @@ An object grid for object properties can be customized. To do this, the property
 
 If you wished to use data point structure detailed above to visualize geographic coordinates, you might want to add the suffixes `° N` and `° W` to the numeric **x** and **y** values so the grid will look like this (values below are purely hypothetical):
 
+{{< expandable-table >}}
+
 | N Coordinate | W Coordinate |
 | ------------ | ------------ |
 | 51.9066° N   | 4.4883° W    |
 | 42.3504° N   | -71.0468° W  |
 | 51.5126° N   | -0.1062° W   |
+
+{{< /expandable-table >}}
 
 The following code example shows an object property configuration which uses object headers and captions for each object to achieve the table shown above:
 

@@ -41,10 +41,14 @@ Menu bar properties consist of the following sections:
 
 The items that are shown in the menu widget are determined by the **Menu source**. Possible menu sources are described in the table below:
 
+{{< expandable-table >}}
+
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
 | Project navigation  *(default)* | The menu items are taken from one of profiles defined in the [Navigation](/refguide9/navigation/#profiles). |
 | Menu document      | The menu items are taken from a [menu](/refguide9/menu/) document.       |
+
+{{< /expandable-table >}}
 
 #### Profile 
 

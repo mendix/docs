@@ -70,4 +70,4 @@ For example, consider this scenario: today is Tuesday, your maintenance window i
 
 ## Read More
 
-* [App Roles](/developerportal/general/app-roles/)
+* [App Roles](/developerportal/access-management/app-roles/)

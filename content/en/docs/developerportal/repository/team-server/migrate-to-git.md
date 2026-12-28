@@ -24,7 +24,7 @@ Mendix recommends to combine a migration to Git with an upgrade to Studio Pro ve
 
 {{% alert type="info" %}}
 
-Only a user with the Scrum Master role can migrate an app. For more information, see [App Roles](/developerportal/general/app-roles/). 
+Only a user with the Scrum Master role can migrate an app. For more information, see [App Roles](/developerportal/access-management/app-roles/). 
 
 {{% /alert %}}
 

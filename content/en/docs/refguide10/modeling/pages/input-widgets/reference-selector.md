@@ -59,10 +59,14 @@ Styling:
 
 The reference selector allows the end-user to select objects by using either a drop-down menu or a pop-up page. If you choose to use a page, the drop-down functionality will be replaced with a button to the right of the widget that will open a page selection pop-up window.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | **Drop-down** *(default)* | Select the reference using a drop-down menu. |
 | **Page** | Select the reference using a pop-up page. |
+
+{{< /expandable-table >}}
 
 * The advantage of selecting using a [Drop-down](#drop-down) is that it is very efficient – the end-user can make a selection with fewer keystrokes, as all the information is on the same page
 * The advantage of selecting using a [Page](#page) is that the end-user can search the objects, and more information about each object can be displayed – if there are a lot of objects to select from (for example, more than 20), it is recommended that selecting is done using a page

@@ -27,7 +27,13 @@ $CurrentPrice/Price - (($CurrentPrice/Price **div** 100) * $OrderLine/Discount)
 
 Arithmetic functions (subtraction, dividing, and multiplying) are being combined here.
 
+{{% alert color="warning" %}}
+If an object is empty, you will need to take that into consideration. See [Object Is Empty](#empty), below, for more information.
+{{% /alert %}}
+
 ### Examples
+
+#### Object Contains Data
 
 For example, you have an object called **package** with two attributes: `weight` (decimal) and `shippingCosts` (decimal). If the weight of a package is less than one kilogram, there are no shipping costs. Otherwise, the shipping costs are €5.00. The expression for changing the `shippingCosts` attribute is:
 
@@ -35,25 +41,45 @@ For example, you have an object called **package** with two attributes: `weight`
 if $package/weight < 1.00 then 0.00 else 5.00
 ```
 
-{{% alert color="warning" %}}
-When an object is empty, accessing an attribute is considered invalid. If part of an expression is invalid, it will cause an exception and the result will return `false`. The object's attribute cannot be accessed and the expression cannot be evaluated. This can be crucial when evaluating multiple statements within an expression. See the examples below for more information.
+#### Object Is Empty {#empty}
+
+When an object is empty, reading one of its attributes returns `empty`. You can use the `empty` keyword with `=` and `!=` to identify an empty attribute.
+
+Most other uses of an empty value cause an error when they are evaluated. This includes comparing it with `<` or `>` or using it in an arithmetic expression. This can be crucial when evaluating multiple statements within an expression. See the examples below for more information.
+
+{{% alert color="info" %}}
+Microflows and nanoflows behave differently in some cases. In a microflow, evaluating an empty value as an operand of `and` or `or`, or as the condition of an `if`, also causes an error. In a nanoflow, it is treated as `false`.
 {{% /alert %}}
 
-Evaluating the expression:
+For example, if `emptyObject` is empty, the following expression results in `true`:
 
 ```java
-$emptyObject/attribute != $validObject/attribute or $emptyObject = empty
+$emptyObject/attribute = empty
 ```
 
-will always return `false`, as long as `emptyObject` is empty. The second part of the statement never gets evaluated.
-
-To have both checks evaluated, the order of statements needs to be reversed:
+You can also check whether the object itself is empty. The following expression also results in `true`:
 
 ```java
-$emptyObject = empty or $emptyObject/attribute != $validObject/attribute
+$emptyObject = empty
 ```
 
-This way the first statement gets evaluated.
+If `attribute` is a numeric attribute, evaluating the expression:
+
+```java
+$emptyObject/attribute > $validObject/attribute or $emptyObject = empty
+```
+
+fails with an error as long as `emptyObject` is empty, because an empty value cannot be compared with `>`. The second part of the statement never gets evaluated.
+
+To avoid the error, the order of statements needs to be reversed:
+
+```java
+$emptyObject = empty or $emptyObject/attribute > $validObject/attribute
+```
+
+This way the first statement gets evaluated, and the second statement is only evaluated when `emptyObject` is not empty.
+
+Adding brackets, such as `$emptyObject/attribute > $validObject/attribute or ($emptyObject = empty)`, does not avoid the error, because the left side of `and` and `or` is always evaluated first.
 
 ### Regular Expressions
 

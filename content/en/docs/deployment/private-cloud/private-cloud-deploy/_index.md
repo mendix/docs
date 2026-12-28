@@ -139,6 +139,8 @@ All environments are defined as production environments, which means that [secur
 
     Legacy plans are still visible with a **Legacy** prefix.
 
+    {{< expandable-table >}}
+
     | **Name** | **CPU cores**: Limit | **Memory (GB)**: Limit | **Ephemeral Storage (GB)**: Limit | **CPU cores**: Request | **Memory (GB)**: Request | **Ephemeral Storage (GB)**: Request |
     | --- | --- | --- | --- | --- | --- | --- |
     | XS | 0.25 | 1 | 1 | 0.25 | 1 | 1 |
@@ -151,6 +153,8 @@ All environments are defined as production environments, which means that [secur
     | Legacy Medium | 2 | 2 | 1 | 1 | 1 | 1 |
     | Legacy Large | 4 | 4 | 1 | 2 | 2 | 1 |
     | Custom | own choice | own choice | own choice | own choice | own choice | own choice |
+
+    {{< /expandable-table >}}
 
     Alternatively, you can choose **Custom**, and enter your own requirements for **CPU** and **Memory**. Ensure that these values are the same or greater than the values for a *Legacy Small* environment, otherwise you may run into problems running your app. Existing environments will continue to utilize their legacy resources.
 

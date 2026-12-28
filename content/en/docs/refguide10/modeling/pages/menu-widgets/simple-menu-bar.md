@@ -41,10 +41,14 @@ Menu bar properties consist of the following sections:
 
 The items that are shown in the menu widget are determined by the **Menu source**. Possible menu sources are described in the table below:
 
+{{< expandable-table >}}
+
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
 | Project navigation  *(default)* | The menu items are taken from one of the profiles defined in the [Navigation](/refguide10/navigation/). |
 | Menu document      | The menu items are taken from a [menu](/refguide10/menu/) document.       |
+
+{{< /expandable-table >}}
 
 #### Profile 
 
@@ -60,10 +64,14 @@ Only available when the [Menu source](#menu-source) is set to **Menu document**.
 
 This property determines how the simple menu bar is laid out.
 
+{{< expandable-table >}}
+
 | Orientation | Description |
 | --- | --- |
 | Horizontal  *(default)* | The menu items are next to each other and the images are above the captions. |
 | Vertical | The menu items are underneath each other and the images are next to the captions. |
+
+{{< /expandable-table >}}
 
 ## Read More
 

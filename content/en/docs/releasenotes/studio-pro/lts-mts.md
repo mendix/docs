@@ -36,6 +36,8 @@ There are three types of minor release which have different periods of support. 
 
 The current and planned LTS, MTS, and major versions are shown in the table below.
 
+{{< expandable-table >}}
+
 | Release | Date |
 | --- | --- |
 | 9.24 LTS | March 2023 |
@@ -45,6 +47,8 @@ The current and planned LTS, MTS, and major versions are shown in the table belo
 | 11.18 LTS | December 2026 |
 | 11.24 LTS | June 2027 |
 | 12.0 *New major version, not MTS or LTS* | June 2027 |
+
+{{< /expandable-table >}}
 
 These three types of support are described below.
 

@@ -21,6 +21,8 @@ The batch conversion feature was introduced in Mendix version 11.4.0.
 
 The batch conversion feature supports the following widget conversions:
 
+{{< expandable-table >}}
+
 | Original Widget                                                         | Converts To                                   |
 |-------------------------------------------------------------------------|-----------------------------------------------|
 | [Dynamic Image](/refguide/image-viewer/)                                | [Image](/appstore/widgets/image/)             |
@@ -30,6 +32,8 @@ The batch conversion feature supports the following widget conversions:
 | [Input Reference Set Selector](/refguide/input-reference-set-selector/) | [Combo Box](/appstore/widgets/combobox/)      |
 | [Drop-down](/refguide/drop-down/)                                       | [Combo Box](/appstore/widgets/combobox/)      |
 | [Data Grid](/refguide/data-grid/)                                       | [Data Grid 2](/appstore/modules/data-grid-2/) |
+
+{{< /expandable-table >}}
 
 ## Using Batch Conversion
 

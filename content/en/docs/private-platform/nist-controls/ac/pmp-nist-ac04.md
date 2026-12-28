@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the AC-04 control.
 
+{{< expandable-table >}}
+
 | Control ID | AC-04 |
 | --- | --- |
 | Control category | AC - Information Flow Enforcement |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 
@@ -230,10 +234,14 @@ The App Implementer is responsible for defining which services are published and
 
 Blob storage isolation is enforced through cloud IAM. The Infra. Operator is responsible for configuring per-environment IAM roles or managed identities with prefix- or container-scoped access policies.
 
+{{< expandable-table >}}
+
 | Storage Backend | Isolation Mechanism |
 | --- | --- |
 | S3 (IRSA) | Per-environment IAM role, tag-scoped bucket prefix |
 | Azure Blob | Separate container, managed identity auth |
+
+{{< /expandable-table >}}
 
 For more information, see the following topics:
 

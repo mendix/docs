@@ -70,6 +70,8 @@ A nanoflow is composed of elements. The following categories are used:
 
 Events represent the start and endpoints of a nanoflow and special operations in a loop.
 
+{{< expandable-table >}}
+
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/start-event.png" alt="start event" link="/refguide9/start-event/" class="no-border" >}} | [Start event](/refguide9/start-event/) | The starting point of the nanoflow. A nanoflow can only have one start event. |
@@ -77,23 +79,33 @@ Events represent the start and endpoints of a nanoflow and special operations in
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/continue-event.png" alt="continue event" link="/refguide9/continue-event/" class="no-border" >}} | [Continue event](/refguide9/continue-event/) | Used to stop the current iteration of a loop and continue with the next iteration. Continue events can only be used inside a [loop](/refguide9/loop/). |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/break-event.png" alt="break event" link="/refguide9/break-event/" class="no-border" >}} | [Break Event](/refguide9/break-event/) | Used to stop iterating over the list of objects and to continue with the rest of the flow after the loop. Break events can only be used inside a [loop](/refguide9/loop/). |
 
+{{< /expandable-table >}}
+
 ### Flows {#flows}
 
 Flows form the connection between elements.
+
+{{< expandable-table >}}
 
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/sequence-flow.png" link="/refguide9/sequence-flow/" class="no-border" >}} | [Sequence flow](/refguide9/sequence-flow/) | An arrow that links events, activities, decisions, and merges with each other. Together they define the order of execution within a nanoflow. |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/annotation-flow.png" link="/refguide9/annotation/#annotation-flow" class="no-border" >}} | [Annotation flow](/refguide9/annotation/#annotation-flow) | A connection that can be used to connect an annotation to another element. |
 
+{{< /expandable-table >}}
+
 ### Decisions {#decisions}
 
 Decisions deal with making choices and merging different paths.
+
+{{< expandable-table >}}
 
 | Graphic | Name | Description |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/decision.png" alt="decision" link="/refguide9/decision/" class="no-border" >}} | [Decision](/refguide9/decision/) | Makes a decision based on a condition and follows one and only one of the outgoing flows. **Note**: there is no parallel execution in nanoflows. |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/microflows-and-nanoflows/microflows/merge.png" alt="merge" link="/refguide9/merge/" class="no-border" >}} | [Merge](/refguide9/merge/) | Can be used to combine multiple sequence flows into one. If a choice is made in a nanoflow and afterwards some common work needs to be done, you can combine the two (or more) paths using a merge. |
+
+{{< /expandable-table >}}
 
 ### Activities{#activities}
 
@@ -135,6 +147,8 @@ In the example below, the parameter **AccountPasswordData** is highlighted becau
 
 The nanoflow editor offers keyboard support for navigating and manipulating the nanoflows. The following table shows the keys that can be used.
 
+{{< expandable-table >}}
+
 | Key(s) | Effect |
 | --- | --- |
 | Arrow keys | Selects the nearby element (activity, event, loop, or parameter) in the direction of the arrow. |
@@ -147,6 +161,8 @@ The nanoflow editor offers keyboard support for navigating and manipulating the 
 | <kbd>Home</kbd> | Selects the start event. |
 | <kbd>End</kbd> | Cycles through the end events. |
 | Context-menu key or <kbd>Shift</kbd> + <kbd>F10</kbd> | Opens the context menu for the currently selected element. |
+
+{{< /expandable-table >}}
 
 ## Security {#security}
 

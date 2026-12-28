@@ -8,7 +8,7 @@ weight: 40
 ## Introduction
 
 {{% alert color="info" %}}
-Mendix inside Teamcenter is generally available (GA) in Mendix version 11.18.0 and above.
+Mendix inside Teamcenter is generally available (GA) in Mendix version 11.18.0 and above with Teamcenter 2612 and above.
 
 See the [prerequisites](#prerequisites) for other version requirements.
 {{% /alert %}}
@@ -23,16 +23,16 @@ The following versions are required:
 
 {{< expandable-table >}}
 
-| | Mendix Inside Teamcenter Release | Mendix | Teamcenter | Teamcenter Connector |
-| --- | --- | --- | --- | --- |
-| **Beta** | [v0.1.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.1.0) | 11.12.1 or above | 2512 | 2606.0.0 or above |
-| **GA** | [v0.2.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.2.0) | 11.18.0 or above | 2606 or above | 2612.0.0 or above¹ |
+| Mendix Inside Teamcenter Release | Mendix | Teamcenter | Teamcenter Connector |
+| --- | --- | --- | --- |
+| [v0.1.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.1.0) | 11.12.1 or above | 2512 | 2606.0.0 or above |
+| [v0.2.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.2.0) | 11.18.0 or above | 2606 or above | 2612.0.0 or above¹ |
 
 {{< /expandable-table >}}
 
 ¹ This version is not yet published.
 
-GA is supported on Teamcenter 2606 and above. With Teamcenter 2612 and above, you can use [token authentication](#authentication) (without a pop-up window) and [partitioned cookies](#partitioned-cookies). With Teamcenter 2606, authentication uses the Teamcenter Connector SSO pop-up flow and unpartitioned cross-site cookies.
+GA is supported on Teamcenter 2612 and above. With Teamcenter 2612 and above, you can use [token authentication](#authentication) (without a pop-up window) and [partitioned cookies](#partitioned-cookies). With Teamcenter 2606, authentication uses the Teamcenter Connector SSO pop-up flow and unpartitioned cross-site cookies.
 
 Currently, only on-premises Teamcenter deployments are supported.
 

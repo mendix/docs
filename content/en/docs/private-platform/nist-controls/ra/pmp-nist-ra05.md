@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the RA-05 control.
 
+{{< expandable-table >}}
+
 | Control ID | RA-05 |
 | --- | --- |
 | Control category | RA - Risk Assessment |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Mendix - Private Mendix Platform, Mendix - Operator, Mendix - Studio Pro/Runtime, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

@@ -120,10 +120,14 @@ Table properties consist of the following sections:
 
 The **Width Unit** defines whether the [Column widths](#column-widths) property is set in percentage or in pixels. 
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Percentage  *(default)* | The **Column widths** property is specified in percentages. When resizing, columns will become wider/narrower while keeping the same relative widths. |
 | Pixels | The **Column widths** property is specified in pixels. When resizing, the pixel width columns will keep the same size; auto columns will become wider/narrower. |
+
+{{< /expandable-table >}}
 
 #### Column Widths {#column-widths}
 

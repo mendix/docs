@@ -34,6 +34,8 @@ By default, the definition name is the name of the message definition that the m
 
 The schema of an attribute depends on the attribute type:
 
+{{< expandable-table >}}
+
 | Attribute type | Attribute schema      |
 | ---            | ---                  |
 | Autonumber     | `{ "type": "integer", "format": "int64" }` |
@@ -46,6 +48,8 @@ The schema of an attribute depends on the attribute type:
 | Integer        | `{ "type": "integer", "format": "int32" }` |
 | Long           | `{ "type": "integer", "format": "int64" }` |
 | String         | `{ "type": "string" }` |
+
+{{< /expandable-table >}}
 
 ## JSON Schema for an Operation Request Body
 
@@ -99,6 +103,8 @@ When the microflow returns a list:
 
 When the microflow returns a primitive, the schema depends on the type:
 
+{{< expandable-table >}}
+
 | Microflow result | Schema      |
 | ---              | ---         |
 | Nothing          | (none)     |
@@ -109,3 +115,5 @@ When the microflow returns a primitive, the schema depends on the type:
 | Enumeration      | `{ "type": "file" }` |
 | Integer/Long     | `{ "type": "integer" }` |
 | String           | `{ "type": "file" }` |
+
+{{< /expandable-table >}}

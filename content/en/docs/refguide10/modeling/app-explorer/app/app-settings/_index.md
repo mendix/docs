@@ -127,6 +127,8 @@ The health check microflow is specific to the [Mendix Cloud](/developerportal/de
 
 The **First day of the week** setting determines the first day of the week in the date picker widget.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | **Default (based on locale)**  *(default)* | The first day of the week in date picker widgets is based on the locale of the user. |
@@ -137,6 +139,8 @@ The **First day of the week** setting determines the first day of the week in th
 | **Thursday** | Use Thursday as first day of the week in date picker widgets. |
 | **Friday** | Use Friday as first day of the week in date picker widgets. |
 | **Saturday** | Use Saturday as first day of the week in date picker widgets. |
+
+{{< /expandable-table >}}
 
 ### Default Time Zone
 
@@ -154,10 +158,14 @@ If you run on-premises, then you can select the time zone to which the server is
 
 The **Hash algorithm** is used to generate hash values for attributes of the hashed string type, such as the password of a user. Mendix offers two recommended hashing algorithms:
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | **BCrypt** (default, recommended) | Resistant to brute-force search attacks. |
 | **SSHA256** | Salted Secure Hash Algorithm 2, digest length 256 bits. |
+
+{{< /expandable-table >}}
 
 Mendix believes both algorithms are secure enough to store passwords within Mendix. The main difference between **BCrypt** and **SSHA256** is that the BCrypt algorithm has been configured so that it is relatively slow on purpose, since it was designed specifically to stop brute force attacks. That's why this results in a slight performance difference with the SSHA256 algorithm.
 
@@ -175,12 +183,18 @@ A (web service) user will sign in to execute a web service operation, wait for t
 
 Imagine an empty microflow that returns nothing at all exposed as a published web service. We ask one user to execute this operation as many times as they can in one minute (simulated with SoapUI). First we set the hashing algorithm to **BCrypt** (with cost value 10), then we set it to **SSHA256**. Any extra overhead here (on top of establishing the connection, building the XML message and so forth) is basically the hashing algorithm, as the operation should take near zero milliseconds and there is no result. So that leaves only the login, or, more precisely, the hashing of the password.
 
+{{< expandable-table >}}
+
 | Hashing Algorithm | Total Operations Executed | Operation per Second | Overhead in Milliseconds |
 | --- | --- | --- | --- |
 | BCrypt | 654 | 10.88 | 91.9 |
 | SSHA256 | 7163 | 119.36 | 8.4 |
 
+{{< /expandable-table >}}
+
 So 80 milliseconds per operation is not that much, right? Well, that depends on how long the operation itself takes.
+
+{{< expandable-table >}}
 
 | Operation Duration in Seconds | Operations per Hour (BCrypt) | Operations per Hour (SSHA256) | Difference % |
 | --- | --- | --- | --- |
@@ -189,6 +203,8 @@ So 80 milliseconds per operation is not that much, right? Well, that depends on 
 | 1 | 3297 | 3570 | +8% |
 | 5 | 707 | 719 | +1.67% |
 | 15 | 239 | 240 | +0.5% |
+
+{{< /expandable-table >}}
 
 The difference is noticeable when the operation takes less time. So if you expect a very high amount of concurrency in operations where hashing takes place (most commonly any place where login operations are involved), you might want to consider changing your hashing algorithm.
 
@@ -204,6 +220,8 @@ The rounding methods **Half away from zero** and **Half to the nearest even numb
 
 This table presents the results of rounding the input to one digit with the given method of rounding numbers:
 
+{{< expandable-table >}}
+
 | Input Number | Half Away from Zero  *(default)* | Half to the Nearest Even Number |
 | --- | --- | --- |
 | 5.5 | 6 | 6 |
@@ -216,6 +234,8 @@ This table presents the results of rounding the input to one digit with the give
 | -1.6 | -2 | -2 |
 | -2.5 | -3 | -2 |
 | -5.5 | -6 | -6 |
+
+{{< /expandable-table >}}
 
 ### Multiple Sessions per User {#multiple-sessions}
 

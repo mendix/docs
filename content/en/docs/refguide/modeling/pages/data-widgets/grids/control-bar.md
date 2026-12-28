@@ -122,10 +122,14 @@ The **Select all** button allows an end-user to select all objects in a grid or 
 
 The **Selection type** property determines whether the **Select all** button should select the objects on the current page, or the objects on all pages:
 
+{{< expandable-table >}}
+
 | Value       | Description                                                  |
 | ----------- | ------------------------------------------------------------ |
 | Select page *(default)* | Clicking this button selects all objects on the current page. |
 | Select all  | Clicking this button selects all objects.                    |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 Due to technical limitations, a button with the **Select all** selection type cannot be combined with [Remove](#remove-button), [Delete](#grid-action-button), or [Select](#select-button) buttons.

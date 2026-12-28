@@ -29,6 +29,8 @@ This document details the use and syntax of expressions in an OQL query.
 
 OQL supports a set of data types that differ slightly from [Mendix data types](/refguide10/data-types/). The supported data types are:
 
+{{< expandable-table >}}
+
 | Data Type  | Mendix Data type | Example               | Description                                |
 |------------|------------------|-----------------------|--------------------------------------------|
 | `BOOLEAN`  | Boolean          | `TRUE`                | Conditional data, can be `TRUE` or `FALSE` |
@@ -38,9 +40,13 @@ OQL supports a set of data types that differ slightly from [Mendix data types](/
 | `LONG`     | Integer/Long     | 5                     | 64 bit width integer data                  |
 | `STRING`   | String           | 'my_string'           | Textual data                               |
 
+{{< /expandable-table >}}
+
 ## Literals
 
 Literals represent values that are constant and are part of the query itself. The supported literals are detailed below:
+
+{{< expandable-table >}}
 
 | Format | Example         | Data Type            | Description                                   |
 |--------|-----------------|----------------------|-----------------------------------------------|
@@ -49,6 +55,8 @@ Literals represent values that are constant and are part of the query itself. Th
 | d+     | 5               | `INTEGER` and `LONG` | Natural number literal                        |
 | d+.d+  | 5.3             | `DECIMAL`            | Real number literal                           |
 |        | `NULL`          | N/A                  | NULL literal to represent non-existent values. OQL only uses `NULL` where the equivalent XPath expression can also use `empty`. |
+
+{{< /expandable-table >}}
 
 Where `d` is a number, `s` is any character, * indicates that the pattern can contain zero or more characters, and + indicates that the pattern can contain one or more characters.
 
@@ -127,6 +135,8 @@ These are further subdivided into logical and arithmetic operators, depending on
 
 These are the supported binary operators:
 
+{{< expandable-table >}}
+
 | Operator | Description              | Type       |                                                         
 |----------|--------------------------|------------|
 | `+`      | Addition                 | Arithmetic |
@@ -142,6 +152,8 @@ These are the supported binary operators:
 | `>=`     | Greater than or equal to | Logical    |
 | `OR`     | Logical disjunction      | Logical    |
 | `AND`    | Logical conjunction      | Logical    |
+
+{{< /expandable-table >}}
 
 Binary operators are used with this syntax:
 
@@ -173,14 +185,20 @@ Assume `Sales.Customer` contains two objects and `Sales.Order` contains three ob
 SELECT * FROM Sales.Customer
 ```
 
+{{< expandable-table >}}
+
 | ID | LastName | FirstName |                                                         
 |----|----------|-----------|
 | -  | Doe      | John      |
 | -  | Moose    | Jane      |
 
+{{< /expandable-table >}}
+
 ```sql
 SELECT * FROM Sales.Order
 ```
+
+{{< expandable-table >}}
 
 | ID | LastName | Number | Price |                                                         
 |----|:---------|-------:|------:|
@@ -188,11 +206,15 @@ SELECT * FROM Sales.Order
 | -  | Doe      | 2      | 5.0   |
 | -  | Moose    | 3      | 8.2   |
 
+{{< /expandable-table >}}
+
 The operator can be used to modify an attribute in SELECT.
 
 ```sql
 SELECT LastName, (Number + 5) AS N FROM Sales.Order
 ```
+
+{{< expandable-table >}}
 
 | LastName | N      |                                                         
 |----------|-------:|
@@ -200,15 +222,21 @@ SELECT LastName, (Number + 5) AS N FROM Sales.Order
 | Doe      | 8      |
 | Moose    | 7      |
 
+{{< /expandable-table >}}
+
 It can also be used for complex `WHERE` comparisons. The following query checks for equality of the full name of a customer:
 
 ```sql
 SELECT LastName FROM Sales.Customer WHERE (FirstName + LastName) = 'JaneMoose'
 ```
 
+{{< expandable-table >}}
+
 | LastName |                                             
 |----------|
 | Moose    |
+
+{{< /expandable-table >}}
 
 #### - (Subtraction)
 
@@ -220,10 +248,14 @@ Assume `Sales.Finances` contains two objects:
 SELECT * FROM Sales.Finances
 ```
 
+{{< expandable-table >}}
+
 | ID | Revenue | Cost |                                                       
 |:---|--------:|-----:|
 | -  | 10      | 7    |
 | -  | NULL    | 10   |
+
+{{< /expandable-table >}}
 
 We can calculate a profit based on this data: 
 
@@ -231,10 +263,14 @@ We can calculate a profit based on this data:
  Select (Revenue - Cost) as Profit FROM Sales.Finances
  ```
 
+{{< expandable-table >}}
+
 | Profit |                                                   
 |--------|
 | 3      |
 | NULL   |
+
+{{< /expandable-table >}}
 
 #### * (Multiplication)
 
@@ -246,11 +282,15 @@ For example, it can be used to get the total value of an order:
 SELECT LastName, (Number * Price) as Total FROM Sales.Order
 ```
 
+{{< expandable-table >}}
+
 | LastName | Total |                                                  
 |----------|------:|
 | Doe      | 10.5  |
 | Doe      | 10.0    |
 | Moose    | 24.6  |
+
+{{< /expandable-table >}}
 
 #### : (Division)
 
@@ -278,9 +318,13 @@ The = operator is useful for checking exact matches in data. For example, this q
 SELECT LastName, Number FROM Sales.Order WHERE LastName = Moose
 ```
 
+{{< expandable-table >}}
+
 | LastName | Number |                                                         
 |----------|-------:|
 | Moose    | 12     |
+
+{{< /expandable-table >}}
 
 #### != (Not Equal To)
 
@@ -296,9 +340,13 @@ It can be used for filtering data with the use of a `WHERE` clause. For example:
 SELECT LastName, Number, Price FROM Sales.Order WHERE Price < 5
 ```
 
+{{< expandable-table >}}
+
 | LastName | Number | Price |                                                         
 |----------|-------:|------:|
 | Doe      | 7      | 1.5   |
+
+{{< /expandable-table >}}
 
 #### <= (Less Than Or Equal To)
 
@@ -328,10 +376,14 @@ For example, in the following query, large orders or smaller orders with a high 
 SELECT LastName, Number, Price FROM Sales.Order WHERE Number >= 5 OR Price > 4 AND Number >= 3
 ```
 
+{{< expandable-table >}}
+
 | LastName | Number | Price |                                                         
 |----------|-------:|------:|
 | Doe      | 7      | 1.5   |
 | Moose    | 3      | 8.2   |
+
+{{< /expandable-table >}}
 
 Note that in the query above `AND` is evaluated first. The following query with parentheses returns orders that have low volume or low price with a minimum of 3 orders:
 
@@ -339,18 +391,26 @@ Note that in the query above `AND` is evaluated first. The following query with 
 SELECT LastName, Number, Price FROM Sales.Order WHERE (Number <= 5 OR Price < 6) AND Number >= 3
 ```
 
+{{< expandable-table >}}
+
 | LastName | Number | Price |                                                         
 |:---------|-------:|------:|
 | Doe      | 7      | 1.5   |
+
+{{< /expandable-table >}}
 
 ### Unary Operators
 
 Unary operators only have a single argument. The following unary operators are supported:
 
+{{< expandable-table >}}
+
 | Operator | Description         | type       |                                                         
 |----------|---------------------|------------|
 | `-`      | Arithmetic negation | Arithmetic |
 | `NOT`    | Logical negation    | Logical    |
+
+{{< /expandable-table >}}
 
 Unary operators are used with the following syntax:
 
@@ -372,12 +432,16 @@ Reverses Boolean `TRUE` values into `FALSE` and vice versa.
 
 The operators in this section do not match the general unary or binary syntax. They are all logical operators:
 
+{{< expandable-table >}}
+
 | Operator | Description                                                     |     
 |----------|-----------------------------------------------------------------|
 | `LIKE`   | Matches a string to a specified pattern                         |
 | `IN`     | Matches any value in a subquery or a list of expression values. |
 | `EXISTS` | Test for the existence of any rows when executing the subquery. |
 | `IS`     | Tests if a value is `NULL`                                      |
+
+{{< /expandable-table >}}
 
 #### LIKE
 
@@ -395,10 +459,14 @@ Where `expression` is of type `STRING` and `pattern` is a string literal or para
 
 The pattern can have special characters, which are all wildcards. The following wildcard characters are supported:
 
+{{< expandable-table >}}
+
 | Wildcard Character | Description                           |     
 |--------------------|---------------------------------------|
 | `%`                | Matches zero or more of any character |
 | `_`                | Matches one of any character          |
+
+{{< /expandable-table >}}
 
 In order to search for special characters, they should be escaped with the `\` escape character (including `\` itself).
 
@@ -410,10 +478,14 @@ For example, say we have 3 strings for column `PropertyType`: `Apartment`, `Tene
 Select PropertyType FROM RealEstate.Properties WHERE PropertyType LIKE '%ment' 
 ```
 
+{{< expandable-table >}}
+
 | PropertyType |                                                         
 |-----------|
 | Apartment |
 | Tenement  |
+
+{{< /expandable-table >}}
 
 A certain length of string can be enforced with the use of the `_` operator This query matches any string that has 4 of any character ending with "ment":
 
@@ -421,9 +493,13 @@ A certain length of string can be enforced with the use of the `_` operator This
 Select PropertyType FROM RealEstate.Properties WHERE PropertyType LIKE '____ment' 
 ```
 
+{{< expandable-table >}}
+
 | PropertyType |                                                         
 |-----------|
 | Tenement  |
+
+{{< /expandable-table >}}
 
 This query will match any string containing the letter "a" and ending in "t":
 
@@ -431,10 +507,14 @@ This query will match any string containing the letter "a" and ending in "t":
 Select PropertyType FROM RealEstate.Properties WHERE PropertyType LIKE '%a%t' 
 ```
 
+{{< expandable-table >}}
+
 | PropertyType |                                                         
 |-----------|
 | Apartment |
 | Flat      |
+
+{{< /expandable-table >}}
 
 #### IN
 
@@ -479,9 +559,13 @@ WHERE LastName IN
     WHERE subq.Number > 3)
 ```
 
+{{< expandable-table >}}
+
 | LastName | FirstName |                                                         
 |----------|-----------|
 | Doe      | John      |
+
+{{< /expandable-table >}}
 
 #### EXISTS
 
@@ -520,10 +604,14 @@ WHERE EXISTS
     WHERE order.LastName = customer.LastName)
 ```
 
+{{< expandable-table >}}
+
 | ID | LastName | FirstName |                                                         
 |----|----------|-----------|
 | -  | Doe      | John      |
 | -  | Moose    | Jane      |
+
+{{< /expandable-table >}}
 
 #### IS {#is-operator}
 
@@ -547,9 +635,13 @@ The `IS` operator can be used to filter out rows with values that are NULL. For 
 	SELECT Revenue, Cost FROM Sales.Finance WHERE Revenue IS NOT NULL 
 ```
 
+{{< expandable-table >}}
+
 | Revenue | Cost |
 |--------:|-----:|
 | 10      | 7    |
+
+{{< /expandable-table >}}
 
 ### CASE {#case-expression}
 
@@ -598,11 +690,15 @@ SELECT
 FROM Sales.Order
 ```
 
+{{< expandable-table >}}
+
 | LastName | Number | IsLuckyNumber |                                                         
 |:---------|-------:|:--------------|
 | Doe      | 7      | True          |
 | Doe      | 2      | False         |
 | Moose    | 3      | False         |
+
+{{< /expandable-table >}}
 
 Extended expression:
 
@@ -619,11 +715,15 @@ SELECT
 FROM Sales.Order
 ```
 
+{{< expandable-table >}}
+
 | LastName | Number | Price | OrderType |
 |:---------|-------:|------:|:----------|
 | Doe      | 7      | 1.5   | Lucky     |
 | Doe      | 2      | 5.0   | Regular   |
 | Moose    | 3      | 8.2   | Priority  |
+
+{{< /expandable-table >}}
 
 If result expressions have different numeric types, date type of the result expression in the first WHEN has priority, and the whole CASE expression has type of that result expression. This behavior matches the behavior of supported database vendors.
 
@@ -643,11 +743,15 @@ SELECT
 FROM Sales.Order
 ```
 
+{{< expandable-table >}}
+
 | LastName | Number | Price | PriceOrNumber (type: Decimal) | NumberOrPrice (type: Integer) |
 |:---------|-------:|------:|--------------:|--------------:|
 | Doe      | 7      | 1.5   | 1.5     | 7     |
 | Doe      | 2      | 5.0   | 5.0   | 2     |
 | Moose    | 3      | 8.2   | 3.0 | 8     |
+
+{{< /expandable-table >}}
 
 ### Operator Precedence
 
@@ -721,6 +825,8 @@ The table below describes which `CAST` conversions are supported:
 * ✔* – the conversion is supported, but the behavior differs per database
 * ✘ – the conversion is not supported
 
+{{< expandable-table >}}
+
 | From \ To | BOOLEAN | DATETIME | DECIMAL | INTEGER | LONG | STRING (unlimited) | STRING (limited) |
 |------| :------: | :------: | :------: | :------: | :------: | :------: | :------: |
 | BOOLEAN | ✔ | ✘ | ✘ | ✘ | ✘ | ✔* | ✔*¹ |
@@ -729,6 +835,8 @@ The table below describes which `CAST` conversions are supported:
 | INTEGER | ✘ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | LONG | ✘ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | STRING | ✘ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ |
+
+{{< /expandable-table >}}
 
 ¹BOOLEAN to STRING (limited) is supported only if the resulting string length is greater than or equal to 5.
 
@@ -750,11 +858,15 @@ Explicit conversions can also be useful for numeric data types, like ensuring a 
 SELECT (Number : 2) as Normal, (Cast(Number AS DECIMAL) : 2) as Casted FROM Sales.Order Where Number = 7
 ```
 
+{{< expandable-table >}}
+
 | Normal | Casted |        
 |------:|-------:|
 | 3      | 3.5    |
 | 1      | 1.0      |
 | 1      | 1.5    |
+
+{{< /expandable-table >}}
 
 ### COALESCE {#coalesce-expression}
 
@@ -780,10 +892,14 @@ Assume entity `Sales.Customer` entity now has some `NULL` values:
 SELECT * FROM Sales.Customer
 ```
 
+{{< expandable-table >}}
+
 | ID | LastName | FirstName | Age  | TotalOrderAmount |
 |----|----------|-----------|-----:|-----:|
 | -  | Doe      | NULL      | 25   | NULL |
 | -  | NULL     | Jane      | NULL | 42.3 |
+
+{{< /expandable-table >}}
 
 Selecting a non-null name for a customer, ignoring if it is the first name or last name, can be done with `COALESCE`:
 
@@ -791,10 +907,14 @@ Selecting a non-null name for a customer, ignoring if it is the first name or la
 SELECT COALESCE(LastName, FirstName) AS Name FROM Sales.Customer
 ```
 
+{{< expandable-table >}}
+
 | Name |                                                         
 |------|
 | Doe  |
 | Jane |
+
+{{< /expandable-table >}}
 
 If arguments of `COALESCE` have different numeric types, the expression gets the type of the first argument. This behavior matches the behavior of supported database vendors.
 
@@ -805,10 +925,14 @@ SELECT
 FROM Sales.Customer
 ```
 
+{{< expandable-table >}}
+
 | AgeOrAmount (type: Integer) | AmountOrAge (type: Decimal) |
 |------:|------:|
 | 25   | 25.0   |
 | 42   | 42.3   |
+
+{{< /expandable-table >}}
 
 ### DATEDIFF {#datediff-function}
 
@@ -860,10 +984,14 @@ Assume the entity `Sales.Period` has 2 objects:
 SELECT * FROM Sales.Period
 ```
 
+{{< expandable-table >}}
+
 | ID | Start               | End                 | Revenue |                                                        
 |:---|---------------------|---------------------|--------:|
 | -  | 2024-05-02 00:00:00 | 2025-07-05 00:00:00 | 28      |
 | -  | 2024-05-02 00:00:00 | 2024-06-02 15:12:45 | 10      |
+
+{{< /expandable-table >}}
 
 You can use `DATEDIFF` to get the time interval between two dates:
 
@@ -871,10 +999,14 @@ You can use `DATEDIFF` to get the time interval between two dates:
 SELECT DATEDIFF(MONTH , End, Start ) as difference FROM Sales.Period
 ```
 
+{{< expandable-table >}}
+
 | difference |                                                        
 |-----------:|
 | 14         |
 | 1          |
+
+{{< /expandable-table >}}
 
 This interval can be used to calculate the average revenue per month:
 
@@ -882,10 +1014,14 @@ This interval can be used to calculate the average revenue per month:
 SELECT Revenue : DATEDIFF(MONTH, End, Start ) as avg_revenue FROM Sales.Period
 ```
 
+{{< expandable-table >}}
+
 | avg_revenue |                                                        
 |------------:|
 | 2           |
 | 10          |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The way the difference is calculated depends on the database. The `YEAR` difference between "2002-01-01" and "2001-12-31" will be `1` with some databases and `0` with others.
@@ -919,6 +1055,8 @@ DATEPART ( datepart , date_expression [, timezone ] )
 
 #### Examples{#oql-datepart-example}
 
+{{< expandable-table >}}
+
 | datepart     | Definition                                       | Example (Friday July 1, 2005, 16:34:20.356) |
 |--------------|--------------------------------------------------|---------------------------------------------|
 | `YEAR`       |                                                  | 2005                                        |
@@ -933,15 +1071,21 @@ DATEPART ( datepart , date_expression [, timezone ] )
 | `SECOND`     | 0 to 59                                          | 20                                          |
 | `MILLISECOND` | 0 to 999                                         | 356                                         |
 
+{{< /expandable-table >}}
+
 `DATEPART` can be used to filter dates on specific components. The following query returns all end dates that are in the year "2025".
 
 ```sql
 SELECT End FROM Sales.Period WHERE DATEPART(YEAR, End) = 2025
 ```
 
+{{< expandable-table >}}
+
 |  End                |
 |---------------------|
 | 2025-07-05 00:00:00 |
+
+{{< /expandable-table >}}
 
 ### LENGTH {#length-function}
 
@@ -969,10 +1113,14 @@ The function is used to get the length of strings and can be used for miscellane
 SELECT * FROM Sales.Reports
 ```
 
+{{< expandable-table >}}
+
 | ID | Text                          |                                                         
 |----|-------------------------------|
 | -  | "Performance is satisfactory" |
 | -  | "Order has been completed"    |
+
+{{< /expandable-table >}}
 
 You can return an extra column containing the calculated length of the Text as follows:
 
@@ -980,10 +1128,14 @@ You can return an extra column containing the calculated length of the Text as f
 SELECT Text, LENGTH(Text) as text_length FROM Sales.Reports
 ```
 
+{{< expandable-table >}}
+
 | Text                          | text_length |                                                         
 |-------------------------------|------------:|
 | "Performance is satisfactory" | 27          |
 | "Order has been completed"    | 24          |
+
+{{< /expandable-table >}}
 
 ### LOWER{#lower-function}
 
@@ -1017,9 +1169,13 @@ Using `LOWER` this inconsistency can be fully avoided:
 SELECT * FROM Sales.Customer WHERE LOWER(LastName) = 'doe'
 ```
 
+{{< expandable-table >}}
+
 | ID | LastName | FirstName |                                                         
 |----|----------|-----------|
 | -  | Doe      | John      |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 This query can no longer take advantage of an index for `LastName` for comparison, resulting in a performance decrease.
@@ -1053,10 +1209,14 @@ Assume `$now` is "2024-06-15 00:00:00" and there are 3 range parameters defined 
 * `$range_future` with start value `$now`
 * `$range_past` with end value `$now`
 
+{{< expandable-table >}}
+
 | ID | Start               | End                 | Revenue |                                                        
 |:---|---------------------|---------------------|--------:|
 | -  | 2024-05-02 00:00:00 | 2025-07-05 00:00:00 | 28      |
 | -  | 2024-05-02 00:00:00 | 2024-06-02 15:12:45 | 10      |
+
+{{< /expandable-table >}}
 
 This query uses `$range_future` to retrieve all periods that end in the future:
 
@@ -1065,9 +1225,13 @@ SELECT End, Revenue FROM Sales.Period
 WHERE End > RANGEBEGIN($range_future)
 ```
 
+{{< expandable-table >}}
+
 | End                 | Revenue |
 |---------------------|--------:|
 | 2025-07-05 00:00:00 | 28      |
+
+{{< /expandable-table >}}
 
 #### RANGEEND{#oql-rangeend}
 
@@ -1090,9 +1254,13 @@ SELECT End, Revenue FROM Sales.Period
 WHERE End < RANGEEND($range)
 ```
 
+{{< expandable-table >}}
+
 | End                 | Revenue |
 |---------------------|--------:|
 | 2024-06-02 15:12:45 | 10      |
+
+{{< /expandable-table >}}
 
 This query uses `$range_past` to retrieve all periods that ended before the end date of `$range_past`:
 
@@ -1101,9 +1269,13 @@ SELECT End, Revenue FROM Sales.Period
 WHERE End < RANGEEND($range_past)
 ```
 
+{{< expandable-table >}}
+
 | End                 | Revenue |
 |---------------------|--------:|
 | 2024-06-02 15:12:45 | 10      |
+
+{{< /expandable-table >}}
 
 ### REPLACE
 
@@ -1137,10 +1309,14 @@ For example, a space delimited list can be converted to one with commas to be us
 SELECT * FROM Sales.Raw
 ```
 
+{{< expandable-table >}}
+
 | ID | Import            |                                                         
 |----|-------------------|
 | -  | "6 D10 machinery" |
 | -  | "1 A15 tools"     |
+
+{{< /expandable-table >}}
 
 The text can be converted with `REPLACE` as follows:
 
@@ -1148,10 +1324,14 @@ The text can be converted with `REPLACE` as follows:
 SELECT REPLACE(Import, ' ', ',') FROM Sales.Raw
 ```
 
+{{< expandable-table >}}
+
 | Import            |                                                         
 |-------------------|
 | "6,D10,machinery" |
 | "1,A15,tools"     |
+
+{{< /expandable-table >}}
 
 ### ROUND{#round}
 
@@ -1187,9 +1367,13 @@ You can modify it with the use of `ROUND` to only compare to two decimal places:
 SELECT LastName, Price FROM Sales.Order WHERE ROUND(Price, 2) = ROUND(1.50000001, 2)
 ```
 
+{{< expandable-table >}}
+
 | LastName | Price |                                                         
 |----------|------:|
 | Doe      | 1.5   |
+
+{{< /expandable-table >}}
 
 Operations like division with `DECIMAL` data type can produce a large number of digits after the decimal point. `ROUND` can be used to reduce the precision when these are not needed:
 
@@ -1197,11 +1381,15 @@ Operations like division with `DECIMAL` data type can produce a large number of 
 SELECT ROUND((Price : 7), 2) as RoundedPrice, Price : 7 FROM Sales.Order
 ```
 
+{{< expandable-table >}}
+
 | RoundedPrice | Price      |                                                         
 |-------------:|-----------:|
 | 0.21         | 0.21428571 |
 | 0.33         | 3.33333333 |
 | 1.17         | 1.17142857 |
+
+{{< /expandable-table >}}
 
 ### UPPER
 

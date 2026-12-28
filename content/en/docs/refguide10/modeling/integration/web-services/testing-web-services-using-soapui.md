@@ -24,9 +24,13 @@ Before you start this how-to, make sure you have completed the following prerequ
 * Download and install [SoapUI](https://www.soapui.org/downloads/soapui.html)
 * Complete the how-to [Expose a web service](/howto10/integration/expose-a-web-service/)
 
+{{< expandable-table >}}
+
 | Software | Version used in this how-to |
 | --- | --- |
 | SoapUI | 5.7.0 |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 All images, names, and steps in this how-to are based on Studio Pro 9.24. When using other versions, the images and/or names on your screen may be different than the images or names used in this how-to.
@@ -154,10 +158,14 @@ In this section, you will extend your TestCase with multiple test steps and asse
 
 1. Add a new SOAP request to the existing TestCase with the following details:
 
+    {{< expandable-table >}}
+
     | Field | Value |
     | --- | --- |
     | Specify name for step | Create Customer |
     | Select operation to invoke for request | CustomerWebServiceSoap -> CreateCustomer |
+
+    {{< /expandable-table >}}
 
 2. Change the request into the following value:
 

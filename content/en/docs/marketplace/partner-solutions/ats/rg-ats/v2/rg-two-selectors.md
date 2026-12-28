@@ -13,6 +13,8 @@ ATS supports both JQuery and CSS3 selectors. ATS also has its own selectors. The
 
 The custom ATS selectors work the same as CSS3 selectors in your custom actions:
 
+{{< expandable-table >}}
+
 | Pattern                    | Name                           | Meaning                                  |
 | -------------------------- | ------------------------------ | ---------------------------------------- |
 | :clickable                 | Clickable pseudo-class         | Selects a user interface element whose CSS visibility property is set to visible. |
@@ -22,9 +24,13 @@ The custom ATS selectors work the same as CSS3 selectors in your custom actions:
 | :containsText(*text*)      | ContainsText pseudo-class      | Selects an element whose inner text value is equal to the given text. Can only be used on text, CDATA, and element nodes. |
 | :val(*text*)               | Value pseudo-class             | Selects an input, select, or text area whose value is equal to the given text. |
 
+{{< /expandable-table >}}
+
 ## CSS Selectors
 
 You can use any CSS Selector defined in CSS3 and supported by your browser. The following table shows some of the commonly used CSS3 selectors in ATS:
+
+{{< expandable-table >}}
 
 | Pattern       | Name                     | Meaning                                  |
 | ------------- | ------------------------ | ---------------------------------------- |
@@ -36,6 +42,8 @@ You can use any CSS Selector defined in CSS3 and supported by your browser. The 
 | :last-child   | Last-Child pseudo-class  | Selects the last child of its parent. |
 | :checked      | Checked pseudo-class     | Selects a user interface element which is checked. |
 | E > F         | Child Combinator         | Selects an `F` element child of an `E` element. |
+
+{{< /expandable-table >}}
 
 For more information, see [W3C CSS3 Selectors Reference](https://www.w3.org/TR/css3-selectors/).
 
@@ -49,6 +57,8 @@ In the [Execute JavaScript](/appstore/partner-solutions/ats/rg-one-execute-javas
 
 The following table shows a few selectors from the JQuery set that you can use in ATS:
 
+{{< expandable-table >}}
+
 | Pattern          | Name              | Meaning                                  |
 | ---------------- | ----------------- | ---------------------------------------- |
 | :animated        | Animated Selector | Selects all the elements that are in the progress of an animation at the time the selector is run. |
@@ -57,5 +67,7 @@ The following table shows a few selectors from the JQuery set that you can use i
 | :has(*selector*) | Has Selector      | Selects elements that contain at least one element that matches the specified *selector*. |
 | :parent          | Parent Selector   | Select all the elements that have at least one child node (either an element or text). |
 | :text            | Text Selector     | Selects all the input elements of the type text. |
+
+{{< /expandable-table >}}
 
 For more information, see [JQuery Selectors Reference](https://api.jquery.com/category/selectors/).

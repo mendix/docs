@@ -80,7 +80,11 @@ For automated or programmatic deployments, use the Mendix Cloud API:
 
 The following table summarizes the expected behavior of version pinning in different deployment scenarios:
 
+{{< expandable-table >}}
+
 | Scenario                                    | Behavior                                                      |
 | :------------------------------------------ | :------------------------------------------------------------ |
 | Deploying a new MDA or first-time deployment | Uses the latest Mendix Cloud platform configuration           |
 | Promoting between environments              | Uses the same platform configuration as the source environment |
+
+{{< /expandable-table >}}

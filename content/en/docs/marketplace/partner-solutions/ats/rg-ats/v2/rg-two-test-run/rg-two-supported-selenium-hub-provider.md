@@ -14,14 +14,18 @@ Currently, there are two Selenium providers supported:
 
 The following table shows the currently supported operating systems of each provider:
 
-Operating System       | Sauce Labs | BrowserStack
----------------------- | :--------: | :------------:
-**Windows 10**         | &#10003;   | &#10003;
-**Windows 8**          | &#10003;   | &#10003;
-**Windows 7**          | &#10003;   | &#10003;
-**macOS High Sierra**  | &#10003;   | &#10003;
-**macOS Sierra**       | &#10003;   | &#10003;
-**OS X El Capitan**    | &#10003;   | &#10003;
+{{< expandable-table >}}
+
+| Operating System | Sauce Labs | BrowserStack |
+| --- | :---: | :---: |
+| **Windows 10** | &#10003; | &#10003; |
+| **Windows 8** | &#10003; | &#10003; |
+| **Windows 7** | &#10003; | &#10003; |
+| **macOS High Sierra** | &#10003; | &#10003; |
+| **macOS Sierra** | &#10003; | &#10003; |
+| **OS X El Capitan** | &#10003; | &#10003; |
+
+{{< /expandable-table >}}
 
 Windows 10 is the default platform.
 

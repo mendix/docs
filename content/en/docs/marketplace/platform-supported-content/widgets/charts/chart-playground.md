@@ -60,11 +60,15 @@ To move the keyboard focus out of the editor, press <kbd>Esc</kbd> and then <kbd
 
 The playground does not save anything. Copy the JSON from **Custom settings** to the matching chart property in Studio Pro:
 
+{{< expandable-table >}}
+
 | Playground Item | Chart Widgets | Custom Chart |
 | --- | --- | --- |
 | **Layout** | **Advanced** tab > **Custom layout** | **Layout options** tab > **Static** |
 | A series | **Edit Series Item** dialog box > **Advanced** tab > **Custom series options** (for pie charts and heat maps: **Advanced** tab > **Custom series options**) | **Data** tab > **Static** (the item at the same position in the array) |
 | **Configuration** | **Advanced** tab > **Custom configurations** | **Configuration options** tab > **Configuration options** |
+
+{{< /expandable-table >}}
 
 ## Removing Chart Playground {#remove}
 

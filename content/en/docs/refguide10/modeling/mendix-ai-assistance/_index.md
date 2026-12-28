@@ -56,6 +56,8 @@ Various Maia features are available in Mendix Portal. For more information, refe
 
 The table below presents all the third-party services each Maia capability uses and what data are sent to the third-party services.
 
+{{< expandable-table >}}
+
 | Maia | Third-Party Service | Data Sent to Third-Party Service |
 | --- | --- | --- |
 | Maia Chat | [Llama 3.1 8B](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md) hosted in Mendix AWS environment | User prompts and the generated answers |
@@ -72,3 +74,5 @@ The table below presents all the third-party services each Maia capability uses 
 | Maia Rewrite | [Llama 3.1 8B](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md) hosted in Mendix AWS environment | The draft question description from users |
 | Maia Summarize | [Llama 3.1 8B](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md) hosted in Mendix AWS environment | [Community](https://community.mendix.com/p/community) threads |
 | Maia Create User Story | [Llama 3.1 8B](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md) hosted in Mendix AWS environment | User prompts |
+
+{{< /expandable-table >}}

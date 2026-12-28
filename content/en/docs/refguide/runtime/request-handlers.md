@@ -13,6 +13,8 @@ The Mendix Runtime receives requests through various request handlers. [Standard
 
 The following standard request handlers are used:
 
+{{< expandable-table >}}
+
 | Name | Endpoint | Description |
 | ---- | -------- | ----------- |
 | Resources | `/` | Serves static files, such as the `index.html`. |
@@ -23,11 +25,17 @@ The following standard request handlers are used:
 | Mx Dev Tools | `/mxdevtools` | Websocket endpoint that handles client logs and nanoflow debugging. Only enabled during development. |
 | Debugger | `/debugger` | Endpoint that can be used to debug Mendix Apps. |
 
+{{< /expandable-table >}}
+
 ## Admin Port Request Handlers
+
+{{< expandable-table >}}
 
 | Name | Endpoint | Description |
 | ---- | -------- | ----------- |
 | Root | `/` | Used to perform different operations on the admin port. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The admin port `root` (`/`) URL is not exposed to clients. It uses a different port from the standard request handlers and is only accessible to system administrators.
@@ -47,12 +55,16 @@ If the app contains published web services, the `/ws` request handler handles th
 
 The following endpoints provide documentation for the services published by your app:
 
+{{< expandable-table >}}
+
 | Endpoint | Enabled When | Description |
 | -------- | ------------ | ----------- |
 | `/api-doc` | The app contains a published REST, OData, or web service. | Overview page that links to the other documentation endpoints. See [Mendix Runtime](/refguide/runtime/#apis). |
 | `/rest-doc` | The app contains a [published REST service](/refguide/published-rest-services/). | Serves the [OpenAPI documentation](/refguide/open-api/) of all published REST services. |
 | `/odata-doc` | The app contains a [published OData service](/refguide/published-odata-services/). | Serves the API documentation of all published OData services. See [API Documentation](/refguide/published-odata-services/#api-documentation). |
 | `/ws-doc` | The app contains a [published web service](/refguide/published-web-services/). | Serves the documentation of all published web services, including its WSDL. |
+
+{{< /expandable-table >}}
 
 #### Restricting Access to Documentation Endpoints {#restricting-access}
 

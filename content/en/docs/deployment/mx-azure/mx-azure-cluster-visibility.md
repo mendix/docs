@@ -45,11 +45,15 @@ To edit cluster settings, a user must have the following roles:
 
 ### Permission Scenarios
 
+{{< expandable-table >}}
+
 | User Type | Azure RBAC | Can View Initialized Clusters | Can Edit Clusters |
 | --- | --- | --- | --- |
 | Any cluster namespace member | Any | Yes | No |
 | Cluster Manager | Reader | Yes | No |
 | Cluster Manager | Owner/Contributor | Yes | Yes |
+
+{{< /expandable-table >}}
 
 ### Error Handling
 

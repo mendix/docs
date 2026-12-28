@@ -49,7 +49,9 @@ The following log nodes are used by Mendix when writing log messages.
 This list is currently incomplete and is being updated.
 {{% /alert %}}
 
-| Log Node | Description
+{{< expandable-table >}}
+
+| Log Node | Description |
 | --- | --- |
 | ActionManager | Logs messages related to action scheduling (for example, scheduled events) and action execution (for example, running microflows). |
 | Configuration | Logging related to the configuration of the Mendix app that is read in at startup. |
@@ -98,6 +100,8 @@ This list is currently incomplete and is being updated.
 | Workflow Engine | Logs messages related to workflow executions, for example, lifecycle events, such as a start or an end of a workflow, execution of workflow actions, and errors that occur during the execution. |
 | XML Export | Logs messages related to export mappings to XML. |
 | XML Import | Logs messages related to import mappings from XML. |
+
+{{< /expandable-table >}}
 
 ### JSON {#json}
 

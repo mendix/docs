@@ -29,6 +29,8 @@ Here is an example of such an object:
 
 Static property types are exposed with their configured value as a JavaScript value:
 
+{{< expandable-table >}}
+
 | Plugin Widget Type | JavaScript Type |
 | ------------------ | --------------- |
 | `string`           | `string`        |
@@ -36,6 +38,8 @@ Static property types are exposed with their configured value as a JavaScript va
 | `integer`          | `number`        |
 | `decimal`          | `number`        |
 | `enumeration`      | `string`        |
+
+{{< /expandable-table >}}
 
 For `enumeration` properties, the currently selected option's `key` will be used as the value.
 

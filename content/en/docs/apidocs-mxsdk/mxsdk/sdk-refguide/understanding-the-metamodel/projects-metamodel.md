@@ -14,12 +14,16 @@ A Mendix app model starts with a project. A project contains several top-level o
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/projects-metamodel/16842800.svg" class="no-border" >}}
 
-Studio Pro Guide | Model SDK API docs
+{{< expandable-table >}}
+
+| Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [App](/refguide/app/) | TypeScript module [projects](https://apidocs.rnd.mendix.com/modelsdk/latest/modules/projects.html) |
-| [Modules](/refguide/modules/) |[Project](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.Project.html) |
-| |[Module](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.Module.html) |
-| |[ProjectDocument](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.ProjectDocument.html) |
+| [Modules](/refguide/modules/) | [Project](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.Project.html) |
+| | [Module](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.Module.html) |
+| | [ProjectDocument](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.ProjectDocument.html) |
+
+{{< /expandable-table >}}
 
 ### Project Documents
 
@@ -29,12 +33,16 @@ Project-level documents describe app security, app settings, app navigation (for
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/projects-metamodel/16842801.svg" class="no-border" >}}
 
-Studio Pro Guide | Model SDK API docs
+{{< expandable-table >}}
+
+| Studio Pro Guide | Model SDK API docs |
 | --- | --- |
-|[App Settings](/refguide/app-settings/)| [ProjectSettings](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/settings.ProjectSettings.html) |
-| [App Security](/refguide/app-security/) | [ProjectSecurity](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/security.ProjectSecurity.html)|
-| [Navigation](/refguide/navigation/) |[NavigationDocument](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/navigation.NavigationDocument.html)|
-| [System Texts](/refguide/system-texts/) |[SystemTextCollection](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/texts.SystemTextCollection.html) |
+| [App Settings](/refguide/app-settings/) | [ProjectSettings](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/settings.ProjectSettings.html) |
+| [App Security](/refguide/app-security/) | [ProjectSecurity](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/security.ProjectSecurity.html) |
+| [Navigation](/refguide/navigation/) | [NavigationDocument](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/navigation.NavigationDocument.html) |
+| [System Texts](/refguide/system-texts/) | [SystemTextCollection](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/texts.SystemTextCollection.html) |
+
+{{< /expandable-table >}}
 
 ## Modules
 
@@ -46,10 +54,14 @@ A module consists of a domain model, model security settings and zero or more do
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/projects-metamodel/18582255.svg" class="no-border" >}}
 
-Studio Pro Guide | Model SDK API docs
+{{< expandable-table >}}
+
+| Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Domain Model](/refguide/domain-model/) | Property [`domainModel`](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.Module.html#domainModel) of Project |
 | [Module Security](/refguide/module-security/) | Property [`moduleSecurity`](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.Module.html#moduleSecurity) of Project |
+
+{{< /expandable-table >}}
 
 ### Documents
 
@@ -61,7 +73,9 @@ In this sense, Module and Folder behave in the exact same way, and thus inherit 
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/projects-metamodel/18582254.svg" class="no-border" >}}
 
-Studio Pro Guide | Model SDK API docs
+{{< expandable-table >}}
+
+| Studio Pro Guide | Model SDK API docs |
 | --- | --- |
 | [Modules](/refguide/modules/) | Property [`modules`](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.Project.html#modules) of Project |
 | [Module](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.Module.html) | |
@@ -69,3 +83,5 @@ Studio Pro Guide | Model SDK API docs
 | [Folder](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.Folder.html) | |
 | [ModuleDocument](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.ModuleDocument.html) | |
 | [Document](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/projects.Document.html) | |
+
+{{< /expandable-table >}}

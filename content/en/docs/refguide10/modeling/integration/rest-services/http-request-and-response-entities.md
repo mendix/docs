@@ -14,11 +14,15 @@ weight: 45
 
 The `HttpRequest` entity has the following attributes:
 
+{{< expandable-table >}}
+
 |  Attribute  |  Type  |  Default Value | Description  |
 |  ---  |  ---  |  ---  |  ---  |
 |  `HttpVersion` (Inherited from `HttpMessage`) |  String  | HTTP/1.1 | The protocol version. You can almost always ignore this value. |
 |  `Uri`  | String  | empty | The full URI for the incoming request, including query parameters. |
 |  `Content` (inherited from `HttpMessage`) |  String  | empty | The body of the request. |
+
+{{< /expandable-table >}}
 
 You can retrieve the request headers via the `HttpHeaders` association.
 
@@ -26,12 +30,16 @@ You can retrieve the request headers via the `HttpHeaders` association.
 
 The `HttpResponse` entity has the following attributes:
 
+{{< expandable-table >}}
+
 |  Attribute  |  Type  |  Default Value | Description  |
 |  ---  |  ---  |  ---  |  ---  |
 |  `HttpVersion` (inherited from `HttpMessage`)  |  String  | HTTP/1.1 | The protocol version. You can almost always ignore this value. |
 |  `StatusCode`  |  Integer  | 200 | The HTTP status code returned by the server.  |
 |  `ReasonPhrase`  |  String  |  OK | A textual representation of the `StatusCode`.  |
 |  `Content`  |  String  | empty | The body of the response. |
+
+{{< /expandable-table >}}
 
 For more information on HTTP status codes, see the [W3C Specification of Status Code Definitions](https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html).
 
@@ -43,10 +51,14 @@ An important `HttpResponse` header is `Content-Type`, which indicates how the co
 
 The `HttpHeader` entity has the following attributes:
 
+{{< expandable-table >}}
+
 |  Attribute  |  Type  |  Default Value | Description  |
 |  ---  |  ---  |  ---  |  ---  |
 |  `Key`  |  String  | empty | Header key. |
 |  `Value`  |  String  | empty | Header value.  |
+
+{{< /expandable-table >}}
 
 ### Why Does Setting `ReasonPhrase` Have No Effect? {#reason-phrase}
 

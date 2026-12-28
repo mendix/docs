@@ -6,12 +6,18 @@ weight: 100
 
 ## 1.2.0
 
+{{< expandable-table >}}
+
 | Story # | Impact | Description |
 | --- | --- | --- |
 | 619692 | Low | Added/triggered TypeDoc for `create` and `createIn` methods. Also fixed incorrect behavior for `create` method of `DatabaseConstraint` from 6.1.0 onwards. |
 | 623947 | Low | Added support for mendix 6.2.0. |
 
+{{< /expandable-table >}}
+
 ## 1.1.1
+
+{{< expandable-table >}}
 
 | Story # | Impact | Description |
 | --- | --- | --- |
@@ -20,11 +26,17 @@ weight: 100
 | 610152 | Low | Improved parsing of model elements in the SDK for better performance. |
 | 614997 | None | Fixed internal-only test meta model, used for unit tests. |
 
+{{< /expandable-table >}}
+
 ## 1.1.0
+
+{{< expandable-table >}}
 
 | Story # | Impact | Description |
 | --- | --- | --- |
 | 600896 | Low | Various meta model updates for Mendix 6.1.0 - see below. |
+
+{{< /expandable-table >}}
 
 The following changes are made per 600896 and pertain exclusively to models made with Mendix 6.1.0 and above:
 
@@ -40,13 +52,19 @@ The following changes are made per 600896 and pertain exclusively to models made
 This release replaces all previous SDK versions as our API endpoints have been changed and finalized.
 Please run `npm update mendixmodelsdk --save`.
 
+{{< expandable-table >}}
+
 | Story # | Impact | Description |
 | --- | --- | --- |
 | 585226 | High | All Model API infrastructure has been moved to Europe and the default endpoint of the API is updated. |
 | 602450 | Low | SDK now throttles requests to avoid spamming our servers. This might degrade performance a little. |
 | 606647 | None | SDK now handles EPIPE errors coming from AWS correctly. |
 
+{{< /expandable-table >}}
+
 ## 1.0.0
+
+{{< expandable-table >}}
 
 | Story # | Impact | Description |
 | --- | --- | --- |
@@ -72,6 +90,8 @@ Please run `npm update mendixmodelsdk --save`.
 | 564149 | None | The Model SDK now ships with a separate "mini-SDK" that is exclusively used for unit testing the SDK itself. |
 | 463511* | None | `IStructure`, `IList`, `IAbstractUnit` and `IEnum` are now (by request) exposed again on top-level. |
 | 463511* | None | `Structure` has a new method called `traverse` to (synchronously) traverse this structure and all contained (not referenced) structures - see its TypeDoc for more information. |
+
+{{< /expandable-table >}}
 
 ('*' means: fixed during this story, but not intrinsically related to this story)
 

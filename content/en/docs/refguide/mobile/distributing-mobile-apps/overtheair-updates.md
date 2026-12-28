@@ -123,7 +123,8 @@ By default OTA updates are disabled for your Native Mobile Profile. To enable th
 Next you must build new binaries with this capability toggled on, and then release the apps to their respective app stores (only users with the new apps will be able to receive OTA updates). To do these things, follow these steps:
 
 1. Click **App** > **Build Native Mobile App**.
-1. Build an app for distribution.
+1. Configure your app information (such as its name, identifier, and version), native dependencies, launcher icons, and splash screen as needed. For configuration instructions, see [Build a Mendix Native App Locally](/refguide/mobile/distributing-mobile-apps/building-native-apps/native-build-locally/) and [Native Template](/refguide/mobile/distributing-mobile-apps/building-native-apps/native-template/).
+1. Build the native app binaries using Android Studio or Xcode, as described in [Building Your Native Mobile App](/refguide/mobile/distributing-mobile-apps/building-native-apps/native-build-locally/#building-app-project).
 
 To make the OTA update functionality available to your users, release the new binaries via the appropriate app stores. If you are testing the functionality you can now install the apps on your test devices.
 

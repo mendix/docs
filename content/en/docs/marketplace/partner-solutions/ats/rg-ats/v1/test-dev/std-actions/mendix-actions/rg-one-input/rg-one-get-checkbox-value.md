@@ -18,13 +18,21 @@ Optionally you can provide a WebElement as search context, to narrow down the se
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
---- | --- | --- | ---
-Widget Name | String | yes | The name of the widget
-Search Context | WebElement | no | Limit the search to the given WebElement
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Widget Name | String | yes | The name of the widget |
+| Search Context | WebElement | no | Limit the search to the given WebElement |
+
+{{< /expandable-table >}}
 
 ## Return Value
 
-Name | Datatype | Description
---- | --- | ---
-Value | Boolean | Value of the checkbox. True if checked, otherwise false.
+{{< expandable-table >}}
+
+| Name | Datatype | Description |
+| --- | --- | --- |
+| Value | Boolean | Value of the checkbox. True if checked, otherwise false. |
+
+{{< /expandable-table >}}

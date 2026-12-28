@@ -104,6 +104,8 @@ To import module packages through the App Explorer in Studio Pro, follow these s
 
 You see a new or replaced module in the **App Explorer**. You also see your changes in the **Changes** pane.
 
+If your app contains an add-on or solution module with the same name as the module in the package, Studio Pro asks whether you want to replace it instead of showing the **Import Module** dialog box. For more information, see the [Replacing an Add-on or Solution Module with an App Module](/refguide/consume-add-on-modules-and-solutions/#replace-with-app-module) section in *Consuming Add-on Modules and Solutions*.
+
 If you are importing a module with the *.mxmodule* extension, a dialog informing you about the imported add-on module is also displayed:
 {{< figure src="/attachments/refguide/modeling/import-and-export/mxmodule-notification.png" class="no-border" >}}
 

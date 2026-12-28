@@ -35,6 +35,8 @@ This is the IP address other servers see when the Mendix application initiates t
 
 Mendix uses the following static IP addresses. If you need more information, file a support ticket with Mendix Support.
 
+{{< expandable-table >}}
+
 | Region | Location | IP Addresses | Default URL |
 | ------ | -------- | ------------ | ----------- |
 | Mendix Cloud Free Tier EU | Ireland (eu-west-1) | `52.18.20.119` <br /> `52.18.122.238` <br /> `52.211.106.230` | `{app-name}-sandbox.mxapps.io`<br/>or<br/>`{app-name}.mxapps.io` |
@@ -49,11 +51,14 @@ Mendix uses the following static IP addresses. If you need more information, fil
 | Mendix Cloud Canada | Canada (ca-central-1) | `3.97.111.124` <br /> `3.98.194.54` <br /> `35.182.171.81` | `{app-name}.apps.ca-1a.mendixcloud.com`<br/>or<br/>`{app-name}-{environment-type}.apps.ca-1a.mendixcloud.com` |
 | Mendix Cloud EU: AWS Frankfurt | Frankfurt (eu-central-1) |  `35.156.112.28` <br /> `35.157.102.14` <br /> `52.58.42.15`| `{app-name}.mendixcloud.com`<br/>or<br/>`{app-name}-{environment-type}.mendixcloud.com` |
 | Mendix Cloud EU: AWS Frankfurt | Frankfurt-2 (eu-central-1) | `3.76.96.252` <br /> `3.125.228.151` <br /> `54.93.126.19` | `{app-name}.apps.eu-1c.mendixcloud.com`<br/>or<br/>`{app-name}-{environment-type}.apps.eu-1c.mendixcloud.com` |
+| Mendix Cloud EU: AWS Frankfurt | Frankfurt-3 (eu-central-1) | `3.122.210.223` <br /> `35.156.205.118` <br /> `51.102.94.159` | `{app-name}.apps.eu-1d.mendixcloud.com`<br/>or<br/>`{app-name}-{environment-type}.apps.eu-1d.mendixcloud.com` |
 | Mendix Cloud EU: AWS Ireland | Ireland (eu-west-1) | `52.18.10.62` <br /> `52.208.39.99` <br /> `99.80.177.69` | `{app-name}.mendixcloud.com`<br/>or<br/>`{app-name}-{environment-type}.mendixcloud.com` |
 | Mendix Cloud SA | São Paulo (sa-east-1) | `15.229.194.124` <br /> `54.232.11.167` <br /> `177.71.150.202` | `{app-name}.apps.sa-1a.mendixcloud.com`<br/>or<br/>`{app-name}-{environment-type}.apps.sa-1a.mendixcloud.com` |
 | Mendix Cloud UK | London (eu-west-2) | `18.130.169.15` <br /> `35.177.185.47` <br /> `52.56.174.215` | `{app-name}.mendixcloud.com`<br/>or<br/>`{app-name}-{environment-type}.mendixcloud.com` |
 | Mendix Cloud US | North Virginia (us-east-1) | `34.197.224.250` <br /> `52.55.243.62` <br /> `52.205.207.103` | `{app-name}.mendixcloud.com`<br/>or<br/>`{app-name}-{environment-type}.mendixcloud.com` |
 | Mendix Cloud US | Oregon (us-west-2) | `35.160.4.29` <br /> `44.236.131.88` <br /> `54.190.172.197` | `{app-name}.apps.us-2a.mendixcloud.com`<br/>or<br/>`{app-name}-{environment-type}.apps.us-2a.mendixcloud.com` |
+
+{{< /expandable-table >}}
 
 #### Accessing AWS Services in Mendix Cloud
 

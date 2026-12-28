@@ -56,6 +56,8 @@ The details of each settings are listed below.
 
 The following settings can be used, depending on the type of metrics being generated:
 
+{{< expandable-table >}}
+
 | Setting | DataType | Manda-tory | Type | Description | Default Value | Examples |
 | --- | --- | --- | --- | --- | --- | --- |
 | `db` | *String* | No | influx | The db to send metrics to | mydb | customDb, metricDb |
@@ -70,6 +72,8 @@ The following settings can be used, depending on the type of metrics being gener
 | `port` | *Int* | No | statsd | The port of the StatsD agent | 8125 | - |
 | `step` | *Duration* | No | all | The step size (reporting frequency) to use | 1m | `1ms`, `2s`, `3m`, `4h`, `5d` or [ISO8601](https://en.wikipedia.org/wiki/ISO_8601) -> `P3Y6M4DT12H30M5S` |
 | `filters` | *Json* | No | all | Custom setting from Mendix to filter metrics | - | [See below](#filters)    
+
+{{< /expandable-table >}}
 
 #### Prometheus{#prometheus}
 
@@ -389,6 +393,8 @@ Other metrics are produced by Micrometer, the library that is used for metrics. 
 
 The Runtime Server produces the following metrics out-of-the-box:
 
+{{< expandable-table >}}
+
 | Name | Type | Tags | Description |
 | --- | --- | --- | --- |
 | **mx.<wbr>runtime.<wbr>stats.<wbr>handler_requests** | counter | `XASId`, `name` | The total number of requests on a request handler (`name`) that were received by a node (`XASId`) since it was started. |
@@ -410,6 +416,8 @@ The Runtime Server produces the following metrics out-of-the-box:
 | **mx.<wbr>odata.<wbr>publish.<wbr>deleted** | counter | `entity` | The total number of objects of a certain entity type (`entity`) that were deleted due to client requests to a [published OData service](/refguide9/published-odata-services/). (introduced in Studio Pro 9.14) |
 | **mx.<wbr>odata.<wbr>retrieve** | counter | `entity` | The total number of objects of a certain entity type (`entity`) that were retrieved from an [OData service](/refguide9/consumed-odata-service/). (introduced in Studio Pro 9.12) |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 Note that the actual name may vary slightly depending on the back end (for example, Prometheus replaces dots by underscores).
 Additionally, a suffix may be added for the unit of the metric (for example, `_bytes`).
@@ -423,6 +431,8 @@ The additional Micrometer metrics are not under our control and might change una
 
 #### System and Process Metrics 
 
+{{< expandable-table >}}
+
 | Name | Type | Description |
 | --- | --- | --- |
 | `system.cpu.count` | gauge | The number of processors available to the Java Virtual Machine. |
@@ -430,7 +440,11 @@ The additional Micrometer metrics are not under our control and might change una
 | `system.load.average.1m` | gauge | The average number of runnable (queued and running) threads on the available processors. |
 | `process.cpu.usage` | gauge | The recent CPU usage for the Java Virtual Machine process (in the range [0…1]). |
 
+{{< /expandable-table >}}
+
 #### Java Virtual Machine Metrics 
+
+{{< expandable-table >}}
 
 | Name | Type | Tags | Description |
 | --- | --- | --- | --- |
@@ -456,9 +470,13 @@ The additional Micrometer metrics are not under our control and might change una
 | `jvm.gc.concurrent.phase.time` | timer | `action`, `cause` | The time spent in the concurrent GC phase. |
 | `jvm.gc.overhead` | gauge | | An approximation of the percent of CPU time used by GC activities over the last lookback period or since monitoring began, whichever is shorter (in the range [0…1]). |
 
+{{< /expandable-table >}}
+
 Refer to the [Java Virtual Machine documentation](https://docs.oracle.com/en/java/javase/17/docs/api/java.management/java/lang/management/ManagementFactory.html) for more details.
 
 #### Jetty HTTP Server Metrics
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -475,7 +493,11 @@ Refer to the [Java Virtual Machine documentation](https://docs.oracle.com/en/jav
 | `jetty.threads.config.min` | gauge | The minimum number of threads in the Jetty pool. |
 | `jetty.threads.config.max` | gauge | The maximum number of threads in the Jetty pool. |
 
+{{< /expandable-table >}}
+
 #### Database Connection Pool Metrics
+
+{{< expandable-table >}}
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -492,6 +514,8 @@ Refer to the [Java Virtual Machine documentation](https://docs.oracle.com/en/jav
 | `commons.pool2.destroyed` | counter | The total number of connections destroyed by the pool over its lifetime. |
 | `commons.pool2.destroyed.by.evictor` | counter | The total number of connections destroyed by the evictor associated with the pool over its lifetime. |
 | `commons.pool2.destroyed.by.borrow.validation` | counter | The total number of connections destroyed by the pool over its lifetime as a result of failing validation during borrowing. |
+
+{{< /expandable-table >}}
 
 ## Read More
 

@@ -1,0 +1,12 @@
+# Mendix custom rule: Optional plurals in parentheses
+# Replaces Microsoft.Plurals
+# Reference: content/en/docs/community-tools/contribute-to-mendix-docs/style-guide/grammar-formatting.md (Plurals in Parentheses)
+# Skips "object(s)", which appears in Studio Pro activity and option names
+# Skips "(s)" after a space, as in "Timeout (s)"
+extends: existence
+message: "Don't add '%s' to a singular noun. Use plural instead."
+link: https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/s/s-es
+level: warning
+ignorecase: true
+raw:
+  - '(?<!object)(?<! )\(s\)|\(es\)'

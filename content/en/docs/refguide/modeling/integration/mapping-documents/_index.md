@@ -86,6 +86,8 @@ Mapping documents rely heavily on two windows. If they are not visible in Studio
 
 ## Properties
 
+{{< expandable-table >}}
+
 | Property | Description |
 | --- | --- |
 | Name | The name of the mapping. |
@@ -99,3 +101,5 @@ Mapping documents rely heavily on two windows. If they are not visible in Studio
 | XML Schema | The name of the XML Schema that this mapping is for. |
 | Start at | Determines which part of the XML structure this mapping defines. |
 | Send empty values | Only applicable for export mappings. If a mapping element is optional and nillable, you need to select whether or not to send the empty values. The default is **Do not send the empty values**. |
+
+{{< /expandable-table >}}

@@ -42,7 +42,7 @@ To create a server user and obtain client credentials, follow these steps:
 2. Go to the **Constants** tab and set the `OIDC.EncryptionKey` constant to a 32-character encryption key. For more information, see [Setting the Encryption Key](/appstore/modules/oidc/#setting-encryption-key).
 
 {{% alert color="info" %}}
-Keep the encryption key private and store it securely in your environment settings.                         
+Keep the encryption key private and store it securely in your environment settings.
 {{% /alert %}}
 
 ## Configuring OIDC SSO

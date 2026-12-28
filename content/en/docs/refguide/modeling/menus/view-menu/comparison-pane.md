@@ -62,11 +62,15 @@ Level 1 displays all documents that differ between the selected revision and you
 
 The task bar contains the following buttons:
 
+{{< expandable-table >}}
+
 | Button | Action | When Enabled |
 |--------|--------|--------------|
 | **Back** | Returns to the previous level | Always disabled at Level 1 (to prevent layout shift) |
 | **Go to** | Opens the selected document and navigates to Level 2 or 3 | Enabled when a document is selected |
 | **Stop comparison** | Closes the comparison and returns to the blank state | Always enabled during an active comparison |
+
+{{< /expandable-table >}}
 
 #### Search Box
 
@@ -82,21 +86,29 @@ Right-click any cell in the grid to access the **Copy** option, which copies the
 
 The document list grid contains the following columns:
 
+{{< expandable-table >}}
+
 | Column | Description | Elements It Shows |
 |--------|-------------|---------------|
 | **Status** | The type of change | An icon and label indicating whether the document was **Added**, **Modified**, or **Deleted** |
 | **Item** | The document name | The name of the changed document (for example, a page, a microflow, or a domain model) |
 | **Module** | The module location | The module that contains the document |
 
+{{< /expandable-table >}}
+
 #### Status Types
 
 The **Status** column shows one of the following types:
+
+{{< expandable-table >}}
 
 | Status | Icon | Meaning | When It Appears |
 |--------|------|---------|-----------------|
 | **Added** | Green circle | A new document was created | The document exists in the current state but not in the selected revision |
 | **Modified** | Yellow circle | Changes were made to an existing document | The document exists in both revisions but has differences |
 | **Deleted** | Red circle with minus | A document was removed | The document existed in the selected revision but not in the current state |
+
+{{< /expandable-table >}}
 
 ## Level 2 and 3: Element and Property Differences
 
@@ -108,6 +120,8 @@ Double-click a document in Level 1 to navigate to Level 2 and Level 3, which app
 
 The task bar at Level 2 and 3 contains the following buttons:
 
+{{< expandable-table >}}
+
 | Button | Action | When Enabled |
 |--------|--------|--------------|
 | **Back** | Returns to Level 1 | Always enabled |
@@ -115,6 +129,8 @@ The task bar at Level 2 and 3 contains the following buttons:
 | **Expand all** | Expands all collapsed property tree rows in Level 3 | Always enabled when viewing Level 3 |
 | **Collapse all** | Collapses all expanded property tree rows in Level 3 | Always enabled when viewing Level 3 |
 | **Stop comparison** | Closes the comparison and returns to the blank state | Always enabled during an active comparison |
+
+{{< /expandable-table >}}
 
 ### Context Menu
 
@@ -124,10 +140,14 @@ Right-click any cell in either the Level 2 or Level 3 grid to access the **Copy*
 
 The Level 2 grid shows all changed elements within the selected document:
 
+{{< expandable-table >}}
+
 | Column | Description | What It Shows |
 |--------|-------------|---------------|
 | **Status** | The type of change | An icon and label indicating whether the element was added, modified, or deleted |
 | **Item** | The element name | The name of the changed element (for example, a widget, entity, or activity) |
+
+{{< /expandable-table >}}
 
 Hover over any cell to see the full value in a tooltip.
 
@@ -135,11 +155,15 @@ Hover over any cell to see the full value in a tooltip.
 
 The Level 3 grid shows the property-level differences for the element selected in Level 2:
 
+{{< expandable-table >}}
+
 | Column | Description | What It Shows |
 |--------|-------------|---------------|
 | **Property** | The property name | The name of the property that changed, shown as a tree structure |
 | **Older** | The value in the selected revision | The property value as it was in the historical revision |
 | **Newer** | The value in the current state | The property value as it is in your current working state |
+
+{{< /expandable-table >}}
 
 Property paths are consolidated into a tree view. Grey rows represent intermediate path levels that do not have a direct value. The row order reflects the top-to-bottom, left-to-right order that the corresponding components appear in their dialog boxes.
 
@@ -160,19 +184,56 @@ These versions open in a separate tab in read-only mode. You cannot edit the doc
 
 The table below shows which version opens when you click **Go to** or double-click a document:
 
+{{< expandable-table >}}
+
 | Status | Compare to Current State | Compare Revisions |
 |--------|--------------------------|-------------------|
-| **Added** | The current version opens in edit mode | The version from the newer revision opens in read-only mode |
-| **Modified** | The current version opens in edit mode | The version from the newer revision opens in read-only mode |
-| **Deleted** | The version from the selected revision opens in read-only mode | The version from the older revision opens in read-only mode |
+| **Added** | The current version opens in edit mode. | The version from the newer revision opens in read-only mode. |
+| **Modified** | The current version opens in edit mode when you click **Go to**. When you double-click a microflow, nanoflow, or workflow, both versions open in the [split view](#split-view). | The version from the newer revision opens in read-only mode when you click **Go to**. When you double-click a microflow, nanoflow, or workflow, both versions open in the [split view](#split-view). |
+| **Deleted** | The version from the selected revision opens in read-only mode. | The version from the older revision opens in read-only mode. |
+
+{{< /expandable-table >}}
 
 To open a specific version, right-click a document in Level 1, select **View**, and then select one of the following options:
+
+{{< expandable-table >}}
 
 | Option | What Opens | Available For |
 |--------|------------|---------------|
 | **Older** | The version from the older revision, in read-only mode | Modified and deleted documents |
 | **Newer** | The version from the newer revision, in read-only mode | Added and modified documents, when comparing two revisions |
 | **Current** | The document as it is in your app now, in edit mode | Added and modified documents |
+
+{{< /expandable-table >}}
+
+### Split View for Modified Documents {#split-view}
+
+{{% alert color="info" %}}
+Split view is available in Studio Pro 11.18 and above.
+{{% /alert %}}
+
+When you double-click a modified document of one of the following types in Level 1, both versions of the document open side by side in a single tab:
+
+* Microflows
+* Nanoflows
+* Workflows
+
+The tab title is the document name followed by *(Diff)*.
+
+The older version is on the left and the newer version is on the right. Each side has a header that shows the version name, the date of the revision, and the short revision hash. When you compare a revision to your current state, the right side is labeled **Current**. Drag the divider between the sides to resize them.
+
+Both sides are read-only. When you compare a revision to your current state, the right side shows the document as it was last saved, so it does not include changes you have not saved yet. It is also separate from the editor of the same document, so selecting or editing in one does not affect the other.
+
+If you double-click the same document again, Studio Pro activates the open tab instead of opening a second one. The split view tabs close when you stop the comparison.
+
+The split view applies only to double-clicking a document in Level 1:
+
+* Clicking **Go to** opens a single version, as described in the table above
+* The **View** context menu options open a single version
+* Added and deleted documents have only one version, so they open a single version
+* Other document types open a single version
+
+If Studio Pro cannot load one of the versions, it opens a single version instead.
 
 ### Other Document Types
 
@@ -188,7 +249,7 @@ When you are comparing a revision to your current state and save changes to your
 
 ## Stopping a Comparison
 
-Click **Stop comparison** to close the comparison. This action closes the **Comparison** pane and returns it to a blank state. Documents that were open in their current version remain open in the editor. The pane closes read-only versions.
+Click **Stop comparison** to close the comparison. This action closes the **Comparison** pane and returns it to a blank state. Documents that were open in their current version remain open in the editor. The pane closes read-only versions and split view tabs.
 
 In the blank state, the **Comparison** pane displays a message with a link to start a new comparison. The **Go to** and **Stop comparison** buttons are disabled until a new comparison is started.
 

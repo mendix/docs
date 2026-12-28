@@ -127,6 +127,8 @@ An object with the following key-value pairs:
 
 **Error Codes**
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set project_id and environment_id parameters. |
@@ -134,6 +136,8 @@ An object with the following key-value pairs:
 | 403 | NO_ACCESS | The user does not have access to the backups of this environment. |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
 | 500 | SNAPSHOT_LISTING_FAILED | An error occurred while listing the backups. Please contact Support. |
+
+{{< /expandable-table >}}
 
 **Example Output**
 
@@ -237,6 +241,8 @@ A JSON object with the following key-value pairs:
 
 **Error Codes**
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set project_id and environment_id parameters. |
@@ -247,6 +253,8 @@ A JSON object with the following key-value pairs:
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
 | 404 | NOT_FOUND | Snapshot not found. |
 | 500 | SERVICE_UNAVAILABLE | Operation failed. Please try again later or contact Support if the problem persists. |
+
+{{< /expandable-table >}}
 
 **Example Output**
 
@@ -310,6 +318,8 @@ An object with the following key-value pairs:
 
 **Error Codes**
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set project_id and environment_id parameters. |
@@ -318,6 +328,8 @@ An object with the following key-value pairs:
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
 | 404 | NOT_FOUND | Snapshot not found. |
 | 500 | SERVICE_UNAVAILABLE | Operation failed. Please try again later or contact Support if the problem persists. |
+
+{{< /expandable-table >}}
 
 **Example Output**
 
@@ -386,6 +398,8 @@ An object with the following key-value pairs:
 
 **Error Codes**
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set project_id and environment_id parameters. |
@@ -395,6 +409,8 @@ An object with the following key-value pairs:
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
 | 404 | NOT_FOUND | Snapshot not found. |
 | 500 | SERVICE_UNAVAILABLE | Operation failed. Please try again later or contact Support if the problem persists.|
+
+{{< /expandable-table >}}
 
 **Example Output**
 
@@ -460,6 +476,8 @@ An object with the following key-value pairs:
 
 **Error Codes**
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set project_id and environment_id parameters. |
@@ -468,6 +486,8 @@ An object with the following key-value pairs:
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
 | 404 | NOT_FOUND | Snapshot not found. |
 | 404 | NOT_FOUND | Archive not found. |
+
+{{< /expandable-table >}}
 
 **Example Output**
 
@@ -542,6 +562,8 @@ An object with the following key-value pairs:
 
 **Error Codes**
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set project_id and environment_id parameters. |
@@ -550,6 +572,8 @@ An object with the following key-value pairs:
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
 | 404 | NOT_FOUND | Snapshot not found. |
 | 500 | SERVICE_UNAVAILABLE | Operation failed. Please try again later or contact Support if the problem persists. |
+
+{{< /expandable-table >}}
 
 **Example Output**
 
@@ -602,6 +626,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 
 **Error Codes**
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set project_id and environment_id parameters. |
@@ -609,6 +635,8 @@ Mendix-ApiKey:  26587896-1cef-4483-accf-ad304e2673d6
 | 403 | NO_ACCESS | The user does not have access to the backups of this environment. |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
 | 500 | SERVICE_UNAVAILABLE | Operation failed. Please try again later or contact Support if the problem persists. |
+
+{{< /expandable-table >}}
 
 **Example Output**
 
@@ -676,6 +704,8 @@ An object with the following key-value pairs:
 
 **Error Codes**
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set project_id and environment_id parameters. |
@@ -689,6 +719,8 @@ An object with the following key-value pairs:
 | 403 | NO_ACCESS | The user does not have access to the backups of this environment. |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
 | 500 | SERVICE_UNAVAILABLE | Operation failed. Please try again later or contact Support if the problem persists. |
+
+{{< /expandable-table >}}
 
 **Example Output**
 
@@ -754,6 +786,8 @@ An object with the following key-value pairs:
 
 **Error Codes**
 
+{{< expandable-table >}}
+
 | HTTP Status | Error code | Description |
 | --- | --- | --- |
 | 400 | INVALID_PARAMETERS | Not enough parameters given. Please set project_id and environment_id parameters. |
@@ -761,6 +795,8 @@ An object with the following key-value pairs:
 | 400 | NOT_FOUND | Restore not found |
 | 403 | NO_ACCESS | The user does not have access to the backups of this environment. |
 | 404 | ENVIRONMENT_NOT_FOUND | Environment not found. |
+
+{{< /expandable-table >}}
 
 **Example Output**
 

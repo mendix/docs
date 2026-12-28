@@ -38,11 +38,15 @@ Through upgrades, the centralized team can push common functionality to the diff
 
 The solution value chain and lifecycle consists of three important phases:
 
+{{< expandable-table >}}
+
 | Phase | Party | Purpose |
 | --- | --- | --- |
 | Building the solution core | ISV | Create a solution that is designed for adaptation. New versions are periodically released. |
 | Implementing for a customer | ISV, the customer, or an implementation partner | Adapt the solution to the individual customer's need and apply upgrades. Include changes to UI, data, logic, or integration in the customer landscape. |
 | Consuming in production | Customer | Production usage of the application by the customer. Functional admins can perform day-to-day tasks. |
+
+{{< /expandable-table >}}
 
 The solution lifecycle can be visualized in this diagram:
 
@@ -76,14 +80,22 @@ These different parts work together in the customer implementation. It is import
 
 This table describes the three main functional parts in more detail:
 
+{{< expandable-table >}}
+
 | Part | IP-Protected | Responsibility | Upgradable | Purpose |
 | --- | --- | --- | --- | --- |
 | Immutable common core | Yes | Build team | Yes, drop-in | Core of the application (for example, data model, workflow actions, standard integrations) |
 | Adaptable core | No | Build team for shared documents, implementation team for customer documents | Yes, fine-grained merge | Customer specific changes to the model (for example: workflows, data model extensions, customizable pages and snippets, theming, extendable microflows, translation and jargon) |
 | Customer-specific extensions | No | Implementation team | Not needed | Added features for the customer (for example, integration with existing systems, additional visualizations) |
 
+{{< /expandable-table >}}
+
 ## IP Protection {#ip-protection}
 
 To ensure that the intellectual property (IP) that is created while [building the solution core](#lifecycle) is not disclosed to implementation teams or to customers, you can [apply IP protection](/appstore/creating-content/sol-ip-protection/). This will also render those components immutable, and make it easier to upgrade, as there will never be any merge conflicts.
+
+{{% alert color="warning" %}}
+As of Studio Pro 11.18, add-on and solution modules are deprecated. No feature replaces the IP protection that these modules provide. To protect your IP, use legal frameworks, traditional coding solutions (for example, Java), or both. For more information, see [Substitute Features for Add-On and Solution Modules](/refguide/substitute-features/).
+{{% /alert %}}
 
 ## Documents in This Section

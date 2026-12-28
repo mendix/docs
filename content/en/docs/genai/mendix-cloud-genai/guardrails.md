@@ -37,6 +37,8 @@ The **Guardrails** tab is available for text generation resources only. It shows
 
 A guardrail does not evaluate every part of a request. The following table shows which content the guardrail evaluates:
 
+{{< expandable-table >}}
+
 | Content | Evaluated |
 | --- | --- |
 | User messages, including earlier messages in the conversation history | Yes |
@@ -45,6 +47,8 @@ A guardrail does not evaluate every part of a request. The following table shows
 | Tool definitions, such as tool descriptions and input schemas | No |
 | Tool call arguments that the model generates | No |
 | Tool results that your app returns to the model | No |
+
+{{< /expandable-table >}}
 
 Because tool content is not evaluated, a guardrail does not block or mask sensitive information that the model passes to a tool or that a tool returns.
 

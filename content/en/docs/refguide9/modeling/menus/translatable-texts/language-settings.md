@@ -72,6 +72,8 @@ You cannot add custom languages that are not listed in supported languages below
 
 The list below is provided to enable you to quickly evaluate if Mendix supports your desired language.
 
+{{< expandable-table >}}
+
 | Language | Region | Locale | Available Since |
 | --- | --- | --- | --- |
 | Albanian | Albania | sq_AL | 9.0.5 |
@@ -216,11 +218,17 @@ The list below is provided to enable you to quickly evaluate if Mendix supports 
 | Vietnamese | Vietnam | vi_VN | 9.0.5 |
 | Welsh | Wales | cy_GB | 9.0.5 |
 
+{{< /expandable-table >}}
+
 ## List of Deprecated Languages
 
 You can find the list of deprecated languages in the table below:
+
+{{< expandable-table >}}
 
 | Language                     | Region                | Locale   | Available Since | Deprecated In |
 | ---------------------------- | --------------------- | -------- | --------------- | ------------- |
 | Japanese (Imperial calendar) | Japan                 | ja_JP_JP | 9.0.5           | 9.6.0         |
 | Serbian (Cyrillic)           | Serbia and Montenegro | sr_CS    | 9.0.5           | 9.14.0        |
+
+{{< /expandable-table >}}

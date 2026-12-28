@@ -24,17 +24,25 @@ Converts all characters in the string to lowercase.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value             | Type   |
 | ----------------- | ------ |
 | String to convert | String |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                               | Type   |
 | ----------------------------------- | ------ |
 | The same string, but all lowercase. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -58,17 +66,25 @@ Converts all characters in the string to uppercase.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value             | Type   |
 | ----------------- | ------ |
 | String to convert | String |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                               | Type   |
 | ----------------------------------- | ------ |
 | The same string, but all uppercase. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -92,25 +108,37 @@ Determines the length of a string.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value             | Type   |
 | ----------------- | ------ |
 | String to find length of | String |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                | Type    |
 | -------------------- | ------- |
 | Length of the string | Integer |
 
+{{< /expandable-table >}}
+
 ### Examples
+
+{{< expandable-table >}}
 
 | Input | Output |
 | --- | --- |
 | `length('thisismystring')` | 14 |
 | `length($MyString)` and `MyString = 'qwer'` | 4 |
 | `length($MyString)` and `MyString` is empty | 0 |
+
+{{< /expandable-table >}}
 
 ## substring
 
@@ -120,19 +148,27 @@ Retrieves a substring of a string. Note that the first character of a string is 
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                       | Type    |
 | ------------------------------------------- | ------- |
 | Subject                                     | String  |
 | Start position of the substring             | Integer |
 | Desired length of the result **(optional)** | Integer |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | A part of the original string, starting at the start position with a length equal to the desired length. If no desired length is specified, will return a substring starting at the start position and ending at the end of the string. | String |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 The function will output an error for the following:
@@ -181,19 +217,27 @@ Finds the position of the first occurrence of the substring in the string.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                  | Type    |
 | ------------------------------------------------------ | ------- |
 | Original string, the string that you want to search in | String  |
 | Substring that you want to search for                  | String  |
 | Start location to begin the search from **(optional)** | Integer |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type    |
 | ------------------------------------------------------------ | ------- |
 | The first location of the substring in the original string. Will return `-1` if the substring does not occur at all in the original string. | Integer |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -241,19 +285,27 @@ Finds the position of the last occurrence of a substring in the original string.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                  | Type    |
 | ------------------------------------------------------ | ------- |
 | Original string, the string that you want to search in | String  |
 | Substring that you want to search for                  | String  |
 | Last location to be searched **(optional)**            | Integer |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type    |
 | ------------------------------------------------------------ | ------- |
 | The last location of the substring in the original string. Will return `-1` if the substring does not occur at all in the original string. | Integer |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -327,18 +379,26 @@ This function is case-sensitive.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                  | Type   |
 | ------------------------------------------------------ | ------ |
 | Original string, the string that you want to search in | String |
 | Substring that you want to search for                  | String |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                               | Type    |
 | --------------------------------------------------- | ------- |
 | Whether the original string contains the substring. | Boolean |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -362,18 +422,26 @@ Determines whether a string starts with the specified substring.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                  | Type   |
 | ------------------------------------------------------ | ------ |
 | Original string, the string that you want to search in | String |
 | Substring that you want to search for                  | String |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                  | Type    |
 | ------------------------------------------------------ | ------- |
 | Whether the original string starts with the substring. | Boolean |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -397,18 +465,26 @@ Determines whether a string ends with the specified substring.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                  | Type   |
 | ------------------------------------------------------ | ------ |
 | Original string, the string that you want to search in | String |
 | Substring that you want to search for                  | String |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                | Type    |
 | ---------------------------------------------------- | ------- |
 | Whether the original string ends with the substring. | Boolean |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -432,17 +508,25 @@ Removes all the whitespace at the beginning and end of a string.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value    | Type   |
 | -------- | ------ |
 | A string | String |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                    | Type   |
 | -------------------------------------------------------- | ------ |
 | Same string, but without spaces at the beginning and end. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -466,10 +550,14 @@ Checks to see if a string matches a given regular expression.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                       | Type   |
 | --------------------------- | ------ |
 | String to try and match     | String |
 | Regular expression to match | String |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The regular expression must be provided as a string. Although it uses the same format for regular expressions, you cannot use a [regular expression](/refguide9/regular-expressions/) resource document in this function.
@@ -488,9 +576,13 @@ Please note that this function call uses the regular expression language provide
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                              | Type    |
 | ---------------------------------- | ------- |
 | Whether the string matches or not. | Boolean |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -525,11 +617,15 @@ Replaces all occurrences of a regular expression with another string.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | The string to search in                                      | String |
 | The regular expression to match; if you want to search for a literal string, enclose it between `\Q` and `\E` (for example, `\QPaul S. Mueller\E` will search for the string `Paul S. Mueller`, without interpreting the dot as a wildcard) | String |
 | The string to be substituted for each match (this does not support backreferences, substitutions, or captures) | String |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The regular expression must be provided as a string. Although it uses the same format for regular expressions, you cannot use a [regular expression](/refguide9/regular-expressions/) resource document in this function.
@@ -548,9 +644,13 @@ Please note that this function call uses the regular expression language provide
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | The original string, with all occurrences of the regular expression replaced by the replacement string. If the regular expression does not occur in the string, the original is returned. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -586,11 +686,15 @@ Replaces the first occurrence of the regular expression with a replacement strin
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | The string to search in                                      | String |
 | The regular expression to match; if you want to search for a literal string, enclose it between `\Q` and `\E` (for example, `\QPaul S. Mueller\E` will search for the string `Paul S. Mueller`, without interpreting the dot as a wildcard) | String |
 | The string to be substituted for the first match (this does not support backreferences, substitutions, or captures) | String |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The regular expression must be provided as a string. Although it uses the same format for regular expressions, you cannot use a [regular expression](/refguide9/regular-expressions/) resource document in this function.
@@ -609,9 +713,13 @@ Please note that this function call uses the regular expression language provide
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | The original string, with the first occurrence of the regular expression replaced by the replacement string. If the regular expression does not occur in the string, the original is returned. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -635,10 +743,14 @@ The `+` operator can be used to concatenate two strings or a string and a number
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value            | Type                          |
 | ---------------- | ----------------------------- |
 | First parameter  | String, integer/long, decimal |
 | Second parameter | String, integer/long, decimal |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 
@@ -650,9 +762,13 @@ At least one of the parameters must be of type string.
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | A new string that is the literal concatenation of the two input parameters. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -694,17 +810,25 @@ For example:
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value             | Type   |
 | ----------------- | ------ |
 | String to convert | String |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                    | Type   |
 | ------------------------ | ------ |
 | The string, URL-encoded. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -728,17 +852,25 @@ Converts a string back from a URL. The opposite of [urlEncode](#urlEncode).
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                           | Type   |
 | ------------------------------- | ------ |
 | A URL-encoded string to convert | String |
+
+{{< /expandable-table >}}
 
 ### Output
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                    | Type   |
 | ------------------------ | ------ |
 | The string, URL-decoded. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 

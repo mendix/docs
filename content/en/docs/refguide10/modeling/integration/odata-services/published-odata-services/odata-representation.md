@@ -10,6 +10,8 @@ This document describes how entities are represented in a published OData servic
 
 ## Attributes {#attributes}
 
+{{< expandable-table >}}
+
 | Mendix Data Type | Edm Type | Attribute Value | Atom XML Representation |
 | --- | --- | --- | --- |
 | ID ¹| Edm.Int64 | 3940649673954387 | 3940649673954387 |
@@ -24,6 +26,8 @@ This document describes how entities are represented in a published OData servic
 | Long ¹ | Edm.Int64 | 3940649673954387 | 3940649673954387 |
 | String ³ | Edm.String | John | John |
 | String exposed as GUID ⁵ | Edm.Guid | 1B4E28BA-2FA1-11D2-883F-0016D3CCA427 | 1b4e28ba-2fa1-11d2-883f-0016d3cca427 |
+
+{{< /expandable-table >}}
 
 <small>¹ When using Excel to import an OData source, long numbers may seem cut off. This is due to a restriction in the data type Microsoft uses. For more information, see [Last digits are changed to zeroes when you type long numbers in cells of Excel](https://support.microsoft.com/en-us/kb/269370).<br />
 ² Even though the binary data type is not supported, the FileDocument and Image system entities are supported and represented as Base64-encoded strings with the `Edm.Binary` type.<br />

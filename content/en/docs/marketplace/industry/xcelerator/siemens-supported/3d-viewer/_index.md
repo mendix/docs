@@ -17,6 +17,8 @@ This app service does the heavy-lifting for you so you do not have to build a 3D
 
 Here is an overview of what the 3DViewer contains:
 
+{{< expandable-table >}}
+
 | Item | Name |
 | ---  | --- |
 | [Predefined entities](/appstore/industry/3d-viewer/installation-configuration/#predefined-entities) | ModelDocument, Pagination, Markup, MxChildDocument, MxModelDocument |
@@ -25,6 +27,8 @@ Here is an overview of what the 3DViewer contains:
 | [Nanoflow](/appstore/industry/3d-viewer/installation-configuration/#nanoflow) | CreateModelDocumentFromFileDocument, GetMarkupsFromMendix, GetModelListFromMendix |
 | [Java action](/appstore/industry/3d-viewer/installation-configuration/#java-action) | VisServerAction |
 | [Widgets](/appstore/industry/3d-viewer/installation-configuration/#widgets) | Container3D, Markup builder, Measurement, PMI tree, PS tree, PS tree table, Section view, Toolbar item camera mode, Toolbar item camera orientation, Toolbar item explode slider, Toolbar item fit all, Toolbar item render mode, Toolbar item selection mode, Toolbar item snapshot, Uploader, Viewer, Preference |
+
+{{< /expandable-table >}}
 
 In most cases, you will only need what is contained in the **Viewer3D/USE_ME** folder. The content in the **Internal** folder is for internal use only and you will not need it.
 

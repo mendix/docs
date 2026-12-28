@@ -109,12 +109,16 @@ For a type-safe representation of a stored procedure's **IN**, **OUT**, or **INO
 
 The following table outlines which specialization to use to refer to each SQL primitive type.
 
+{{< expandable-table >}}
+
 | SQL Primitive Type | Specialization                          |
 | ------------------ | --------------------------------------- |
 | Decimals           | **DatabaseConnector.ParameterDecimal**  |
 | Natural numbers    | **DatabaseConnector.ParameterLong**     |
 | Dates              | **DatabaseConnector.ParameterDateTime** |
 | Character types    | **DatabaseConnector.ParameterString**   |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/appstore/platform-supported-content/modules/database-connector/database/primitive-types-parameters.png" class="no-border" >}}
 

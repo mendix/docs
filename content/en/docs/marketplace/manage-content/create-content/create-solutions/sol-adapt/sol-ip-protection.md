@@ -10,6 +10,10 @@ description: "Protect intellectual property in solutions, app services, and conn
 
 When selling solutions or components that are created in Mendix, and where the customer or partner gets access to the model, you should consider protecting the intellectual property (IP) of that content. In addition, you want to ensure that developers use the implementation as intended, and protect any custom usage metering so that customers cannot accidentally or intentionally disable it. Therefore, it is a good idea to consider applying at least some IP protection to your solutions and components.
 
+{{% alert color="warning" %}}
+As of Studio Pro 11.18, add-on and solution modules are deprecated. No feature replaces the IP protection that these modules provide. To protect your IP, use legal frameworks, traditional coding solutions (for example, Java), or both. For more information, see [Substitute Features for Add-On and Solution Modules](/refguide/substitute-features/).
+{{% /alert %}}
+
 ## The Importance of IP Protection
 
 Reusable solutions, app services, connectors, and other modules contain IP in the form of app model content, such as microflows. This reusable content can be monetized. When you build a business around these types of sellable content, there is a risk associated with the loss of your IP. If customers copy your IP without compensating you as the publisher, then you lose out on part of your potential revenue.

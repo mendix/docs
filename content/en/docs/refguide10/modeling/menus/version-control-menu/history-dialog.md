@@ -32,6 +32,8 @@ A unique alphanumeric identifier of the revision in the repository. The revision
 
 A visual summary of the changes in the selected revision, each icon represents different type of change:
 
+{{< expandable-table >}}
+
 | Icon | Change Type | Notes |
 | --- | --- | --- |
 | {{< figure src="/attachments/refguide10/modeling/menus/version-control-menu/history-dialog/MergeRevision.png" width=32 alt="Merge commit icon" class="no-border" >}} | Merge commit | Indicates that the commit is a merge of two different commits.<br/>Hovering over will show both the parent [revisions](#revision). |
@@ -39,6 +41,8 @@ A visual summary of the changes in the selected revision, each icon represents d
 | {{< figure src="/attachments/refguide10/modeling/menus/version-control-menu/history-dialog/RevChangesDisk.png" width=32 alt="Changes on disk icon" class="no-border" >}} | Changes on disk | Indicates that there were changes on disk.<br/>For example, a file was added or removed. |
 | {{< figure src="/attachments/refguide10/modeling/menus/version-control-menu/history-dialog/RevChangesVersion.png" width=32 alt="Studio Pro changes icon" class="no-border" >}} | Studio Pro changes | Indicates that there was a change to the Studio Pro version used to work with the app.<br/>For example, when upgrading the app from a previous version to the latest one. |
 | {{< figure src="/attachments/refguide10/modeling/menus/version-control-menu/history-dialog/Solution.png" width=32 alt="Solution version changes icon" class="no-border" >}} | Solution version changes | Indicates that a [solution module](/refguide10/configure-add-on-and-solution-modules/) used in the app was updated. |
+
+{{< /expandable-table >}}
 
 Hover over this column in Studio Pro to get a textual summary of the changes.
 

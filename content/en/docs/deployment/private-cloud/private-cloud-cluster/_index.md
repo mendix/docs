@@ -42,6 +42,8 @@ Should you consider using a connected environment, the following URLs should be 
 All services listed in the table below use the HTTPS protocol (port 443).
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | URL | Description |
 |-----|-------------|
 | `https://interactor-bridge.private-cloud.api.mendix.com` | Websocket based main communication API |
@@ -50,6 +52,8 @@ All services listed in the table below use the HTTPS protocol (port 443).
 | `https://private-cloud.registry.mendix.com` | Legacy OCI registry with Mendix Operator container images |
 | `https://subscription-api.mendix.com` | Service to verify call-home license |
 | `https://privatecloud.mendixcloud.com` | Private Cloud Portal (used to register names of Storage Plans) |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The `private-cloud.registry.mendix.com` container registry will be decommissioned on August 1, 2027.

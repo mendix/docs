@@ -15,6 +15,6 @@ In agentic development, you give an AI agent a development goal, and the agent c
 * **Maia** – Use the agent built into Studio Pro. Maia uses the Mendix platform AI service by default, and you can also connect it to your own LLM. For more information, see [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/).
 * **Your own agent in Studio Pro** – Run your own AI agent in the built-in Studio Pro terminal, or connect it from another tool through MCP. For more information, see [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/).
 
-If you are new to agentic development in Mendix, start with Maia when you work in Studio Pro, and with Mendix CLI when you work in an AI agent of your own. To compare all three, see the [Choosing Your Approach](/refguide/introduction-to-agentic-development/#choosing-your-approach) section of *Introduction to Agentic Development*.
+If you are new to agentic development in Mendix, start with Maia when you work in Studio Pro, and with Mendix CLI when you work with your own AI agent. To compare all three, see the [Choosing Your Approach](/refguide/introduction-to-agentic-development/#choosing-your-approach) section of *Introduction to Agentic Development*.
 
 ## Documents in This Category

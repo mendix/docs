@@ -22,8 +22,8 @@ In Studio Pro 11.8 and above, the earlier document-specific tools, such as Maia 
 
 Next to the chat, the [in-editor recommenders](/refguide/preferences-dialog/#in-editor-recommender) and [Best Practice Recommender](/refguide/best-practice-recommender/) provide guidance as you model your app.
 
-{{% alert type="info" %}}
-In Studio Pro 11.7 and below, Maia Make capabilities are available through separate tools. See the relevant [Make Make Capabilities](/refguide/maia-make/#maia-make-capabilities-overview) documentation for information about accessing and using each tool.
+{{% alert color="info" %}}
+In Studio Pro 11.7 and below, Maia Make capabilities are available through separate tools. See the relevant [Maia Make Capabilities](/refguide/maia-make/#maia-make-capabilities-overview) documentation for information about accessing and using each tool.
 {{% /alert %}}
 
 ## Discover and Learn {#discover-and-learn}
@@ -82,7 +82,7 @@ Logic defines how your app behaves. In Mendix, you model logic with microflows, 
 
 Maia helps in the following ways:
 
-* Maia Make – Maia Make generates and changes microflow, nanoflows, or rules from a description. The support of nanoflows and rules are in 11.18 and above. For the current scope per document type, see the [Supported Document Types](/refguide/maia-make/#supported-document-types) section of *Maia Make Capabilities*.
+* Maia Make – Maia Make generates and changes microflows, nanoflows, and rules from a description. Nanoflows and rules are supported in Studio Pro 11.18 and above. For the current scope per document type, see the [Supported Document Types](/refguide/maia-make/#supported-document-types) section of *Maia Make Capabilities*.
 * [Logic Recommender](/refguide/logic-recommender/) – The Logic Recommender recommends the next best activity while you model a microflow, nanoflow, or rule, and prefills its parameters. 
 * [Validation Assist](/refguide/validation-assist/) – Validation Assist helps you build validation microflows with pre-built expressions, for example, for a button with the **Save changes** on-click event. 
 

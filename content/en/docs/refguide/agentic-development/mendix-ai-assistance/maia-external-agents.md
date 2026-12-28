@@ -77,7 +77,7 @@ An agent can use both the Mendix CLI MCP server and the Studio Pro MCP Server. T
 
 ## Extend Maia with External Tools {#extend-maia}
 
-The [Maia MCP Client](/refguide/maia-mcp/#) lets Maia call tools from remote MCP servers during a conversation. For example, Maia can look up design assets or interact with a source code platform. Studio Pro includes a catalog of preset servers. In Studio Pro 11.17 and below, it also includes a preset connection to the Mendix Marketplace. In Studio Pro 11.18 and above, Maia has built-in Marketplace tools instead.
+The [Maia MCP Client](/refguide/maia-mcp/) lets Maia call tools from remote MCP servers during a conversation. For example, Maia can look up design assets or interact with a source code platform. Studio Pro includes a catalog of preset servers. In Studio Pro 11.17 and below, it also includes a preset connection to the Mendix Marketplace. In Studio Pro 11.18 and above, Maia has built-in Marketplace tools instead.
 
 Tools from a new server are disabled by default, so you can choose which tools Maia has access to and enable only the ones you need.
 

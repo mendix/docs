@@ -93,7 +93,7 @@ With agents, you spend less time building each document by hand in Studio Pro, a
 
 {{< /expandable-table >}}
 
-An agent of your own that you connect to Studio Pro can use the same capabilities as Maia, except for Plan Mode. For the document types that Maia supports, see the [Supported Document Types](/refguide/maia-make/#supported-document-types) section of *Maia Make Capabilities*.
+Your own AI agent, when connected to Studio Pro, can use the same capabilities as Maia, except for Plan Mode. For the document types that Maia supports, see the [Supported Document Types](/refguide/maia-make/#supported-document-types) section of *Maia Make Capabilities*.
 
 Mendix CLI adds a way of working in which you do not need Studio Pro while the agent builds. Studio Pro is then the place where you review the app, refine it, and confirm that it is valid.
 
@@ -146,7 +146,7 @@ You can use different approaches for different parts of the work. For example, y
 
 Keep the following points in mind when you combine approaches:
 
-* Use one at a time on the same app. Do not change an app in Studio Pro and through Mendix CLI at the same time. This also applies to an agent in the Studio Pro terminal that has access to Mendix CLI.
+* Use one approach at a time on the same app. Do not change an app in Studio Pro and through Mendix CLI at the same time. This also applies to an agent in the Studio Pro terminal that has access to Mendix CLI.
 * Commit before you switch. This gives you a clear point to return to.
 * Check the Mendix version. If your release of Mendix CLI does not support the version of your app, the first save upgrades the app. After that, you can open the app only in Studio Pro of the new version or above. For more information, see the [Supported Mendix Versions](/refguide/mendix-cli/#supported-versions) section of *Agentic Development with Mendix CLI*.
 * Give every agent the same conventions. For Studio Pro, project-level [agent instructions](/refguide/maia-agent-instructions/) are in `skillssource/AGENTS.md`. For Mendix CLI, add an `AGENTS.md` file to your app folder.
@@ -195,7 +195,7 @@ Developers, business analysts, and agents all work with the same model documents
 Agents also make model-driven development stronger. Maia helps in the following areas:
 
 * Starting – Maia generates a first version of an app, a module, or a document. You do not start from an empty model.
-* Learning – New developers can learn Mendix concepts  and ask questions in the [Maia Make chat](/refguide/maia-chat/) while they model.
+* Learning – New developers can learn Mendix concepts and ask questions in the [Maia Make chat](/refguide/maia-chat/) while they model.
 * Understanding – [Maia Explain](/refguide/maia-explain/) describes the purpose and details of existing logic and pages. This helps when you take over an app that someone else built.
 * Repetitive work – Maia creates overview pages, validation logic, translations, and similar repetitive parts. You can focus on the parts that need your expertise.
 * Consistency – [Agent instructions](/refguide/maia-agent-instructions/) and [agent skills](/refguide/maia-agent-skills/) let Maia and other agents apply your team conventions, such as naming rules, every time they create a document.

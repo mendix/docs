@@ -863,9 +863,11 @@ You can create your own APIs within your Mendix app and secure the end point ove
 2. Use **Custom** as the authentication method to secure the endpoint with an access token.
 3. Select the `OIDC.APIAuthentication` microflow from the **OIDC.APIAuthentication** folder of the module which has `HTTPRequest` as the input and returns `System.User` as the output.
 
-### Using `APIAuthentication` for Client Credentials Grant
+The `APIAuthentication` microflow only requires a valid OAuth access token issued by your IdP. It works regardless of the grant or flow the client used to obtain the token, for example, the client credentials grant or the authorization code grant (SSO).
 
-The client credentials grant type is used when applications request an access token to access their own resources, rather than on behalf of a user. To do this:
+### Using `APIAuthentication` with the Client Credentials Grant
+
+The client credentials grant type is used when applications request an access token to access their own resources, rather than on behalf of a user. In this case, the API call is made on behalf of a client. To use it:
 
 1. Request an Access Token using `/token` endpoint.
 2. Access the Secured API Endpoint
@@ -880,6 +882,14 @@ The client credentials grant type is used when applications request an access to
 By default, the OIDC SSO module uses the **IdPs for API security only** configuration. If it is not available, it will use the **IdPs for SSO and API security** configuration.
 
 {{% /alert %}}
+
+### Using `APIAuthentication` with the Authorization Code Grant {#authorization-code-grant}
+
+When a client obtains an access token through the authorization code grant (SSO), the API is called on behalf of a user. `APIAuthentication` validates the access token in the same way as for the client credentials grant.
+
+{{% alert color="info" %}}
+Because the API is called on behalf of a user, that user must already be known in your app. You can onboard users using the [SCIM](/appstore/modules/scim/) module or through just-in-time provisioning during SSO. For more information, see [User Provisioning (End-User Onboarding)](#user-provisioning-end-user-onboarding).
+{{% /alert %}}.
 
 ## Optional Features{#optional}
 

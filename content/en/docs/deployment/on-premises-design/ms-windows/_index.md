@@ -29,7 +29,7 @@ Before starting this how-to, make sure you have the following prerequisites:
 
 * MS Windows Server 2016 or above
     * The Mendix Service Console will run and deploy a Mendix app on the [minimum hardware requirements for MS Windows Server 2016](https://learn.microsoft.com/en-us/windows-server/get-started/hardware-requirements?tabs=cpu&pivots=windows-server-2016). However, you may need to increase the specifications depending on the functionality of your app. Although not directly comparable, see the [Cloud Resource Packs](/developerportal/deploy/mendix-cloud-deploy/#resource-pack) used when deploying to Mendix Cloud for comparative information.
-* .NET 10 LTS or above (for Mendix Service Console 4.9.0 and above)
+* .NET Desktop Runtime 10 or above (for Mendix Service Console 4.9.0 and above)
     {{% alert color="warning" %}} For Mendix Service Console 4.8.3 and below, use .NET Framework 4.7.2 or above.{{% /alert %}}
 * IIS 8 or above with the following service roles enabled:
 

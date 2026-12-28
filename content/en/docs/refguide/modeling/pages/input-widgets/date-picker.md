@@ -109,7 +109,7 @@ Placeholder text will not be displayed if a native date picker is available (tha
 
 #### Aria Required
 
-In a text area widget, when **Aria required** is set to **Yes** then assistive technologies will read out the field that is required. When set to **No** then assistive technologies will not read the field out.
+In a date picker widget, when **Aria required** is set to **Yes** then assistive technologies will read out the field that is required. When set to **No** then assistive technologies will not read the field out.
 
 ### Common Section{#common}
 
@@ -146,6 +146,33 @@ This differs from the [On change](#on-change) property in that the event will al
 ### Common Section{#common-styling}
 
 {{% snippet file="/static/_includes/refguide/common-section-link.md" %}}
+
+## Keyboard Support {#keyboard-support}
+
+End-users can reach the input field of the date picker with <kbd>Tab</kbd> and type a date in it. The calendar button next to the input field is not in the tab order, because it is meant for mouse and touch input. Keyboard users open the calendar from the input field instead.
+
+The following keys work in the input field:
+
+| Key | Action |
+| --- | --- |
+| <kbd>↓</kbd> | Opens the calendar and moves focus to the selected date, or to today if no date is selected. |
+| <kbd>Enter</kbd> | Confirms the typed date. |
+
+The following keys work in the calendar:
+
+| Key | Action |
+| --- | --- |
+| <kbd>←</kbd> / <kbd>→</kbd> | Moves to the previous or next day. In right-to-left languages, the direction is reversed. |
+| <kbd>↑</kbd> / <kbd>↓</kbd> | Moves to the same day in the previous or next week. |
+| <kbd>Page Up</kbd> / <kbd>Page Down</kbd> | Moves to the same day in the previous or next month. |
+| <kbd>Alt</kbd> + <kbd>Page Up</kbd> / <kbd>Alt</kbd> + <kbd>Page Down</kbd> | Moves to the same day in the previous or next year. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Moves to the first or last day of the month. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Selects the date, closes the calendar, and returns focus to the input field. |
+| <kbd>Escape</kbd> | Closes the calendar without selecting a date and returns focus to the input field. |
+
+{{% alert color="info" %}}
+The calendar is not available when a native date picker is used (see [Placeholder Text](#placeholder-text)), or when a custom date format does not represent a full date (see [Custom Date Format](#custom-date-format)).
+{{% /alert %}}
 
 ## Read More
 

@@ -94,4 +94,8 @@ This table describes the three main functional parts in more detail:
 
 To ensure that the intellectual property (IP) that is created while [building the solution core](#lifecycle) is not disclosed to implementation teams or to customers, you can [apply IP protection](/appstore/creating-content/sol-ip-protection/). This will also render those components immutable, and make it easier to upgrade, as there will never be any merge conflicts.
 
+{{% alert color="warning" %}}
+As of Studio Pro 11.18, add-on and solution modules are deprecated. No feature replaces the IP protection that these modules provide. To protect your IP, use legal frameworks, traditional coding solutions (for example, Java), or both. For more information, see [Substitute Features for Add-On and Solution Modules](/refguide/substitute-features/).
+{{% /alert %}}
+
 ## Documents in This Section

@@ -76,9 +76,11 @@ In Mendix Cloud environments with Mendix Event Broker enabled, the platform mana
 
 ### Running Locally {#local-configuration}
 
-As of Studio Pro 11.16.0, Studio Pro provides a **Kafka** tab for simplified local configuration.
+Studio Pro provides a **Kafka** tab for simplified local configuration. This tab can be found in the App Explorer under **Settings** > [Configurations](/refguide/configurations-tab/) > **Kafka**. 
 
-The **Kafka** tab can be found in the App Explorer under **Settings** > [Configurations](/refguide/configurations-tab/) > **Kafka**.
+{{% alert type="info" %}}
+The **Kafka** tab is available as of Studio Pro 11.16.0. 
+{{% /alert %}}
 
 Use the following fields to connect to your Kafka cluster:
 
@@ -90,13 +92,15 @@ Studio Pro supplies these three runtime settings from the **Kafka** tab. Do not 
 
 By default, supplying both `Kafka.Username` and `Kafka.Password` selects `SASL_SSL` with `SCRAM-SHA-512`. For Mendix Event Broker authentication, these credentials are sufficient.
 
-As of Mendix 11.17.0, Studio Pro migrates `Kafka.BootstrapServers`, `Kafka.Username`, and `Kafka.Password` from **Custom** into empty **Kafka** fields.
+For Studio Pro 11.15.0 and below, add `Kafka.BootstrapServers` and any authentication settings under **Custom** in the app [configuration](/refguide/configurations-tab/).
+
+As of Studio Pro 11.17.0, Studio Pro migrates `Kafka.BootstrapServers`, `Kafka.Username`, and `Kafka.Password` from **Custom** into empty **Kafka** fields.
 
 ### Kafka Custom Authentication {#byok-configuration}
 
 If your Kafka cluster requires authentication other than SCRAM-SHA-512 over TLS, configure the protocol, SASL mechanism, and JAAS configuration below.
 
-For local runs, keep the broker addresses in the **Kafka** tab and add the authentication settings under **Custom**.
+For local runs, add the three authentication settings under **Custom**. Set the broker addresses as described in [Running Locally](#local-configuration).
 
 For example, for a Kafka cluster configured for SASL/PLAIN over TLS, use the following authentication settings by replacing the example credentials with your Kafka cluster credentials:
 

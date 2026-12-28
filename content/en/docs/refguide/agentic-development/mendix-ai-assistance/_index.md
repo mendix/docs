@@ -30,13 +30,11 @@ You can use the **Usage Data** setting on the **Advanced** tab of the Studio Pro
 This setting does not prevent data from being sent to third-party services used by certain Maia features and applies only to Maia capabilities in Studio Pro. It does not affect [Maia in Mendix Portal](/portal/maia/#maia-capabilities-in-mendix-portal).
 {{% /alert %}}
 
-<<<<<<< HEAD
-Maia is one of three ways to develop Mendix apps with agents. You can also use your own agent, either without Studio Pro through [Mendix CLI](/refguide/mendix-cli/), or in Studio Pro. To compare them, see the [Choosing Your Approach](/refguide/introduction-to-agentic-development/#choosing-your-approach) section of *Introduction to Agentic Development*.
-=======
 {{% alert color="warning" %}}
 [Maia for Domain Model](/refguide/maia-for-domain-model/), [Maia for Pages](/refguide/maia-for-pages/), and [Maia for Workflows](/refguide/maia-for-workflows/) will stop working in Studio Pro 11.6 (MTS) and 11.7 because the LLM they use will be removed at the end of January 2027. To keep using the functionalities, upgrade to Studio Pro 11.8 or above (11.9 or above for workflows). Maia for Domain Model and Maia for Pages continue to work in Studio Pro 10.24 (LTS).
 {{% /alert %}}
->>>>>>> development
+
+Maia is one of three ways to develop Mendix apps with agents. You can also use your own agent, either without Studio Pro through [Mendix CLI](/refguide/mendix-cli/), or in Studio Pro. To compare them, see the [Choosing Your Approach](/refguide/introduction-to-agentic-development/#choosing-your-approach) section of *Introduction to Agentic Development*.
 
 For information on what third-party services Maia uses and what data are sent to the third-party services, see the [Maia Third-Party Services](#maia-third-party-services) section below.
 
@@ -118,7 +116,7 @@ For all document types that Maia Make supports, see the [Supported Document Type
 
 In Studio Pro 11.8 and above, [Maia Make](/refguide/maia-make/) replaces Maia Chat, the earlier chat interface in Studio Pro. You can use Maia's chat interface to ask questions and request explanations.
 
-* **[Chat with Maia](/refguide/maia-chat/)** – Ask questions about app development in Mendix using Maia's chat feature, including how to apply concepts, best practices, and development patterns. 
+* [Chat with Maia](/refguide/maia-chat/) – Ask questions about app development in Mendix using Maia's chat feature, including how to apply concepts, best practices, and development patterns. 
 * [Maia Learn](/refguide/maia-learn/) (in Studio Pro 11.17 and below) – Learn Mendix core concepts quickly to get started with Studio Pro.
 * [Maia Explain](/refguide/maia-explain/) – Maia Explain helps you understand existing documents, such as microflows and pages. It explains the general purpose of the document and highlights specific technical details. 
 * [Maia Plan Mode](/refguide/maia-plan-mode/) – Maia Plan Mode allows you to create detailed implementation plans for whole apps or large application features. 

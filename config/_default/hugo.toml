@@ -128,8 +128,7 @@ replacements = "github.com/FortAwesome/Font-Awesome -> @fortawesome/fontawesome-
     # Google Custom Search Engine ID. Remove or comment out to disable search.
     #gcs_engine_id = "d72aa9b2712488cc3"
 
-    # Algolia DocSearch
-    search.algolia = false
+    # This site doesn't use Algolia DocSearch.
 
     # Lunr.js offline search
     offlineSearch = false
@@ -195,9 +194,9 @@ replacements = "github.com/FortAwesome/Font-Awesome -> @fortawesome/fontawesome-
             desc = "Practical questions and curated answers"
         # Developer relevant links. These will show up on right side of footer and in the community page if you have one.
         [[params.links.developer]]
-        	name = "GitHub"
-        	url = "https://github.com/google/docsy"
-        	icon = "fab fa-github"
+            name = "GitHub"
+            url = "https://github.com/docsy/docsy"
+            icon = "fab fa-github"
             desc = "Development takes place here!"
         [[params.links.developer]]
         	name = "Developer mailing list"

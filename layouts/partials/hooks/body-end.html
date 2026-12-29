@@ -1,3 +1,17 @@
+{{ $js := slice
+  (resources.Get "js/anchor.js")
+  (resources.Get "js/lodash-debounce.js")
+  (resources.Get "js/lodash-throttle.js")
+  (resources.Get "js/progress-tracking.js")
+  (resources.Get "js/expandable-table.js")
+  | resources.Concat "js/mendix-custom.js" -}}
+{{ if hugo.IsProduction -}}
+  {{ $js = $js | minify | fingerprint -}}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
+{{ else -}}
+  <script src="{{ $js.RelPermalink }}"></script>
+{{ end -}}
+
 <!-- Add analytics as defined by Marketing -->
 {{- if and (eq hugo.Environment "production") (not .Params.disable_usercentrics) -}}<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-QJG4"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -32,4 +46,29 @@
 <script src='{{ "js/analytics-packages/datalayer-tracking.js" | relURL }}'></script>
 <script src='{{ "js/analytics-packages/usercentrics-consent.js" | relURL }}'></script>
 {{ end }}
+
+<script>
+  (function () {
+    var openBtn = document.getElementById('td-mobile-sidebar-btn');
+    var closeBtn = document.getElementById('td-mobile-sidebar-close');
+    var overlay = document.getElementById('td-sidebar-overlay');
+    var sectionNav = document.getElementById('td-section-nav');
+    function toggleSidebar() {
+      document.body.classList.toggle('td-sidebar-open');
+      if (sectionNav) {
+        sectionNav.classList.toggle('show');
+      }
+    }
+    function closeSidebar() {
+      document.body.classList.remove('td-sidebar-open');
+      if (sectionNav) {
+        sectionNav.classList.remove('show');
+      }
+    }
+    if (openBtn) openBtn.addEventListener('click', toggleSidebar);
+    if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+    if (overlay) overlay.addEventListener('click', closeSidebar);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSidebar(); });
+  })();
+</script>
 

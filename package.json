@@ -22,7 +22,7 @@
   },
   "homepage": "https://github.com/mendix/docs#readme",
   "devDependencies": {
-    "@docsy/theme": "0.18.0",
+    "@docsy/theme": "0.18.1",
     "autoprefixer": "^10.4.19",
     "hugo-extended": "^0.172.2",
     "postcss": "^8.5.25",

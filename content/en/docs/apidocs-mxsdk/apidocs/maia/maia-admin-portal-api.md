@@ -2,14 +2,14 @@
 title: "Maia Admin Portal API"
 url: /apidocs-mxsdk/apidocs/maia-admin-portal-api/
 type: swagger
-description: "The Maia Admin Portal API allows you to view and update user policies for Maia as a company admin."
+description: "The Maia Admin Portal API allows you, as company admin, to view and update user policies for Maia and list the Maia usage of users."
 restapi: true
 weight: 10
 ---
 
 ## Introduction
 
-The Maia Admin Portal API allows company admins to view and update the Maia user limit of a user in their company.
+The Maia Admin Portal API allows company admins to view and update the Maia user limit of a user in their company and to list the users in their company with Maia usage this month.
 
 {{% alert color="info" %}} The Maia Admin Portal API is available for company admins.{{% /alert %}}
 

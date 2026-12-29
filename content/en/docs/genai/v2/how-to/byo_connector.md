@@ -45,6 +45,8 @@ If your provider's API is identical or very similar to OpenAI's, you may be able
 * Modifying the base URL to align with the provider's endpoint structure
 * Adding additional query parameters in the URL or payload
 
+For text generation, the OpenAI connector supports both the Chat Completions API and the Responses API, selectable per configuration. If your provider offers an OpenAI-compatible version of at least one of these APIs, you can reuse the existing text generation logic. For more information, see [Selecting the Text Generation API](/agents/agents-kit-2/reference-guide/external-connectors/openai/#text-gen-api).
+
 For token-based authentication, such as OAuth, you do not need to change the authentication mechanism. The OpenAI connector can get the HTTP headers that authorize a request from a microflow before every request. For more information, see [Authenticating with a Microflow](/agents/agents-kit-2/reference-guide/external-connectors/openai/#get-credentials-microflow).
 
 This approach reuses a well-structured connector, minimizes development effort, and ensures compatibility with [ConversationalUI](/agents/agents-kit-2/reference-guide/conversational-ui/) and [GenAICommons](/agents/agents-kit-2/reference-guide/commons/).

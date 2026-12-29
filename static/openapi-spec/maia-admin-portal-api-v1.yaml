@@ -1,9 +1,10 @@
 openapi: 3.0.3
 info:
   title: Maia Admin Portal API
-  version: 1.0.0
+  version: 1.1.0
   description: |
-    REST API of the Maia Resources - Control Center app. Reads and updates the Maia user policy (limit) of a user.
+    REST API of the Maia Resources - Control Center app. Reads and updates the Maia user policy (limit) of a user, and
+    lists the users of the company with Maia usage.
 
     **Authentication:** every request needs an access token in the `Authorization` header. The two token types are not
     interchangeable, each has its own scheme:
@@ -29,6 +30,126 @@ security:
   - bearerAuth: []
   - mxTokenAuth: []
 paths:
+  /user-policies:
+    get:
+      operationId: listUserPolicies
+      tags:
+        - user-policies
+      summary: List the users of the company with Maia usage this month, a page at a time.
+      description: |
+        Required token scope: `mx:maia:adminportal:read` or `mx:maia:adminportal:write`.
+
+        Returns only users with usage above 0, ordered by policy ID. Page through them with `limit` and `offset`.
+
+        Example:
+
+        ```
+        curl -H "Authorization: MxToken $PAT" \
+          "https://maia-resources.home.mendix.com/rest/maia-resources/v1/user-policies?scope=current-month&limit=500&offset=0"
+        ```
+      parameters:
+        - name: scope
+          in: query
+          required: false
+          description: Period of the usage. Only `current-month` is supported.
+          schema:
+            type: string
+            enum:
+              - current-month
+            default: current-month
+          example: current-month
+        - name: limit
+          in: query
+          required: false
+          description: Number of users per page.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 500
+          example: 500
+        - name: offset
+          in: query
+          required: false
+          description: Number of users to skip.
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          example: 0
+      responses:
+        '200':
+          description: Successfully retrieved a page of users with usage.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPolicyUsageList'
+              example:
+                data:
+                  - uuid: 6e3d6871-357d-4cb6-a040-33206ab2c7da
+                    email: user1@example.com
+                    usage: 120
+                  - uuid: de8d96de-6f00-4f41-aadd-51c32e3c7b80
+                    email: user2@example.com
+                    usage: 2.4
+                pagination:
+                  size: 2
+                  total: 2
+                  limit: 500
+                  offset: 0
+        '400':
+          description: >-
+            The request is invalid. The scope is not `current-month`, the limit is not from 1 to 500, or the offset is
+            below 0. A limit or offset that is not a whole number is rejected by the Mendix runtime, with a different
+            error format.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: '#/components/schemas/ErrorResponse'
+                  - $ref: '#/components/schemas/AuthErrorResponse'
+              examples:
+                outOfRange:
+                  summary: A value out of range
+                  value:
+                    error:
+                      message: Bad Request
+                      detail: One or more validation errors occurred in the request
+                      code: 400
+                      instance: urn:uuid:7fbe614e-2eac-440d-8620-9346ee600322
+                      invalid-params:
+                        - name: limit
+                          reason: Limit must be between 1 and 500
+                notANumber:
+                  summary: A value that is not a whole number
+                  value:
+                    error:
+                      code: '400'
+                      message: "'8,9' is not a valid Long"
+        '401':
+          description: >-
+            The Authorization header is missing or malformed, the access token is invalid, expired, or lacks the
+            required scope, or the user is not a Mendix Admin.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthErrorResponse'
+              example:
+                error:
+                  code: '401'
+                  message: You are not authorized to access this resource
+        '500':
+          description: The users and their usage could not be retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  message: Internal Server Error
+                  detail: Unable to retrieve user policies
+                  code: 500
+                  instance: urn:uuid:7fbe614e-2eac-440d-8620-9346ee600322
   /user-policies/{uuid}:
     get:
       operationId: getUserPolicy
@@ -256,6 +377,45 @@ components:
           nullable: true
           minimum: 0
           description: Maia units limit. Required when `limitType` is `custom`, as a number of 0 or greater. When `limitType` is `default`, omit it or set it to `null`.
+    UserPolicyUsageList:
+      type: object
+      description: A page of users with Maia usage, and the paging details.
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserPolicyUsage'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    UserPolicyUsage:
+      type: object
+      description: Maia usage of one user.
+      properties:
+        uuid:
+          type: string
+          description: Unique identifier of the user in UUID format.
+        email:
+          type: string
+          description: Email address of the user. Empty when the user has no active profile.
+        usage:
+          type: number
+          description: Maia units used by the user.
+    Pagination:
+      type: object
+      description: Paging details of a list.
+      properties:
+        size:
+          type: integer
+          description: Number of items on this page.
+        total:
+          type: integer
+          description: Number of items in the whole list.
+        limit:
+          type: integer
+          description: Maximum number of items per page used for this request.
+        offset:
+          type: integer
+          description: Number of items skipped before this page.
     LimitType:
       type: string
       description: Type of limit applied to the user.
@@ -300,7 +460,9 @@ components:
           example: When the limit type is set to custom, the limit must not be empty
     AuthErrorResponse:
       type: object
-      description: Error returned by the Mendix runtime when authentication fails. Differs from ErrorResponse.
+      description: >-
+        Error returned by the Mendix runtime, when authentication fails or a query parameter has the wrong type.
+        Differs from ErrorResponse.
       properties:
         error:
           type: object
@@ -311,4 +473,4 @@ components:
               type: string
 tags:
   - name: user-policies
-    description: Maia unit limits (policies) of a user.
+    description: Maia unit limits (policies) and usage of users.

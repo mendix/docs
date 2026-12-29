@@ -30,6 +30,10 @@ You can use the **Usage Data** setting on the **Advanced** tab of the Studio Pro
 This setting does not prevent data from being sent to third-party services used by certain Maia features and applies only to Maia capabilities in Studio Pro. It does not affect [Maia in Mendix Portal](/portal/maia/#maia-capabilities-in-mendix-portal).
 {{% /alert %}}
 
+{{% alert color="warning" %}}
+[Maia for Domain Model](/refguide/maia-for-domain-model/), [Maia for Pages](/refguide/maia-for-pages/), and [Maia for Workflows](/refguide/maia-for-workflows/) will stop working in Studio Pro 11.6 (MTS) and 11.7 because the LLM they use will be removed at the end of January 2027. To keep using the functionalities, upgrade to Studio Pro 11.8 or above (11.9 or above for workflows). Maia for Domain Model and Maia for Pages continue to work in Studio Pro 10.24 (LTS).
+{{% /alert %}}
+
 For information on what third-party services Maia uses and what data are sent to the third-party services, see the [Maia Third-Party Services](#maia-third-party-services) section below.
 
 For more information on how to ensure optimal performance of Maia, see the [Best Practice for Maia Performance](#maia-performance-best-practice) section below.
@@ -91,13 +95,13 @@ The following pages explain how Maia Make works with each document type and desc
 * **Domain models** – Maia generates new [domain models](/refguide/domain-model/), and explains and suggests improvements for existing ones. For more information, see [Domain Models in Maia Make](/refguide/maia-for-domain-model/).
 
 {{% alert type="info" %}}
-For Private Mendix Platform, this feature is supported for version 11.6 and above.
+For Private Mendix Platform, this feature is supported in the Studio Pro 11 LTS versions: 11.12 and 11.18.
 {{% /alert %}}
 
 * **Pages** – Maia generates a [page](/refguide/page/) and adds and configures widgets based on text input and an optional image. You can continue in the same conversation to ask Maia for further improvements and explanations. For more information, see [Pages in Maia Make](/refguide/maia-for-pages/).
 
 {{% alert type="info" %}}
-For Private Mendix Platform, this feature is supported for version 11.6 and above.
+For Private Mendix Platform, this feature is supported in the Studio Pro 11 LTS versions: 11.12 and 11.18.
 {{% /alert %}}
 
 * **OQL** – Maia generates and manages [OQL (Object Query Language)](/refguide/oql/) queries. For more information, see [OQL in Maia Make](/refguide/maia-for-oql/).

@@ -63,6 +63,6 @@ If you cannot resolve the issue in the instance reporting the critical error, yo
 * [Metrics](/developerportal/operate/metrics/)
 * [Mendix Cloud](/developerportal/deploy/mendix-cloud-deploy/)
 * [About Mendix Cloud](/developerportal/deploy/mxcloudv4/)
-* [App Roles](/developerportal/general/app-roles/)
+* [App Roles](/developerportal/access-management/app-roles/)
 * [Node Permissions](/developerportal/deploy/node-permissions/) 
-* [Technical Contact](/developerportal/general/app-roles/#technical-contact)
+* [Technical Contact](/developerportal/access-management/app-roles/#technical-contact)

@@ -15,6 +15,8 @@ ATS does not support customized versions of Mendix Marketplace widgets. Also, AT
 
 We support all the widgets that are included in Mendix Studio Pro:
 
+{{< expandable-table >}}
+
 | Name | Supported in Execution | Supported in Recording |
 | ---- | :--------------------: | :--------------------: |
 | Authentication | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-supported-widgets/green.png" class="no-border" >}} Yes | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-supported-widgets/green.png" class="no-border" >}} Yes |
@@ -43,9 +45,13 @@ We support all the widgets that are included in Mendix Studio Pro:
 | TextBox | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-supported-widgets/green.png" class="no-border" >}} Yes | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-supported-widgets/green.png" class="no-border" >}} Yes |
 | Window | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-supported-widgets/green.png" class="no-border" >}} Yes | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-supported-widgets/green.png" class="no-border" >}} Yes |
 
+{{< /expandable-table >}}
+
 ## Marketplace Widgets
 
 Besides the default widgets, ATS supports the most commonly used widgets from the Mendix Marketplace:
+
+{{< expandable-table >}}
 
 | Name | Supported in Execution | Supported in Recording |
 | ---- | :--------------------: | :--------------------: |
@@ -64,3 +70,5 @@ Besides the default widgets, ATS supports the most commonly used widgets from th
 | SimpleCheckboxSetSelector | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-supported-widgets/green.png" class="no-border" >}} Yes | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-supported-widgets/green.png" class="no-border" >}} Yes |
 | SimpleMenuBar | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-supported-widgets/green.png" class="no-border" >}} Yes | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-supported-widgets/green.png" class="no-border" >}} Yes |
 | Switch | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-supported-widgets/green.png" class="no-border" >}} Yes | {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-supported-widgets/green.png" class="no-border" >}} Yes |
+
+{{< /expandable-table >}}

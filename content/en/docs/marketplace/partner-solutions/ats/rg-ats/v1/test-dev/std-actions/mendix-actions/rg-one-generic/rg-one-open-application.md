@@ -14,6 +14,10 @@ Pass the URL of the application you want to open. You can also use the global co
 
 ## Input Parameters
 
-Name | Datatype | Required | Description
---- | --- | --- | ---
-Application URL | String | yes | The URL of the application you want to open
+{{< expandable-table >}}
+
+| Name | Datatype | Required | Description |
+| --- | --- | --- | --- |
+| Application URL | String | yes | The URL of the application you want to open |
+
+{{< /expandable-table >}}

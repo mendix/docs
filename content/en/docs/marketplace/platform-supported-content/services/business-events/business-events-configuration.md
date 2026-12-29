@@ -67,11 +67,15 @@ To define what information is included in your events and what the service will 
     * In the **Other apps can** field, you can select how other apps can use the service. The **This Business Events service implements** field defines whether the service will be responsible for publishing events, subscribing to events, or both.
     * Below is an explanation of the possibilities for what other apps can do and what the service implements:
 
+    {{< expandable-table >}}
+
     | If you say that other apps can: | Then the service itself must implement: | The service could also implement: | The following are automatically created: |
     | ---------- | ---------- | ---------- | ---------- |
     | Publish events | Subscribing to events | Publishing events | **ConsumedBusinessEvent** entity and a [handler microflow](#two-way-be-handler) |
     | Subscribe to events | Publishing events | Subscribing to events | When publishing, **PublishedBusinessEvent** entity and handler microflow <br>If subscribing, a **ConsumedBusinessEvent** entity |
     | Publish events and<br>Subscribe to events | [Nothing required: if apps can do both, there is no obligation for the service to implement anything] | Publishing events and/or subscribing to events | If no service implementations are selected, then nothing created <br>If publishing, **PublishedBusinessEvent** entity and handler microflow <br>If subscribing, a **ConsumedBusinessEvent** entity <br>If both, then both entities and the handler microflow are created|
+
+    {{< /expandable-table >}}
 
 3. Click **Done** to exit the wizard and view the defined service document.
 

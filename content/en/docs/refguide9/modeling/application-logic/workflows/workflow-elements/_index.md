@@ -24,6 +24,8 @@ Elements in the general category help you control the workflow path, for example
 
 The elements of this category are described in the table below:
 
+{{< expandable-table >}}
+
 | Graphic                                                     | Element                           | Description                                                  |
 | ----------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------ |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/workflows/workflow-elements/start-event.png" alt="Start Event" class="no-border" >}} | Start event                    | The starting point of a workflow. Workflows are triggered either by the [Call workflow](/refguide9/on-click-event/#call-workflow) on-click event on pages or by the [Workflow call](/refguide9/workflow-call/) action in microflows. <br />Click the start event to open [workflow properties](/refguide9/workflow-properties/). |
@@ -32,6 +34,8 @@ The elements of this category are described in the table below:
 | {{< figure src="/attachments/refguide9/modeling/application-logic/workflows/workflow-elements/parallel-split.png" alt="Parallel Split" class="no-border" >}} | [Parallel split](/refguide9/parallel-split/)  | Adds two parallel paths to your workflow.                    |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/workflows/workflow-elements/jump.png" alt="Jump Activity" class="no-border" >}} | [Jump](/refguide9/jump-activity/)             | Allows you to jump to other activities in the workflow.      |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/workflows/workflow-elements/end-event.png" alt="End event" class="no-border" >}} | End event                      | Ends the path of the workflow                                |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 You can add customized activities to this section if you use the **Expose as a workflow action** setting in microflows. For more information see the [Expose as Workflow Action](/refguide9/microflow/#expose-as-workflow-action) section in *Microflow Properties*.
@@ -49,7 +53,11 @@ Elements in this category allow you to call a microflow or another workflow.
 
 The elements of this category are described in the table below:
 
+{{< expandable-table >}}
+
 | Graphic                                                     | Element                           | Description                                                  |
 | ----------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------ |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/workflows/workflow-elements/call-microflow.png" alt="Call Microflow" class="no-border" >}} | [Call microflow](/refguide9/call-microflow/) | Calls a selected microflow. |
 | {{< figure src="/attachments/refguide9/modeling/application-logic/workflows/workflow-elements/call-workflow.png" alt="Call Workflow" class="no-border" >}} | [Call workflow](/refguide9/call-workflow/) | Calls a selected workflow. |
+
+{{< /expandable-table >}}

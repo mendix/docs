@@ -78,7 +78,7 @@ Before you can import data from an Excel File, you have to set up an import temp
 
 In this section, you will import data from a simple Excel file example, which can be downloaded here:
 
-{{% button color="info" href="/attachments/refguide/modeling/integration/use-excel-documents/importing-excel-documents/sample-excel-file.xlsx" text="Download Example" title="Download sample Excel template" %}}
+{{% button color="accent" href="/attachments/refguide/modeling/integration/use-excel-documents/importing-excel-documents/sample-excel-file.xlsx" text="Download Example" title="Download sample Excel template" %}}
 
 Based on the structure of the file you want to import, you need to manually set up your template by following these steps:
 

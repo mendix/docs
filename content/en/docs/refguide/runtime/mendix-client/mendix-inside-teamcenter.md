@@ -22,10 +22,14 @@ This integration requires the [Teamcenter Connector](/appstore/industry/teamcent
 
 The following versions are required:
 
+{{< expandable-table >}}
+
 | | Mendix | Teamcenter | Teamcenter Connector |
 | --- | --- | --- | --- |
 | **Beta** | 11.12 or above | 2512 | 2606.0.0 or above |
 | **GA (planned)** | 11.18 | 2612 | TBD |
+
+{{< /expandable-table >}}
 
 Currently, only on-premises Teamcenter deployments are supported.
 
@@ -64,13 +68,19 @@ The Mendix app must allow cross-origin resource sharing (CORS) from Active Works
 
 Configure the following [custom runtime setting](/refguide/custom-settings/). 
 
+{{< expandable-table >}}
+
 | Name | Value |
 | --- | --- |
 | `com.mendix.core.SameSiteCookies` | `None` |
 
+{{< /expandable-table >}}
+
 #### Custom HTTP Response Headers
 
 Configure the following HTTP Response Headers in your [local runtime configuration](/refguide/configurations-tab/#headers) or your cloud environment. Replace `https://your-teamcenter.example.com` with the actual origin of your Active Workspace deployment, including scheme and port if applicable.
+
+{{< expandable-table >}}
 
 | Header | Value |
 | --- | --- |
@@ -78,6 +88,8 @@ Configure the following HTTP Response Headers in your [local runtime configurati
 | `Access-Control-Allow-Headers` | `Content-Type, x-csrf-token` |
 | `Access-Control-Allow-Methods` | `POST, GET, OPTIONS` |
 | `Access-Control-Allow-Origin` | `https://your-teamcenter.example.com` |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 For the Mendix public cloud do not use the HTTP Header configuration in the cloud portal. Instead set the custom runtime configuration setting `Headers` to the following:

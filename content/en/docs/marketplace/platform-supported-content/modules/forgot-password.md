@@ -12,18 +12,27 @@ The [Forgot Password](https://marketplace.mendix.com/link/component/1296/) modul
 This module allows the end-user to enter their email address, and an email will be sent with a confirmation link. The end-user then opens the link and gets the option to reset their password in both scenarios (sign up and forgot password). In the sign up case, the end-user is also asked to provide their name. For version 5.3.0 and above of the module, you can specify different templates to be sent, depending on the language in which the end-user is seeing the app.
 
 {{% alert color="info" %}}
+From version 6.6.0 of the Forgot Password module, you can configure the lifetime of the automatic sign-in token with the `SignInTokenExpiryInSeconds` constant. The default value is 30 seconds. To change it, go to **ForgotPassword** > **Use Me** > **SignInTokenExpiryInSeconds**.
+{{% /alert %}}
+
+{{% alert color="info" %}}
 Versions of the Forgot Password module below 5.1.0 (for Mendix 9 and above) have a dependency on the deprecated [Email Module with Templates](https://marketplace.mendix.com/link/component/259/) module. Mendix recommends upgrading to the later version using the instructions in [Migrate from Email Module with Templates to Email Connector](#migrate-email) section below.
 {{% /alert %}}
 
 There are below versions of the Forgot Password module, depending on whether you are using Mendix Studio Pro 9 and above. These all work in the same way, and require the dependencies specified below.
 
+{{< expandable-table >}}
+
 | Mendix Version | Forgot Password Version |
 | --- | --- |
+| 10.21.01 and above | 6.6.0 |
 | 10.21.01 and above | 6.4.0 |
 | 10.12.10 and above | 6.1.0 |
 | 10.6.0 and above | 6.0.0 |
 | 9.20.0 and above | 5.1.0 |
 | 9.12.7 and above | 5.x.x |
+
+{{< /expandable-table >}}
 
 If you already use the Forgot Password module in your Mendix 8 app, you can find instructions on how to upgrade in [Upgrading from Mendix 8 to Mendix 9](#upgrade8-9) section below.
 
@@ -143,7 +152,7 @@ You may have to configure an email alias on your SMTP server if you are using a 
 
 The module offers two options for password reset pages. The first option uses Mendix pages, which requires `Anonymous` user role. This reflects the behavior in older versions. The second option uses HTML pages, which does not require `Anonymous` user role and are now recommanded. These HTML pages are provided with the module and support translation. For more information, see the [Translating HTML Pages of the Module](#translation-html) section below.
 
-Starting from version 6.5.0 of the module, you do not need the `Anonymous` user role in your application to allow end users to reset their passwords. If you are migrating your app from a previous version of the module, it is recommanded to check whether `Anonymous` user role can be removed from the app. If your application does not require anonymous access, removing the role is recommended as a security best practice. Using an `Anonymous` user role can introduce security risk, as it may allow access to entities and microflows without the protections from the Mendix runtime security model.
+Starting from version 6.5.0 of the module, you do not need the `Anonymous` user role in your application to allow end users to reset their passwords. If you are migrating your app from a previous version of the module, it is recommanded that you check whether `Anonymous` user role can be removed from the app. If your application does not require anonymous access, removing the role is recommended as a security best practice. Using an `Anonymous` user role can introduce security risk, as it may allow access to entities and microflows without the protections from the Mendix runtime security model.
 
 To disable anonymous users, set the `EnableAnonymousUserRole` constant to *False* in the module. By default this value is set to *True*. Once the constant value is set to *False*, end users can access the login flow via the `https://<your-app-url>/forgotpassword/v1/login` URL. When accessing the URL, users are automatically redirected to a login page where they can sign in, sign up, or reset their password.
 

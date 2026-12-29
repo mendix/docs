@@ -2,7 +2,7 @@
 title: "Kafka Concepts"
 url: /refguide/kafka-concepts/
 weight: 20
-description: "Describes Kafka terms used in Mendix Change Data Capture, including topics, partitions, producers, and record batches."
+description: "Describes Kafka terms used in Mendix Change Data Capture, including topics, partitions, producers, record batches, transactions, and consumers."
 ---
 
 ## Introduction
@@ -36,6 +36,20 @@ A Kafka record is the item written to a topic. Kafka documentation may also call
 ### Kafka Record Batch {#kafka-record-batch}
 
 The producer can send records for the same partition together in a record batch. As of Studio Pro 11.16.0 and 11.12.6, the Mendix producer waits up to 10 milliseconds to fill a batch of up to 64 KiB. You cannot change these values. One produce request can carry batches for multiple partitions. The [CDC producer metrics](/refguide/metrics/#cdc-producer-metrics) report on these batches.
+
+### Kafka Transaction {#kafka-transaction}
+
+A Kafka transaction lets a producer write a set of records as one unit. The producer commits the transaction to make the records final, or aborts it to cancel them. A transactional producer has a transactional ID. When a new producer starts with the same transactional ID, Kafka blocks (fences) the previous producer, so it can no longer commit transactions. Not every Kafka cluster supports transactions.
+
+## What a Consumer Reads
+
+### Kafka Consumer and Consumer Group {#consumer-group}
+
+A Kafka consumer is a client that reads records from Kafka. Consumers that share a group ID form a consumer group. Kafka assigns each partition of a topic to one member of the group.
+
+### Isolation Level {#isolation-level}
+
+The [isolation level](https://kafka.apache.org/44/configuration/consumer-configs/#consumerconfigs_isolation.level) controls whether a consumer reads records from aborted [transactions](#kafka-transaction). With `read_uncommitted`, the consumer reads all records. With `read_committed`, the consumer skips records from aborted transactions. It also waits for each open transaction to finish before it reads the records of that transaction and any later records in the partition. The default depends on the Kafka client. For example, the Java client uses `read_uncommitted` by default.
 
 ## Terms in the CDC Guide
 

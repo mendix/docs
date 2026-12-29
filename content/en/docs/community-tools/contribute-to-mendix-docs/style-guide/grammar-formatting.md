@@ -210,11 +210,15 @@ When listing all possible values, mark the default with the italicized word *def
 
 You can put the values in a table:
 
+{{< expandable-table >}}
+
 | **Value** | **Description** |
 | --- | --- |
 | Small | The pop-up window is small, only a quarter of the screen |
 | Medium *(default)* | The pop-up window is medium-sized, around half the area of the screen |
 | Large | The pop-up window is large and takes up nearly the whole screen |
+
+{{< /expandable-table >}}
 
 Or you can put them in a bulleted list:
 
@@ -422,7 +426,7 @@ Make all the items in a list consistent in structure. If one item in the list us
 
 ### Size of List Items
 
-Do not make paragraph-long bullet points or numbered steps. If you have several long bullet points, turn those into paragraphs and use sub-headings. If you have several long, numbered steps, use sub-steps.
+Do not make paragraph-long bullet points or numbered steps. If you have several long bullet points, turn those into paragraphs and use subheadings. If you have several long, numbered steps, use substeps.
 
 ## Literal Text
 

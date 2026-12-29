@@ -28,47 +28,51 @@ The **Groups** section (required) is used to configure the groups that are part 
 
 The **General** tab in the **Edit Groups Item** dialog box has the following properties:
 
-* **Header** – determines if the header content consists of text or widgets
+* **Header** – Determines if the header content consists of text or widgets.
     * Default: **Text**
-* **Text** – the text value to be displayed in the header
+* **Text** – The text value to be displayed in the header.
     * Configurable when the header content consists of **Text**
-* **Render mode** – the text's heading level
+* **Render mode** – The text's heading level.
     * Default: **Heading 3**
     * Configurable when the header content consists of **Text**
-* **Custom header content** – the widgets to be displayed in the header
-    * Configurable when the header content consists of widgets
-* **Visible** – a Boolean expression indicating whether the group should be visible
+* **Header** – The widgets to be displayed in the header.
+    * Configurable when **Header** is set to **Custom**
+* **Visible** – A Boolean expression indicating whether the group is be visible.
     * Default: **true**
-* **Dynamic class** (required) – a string expression to apply dynamic classes (separated by a space) to the group
+* **Dynamic class** – A string expression to apply dynamic classes (separated by a space) to the group.
+* **Load content** – Determines when the widgets in the group content are rendered and their data is fetched.
+    * Default: **Always**
+    * **Always** loads the widgets regardless of whether the group is expanded
+    * **When expanded** can reduce the initial page load time, but increases the load time when the group is expanded
 
 The **State** tab in the **Edit Groups Item** dialog box is only visible when [Advanced options](#advanced) is set to **Yes**, and it has the following properties:
 
-* **Start as** – determines whether the header content starts expanded or collapsed (optionally, through the help of an expression with the **Dynamic** option)
+* **Start as** – Determines whether the header content starts expanded or collapsed (optionally, through the help of an expression with the **Dynamic** option).
     * Default: **Collapsed**
-* **Start as collapsed** – a Boolean expression indicating whether the group should be expanded or collapsed
+* **Start as collapsed** – A Boolean expression indicating whether the group is expanded or collapsed.
     * Default: **true**
     * Configurable when **Starts as** is set to **Dynamic**
-* **Collapsed** – a Boolean attribute indicating whether the group should be expanded or collapsed 
+* **Collapsed** – A Boolean attribute indicating whether the group is expanded or collapsed.
     * Note that the **Start as** properties override the attribute value for the initial state
-* **On change** – executes an action when the **Collapsed** attribute value changes
+* **On change** – Initiates an action when the **Collapsed** attribute value changes.
     * Note that the **Start as** properties can prevent execution of this action when the initial state changes
 
 #### Behavior Section
 
 Configure the following properties in this section:
 
-* **Collapsible** – determines whether the content of groups is collapsible
+* **Collapsible** – Determines whether the content of groups is collapsible.
     * Enabled by default
-* **Expanded groups** – determines whether one or more groups can be expanded at once
+* **Expanded groups** – Determines whether one or more groups can be expanded at once.
     * Default: **Single**
     * When set to **Single**, multiple expanded groups are suppressed
-* **Animate** – determines whether the collapsing and expanding of content is animated
+* **Animate** – Determines whether the collapsing and expanding of content is animated.
     * Default: **Yes**
     * Only visible when [Advanced options](#advanced) is set to **Yes**
 
-### Advanced Tab {#advanced}
+### Advanced Options {#advanced}
 
-The **Enable advanced options** toggle (default: **No**) determines whether advanced configuration properties become visible. 
+The **Enable advanced options** toggle (default: **No**) in the **General** section of the [General](#general) tab determines whether advanced configuration properties become visible. 
 
 When set to **Yes**, the following tabs and properties become visible:
 
@@ -112,12 +116,12 @@ The accordion widget is shipped with default styles and works out of the box wit
 
 These are the design properties shipped with Atlas UI for this widget:
 
-* **Borders** – changes the border appearance 
+* **Borders** – Changes the border appearance.
     * **All**, **Horizontal**, **None**
     * By default, only horizontal borders between groups are applied
-* **Compact** – make groups in the accordion more compact
+* **Compact** – Makes groups in the accordion more compact.
     * **Yes**, **No** (default)
-* **Striped** – add alternating background colors to groups in the accordion
+* **Striped** – Adds alternating background colors to groups in the accordion widget.
     * **Yes**, **No** (default)
 
 The following brand styles (and their associated class names) are shipped with Atlas UI as helper classes:
@@ -128,4 +132,4 @@ The following brand styles (and their associated class names) are shipped with A
 * Warning – `widget-accordion-brand-warning`
 * Danger – `widget-accordion-brand-danger`
 
-These helper classes should be applied to individual groups using the widget's [Dynamic class](#general) property.
+Apply these helper classes to individual groups using the widget's [Dynamic class](#general) property.

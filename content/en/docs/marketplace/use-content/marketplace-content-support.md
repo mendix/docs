@@ -24,6 +24,8 @@ The content support category for a component is indicated by the label on the [h
 
 These are the content support categories offered by Mendix:
 
+{{< expandable-table >}}
+
 | Category       | Description                                                  |
 | -------------- | ------------------------------------------------------------ |
 | **Platform Supported**   | Mendix supports all the content in this category as-is when you are equipped with an SLA (**Platform**, **Standard**, or **Premium**) with Mendix. Content in this category is proactively incorporated into Mendix R&D test cycles as part of our platform release management. Note that this category replaces the former **Extended** category, which has been deprecated. |
@@ -31,6 +33,8 @@ These are the content support categories offered by Mendix:
 | **Community Supported**  | Content is provided as-is by members of the Mendix community, and support depends on the availability and effort of the owner. Mendix Support is not responsible for any content in this category, even if the content is owned by developers who work or previously worked at Mendix. |
 | **Partner Supported**    | The content in this category is provided and supported by a partner. The partner supports this content as-is when you have an SLA with the partner. For more information, see [Mendix Component Partner Program](/appstore/partner-program/). |
 | **Siemens Supported**    | The content in this category is provided and supported by the Siemens team. Siemens supports this content as-is when you have an SLA with Siemens. |
+
+{{< /expandable-table >}}
 
 ## Feedback Process Details
 
@@ -76,22 +80,34 @@ Partner-supported content is created and maintained by partners as part of the [
 
 ### Mendix-Supplied Content
 
+{{< expandable-table >}}
+
 | Support Category | Standard/Premium SLA                                         | Platform SLA                                                 | No SLA                    | Notes                                                        |
 | ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------- | ------------------------------------------------------------ |
 | **Platform**     | [Mendix Support](https://support.mendix.com/)                | [Mendix Support](https://support.mendix.com/)                | Mendix community supports | Mendix supports all the content in this category as-is when you are equipped with a Mendix SLA (Platform, Standard, or Premium). Content in this category is proactively incorporated into Mendix R&D test cycles as part of our platform release management. This category replaces the former Extended category, which has been deprecated. |
 | **Deprecated**   | [Mendix Support (limited)](https://support.mendix.com/) (for more information, see the [Deprecated Support Category](#deprecated) section above) | [Mendix Support (limited)](https://support.mendix.com/) (for more information, see the [Deprecated Support Category](#deprecated) section above) | Mendix community supports | Content in this category is considered end-of-life and will be dropped to the Community support category in the next major Mendix release. Content is provided as-is by Mendix R&D, and support depends on the severity of the reported issue and the effort required to resolve it. |
 | **Community**    | Mendix community supports                                    | Mendix community supports                                    | Mendix community supports | Content is provided as-is by members of the Mendix community, and support depends on the availability and effort of the owner. |
 
+{{< /expandable-table >}}
+
 ### Community-Supplied Content
+
+{{< expandable-table >}}
 
 | Support Category | Supplied by Individual Developer | Supplied by Partner Organization                             | Notes                                                        |
 | ---------------- | -------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | **Community**    | Mendix community supports        | Options: No support from partner, or Mendix community supports | Content is provided as-is by members of the Mendix community, and support depends on the availability and effort of the owner. |
 | **Partner**      | N/A                              | Partner supports premium customers (allowed after Mendix Component Partner agreement is signed) | Content in this category is provided and supported by a Mendix partner. The partner supports this content as-is when you are equipped with an SLA with the partner. For more information, see [Mendix Component Partner Program](/appstore/partner-program/). |
 
+{{< /expandable-table >}}
+
 ### Siemens-Supplied Content
+
+{{< expandable-table >}}
 
 | Support Category | Supplied by Individual Developer | Supplied by Segment Team or Other Org Level                  | Notes                                                        |
 | ---------------- | -------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | **Siemens**      | N/A                              | Siemens supports.                                            | Content in this category is provided and supported by the Siemens team. Siemens supports this content as-is when you are equipped with an SLA with Siemens. |
 | **Community**    | Mendix community supports        | Options: No support from partner, or Mendix community supports | Content is provided as-is by members of the Mendix community, and support depends on the availability and effort of the owner. |
+
+{{< /expandable-table >}}

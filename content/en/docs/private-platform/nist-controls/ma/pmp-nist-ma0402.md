@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the MA-04 (02) control.
 
+{{< expandable-table >}}
+
 | Control ID | MA-04 (02) |
 | --- | --- |
 | Control category | MA - Maintenance |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Infra, Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

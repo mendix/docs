@@ -64,10 +64,14 @@ To add a new environment, follow these steps:
 
 2. Set the following parameters:
 
+    {{< expandable-table >}}
+
     | Field | Description |
 | :--- | :--- |
 | **Name** | The name of the application. Using the name of the application is advised. |
 | **URL** | The URL of the actual Mendix application to test. |
+
+    {{< /expandable-table >}}
 
 3. Click **Save** to save the settings.
 
@@ -88,12 +92,16 @@ To add a new Selenium hub, follow these steps:
 2. Click the provider you use.
 3. Set the following parameters:
 
+    {{< expandable-table >}}
+
     | Field | Description |
     | :--- | :--- |
     | **Name** | The name of the Selenium hub. You can give it any name. |
     | **Username** | The username of your Selenium provider account. This can be different from your login name. |
     | **Access Key** | The access key for your Selenium provider account. |
     | **Custom Capabilities** | Can be used to set the Selenium desired capabilities. |
+
+    {{< /expandable-table >}}
 
 4. Click **Save** to save the settings.
 
@@ -109,11 +117,15 @@ The **Test Cases** menu is where you access the repository, test data and user s
 
 The **Test Cases** menu has three tabs: 
 
+{{< expandable-table >}}
+
 | Tab | Description |
 | --- | --- |
 | **Repository** | Here you create and store all your test cases, test suites, and custom actions. It is the ATS filing system, the heart of ATS. |
 | **Test Data** | Where you can create folders, actions, and enumerations.  |
 | **Stories** | Where you can access the Sprints of your app. |
+
+{{< /expandable-table >}}
 
 In this how-to, only the **Repository** tab is described. 
 
@@ -172,10 +184,14 @@ To use the recorder function, follow these steps:
 
     {{< figure src="/attachments/appstore/partner-solutions/ats/ht/v2/ht-two-getting-started/recording-session.png" class="no-border" >}}
 
+    {{< expandable-table >}}
+
     | Field | Description |
     | :--- | :--- |
     | **Recorded event** | All the registered clicks/entering text will show up here in the sequence where they were done. Select an event to open the **Action mapping** menu of that particular event. The ATS Recorder selects the actions for you. |
     | **Action mapping** | This shows all the available actions for this event. Click **Select** if you want to choose a different action.|
+
+    {{< /expandable-table >}}
 
 All the test steps are numbered for easy identification. To change the sequence of the test steps click the left of the test step while dragging the test step up or down. You can **delete**, **copy** or **paste** a selected test step. With the **Extract action**, you can combine actions of multiple steps into one step. Select the steps you want to combine and click **Extract action**. For more information on extracting an action, see [Custom Actions](/appstore/partner-solutions/ats/rg-one-custom-actions/).
 
@@ -264,18 +280,26 @@ When you click **Run** in the upper-right corner of your test case/suite, the **
 
 Here, you can select your Environment and Selenium hub for ATS to use.
 
+{{< expandable-table >}}
+
 | Field | Description |
 | --- | --- |
 | **Environment** | Select the app you want to test. |
 | **Selenium Hub** | Select the Selenium hub you want to use to execute the test case. |
 | **Browser** | Select the browser that the Selenium hub uses to execute the test case. Please note that these are the supported browsers. |
 
+{{< /expandable-table >}}
+
 When you select a supported Selenium provider like BrowserStack additional options appear, the **Platform Settings**.
+
+{{< expandable-table >}}
 
 | Field | Description |
 | --- | --- |
 | **Platform** | Select the platform you want to test on. |
 | **Resolution** | Select the resolution of the session screen. |
+
+{{< /expandable-table >}}
 
 Now click **Run** again in the upper-right corner to execute the test case/suite against the provided parameters.
 

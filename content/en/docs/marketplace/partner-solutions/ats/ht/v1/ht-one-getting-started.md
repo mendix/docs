@@ -40,14 +40,18 @@ To create a new project, follow these steps:
 
 2. Enter the following information about your project:
 
-      Field | Description
-      --- | ---
-      **Project type** | Select **Project**.
-      **Name** | Enter a name for your project. You can enter any name, but using the actual name of your application here is advised.
-      **Mendix Project/App ID** | Enter the Mendix project/app ID of the app you want to test, NOT the project ID of ATS! This will give ATS access to your Mendix Portal and user stories. A project can be created without a Mendix project/app ID, but than you have no access to the Mendix Portal and user stories.
-      **Mendix API Key** | This is the API key you created in your Mendix Portal project for ATS.
-      **Project Users** | Enter the people that need access to this project. This project will then appear in their **My Projects** menu. You can always edit this later. There are two different roles for a project user: a **Tester** can only test, create tests, and monitor results; a **Project Administrator** has the same rights as the tester but has also editing rights to the configuration settings of a project.
-      **Action Libraries** | Make sure that the action libraries **Core** and **Mendix** are included. Please note that without libraries, it is not possible to select actions for the test script. For more information on action libraries, see [Standard Actions Reference](/appstore/partner-solutions/ats/rg-one-std-actions-ref/).
+      {{< expandable-table >}}
+
+      | Field | Description |
+      | --- | --- |
+      | **Project type** | Select **Project**. |
+      | **Name** | Enter a name for your project. You can enter any name, but using the actual name of your application here is advised. |
+      | **Mendix Project/App ID** | Enter the Mendix project/app ID of the app you want to test, NOT the project ID of ATS! This will give ATS access to your Mendix Portal and user stories. A project can be created without a Mendix project/app ID, but than you have no access to the Mendix Portal and user stories. |
+      | **Mendix API Key** | This is the API key you created in your Mendix Portal project for ATS. |
+      | **Project Users** | Enter the people that need access to this project. This project will then appear in their **My Projects** menu. You can always edit this later. There are two different roles for a project user: a **Tester** can only test, create tests, and monitor results; a **Project Administrator** has the same rights as the tester but has also editing rights to the configuration settings of a project. |
+      | **Action Libraries** | Make sure that the action libraries **Core** and **Mendix** are included. Please note that without libraries, it is not possible to select actions for the test script. For more information on action libraries, see [Standard Actions Reference](/appstore/partner-solutions/ats/rg-one-std-actions-ref/). |
+
+      {{< /expandable-table >}}
 
 3. Click **Save & Open** at the bottom of the page to open the **Project Dashboard**.
 
@@ -81,13 +85,17 @@ To add a new Selenium hub, follow these steps:
 
 2. Set the following parameters:
 
-      Field | Description
-      --- | ---
-      **Name** | The name of the Selenium hub.  If you have your own Selenium access URL you can give it your name.
-      **URL** | The URL of your Selenium server. This depends on what type of Selenium hub you are using. Please note that BrowserStack has a different type of URL than a local Selenium server. Most Selenium hosts use a combination of username and an access key.
-      **Parallel Sessions** | The number of test cases ATS that can run parallel on the Selenium hub.
-      **Proxy URL** | The URL of an optional proxy server. Please note that this is no longer needed.
-      **Custom Capabilities** | Can be used to set the Selenium desired capabilities.
+      {{< expandable-table >}}
+
+      | Field | Description |
+      | --- | --- |
+      | **Name** | The name of the Selenium hub.  If you have your own Selenium access URL you can give it your name. |
+      | **URL** | The URL of your Selenium server. This depends on what type of Selenium hub you are using. Please note that BrowserStack has a different type of URL than a local Selenium server. Most Selenium hosts use a combination of username and an access key. |
+      | **Parallel Sessions** | The number of test cases ATS that can run parallel on the Selenium hub. |
+      | **Proxy URL** | The URL of an optional proxy server. Please note that this is no longer needed. |
+      | **Custom Capabilities** | Can be used to set the Selenium desired capabilities. |
+
+      {{< /expandable-table >}}
 
 3. Click **Save** to save the settings.
 
@@ -103,13 +111,17 @@ To add a new application, follow these steps:
 
 2. Set the following parameters:
 
-      Field | Description
-      --- | ---
-      **Name** | The name of the application. Using the name of the application is advised.
-      **URL** | The URL of the actual Mendix application to test.
-      **Details** | A short dscription of the application you are testing.
-      **Mendix Version** | The Mendix version of the application. This is for information purposes only.
-      **Use Proxy** | Leave to default if not needed.
+      {{< expandable-table >}}
+
+      | Field | Description |
+      | --- | --- |
+      | **Name** | The name of the application. Using the name of the application is advised. |
+      | **URL** | The URL of the actual Mendix application to test. |
+      | **Details** | A short dscription of the application you are testing. |
+      | **Mendix Version** | The Mendix version of the application. This is for information purposes only. |
+      | **Use Proxy** | Leave to default if not needed. |
+
+      {{< /expandable-table >}}
 
 3. Click **Save** to save the settings.
 
@@ -121,11 +133,15 @@ The repository is where you create and store all your test cases, test suites, a
 
 The repository has three tabs:
 
+{{< expandable-table >}}
+
 | Tab | Description |
 | --- | --- |
 | **Tests** | Where you can view all the test suites and test cases within a project and start creating a new test case or test suite. |
 | **All objects** | Where you can create folders, actions, and enumerations.  |
 | **Test data** | Where all your test data is saved and maintained. |
+
+{{< /expandable-table >}}
 
 In this how-to, only the **Tests** tab is described.
 
@@ -175,10 +191,14 @@ To use the recorder function, follow these steps:
 
 3. Click **Save** to save your actions for this event.
 
-    Field | Description
-    --- | ---
-    **Recorded event** | All the registered clicks/entering text will show up here in the sequence where they were done. Select an event to open the **Action mapping** menu of that particular event. The ATS Recorder selects the actions for you.
-    **Action mapping** | This shows all the available actions for this event. Click  **Select** if you want to choose a different action.
+    {{< expandable-table >}}
+
+    | Field | Description |
+    | --- | --- |
+    | **Recorded event** | All the registered clicks/entering text will show up here in the sequence where they were done. Select an event to open the **Action mapping** menu of that particular event. The ATS Recorder selects the actions for you. |
+    | **Action mapping** | This shows all the available actions for this event. Click  **Select** if you want to choose a different action. |
+
+    {{< /expandable-table >}}
 
     {{< figure src="/attachments/appstore/partner-solutions/ats/ht/v1/ht-one-getting-started/recorded-test-steps.png" class="no-border" >}}
 
@@ -255,11 +275,15 @@ When you click **Run** in the upper-right corner of your test case, the **Select
 
 Here, you can select your AUT and Selenium hub for ATS to use.
 
+{{< expandable-table >}}
+
 | Field | Description |
 | --- | --- |
 | **Application** | Select the app you want to test. |
 | **Selenium Hub** | Select the Selenium hub you want to use to execute the test case. |
 | **Browser** | Select the browser that the Selenium hub uses to execute the test case. Please note that these are the supported browsers. |
+
+{{< /expandable-table >}}
 
 Now click **Run** again in the upper-right corner to execute the test case against the provided parameters. For more information on the run configuration, see [Run Configuration](/appstore/partner-solutions/ats/rg-one-test-run/).
 

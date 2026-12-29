@@ -19,10 +19,14 @@ With the parallel/sequential switch, you change the run behavior of the test sui
 
 In the upper-right corner of the page, you find the **Export** and **Run** buttons:
 
+{{< expandable-table >}}
+
 | Name                   | Description                              |
 | ---------------------- | ---------------------------------------- |
 | Export Test Definition | Creates an XML representation of your test suite, which you can import into another app. |
 | Run                    | The [run configuration page](/appstore/partner-solutions/ats/rg-two-test-run/) opens, where you edit the run configuration. If the test suite was run before, the prior configuration is copied. |
+
+{{< /expandable-table >}}
 
 ### Test Steps
 

@@ -29,6 +29,14 @@ To fix this issue, do the following:
 4. Remove **config.json**.
 5. Reopen the Mendix Native Mobile Builder.
 
+## Release 1.0.149 {#10149}
+
+**Release date: December 10, 2026**
+
+## Fixes
+
+* We fixed an issue in version [1.0.148](#10148) that prevented the Native Mobile Builder from rendering. The window opened blank, so no apps could be built.
+
 ## Release 1.0.148 {#10148}
 
 **Release date: December 8, 2026**

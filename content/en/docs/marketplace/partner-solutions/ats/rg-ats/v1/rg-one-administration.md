@@ -64,17 +64,21 @@ When editing accounts you can set accounts to inactive or block them, which will
 
 It doesn't matter if you create an administrator or a normal user, as the options described below are the same for both:
 
-Field | Description
---- | ---
-Full Name | The full name of the user.
-Name | The name the user logs in with.
-Email | The email address of the user.
-Blocked | Mark the account as unblocked/blocked.
-Active | Set the account to active/inactive.
-Time Zone | Set the time zone the user works in.
-Tester | Adds the tester user role.
-Tenant Administrator | Adds the tenant administrator role.
-Password | The initial password of the user (which should be changed by the user when logging in).
+{{< expandable-table >}}
+
+| Field | Description |
+| --- | --- |
+| Full Name | The full name of the user. |
+| Name | The name the user logs in with. |
+| Email | The email address of the user. |
+| Blocked | Mark the account as unblocked/blocked. |
+| Active | Set the account to active/inactive. |
+| Time Zone | Set the time zone the user works in. |
+| Tester | Adds the tester user role. |
+| Tenant Administrator | Adds the tenant administrator role. |
+| Password | The initial password of the user (which should be changed by the user when logging in). |
+
+{{< /expandable-table >}}
 
 ## Recorder Config
 

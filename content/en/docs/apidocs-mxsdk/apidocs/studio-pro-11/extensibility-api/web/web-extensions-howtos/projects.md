@@ -24,13 +24,19 @@ This API provides events that relate to elements (documents or entities).
 * `documentAdded`
 * `elementsRenamed`
 
+{{< expandable-table >}}
+
 | Event                 | Description                                 | Payload                      |
 |-----------------------|---------------------------------------------|------------------------------|
 | `documentsChanged`    | Contains a list of changed documents.        | Array of `DocumentInfo`      |
 | `documentAdded`       | A single document that was added.            | A single `DocumentInfo`      |
 | `elementsRenamed`     | Contains a list of renamed elements.         | Array of `ElementRenameInfo` |
 
+{{< /expandable-table >}}
+
 ### `DocumentInfo` Properties
+
+{{< expandable-table >}}
 
 | Property       | Type   | Description                                                                          |
 |----------------|--------|--------------------------------------------------------------------------------------|
@@ -39,7 +45,11 @@ This API provides events that relate to elements (documents or entities).
 | `documentName` | string | The name of the document.                                                             |
 | `moduleName`   | string | Optional name of the containing module.                                              |
 
+{{< /expandable-table >}}
+
 ### `ElementRenameInfo` Properties
+
+{{< expandable-table >}}
 
 | Property       | Type        | Description                                          |
 |----------------|-------------|------------------------------------------------------|
@@ -47,12 +57,18 @@ This API provides events that relate to elements (documents or entities).
 | `newName`      | ElementName | The new name of the document.                         |
 | `documentType` | string      | The type of the document (for example, `Microflows$Microflow`).  |
 
+{{< /expandable-table >}}
+
 ### `ElementName` Properties
+
+{{< expandable-table >}}
 
 | Property         | Type   | Description                                 |
 |------------------|--------|---------------------------------------------|
 | `qualifiedName`  | string | The qualified name of the document.          |
 | `name`           | string | The name of the document.                    |
+
+{{< /expandable-table >}}
 
 These events are useful when working with [Consistency Checks](/apidocs-mxsdk/apidocs/web-extensibility-api-11/consistency-checks/) for Custom Blob Documents.
 
@@ -78,12 +94,18 @@ This API provides events and methods that relate to the current Studio Pro proje
 * `projectClosing`
 * `getProjectMetadata`
 
+{{< expandable-table >}}
+
 | Event                 | Description                                                | Payload           |
 |-----------------------|------------------------------------------------------------|-------------------|
 | `projectOpened`       | Triggers when the project is initialized.                   | `ProjectMetadata` |
 | `projectClosing`      | Triggers when the project is closing, unloading extensions. | `ProjectMetadata` |
 
+{{< /expandable-table >}}
+
 ### `ProjectMetadata` Properties
+
+{{< expandable-table >}}
 
 | Property       | Type   | Description                      |
 |----------------|--------|----------------------------------|
@@ -91,6 +113,8 @@ This API provides events and methods that relate to the current Studio Pro proje
 | `projectFile` | string  | The file path of the project.     |
 | `projectName` | string  | The name of the project.          |
 | `caption`     | string  | The description of the project.   |
+
+{{< /expandable-table >}}
 
 These events are useful when working with [Consistency Checks](/apidocs-mxsdk/apidocs/web-extensibility-api-11/consistency-checks/) for Custom Blob Documents.
 

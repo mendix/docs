@@ -84,12 +84,16 @@ To archive or delete multiple stories, select these stories, then click the corr
 
 For Windows, you can use the following keyboard shortcuts to select stories on the **Planning** page:
 
+{{< expandable-table >}}
+
 | Action                              | Windows                        | Mac                               |
 | ----------------------------------- | ------------------------------ | --------------------------------- |
 | Select all stories                  | <kbd>Ctrl</kbd> + <kbd>A</kbd> | <kbd>Ctrl</kbd> + <kbd>A</kbd>    |
 | Cancel the selection of all stories | <kbd>Ctrl</kbd> + <kbd>D</kbd> | <kbd>Command</kbd> + <kbd>D</kbd> |
 | Select multiple stories             | <kbd>Ctrl</kbd> + click        | <kbd>Command</kbd> + click        |
 | Select a range of stories           | <kbd>Shift</kbd> + click       | <kbd>Shift</kbd> + click          |
+
+{{< /expandable-table >}}
 
 ## Scrum Planning vs Kanban Planning {#different-plannings}
 

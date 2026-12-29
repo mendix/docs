@@ -22,9 +22,9 @@ Select the upgrade method based on the original installation method. That is to 
 2. If required, use the mxpc-cli configuration tool to upgrade your Mendix Operator. For more information about accessing the tool, see [Install Private Mendix Platform in GUI Mode](/private-mendix-platform/interactive-installation/).
 3. If you are upgrading from version 1.24 LTS to 2.8 LTS, make a backup of the Private Mendix Platform database by using the following command. The backup is required if you need to [roll back the upgrade](#rollback).
 
-    {{% alert color="info" %}}
-    Private Mendix Platform does not support direct upgrades from versions older than 1.24 LTS. To upgrade from a version older than 1.24 LTS, upgrade first to version 1.24, and then upgrade to version 2.8 LTS by following the instructions below.
-    {{% /alert %}}
+{{% alert color="info" %}}
+Private Mendix Platform does not support direct upgrades from versions older than 1.24 LTS. To upgrade from a version older than 1.24 LTS, upgrade first to version 1.24, and then upgrade to version 2.8 LTS by following the instructions below.
+{{% /alert %}}
 
     ```tex
     pg_dump -h <DB host> -U <DB mster username> -d <database name like mendix_mxplatform_database_xxxxxxx_xxxx_xxxx_xxxx_xxxxxxxxxx> -Fc  -f <local path like /tmp/pmp_db_backup.dump>
@@ -66,7 +66,31 @@ Select the upgrade method based on the original installation method. That is to 
 
 ### Upgrading Private Mendix Platform in Helmfile Mode
 
-1. Update the `values` file with new registry details as follows:
+{{% alert color="warning" %}}
+Avoid using commands like `helmfile sync` to force updates. Never make any manual changes directly in your Mendix app CR. All changes must always be applied and managed strictly through Helmfile values.
+{{% /alert %}}
+
+1. If you are upgrading, make a backup of the Private Mendix Platform database by using the following command. The backup is required if you need to [roll back the upgrade](#rollback).
+
+    ```tex
+    pg_dump -h <DB host> -U <DB mster username> -d <database name like mendix_mxplatform_database_xxxxxxx_xxxx_xxxx_xxxx_xxxxxxxxxx> -Fc  -f <local path like /tmp/pmp_db_backup.dump>
+    ```
+    
+    A `pg_dump` tool with a version equal to or higher than database POSTGRES version is required.
+    
+    If you are working within a pod that contains `pg_dump`, make sure to use the kubectl cp command to copy the backup to your local computer. This helps prevent the loss of the backup if the pod is deleted:
+
+    ```text
+    kubectl cp -n <psql-client-pod namespace> psql-client-pod-name:/tmp/pmp_backup.dump ./pmp_backup.dump
+    ```
+
+    To obtain the database name, use the following command:
+
+    ```text
+    kubectl get secret mxplatform-database -n <namespace for installing PMP> -o jsonpath='{.data.config}' | base64 -d
+    ```
+
+2. Update the `values` file with new registry details as follows:
 
     * Operator charts - `registry.mendix.com/private-cloud`
     * PMP charts - `registry.mendix.com/private-platform`
@@ -74,21 +98,21 @@ Select the upgrade method based on the original installation method. That is to 
     * svix server - `svix/svix-server`
     * docgen - `registry.mendix.com/docgen`
 
-2. Update the tags in the `values` file for images.
-3. Remove the following lines from `mx-privatecloud-operator-versions`:
+3. Update the tags in the `values` file for images.
+4. Remove the following lines from `mx-privatecloud-operator-versions`:
 
     ```text
     mx_m2ee_metrics:
       tag: *mx_m2ee_metrics_tag
     ```
 
-4. Download the new Operator chart from the OCI registry by performing the following steps:
+5. Download the new Operator chart from the OCI registry by performing the following steps:
 
     1. Create PAT on In the [User Settings](https://user-settings.mendix.com/link/developersettings), create a Personal Access Token (PAT) the following scope: `mx:registry:access` (Access OCI Registry).
     2. Run the following command: `oras login -u pat -p <pat-xxx> registry.mendix.com`.
     3. Run the following command: `helm pull oci://registry.mendix.com/private-cloud/charts/mx-privatecloud-operator-installer --version 0.2.43`
 
-5. Create the registry secret:
+6. Create the registry secret:
 
     ```text
     kubectl create secret docker-registry private-registry-secret \
@@ -101,18 +125,18 @@ Select the upgrade method based on the original installation method. That is to 
     kubectl apply -f registry-secret.yaml
     ```
 
-6. Add the created secret as follows to Operator *value* file:
+7. Add the created secret as follows to Operator *value* file:
 
 ```text
 imagePullSecrets:
     - name: private-registry-secret
 ```
 
-7. Upgrade the Operator CRDS by running the following command: `kubectl apply -f mx-privatecloud-operator-crd/crds/`.
-8. Upgrade the Operator release by performing the following command: `helm upgrade operator mx-privatecloud-operator-installer-0.2.43.tgz -f <operatorValues file> --namespace <ns-name>`.
-9. After the Operator is upgraded, fetch the image from `registry.mendix.com` by running the following command: `oras pull registry.mendix.com/private-platform/installer-helmfile:2.8.1`.
-10. Unzip the Helm chart and upgrade the Private Mendix Platform release by running the following command: `helmfile  --file ./oras-artifact/helmfile-config/helmfile.d/helmfile.yaml  --state-values-file ../../../<pmp values yaml file> apply`.
-11 Add `imagePullSecret` to the Private Mendix Platform *values* file:
+8. Upgrade the Operator CRDS by running the following command: `kubectl apply -f mx-privatecloud-operator-crd/crds/`.
+9. Upgrade the Operator release by performing the following command: `helm upgrade operator mx-privatecloud-operator-installer-0.2.43.tgz -f <operatorValues file> --namespace <ns-name>`.
+10. After the Operator is upgraded, fetch the image from `registry.mendix.com` by running the following command: `oras pull registry.mendix.com/private-platform/installer-helmfile:2.8.1`.
+11. Unzip the Helm chart and upgrade the Private Mendix Platform release by running the following command: `helmfile  --file ./oras-artifact/helmfile-config/helmfile.d/helmfile.yaml  --state-values-file ../../../<pmp values yaml file> apply`.
+12. Add `imagePullSecret` to the Private Mendix Platform *values* file:
 
 ```text
 global:

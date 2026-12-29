@@ -43,6 +43,7 @@ The Advanced Audit Trail solution distinguishes itself from the [Audit Trail](/a
 
 * Snapshot creation uses event handlers. Because the Mendix Runtime does not run event handlers on autocommit, autocommitted changes to tracked entities are not captured. Snapshots are created only for objects that are explicitly committed by the user or through application logic.
 * On Mendix Cloud XS [resource packs](/developerportal/deploy/mendix-cloud-deploy/#resource-pack), the app may run out of memory if too many `ScheduledEventInformation` objects are created.
+* Starting from Studio Pro version [10.20.0](/releasenotes/studio-pro/10.20/#improvements), the system fields `changedBy` and `changedData`, which can be enabled for entities, are updated after a commit instead of instantly. Because Advanced Audit Trail records the values just before the commit is executed, the recorded values reflect the state from before the update.
 
 ### Prerequisites
 
@@ -188,11 +189,15 @@ Use **Configure Username mapping** from the **Toolbox** (the **JA_ConfigureUsern
 
 Use the formatter microflows to control how externally stored values are displayed in your app.
 
+{{< expandable-table >}}
+
 | Microflow | Formatter | Description |
 | --------- | -------- | --- |
 | **GetAttributes_ConvertDate** | Date formatter | Date formatting is determined inside JA_ConfigureFormatters in the after startup flow. By default, the date follows the US format (month/day/year). |
 | **GetAttributes_ConvertDecimal** | Decimal formatter | Decimal formatting is determined inside JA_ConfigureFormatters in the after startup flow. By default, the decimal formatting follows the US format (period—".") to separate an integer from its partial fractional part. |
 | **GetAttributes_ConvertMxIdentifier** | Mendix object identifier formatter | Mendix object formatting is determined inside JA_ConfigureFormatters in the after startup flow. By default, a reference displays as `[ModuleName].[EntityName] (ObjectGUID)`. You can configure it to display an attribute (or combination of attributes) of the referenced object instead. |
+
+{{< /expandable-table >}}
 
 ### Getting Microflow Stack Trace (Optional)
 
@@ -216,6 +221,8 @@ With OAuth authentication, the app connects to an external identity provider (ty
 
 The table below provides a detailed comparison between the Advanced Audit Trail and the standard Audit Trail modules.
 
+{{< expandable-table >}}
+
 | Feature | Advanced Audit Trail | Audit Trail |
 | --- | --- | --- |
 | Storage of audit trail events | Separate Backend | Mendix Database |
@@ -229,6 +236,8 @@ The table below provides a detailed comparison between the Advanced Audit Trail 
 | Guaranteed completeness of audit trail in case of disaster | Yes | No |
 | Additional custom data can be added to an audit trail snapshot (for example, "on behalf of" in case of REST service) | Yes | No |
 | Built-in features for username and hash (for example, password) scrambling | Yes | No |
+
+{{< /expandable-table >}}
 
 ## Search Criteria and Advanced Filtering
 

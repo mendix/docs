@@ -136,10 +136,14 @@ The formatting section applies only to the way that numeric attributes are displ
 
 Attributes of the data type `String` or `Hashed string` can have their value hidden. This can be used for passwords, for example, to prevent bystanders from seeing them.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | False *(default)*| Normal text box |
 | True | Typed characters are not shown to the end-user, instead an asterisk is shown for every typed character |
+
+{{< /expandable-table >}}
 
 #### Input Mask
 
@@ -149,6 +153,8 @@ Input masks are designed for string data types. Be cautious when using them with
 
 The input mask limits what the end-user can enter in the text box, following the rules below:
 
+{{< expandable-table >}}
+
 | Character | Allows Input of |
 | ----- | ----- |
 | `9` | any digit |
@@ -156,6 +162,8 @@ The input mask limits what the end-user can enter in the text box, following the
 | `U` | an upper-case letter |
 | `L` | a lower-case letter |
 | `*` | a letter *or* a digit |
+
+{{< /expandable-table >}}
 
 Other characters will be taken literally.
 
@@ -165,11 +173,15 @@ For example, the input mask `99-LLL-9999` matches `24-apr-2008`.
 
 This property specifies the maximum number of characters that can be typed in this text box.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Attribute length *(default)* | The maximum number of characters is the same as the maximum length of the connected attribute |
 | Unlimited | The maximum number of characters is unlimited |
 | Custom | The maximum number of characters is specified in the widget properties |
+
+{{< /expandable-table >}}
 
 #### Placeholder Text
 

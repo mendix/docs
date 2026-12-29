@@ -32,10 +32,14 @@ In the **Attribute Mapping** of Entra Id portal, set the **Source attribute** of
 
 By mapping the SCIM `externalId` to the `System.User.Name` attribute and configuring `Name` as the SCIM principal attribute enable Mendix to correctly correlate SCIM provisioning requests with existing users. With this configuration in place, when users are provisioned or updated via SCIM, Mendix identifies the matching user record based on the shared identifier and updates the existing user instead of creating a new one.
 
+{{< expandable-table >}}
+
 | Protocol | Identifier | Value | Principal attribute |
 | --- | --- | --- | --- |
 | OIDC | sub | 00u12abcD3XYZpqRs5d6 | Name |
 | SCIM | externalId | 00u12abcD3XYZpqRs5d6 | Name |
+
+{{< /expandable-table >}}
 
 {{< figure src="/attachments/appstore/platform-supported-content/modules/scim/using-with-oidc/scim-principal-attribute.png" >}}
 
@@ -64,10 +68,14 @@ Note the following:
 
 {{% /alert %}}
 
+{{< expandable-table >}}
+
 | Protocol | Identifier | Value | Principal attribute | Explaination |
 | --- | --- | --- | --- | --- |
 | OIDC | `sub` (primary), `preferred_username` (secondary) | `sub`: `00u12abcD3XYZpqRs5d6`, `preferred_username`: `johndoe@company.com` | `System.User.Name` | `sub` is the primary authentication identifier. `preferred_username` is stored in the `customuserentity.FullName` for SCIM correlation. |
 | SCIM | userName (same as OIDC `preferred_username`) | johndoe@company.com | `customuserentity.FullName` (because in the OIDC, it is stored in this attribute) | `sub` is not available in the SCIM payload; SCIM uses `userName` to match existing users. |
+
+{{< /expandable-table >}}
 
 #### Transitioning to a Long-Term Standard Identifier (`oid`)
 

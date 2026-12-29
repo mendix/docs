@@ -60,6 +60,8 @@ During building, Studio Pro analyzes your application. All data-related Client a
 
 A registration of the Runtime Operation has the following properties:
 
+{{< expandable-table >}}
+
 | Property             | Explanation                                                  |
 |----------------------|--------------------------------------------------------------|
 | Unique ID            | For every individual Runtime Operation, an unique ID is generated. |
@@ -68,12 +70,18 @@ A registration of the Runtime Operation has the following properties:
 | Parameters           | Which parameters are expected and what should be their type, such as the attribute values of the entity for “create” |
 | Allowed module roles | Only these users with an allowed module is able to execute the operation, e.g. “User” and “Admin”. |
 
+{{< /expandable-table >}}
+
 After all Runtime Operations are registered, they are exported to the Client. Within the Client, the Runtime Operation ID and its parameters are stored at the locations where they are utilized.
+
+{{< expandable-table >}}
 
 | Property             | Explanation                                                  |
 |----------------------|--------------------------------------------------------------|
 | Runtime Operation ID | The unique ID                                                |
 | Parameters           | The parameters that the Runtime Operation expects for its operation. |
+
+{{< /expandable-table >}}
 
 Because we are only exporting the ID and the parameters, it is harder for outsiders to understand what data is being requested. Additionally, only the CRUD commands registered as a Runtime Operation with the corresponding ID can be executed. This architecture enhances the security of your application.
 

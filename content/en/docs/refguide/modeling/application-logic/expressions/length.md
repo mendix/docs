@@ -16,21 +16,31 @@ Determines the length of a string or a list and outputs the value as an integer.
 
 The input parameters are described in the table below:
 
+{{< expandable-table >}}
+
 | Value                      | Type   |
 | -------------------------- | ------ |
 | String to find length of   | String |
 | List to find the length of | List   |
 
+{{< /expandable-table >}}
+
 ### Output
 
 The output is described in the table below:
+
+{{< expandable-table >}}
 
 | Value                | Type    |
 | -------------------- | ------- |
 | Length of the string | Integer |
 | Length of the list   | Integer |
 
+{{< /expandable-table >}}
+
 ### Examples
+
+{{< expandable-table >}}
 
 | Input | Output |
 | --- | --- |
@@ -39,3 +49,5 @@ The output is described in the table below:
 | `length($MyString)` and `MyString` is empty | 0 |
 | `length($EntityAList)` and `EntityAList = '[MxObject, MxObject, MxObject]'`| 3 |
 | `length($EntityAList)` and `EntityAList = '[]'`| 0 |
+
+{{< /expandable-table >}}

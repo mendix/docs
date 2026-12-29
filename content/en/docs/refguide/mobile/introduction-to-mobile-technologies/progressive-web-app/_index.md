@@ -88,13 +88,19 @@ An offline profile represents the entry point for an offline-first app. The term
 
 For example, when a Phone Web Offline profile is configured and the app is opened in the browser, the following scenarios can occur:
 
+{{< expandable-table >}}
+
 | Device and Browser         | Result                                                                                                                                                         |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Desktop browser          | Responsive Web profile is loaded                                                                                                                               |
 | Android - Chrome browser | Phone Web Offline profile is loaded                                                                                                                            |
 | iOS - Any browser        | Phone Web Offline profile is loaded                                                                                                                            |
 
+{{< /expandable-table >}}
+
 Next to that, it is possible to force a profile by providing the profile name in the URL as a query parameter: for example `http://localhost:8080/?profile=PhoneOffline`. Possible profile values are as follows:
+
+{{< expandable-table >}}
 
 | Profile Name           | Value in URL      |
 | ---------------------- | ----------------- |
@@ -104,6 +110,8 @@ Next to that, it is possible to force a profile by providing the profile name in
 | Phone web offline      | PhoneOffline      |
 | Tablet web             | Tablet            |
 | Tablet web offline     | TabletOffline     |
+
+{{< /expandable-table >}}
 
 When forcing a specific profile on a cloud deployment, it can be necessary to first clear the browser cache.
 

@@ -18,6 +18,8 @@ to a page.
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/pages-metamodel/DocumentOverview.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide                            | Model SDK API docs                                                                                |
 |---------------------------------------------|---------------------------------------------------------------------------------------------------|
 | [Pages overview](/refguide/pages/)          | [pages namespace](https://apidocs.rnd.mendix.com/modelsdk/latest/modules/pages.html)              |
@@ -26,6 +28,8 @@ to a page.
 | [Snippet](/refguide/snippet/)               | [Snippet](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.snippet.html)              |
 | [Page Template](/refguide/page-templates/)  | [Page Template](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.pagetemplate.html)   |
 | [Building Block](/refguide/building-block/) | [Building Block](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.buildingblock.html) |
+
+{{< /expandable-table >}}
 
 ## Pages and Layouts
 
@@ -46,6 +50,8 @@ If a layout has a master layout, it may not directly specify any widgets, but us
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/pages-metamodel/PagesAndLayouts.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide                     | Model SDK API docs                                                                                           |
 |--------------------------------------|--------------------------------------------------------------------------------------------------------------|
 | [Page](/refguide/page/)              | [Page](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.Page.html)                               |
@@ -56,6 +62,8 @@ If a layout has a master layout, it may not directly specify any widgets, but us
 |                                      | [LayoutParameter](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.LayoutParameter.html)         |
 |                                      | [WebLayoutContent](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.WebLayoutContent.html)       |
 |                                      | [NativeLayoutContent](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.NativeLayoutContent.html) |
+
+{{< /expandable-table >}}
 
 ## Snippets
 
@@ -72,6 +80,8 @@ defines where this data comes from. A page variable can either point to a data w
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/pages-metamodel/Snippets.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide              | Model SDK API docs                                                                                                   |
 |-------------------------------|----------------------------------------------------------------------------------------------------------------------|
 | [Snippet](/refguide/snippet/) | [Snippet](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.Snippet.html)                                 | 
@@ -80,6 +90,8 @@ defines where this data comes from. A page variable can either point to a data w
 |                               | [SnippetParameter](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.SnippetParameter.html)               |
 |                               | [SnippetParameterMapping](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.SnippetParameterMapping.html) |
 |                               | [PageVariable](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.PageVariable.html)                       |
+
+{{< /expandable-table >}}
 
 ## Containers
 
@@ -101,6 +113,8 @@ Only one TabPage is visible at the same time, allowing to show a subset of widge
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/pages-metamodel/ContainerWidgets.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide                                | Model SDK API docs                                                                                               |
 |-------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
 | [Container](/refguide/container/)               | [DivContainer](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.DivContainer.html)                   |
@@ -112,6 +126,8 @@ Only one TabPage is visible at the same time, allowing to show a subset of widge
 |                                                 | [ScrollContainerRegion](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.ScrollContainerRegion.html) |
 | [Tab Container](/refguide/tab-container/)       | [TabContainer](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.TabContainer.html)                   |
 |                                                 | [TabPage](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.TabPage.html)                             |
+
+{{< /expandable-table >}}
 
 ## Buttons
 
@@ -126,6 +142,8 @@ The ActionButton implementation determines what to do based on the ClientAction 
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/pages-metamodel/ButtonWidgets.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide                                  | Model SDK API docs                                                                                 |
 |---------------------------------------------------|----------------------------------------------------------------------------------------------------|
 | [Buttons](/refguide/button-widgets/)              | [ActionButton](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.ActionButton.html)     |
@@ -136,6 +154,8 @@ The ActionButton implementation determines what to do based on the ClientAction 
 |                                                   | [ImageIcon](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.ImageIcon.html)           |
 |                                                   | [GlyphIcon](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.GlyphIcon.html)           |
 |                                                   | [ClientAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.ClientAction.html)     |
+
+{{< /expandable-table >}}
 
 ## Data Widgets
 
@@ -163,10 +183,14 @@ translatable text.
 The footer of a data view is often used to add buttons such as a save button or a cancel button. Note that footers
 can only be used for data views that are not nested inside other data widgets.
 
+{{< expandable-table >}}
+
 | Studio Pro Guide                               | Model SDK API docs                                                                     |
 |------------------------------------------------|----------------------------------------------------------------------------------------|
 | [Data View](/refguide/data-view/)              | [DataView](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.DataView.html) |
 | [Language Menu](/refguide/translatable-texts/) | [Text](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/texts.Text.html)         |
+
+{{< /expandable-table >}}
 
 ### ListView{#listview}
 
@@ -175,16 +199,22 @@ It is also possible to add specialized templates by adding a ListViewTemplate fo
 
 The `clickAction` ClientAction is the action that is performed when a list view entry is clicked.
 
+{{< expandable-table >}}
+
 | Studio Pro Guide                                            | Model SDK API docs                                                                                     |
 |-------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
 | [List View](/refguide/list-view/)                           | [ListView](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.ListView.html)                 |
 | [Entity Generalization](/refguide/entities/#generalization) | [ListViewTemplate](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.ListViewTemplate.html) |
 | [List View Templates](/refguide/list-view/#templates)       | [ClientAction](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.ClientAction.html)         |
 
+{{< /expandable-table >}}
+
 ### DataGrid{#datagrid}
 
 A data grid shows a list of objects in a table format. The configured columns determine which attributes are shown.
 It contains a control bar in which buttons can be added to create a new object, or show/edit an existing one.
+
+{{< expandable-table >}}
 
 | Studio Pro Guide                           | Model SDK API docs                                                                                 |
 |--------------------------------------------|----------------------------------------------------------------------------------------------------|
@@ -192,10 +222,14 @@ It contains a control bar in which buttons can be added to create a new object, 
 | [Grid Columns](/refguide/columns/)         | [GridColumn](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.GridColumn.html)         |
 | [Grid Control Bar](/refguide/control-bar/) | [GridControlBar](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.GridControlBar.html) |
 
+{{< /expandable-table >}}
+
 ### ReferenceSetSelector{#referencesetselector}
 
 A reference set selector displays a grid of objects from a many-to-many association. By adding a DataGridAddButton and DataGridRemoveButton
 to the control bar, the grid can be used to edit the linked objects.
+
+{{< expandable-table >}}
 
 | Studio Pro Guide                                            | Model SDK API docs                                                                                             |
 |-------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
@@ -205,17 +239,23 @@ to the control bar, the grid can be used to edit the linked objects.
 |                                                             | [DataGridAddButton](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.DataGridAddButton.html)       |
 |                                                             | [DataGridRemoveButton](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.DataGridRemoveButton.html) |
 
+{{< /expandable-table >}}
+
 ### TemplateGrid{#templategrid}
 
 A template grid shows a list of objects in a tile view using a template. This template is configured in the TemplateGridContents.
 
 The number of columns to show can be set with the `numberOfColumns` property, the rows shown per page using `numberOfColumns`.
 
+{{< expandable-table >}}
+
 | Studio Pro Guide                           | Model SDK API docs                                                                                             |
 |--------------------------------------------|----------------------------------------------------------------------------------------------------------------|
 | [Template Grid](/refguide/template-grid/)  | [TemplateGrid](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.TemplateGrid.html)                 |
 |                                            | [TemplateGridContents](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.TemplateGridContents.html) |
 | [Grid Control Bar](/refguide/control-bar/) | [GridControlBar](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.GridControlBar.html)             |
+
+{{< /expandable-table >}}
 
 ## Data Sources{#data-sources}
 
@@ -239,10 +279,14 @@ of the given entity, or an IndirectEntityRef to fetch objects related to an obje
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/pages-metamodel/DataSources.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide                        | Model SDK API docs                                                                         |
 |-----------------------------------------|--------------------------------------------------------------------------------------------|
 | [Data Sources](/refguide/data-sources/) | [DataSource](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.DataSource.html) |
 | [XPath](/refguide/xpath/)               |                                                                                            |
+
+{{< /expandable-table >}}
 
 ## Association Widgets
 
@@ -256,11 +300,15 @@ object.
 
 {{< figure src="/attachments/apidocs-mxsdk/mxsdk/sdk-refguide/understanding-the-metamodel/pages-metamodel/AssociationWidgets.svg" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Studio Pro Guide                                                        | Model SDK API docs                                                                                                       |
 |-------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
 | [Reference Selector](/refguide/reference-selector/)                     | [ReferenceSelector](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.ReferenceSelector.html)                 |
 | [Input Reference Set Selector](/refguide/input-reference-set-selector/) | [InputReferenceSetSelector](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.InputReferenceSetSelector.html) |
 |                                                                         | [SelectorSource](https://apidocs.rnd.mendix.com/modelsdk/latest/classes/pages.SelectorSource.html)                       |
+
+{{< /expandable-table >}}
 
 ## Read More
 

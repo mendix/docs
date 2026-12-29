@@ -5,6 +5,15 @@ weight: 70
 description: "Release notes for Native Template 21."
 ---
 
+## 21.0.2
+
+**Release date: Dec 14, 2026**
+
+### Fixes
+
+- We fixed an issue where Android release builds failed in `:react-native-geocoder:checkReleaseAarMetadata` for apps using the maps widget or the **Geocode** and **Reverse geocode** actions. The `react-native-geocoder` patch now uses the compile and target SDK versions of the template.
+- We fixed an issue on Android where the splash screen was stretched. The splash image now keeps its aspect ratio and is centered on all screen sizes.
+
 ## 21.0.1
 
 **Release date: Nov 17, 2026**

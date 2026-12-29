@@ -9,6 +9,8 @@ description: "Describes the configuration and usage of the Nanoflow Commons modu
 
 The [Nanoflow Commons](https://marketplace.mendix.com/link/component/109515/) module contains the following commonly used nanoflow actions that are usable across web, hybrid mobile, and native mobile apps:
 
+{{< expandable-table >}}
+
 | Category            | Action                                     |
 |:--------------------|:-------------------------------------------|
 | Client activities   | Download web file                          |
@@ -47,6 +49,8 @@ The [Nanoflow Commons](https://marketplace.mendix.com/link/component/109515/) mo
 |                     | Get object by guid                         |
 |                     | Get platform                               |
 |                     | Wait                                       |
+
+{{< /expandable-table >}}
 
 ### Limitations of Get/Set Storage Item Actions {#limitations}
 

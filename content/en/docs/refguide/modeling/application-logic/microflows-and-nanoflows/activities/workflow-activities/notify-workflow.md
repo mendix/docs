@@ -26,6 +26,8 @@ Attempting to notify a workflow that is already `Completed` or `Aborted` results
 
 The table below describes how the Workflow Engine responds when a **Notify workflow** activity is called, depending on the state of the workflow and the type of receiver configured.
 
+{{< expandable-table >}}
+
 | Workflow/Element State | Action Result | System Behavior |
 | --- | --- | --- |
 | Aborted or Completed | Error | The activity fails. An error is logged indicating the workflow is no longer in an active state and cannot be notified. |
@@ -34,6 +36,8 @@ The table below describes how the Workflow Engine responds when a **Notify workf
 | Event sub-process (Inactive) | True | The event sub-process is triggered immediately and its execution path begins. |
 | Event sub-process (In Progress) | False | The notification is ignored because an instance of this specific sub-process is already running. No new instance is created. |
 | No matching receiver | False | If the workflow is active but does not contain the specified **Wait for notification** activity or **Event sub-process**, the activity returns `false`. |
+
+{{< /expandable-table >}}
 
 ## Properties
 

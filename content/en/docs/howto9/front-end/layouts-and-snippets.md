@@ -175,21 +175,29 @@ A menu document defines a navigation menu that can be used by a menu widget. Typ
 
 The Mendix Runtime automatically redirects users to the home page of the appropriate device type based on the device they are using. This happens by examining the `User-Agent` string that is sent by the device's browser. This is the default configuration for the redirection:
 
+{{< expandable-table >}}
+
 | User-Agent String Regular Expression | Device Type |
 | ------------------------------------ | ----------- |
 | `Android.*Mobile` or `iPhone`        | Phone       |
 | `Android` or `iPad`                  | Tablet      |
 | (Other)                              | Desktop     |
 
+{{< /expandable-table >}}
+
 The string for specific user interphases can also be configured within the server custom settings (this is more advanced and not covered here).
 
 If a device type is not enabled, it falls back to another device type:
+
+{{< expandable-table >}}
 
 | Device Type | Fallback                             |
 | ----------- | ------------------------------------ |
 | Phone       | Tablet, Desktop                      |
 | Tablet      | Phone, Desktop                       |
 | Desktop     | (None, as Desktop is always enabled) |
+
+{{< /expandable-table >}}
 
 It is also possible to force the client to use a specific device type by adding a `profile` query string parameter to the URL when visiting a Mendix application. The possible values are `Desktop`, `Tablet`, and `Phone`.
 

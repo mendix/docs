@@ -10,7 +10,7 @@ description: "Provides the release notes for version 2 of Teamcenter Extension."
 
 **Release Date:** July 19, 2024
 
-{{% button color="info" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
+{{% button color="accent" href="https://marketplace.mendix.com/link/component/225544" text="Go to Marketplace" title="Download Teamcenter Extension from the Marketplace" %}}
 
 **Requirements:** Studio Pro 10.12.1 or higher
 

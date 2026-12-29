@@ -69,7 +69,7 @@ If none of the categories above apply to your case, contact [Mendix Support](htt
 
 ### Authorization
 
-To link an app to a licensed node, you need to be the [Technical Contact](/developerportal/general/app-roles/#technical-contact) of the node.
+To link an app to a licensed node, you need to be the [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) of the node.
 
 You also need to have enabled two-factor authentication. For more information, see [Two-Factor Authentication](/developerportal/deploy/two-factor-authentication/).
 

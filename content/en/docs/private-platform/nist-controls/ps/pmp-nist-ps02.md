@@ -10,11 +10,15 @@ weight: 20
 
 This document describes how Private Mendix Platform fulfills the PS-02 control.
 
+{{< expandable-table >}}
+
 | Control ID | PS-02 |
 | --- | --- |
 | Control category | PS - Personnel Security |
 | Requirement baseline | FEDRAMP MODERATE |
 | Responsibility and ownership | Customer - Org |
+
+{{< /expandable-table >}}
 
 ## Control
 

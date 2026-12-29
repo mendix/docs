@@ -5,7 +5,6 @@ weight: 50
 description: "Agents Kit 2: Reference documentation for integrating Snowflake Cortex AI capabilities into Mendix apps."
 aliases:
     - /agents/snowflake-cortex/
-    - /appstore/modules/genai/snowflake-cortex/
 ---
 
 ## Introduction

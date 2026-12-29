@@ -15,6 +15,8 @@ If the Marketplace component you are interested in is not included on this list,
 
 The following table shows which of the more popular platform-supported Marketplace components are ready for the React client ({{< icon name="checkmark-circle-filled" color="green" >}}) or not ({{< icon name="remove-circle-filled" color="red" >}}). We will continuously update this table as we improve the compatibility of our Marketplace components.
 
+{{< expandable-table >}}
+
 | Marketplace Component | React Client Ready | Alternative |
 | --- | --- | --- |
 | [Administration Module](https://marketplace.mendix.com/link/component/23513) | {{< icon name="checkmark-circle-filled" color="green" >}} | |
@@ -58,3 +60,5 @@ The following table shows which of the more popular platform-supported Marketpla
 | [Web Actions](https://marketplace.mendix.com/link/component/114337) | {{< icon name="checkmark-circle-filled" color="green" >}} | |
 | [Workflow Commons](https://marketplace.mendix.com/link/component/117066) | {{< icon name="checkmark-circle-filled" color="green" >}} | |
 | [XSUAA Connector for SAP Cloud Platform](https://marketplace.mendix.com/link/component/78091) | {{< icon name="remove-circle-filled" color="red" >}} | |
+
+{{< /expandable-table >}}

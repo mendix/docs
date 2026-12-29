@@ -20,15 +20,21 @@ Mendix on Azure supports various ingress and egress network configurations that 
 
 ## Available Networking Configuration Options {#networking-configuration-options}
 
+{{< expandable-table >}}
+
 | Configuration Option | Default Value | Effect | Changeable After Deployment | Microsoft Documentation Reference |
 | --- | --- | --- | --- | --- |
 | **Internal Load Balancer** | False | When true, Mendix apps are exposed only internally within the AKS cluster IP CIDR range via ILB.| Yes | [Internal Load Balancer](https://learn.microsoft.com/en-us/azure/aks/internal-lb) |
 | **Network Isolated Cluster** | False | When true, outbound traffic (egress) is blocked by default unless configured otherwise. | No | [Network Isolated Cluster](https://learn.microsoft.com/en-us/azure/aks/concepts-network-isolated) |
 | **AKS Node IP CIDR Range** | `192.168.0.0/22` | IP range for the cluster network; must be unique and ideally /22 or larger to avoid IP shortages.| No | [IP Address Planning](https://learn.microsoft.com/en-us/azure/aks/concepts-network-ip-address-planning) |
 
+{{< /expandable-table >}}
+
 ## Cluster Networking Modes Overview {#networking-overview}
 
 The configuration options in the previous section can be combined into four possible cluster modes:
+
+{{< expandable-table >}}
 
 | Mode | Internal Load Balancer | Network Isolated Cluster | Typical Use Case |
 | --- | --- | --- | --- |
@@ -36,6 +42,8 @@ The configuration options in the previous section can be combined into four poss
 | **Semi Public Cluster** | False | True | Public access with restricted or blocked outbound traffic. | 
 | **Semi Private Cluster** | True | False | Apps accessible only internally with allowed outbound traffic.  | 
 | **Fully Private Cluster** | True | True | Private apps with no outbound internet access without extra setup. | 
+
+{{< /expandable-table >}}
 
 ## Detailed Networking Modes Description {#networking-modes-description}
 
@@ -62,3 +70,24 @@ The configuration options in the previous section can be combined into four poss
 * Description: Apps are internal-only with no outbound internet traffic allowed by default, offering the highest security posture.
 * When to use: Hosting sensitive applications isolated from public networks.
 * When not to use: Enforcing stringent security policies on network
+
+## Reverse Proxy Configuration {#reverse-proxy}
+
+You can place your own reverse proxy, web application firewall, or load balancer in front of the Mendix on Azure cluster, for example Azure Application Gateway or Azure Front Door. This is common in the Semi Private and Fully Private modes, where your proxy publishes the apps under your own domain.
+
+If your proxy publishes an app on a different host name than the app URL configured for the environment (for example, your own domain in front of the default app URL), the proxy forwards requests to the cluster with a different `Host` header than the one users see in their browser. In that case, the proxy must pass the original host name in the `X-Forwarded-Host` header. If the public host name is the configured app URL and the proxy keeps the original `Host` header, no extra header is needed. Mendix on Azure passes this header to the app unchanged.
+
+{{% alert color="info" %}}
+Apps and modules that build absolute URLs from the incoming request depend on this header. For example, the [OIDC SSO](/appstore/modules/oidc/) module uses `X-Forwarded-Host` to build the redirect URL that it sends to the identity provider. If the header is missing, the redirect URL contains the internal host name and the identity provider rejects the login. With Microsoft Entra ID, this shows as error `AADSTS50011` (the redirect URI in the request does not match the redirect URIs configured for the application).
+{{% /alert %}}
+
+Configure your proxy to set the following headers on every request it forwards to the cluster:
+
+* `X-Forwarded-Host` - The host name that the user entered in the browser, for example `myapp.example.com`
+* `X-Forwarded-Proto` - `https`
+
+For Azure Application Gateway, create a [rewrite set](https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url) that sets the request header `X-Forwarded-Host` to `{var_host}`, and associate it with the routing rules for your Mendix apps. Application Gateway already adds `X-Forwarded-Proto` by default.
+
+{{% alert color="info" %}}
+After you change the headers on your proxy, test the single sign-on login of at least one app per environment.
+{{% /alert %}}

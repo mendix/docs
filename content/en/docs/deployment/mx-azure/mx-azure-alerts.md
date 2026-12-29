@@ -33,12 +33,16 @@ Accessing Grafana requires the Grafana Admin permission on the target Azure subs
 
 These rules monitor the apps running in the `mendix` namespace. Metrics come from Azure Managed Prometheus.
 
+{{< expandable-table >}}
+
 | Alert | Severity | Condition | Pending Period |
 | --- | --- | --- | --- |
 | High CPU Usage | Warning | Container CPU usage is above 80% of its configured CPU limit | 5 minutes |
 | High Memory Usage | Warning | Container memory usage is above 95% of its configured memory limit | 5 minutes |
 | Java Heap Memory Pressure | Warning | Java old generation heap usage is above 85% | 15 minutes |
 | Deployment Has No Available Replicas | Critical | A deployment has no available replicas while at least one is desired, and the deployment is more than 10 minutes old | 5 minutes |
+
+{{< /expandable-table >}}
 
 The CPU and container memory alerts compare usage against the limits you set for the environment, not against the node capacity. If you raise an environment's memory limit, the alert adjusts automatically because the threshold is a percentage.
 
@@ -60,11 +64,15 @@ Mendix apps run on a Java runtime, and the two memory alerts measure different t
 
 These rules monitor the Azure Kubernetes Service nodes that host your apps.
 
+{{< expandable-table >}}
+
 | Alert | Severity | Condition | Pending Period |
 | --- | --- | --- | --- |
 | Node High CPU Usage | Warning | Node CPU usage is above 85% | 5 minutes |
 | Node High Memory Usage | Warning | Node memory usage is above 85% | 5 minutes |
 | Node Disk Pressure | Warning | Less than 15% of the root filesystem remains available | 5 minutes |
+
+{{< /expandable-table >}}
 
 Node pressure is often relieved automatically, because cluster autoscaling adds nodes when the existing ones cannot schedule new pods. Treat these alerts as capacity-planning signals rather than incidents that need an immediate response.
 
@@ -72,12 +80,16 @@ Node pressure is often relieved automatically, because cluster autoscaling adds 
 
 These rules monitor the Azure Database for PostgreSQL flexible server instance. Metrics come from Azure Monitor rather than Prometheus.
 
+{{< expandable-table >}}
+
 | Alert | Severity | Condition | Pending Period |
 | --- | --- | --- | --- |
 | PostgreSQL High CPU Usage | Warning | Database CPU usage is above 85% | 5 minutes |
 | PostgreSQL High Memory Usage | Warning | Database memory usage is above 85% | 5 minutes |
 | PostgreSQL High Connection Usage | Warning | Active connections exceed 80% of `max_connections` | 5 minutes |
 | PostgreSQL High Storage Usage (Auto-grow will trigger) | Info | Storage usage is above 90% | 10 minutes |
+
+{{< /expandable-table >}}
 
 **PostgreSQL High Storage Usage (Auto-grow will trigger)** has an informational severity because storage auto-grow is enabled. Azure expands the volume before it fills, so this alert is for cost and capacity awareness rather than an outage risk.
 
@@ -110,12 +122,16 @@ az grafana update \
 
 The following table describes the parameters that most often need attention.
 
+{{< expandable-table >}}
+
 | Parameter | Description |
 | --- | --- |
 | `--host` | The SMTP server hostname including the port, such as `smtp.example.com:587` |
 | `--from-address` | The sender address. Many relays reject messages whose sender is not a verified domain |
 | `--start-tls-policy` | Set to `MandatoryStartTLS` to require encryption, `OpportunisticStartTLS` to use it when offered, or `NoStartTLS` to disable it |
 | `--skip-verify` | Set to `true` only when the relay presents a self-signed certificate. Avoid this in production |
+
+{{< /expandable-table >}}
 
 {{% alert color="warning" %}}
 The `--password` value appears in your shell history and in Azure CLI logs. Use a dedicated SMTP credential with permission to send mail only, and rotate it independently of other secrets.
@@ -159,6 +175,8 @@ Changes to alert rules persist across cluster updates. Changes to the `email-ale
 
 An alert rule shows the **No Data** state when its query returns no series. This is normal in several situations, and does not always indicate a problem.
 
+{{< expandable-table >}}
+
 | Situation | Explanation |
 | --- | --- |
 | No app is deployed yet | The application alerts have no container to measure. The three resource rules treat this as normal and stay silent |
@@ -166,6 +184,8 @@ An alert rule shows the **No Data** state when its query returns no series. This
 | An app does not expose runtime metrics | **Java Heap Memory Pressure** has no heap figures to compare. The rule treats this as normal and stays silent |
 | A cluster was just created | Metric collection takes a few minutes to start after provisioning |
 | Metric collection has stopped | If node or database alerts report no data for an extended period while the cluster is running, the metrics pipeline needs investigation |
+
+{{< /expandable-table >}}
 
 ## Read More
 

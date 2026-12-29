@@ -55,6 +55,8 @@ In the **Language** menu, you can add alternative languages to your app so that 
 
 ## Help Menu {#help}
 
+{{< expandable-table >}}
+
 | Menu Item                   | Description                                                                                                                                             | Shortcut Key  |
 |-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
 | **Help**                    | Opens the documentation page about the currently selected element. If an entity is selected, for example, the documentation for entities will be shown. | <kbd>F1</kbd> |
@@ -63,6 +65,8 @@ In the **Language** menu, you can add alternative languages to your app so that 
 | **Submit Feedback...**      | Opens the [Help us improve](/refguide9/feedback-survey/) dialog to gather input on your experience using Mendix Studio Pro.                             |               |
 | **Open Log File Directory** | Opens the log files for your app locally.                                                                                                               |               |
 | **About Mendix Studio Pro** | Shows information about the current version of Mendix Studio Pro.                                                                                       |               |
+
+{{< /expandable-table >}}
 
 ## Read More
 

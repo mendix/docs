@@ -61,6 +61,8 @@ This release introduces breaking changes across several modules. Skipping these 
 
 The following module versions are released as compatible with each other and should be upgraded together.
 
+{{< expandable-table >}}
+
 | Module | Previous Version | New Version | Contains deprecations | Requires migration |
 | --------------------- | ----------------- | ------------- | ----------------- | ---- |
 | GenAI Commons | 5.x.x | 6.0.0 | No | Yes, as part of dependent modules. |
@@ -70,6 +72,8 @@ The following module versions are released as compatible with each other and sho
 | Amazon Bedrock Connector | 9.x.x | 10.0.1 | No | Yes | 
 | PgVector Knowledge Base | 5.x.x | 6.0.1 | Yes | Yes |
 | Mendix Cloud GenAI Connector | 5.x.x | 6.0.1 | No | Yes |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Even if a module does not include any deprecations, Mendix strongly recommends upgrading all modules together according to the table above. This ensures that migrations in dependent modules execute correctly.

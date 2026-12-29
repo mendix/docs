@@ -37,10 +37,14 @@ You cannot change this name in the association tab. To change the name, click **
 
 This property defines whether an association is a reference (single) or a reference set (plural).
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Reference *(default)* | Single: an object of the owning entity refers to zero or one objects of the other entity. |
 | Reference set | Plural: an object of the owning entity refers to zero or more objects of the other entity. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 The examples for this property are combined with the example of the owner property below.
@@ -50,10 +54,14 @@ The examples for this property are combined with the example of the owner proper
 
 This property defines whether an association has one or two owners. If there is one owner, the owner is located at the start of the arrow.
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Default *(default)* | Only one entity is the owner (the parent). |
 | Both | Both entities are owners. |
+
+{{< /expandable-table >}}
 
 Ownership is important as it defines two aspects of an association:
 
@@ -92,12 +100,16 @@ Recording the association on only one of the entities does not affect your abili
 
 You can find the correspondence between **Type**/**Owner** and **Multiplicity**/**Navigability** in the table below.
 
+{{< expandable-table >}}
+
 | **Multiplicity** | **Navigability** | Type          | Owner   |
 | -----------------|----------------- | ------------- | ------- |
 | One-to-one     | —      | Reference     | Both    |
 | One-to-many     | —     | Reference     | Default |
 | Many-to-many     | X objects refer to Y objects | Reference set | Default |
 | Many-to-many     | X and Y objects refer to each other | Reference set | Both    |
+
+{{< /expandable-table >}}
 
 For more information on multiplicity and navigability, see the [Multiplicity](/refguide9/association-properties/#multiplicity) and [Navigability](/refguide9/association-properties/#navigability) sections in *Association Properties*.
 

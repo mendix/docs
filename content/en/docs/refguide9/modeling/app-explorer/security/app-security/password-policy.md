@@ -16,12 +16,16 @@ To set password policy properties, open **App Security** > the **Password policy
 
 Password policy properties are described in the table below:
 
+{{< expandable-table >}}
+
 | Property           | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
 | Minimum length     | Specifies the minimum length of a password.                  |
 | Require digit      | Specifies whether at least one digit is required in a password. |
 | Require mixed case | Specifies whether a password must contain at least one lowercase character and one uppercase character. |
 | Require symbol     | Specifies whether passwords must contain at least one special symbol. The following characters are considered symbols: <br /> <code> ` ~ ! @ # $ % ^ & * ( ) - _ = + [ { ] } \ </code> |
+
+{{< /expandable-table >}}
 
 ## Read More
 

@@ -37,9 +37,13 @@ As an input parameter you can use an enumeration value of any enumeration.
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | The caption of the enumeration value in the current language. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 
@@ -67,9 +71,13 @@ As an input parameter you can use an enumeration value of any enumeration.
 
 The output is described in the table below:
 
+{{< expandable-table >}}
+
 | Value                                                        | Type   |
 | ------------------------------------------------------------ | ------ |
 | The key (name) of the enumeration value in the current language. | String |
+
+{{< /expandable-table >}}
 
 ### Example
 

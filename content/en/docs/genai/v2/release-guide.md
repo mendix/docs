@@ -7,7 +7,6 @@ weight: 80
 aliases:
     - /agents/reference-guide/release-guide/
     - /agents/genai-for-mx/migration-guide/
-    - /appstore/modules/genai/genai-for-mx/migration-guide/
 ---
 ## Introduction
 

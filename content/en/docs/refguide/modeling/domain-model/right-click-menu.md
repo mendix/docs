@@ -13,6 +13,8 @@ The right-click menu in the domain model allows you to manage an entity, as well
 
 The entity right-click menu items are described in the table below.
 
+{{< expandable-table >}}
+
 | Menu item        | Description                     | Shortcut key |
 |------------------|---------------------------------|--------------|
 | Go to generalization | Go to the [generalization](/refguide/entities/#generalization) entity of the chosen entity. | |
@@ -30,12 +32,17 @@ The entity right-click menu items are described in the table below.
 | Cut  | Remove the entity from the domain model while keeping the entity’s structure in the clipboard. | <kbd>Ctrl</kbd> + <kbd>X</kbd> |
 | Copy | Create a duplicate of the entity.   | <kbd>Ctrl</kbd> + <kbd>C</kbd> |
 | Paste | Paste a duplicate of the entity into the domain model. | <kbd>Ctrl</kbd> + <kbd>V</kbd> | 
+| Set to private / Set to public | Change the [import visibility](/refguide/entities/#export-level) of the entity. | |
 | Delete   | Delete the entity.        | <kbd>Del</kbd> |
 | Properties | Open the [entity's properties](/refguide/entities/#properties).   | <kbd>Alt</kbd>+<kbd>6 </kbd>  |
+
+{{< /expandable-table >}}
 
 ## Attribute Menu Overview
               
 The attribute right-click menu items are described in the table below.
+
+{{< expandable-table >}}
 
 | Menu item        | Description                     | Shortcut key |
 |------------------|---------------------------------|--------------|
@@ -46,12 +53,17 @@ The attribute right-click menu items are described in the table below.
 | Cut  | Remove the attribute from the entity while keeping the attribute’s structure in the clipboard.   | <kbd>Ctrl</kbd> + <kbd>X</kbd> |
 | Copy | Create a duplicate of the attribute.  | <kbd>Ctrl</kbd> + <kbd>C</kbd> |
 | Paste | Paste a duplicate of the attribute into the domain model.         | <kbd>Ctrl</kbd> + <kbd>V</kbd> | 
+| Set to private / Set to public | Change the [import visibility](/refguide/attributes/#export-level) of the attribute. This option is not available for attributes of private entities. | |
 | Delete  | Delete the entity.         | <kbd>Del</kbd> |
 | Properties | Open the [attribute’s properties](/refguide/attributes/#properties).   | <kbd>Alt</kbd>+<kbd>6 </kbd>  |
+
+{{< /expandable-table >}}
 
 ## Association Menu Overview
 
 The association right-click menu items are described in the table below.
+
+{{< expandable-table >}}
 
 | Menu item        | Description                     | Shortcut key |
 |------------------|---------------------------------|--------------|
@@ -61,5 +73,8 @@ The association right-click menu items are described in the table below.
 | Cut  | Remove the association from the domain model while keeping the structure in the clipboard   | <kbd>Ctrl</kbd> + <kbd>X</kbd> |
 | Copy | Create a duplicate of the association.   | <kbd>Ctrl</kbd> + <kbd>C</kbd> |
 | Paste | Paste a duplicate of the association into the domain model.  | <kbd>Ctrl</kbd> + <kbd>V</kbd> | 
+| Set to private / Set to public | Change the [import visibility](/refguide/association-properties/#export-level) of the association. | |
 | Delete  | Delete the association.    | <kbd>Del</kbd> |
 | Properties | Open the [association's properties](/refguide/association-properties/).   | <kbd>Alt</kbd>+<kbd>6 </kbd>  |
+
+{{< /expandable-table >}}

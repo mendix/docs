@@ -26,12 +26,16 @@ The scheme below shows that the data source of the list view has been set to **D
 
 The table below describes the most common errors which can occur when configuring a list view, the causes of these errors, and ways to fix them. 
 
+{{< expandable-table >}}
+
 | Error Code | Message in the Error Pane                                    | Cause of the Error                                           | Way to Fix                                                   |
 | ---------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | CE0488     | No entity configured for the data source of this list view. Select an entity or change the data source. | The **Database/XPath/Association** option is selected as a data source for a list view, but no entity is specified. | Do one of the following: <ul><li>Open the list view's properties > **Data source** and select an entity in the **Entity (path)** field</li><li>Change the type of the data source</li></ul> |
 |            | No microflow configured for the data source of this list view. Select a microflow or change the data source. | The data source is set to **Microflow**, but no microflow is specified. | Do one of the following: <ul><li>Open the list view's properties > **Data source** and select a microflow in the **Microflow** field</li><li>Change the type of the data source</li></ul> |
 |            | No nanoflow configured for the data source of this list view. Select a nanoflow or change the data source. | The data source is set to **Nanoflow**, but no nanoflow is specified. | Do one of the following: <ul><li>Open the list view's properties > **Data source** and select a nanoflow in the **Nanoflow** field</li><li>Change the type of the data source</li></ul> |
 | CE0595     | Attribute {AttributeName} is not an attribute of entity {EntityName}. | You have changed the target entity of a list view without updating its contents. The list view is filled with attributes of another entity. | Open the widget's properties > **Data source** and select another attribute for **Attribute (path)**. |
+
+{{< /expandable-table >}}
 
 ## Data View Consistency Errors 
 
@@ -43,6 +47,8 @@ For example, you have selected **Listen to widget** as the data source, but you 
 
 The table below describes the most common errors you can come across when configuring a data view, causes of these errors, and ways to fix them. 
 
+{{< expandable-table >}}
+
 | Error Code | Message in the Error Pane                                    | Cause of the Error                                           | Way to Fix                                                   |
 | ---------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | CE0488     | No entity configured for the data source of this data view. Select an entity or change the data source. | **Context** is selected as a data source for a data view, but no entity is specified. | Do one of the following: <ul><li>Open the data view's properties > **Data Source** and select an entity in the **Entity** field</li><li>Change the type of the data source</li></ul> |
@@ -53,9 +59,13 @@ The table below describes the most common errors you can come across when config
 | CE8115     | The selected entity X should match the entity Y of the page parameter {Name of the page parameter}. | You have changed the data type of a page parameter which was selected as the entity of the **Context** data source for a data view. | Do one of the following: <ul><li>Select the entity of the **Context** data source again</li><li>Change the data type of the page parameter back to match the entity of the data view</li></ul> |
 | CE8116     | The selected entity x should match the entity y of the snippet parameter {Name of the snippet parameter}. | You have changed the data type of a snippet parameter which was selected as the entity of the **Context** data source for a data view. | Do one of the following: <ul><li>Select the entity of the **Context** data source again</li><li>Change the data type of the snippet parameter back to match the entity of the data view</li></ul> |
 
+{{< /expandable-table >}}
+
 ## Context Not Available Consistency Errors
 
 The errors that you can get when a page or snippet is expecting a context that is unavailable are described in the table below. 
+
+{{< expandable-table >}}
 
 | Error Code | Message in the Error Pane                                    | Cause of the Error                                           | Way to Fix                                                   |
 | ---------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -66,6 +76,8 @@ The errors that you can get when a page or snippet is expecting a context that i
 | CE7412     | The selected page {Name of the page} should accept a parameter of type X, but expects parameters of type A, B, and C instead. | You have a widget (for example, the create button of a data grid) that opens a page which must use the available object. However, none of the parameters of the selected page expect an object of that type. | Do one of the following: <ul><li>Select a page which has a page parameter of the correct type</li><li>Change the type of the available object (if possible)</li><li>Change the parameters of the page</li></ul> |
 | CE1154     | The selected snippet {Name of the snippet} has parameters. Move this snippet call into a data container like a data view, list view, or template grid. | The snippet has a snippet parameter and the snippet call is not placed inside a data container. | Make sure that the snippet call is placed in a data container which passes the correct type of object to the snippet call. |
 | CE1570     | The selected snippet {Name of the snippet} expects an object of type {type of object}, which is not available here. | The snippet has a snippet parameter that expects an object of a particular type to be passed to it. This error occurs when the snippet is called from another page, layout, or snippet which does not have this object available. | Make sure that the object is passed correctly in the snippet settings of the snippet call. |
+
+{{< /expandable-table >}}
 
 ### Error Fix Example for CE1568 {#error-example-1}
 
@@ -147,12 +159,16 @@ When a widget that expects as object from its data source does not get it or get
 
 Some of the most common errors of this type are described in the table below:
 
+{{< expandable-table >}}
+
 | Error Code | Message in the Error Pane                                    | Cause of the Error                                           | Way to Fix                                                   |
 | ---------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | CE0552     | Microflow {name of the microflow} does not return an object. | The data source of a widget (for example, a data view) is set to **Microflow**, but the microflow does not return any object. | Open the microflow and configure a return value of the end event for it. |
 | CE0551     | Microflow {name of the microflow} does not return a list.    | The data source of a list view is set to **Microflow**, but the microflow does not return a list. | Open the microflow and configure its end event to return a list. |
 | CE1573     | Parameter {Name of the parameter} of the selected microflow/nanoflow does not match available arguments. No arguments available to {Name of the widget}. | You selected a microflow or a nanoflow as an on-click event of a widget (for example, of a button) and the microflow/nanoflow contains a parameter, but no argument (for example, an object) is available for the widget to pass to the microflow. | Place the widget in a data container and make sure that the data source of the data container matches the entity selected in **Data type** property of the microflow/nanoflow parameter. For a detailed example and a fix for it, see the [Error Fix Example for CE1573](#error-fix-example-3) section. |
 | CE1574     | Parameter {Name of the parameter} of the selected microflow/nanoflow does not match available arguments. Arguments available to {Name of the widget} are {list of available arguments}. | You selected a microflow or nanoflow as the data source of a widget, but the argument (or arguments) available for this widget does not match the parameter(s) of the microflow. | Make sure that an argument (for example, an object) available for the widget matches the entity selected in the **Data type** property of the microflow/nanoflow parameter. For a detailed example and a fix for it, see the [Error Fix Example for CE1574](#error-fix-example-4) section. |
+
+{{< /expandable-table >}}
 
 ### Error Fix Example for CE1573 {#error-fix-example-3}
 
@@ -199,6 +215,8 @@ The best way to fix this error is to either change the microflow to accept *Phot
 
 The most common errors for input elements, their causes, and ways to fix them are described in the table below. For more information on input elements, see [Input Elements](/refguide9/input-widgets/). 
 
+{{< expandable-table >}}
+
 | Error Code | Message in the Error Pane                                    | Cause of the Error                                           | Way to Fix                                                   |
 | ---------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | CE0544     | This widget can only function inside a data container. Move it into a data view, list view or template grid. | You have added an input widget to a page, but it is not inside a data container. Input elements need to refer to an attribute of a specific entity type. And entities are only available via data containers. For more information about input elements, see [Input Elements](/refguide9/input-widgets/). | Place this widget into a data container: a data view, list view, or template grid. |
@@ -206,6 +224,8 @@ The most common errors for input elements, their causes, and ways to fix them ar
 |            | Association {Name} must be a reference (not a reference set) | You have added a reference selector, and then you changed the association from reference type to reference set (from one-to-many or one-to-one to many-to-many). | Open your domain model, find the association you have selected for the reference selector, and change it to a one-to-many association. Note that changing the domain model can result in other errors. To avoid changing the domain model, you might want to use another widget instead of the reference selector.<br />For more information on how to fix this error for the reference selector, see the [Incorrect Multiplicity for a Reference Selector](#incorrect-multiplicity-reference) section |
 |            | Association {Name} must be a reference set (not a reference) | You have added an input reference set selector, and then you changed the association from reference set type to reference (from many-to-many to one-to-many or one-to-one). | Open your domain model, find the association you have selected for the input reference set selector, and change it to a many-to-many association. Note that changing the domain model can result in other errors. To avoid changing the domain model, you might want to use another widget instead of the reference set selector. <br />For more information on how to fix the consistency error for the reference set selector and input reference set selector, see the [Incorrect Multiplicity for a Reference Set Selector and an Input Reference Set Selector](#incorrect-multiplicity-reference-set) section. |
 |            | The reference set selector expects an association of type reference set that starts in the data view entity. | You have added a reference set selector, and then you changed the association from reference set type to reference (from many-to-many to one-to-many or one-to-one). | Open your domain model, find the association you have selected for the reference set selector, and change it to a many-to-many association. Note that changing the domain model can result in other errors. To avoid changing the domain model, you might want to use another widget instead of the input reference set selector. <br />For more information on how to fix the consistency error for the reference set selector and input reference set selector, see the [Incorrect Multiplicity for a Reference Set Selector and an Input Reference Set Selector](#incorrect-multiplicity-reference-set) section. |
+
+{{< /expandable-table >}}
 
 ### Incorrect Multiplicity for a Reference Selector {#incorrect-multiplicity-reference}
 
@@ -264,6 +284,8 @@ Changing the domain model can result in other errors. To avoid changing the doma
 
 Images, videos and files should be placed in a data container, otherwise you will get consistency errors. Another way to fix consistency errors is to place these widgets in a snippet and configure the snippet. For more information on images, videos and files, see [Images, Videos, and Files](/refguide9/image-and-file-widgets/). 
 
+{{< expandable-table >}}
+
 | Error code | Message in the Error Pane                                    | Cause of the Error                                           | Way to Fix                                                   |
 | ---------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 |            | A [file manager](/refguide9/file-manager/) must be placed in a data view or snippet that is connected to the entity ‘System.FileDocument’ or a specialization. | You have added a file manager to a page, but it is not inside a data view or a snippet that is configured properly. | Place this widget into a data container. If you want to place it into a snippet, mind that you need to configure it properly: either set System.FileDocument (or its specialization) as an entity for this snippet or place the snippet in a data container. |
@@ -271,13 +293,19 @@ Images, videos and files should be placed in a data container, otherwise you wil
 |            | Move this widget into a data container, for example a data view or list view. | You have added a [dynamic image](/refguide9/image-viewer/) to your page, but it is not inside a data view or a list view. | Place this widget inside a data view or a list view.         |
 | CE0489     | Select an entity for the data source of this [dynamic image](/refguide9/image-viewer/). | You have added a dynamic image to a page, it is placed inside a data view or a list view, but an entity for the dynamic image is not specified. | Open dynamic image properties > the **Data source** section and select an entity in the **Entity (path)** field. |
 
+{{< /expandable-table >}}
+
 ## Image Widget Consistency Errors
 
 A consistency error for an image widget is described in the table below:
 
+{{< expandable-table >}}
+
 | Error code | Message in the Error Pane | Cause of the Error                                           | Way to Fix                                                   |
 | ---------- | ------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 |            | No image selected         | You have added an image widget to a page, but do not select an image itself. | Open the image properties >**General** > **Image** and select an image. For more information on an image widget, see [Image](/refguide9/image/). |
+
+{{< /expandable-table >}}
 
 ## On Click Event Consistency Errors 
 
@@ -291,9 +319,13 @@ To fix the consistency errors, finish configuring the on click event (for exampl
 
 Icon collections have configurable class names, icon prefixes, and icon names. These properties are used to generate the CSS code for your pages. You can come across the following consistency errors that prevent you from generating invalid CSS:
 
+{{< expandable-table >}}
+
 | Error code | Message in the Error Pane | Cause of the Error | Way to Fix |
 | ---------- | ------------------------- | ------------------ | ---------- |
 |   CE1616   | You cannot duplicate the icon collection class name {icon collection class name}. | There is more than one icon collection configured with the same class name. | Change the class name for one of the icon collections. |
+
+{{< /expandable-table >}}
 
 ## Read More
 

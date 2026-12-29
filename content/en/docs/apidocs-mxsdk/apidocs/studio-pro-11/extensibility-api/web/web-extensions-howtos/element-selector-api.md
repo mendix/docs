@@ -277,11 +277,15 @@ export const component: IComponent = {
 
 The optional query parameter allows you to filter selector results:
 
+{{< expandable-table >}}
+
 | Parameter | Type | Description | Applies To |
 | --- | --- | --- | --- |
 | `module` | `string` | Filter by module name | Documents, Entities |
 | `name` | `string` | Filter by name | Documents, Entities |
 | `sdkName` | `string` | Filter by SDK name (for example, `Pages$Page`) | Documents only |
+
+{{< /expandable-table >}}
 
 ## Preselecting Elements
 

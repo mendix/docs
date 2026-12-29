@@ -12,6 +12,8 @@ RapidMiner Graph Studio provides a highly scalable graph database suitable for a
 
 This guide helps you understand the process of creating a graphmart in the RapidMiner Graph Studio, loading data, and querying that data from a Mendix application using OData REST endpoints and SPARQL queries.
 
+To use graph data with agents instead, see [Graph Studio Integration](/agents/agents-kit-2/reference-guide/graph-studio-integration/).
+
 ## Prerequisites
 
 Before you begin, make sure you have:
@@ -99,7 +101,9 @@ RapidMiner Graph Studio allows you to do much more, such as ingesting data from 
 
 RapidMiner Graph Studio allows you to store and retrieve graph data structures. Using either OData REST endpoints or SPARQL queries via the SPARQL API endpoint, you can retrieve this data into your Mendix application.
 
-The [OData](#odata-rest-endpoint) approach provides the easiest integration with automatic entity mapping and association handling, while the [SPARQL](#query-sparql) approach offers more control for complex graph queries. Both methods enable you to build powerful applications that leverage the scalability and flexibility of graph databases. 
+The [OData](#odata-rest-endpoint) approach provides the easiest integration with automatic entity mapping and association handling, while the [SPARQL](#query-sparql) approach offers more control for complex graph queries. Both methods enable you to build powerful applications that leverage the scalability and flexibility of graph databases.
+
+These approaches use Graph Studio data without agents. To let agents in your Mendix app query a graphmart through the Model Context Protocol (MCP), see [Graph Studio Integration](/agents/agents-kit-2/reference-guide/graph-studio-integration/). 
 
 ### Exposing the Data via an OData REST Endpoint {#odata-rest-endpoint}
 

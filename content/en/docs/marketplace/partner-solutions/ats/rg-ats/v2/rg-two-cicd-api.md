@@ -17,6 +17,8 @@ CI/CD Templates are predefined configurations for a remote job run. The remote j
 
 {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-cicd-api/CICD_JobTemplateOverview.png" class="no-border" >}}
 
+{{< expandable-table >}}
+
 | Name | Description |
 |------|-------------|
 | Type Icon | Test case, test suite. |
@@ -24,11 +26,15 @@ CI/CD Templates are predefined configurations for a remote job run. The remote j
 | Browser | Firefox, Chrome. |
 | UID | The ID that identifies the CI/CD Template. |
 
+{{< /expandable-table >}}
+
 You can add new CI/CD Templates by clicking **Add Testcase** or **Add Testsuite**. A dialog box will open where you select the test case or test suite for the CI/CD Template. After that, the **New CI/CD Template** dialog box opens.
 
 {{< figure src="/attachments/appstore/partner-solutions/ats/rg-ats/v2/rg-two-cicd-api/CICD_JobTemplateNewEdit.png" class="no-border" >}}
 
 Configure the following options in the **New CI/CD Template** dialog box:
+
+{{< expandable-table >}}
 
 | Name | Description |
 |------|-------------|
@@ -36,6 +42,8 @@ Configure the following options in the **New CI/CD Template** dialog box:
 | Environment | The environment to test. |
 | Selenium Hub | The Selenium hub where the test is completed. |
 | Browser | The browser that is used for the test: Firefox or Chrome.|
+
+{{< /expandable-table >}}
 
 For supported Selenium hubs, like BrowserStack, further options are available. For more details, see [Supported Selenium Hub Provider](/appstore/partner-solutions/ats/rg-two-supported-selenium-hub-provider/).
 
@@ -65,6 +73,8 @@ https://ats100.mendixcloud.com/ws/RunJob
 
 You must include the following information in the request:
 
+{{< expandable-table >}}
+
 | Name | Description |
 | --- | --- |
 | username | ATSAPIUser |
@@ -72,6 +82,8 @@ You must include the following information in the request:
 | AppAPIToken | The key for the CI/CD API. Generated on the **App Settings** page. |
 | AppID | The ID of your Mendix app. |
 | JobTemplateID | The unique ID of the CI/CD Template. |
+
+{{< /expandable-table >}}
 
 ##### Example
 
@@ -99,11 +111,15 @@ You must include the following information in the request:
 
 The following table shows the data contained in the response of the Run Job service:
 
+{{< expandable-table >}}
+
 | Name | Description |
 | --- | --- |
 | Started | True if the test has already started. Otherwise, false.  |
 | ErrorMessage | Contains the error message if the test failed to start. Empty if the test started successfully. |
 | JobID | The unique ID of the job. This ID is used to retrieve the result of the test with the **Get Job Status** service. |
+
+{{< /expandable-table >}}
 
 ##### Example
 
@@ -133,6 +149,8 @@ https://ats100.mendixcloud.com/ws/GetJobStatus
 
 You must include the following information in the request:
 
+{{< expandable-table >}}
+
 | Name | Description |
 | --- | --- |
 | username | The user name of the web service user. |
@@ -143,6 +161,8 @@ You must include the following information in the request:
 | IncludeExecutionFlags¹| Indicates whether to include execution flags (canceled, warning) in the response. |
 | IncludeExecutionResultBreakdown¹ | Indicates whether to include the number of passed/failed/not run test cases in the response. |
 | IncludeDetailsPerTestCase¹ | Indicates whether to include details (for example, name, result, duration) for each test case that was run in the response. |
+
+{{< /expandable-table >}}
 
 ¹ Optional. If left out, defaults to `false`.
 
@@ -225,6 +245,8 @@ Example which returns the status of the execution flags and details for each tes
 
 The following table shows the data contained in the response of the **Get Job Status** service:
 
+{{< expandable-table >}}
+
 | Name | Description |
 | --- | --- |
 | ExecutionStatus| Status of the execution: **Running** or **Queued**. |
@@ -233,6 +255,8 @@ The following table shows the data contained in the response of the **Get Job St
 | ExecutionFlags¹ | Status of the canceled and warning flags for the job. |
 | ExecutionResultBreakdown¹ | Number of test cases in this job that passed, failed, and were not run. |
 | ExecutionDetailsPerTestCase¹ | Name, result (**Passed**,**Failed**,**Not_Executed**), duration, and error message² for each completed test case. |
+
+{{< /expandable-table >}}
 
 ¹ Optional, only returned if the corresponding **Include** statement was set to true in the request.  
 ² Error messages are only included for not passed testcases where a simple and short error message can be generated.  
@@ -331,6 +355,8 @@ https://ats100.mendixcloud.com/ws/RerunNotPassed
 
 You must include the following information in the request:
 
+{{< expandable-table >}}
+
 | Name | Description |
 | --- | --- |
 | username | ATSAPIUser |
@@ -338,6 +364,8 @@ You must include the following information in the request:
 | AppAPIToken | The key for the CI/CD API. Generated on the **App Settings** page. |
 | AppID | The ID of your Mendix app. |
 | FinishedJobID | The unique UUID of a finished job that was started with **Run Job**. |
+
+{{< /expandable-table >}}
 
 ##### Example
 

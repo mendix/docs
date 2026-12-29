@@ -43,10 +43,14 @@ This property is only available for add-on and solution modules. For more inform
 
 **Export level** allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution. 
 
+{{< expandable-table >}}
+
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
 | Hidden *(default)* | The document/element content is hidden from a consumer.      |
 | Usable             | Consumers can see the association in the domain model and use it in their app. |
+
+{{< /expandable-table >}}
 
 ### Documentation {#documentation}
 
@@ -56,20 +60,28 @@ You can write notes and documentation in the **Documentation** property.
 
 Multiplicity can be of the following types:
 
+{{< expandable-table >}}
+
 | Multiplicity | Meaning | Equivalent of |
 | --- | --- | --- |
 | One-to-one | One X object is associated with one Y object | An association of type **Reference** with owner set to **Both** |
 | One-to-many *(default)*| One X object is associated with multiple Y object | An association of type **Reference** with owner set to **Default** |
 | Many-to-many | Multiple X objects are associated with multiple Y objects |  An association of type **Reference set** – in this case ownership is set by the **Navigability** property |
 
+{{< /expandable-table >}}
+
 For more information about association types, see the [Type](/refguide9/association-member-properties/#type) section in *Association Tab Properties*, and for information on ownership, see the [Owner](/refguide9/association-member-properties/#owner) section in *Association Tab Properties*.
 
 ### Navigability {#navigability}
+
+{{< expandable-table >}}
 
 | Navigability | Meaning | Equivalent of |
 | --- | --- | --- |
 | X objects refer to Y objects *(default)* | The owner of the association is X | An association of type **Reference set** with owner set to **Default** |
 | X and Y objects refer to each other | Both entities are owners | An association of type **Reference set** with owner set to **Both** |
+
+{{< /expandable-table >}}
 
 This corresponds to the **Owner** property for **Reference sets**. See the [Owner](/refguide9/association-member-properties/#owner) section of *Association Tab Properties* for a more detailed discussion of the impact of changing navigability.
 
@@ -85,11 +97,15 @@ One-way navigable associations are represented by a dashed arrow in Domain model
 
 ### Delete Behavior {#delete-behavior}
 
+{{< expandable-table >}}
+
 | Value | Description |
 | --- | --- |
 | Delete {name of entity} object but keep {name of other entity} object(s) *(default)* | When an object is deleted, the associated object(s) are not deleted. |
 | Delete {name of entity} object and {name of other entity} object(s) as well¹ | When an object is deleted, the associated object(s) are also deleted. |
 | Delete {name of entity} object only if it is not associated with {name of other entity}² object(s) | An object can only be deleted if it is not associated with any other object(s). |
+
+{{< /expandable-table >}}
 
 ¹ This delete behavior is used if you want to delete any associated **Profile** when a **Customer** is deleted:
 

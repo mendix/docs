@@ -108,8 +108,8 @@ You can specify which repositories to use for Gradle. The content of this field 
 
 #### Generative AI
 
-* **Enable Maia** - When enabled, you can access all Maia capabilities in Studio Pro. It is enabled by default.
 * **Enable web tools** (in Studio Pro 11.11 and above) - When enabled, you can use the [Maia Web Fetch](/refguide/maia-web-fetch/) feature to fetch and read content from public websites and APIs. It is enabled by default. Restart Studio Pro for the change to take effect. For Studio Pro 11.12 and above, the changes take effect immediately and do not require restart. 
+* **Show a Maia button to edit the hovered or selected widget in the page editor** – this allows you to enable and disable the Maia button that lets you change a widget with Maia directly from the page editor. For more information, see [Editing Elements with Maia](/refguide/page/#edit-with-maia). This feature is enabled by default.
 
 In Studio Pro 11.7 and below, the **Generative AI** section contains the following settings:
 
@@ -235,13 +235,17 @@ This option sets the default page editor mode that your page opens in: **Structu
 
 This option allows you to change the user interface language you work in while using Studio Pro. At this time, English, Japanese, Chinese, Korean, German (Beta), and Brazilian Portuguese (Beta) are supported. You must restart Studio Pro in order to use this feature.
 
-| Language               | Introduced | General Availability |
-| ---------------------- | ---------- | -------------------- |
-| Chinese                | 10.17      | 10.24                |           |
-| Japanese               | 10.17      | 10.24                |
-| Korean                 | 10.17      | 10.24                |
-| Portuguese (Brazilian) | 10.23      | TBD                  |
-| German                 | 11.13      | TBD       
+{{< expandable-table >}}
+
+| Language | Introduced | General Availability |
+| -------- | ---------- | -------------------- |
+| Chinese | 10.17 | 10.24 |
+| Japanese | 10.17 | 10.24 |
+| Korean | 10.17 | 10.24 |
+| Portuguese (Brazilian) | 10.23 | TBD |
+| German | 11.13 | TBD       
+
+{{< /expandable-table >}}
 
 ### Editor Tabs Closing Policy {#closing-policy}
 
@@ -297,6 +301,14 @@ When **Extension Development** mode is enabled, you can start Studio Pro without
 
 Select this option to use the modernized version of the App Explorer. You must restart Studio Pro to use this feature.
 
+### Running Locally
+
+Select this option to restart your app inside the running JVM, instead of restarting the whole JVM. This helps reduce the time to restart. For more information, see the [Restart Inside the Running JVM](/deployment/#restart-in-jvm) section in *Deploying Apps*.
+
+{{% alert color="info" %}}
+This option is available for Studio Pro 11.18.0 and above.
+{{% /alert %}}
+
 ### Console
 
 Select this option to use the modernized (web) Runtime console. You must restart Studio Pro to use this feature.
@@ -339,9 +351,9 @@ This setting allows you to set the beta version as the default editor.
 
 ### Microflow, Nanoflow, and Rule Editor {#microflow-nanoflow-rule-editor}
 
-In Studio Pro 11.15 and above, select **Enable orthogonal flows in the microflow, nanoflow, and rule editor** to allow rendering sequence flows as orthogonal (right-angled) lines in the microflow, nanoflow, and rule editors. When enabled, you can convert flow types between curved and orthogonal through the context menu. For more information, see the [Flow Type](/refguide/sequence-flow/#flow-type) section in *Sequence Flow*.
+In Studio Pro 11.15 and above, select **Enable orthogonal flows in the microflow, nanoflow, and rule editor** to allow rendering sequence flows as orthogonal (right-angled) lines in the microflow, nanoflow, and rule editors. When enabled, you can convert flow types between curved and orthogonal through the context menu. In Studio Pro 11.18 and above, this setting is enabled by default. For more information, see the [Flow Type](/refguide/sequence-flow/#flow-type) section in *Sequence Flow*.
 
-In Studio Pro 11.17 and above, select **Enable auto layout for microflows (Experimental)** to add an **Auto layout** option to the context menu of the microflow, nanoflow, and rule editors, which automatically arranges activities on the canvas. This setting is enabled by default. For more information, see the [Auto Layout](/refguide/microflows-and-nanoflows/#auto-layout) section in *Microflows and Nanoflows*.
+In Studio Pro 11.17 and above, select **Enable auto layout for microflows (Experimental)** to add an **Auto layout** option to the context menu of the microflow, nanoflow, and rule editors, which automatically arranges activities on the canvas. This setting is enabled by default. For more information, see the [Auto Layout](/refguide/microflows-and-nanoflows/#auto-layout) section in *Microflows, Nanoflows, and Testflows*.
 
 ### Project Loading
 
@@ -352,6 +364,10 @@ Select this option to enable optimizations during project loading.
 This option allows you to use the web version of the system texts editor. It is enabled by default.
 
 If Translation Generator is also enabled, you can use it in this editor. For more information, see the [Generating Translation for System Texts](/refguide/translation-generator/#translate-system-text) section in *Translation Generator*.
+
+### Workflow {#workflow}
+
+In Studio Pro 11.18 and above, select **Enable the ad-hoc sub-process in the workflow editor (public Beta)** to add ad-hoc sub-processes to your workflows. When disabled, existing ad-hoc sub-processes give a consistency error. For more information, see [Ad-Hoc Sub-Processes](/refguide/workflow-ad-hoc-sub-processes/).
 
 ## Read More
 

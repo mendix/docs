@@ -25,7 +25,7 @@ For an overview of the supported capabilities, see [PWA Wrapper Capabilities](/r
 
 Keep the following build and installation constraints in mind:
 
-* Final iOS signing requires macOS
+* Final iOS signing requires macOS, unless you use the experimental **Build without a Mac** option on Windows
 * Copying packaged web resources is currently not supported on iOS, so the wrapped iOS app must load frontend resources from the deployed Mendix runtime
 * Real-device installation requires signed packages
 * If an incompatible or newer build of the app is already installed on a device, it may need to be uninstalled before your current build can be installed
@@ -46,8 +46,8 @@ For capability-specific requirements such as physical-device testing, secure con
 
 Keep the following signing-related constraints in mind:
 
-* iOS signing requires a matching `.p12` certificate, `.mobileprovision` file, and bundle identifier
+* iOS signing requires a matching *.p12* certificate, *.mobileprovision* file, and bundle identifier
 * Development and distribution signing assets are not interchangeable
-* A `.cer` file by itself is not enough for PWA Wrapper iOS signing; you need the exported `.p12` file and its passphrase
+* A *.cer* file by itself is not enough for PWA Wrapper iOS signing; you need the exported *.p12* file and its passphrase
 
 For the full signing workflow and asset requirements, see [Sign PWA Wrapper Apps](/refguide/mobile/pwa-wrapper/sign-pwa-wrapper-apps/).

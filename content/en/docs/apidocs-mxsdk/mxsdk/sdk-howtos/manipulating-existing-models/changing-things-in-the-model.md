@@ -97,12 +97,16 @@ All the parts of a *deleted* element are also *deleted* and cannot be accessed. 
 
 ### Overview of Allowed State Changes
 
+{{< expandable-table >}}
+
 | Starting State | To *new*    | To *attached* | To *detached* | To *deleted* |
 | -------------- | ----------- | ------------- | ------------- | ------------ |
 | *new*          | -           | Allowed       | Not allowed   | Allowed      |
 | *attached*     | Not allowed | -             | Allowed       | Allowed      |
 | *detached*     | Not allowed | Allowed       | -             | Not allowed  |
 | *deleted*      | Not allowed | Not allowed   | Not allowed   | -            |
+
+{{< /expandable-table >}}
 
 ## Next Step
 

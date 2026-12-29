@@ -3,12 +3,7 @@ title: "Embedding the Client"
 url: /refguide/mendix-client/embedding-the-client/
 description: "Describes how to load a Mendix web app into another web application by using the embedded client."
 weight: 30
-beta: true
 ---
-
-{{% alert color="warning" %}}
-This feature was introduced in Mendix version 11.12.0. It is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
-{{% /alert %}}
 
 ## Introduction
 
@@ -27,7 +22,7 @@ This page describes how to do the following:
 * Mount and unmount the client at the correct lifecycle moment
 
 {{% alert color="info" %}}
-Embedding the Mendix client is only supported for the [Mendix React Client](/refguide/mendix-client/react/) in Mendix version 11.12.0 and above.
+Embedding the Mendix client is only supported for the [Mendix React Client](/refguide/mendix-client/react/). It was introduced in Mendix version 11.12.0 as a beta feature and is generally available (GA) in Mendix version 11.18.0 and above.
 {{% /alert %}}
 
 ## How the Embedded Client Works
@@ -160,7 +155,7 @@ unmount();
 
 ## Authentication
 
-In the current Public Beta, embedded apps require [anonymous users](/refguide/anonymous-users/) to be enabled. The embedded client does not include a platform-level mechanism to pass the host application's authentication context to the embedded Mendix app. If your embedded scenario requires signed-in access, implement a custom authentication approach that fits your architecture and security requirements.
+Embedded apps require [anonymous users](/refguide/anonymous-users/) to be enabled. The embedded client does not include a platform-level mechanism to pass the host application's authentication context to the embedded Mendix app. If your embedded scenario requires signed-in access, implement a custom authentication approach that fits your architecture and security requirements.
 
 ## CSS Behavior
 

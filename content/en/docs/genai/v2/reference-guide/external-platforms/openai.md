@@ -13,7 +13,7 @@ aliases:
 
 ## Introduction {#introduction}
 
-The [OpenAI connector](https://marketplace.mendix.com/link/component/220472) lets you integrate generative AI capabilities into Mendix apps. It is compatible with [OpenAI's platform](https://platform.openai.com/) and [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-ai-foundry), where you can access OpenAI models. 
+The [OpenAI connector](https://marketplace.mendix.com/link/component/220472) lets you integrate generative AI capabilities into Mendix apps. It is compatible with [OpenAI's platform](https://platform.openai.com/) and [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-ai-foundry), where you can access OpenAI models.
 
 ### Features {#features}
 
@@ -259,7 +259,6 @@ With the [Chat Completions API](#text-gen-api), only PDF files are supported. Wi
 You can send up to 100 pages across multiple files, with a maximum combined size of 32 MB per conversation. Processing multiple files with OpenAI is not always guaranteed and can lead to unexpected behavior (for example, only one file being processed).
 
 {{% alert color="info" %}}
-Microsoft Foundry does not currently support file input.
 
 Note that the model uses the file name when analyzing documents, which may introduce a potential vulnerability to prompt injection. To reduce this risk, consider modifying the string or not passing it at all.
 {{% /alert %}}

@@ -1,6 +1,8 @@
 ---
 title: "Install Mendix CLI"
-url: /refguide/mendix-cli/install/
+url: /refguide/mendix-cli-install/
+aliases:
+    - /refguide/mendix-cli/install/
 weight: 10
 description: "Describes how to install Mendix CLI, keep it up to date, and set up the build tools to build and run Mendix apps."
 ---
@@ -121,7 +123,7 @@ To use Mendix CLI from an AI agent, register its MCP server with the agents on y
 mendix agents setup
 ```
 
-Then restart each agent. The command also installs a `mendix` skill for each agent that has a documented skills folder. For more information, see [Use Mendix CLI with External AI Agents](/refguide/mendix-cli/ai-agents/).
+Then restart each agent. The command also installs a `mendix` skill for each agent that has a documented skills folder. For more information, see [Use Mendix CLI with External AI Agents](/refguide/mendix-cli-ai-agents/).
 
 ## Setting Up Build Tools {#build-tools}
 
@@ -166,5 +168,5 @@ Report problems with Mendix CLI in the [Mendix CLI issue tracker](https://github
 
 ## Read More
 
-* [Mendix CLI Command Reference](/refguide/mendix-cli/command-reference/)
+* [Mendix CLI Command Reference](/refguide/mendix-cli-command-reference/)
 * [MxBuild](/refguide/mxbuild/)

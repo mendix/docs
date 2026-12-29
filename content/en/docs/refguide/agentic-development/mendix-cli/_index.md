@@ -58,7 +58,7 @@ Mendix CLI has the following limitations:
 * Mendix CLI does not support Studio Pro extensions yet, so results can differ from what you see in Studio Pro with extensions installed.
 * Model checks do not replace tests. Test the behavior of your app in a running app against a development or test database.
 * Mendix CLI does not search or download Marketplace modules. Download the module package (*.mpk*) yourself, and import it with `mendix legacy module-import`.
-* To build and run an app, Mendix CLI needs the Mendix build tools and a Java Development Kit (JDK). For more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*.
-* Mendix CLI does not start or stop the apps of a multi-app solution together. For a workaround, see the [Running Several Apps at the Same Time](/refguide/mendix-cli/command-reference/#several-apps) section of *Mendix CLI Command Reference*.
+* To build and run an app, Mendix CLI needs the Mendix build tools and a Java Development Kit (JDK). For more information, see the [Setting Up Build Tools](/refguide/mendix-cli-install/#build-tools) section of *Install Mendix CLI*.
+* Mendix CLI does not start or stop the apps of a multi-app solution together. For a workaround, see the [Running Several Apps at the Same Time](/refguide/mendix-cli-command-reference/#several-apps) section of *Mendix CLI Command Reference*.
 
 ## Documents in This Category

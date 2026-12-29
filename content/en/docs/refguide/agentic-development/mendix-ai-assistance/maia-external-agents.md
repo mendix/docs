@@ -73,7 +73,7 @@ Bring your own LLM and bring your own agent are different options. With your own
 
 You can also use your own agent without Studio Pro. Mendix CLI, which is in Public Beta, has its own MCP server. Through it, an agent can explore, change, check, build, and run an app that is not open in Studio Pro.
 
-An agent can use both the Mendix CLI MCP server and the Studio Pro MCP Server. Tell the agent which of the two to use, and do not change the same app through both at the same time. For more information, see [Use Mendix CLI with External AI Agents](/refguide/mendix-cli/ai-agents/).
+An agent can use both the Mendix CLI MCP server and the Studio Pro MCP Server. Tell the agent which of the two to use, and do not change the same app through both at the same time. For more information, see [Use Mendix CLI with External AI Agents](/refguide/mendix-cli-ai-agents/).
 
 ## Extend Maia with External Tools {#extend-maia}
 

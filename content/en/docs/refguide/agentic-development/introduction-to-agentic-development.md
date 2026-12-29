@@ -67,7 +67,7 @@ The following table shows how the approaches differ:
 | Aspect | Mendix CLI | Maia | Your Own Agent in Studio Pro |
 | --- | --- | --- | --- |
 | Where you work | In your AI agent, on macOS, Linux, or Windows | In the **Maia** pane of Studio Pro | In the Studio Pro terminal, or in another tool with the app open in Studio Pro |
-| Setup | [Install Mendix CLI](/refguide/mendix-cli/install/) and register it with your agent | Sign in to Studio Pro. For your own LLM, [configure a custom AI provider](/refguide/maia-make/#custom-provider). | [Enable the MCP Server](/refguide/studio-pro-mcp-server/#enabling-the-mcp-server). Studio Pro connects agents in the terminal for you. You connect other agents yourself. |
+| Setup | [Install Mendix CLI](/refguide/mendix-cli-install/) and register it with your agent | Sign in to Studio Pro. For your own LLM, [configure a custom AI provider](/refguide/maia-make/#custom-provider). | [Enable the MCP Server](/refguide/studio-pro-mcp-server/#enabling-the-mcp-server). Studio Pro connects agents in the terminal for you. You connect other agents yourself. |
 | How changes reach your app | Changes stay in memory until you or the agent saves them | Changes appear in the open app. In Studio Pro 11.15 and above, Maia saves the documents it changes. | Changes appear in the open app in real time |
 | Planning | Ask your agent for a plan | [Maia Plan Mode](/refguide/maia-plan-mode/) | Use the planning features of your agent. Maia Plan Mode is not available. |
 | Review | Differences and check results in your agent, then the app in Studio Pro | Studio Pro editors, the **Errors** pane, and the list of changed documents in the **Maia** pane | Studio Pro editors and the **Errors** pane |
@@ -105,7 +105,7 @@ The steps below describe a development cycle for each approach. In each cycle, y
 
 To develop a feature with Mendix CLI, follow these steps:
 
-1. [Install Mendix CLI](/refguide/mendix-cli/install/), run `mendix agents setup`, and restart your agent.
+1. [Install Mendix CLI](/refguide/mendix-cli-install/), run `mendix agents setup`, and restart your agent.
 2. Close the app in Studio Pro.
 3. Start your agent in the folder of your app. Ask it to use Mendix CLI to explore the app and to propose a plan for the feature.
 4. Ask the agent to make the changes, and to show you the differences and the check results before it saves.
@@ -114,7 +114,7 @@ To develop a feature with Mendix CLI, follow these steps:
 7. Open the app in Studio Pro, review the changed documents, and check the **Errors** pane. The checks of Mendix CLI do not yet cover everything that Studio Pro checks.
 8. Commit the changes.
 
-For example requests, see [Get Started with Mendix CLI](/refguide/mendix-cli/get-started/).
+For example requests, see [Get Started with Mendix CLI](/refguide/mendix-cli-get-started/).
 
 ### Developing with Maia {#develop-maia}
 

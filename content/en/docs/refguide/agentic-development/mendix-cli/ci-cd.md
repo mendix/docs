@@ -1,7 +1,9 @@
 ---
 title: "Automate Mendix Apps in CI/CD with Mendix CLI"
 linktitle: "CI/CD and Automation"
-url: /refguide/mendix-cli/ci-cd/
+url: /refguide/mendix-cli-ci-cd/
+aliases:
+    - /refguide/mendix-cli/ci-cd/
 weight: 40
 description: "Describes how to use Mendix CLI in CI/CD pipelines and scripts to check, upgrade, and build Mendix apps."
 ---
@@ -26,8 +28,8 @@ This how-to shows you how to do the following:
 
 Before starting this how-to, make sure you have the following:
 
-* A pipeline runner on macOS, Linux, or Windows that can install Mendix CLI – for more information, see [Install Mendix CLI](/refguide/mendix-cli/install/)
-* To build packages or run testflows, the build tools and a Java Development Kit (JDK) on the runner – for more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*
+* A pipeline runner on macOS, Linux, or Windows that can install Mendix CLI – for more information, see [Install Mendix CLI](/refguide/mendix-cli-install/)
+* To build packages or run testflows, the build tools and a Java Development Kit (JDK) on the runner – for more information, see the [Setting Up Build Tools](/refguide/mendix-cli-install/#build-tools) section of *Install Mendix CLI*
 
 ## Installing Mendix CLI in a Pipeline {#install}
 
@@ -49,7 +51,7 @@ Use `mendix app check` to fail a pipeline when the app has errors. The check ope
 mendix app check path/to/App.mpr -w --fail-on error
 ```
 
-The `--fail-on` option decides which findings count for the exit code. The command exits with `1` when it reports a finding of that level or above, and `0` otherwise. The levels are `error`, `warning`, `deprecation`, `info`, and `never`. To get the exit codes of `mx check` instead, use `mendix legacy check`, as described in the [Exit Codes](/refguide/mendix-cli/command-reference/#exit-codes) section of *Mendix CLI Command Reference*.
+The `--fail-on` option decides which findings count for the exit code. The command exits with `1` when it reports a finding of that level or above, and `0` otherwise. The levels are `error`, `warning`, `deprecation`, `info`, and `never`. To get the exit codes of `mx check` instead, use `mendix legacy check`, as described in the [Exit Codes](/refguide/mendix-cli-command-reference/#exit-codes) section of *Mendix CLI Command Reference*.
 
 To show the findings in your code platform, write them in another format:
 
@@ -105,9 +107,9 @@ The `mendix legacy` group runs the commands of the [mx command-line tool](/refgu
 mendix legacy check path/to/App.mpr -j findings.json
 ```
 
-For more information, see the [Compatibility with the mx Command-Line Tool](/refguide/mendix-cli/command-reference/#mx-compatibility) section of *Mendix CLI Command Reference*.
+For more information, see the [Compatibility with the mx Command-Line Tool](/refguide/mendix-cli-command-reference/#mx-compatibility) section of *Mendix CLI Command Reference*.
 
 ## Read More
 
-* [Mendix CLI Command Reference](/refguide/mendix-cli/command-reference/)
+* [Mendix CLI Command Reference](/refguide/mendix-cli-command-reference/)
 * [MxBuild](/refguide/mxbuild/)

@@ -25,14 +25,14 @@ The following versions are required:
 
 | Mendix Inside Teamcenter Release | Mendix | Teamcenter | Teamcenter Connector |
 | --- | --- | --- | --- |
-| [v0.1.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.1.0) | 11.12.1 or above | 2512 | 2606.0.0 or above |
-| [v0.2.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.2.0) | 11.18.0 or above | 2606 or above | 2612.0.0 or above¹ |
+| [v0.1.0](https://github.com/mendixlabs/mendix-inside-teamcenter/releases/tag/v0.1.0) Beta | 11.12.1 or above | 2512 | 2606.0.0 or above |
+| [v0.2.0] | 11.18.0 or above | 2606 or above | 2612.0.0 or above (This version is not yet published) |
 
 {{< /expandable-table >}}
 
-¹ This version is not yet published.
+GA will be supported on Teamcenter 2612 and above. With Teamcenter 2612 and above, you can use [token authentication](#authentication) (without a pop-up window) and [partitioned cookies](#partitioned-cookies).
 
-GA is supported on Teamcenter 2612 and above. With Teamcenter 2612 and above, you can use [token authentication](#authentication) (without a pop-up window) and [partitioned cookies](#partitioned-cookies). With Teamcenter 2606, authentication uses the Teamcenter Connector SSO pop-up flow and unpartitioned cross-site cookies.
+With Teamcenter 2606, authentication uses the Teamcenter Connector SSO pop-up flow and unpartitioned cross-site cookies.
 
 Currently, only on-premises Teamcenter deployments are supported.
 

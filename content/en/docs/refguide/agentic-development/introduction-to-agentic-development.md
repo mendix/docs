@@ -45,17 +45,17 @@ Work in Studio Pro when you want to see and review each change in the Studio Pro
 
 ### Comparing Mendix CLI with Other Tools {#comparing-tools}
 
-Some tools have similar names or overlapping uses. The following table compares them:
+There are several tools for working on your Mendix app, and some have similar names. The following table compares the tools by what they are, how they work on your app, and their status:
 
 | Tool | What It Is | How It Works on Your App | Status |
 | --- | --- | --- | --- |
-| [Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) | A pane in Studio Pro where you run your own coding agent, such as Claude Code. Studio Pro connects the agent to the open app. This is the recommended way to bring your own agent (BYO Agent). | You see each change in the Studio Pro editors as the agent makes it. | Studio Pro 11.18 and above |
-| [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) | A server in Studio Pro. An external AI agent that runs outside Studio Pro connects to it. | You see each change in the Studio Pro editors as the agent makes it. | Part of Studio Pro |
-| [Mendix CLI](/refguide/mendix-cli/) | The recommended tool for working on Mendix apps without Studio Pro. It is a command-line tool and MCP server from Mendix, and you run it with the `mendix` command. | Works without Studio Pro. It writes nothing to your app until you, or the agent, save. | Public Beta |
-| MxCLI | An open-source command-line tool, and the predecessor of Mendix CLI. You run it with the `mxcli` command. | Works without Studio Pro. It reads and changes your app with commands in the Mendix Definition Language (MDL). | Alpha. It is not platform supported. |
-| [mx command-line tool](/refguide/mx-command-line-tool/) | A command-line tool that comes with Studio Pro. | Runs single commands, such as `check` and `convert`, in scripts. | Part of Studio Pro |
+| [Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) | A pane in Studio Pro that runs your own AI agent, such as Claude Code. Studio Pro connects the agent to the open app. This is the recommended way to bring your own agent (BYO Agent). | Each change appears in the Studio Pro editors as the agent makes it. | Studio Pro 11.18 and above |
+| [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) | A server in Studio Pro that an external AI agent, running outside Studio Pro, connects to. | Each change appears in the Studio Pro editors as the agent makes it. | Studio Pro 11.10 and above |
+| [Mendix CLI](/refguide/mendix-cli/) | The recommended tool for working on Mendix apps without Studio Pro. It is a command-line tool and MCP server from Mendix that you run with the `mendix` command. | Works without Studio Pro. It writes nothing to your app until you or the agent saves the changes. | Public Beta. It has Mendix Platform support. |
+| MxCLI | An open-source command-line tool that you run with the `mxcli` command. It is the predecessor of Mendix CLI. | Works without Studio Pro. It reads and changes your app with commands in the Mendix Definition Language (MDL). | It does not have Mendix Platform support. |
+| [mx command-line tool](/refguide/mx-command-line-tool/) | A command-line tool that comes with Studio Pro. | Runs one command at a time, such as `check` or `convert`, in scripts. | Part of Studio Pro |
 
-To work on Mendix apps without Studio Pro, use Mendix CLI instead of MxCLI.
+To work on Mendix apps without Studio Pro, use Mendix CLI instead of MxCLI. MxCLI is the predecessor of Mendix CLI, and it does not have Mendix Platform support.
 
 ## How Agentic Development Changes Software Delivery {#agentic-changes-delivery}
 

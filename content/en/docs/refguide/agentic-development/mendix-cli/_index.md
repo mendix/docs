@@ -28,7 +28,7 @@ Mendix CLI is available in the following forms:
 * **An MCP server** – Connect an AI agent, such as Claude Code, GitHub Copilot, Codex, or Cursor, to your Mendix apps through the Model Context Protocol (MCP). The agent starts the server with `mendix mcp serve`.
 
 {{% alert color="info" %}}
-Use Mendix CLI to work on Mendix apps without Studio Pro. MxCLI is an open-source command-line tool that uses the Mendix Definition Language (MDL). It is the predecessor of Mendix CLI, which is the Mendix platform version. MxCLI is not platform supported. For a comparison with MxCLI and other tools, see [Comparing Mendix CLI with Other Tools](/refguide/introduction-to-agentic-development/#comparing-tools).
+Use Mendix CLI to work on Mendix apps without Studio Pro. MxCLI is an open-source command-line tool that uses the Mendix Definition Language (MDL). It is the predecessor of Mendix CLI, the version that is Mendix Platform supported. MxCLI is not Platform supported. For a comparison of Mendix CLI, MxCLI, and other tools, see [Comparing Mendix CLI with Other Tools](/refguide/introduction-to-agentic-development/#comparing-tools).
 {{% /alert %}}
 
 ## What You Can Do with Mendix CLI {#capabilities}

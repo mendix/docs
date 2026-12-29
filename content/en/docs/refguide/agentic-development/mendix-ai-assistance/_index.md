@@ -20,7 +20,7 @@ This foundation has the following practical results for you as a developer:
 * You stay in control of the development process. You decide what Maia builds, review the changes, and undo them if needed. When you are satisfied with the result, you commit the changes to version control.
 * You can extend Maia with your own conventions, connect external tools, use your own AI provider, or use your own agent with Studio Pro. Agent instructions and agent skills follow industry standards, so they work with any agentic tool.
 
-Maia works with professional developers; it does not replace them. Maia takes on tasks such as creating a first version of a document, applying conventions, explaining existing logic, and detecting anti-patterns. You keep ownership of the requirements, the architecture, and the quality of your app. For more information on this approach, see [Introduction to Agentic Development](/refguide/introduction-to-agentic-development/).
+Maia works with professional developers; it does not replace them. Maia takes on tasks such as creating a first version of a document, applying conventions, explaining existing logic, and detecting anti-patterns. You keep ownership of the requirements, the architecture, and the quality of your app.
 
 Maia's agentic capabilities do not use any project, customer, company, or user-entered data for model training. Maia operates on pre-trained, off-the-shelf large language models (LLMs). The Maia recommenders leverage machine learning capabilities built on anonymized application data. For more information on Mendix data storage policies and practices for Maia, see [Maia Privacy Policy](https://www.mendix.com/legal/privacy/maia/). 
 
@@ -34,7 +34,7 @@ This setting does not prevent data from being sent to third-party services used 
 [Maia for Domain Model](/refguide/maia-for-domain-model/), [Maia for Pages](/refguide/maia-for-pages/), and [Maia for Workflows](/refguide/maia-for-workflows/) will stop working in Studio Pro 11.6 (MTS) and 11.7 because the LLM they use will be removed at the end of January 2027. To keep using the functionalities, upgrade to Studio Pro 11.8 or above (11.9 or above for workflows). Maia for Domain Model and Maia for Pages continue to work in Studio Pro 10.24 (LTS).
 {{% /alert %}}
 
-Maia is one of three ways to develop Mendix apps with agents. You can also use your own agent, either without Studio Pro through [Mendix CLI](/refguide/mendix-cli/), or in Studio Pro. To compare them, see the [Choosing Your Approach](/refguide/introduction-to-agentic-development/#choosing-your-approach) section of *Introduction to Agentic Development*.
+Maia is one of three ways to develop Mendix apps with agents. You can also use your own agent, either in Studio Pro or without Studio Pro through [Mendix CLI](/refguide/mendix-cli/). To compare the three ways, see the [Choosing Your Approach](/refguide/introduction-to-agentic-development/#choosing-your-approach) section of *Introduction to Agentic Development*.
 
 For information on what third-party services Maia uses and what data are sent to the third-party services, see the [Maia Third-Party Services](#maia-third-party-services) section below.
 

@@ -3,7 +3,7 @@ title: "Introduction to Agentic Development"
 linktitle: "Introduction"
 url: /refguide/introduction-to-agentic-development/
 weight: 10
-description: "Describes agentic development in Mendix, and how to choose between and develop apps with Mendix CLI, Maia, and your own agent in Studio Pro."
+description: "Describes agentic development in Mendix and how to choose between Mendix CLI, Maia, and your own agent in Studio Pro to develop apps."
 ---
 
 ## Introduction
@@ -41,7 +41,7 @@ You can develop Mendix apps with agents in three ways:
 
 All three create and change regular Mendix documents. You can switch between them, because the result is always an app that you can open in Studio Pro.
 
-{{% alert color="warning" %}}
+{{% alert color="info" %}}
 Mendix CLI is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 
@@ -72,7 +72,7 @@ The following table shows how the approaches differ:
 | Planning | Ask your agent for a plan | [Maia Plan Mode](/refguide/maia-plan-mode/) | Use the planning features of your agent. Maia Plan Mode is not available. |
 | Review | Differences and check results in your agent, then the app in Studio Pro | Studio Pro editors, the **Errors** pane, and the list of changed documents in the **Maia** pane | Studio Pro editors and the **Errors** pane |
 | LLM usage | Your agent subscription or LLM provider account | Maia Units, or your own LLM provider account | Your agent subscription or LLM provider account |
-| Availability | Public Beta, for apps of Mendix 9.0 and above | Studio Pro 11.8 and above. Your own LLM: Studio Pro 11.12 and above. | MCP Server: Studio Pro 11.10 and above. Terminal: Studio Pro 11.18 and above. |
+| Availability | Public Beta, for apps of Studio Pro 9 and above | Studio Pro 11.8 and above. <br> Your own LLM: Studio Pro 11.12 and above. | MCP Server: Studio Pro 11.10 and above. <br> Terminal: Studio Pro 11.18 and above. |
 
 {{< /expandable-table >}}
 
@@ -84,7 +84,7 @@ With agents, you spend less time building each document by hand in Studio Pro, a
 
 | Step | What You Can Do | Available From |
 | --- | --- | --- |
-| Start | Type your first prompt for Maia on the **Welcome** page, and attach files or a story. The **Start with Maia** starting point is no longer available. | Studio Pro 11.18 |
+| Start | Type your first prompt for Maia on the **Welcome** page, and attach files or a story. The **Start with Maia** starting point is no longer available in Studio Pro 11.18 and above. | Studio Pro 11.18 |
 | Plan | Let Maia write an implementation plan that you review before it changes your app. For an unclear request, Maia first writes an intent and a spec. | Studio Pro 11.16 (plans), Studio Pro 11.18 (intents and specs) |
 | Build | Give one goal that affects several documents, such as the domain model, pages, and microflows. Use Maia or your own agent. | Studio Pro 11.8 (Maia), Studio Pro 11.10 (your own agent) |
 | Refine | Hover over or select a widget on a page, and use the button that appears to change that widget with Maia. | Studio Pro 11.18 |

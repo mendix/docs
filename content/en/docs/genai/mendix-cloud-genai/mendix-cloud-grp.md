@@ -83,20 +83,20 @@ For example, if you allocate 50 Cloud Tokens per month, your resource receives 5
 
 | Model Family | GenAI Units per 1M Input Tokens | GenAI Units per 1M Output Tokens |
 | ------------ | ------------------------------- | -------------------------------- |
-| Claude Haiku 4.5 | 35.81 | 179.07 |
-| Claude Haiku 5.5 | 17.91 | 89.53 |
-| Claude Sonnet 4.5 | 107.44 | 537.21 |
-| Claude Sonnet 4.6 | 107.44 | 537.21 |
-| Claude Sonnet 5 | 71.63 | 358.14 |
-| Claude Sonnet 5.5 | 71.63 | 358.14 |
-| Claude Opus 4.6 | 179.07 | 895.35 |
-| Claude Opus 4.7 | 179.07 | 895.35 |
-| Claude Opus 4.8 | 179.07 | 895.35 |
-| Claude Opus 5 | 179.07 | 895.35 |
-| Claude Opus 5.5 | 143.26 | 716.28 |
-| Cohere Embed V3 English | 30.23 | — |
-| Cohere Embed V3 Multilingual | 30.23 | — |
-| Cohere Embed V4 | 30.23 | — |
+| Claude Haiku 4.5 | 34.07 | 170.35 |
+| Claude Haiku 5.5 | 17.04 | 85.18 |
+| Claude Sonnet 4.5 | 102.21 | 511.06 |
+| Claude Sonnet 4.6 | 102.21 | 511.06 |
+| Claude Sonnet 5 | 68.14 | 340.71 |
+| Claude Sonnet 5.5 | 68.14 | 340.71 |
+| Claude Opus 4.6 | 170.35 | 851.77 |
+| Claude Opus 4.7 | 170.35 | 851.77 |
+| Claude Opus 4.8 | 170.35 | 851.77 |
+| Claude Opus 5 | 170.35 | 851.77 |
+| Claude Opus 5.5 | 136.28 | 681.42 |
+| Cohere Embed V3 English | 26.55 | — |
+| Cohere Embed V3 Multilingual | 26.55 | — |
+| Cohere Embed V4 | 26.55 | — |
 
 {{< /expandable-table >}}
 

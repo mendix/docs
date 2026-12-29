@@ -13,14 +13,15 @@ The Mendix Academy offers a series of learning paths that align with your goals,
 
 The Mendix Academy **Home** page displays the following:
 
+* The option to tailor your learning using Maia. For details, refer to [Maia in Mendix Academy](/academy/maia/).
+* Any courses that you have started and that you need to continue. Only one course is displayed on the home page, but you can click **View All** to see all of them.
 * A series of courses recommended for you, based on your current certification.
 * The next certification that you should aim to complete, based on your current certification.
-* A recommended blog article, along with the link to access the Mendix blog.
-* An article dedicated to the latest Studio Pro release, along with a link to access all release videos.
+* Any courses you have saved. Only one course is displayed on the home page, but you can click **View All** to see all of them.
 
 ## Learning Paths
 
-The **Explore** page of the **Learning Paths** section lists all available learning paths, grouped by skill level. Each learning path card includes the following details:
+The **Explore** page of the **Learning Paths** section lists recently viewed items, as well as all available learning paths, grouped by skill level. Each learning path card includes the following details:
 
 * The option to save the learning path
 * A star rating based on user reviews

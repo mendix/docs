@@ -31,6 +31,8 @@ These are the tasks you can achieve with Maia in Mendix Portal:
     * On the [Board](/developerportal/project-management/epics/board/) page
     * On the [Planning](/developerportal/project-management/epics/planning/) page
 
-* **Maia for Feedback** – An AI-assisted tools that help you organize unsorted feedback into groups and themes. This is available on the [Feedback](/developerportal/app-insights/feedback/#organizing-feedback-with-maia) page.
+* **Maia for Feedback** – An AI-assisted tool that helps you organize unsorted feedback into groups and themes. This is available on the [Feedback](/developerportal/app-insights/feedback/#organizing-feedback-with-maia) page.
+
+* **Maia in Mendix Academy** – An AI-assisted tool that allows you to create custom learning paths. For details, refer to [Maia in Mendix Academy](/academy/maia/).
 
 * **Maia Spec** – Maia Spec helps you plan and generate an app from within Mendix Portal. All you need to do is provide project context, review and refine the generated project scope, and approve the solution proposal to start your app development. For detailed steps, refer to [Maia Spec](/developerportal/maia-spec/).

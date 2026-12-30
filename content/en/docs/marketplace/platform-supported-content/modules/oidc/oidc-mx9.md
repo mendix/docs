@@ -159,3 +159,19 @@ For multiple IdPs, you may have to add the *Anonymous* user role if it does not 
 {{% alert color="warning" %}}
 Enabling anonymous users introduces a broader attack surface. If you choose this option, follow Mendix guidelines for [setting up anonymous user security](/howto/security/set-up-anonymous-user-security/) to mitigate potential risks.
 {{% /alert %}}
+
+### Configuring Navigation{#configure-nav}
+
+To configure the navigation of your Mendix 9 app, follow the steps in the [Configuring Navigation](/appstore/modules/oidc/#configure-nav) section of the [OIDC SSO](/appstore/modules/oidc/) documentation.
+
+{{% alert color="info" %}}
+In module versions below 4.5.0, the `Anonymous` module role is available. If you enabled it, set **Role-based home page** and **Sign-in page** in the **Authentication** section of your app navigation to *none*.
+{{% /alert %}}
+
+### Setting Encryption Key
+
+To set the encryption key for the OIDC SSO module, follow the instructions in the [Setting Encryption Key](/appstore/modules/oidc/#setting-encryption-key) section of the [OIDC SSO](/appstore/modules/oidc/) documentation.
+
+{{% alert color="info" %}}
+The Mendix 9 versions of the module use the `Encryption.EncryptionKey` constant. Ignore the instructions for the `OIDC.Encryptionkey` constant, which apply to module version 4.4.0 and above.
+{{% /alert %}}

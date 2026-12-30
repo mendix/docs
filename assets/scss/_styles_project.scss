@@ -75,6 +75,11 @@ $alert-border-colors: (
     background-color: $main-red-900;
 }
 
+[data-bs-theme="dark"] .tooltip {
+    --bs-tooltip-color: #{$main-brand-white};
+    --bs-tooltip-bg: #{$secondary};
+}
+
 .alert-content { // Format all alert content
     display: flex; // Nested flexbox container
 }
@@ -144,6 +149,92 @@ $alert-border-colors: (
 
 .anchor-icon:hover {
     background: $color-surface-subtle;
+}
+
+// Project override for Chroma's Pygments colors in light and dark modes.
+.chroma {
+    -webkit-text-size-adjust: none;
+
+    .lnlinks { outline: none; text-decoration: none; color: inherit; }
+    .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+    .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
+    .hl { display: flex; background-color: light-dark(#e5e5e5, #303047); }
+    .lnt, .ln {
+        white-space: pre;
+        -webkit-user-select: none;
+        user-select: none;
+        margin-right: 0.4em;
+        padding: 0 0.4em;
+        color: light-dark(#7f7f7f, $main-deep-blue-300);
+    }
+    .lnt, .line { display: flex; }
+
+    .k, .kc, .kd, .kn, .kr, .nt {
+        color: light-dark(#008000, $data-green-200);
+        font-weight: bold;
+    }
+    .kp, .nb, .bp, .sx { color: light-dark(#008000, $data-green-200); }
+    .kt { color: light-dark(#b00040, $data-orchid-200); }
+    .na { color: light-dark(#7d9029, $data-blue-200); }
+    .nc, .nn {
+        color: light-dark(#00f, $data-royal-blue-200);
+        font-weight: bold;
+    }
+    .nf, .fm { color: light-dark(#00f, $data-royal-blue-200); }
+    .no { color: light-dark(#800, $data-yellow-200); }
+    .nd { color: light-dark(#a2f, $data-purple-200); }
+    .ni {
+        color: light-dark(#999, $main-deep-blue-300);
+        font-weight: bold;
+    }
+    .ne {
+        color: light-dark(#d2413a, $main-red-300);
+        font-weight: bold;
+    }
+    .nl { color: light-dark(#a0a000, $data-yellow-200); }
+    .nv, .vc, .vg, .vi, .vm, .ss { color: light-dark(#19177c, $data-royal-blue-200); }
+    .s, .sa, .sb, .sc, .dl, .s2, .sh, .s1 { color: light-dark(#ba2121, $data-orange-200); }
+    .sd {
+        color: light-dark(#ba2121, $data-orange-200);
+        font-style: italic;
+    }
+    .se {
+        color: light-dark(#b62, $data-orange-200);
+        font-weight: bold;
+    }
+    .si {
+        color: light-dark(#b68, $data-orchid-200);
+        font-weight: bold;
+    }
+    .sr { color: light-dark(#b68, $data-orchid-200); }
+    .m, .mb, .mf, .mh, .mi, .il, .mo { color: light-dark(#666, $data-yellow-200); }
+    .o, .or { color: light-dark(#666, $main-deep-blue-100); }
+    .ow {
+        color: light-dark(#a2f, $data-purple-200);
+        font-weight: bold;
+    }
+    .c, .ch, .cm, .c1, .cs {
+        color: light-dark(#408080, $main-deep-blue-300);
+        font-style: italic;
+    }
+    .cp, .cpf { color: light-dark(#bc7a00, $data-orange-200); }
+    .gd { color: light-dark(#a00000, $main-red-300); }
+    .gr { color: light-dark(#f00, $main-red-300); }
+    .gh, .gp {
+        color: light-dark(#000080, $data-royal-blue-200);
+        font-weight: bold;
+    }
+    .gi { color: light-dark(#00a000, $data-green-200); }
+    .ge { font-style: italic; }
+    .go { color: light-dark(#888, $main-deep-blue-300); }
+    .gs { font-weight: bold; }
+    .gu {
+        color: light-dark(#800080, $data-orchid-200);
+        font-weight: bold;
+    }
+    .gt { color: light-dark(#04d, $data-royal-blue-200); }
+    .gl { text-decoration: underline; }
+    .w { color: light-dark(#bbb, $main-deep-blue-100); }
 }
 
 // Style Markdown content
@@ -249,8 +340,8 @@ a:not(.btn):not(.td-sidebar-link) {
     color: $color-link;
 }
 
-// Style visited links but exclude buttons, left sidebar, card text, and the right-side ToC (including its title link)
-a:not(.btn):not(.td-sidebar-link):not(.card-text a):not(.td-sidebar-toc a):not(.toc-title):visited {
+// Style visited links but exclude buttons, breadcrumbs, left sidebar, card text, and the right-side ToC
+a:not(.btn):not(.td-sidebar-link):not(.card-text a):not(.td-sidebar-toc a):not(.toc-title):not(.td-breadcrumbs a):visited {
     color: $color-link-visited;
 }
 
@@ -421,11 +512,11 @@ div.footer{
     background-color: $color-surface-subtle;
     border-top: 1px solid $color-border-default;
     border-bottom: 1px solid $color-border-default;
-    margin: 0 -15px; // to fully stretch the footer & bottom of dock
+    margin: 0 calc(-0.5 * var(--bs-gutter-x)); // Match the container padding to keep the footer flush
     padding: 0.5rem 0;
 }
 div.mx-footer{
-    margin: 0 -15px; // to fully stretch the footer & bottom of dock
+    margin: 0 calc(-0.5 * var(--bs-gutter-x)); // Match the container padding to keep the footer flush
 }
 div.date-format{
     font-size: 0.8rem;
@@ -523,7 +614,8 @@ img {
 
 }
 
-.toc-title { // DB – added class for ToC title styling 
+.td-sidebar-toc a.toc-title,
+.td-sidebar-toc a.toc-title:visited {
     color: $color-text-primary !important;
 }
 
@@ -536,6 +628,7 @@ img {
 .td-toc {
     background-color: $color-surface-page;
     height: calc(100vh - 180px); // NK - added to allow scrolling
+    padding-bottom: 3rem;
     overflow-x:hidden !important; // NK - added to allow scrolling
 
     li {
@@ -901,6 +994,10 @@ img {
     .dialog-ux input,
     select {
         color: $color-text-primary !important;
+    }
+
+    table.model tr.property-row.required .star {
+        color: $danger-5 !important;
     }
 
     a:not(.nostyle) {

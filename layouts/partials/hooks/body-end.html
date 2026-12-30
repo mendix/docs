@@ -1,3 +1,18 @@
+{{ $js := slice
+  (resources.Get "js/anchor.js")
+  (resources.Get "js/lodash-debounce.js")
+  (resources.Get "js/lodash-throttle.js")
+  (resources.Get "js/progress-tracking.js")
+  (resources.Get "js/expandable-table.js")
+  (resources.Get "js/mobile-sidebar.js")
+  | resources.Concat "js/mendix-custom.js" -}}
+{{ if hugo.IsProduction -}}
+  {{ $js = $js | minify | fingerprint -}}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
+{{ else -}}
+  <script src="{{ $js.RelPermalink }}"></script>
+{{ end -}}
+
 <!-- Add analytics as defined by Marketing -->
 {{- if and (eq hugo.Environment "production") (not .Params.disable_usercentrics) -}}<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-QJG4"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

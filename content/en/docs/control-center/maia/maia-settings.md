@@ -11,7 +11,7 @@ The Maia **Settings** page allows company administrators to manage Maia access, 
 
 ## Page Tabs
 
-The Maia **Settings** page is made up of the tabs described in the following sections.
+The Maia **Settings** page consists of the tabs described in the following sections.
 
 ### General Tab {#general}
 
@@ -37,7 +37,7 @@ When Maia access is disabled:
 * Maia is unavailable for all users in the company
 * The company-wide usage limit is automatically set to 0
 * Individual user limits are preserved but remain inactive until Maia access is enabled again
-* The **LLM Configuration** section is hidden
+* The **LLM Configuration** section is not visible
 
 #### LLM Configuration {#llm-configuration}
 
@@ -52,7 +52,7 @@ To configure the LLM provider, follow these steps:
     * **OpenAI Compatible** – a provider with an OpenAI-compatible API
     * **Amazon Bedrock** – models hosted in Amazon Bedrock
 
-3. If you selected **OpenAI Compatible** or **Amazon Bedrock**, enter the [provider settings](#provider-settings).
+3. If you select **OpenAI Compatible** or **Amazon Bedrock**, enter the [provider settings](#provider-settings).
 4. Click **Save**.
 
 If several administrators change the configuration at the same time, the last saved version applies.
@@ -75,7 +75,7 @@ The following settings are available for custom providers:
 Do not enter API keys or other secrets on this page. Maia Settings does not store them.
 {{% /alert %}}
 
-For information on configuring a provider in Studio Pro, see [Configuring a Custom AI Provider](/refguide/maia-make/#custom-provider).
+For information on configuring a provider in Studio Pro, see the [Configuring a Custom AI Provider](/refguide/maia-make/#custom-provider) section of *Maia Make Capabilities*.
 
 ### Resources Tab {#resources}
 

@@ -14,9 +14,9 @@ The [Nanoflow Commons](https://marketplace.mendix.com/link/component/109515/) mo
 | Category            | Action                                     | Description |
 |:--------------------|:-------------------------------------------|:------------|
 | Client activities   | Download web file                          | Downloads a file document. Set **Show file in browser** to true to open the file in a new browser tab, or to false to save it to the device. |
-|                     | Get remote URL                             | Returns the URL of the Mendix server that the app connects to. |
+|                     | Get remote url                             | Returns the URL of the Mendix server that the app connects to. |
 |                     | Hide progress                              | Closes the progress dialog that has the identifier returned by **Show progress**. |
-|                     | Is connected to server                     | Sends a request to the Mendix server. Returns true if the server responds, and false if it does not. |
+|                     | IsConnectedToServer                        | Sends a request to the Mendix server. Returns true if the server responds, and false if it does not. |
 |                     | Refresh entity                             | Refreshes all widgets that show objects of the given entity. |
 |                     | Refresh object                             | Refreshes all widgets that show the given object. |
 |                     | Reload                                     | Reloads the app. Actions that come after this action in the nanoflow do not run. |
@@ -25,6 +25,7 @@ The [Nanoflow Commons](https://marketplace.mendix.com/link/component/109515/) mo
 |                     | Sign in                                    | Signs in with a user name and password. Returns an HTTP status code, for example 200 when the sign-in succeeds, 401 when the user name or password is incorrect, and 0 when there is no network connection. |
 |                     | Sign out                                   | Signs out the current user and restarts the app. Returns false if the user is not signed in. |
 |                     | Toggle sidebar                             | Opens or closes the sidebar. |
+| Date and Time       | Time between                               | Returns the time between two dates as a decimal, in milliseconds, seconds, minutes, hours, or days. The result is negative if the end date is before the start date. |
 | External activities | Call phone number                          | Opens the phone app with the given phone number. Returns false if the device cannot open the phone app. |
 |                     | Draft email                                | Opens a new email in the default email app with the given recipients, CC and BCC recipients, subject, and body. Separate multiple recipients with commas. |
 |                     | Navigate to                                | Opens a navigation app on the device, or Google Maps directions in a web browser, for the given location. |
@@ -48,15 +49,14 @@ The [Nanoflow Commons](https://marketplace.mendix.com/link/component/109515/) mo
 |                     | Set storage item object                    | Stores the attribute values of an object in the device storage under the given key. See [Limitations of Get/Set Storage Item Actions](#limitations). |
 |                     | Set storage item object list               | Stores the attribute values of a list of objects in the device storage under the given key. See [Limitations of Get/Set Storage Item Actions](#limitations). |
 |                     | Set storage item string                    | Stores a text in the device storage under the given key. See [Limitations of Get/Set Storage Item Actions](#limitations). |
-| Other activities    | Base64 decode                              | Decodes a Base64 string into text. |
-|                     | Base64 decode to image                     | Decodes a Base64 string and saves the result as the content of the given **System.Image** object. |
-|                     | Base64 encode                              | Encodes a text as a Base64 string. |
+| Other activities    | Base64Decode                               | Decodes a Base64 string into text. |
+|                     | Base64Decode to image                      | Decodes a Base64 string and saves the result as the content of the given **System.Image** object. |
+|                     | Base64Encode                               | Encodes a text as a Base64 string. |
 |                     | Find object with GUID                      | Returns the object in the given list that has the given GUID. |
 |                     | Generate unique ID                         | Returns an ID that is built from the current session, a counter, and a random number. See [Limitations of Generate Unique ID Action](#generate-unique-id-limitations). |
 |                     | Get guid                                   | Returns the GUID of the given object. |
 |                     | Get object by guid                         | Returns the object of the given entity that has the given GUID. Fails if the object is not found. |
 |                     | Get platform                               | Returns the platform that the app runs on: web, native mobile, or hybrid mobile. |
-|                     | Time between                               | Returns the time between two dates as a decimal, in milliseconds, seconds, minutes, hours, or days. The result is negative if the end date is before the start date. |
 |                     | Wait                                       | Waits for the given number of milliseconds before the nanoflow continues. |
 
 {{< /expandable-table >}}

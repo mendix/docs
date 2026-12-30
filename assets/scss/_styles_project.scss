@@ -622,6 +622,7 @@ img {
 .td-toc {
     background-color: $color-surface-page;
     height: calc(100vh - 180px); // NK - added to allow scrolling
+    padding-bottom: 3rem; 
     overflow-x:hidden !important; // NK - added to allow scrolling
 
     li {

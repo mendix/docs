@@ -146,7 +146,7 @@ $alert-border-colors: (
     background: $color-surface-subtle;
 }
 
-// Chroma's Pygments colors in light mode, with accessible dark-mode equivalents.
+// Project override for Chroma's Pygments colors in light and dark modes.
 .chroma {
     -webkit-text-size-adjust: none;
 
@@ -622,7 +622,7 @@ img {
 .td-toc {
     background-color: $color-surface-page;
     height: calc(100vh - 180px); // NK - added to allow scrolling
-    padding-bottom: 3rem; 
+    padding-bottom: 3rem;
     overflow-x:hidden !important; // NK - added to allow scrolling
 
     li {

@@ -21,7 +21,7 @@ div.lp-container {
     min-height: 350px;
     margin-left: -2.5rem;
     margin-right: -2.5rem;
-    padding: 2rem 2.5rem;
+    padding: 0rem 2.5rem;
 
     @include media-breakpoint-down(md) {
         min-height: unset;
@@ -218,7 +218,7 @@ p.rn-date {
     background-color: $color-surface-page;
     margin-left: -2.5rem;
     margin-right: -2.5rem;
-    padding: 4rem 2.5rem 0.75rem;
+    padding: 5rem 2.5rem 0.75rem;
     color: $color-text-inverse;
 
     .btn {

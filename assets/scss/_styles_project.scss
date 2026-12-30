@@ -995,6 +995,10 @@ img {
         color: $color-text-primary !important;
     }
 
+    table.model tr.property-row.required .star {
+        color: $danger-5 !important;
+    }
+
     a:not(.nostyle) {
         color: $color-link !important;
     }

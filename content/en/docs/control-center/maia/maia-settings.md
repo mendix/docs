@@ -1,13 +1,13 @@
 ---
 title: "Maia Settings"
 url: /control-center/maia-settings/
-description: "Describes the Maia Settings page in Control Center, where company administrators can manage Maia access and configure usage limits for their organization."
+description: "Describes the Maia Settings page in Control Center, where company administrators can manage Maia access, configure the LLM provider, and set usage limits for their organization."
 weight: 10
 ---
 
 ## Maia Settings
 
-The Maia **Settings** page allows company administrators to manage Maia access and usage limits for their organization. These settings apply across Studio Pro, providing centralized control over Maia availability and company-wide usage.
+The Maia **Settings** page allows company administrators to manage Maia access, the LLM configuration, and usage limits for their organization. These settings apply across Studio Pro, providing centralized control over Maia availability and company-wide usage.
 
 ## Page Tabs
 
@@ -15,9 +15,9 @@ The Maia **Settings** page is made up of the tabs described in the following sec
 
 ### General Tab {#general}
 
-The **General** tab controls whether Maia is available for users in the company.
+The **General** tab controls whether Maia is available for users in the company, and which LLM provider Maia uses.
 
-{{< figure src="/attachments/control-center/maia/maia-settings-general.png" alt="" >}}
+{{< figure src="/attachments/control-center/maia/maia-settings-general.png" alt="General tab of Maia Settings, with the Maia access setting and the LLM Configuration section" >}}
 
 #### Company Access
 
@@ -37,6 +37,45 @@ When Maia access is disabled:
 * Maia is unavailable for all users in the company
 * The company-wide usage limit is automatically set to 0
 * Individual user limits are preserved but remain inactive until Maia access is enabled again
+* The **LLM Configuration** section is hidden
+
+#### LLM Configuration {#llm-configuration}
+
+This section allows company administrators to choose the LLM provider that Maia uses for the company. It is only visible when Maia access is enabled.
+
+To configure the LLM provider, follow these steps:
+
+1. Use the **Allow developers to change LLM configuration** toggle to decide whether developers can change the LLM provider and authentication settings. This is on by default.
+2. Select a provider from the **LLM Provider** list:
+
+    * **Mendix Platform** – the default provider, which requires no further configuration
+    * **OpenAI Compatible** – a provider with an OpenAI-compatible API
+    * **Amazon Bedrock** – models hosted in Amazon Bedrock
+
+3. If you selected **OpenAI Compatible** or **Amazon Bedrock**, enter the [provider settings](#provider-settings).
+4. Click **Save**.
+
+If several administrators change the configuration at the same time, the last saved version applies.
+
+##### Provider Settings {#provider-settings}
+
+The following settings are available for custom providers:
+
+| Setting | Description | Available For |
+| --- | --- | --- |
+| **Display Name** | The name of the provider. | OpenAI Compatible, Amazon Bedrock |
+| **Base URL** | The URL of the provider's API endpoint. | OpenAI Compatible, Amazon Bedrock |
+| **Model ID** | The ID of the model that Maia uses. | OpenAI Compatible, Amazon Bedrock |
+| **Authentication Mode** | The authentication method. OpenAI Compatible supports API key and Microsoft Entra ID. Amazon Bedrock supports API key only. | OpenAI Compatible, Amazon Bedrock |
+| **Authority** | The `https` URL of your identity provider, including your tenant. | OpenAI Compatible with Entra ID |
+| **Client ID** | The client ID of your app registration. | OpenAI Compatible with Entra ID |
+| **Scope** | Optional. The permission to request from your server. | OpenAI Compatible with Entra ID |
+
+{{% alert color="info" %}}
+Do not enter API keys or other secrets on this page. Maia Settings does not store them.
+{{% /alert %}}
+
+For information on configuring a provider in Studio Pro, see [Configuring a Custom AI Provider](/refguide/maia-make/#custom-provider).
 
 ### Resources Tab {#resources}
 

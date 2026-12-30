@@ -116,3 +116,46 @@ If you are upgrading an app to Mendix 10 or above, see [Upgrading the OIDC SSO M
 | | | Set the `OIDC.Startup` microflow as part of the after-startup microflow. | Assign UserProvisioning for existing IdP configurations. |
 
 {{< /expandable-table >}}
+
+## Design-time App Configuration{#app-configuration}
+
+This section shows you how to configure your app to use OIDC for SSO.
+
+{{% alert color="warning" %}}
+If you are using OIDC module version 3.1.0 and above, you need to configure your app to run the startup microflow (`OIDC.ASU_OIDC_Startup`) in the OIDC module as part of the after-startup microflow.
+{{% /alert %}}
+
+### Configuring Roles
+
+Ensure that you have allocated the following user roles to the OIDC module and UserCommons (in version 3.0.0 and above) roles:
+
+{{< expandable-table >}}
+
+| User Role | OIDC Module Role |
+| --- | --- |
+| Administrator | OIDC.Administrator, UserCommons.Administrator |
+| Anonymous | OIDC.Anonymous (for multiple IdPs only) |
+| User | OIDC.User |
+
+{{< /expandable-table >}}
+
+{{< figure src="/attachments/appstore/platform-supported-content/modules/oidc/oidc-mx9/user-roles-anonymous.png" alt="User roles tab showing Administrator, Anonymous, and User roles with their assigned module roles" >}}
+
+### End User Login When Using Single or Multiple IdPs
+
+If a single Identity Provider (IdP) is configured in the OIDC SSO module, end users can be authenticated via the URL `https://<your-app-url>/oauth/v2/login`. When accessing the URL, users are automatically redirected to the configured IdP for authentication.
+
+The OIDC module supports multiple OIDC/OAuth-compatible IdPs. Optionally, if you allow your end-users to choose from multiple IdPs, or to have the option to log back into the app after they have logged out, you will need to give them access to the app before they have signed in to the app. Therefore, you need to give anonymous users access to your app.
+
+In the **Anonymous** tab of the app security settings, do the following:
+
+1. Set **Allow anonymous users** to **Yes**
+2. Select *Anonymous* as the **Anonymous user role**
+
+{{% alert color="info" %}}
+For multiple IdPs, you may have to add the *Anonymous* user role if it does not exist already.
+{{% /alert %}}
+
+{{% alert color="warning" %}}
+Enabling anonymous users introduces a broader attack surface. If you choose this option, follow Mendix guidelines for [setting up anonymous user security](/howto/security/set-up-anonymous-user-security/) to mitigate potential risks.
+{{% /alert %}}

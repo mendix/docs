@@ -9,7 +9,7 @@ description_list: true
 
 ## Introduction
 
-Mendix Portable Runtime (previously called Portable App Distribution) provides a flexible and straightforward method for isolated server-based deployments. By enabling customers to generate a bundled artifact packaged as a .zip file and run it directly, Mendix Portable Runtime simplifies the deployment process.
+Mendix Portable Runtime (previously called Portable App Distribution) provides a flexible and straightforward method for isolated server-based deployments. By enabling customers to generate a bundled artifact packaged as a .zip file or a folder and run it directly, Mendix Portable Runtime simplifies the deployment process.
 
 ## Benefits
 
@@ -46,7 +46,7 @@ After you create the Mendix Portable Runtime file, deploy it to your environment
 
 To run your app locally, perform the following steps:
 
-1. Extract `..\releases\YourApp_portable_YYYYMMDD_hhmm.zip` to a local folder.
+1. Extract `..\releases\YourApp_portable_YYYYMMDD_hhmm.zip` to a local folder. If you created the package as a folder, skip this step.
 2. Set the **M2EE_ADMIN_PASS** admin port password by performing one of the following actions:
 
     * For Windows, run the command `set M2EE_ADMIN_PASS=<your password>`
@@ -62,7 +62,7 @@ To run your app locally, perform the following steps:
     * For Linux, run the command `<your folder location>\bin\start`
 
 {{% alert color="info" %}}
-On Linux, if the ZIP was extracted on Windows, the +x flag is not preserved. Windows does not have the executability bit. You need to run the command `chmod +x ./bin/start` first.
+On Linux, if the ZIP was extracted on Windows or the package was created as a folder on Windows, the +x flag is not preserved. Windows does not have the executability bit. You need to run the command `chmod +x ./bin/start` first.
 {{% /alert %}}
 
 ### Deploying to a Self-Hosted Environment

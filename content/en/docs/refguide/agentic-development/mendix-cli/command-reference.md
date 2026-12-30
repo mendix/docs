@@ -1,7 +1,9 @@
 ---
 title: "Mendix CLI Command Reference"
 linktitle: "Command Reference"
-url: /refguide/mendix-cli/command-reference/
+url: /refguide/mendix-cli-command-reference/
+aliases:
+    - /refguide/mendix-cli/command-reference/
 weight: 20
 description: "Describes the commands and options of the mendix command of Mendix CLI, and how they relate to the mx command-line tool."
 ---
@@ -84,7 +86,7 @@ These commands are specific to Mendix CLI.
 | `agents remove` | Removes what `agents setup` registered and installed. Use `--agents <names>` to choose agents. |
 | `agents doctor` | Checks that each registration runs this `mendix`, that its server answers, and that its skill is current. |
 | `agents export-skill [folder]` | Writes the `mendix` skill to the skills folder of an agent that `agents setup` does not know. |
-| `mcp serve [project]` | Runs the MCP server for an AI agent. Add `--http` to serve it over HTTP, and `--read-only` to refuse every change to the app. For more information, see [Use Mendix CLI with External AI Agents](/refguide/mendix-cli/ai-agents/). |
+| `mcp serve [project]` | Runs the MCP server for an AI agent. Add `--http` to serve it over HTTP, and `--read-only` to refuse every change to the app. For more information, see [Use Mendix CLI with External AI Agents](/refguide/mendix-cli-ai-agents/). |
 | `skills list`, `skills show <name>`, `skills search <words>` | Lists the skills the MCP server teaches agents with, shows one skill, or searches them. |
 | `script run <project> <file.scm>` | Runs a Scheme script against the app. Nothing is written unless the script saves. |
 | `script repl [project]` | Opens an interactive Scheme prompt. |
@@ -180,4 +182,4 @@ The other shared codes are `10` for permission denied, `11` for an invalid confi
 ## Read More
 
 * [mx Command-Line Tool](/refguide/mx-command-line-tool/)
-* [Automate Mendix Apps in CI/CD with Mendix CLI](/refguide/mendix-cli/ci-cd/)
+* [Automate Mendix Apps in CI/CD with Mendix CLI](/refguide/mendix-cli-ci-cd/)

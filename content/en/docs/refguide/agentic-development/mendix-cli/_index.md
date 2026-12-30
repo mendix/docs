@@ -16,7 +16,7 @@ Mendix CLI is in Public Beta. For more information, see [Release Status](/releas
 
 ## Introduction
 
-When you work on a Mendix app without Studio Pro, you use an external AI agent, such as Claude Code or GitHub Copilot. The agent connects to Mendix CLI through the Mendix CLI MCP server, and works on your app through it. To work with Maia or with an external AI agent in Studio Pro, see [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) and [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/).
+When you work on a Mendix app without Studio Pro, you use an external AI agent, such as Claude Code or GitHub Copilot. The agent connects to Mendix CLI through the Mendix CLI MCP server, and works on your app through it. To work with Maia or with an external AI agent in Studio Pro, see [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/) and [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/). To compare these approaches and see how to combine them, see the [Choosing Your Approach](/refguide/introduction-to-agentic-development/#choosing-your-approach) section of *Introduction to Agentic Development*.
 
 Mendix CLI is a command-line tool that reads, checks, changes, and saves Mendix apps without Studio Pro. It puts the knowledge Studio Pro has of a valid Mendix model, such as its checks and its converters, in a tool that AI agents, scripts, and CI pipelines can use.
 
@@ -62,8 +62,8 @@ Mendix CLI has the following limitations:
 * Mendix CLI does not support Studio Pro extensions yet, so results can differ from what you see in Studio Pro with extensions installed.
 * Model checks do not replace tests. Test the behavior of your app in a running app against a development or test database.
 * Mendix CLI does not search or download Marketplace modules. Download the module package (*.mpk*) yourself, and import it with `mendix legacy module-import`.
-* To build and run an app, Mendix CLI needs the Mendix build tools and a Java Development Kit (JDK). For more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*.
+* To build and run an app, Mendix CLI needs the Mendix build tools and a Java Development Kit (JDK). For more information, see the [Setting Up Build Tools](/refguide/mendix-cli-install/#build-tools) section of *Install Mendix CLI*.
 * Mendix CLI does not support changing the same app in Studio Pro and in Mendix CLI at the same time. This can lead to unexpected results. While an agent works on an app, close the app in Studio Pro, or use Studio Pro only to review it. Do not make changes in Studio Pro during this time.
-* Mendix CLI does not start or stop the apps of a multi-app solution together. For a workaround, see the [Running Several Apps at the Same Time](/refguide/mendix-cli/command-reference/#several-apps) section of *Mendix CLI Command Reference*.
+* Mendix CLI does not start or stop the apps of a multi-app solution together. For a workaround, see the [Running Several Apps at the Same Time](/refguide/mendix-cli-command-reference/#several-apps) section of *Mendix CLI Command Reference*.
 
 ## Documents in This Category

@@ -11,7 +11,7 @@ description: "Describes the features in Studio Pro MCP Server."
 {{% alert color="info" %}}
 This feature is available from Studio Pro 11.10.
 
-To use Studio Pro MCP Server, you need an internet connection. The MCP Server runs locally on your workstation, so you do not need to be signed in to Studio Pro to use it. To use Mendix platform MCP servers you need to authenticate with your Mendix account.
+To use Studio Pro MCP Server, you need an internet connection. The MCP Server runs locally on your workstation, so you do not need to be signed in to Studio Pro to use it. To use Mendix platform MCP servers, you need to authenticate with your Mendix account.
 {{% /alert %}}
 
 Studio Pro MCP Server enables bring your own agent (BYO Agent) capabilities, allowing you to use Maia's capabilities directly from external clients, including AI coding assistants, agents, and other MCP-based LLM tools.
@@ -20,10 +20,10 @@ In Studio Pro 11.18 and above, you can also run your agent in the Studio Pro ter
 
 It has the following highlights:
 
-* Full Maia feature parity – The MCP Server exposes the same capabilities that Maia offers within Studio Pro.
+* Full Maia feature parity – The MCP Server exposes the same capabilities that Maia offers within Studio Pro. The exception is [Maia Plan Mode](/refguide/maia-plan-mode/). Use the planning features of your own agent instead.
 * Live updates – Any changes made through Maia via the MCP Server are reflected in real time within Studio Pro.
 
-For an overview of how Maia works with external AI tools, see [Using Maia with External AI Agents](/refguide/maia-external-agents/).
+For an overview of how Maia works with external AI tools, see [Using Maia with External AI Agents](/refguide/maia-external-agents/). To use your own agent without Studio Pro, see [Agentic Development with Mendix CLI](/refguide/mendix-cli/).
 
 {{% alert color="info" %}}
 When you connect external agents or AI tools to Studio Pro's MCP Server, those tools consume tokens from your own LLM provider account each time they interact with Maia. Because these requests occur outside of the Mendix environment, usage and billing details are managed through your LLM provider's dashboard rather than within Mendix.
@@ -54,7 +54,7 @@ Use the Studio Pro MCP Server in the following situations:
 ## Running an Agent in the Studio Pro Terminal {#terminal}
 
 {{% alert color="info" %}}
-This feature is in GA from Studio Pro 11.18. In Studio Pro 11.17, it was available as a public beta.
+This feature is generally available from Studio Pro 11.18. In Studio Pro 11.17, it is available as a public beta.
 {{% /alert %}}
 
 The Studio Pro terminal is a pane in Studio Pro where you can run your own coding agent, such as Claude Code, GitHub Copilot, or Codex. When you start an agent in the terminal, Studio Pro connects it to the app that is open through the MCP Server. You do not have to configure the connection yourself, but the MCP Server must be enabled. The agent can do everything that Maia can do in Studio Pro.
@@ -78,15 +78,15 @@ The agent uses your own agent subscription or LLM provider account, not Maia Uni
 
 When you start an agent in the Studio Pro terminal, Studio Pro starts the agent in protected mode by default. Protected mode uses the most restrictive sandbox and approval settings that the agent supports.
 
-## Enabling the MCP Server
+## Enabling the MCP Server {#enabling-the-mcp-server}
 
 The MCP Server must be enabled for every agent, both for agents in the [Studio Pro terminal](#terminal) and for agents that run outside Studio Pro.
 
 To enable the MCP Server, go to **Preferences** > **AI** > **MCP Server** and select **Enable MCP Server**. You can also configure the port in this menu.
 
-### Connecting External Clients
+### Connecting External Clients {#connecting-external-clients}
 
-Once enabled, you can connect external MCP clients to the MCP Server. You can use any AI coding assistant, agent, or other tool that supports MCP servers over HTTP.
+After you enable the MCP Server, you can connect external MCP clients to it. You can use any AI coding assistant, agent, or other tool that supports MCP servers over HTTP.
 
 To connect an external client, in the settings of your tool, set the following properties:
 

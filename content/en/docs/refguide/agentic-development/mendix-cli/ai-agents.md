@@ -1,7 +1,9 @@
 ---
 title: "Use Mendix CLI with External AI Agents"
 linktitle: "External AI Agents"
-url: /refguide/mendix-cli/ai-agents/
+url: /refguide/mendix-cli-ai-agents/
+aliases:
+    - /refguide/mendix-cli/ai-agents/
 weight: 30
 description: "Describes how to connect external AI agents to your Mendix apps through the Mendix CLI MCP server."
 ---
@@ -24,9 +26,9 @@ This how-to shows you how to do the following:
 
 Before starting this how-to, make sure you have the following:
 
-* Mendix CLI installed – for more information, see [Install Mendix CLI](/refguide/mendix-cli/install/) or [Get Started with Mendix CLI](/refguide/mendix-cli/get-started/)
+* Mendix CLI installed – for more information, see [Install Mendix CLI](/refguide/mendix-cli-install/) or [Get Started with Mendix CLI](/refguide/mendix-cli-get-started/)
 * An AI agent that supports MCP servers
-* To build and run apps, the build tools and a Java Development Kit (JDK) – for more information, see the [Setting Up Build Tools](/refguide/mendix-cli/install/#build-tools) section of *Install Mendix CLI*
+* To build and run apps, the build tools and a Java Development Kit (JDK) – for more information, see the [Setting Up Build Tools](/refguide/mendix-cli-install/#build-tools) section of *Install Mendix CLI*
 
 ## How the MCP Server Works {#how-it-works}
 

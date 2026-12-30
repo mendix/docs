@@ -22,8 +22,8 @@ In Studio Pro 11.8 and above, the earlier document-specific tools, such as Maia 
 
 Next to the chat, the [in-editor recommenders](/refguide/preferences-dialog/#in-editor-recommender) and [Best Practice Recommender](/refguide/best-practice-recommender/) provide guidance as you model your app.
 
-{{% alert type="info" %}}
-In Studio Pro 11.7 and below, Maia Make capabilities are available through separate tools. See the relevant [Make Make Capabilities](/refguide/maia-make/#maia-make-capabilities-overview) documentation for information about accessing and using each tool.
+{{% alert color="info" %}}
+In Studio Pro 11.7 and below, Maia Make capabilities are available through separate tools. See the relevant [Maia Make Capabilities](/refguide/maia-make/#maia-make-capabilities-overview) documentation for information about accessing and using each tool.
 {{% /alert %}}
 
 ## Discover and Learn {#discover-and-learn}
@@ -82,7 +82,7 @@ Logic defines how your app behaves. In Mendix, you model logic with microflows, 
 
 Maia helps in the following ways:
 
-* Maia Make – Maia Make generates and changes microflow, nanoflows, or rules from a description. The support of nanoflows and rules are in 11.18 and above. For the current scope per document type, see the [Supported Document Types](/refguide/maia-make/#supported-document-types) section of *Maia Make Capabilities*.
+* Maia Make – Maia Make generates and changes microflows, nanoflows, and rules from a description. Nanoflows and rules are supported in Studio Pro 11.18 and above. For the current scope per document type, see the [Supported Document Types](/refguide/maia-make/#supported-document-types) section of *Maia Make Capabilities*.
 * [Logic Recommender](/refguide/logic-recommender/) – The Logic Recommender recommends the next best activity while you model a microflow, nanoflow, or rule, and prefills its parameters. 
 * [Validation Assist](/refguide/validation-assist/) – Validation Assist helps you build validation microflows with pre-built expressions, for example, for a button with the **Save changes** on-click event. 
 
@@ -171,9 +171,12 @@ Some teams use AI coding assistants or their own AI agents next to Studio Pro. S
 Maia supports these scenarios in the following ways:
 
 * [Studio Pro MCP Server](/refguide/studio-pro-mcp-server/) – The Studio Pro MCP Server exposes Maia capabilities to external AI agents through the Model Context Protocol (MCP). Changes appear in Studio Pro in real time.  
-* **Custom AI provider** – The Custom AI provider feature lets Maia use your own LLM provider. This feature is available in Studio Pro 11.12 and above as a beta feature. For more information, see the [Configuring a Custom AI Provider](/refguide/maia-make/#custom-provider) section of *Maia Make Capabilities*.
+* Studio Pro terminal – In Studio Pro 11.18 and above, you can run your own AI agent in the built-in terminal, and Studio Pro connects it to your open app. For more information, see the [Running an Agent in the Studio Pro Terminal](/refguide/studio-pro-mcp-server/#terminal) section of *Studio Pro MCP Server*.
+* Custom AI provider – The custom AI provider feature lets Maia use your own LLM provider. This feature is available in Studio Pro 11.12 and above. For more information, see the [Configuring a Custom AI Provider](/refguide/maia-make/#custom-provider) section of *Maia Make Capabilities*.
 
 For an overview of how these options work together, see [Using Maia with External AI Agents](/refguide/maia-external-agents/).
+
+To use your own agent without Studio Pro, see [Agentic Development with Mendix CLI](/refguide/mendix-cli/).
 
 ## Operate and Evolve {#operate-and-evolve}
 

@@ -340,8 +340,8 @@ a:not(.btn):not(.td-sidebar-link) {
     color: $color-link;
 }
 
-// Style visited links but exclude buttons, left sidebar, card text, and the right-side ToC (including its title link)
-a:not(.btn):not(.td-sidebar-link):not(.card-text a):not(.td-sidebar-toc a):not(.toc-title):visited {
+// Style visited links but exclude buttons, breadcrumbs, left sidebar, card text, and the right-side ToC
+a:not(.btn):not(.td-sidebar-link):not(.card-text a):not(.td-sidebar-toc a):not(.toc-title):not(.td-breadcrumbs a):visited {
     color: $color-link-visited;
 }
 
@@ -614,7 +614,8 @@ img {
 
 }
 
-.toc-title { // DB – added class for ToC title styling 
+.td-sidebar-toc a.toc-title,
+.td-sidebar-toc a.toc-title:visited {
     color: $color-text-primary !important;
 }
 

@@ -507,11 +507,11 @@ div.footer{
     background-color: $color-surface-subtle;
     border-top: 1px solid $color-border-default;
     border-bottom: 1px solid $color-border-default;
-    margin: 0 -15px; // to fully stretch the footer & bottom of dock
+    margin: 0 calc(-0.5 * var(--bs-gutter-x)); // Match the container padding to keep the footer flush
     padding: 0.5rem 0;
 }
 div.mx-footer{
-    margin: 0 -15px; // to fully stretch the footer & bottom of dock
+    margin: 0 calc(-0.5 * var(--bs-gutter-x)); // Match the container padding to keep the footer flush
 }
 div.date-format{
     font-size: 0.8rem;

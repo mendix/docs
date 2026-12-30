@@ -75,6 +75,11 @@ $alert-border-colors: (
     background-color: $main-red-900;
 }
 
+[data-bs-theme="dark"] .tooltip {
+    --bs-tooltip-color: #{$main-brand-white};
+    --bs-tooltip-bg: #{$secondary};
+}
+
 .alert-content { // Format all alert content
     display: flex; // Nested flexbox container
 }

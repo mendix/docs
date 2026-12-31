@@ -214,3 +214,11 @@ You can secure the endpoints of your own REST APIs in a Mendix 9 app with an OAu
 {{% alert color="info" %}}
 Some settings in those sections need a newer module version. For example, audience validation (the `EnableAudienceValidation` constant) is available only from module version 4.7.0, which requires Mendix 10.24.0 or above.
 {{% /alert %}}
+
+## Optional Features{#optional}
+
+The OIDC SSO module includes optional features that extend the basic SSO setup. These features are described in [OIDC SSO Optional Features](/appstore/modules/oidc/optional-features/).
+
+{{% alert color="info" %}}
+Some optional features need a newer module version, which requires Mendix 10 or above. Check the module version and release notes for the feature you want to use.
+{{% /alert %}}

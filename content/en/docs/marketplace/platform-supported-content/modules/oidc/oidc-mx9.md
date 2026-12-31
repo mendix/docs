@@ -117,6 +117,10 @@ If you are upgrading an app to Mendix 10 or above, see [Upgrading the OIDC SSO M
 
 {{< /expandable-table >}}
 
+{{% alert color="info" %}}
+Multi-domain support is not available in the OIDC SSO module for Mendix 9. To use it, upgrade to Mendix 10 or above and OIDC SSO module version 4.3.0 or above. For details, see [Configuring Multi-Domain](/appstore/modules/oidc/#multi-domain).
+{{% /alert %}}
+
 ## Design-time App Configuration{#app-configuration}
 
 This section shows you how to configure your app to use OIDC for SSO.
@@ -186,4 +190,27 @@ To connect your Mendix 9 app to your IdP, you need to configure both your IdP an
 
 {{% alert color="info" %}}
 Some settings and fields in those sections apply only to newer module versions. Deploy-time configuration needs module version 2.3.0 or above. Fields and constants described for module version 4.0.0 and above aren't available in Mendix 9.
+{{% /alert %}}
+
+## User Provisioning (End-User Onboarding){#user-provisioning}
+
+Your Mendix 9 app has no end users until you onboard them. The OIDC SSO module supports the same onboarding mechanisms as in Mendix 10 and above: manual user creation, SCIM, just-in-time (JIT) user provisioning, and proprietary user provisioning. For an overview of these mechanisms, see [User Provisioning (End-User Onboarding)](/appstore/modules/oidc/#user-provisioning) in the OIDC SSO documentation.
+
+How you configure JIT user provisioning depends on your module version:
+
+* For module version 3.0.0 and above, see [Configuring User Provisioning for Version 3.0.0 and Above](/appstore/modules/oidc/#user-provisioning-300).
+* For module version 2.4.0 and below, see [Configuring User Provisioning for Version 2.4.0 and Below](/appstore/modules/oidc/#user-provisioning-240).
+
+For information about handling multiple matching users and user identifiers, see [Evaluating Multiple User Matches](/appstore/modules/oidc/#multiple-user-matches) and [User Identifiers in the OIDC and SCIM Protocols](/appstore/modules/oidc/#user-identifiers).
+
+## API Authentication{#api-authentication}
+
+You can secure the endpoints of your own REST APIs in a Mendix 9 app with an OAuth access token issued by your IdP. The steps are the same as for Mendix 10 and above. For the instructions, see these sections of the [OIDC SSO](/appstore/modules/oidc/) documentation:
+
+* [API Authentication](/appstore/modules/oidc/#api-authentication)
+* [Using `APIAuthentication` with the Client Credentials Grant](/appstore/modules/oidc/#client-credentials-api)
+* [Using `APIAuthentication` with the Authorization Code Grant](/appstore/modules/oidc/#authorization-code-grant)
+
+{{% alert color="info" %}}
+Some settings in those sections need a newer module version. For example, audience validation (the `EnableAudienceValidation` constant) is available only from module version 4.7.0, which requires Mendix 10.24.0 or above.
 {{% /alert %}}

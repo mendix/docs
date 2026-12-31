@@ -175,3 +175,15 @@ To set the encryption key for the OIDC SSO module, follow the instructions in th
 {{% alert color="info" %}}
 The Mendix 9 versions of the module use the `Encryption.EncryptionKey` constant. Ignore the instructions for the `OIDC.Encryptionkey` constant, which apply to module version 4.4.0 and above.
 {{% /alert %}}
+
+## Configuring IdP{#idpconfiguration}
+
+To connect your Mendix 9 app to your IdP, you need to configure both your IdP and your app. The steps are the same as for Mendix 10 and above, with the exceptions described in the notes below. For the full instructions, see these sections of the [OIDC SSO](/appstore/modules/oidc/) documentation:
+
+* [Configure Your App at Your IdP](/appstore/modules/oidc/#configure_app_idp)
+* [Runtime Configuration of Your IdP at Your App](/appstore/modules/oidc/#runtime-idp-app)
+* [Deploy-Time Configuration of Your IdP at Your App](/appstore/modules/oidc/#deploytime-idp-configuration)
+
+{{% alert color="info" %}}
+Some settings and fields in those sections apply only to newer module versions. Deploy-time configuration needs module version 2.3.0 or above. Fields and constants described for module version 4.0.0 and above aren't available in Mendix 9.
+{{% /alert %}}

@@ -96,7 +96,7 @@ For apps with several parameters, descriptions serve as useful reminders of para
 
 #### Required
 
-If a parameter is set to **Required**, a value must be selected for that parameter in every JavaScript action call. In order to make a parameter optional, set **Required** to **No**. This makes it possible to call the JavaScript action without any value set for the parameter. This can make JavaScript actions more flexible and backwards compatible.
+If a parameter is set to **Required**, a value must be selected for that parameter in every Call JavaScript action. In order to make a parameter optional, set **Required** to **No**. This makes it possible to call the JavaScript action without any value set for the parameter. This can make JavaScript actions more flexible and backwards compatible.
 
 If no argument is provided for an optional parameter, it defaults to `undefined` in the JavaScript action. You can handle an optional parameter within the JavaScript action by checking if it is `undefined`, allowing you to assign a default value or implement custom logic as needed. 
 

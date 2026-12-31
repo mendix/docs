@@ -38,7 +38,7 @@ Apps running in Mendix Cloud are subject to certain limitations. These behaviors
 
     To resolve this, do the following:
     * Update all Marketplace modules to the latest version. Older versions may not close file connections correctly.
-    * Increase the number of available file connections (the default is 50) by adding the **com.mendix.storage.s3.MaxConnections** setting in the environment's Custom Runtime Settings. You can access this by going to the **Runtime** tab on the [Environment Details](/developerportal/deploy/environments-details/) page. For more information, see the [S3 Storage Service Settings](/refguide/custom-settings/#amazon-s3-storage-service-settings) section of the *Runtime Customization* page.
+    * Increase the number of available file connections (the default is 50) by adding the **com.mendix.storage.s3.MaxConnections** setting in the environment's Custom Runtime Settings. You can access this by going to the **Runtime** tab on the [Environment Details](/developerportal/deploy/environments-details/) page. For more information, see the [S3 Storage Service Settings](/refguide/custom-settings/s3-storage-service-settings/#amazon-s3-storage-service-settings) section of the *Runtime Customization* page.
 
 ## HTTP Connections and Timeouts
 

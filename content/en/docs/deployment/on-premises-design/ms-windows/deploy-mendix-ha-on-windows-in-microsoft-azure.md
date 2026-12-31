@@ -76,7 +76,7 @@ Then select your application, click **Configuration** and then **Advanced...**. 
 
     {{< figure src="/attachments/deployment/on-premises-design/ms-windows/deploy-mendix-ha-on-windows-in-microsoft-azure/application_storage_settings.png" class="no-border" >}}
 
-By default, the container will be created in the blob storage if it does not yet exist. More information about the configuration options for Azure Blob Storage in the Mendix Runtime is available in the [Microsoft Azure Blob Storage Settings](/refguide/custom-settings/#azure-blob) section of *Runtime Customization*.
+By default, the container will be created in the blob storage if it does not yet exist. More information about the configuration options for Azure Blob Storage in the Mendix Runtime is available in the [Microsoft Azure Blob Storage Settings](/refguide/custom-settings/azure-blob-storage-settings/#azure-blob) section of *Runtime Customization*.
 
 It is also strongly recommended to add the setting *com.mendix.storage.PerformDeleteFromStorage* with value `false`. This prevents the runtime from deleting files from the underlying storage when they are deleted in the app, which can result in missing files when restoring a database back-up.
 If you do not want to enable this setting, make sure you have a restore strategy configured for your storage back end.

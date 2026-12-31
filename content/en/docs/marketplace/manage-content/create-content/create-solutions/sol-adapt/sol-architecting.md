@@ -40,7 +40,7 @@ As mentioned in the [Solution Lifecycle](/appstore/creating-content/sol-adapt/#l
 
 Mendix recommends using the following:
 
-* **Runtime configuration** through [database setting objects](/refguide/custom-settings/#database-settings) or [constants](/refguide/constants/) when configuring for the needs of customer groups. This should be used for light configuration and personalization through developer-built flexibility, for the following purposes:
+* **Runtime configuration** through [database setting objects](/refguide/custom-settings/database-settings/#database-settings) or [constants](/refguide/constants/) when configuring for the needs of customer groups. This should be used for light configuration and personalization through developer-built flexibility, for the following purposes:
     * Enable/disable business processes.
     * Provide conditional access to capabilities, such as through feature toggles.
     * Parameterize capabilities for groups of customers, such as through configurable thresholds.

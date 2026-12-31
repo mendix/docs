@@ -188,7 +188,7 @@ In Mendix Cloud, security is of the highest priority, and we try to improve this
 
 ### No/Long Session Timeout
 
-The default timeout for sessions in Mendix is 10 minutes. This timeout can be changed by configuring the **SessionTimeout** [runtime setting](/refguide/custom-settings/#general). By default, the Mendix client sends keepalive messages to keep sessions alive when there is no activity. This can be changed by changing the value of the **EnableKeepAlive** runtime setting. In Mendix Cloud, you can set custom runtime settings on the *Runtime* tab of the *Environment Details* page. 
+The default timeout for sessions in Mendix is 10 minutes. This timeout can be changed by configuring the **SessionTimeout** [runtime setting](/refguide/custom-settings/general-settings/#general). By default, the Mendix client sends keepalive messages to keep sessions alive when there is no activity. This can be changed by changing the value of the **EnableKeepAlive** runtime setting. In Mendix Cloud, you can set custom runtime settings on the *Runtime* tab of the *Environment Details* page. 
 
 ### Concurrent Login for Admin Accounts
 

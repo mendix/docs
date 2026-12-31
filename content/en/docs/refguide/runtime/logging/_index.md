@@ -108,7 +108,7 @@ This list is currently incomplete and is being updated.
 | QueryParser | Logs messages related to the parsing or interpretation of XPath and OQL queries. |
 | REST Consume | Logs messages related to the Call REST service activity. |
 | REST Publish | Logs messages related to published REST services. |
-| RequestStatistics | Logs if thresholds related to state defined in [Client Runtime Settings](/refguide/custom-settings/#web-client-settings) have exceeded the defined threshold. |
+| RequestStatistics | Logs if thresholds related to state defined in [Client Runtime Settings](/refguide/custom-settings/web-client-settings/#web-client-settings) have exceeded the defined threshold. |
 | SchemeManager | Logs messages related to model loading that is performed during startup. |
 | Services | Logs messages related to [Web Services](/refguide/integration/web-services/) |
 | StorageAzure | Logs messages related to file handling if you are using Azure system as your file store. |
@@ -117,7 +117,7 @@ This list is currently incomplete and is being updated.
 | SystemTask | Logs system management actions on clusters and nodes. *Moved from Core in Mendix version 11.6.1* |
 | TaskQueue | All actions related to Task Queues |
 | WebServices | Traces SOAP call request and response contents. |
-| WebUI | Logs if thresholds related to feedback size defined in [Client Runtime Settings](/refguide/custom-settings/#web-client-settings) have exceeded the defined threshold, or creating a valid session has failed. |
+| WebUI | Logs if thresholds related to feedback size defined in [Client Runtime Settings](/refguide/custom-settings/web-client-settings/#web-client-settings) have exceeded the defined threshold, or creating a valid session has failed. |
 | Workflow Engine | Logs messages related to workflow executions, for example, lifecycle events, such as a start or an end of a workflow, execution of workflow actions, and errors that occur during the execution. |
 | XML Export | Logs messages related to export mappings to XML. |
 | XML Import | Logs messages related to import mappings from XML. |

@@ -22,7 +22,7 @@ Cluster manager behavior currently cannot be changed.
 
 Blocking a user, either automatically after failed login attempts or manually by setting the `Blocked` attribute of the user, only prevents that user from signing in again. It does not end sessions the user already has. This is a deliberate design decision to prevent a bad actor from entering a wrong password for a user's account three times and the system signing them out.
 
-To sign a user out, set their `Active` attribute to `false` to end their existing sessions. The session ends on each node of the cluster once that node's cached copy of the session expires. By default, this takes up to 30 seconds, so requests during that time may still succeed. You can change this time with the [`SessionValidationTimeout`](/refguide/custom-settings/#SessionValidationTimeout) setting.
+To sign a user out, set their `Active` attribute to `false` to end their existing sessions. The session ends on each node of the cluster once that node's cached copy of the session expires. By default, this takes up to 30 seconds, so requests during that time may still succeed. You can change this time with the [`SessionValidationTimeout`](/refguide/custom-settings/general-settings/#SessionValidationTimeout) setting.
 
 If you block a user manually and you want them to lose access immediately, either set their `Active` attribute to `false` or delete their sessions (that is, `System.Session` objects associated with the user). If you are on an older version of Mendix than the ones which introduced ending sessions which were not active, you must use the deleting sessions method.
 

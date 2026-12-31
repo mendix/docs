@@ -72,7 +72,7 @@ The following options are supported:
 
 ## Database Settings
 
-The [database settings](/refguide/custom-settings/#database-settings) have the following parameters:
+The [database settings](/refguide/custom-settings/database-settings/#database-settings) have the following parameters:
 
 ```text
 # Database configuration

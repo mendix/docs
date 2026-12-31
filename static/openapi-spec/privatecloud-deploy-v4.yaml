@@ -831,7 +831,7 @@ components:
                   example: native
                 interval:
                   type: string
-                  example: 'https://docs.mendix.com/refguide/custom-settings/#11-durationinterval-settings'
+                  example: 'https://docs.mendix.com/refguide/custom-settings/#duration-interval-settings'
                 mxAgentConfig:
                   type: string
                   example: 'https://docs.mendix.com/developerportal/deploy/private-cloud-monitor/#configuring-mxagent'
@@ -1050,7 +1050,7 @@ components:
                   example: native
                 interval:
                   type: string
-                  example: 'https://docs.mendix.com/refguide/custom-settings/#11-durationinterval-settings'
+                  example: 'https://docs.mendix.com/refguide/custom-settings/#duration-interval-settings'
                 mxAgentConfig:
                   type: string
                   example: 'https://docs.mendix.com/developerportal/deploy/private-cloud-monitor/#configuring-mxagent'
@@ -2274,7 +2274,7 @@ components:
                       config: '{type: \"database\"}'
                   runtimeMetricsConfiguration:
                     mode: native
-                    interval: 'https://docs.mendix.com/refguide/custom-settings/#11-durationinterval-settings'
+                    interval: 'https://docs.mendix.com/refguide/custom-settings/#duration-interval-settings'
                     mxAgentConfig: 'https://docs.mendix.com/developerportal/deploy/private-cloud-monitor/#configuring-mxagent'
                     mxAgentInstrumentationConfig: 'https://docs.mendix.com/developerportal/deploy/private-cloud-monitor/#configuring-mxagent'
                   deploymentStrategy:
@@ -3033,7 +3033,7 @@ components:
               config: '{type: \"database\"}'
           runtimeMetricsConfiguration:
             mode: native
-            interval: 'https://docs.mendix.com/refguide/custom-settings/#11-durationinterval-settings'
+            interval: 'https://docs.mendix.com/refguide/custom-settings/#duration-interval-settings'
             mxAgentConfig: 'https://docs.mendix.com/developerportal/deploy/private-cloud-monitor/#configuring-mxagent'
             mxAgentInstrumentationConfig: 'https://docs.mendix.com/developerportal/deploy/private-cloud-monitor/#configuring-mxagent'
           deploymentStrategy:
@@ -3263,7 +3263,7 @@ components:
               config: '{type: \"database\"}'
           runtimeMetricsConfiguration:
             mode: native
-            interval: 'https://docs.mendix.com/refguide/custom-settings/#11-durationinterval-settings'
+            interval: 'https://docs.mendix.com/refguide/custom-settings/#duration-interval-settings'
             mxAgentConfig: 'https://docs.mendix.com/developerportal/deploy/private-cloud-monitor/#configuring-mxagent'
             mxAgentInstrumentationConfig: 'https://docs.mendix.com/developerportal/deploy/private-cloud-monitor/#configuring-mxagent'
           deploymentStrategy:
@@ -3337,7 +3337,7 @@ components:
               config: '{type: \"database\"}'
           runtimeMetricsConfiguration:
             mode: native
-            interval: 'https://docs.mendix.com/refguide/custom-settings/#11-durationinterval-settings'
+            interval: 'https://docs.mendix.com/refguide/custom-settings/#duration-interval-settings'
             mxAgentConfig: 'https://docs.mendix.com/developerportal/deploy/private-cloud-monitor/#configuring-mxagent'
             mxAgentInstrumentationConfig: 'https://docs.mendix.com/developerportal/deploy/private-cloud-monitor/#configuring-mxagent'
           deploymentStrategy:

@@ -73,7 +73,7 @@ WARNING: Request state size of 551 objects exceeds the threshold of 500 objects.
  * AnotherModule.SomeEntity: 130 objects
 ```
 
-This threshold can be configured with the custom setting `com.mendix.webui.StateSizeWarningThreshold`. See [com.mendix.webui.StateSizeWarningThreshold](/refguide/custom-settings/#commendixwebuiStateSizeWarningThreshold) in *Runtime Customization* for more information.
+This threshold can be configured with the custom setting `com.mendix.webui.StateSizeWarningThreshold`. See [com.mendix.webui.StateSizeWarningThreshold](/refguide/custom-settings/web-client-settings/#commendixwebuiStateSizeWarningThreshold) in *Runtime Customization* for more information.
 
 #### Choosing a Correct Threshold Level
 

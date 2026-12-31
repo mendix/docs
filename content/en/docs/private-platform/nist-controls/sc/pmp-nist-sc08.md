@@ -96,8 +96,8 @@ The customer can enable TLS during PMP installation so that all traffic in trans
 
 Mendix supports encryption at rest. It can be configured through the following settings:
 
-* For AWS S3, see [Runtime Customization](/refguide/custom-settings/#commendixstorages3EncryptionKeys)
-* For Azure, see [Runtime Customization](/refguide/custom-settings/#azure-blob)
+* For AWS S3, see [Runtime Customization](/refguide/custom-settings/s3-storage-service-settings/#commendixstorages3EncryptionKeys)
+* For Azure, see [Runtime Customization](/refguide/custom-settings/azure-blob-storage-settings/#azure-blob)
 * For RDS, refer to the following screenshot:
 
 {{< figure src="/attachments/private-platform/nist-sc/nist-sc-08-3.png" class="no-border" >}}

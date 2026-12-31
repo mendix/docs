@@ -7,7 +7,7 @@ weight: 50
 
 ## Introduction
 
-Maia in Mendix Academy allows you to create custom learning paths based on your own prompts. You can tell Maia what you want to learn, and it builds a personal learning path for you, which includes a week-by-week path with Academy modules, extra resources, and hands-on exercises that you build in Studio Pro.
+Mendix AI Assistance (Maia) in Mendix Academy creates custom learning paths from your own prompts. Tell Maia what you want to learn, and it builds a personal week-by-week learning path with Academy modules, extra resources, and hands-on exercises that you build in Mendix Studio Pro.
 
 ## Creating a Learning Path
 
@@ -18,12 +18,12 @@ Follow these steps to have Maia generate a custom learning path.
 2. If you are new to Academy, the **Welcome** page is displayed. Choose **Set a goal to curate learning to your context and pace**.    
     If you are not new to Academy, find the **Tailor Your Learning** section.
 
-3. In the text box, enter a description of what you want to learn, what you want to achieve through your project, and how much time you are willing to dedicate to this learning path.    
-    Example: "I want to learn how to build REST integrations. I have 3 hours a week for 4 weeks.".    
-    You can also choose one of the predefined prompts in the box below the text box.
+3. In the text box, enter a description of what you want to learn, what you want to achieve through your project, and how much time you can dedicate to this learning path.    
+    Example: "I want to learn how to build REST integrations. I have 3 hours a week for 4 weeks."    
+    You can also choose one of the predefined prompts below the text box.
 
 4. Click **Generate Personalized Learning**. The **Let's Create your Learning Plan** page is displayed.     
-    Maia starts working on the learning path, and the page is updated once the path is completed. If Maia needs more information, it asks for it through the Maia chat panel on the right-hand side. Reply in the chat panel to continue.
+    Maia starts building the learning path, and the page updates when the path is ready. If Maia needs more information, it asks for it in the Maia chat panel on the right side. Reply in the chat panel to continue.
 
 5. Review and adjust your plan.    
     Your plan has a name and a short description, and is split into weeks. Each week contains the following items:
@@ -40,10 +40,10 @@ Follow these steps to have Maia generate a custom learning path.
     * Discard the plan – Use the **Delete** option to delete the plan and return to the home page. You can then start a new plan.
 
 6. Click **Confirm Syllabus** to start your plan.     
-    If some weeks contain no Academy module, the **Confirm and Start?** dialog box is displayed. These weeks are removed from your plan. Click **Continue** to proceed, or click **Cancel** to go back and change the plan.
+    If some weeks contain no Academy module, the **Confirm and Start?** dialog box is displayed. Academy removes these weeks from your plan. Click **Continue** to proceed, or click **Cancel** to go back and change the plan.
     {{% alert color="info" %}}Your plan needs at least one module. If it has none, the message "Learning journey does not meet minimum requirements. Please add more topics." is displayed. Ask Maia for more topics, or include a module again.{{% /alert %}}
 
-Your plan is now in progress, and Academy opens the first module of week 1. In the background, Academy prepares your first exercise and a Mendix project to build your exercises in.
+Your plan is now in progress, and Academy opens the first module of week 1. In the background, Academy prepares your first exercise and a Mendix project for your exercises.
 
 {{% alert color="warning" %}}
 Maia is powered by generative AI. Do not share personal or sensitive data. Maia can make mistakes.
@@ -51,4 +51,4 @@ Maia is powered by generative AI. Do not share personal or sensitive data. Maia 
 
 ## Next Steps
 
-After you confirm your plan, refer to [Completing the Learning Path](/academy/maia/completing-learning-path/) for how to learn the modules, do the weekly exercises, and complete your plan.
+After you confirm your plan, refer to [Completing the Learning Path](/academy/maia/completing-learning-path/) for how to work through the modules, do the weekly exercises, and complete your plan.

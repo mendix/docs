@@ -7,11 +7,11 @@ weight: 10
 
 ## Introduction
 
-After you confirm your plan, you work through it week by week: you learn the modules, do the weekly exercise, and continue until the last week is done. This page describes each of these stages. For information about creating a plan, see [Maia in Mendix Academy](/academy/maia/).
+After you confirm your plan, you work through it week by week: you learn the modules, do the weekly exercise, and continue until you finish the last week. This page describes each of these stages. For information about creating a plan, see [Maia in Mendix Academy](/academy/maia/).
 
 ## Learning the Modules
 
-Go through the lectures of a module using **Next** and **Previous**. To return to the plan overview, click the name of your plan at the top of the page. To get help with a lecture, click **Ask Maia**. For example, you can use **Summarize this lecture**. After the last lecture of a module, Academy opens the next module of the week.
+Use **Next** and **Previous** to go through the lectures of a module. To return to the plan overview, click the name of your plan at the top of the page. To get help with a lecture, click **Ask Maia**. For example, you can use **Summarize this lecture**. After the last lecture of a module, Academy opens the next module of the week.
 
 ## Doing the Weekly Exercise
 
@@ -19,7 +19,7 @@ When you finish all modules of a week, **Exercise Unlocked!** is displayed. To d
 
 1. Click **Begin Exercise**. If the message "Your exercise is being generated. Please try again in a minute." is displayed, wait a moment and try again.
 
-2. Review the exercise page, which shows the **Goal**, the requirements, and **Recommended Mendix Documentation Resources**. If you get stuck, click **Ask Maia** and try **Help me with this exercise**.
+2. Review the exercise page, which shows the **Goal**, the requirements, and **Recommended Mendix Documentation Resources**. If you get stuck, click **Ask Maia**, and then click **Help me with this exercise**.
 
 3. Go to the Studio Pro setup and follow these steps:
 

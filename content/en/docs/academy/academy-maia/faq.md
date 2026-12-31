@@ -16,13 +16,13 @@ This page answers frequently asked questions about learning plans created with M
 
 No. Your home page shows one active plan at a time. When you complete or discard it, you can create a new plan.
 
-### Can I Change My Plan After I Started It?
+### Can I Change My Plan After I Have Started It?
 
 Yes. Open the plan and ask Maia in the chat panel. Your plan returns to the review stage, so check the changes and click **Confirm Syllabus** again.
 
-### What Counts Towards My Progress?
+### What Counts Toward My Progress?
 
-Modules and exercises count towards your progress. Additional resources are optional and do not count.
+Modules and exercises count toward your progress. Additional resources are optional and do not count.
 
 ### What Can I Do if Maia's Plan Is Not What I Wanted?
 

@@ -9,7 +9,7 @@ aliases:
 
 ## Introduction
 
-Your organization can place bulk orders to purchase Mendix certification exam seats. When Mendix processes the order, an exam admin is designated for each order.
+Your organization can place bulk orders for Mendix certification exam seats. When Mendix processes an order, it designates an exam admin for that order.
 
 As an exam admin, you can add exam admins to, or remove them from, an exam order.
 
@@ -17,27 +17,27 @@ As an exam admin, you can add exam admins to, or remove them from, an exam order
 
 All exam admins must have a Mendix account.
 
-To manage exam admins, you must also be an exam admin. If your name is associated with an order for exam seats, then you will be made an exam admin as part of the order fulfillment process.
+To manage exam admins, you must also be an exam admin. If your name is associated with an order for exam seats, you become an exam admin during order fulfillment.
 
 ## Adding an Exam Admin
 
-To add an exam admin, do the following:
+To add an exam admin, follow these steps:
 
 1. In [Mendix Academy](https://academy.mendix.com/), go to the **Access Management** page. You can see a full list of exam admins.
 
-     {{< figure src="/attachments/community-tools/order-exams-in-bulk/manage-exam-admins/access-management.png" >}}
+    {{< figure src="/attachments/community-tools/order-exams-in-bulk/manage-exam-admins/access-management.png" alt="Access Management page listing exam admins, with the Add Exam Admin button in the upper right" >}}
 
-2. Click **Add Exam Admin** in the upper right corner of the page. The **Add Exam Admin** dialog box opens.
+2. Click **Add Exam Admin** in the upper-right corner of the page. The **Add Exam Admin** dialog box opens.
 
-3. In the **User** field, enter the email addresses of the exam admins who you want to add. If you enter multiple email addresses, separate them by commas.
+3. In the **User** field, enter the email addresses of the exam admins you want to add. If you enter multiple email addresses, separate them with commas.
 
-    {{< figure src="/attachments/community-tools/order-exams-in-bulk/manage-exam-admins/add-exam-admin.png" max-width=70% >}}
+    {{< figure src="/attachments/community-tools/order-exams-in-bulk/manage-exam-admins/add-exam-admin.png" alt="Add Exam Admin dialog box with the User field and a list of Exam Orders to select" max-width="70%" >}}
 
-4. Check any **Exam Orders** which you want to assign to the new exam admin.
+4. Select the **Exam Orders** that you want to assign to the new exam admins.
 
 5. Click **Add**.
 
-The exam admins who are added receive an email with a link that directs them to the [Overview](https://academy.mendix.com/link/examadmin) page for exam administration.
+The new exam admins receive an email with a link to the [Overview](https://academy.mendix.com/link/examadmin) page for exam administration.
 
 ## Removing an Exam Admin
 
@@ -46,7 +46,7 @@ You cannot remove an exam admin if they are the only admin for an order.
 You cannot remove yourself as an exam admin.
 {{% /alert %}}
 
-To remove an exam admin, do the following:
+To remove an exam admin, follow these steps:
 
 1. In [Mendix Academy](https://academy.mendix.com/), go to the **Access Management** page. You can see a full list of exam admins.
 

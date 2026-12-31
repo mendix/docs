@@ -222,3 +222,7 @@ The OIDC SSO module includes optional features that extend the basic SSO setup. 
 {{% alert color="info" %}}
 Some optional features need a newer module version, which requires Mendix 10 or above. Check the module version and release notes for the feature you want to use.
 {{% /alert %}}
+
+## URLs{#urls}
+
+The OIDC SSO module for Mendix 9 exposes and consumes the same endpoints as the module for Mendix 10 and above. For a diagram and descriptions of all endpoints, such as the SSO endpoint, `redirect_uri`, and the IdP endpoints, see [URLs](/appstore/modules/oidc/#urls) in the OIDC SSO documentation.

@@ -2,6 +2,7 @@
 title: "Updating Encryption Keys for S3 File Storage"
 url: /refguide/s3-encryption-key-update/
 description: "Describes how to add a new encryption key and re-encrypt all existing files on S3 storage."
+weight: 130
 ---
 
 ## Introduction

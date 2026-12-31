@@ -29,7 +29,7 @@ This means that a Mendix cluster requires a load balancer to distribute the load
 
 Database synchronization is coordinated across cluster nodes depending on how Mendix Runtime is started:
 
-* **Leader-based startup** – This is used when the Runtime is started through the administrative API. This is how most managed deployments start the app: for example, the Cloud Foundry buildpack, SAP BTP, or an on-premises installation managed with the Mendix Service Console. With this mechanism, exactly one node is the *cluster leader* and the other nodes are *cluster followers*. The cluster leader initially synchronizes the database with any Domain Model changes and clears persistent sessions after a new deploy; see [Cluster Startup](#cluster-startup) below. The cluster leader node is controlled by the `com.mendix.core.isClusterSlave` custom setting (see [Runtime Customization](/refguide/custom-settings/#commendixcoreisClusterSlave)).
+* **Leader-based startup** – This is used when the Runtime is started through the administrative API. This is how most managed deployments start the app: for example, the Cloud Foundry buildpack, SAP BTP, or an on-premises installation managed with the Mendix Service Console. With this mechanism, exactly one node is the *cluster leader* and the other nodes are *cluster followers*. The cluster leader initially synchronizes the database with any Domain Model changes and clears persistent sessions after a new deploy; see [Cluster Startup](#cluster-startup) below. The cluster leader node is controlled by the `com.mendix.core.isClusterSlave` custom setting (see [Runtime Customization](/refguide/custom-settings/general-settings/#commendixcoreisClusterSlave)).
 
     {{% alert color="info" %}}If you deploy manually using the Mendix Service Console (or another on-premises installation managed through the administrative API), you are responsible for configuring the cluster leader yourself by setting `com.mendix.core.isClusterSlave` to `true` on every node except one.{{% /alert %}}
 
@@ -48,7 +48,7 @@ Besides the startup activities described above, Mendix Runtime nodes also perfor
 
 ### Node Heartbeat {#node-heartbeat}
 
-Every node writes a heartbeat to its row in the `System.XASInstance` table once per [ClusterManagerActionInterval](/refguide/custom-settings/#ClusterManagerActionInterval) (5 minutes by default). Other nodes treat a node as expired when its last heartbeat is older than twice this interval, and remove it from the cluster.
+Every node writes a heartbeat to its row in the `System.XASInstance` table once per [ClusterManagerActionInterval](/refguide/custom-settings/general-settings/#ClusterManagerActionInterval) (5 minutes by default). Other nodes treat a node as expired when its last heartbeat is older than twice this interval, and remove it from the cluster.
 
 A node shuts itself down if it cannot write its heartbeat within one and a half times the interval, or if its `System.XASInstance` row has been removed by another node. This prevents a node from continuing to run while the rest of the cluster treats it as stopped. The Runtime then exits with exit code 7, so that a service manager (for example, Windows service recovery) can treat the shutdown as a failure and restart the node. Exit code 7 was introduced in Mendix 11.16.0, 11.12.7, and 11.6.13; earlier versions exit with code 0.
 

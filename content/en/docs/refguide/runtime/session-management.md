@@ -7,7 +7,7 @@ weight: 35
 
 ## Introduction 
 
-When an end-user signs in to an application, the Mendix Runtime establishes a session that persists as long as the end-user remains active within the application. The session expires after a certain amount of inactivity, determined by the time elapsed since the last runtime request and the [session timeout](/refguide/custom-settings/#SessionTimeout).
+When an end-user signs in to an application, the Mendix Runtime establishes a session that persists as long as the end-user remains active within the application. The session expires after a certain amount of inactivity, determined by the time elapsed since the last runtime request and the [session timeout](/refguide/custom-settings/general-settings/#SessionTimeout).
 
 You can use authentication tokens to keep a session active while your end-users are not actively working in the app.
 
@@ -45,7 +45,7 @@ You can use authentication in both online and offline apps to remember the end-u
 
 ### Authentication Token Expiry
 
-There is a custom runtime setting, [`com.mendix.webui.AuthTokenTimeout`](/refguide/custom-settings/#commendixwebuiAuthTokenTimeout) that determines how long the authentication token is valid for. If no value is set, the token remains valid for one year. Prior to Mendix 11.3, use the legacy runtime setting [`com.mendix.webui.HybridAppLoginTimeOut`](/refguide/custom-settings/#commendixwebuiHybridAppLoginTimeOut) instead.
+There is a custom runtime setting, [`com.mendix.webui.AuthTokenTimeout`](/refguide/custom-settings/web-client-settings/#commendixwebuiAuthTokenTimeout) that determines how long the authentication token is valid for. If no value is set, the token remains valid for one year. Prior to Mendix 11.3, use the legacy runtime setting [`com.mendix.webui.HybridAppLoginTimeOut`](/refguide/custom-settings/web-client-settings/#commendixwebuiHybridAppLoginTimeOut) instead.
 
 ## Application Behavior
 
@@ -61,7 +61,7 @@ If you do not want your offline-first app to create an authentication token, you
 
 By default, authentication tokens will not be used in online Mendix apps. However, you can use them to remember the end-user. For more information see [Working with Authentication Tokens](#work-with), above.
 
-Online apps still utilize the [EnableKeepAlive](/refguide/tricky-custom-runtime-settings/#session-duration) setting to maintain uncommitted data which changes during the session. If that setting is disabled and `useAuthToken` is set to `true`, uncommitted changes will be lost if an action is performed after the session expires, which occurs after the [SessionTimeout](/refguide/custom-settings/#SessionTimeout). In this case, the authentication token is used to reinitialize the session to keep user signed in, after which the application is reloaded.
+Online apps still utilize the [EnableKeepAlive](/refguide/tricky-custom-runtime-settings/#session-duration) setting to maintain uncommitted data which changes during the session. If that setting is disabled and `useAuthToken` is set to `true`, uncommitted changes will be lost if an action is performed after the session expires, which occurs after the [SessionTimeout](/refguide/custom-settings/general-settings/#SessionTimeout). In this case, the authentication token is used to reinitialize the session to keep user signed in, after which the application is reloaded.
 
 ### Client-Runtime Session Management Flow
 
@@ -80,8 +80,8 @@ Sessions are deleted under two circumstances:
 * When there is a database upgrade on application startup ‒ for example if there is a model change or if the database is new.
 * During periodic cleanup of expired sessions.
 
-    You can configure how often expired sessions are cleaned up using the [ClusterManagerActionInterval](/refguide/custom-settings/#ClusterManagerActionInterval) runtime setting.
+    You can configure how often expired sessions are cleaned up using the [ClusterManagerActionInterval](/refguide/custom-settings/general-settings/#ClusterManagerActionInterval) runtime setting.
 
-    You can configure when a session is considered expired using the [SessionTimeout](/refguide/custom-settings/#SessionTimeout) runtime setting.
+    You can configure when a session is considered expired using the [SessionTimeout](/refguide/custom-settings/general-settings/#SessionTimeout) runtime setting.
 
 When an anonymous session is deleted the associated anonymous user is deleted as well.

@@ -108,7 +108,7 @@ The Mendix Runtime custom settings expose a dedicated encryption-at-rest configu
 
 This is a Mendix Runtime-level encryption capability for System.FileDocument entities stored in S3, independent of any S3 bucket-level server-side encryption.
 
-For more information, see [S3 Storage Service Settings](https://docs.mendix.com/refguide/custom-settings/#s3-storage-service-settings).
+For more information, see [S3 Storage Service Settings](https://docs.mendix.com/refguide/custom-settings/s3-storage-service-settings/).
 
 ### Database Transport Encryption: DatabaseUseSsl and Strict TLS
 
@@ -173,7 +173,7 @@ For more information, see [Read-only RootFS](/developerportal/deploy/private-clo
 
 ### EnableFileDocumentCaching Security Guard for Sensitive Data at Rest
 
-The Mendix Runtime provides the [EnableFileDocumentCaching](/refguide/custom-settings/#EnableFileDocumentCaching) setting to prevent sensitive file documents from being cached to local disk. By default, caching is set to `false`. Customers are advised to only enable caching if they are sure that the file documents will not contain any sensitive information. This direct data-at-rest protection control at the runtime layer prevents sensitive `System.FileDocument` data from being written to the local container filesystem where it would exist at rest without encryption.
+The Mendix Runtime provides the [EnableFileDocumentCaching](/refguide/custom-settings/general-settings/#EnableFileDocumentCaching) setting to prevent sensitive file documents from being cached to local disk. By default, caching is set to `false`. Customers are advised to only enable caching if they are sure that the file documents will not contain any sensitive information. This direct data-at-rest protection control at the runtime layer prevents sensitive `System.FileDocument` data from being written to the local container filesystem where it would exist at rest without encryption.
 
 ### SC-28 (01) - FIPS Mode: AES-256 and FIPS 140-2 Validated Cryptography
 

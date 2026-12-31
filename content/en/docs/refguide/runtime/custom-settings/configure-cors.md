@@ -3,6 +3,7 @@ title: "Configuring CORS in the Mendix Runtime"
 linktitle: "Configuring CORS"
 url: /refguide/configure-cors/
 description: "Describes how to enable Cross-Origin Resource Sharing (CORS) in the Mendix Runtime, allowing browser-based clients on other domains to access the runtime."
+weight: 120
 ---
 
 ## Introduction

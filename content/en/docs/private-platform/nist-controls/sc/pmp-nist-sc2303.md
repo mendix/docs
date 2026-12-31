@@ -80,7 +80,7 @@ recognized.
 
 ### Session Identifier Naming Configuration (No External Assignment)
 
-* Documentation: [commendixcoreSessionIdCookieName](/refguide/custom-settings/#commendixcoreSessionIdCookieName)
+* Documentation: [commendixcoreSessionIdCookieName](/refguide/custom-settings/general-settings/#commendixcoreSessionIdCookieName)
 * Location: **General Runtime Settings > com.mendix.core.SessionIdCookieName**
 
 The setting only controls the cookie name (default: XASSESSIONID), not the session ID value. There is no setting that allows external parties to specify, seed, or influence the session identifier
@@ -110,7 +110,7 @@ Sessions are tracked server-side and deleted by the runtime. The server-side tra
 
 ### Session Timeout Controls Enforce Temporal Uniqueness
 
-* Documentation: [Session Timeout](/refguide/custom-settings/#SessionTimeout)
+* Documentation: [Session Timeout](/refguide/custom-settings/general-settings/#SessionTimeout)
 * Location: **General Runtime Settings > SessionTimeout, AbsoluteSessionTimeout,
 SessionValidationTimeout**
 

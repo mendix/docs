@@ -78,7 +78,7 @@ In a multi-app landscape, you might want to track how requests flow between appl
 
 Minimal tracing mode helps reduce the number of spans by recording only incoming and outgoing spans.
 
-To enable minimal tracing mode, set the `OpenTelemetry.MinimalMode` [custom runtime setting](/refguide/custom-settings/#OpenTelemetryMinimalMode) to `true`.
+To enable minimal tracing mode, set the `OpenTelemetry.MinimalMode` [custom runtime setting](/refguide/custom-settings/opentelemetry-settings/#OpenTelemetryMinimalMode) to `true`.
 
 ### Testing
 

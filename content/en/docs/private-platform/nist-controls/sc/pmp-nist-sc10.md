@@ -62,7 +62,7 @@ Mendix supports configuring session timeouts and configuring related settings. T
 
 * [Session Management](/refguide/session-management/)
 * [Advanced Custom Settings in Mendix Runtime](/refguide/tricky-custom-runtime-settings/#session-duration)
-* [Runtime Customization](/refguide/custom-settings/#SessionTimeout)
+* [Runtime Customization](/refguide/custom-settings/general-settings/#SessionTimeout)
 
 The custom runtime settings can be configured on the **Runtime** tab of the environment details page.
 

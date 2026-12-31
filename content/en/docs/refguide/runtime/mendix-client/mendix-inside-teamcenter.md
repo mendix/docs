@@ -75,8 +75,8 @@ Configure one of the following [custom runtime settings](/refguide/custom-settin
 
 | Name | Value | When to Use |
 | --- | --- | --- |
-| [ServerResponse.PartitionedCookies](/refguide/custom-settings/#ServerResponsePartitionedCookies) | `true` | Use in Mendix 11.18.0 and above with Teamcenter 2612 and above ([token authentication](#authentication)) to maintain a session when the browser blocks unpartitioned third-party cookies. When enabled, `com.mendix.core.SameSiteCookies` is not needed. Not supported with the [SSO pop-up flow](#authentication), because the session created in the pop-up window is not available to the embedded app. |
-| [com.mendix.core.SameSiteCookies](/refguide/custom-settings/#commendixcoreSameSiteCookies) | `None` | Use when not using partitioned cookies (for example, with Teamcenter versions below 2612). |
+| [ServerResponse.PartitionedCookies](/refguide/custom-settings/general-settings/#ServerResponsePartitionedCookies) | `true` | Use in Mendix 11.18.0 and above with Teamcenter 2612 and above ([token authentication](#authentication)) to maintain a session when the browser blocks unpartitioned third-party cookies. When enabled, `com.mendix.core.SameSiteCookies` is not needed. Not supported with the [SSO pop-up flow](#authentication), because the session created in the pop-up window is not available to the embedded app. |
+| [com.mendix.core.SameSiteCookies](/refguide/custom-settings/general-settings/#commendixcoreSameSiteCookies) | `None` | Use when not using partitioned cookies (for example, with Teamcenter versions below 2612). |
 
 {{< /expandable-table >}}
 
@@ -109,7 +109,7 @@ For the Mendix public cloud do not use the HTTP Header configuration in the clou
 }
 ```
 
-See [custom settings](/refguide/custom-settings/#Headers) for details.
+See [custom settings](/refguide/custom-settings/general-settings/#Headers) for details.
 {{% /alert %}}
 
 {{% alert color="info" %}}

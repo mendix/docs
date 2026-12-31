@@ -105,7 +105,7 @@ The Mendix Runtime provides a native, application-layer cryptographic mechanism 
 
 This is a Mendix Runtime-enforced AES encryption. Data is encrypted by the runtime before being written to S3, so it is encrypted at rest regardless of infrastructure configuration. Key rotation is supported by specifying multiple keys; the correct decryption key is selected automatically.
 
-For more information, see [S3 Storage Service Settings](https://docs.mendix.com/refguide/custom-settings/#s3-storage-service-settings).
+For more information, see [S3 Storage Service Settings](https://docs.mendix.com/refguide/custom-settings/s3-storage-service-settings/).
 
 ### FIPS 140-2 Mode: Validated Cryptographic Modules Across All Private Mendix Platform Components
 

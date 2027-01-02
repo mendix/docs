@@ -34,8 +34,8 @@ Before you start, make sure you have the following:
 
 * A personal access token (PAT) with the following scopes, which you can generate in your [Mendix developer settings](https://user-settings.mendix.com/link/developersettings):
 
-  * `mx:agent-registry:write` – Used to register assets in the Agent Registry. You need this token when you deploy to the cloud and want assets to be registered automatically.
-  * `mx:agent-registry:read` – Used to fetch the registered agents and MCP servers and display them in Studio Pro.
+    * `mx:agent-registry:write` – Used to register assets in the Agent Registry. You need this token when you deploy to the cloud and want assets to be registered automatically.
+    * `mx:agent-registry:read` – Used to fetch the registered agents and MCP servers and display them in Studio Pro.
 
 If you are new to the [Agent Editor](/agents/agents-kit-2/reference-guide/agent-editor/), complete the first-time setup and create your first agent or published MCP service document. For links to relevant documentation and Academy content, go to **Extensions** > **Agent Editor** > **Onboarding**.
 

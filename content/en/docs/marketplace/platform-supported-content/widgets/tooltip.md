@@ -29,8 +29,8 @@ Several options can be defined in the Tooltip widget. For more information, see 
 
 For the sake of simplicity, there are two methods for creating a tooltip:
 
-- **Text** (default) – This mode lets you enter text with or without parameters in the **Tooltip** property to quickly implement a tooltip in your app.
-- **Custom** – Enable this mode to freely design what will be shown in the tooltip such as the text, images, and widgets, using the **Tooltip content: place widgets here** region.
+* **Text** (default) – This mode lets you enter text with or without parameters in the **Tooltip** property to quickly implement a tooltip in your app.
+* **Custom** – Enable this mode to freely design what will be shown in the tooltip such as the text, images, and widgets, using the **Tooltip content: place widgets here** region.
 
 If the tooltip has no content, it does not open. This happens, for example, when the text contains only spaces, or when all the widgets in the custom content are hidden.
 
@@ -44,10 +44,10 @@ You can define how to position the tooltip in relation to the trigger element.
 
 **Tooltip Position** options are as follows:
 
-- Top (default)
-- Left
-- Bottom
-- Right
+* Top (default)
+* Left
+* Bottom
+* Right
 
 ### Arrow Position
 
@@ -55,9 +55,9 @@ With the new Tooltip widget you also can define how to position the tooltip arro
 
 **Arrow Position** options are as follows:
 
-- Start
-- Center (default)
-- End
+* Start
+* Center (default)
+* End
 
 ### Open On
 
@@ -87,15 +87,15 @@ The sections below describe how the Tooltip widget works with the keyboard and w
 
 How the tooltip responds to the keyboard depends on the **Open on** setting:
 
-- **Hover,focus**:
-  - The tooltip opens when a widget in the trigger receives focus, for example when the user presses <kbd>Tab</kbd> to move to a button. Focus stays on the trigger.
-  - With custom content, the user can press <kbd>Tab</kbd> to move focus from the trigger into the tooltip content. The tooltip stays open while focus is inside the trigger or the tooltip content.
-  - The tooltip closes when focus moves out of both the trigger and the tooltip content.
-- **Hover** – The tooltip does not open on keyboard focus.
-- **Click**:
-  - Pressing <kbd>Enter</kbd> or <kbd>Space</kbd> on a button or link in the trigger opens the tooltip, and pressing it again closes the tooltip. This also works when the trigger is an action button, and the button's action still runs.
-  - Clicking in a text box or on a checkbox in the trigger opens the tooltip but does not close it. Typing in a text box does not open or close the tooltip.
-  - Moving focus to the trigger does not open the tooltip.
+* **Hover,focus**:
+    * The tooltip opens when a widget in the trigger receives focus, for example when the user presses <kbd>Tab</kbd> to move to a button. Focus stays on the trigger.
+    * With custom content, the user can press <kbd>Tab</kbd> to move focus from the trigger into the tooltip content. The tooltip stays open while focus is inside the trigger or the tooltip content.
+    * The tooltip closes when focus moves out of both the trigger and the tooltip content.
+* **Hover** – The tooltip does not open on keyboard focus.
+* **Click**:
+    * Pressing <kbd>Enter</kbd> or <kbd>Space</kbd> on a button or link in the trigger opens the tooltip, and pressing it again closes the tooltip. This also works when the trigger is an action button, and the button's action still runs.
+    * Clicking in a text box or on a checkbox in the trigger opens the tooltip but does not close it. Typing in a text box does not open or close the tooltip.
+    * Moving focus to the trigger does not open the tooltip.
 
 In every mode, pressing <kbd>Esc</kbd> closes the tooltip. If focus is inside the custom tooltip content, focus returns to the trigger.
 

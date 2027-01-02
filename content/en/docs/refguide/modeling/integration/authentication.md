@@ -85,7 +85,6 @@ For more information on setting constant values per environment, see the [Consta
 
 A property that does not refer to a constant shows **(none)**.
 
-
 ##### OAuth 2.0 / Entra ID {#oauth}
 
 When you select the **OAuth 2.0 / Entra ID** authentication method, the **OAuth Configuration** section is shown. It has the following properties:

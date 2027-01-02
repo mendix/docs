@@ -217,11 +217,11 @@ We are trying to keep master working, but something might go wrong from time to 
 If the project explorer does not list any of the NPM modules imported, confirm whether one of the following is true:
 
 * `npm i` has not been run yet.
-   * Fix: run `npm i` as directed above. 
+    * Fix: run `npm i` as directed above. 
 * Android Studio caches are not functioning as intended
-   * Fix: run the following commands:
-      * `File -> Invalidate Caches / Restart`
-      * `Build -> Clean Project`
+    * Fix: run the following commands:
+        * `File -> Invalidate Caches / Restart`
+        * `Build -> Clean Project`
 
 As a last resort, delete the following folders relative to the project's directory:
 
